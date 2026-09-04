@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""Executa o benchmark e empacota uma campanha autocontida no projeto."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import hashlib
+import json
+import os
+import platform
+import shlex
+import shutil
+import socket
+import subprocess
+import tarfile
+from pathlib import Path
+
+
+def command_exists(name: str) -> bool:
+    return shutil.which(name) is not None
+
+
+def git_value(args: list[str]) -> str:
+    try:
+        return subprocess.check_output(
+            ["git", *args], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unavailable"
+
+
+def sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as file:
+        for block in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def execute(command: list[str], stdout_path: Path, stderr_path: Path) -> dict:
+    started = dt.datetime.now(dt.timezone.utc)
+    with stdout_path.open("w", encoding="utf-8") as stdout, stderr_path.open(
+        "w", encoding="utf-8"
+    ) as stderr:
+        result = subprocess.run(
+            command,
+            stdout=stdout,
+            stderr=stderr,
+            text=True,
+            check=False,
+        )
+    finished = dt.datetime.now(dt.timezone.utc)
+    return {
+        "command": command,
+        "command_shell": shlex.join(command),
+        "returncode": result.returncode,
+        "started_utc": started.isoformat(),
+        "finished_utc": finished.isoformat(),
+        "stdout_file": stdout_path.name,
+        "stderr_file": stderr_path.name,
+    }
+
+
+def parse_csv(path: Path) -> dict:
+    if not path.exists():
+        return {"exists": False}
+    with path.open(newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    by_direction: dict[str, int] = {}
+    statuses: dict[str, int] = {}
+    for row in rows:
+        direction = row.get("direction", "unknown")
+        status = row.get("operation_status", "unknown")
+        by_direction[direction] = by_direction.get(direction, 0) + 1
+        statuses[status] = statuses.get(status, 0) + 1
+    return {
+        "exists": True,
+        "rows": len(rows),
+        "rows_by_direction": by_direction,
+        "operation_status": statuses,
+        "header": list(rows[0].keys()) if rows else [],
+    }
+
+
+def collect_optional(command: list[str], output: Path) -> dict | None:
+    if not command_exists(command[0]):
+        output.write_text(f"command_unavailable={command[0]}\n", encoding="utf-8")
+        return None
+    return execute(command, output, output.with_name(output.stem + ".stderr" + output.suffix))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--benchmark", type=Path, required=True)
+    parser.add_argument("--benchmark-source", type=Path, default=None)
+    parser.add_argument("--project-root", type=Path, default=Path.cwd())
+    parser.add_argument("--label", default=None)
+    parser.add_argument("--repetitions", type=int, default=30)
+    parser.add_argument("--warmup", type=int, default=5)
+    parser.add_argument("--seed", type=int, default=22301)
+    parser.add_argument("--device", type=int, default=0)
+    parser.add_argument("--sizes", nargs="+", type=int, required=True)
+    args = parser.parse_args()
+
+    if args.repetitions <= 0 or args.warmup < 0 or any(size <= 0 for size in args.sizes):
+        parser.error("repetitions deve ser > 0, warmup >= 0 e tamanhos devem ser > 0")
+    if not args.benchmark.exists() or not os.access(args.benchmark, os.X_OK):
+        parser.error(f"benchmark inexistente ou não executável: {args.benchmark}")
+
+    now = dt.datetime.now(dt.timezone.utc)
+    stamp = now.strftime("%Y%m%dT%H%M%SZ")
+    label = args.label or socket.gethostname()
+    campaign_id = f"{label}_{stamp}"
+    campaign_dir = args.project_root / "campaigns" / campaign_id
+    campaign_dir.mkdir(parents=True, exist_ok=False)
+
+    benchmark_command = [
+        str(args.benchmark.resolve()),
+        str(args.repetitions),
+        str(args.warmup),
+        str(args.seed),
+        *[str(size) for size in args.sizes],
+    ]
+
+    git_commit = git_value(["rev-parse", "HEAD"])
+    manifest = {
+        "campaign_id": campaign_id,
+        "timestamp_utc": now.isoformat(),
+        "hostname": socket.gethostname(),
+        "user": os.environ.get("USER", "unavailable"),
+        "benchmark": args.benchmark.name,
+        "benchmark_path": str(args.benchmark.resolve()),
+        "benchmark_source": str(args.benchmark_source.resolve()) if args.benchmark_source else "unavailable",
+        "parameters": {
+            "repetitions": args.repetitions,
+            "warmup": args.warmup,
+            "seed": args.seed,
+            "sizes_bytes": args.sizes,
+        },
+        "fixed_condition": {
+            "host_memory": "pinned/page-locked",
+            "allocation": "cudaMallocHost",
+            "timed_operation": "blocking cudaMemcpy only",
+            "timer": "std::chrono::steady_clock",
+            "direction_order": "alternating by repetition",
+        },
+        "git": {
+            "commit": git_commit,
+            "branch": git_value(["branch", "--show-current"]),
+            "dirty_before": bool(git_value(["status", "--porcelain"])),
+        },
+        "platform_visible": {
+            "os": platform.platform(),
+            "kernel": platform.release(),
+            "architecture": platform.machine(),
+            "python": platform.python_version(),
+        },
+        "commands": [],
+        "limitations": {
+            "physical_host_pcie_topology": "may_be_unavailable_from_guest",
+            "hypervisor_cpu_placement": "not_assumed_from_guest",
+            "other_guest_load": "not_observed_unless_reported",
+        },
+    }
+
+    run_record = execute(
+        benchmark_command,
+        campaign_dir / "transfer.csv",
+        campaign_dir / "benchmark.stderr",
+    )
+    manifest["commands"].append(run_record)
+    if run_record["returncode"] != 0:
+        (campaign_dir / "manifest.json").write_text(
+            json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        raise RuntimeError("benchmark falhou; consulte benchmark.stderr")
+
+    if args.benchmark_source and args.benchmark_source.exists():
+        shutil.copy2(args.benchmark_source, campaign_dir / args.benchmark_source.name)
+
+    optional = [
+        (["nvidia-smi", "--query-gpu=name,uuid,driver_version,pstate,temperature.gpu,clocks.current.graphics,power.draw,power.limit", "--format=csv,noheader", "-i", str(args.device)], "gpu_identity.txt"),
+        (["nvidia-smi", "--query-gpu=name,pci.bus_id,pcie.link.gen.current,pcie.link.gen.max,pcie.link.width.current,pcie.link.width.max", "--format=csv,noheader", "-i", str(args.device)], "pcie_query.txt"),
+        (["nvidia-smi", "topo", "-m"], "gpu_topology.txt"),
+        (["nvidia-smi", "--version"], "nvidia_smi_version.txt"),
+        (["lspci", "-nn"], "pci_devices.txt"),
+        (["uname", "-a"], "uname.txt"),
+        (["lscpu"], "cpu_topology.txt"),
+        (["free", "-h"], "memory.txt"),
+        (["swapon", "--show"], "swap.txt"),
+        (["numactl", "--hardware"], "numa.txt"),
+        (["systemd-detect-virt"], "virtualization.txt"),
+        (["nvcc", "--version"], "nvcc_version.txt"),
+    ]
+    for command, filename in optional:
+        record = collect_optional(command, campaign_dir / filename)
+        if record:
+            manifest["commands"].append(record)
+
+    (campaign_dir / "command.txt").write_text(
+        shlex.join(benchmark_command) + "\n", encoding="utf-8"
+    )
+    (campaign_dir / "git_revision.txt").write_text(
+        git_commit + "\n", encoding="utf-8"
+    )
+
+    manifest["csv_summary"] = parse_csv(campaign_dir / "transfer.csv")
+    manifest["files"] = {}
+    for path in sorted(campaign_dir.iterdir()):
+        if path.is_file() and path.name not in {"manifest.json", "checksums.sha256"}:
+            manifest["files"][path.name] = {
+                "bytes": path.stat().st_size,
+                "sha256": sha256(path),
+            }
+
+    (campaign_dir / "manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    checksums = {
+        path.name: sha256(path)
+        for path in sorted(campaign_dir.iterdir())
+        if path.is_file() and path.name != "checksums.sha256"
+    }
+    (campaign_dir / "checksums.sha256").write_text(
+        "".join(f"{digest}  {name}\n" for name, digest in checksums.items()),
+        encoding="utf-8",
+    )
+
+    archive = args.project_root / "campaigns" / f"{campaign_id}.tar.gz"
+    with tarfile.open(archive, "w:gz") as tar:
+        tar.add(campaign_dir, arcname=campaign_id)
+
+    print(json.dumps({
+        "campaign_id": campaign_id,
+        "campaign_dir": str(campaign_dir),
+        "archive": str(archive),
+        "csv_summary": manifest["csv_summary"],
+        "git_commit": git_commit,
+        "git_dirty_before": manifest["git"]["dirty_before"],
+    }, indent=2, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,1 @@
+/home/ikki/projetos/CMP223-CPU-GPU-TRANSPERF/gpu_transfer_benchmark 10 3 22301 4096 65536 1048576 16777216 268435456

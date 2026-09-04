@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Submete, opcionalmente acompanha e coleta uma campanha CMP223 no PCAD/Slurm.
+
+Uso básico:
+  python3 executar_campanha_pcad.py submit \
+    --partition NOME_DA_PARTICAO \
+    --label pcad-nvidia \
+    --repetitions 3 --warmup 1 \
+    --sizes 4096 1048576 16777216
+
+Depois de validar a campanha pequena, use os parâmetros formais:
+  python3 executar_campanha_pcad.py submit \
+    --partition NOME_DA_PARTICAO \
+    --label pcad-nvidia \
+    --repetitions 30 --warmup 5 \
+    --sizes 1024 4096 16384 65536 262144 1048576 4194304 \
+            16777216 67108864 268435456
+
+O script cria um arquivo .slurm em jobs/ e o submete via sbatch.
+O job executa o benchmark em $SCRATCH, chama coletar_campanha.py e copia os
+artefatos gerados de volta para campaigns/ no diretório do projeto.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shlex
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+
+def q(value: str | Path) -> str:
+    return shlex.quote(str(value))
+
+
+def require_file(path: Path, executable: bool = False) -> None:
+    if not path.exists():
+        raise SystemExit(f"arquivo ausente: {path}")
+    if executable and not os.access(path, os.X_OK):
+        raise SystemExit(f"arquivo não executável: {path}\nExecute: chmod +x {path}")
+
+
+def submit(args: argparse.Namespace) -> int:
+    root = Path(args.project_root).resolve()
+    benchmark = root / args.benchmark
+    source = root / args.benchmark_source
+    collector = root / args.collector
+
+    require_file(benchmark, executable=True)
+    require_file(source)
+    require_file(collector)
+    if shutil.which("sbatch") is None:
+        raise SystemExit("sbatch não encontrado; execute este comando em um ambiente com Slurm")
+
+    jobs_dir = root / "jobs"
+    logs_dir = root / "slurm-logs"
+    campaigns_dir = root / "campaigns"
+    jobs_dir.mkdir(exist_ok=True)
+    logs_dir.mkdir(exist_ok=True)
+    campaigns_dir.mkdir(exist_ok=True)
+
+    label = args.label.replace(" ", "-")
+    job_file = jobs_dir / f"pcad_transfer_{label}.slurm"
+    job_name = f"cmp223-{label}"[:128]
+    size_arguments = " ".join(str(size) for size in args.sizes)
+    nodelist_directive = f"#SBATCH --nodelist={args.nodelist}\n" if args.nodelist else ""
+    account_directive = f"#SBATCH --account={args.account}\n" if args.account else ""
+    reservation_directive = f"#SBATCH --reservation={args.reservation}\n" if args.reservation else ""
+    extra_directives = "".join(f"#SBATCH {directive}\n" for directive in args.sbatch)
+
+    script = f"""#!/usr/bin/env bash
+#SBATCH --job-name={job_name}
+#SBATCH --partition={args.partition}
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --gres=gpu:1
+#SBATCH --time={args.time}
+#SBATCH --output={q(logs_dir)}/%x-%j.out
+#SBATCH --error={q(logs_dir)}/%x-%j.err
+{nodelist_directive}{account_directive}{reservation_directive}{extra_directives}
+set -euo pipefail
+
+PROJECT_ROOT={q(root)}
+WORK_ROOT="${{SCRATCH:-/tmp}}/cmp223-transfer-${{SLURM_JOB_ID}}"
+WORK_PROJECT="$WORK_ROOT/project"
+
+mkdir -p "$WORK_PROJECT"
+cp "$PROJECT_ROOT/{args.benchmark}" "$WORK_PROJECT/gpu_transfer_benchmark"
+cp "$PROJECT_ROOT/{args.benchmark_source}" "$WORK_PROJECT/gpu_transfer_benchmark.cu"
+cp "$PROJECT_ROOT/{args.collector}" "$WORK_PROJECT/coletar_campanha.py"
+chmod +x "$WORK_PROJECT/gpu_transfer_benchmark"
+
+cd "$WORK_PROJECT"
+
+echo "===== SLURM CONTEXT ====="
+env | grep '^SLURM_' | sort || true
+echo "CUDA_VISIBLE_DEVICES=${{CUDA_VISIBLE_DEVICES:-unavailable}}"
+echo "HOSTNAME=$(hostname)"
+echo "PWD=$PWD"
+echo "SCRATCH=${{SCRATCH:-unavailable}}"
+
+if ! command -v nvcc >/dev/null 2>&1; then
+  echo "ERROR: nvcc não encontrado no ambiente do job" >&2
+  echo "Verifique os módulos ou o ambiente Guix/Nix disponibilizado pelo PCAD." >&2
+  exit 20
+fi
+
+nvcc -O3 -std=c++17 gpu_transfer_benchmark.cu -o gpu_transfer_benchmark
+
+python3 coletar_campanha.py \\
+  --project-root "$WORK_PROJECT" \\
+  --benchmark ./gpu_transfer_benchmark \\
+  --benchmark-source ./gpu_transfer_benchmark.cu \\
+  --label "pcad-${{SLURMD_NODENAME:-$(hostname)}}-job${{SLURM_JOB_ID}}" \\
+  --repetitions {args.repetitions} \\
+  --warmup {args.warmup} \\
+  --seed {args.seed} \\
+  --device 0 \\
+  --sizes {size_arguments}
+
+mkdir -p "$PROJECT_ROOT/campaigns"
+cp -a "$WORK_PROJECT/campaigns/." "$PROJECT_ROOT/campaigns/"
+
+echo "===== RESULTADOS ====="
+find "$PROJECT_ROOT/campaigns" -maxdepth 1 -type f -name "pcad-*-job${{SLURM_JOB_ID}}*.tar.gz" -printf '%p\\n' || true
+"""
+
+    job_file.write_text(script, encoding="utf-8")
+    print(f"job_script={job_file}")
+    print("----- conteúdo -----")
+    print(script)
+
+    if args.dry_run:
+        print("dry_run=true; job não submetido")
+        return 0
+
+    result = subprocess.run(
+        ["sbatch", str(job_file)], text=True, capture_output=True, check=False
+    )
+    sys.stdout.write(result.stdout)
+    sys.stderr.write(result.stderr)
+    if result.returncode != 0:
+        return result.returncode
+    return 0
+
+
+def status(args: argparse.Namespace) -> int:
+    if shutil.which("squeue") is None:
+        raise SystemExit("squeue não encontrado")
+    command = ["squeue", "-u", os.environ.get("USER", "")]
+    return subprocess.run(command).returncode
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--project-root", default=".")
+    subparsers = parser.add_subparsers(dest="action", required=True)
+
+    submit_parser = subparsers.add_parser("submit")
+    submit_parser.add_argument("--partition", required=True)
+    submit_parser.add_argument("--label", required=True)
+    submit_parser.add_argument("--benchmark", default="gpu_transfer_benchmark")
+    submit_parser.add_argument("--benchmark-source", default="gpu_transfer_benchmark.cu")
+    submit_parser.add_argument("--collector", default="coletar_campanha.py")
+    submit_parser.add_argument("--repetitions", type=int, required=True)
+    submit_parser.add_argument("--warmup", type=int, required=True)
+    submit_parser.add_argument("--seed", type=int, default=22301)
+    submit_parser.add_argument("--sizes", nargs="+", type=int, required=True)
+    submit_parser.add_argument("--time", default="00:20:00")
+    submit_parser.add_argument("--nodelist")
+    submit_parser.add_argument("--account")
+    submit_parser.add_argument("--reservation")
+    submit_parser.add_argument("--sbatch", action="append", default=[], help="diretiva extra sem #SBATCH")
+    submit_parser.add_argument("--dry-run", action="store_true")
+    submit_parser.set_defaults(handler=submit)
+
+    status_parser = subparsers.add_parser("status")
+    status_parser.set_defaults(handler=status)
+
+    args = parser.parse_args()
+    if getattr(args, "repetitions", 1) <= 0 or getattr(args, "warmup", 0) < 0:
+        parser.error("repetitions deve ser > 0 e warmup deve ser >= 0")
+    return args.handler(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
