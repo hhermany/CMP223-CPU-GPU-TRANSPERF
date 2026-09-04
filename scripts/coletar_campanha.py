@@ -31,6 +31,30 @@ def git_value(args: list[str]) -> str:
         return "unavailable"
 
 
+def capture_git_info(project_root: Path) -> dict:
+    """Captura git_revision e dirty status automaticamente se não fornecidos."""
+    try:
+        commit = subprocess.check_output(
+            ["git", "-C", str(project_root), "rev-parse", "HEAD"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except subprocess.CalledProcessError:
+        commit = "unavailable"
+
+    try:
+        dirty_output = subprocess.check_output(
+            ["git", "-C", str(project_root), "status", "--porcelain"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        dirty = bool(dirty_output)
+    except subprocess.CalledProcessError:
+        dirty = True
+
+    return {"git_revision": commit, "dirty_before": dirty}
+
+
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as file:
@@ -131,10 +155,19 @@ def main() -> int:
         *[str(size) for size in args.sizes],
     ]
 
-    git_commit = args.source_git_commit or git_value(["rev-parse", "HEAD"])
-    git_branch = args.source_git_branch or git_value(["branch", "--show-current"])
-    git_status = git_value(["status", "--porcelain"])
-    git_dirty = (None if git_status == "unavailable" else bool(git_status)) if args.source_git_dirty is None else (args.source_git_dirty == "true")
+    # Usar capture_git_info se --source-git-commit não for passado
+    if args.source_git_commit is not None:
+        git_commit = args.source_git_commit
+        git_branch = args.source_git_branch or git_value(["branch", "--show-current"])
+        git_status = git_value(["status", "--porcelain"])
+        git_dirty = (None if git_status == "unavailable" else bool(git_status)) if args.source_git_dirty is None else (args.source_git_dirty == "true")
+    else:
+        git_info = capture_git_info(args.project_root)
+        git_commit = git_info["git_revision"]
+        git_branch = git_value(["branch", "--show-current"])
+        git_status = git_value(["status", "--porcelain"])
+        git_dirty = bool(git_status)
+
     manifest = {
         "campaign_id": campaign_id,
         "timestamp_utc": now.isoformat(),
@@ -252,13 +285,14 @@ def main() -> int:
             else "REVIEW_REQUIRED"
         ),
     }
-    manifest["files"] = {}
-    for path in sorted(campaign_dir.iterdir()):
-        if path.is_file() and path.name not in {"manifest.json", "checksums.sha256"}:
-            manifest["files"][path.name] = {
-                "bytes": path.stat().st_size,
-                "sha256": sha256(path),
-            }
+    manifest["files"] = {
+        path.name: {
+            "bytes": path.stat().st_size,
+            "sha256": sha256(path),
+        }
+        for path in sorted(campaign_dir.iterdir())
+        if path.is_file() and path.name not in {"manifest.json", "checksums.sha256"}
+    }
 
     (campaign_dir / "manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",

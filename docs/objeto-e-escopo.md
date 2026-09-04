@@ -44,3 +44,20 @@ causalidade isolada a uma delas.
 
 Uma especificação de fabricante não substitui uma medição da configuração
 efetivamente observada.
+
+---
+
+## Plano de uso de máquinas físicas do laboratório (PCIe x4/x8/x16, outros fabricantes)
+
+Conforme orientação do Prof. Lucas (feedback verbal, 2026-09-04):
+
+- O laboratório dispõe de múltiplas máquinas com configurações variadas de PCIe (x4, x8, x16) e GPUs de diferentes fabricantes.
+- A abordagem correta é **reservar máquinas físicas** para medição direta, **não simular** essas configurações.
+- Procedimento:
+  1. Identificar no inventário do laboratório quais máquinas têm PCIe x4/x8/x16 e GPUs de outros fabricantes.
+  2. Reservar cada máquina via sistema de alocação do laboratório.
+  3. Executar o benchmark `gpu_transfer_benchmark.cu` em cada máquina.
+  4. Coletar manifest, CSV e checksums como campanha válida.
+  5. Liberar a máquina após o experimento.
+
+Isso será incorporado como extensão natural do benchmark atual, mantendo o mesmo protocolo de campanha.

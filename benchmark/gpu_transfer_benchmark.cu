@@ -126,7 +126,7 @@ static Measurement measure_copy(
     const auto stop = std::chrono::steady_clock::now();
 
     if (status != cudaSuccess) {
-        std::cerr << "CUDA copy error: " << cudaGetErrorString(status) << '\n';
+        std::cerr << "CUDA copy Error: " << cudaGetErrorString(status) << '\n';
         std::exit(1);
     }
 
@@ -226,13 +226,32 @@ int main(int argc, char** argv) {
                 d_buffer, h_src, bytes, cudaMemcpyHostToDevice));
             CUDA_CHECK(cudaDeviceSynchronize());
 
+            // Lambda para verificação pós-H2D (fora da janela cronometrada).
+            auto verify_h2d_post = [&]() -> int {
+                std::memset(h_dst, 0x00, bytes);
+                CUDA_CHECK(cudaMemcpy(
+                    h_dst, d_buffer, bytes, cudaMemcpyDeviceToHost));
+                const bool h2d_integrity_ok =
+                    (std::memcmp(h_src, h_dst, bytes) == 0);
+                if (!h2d_integrity_ok) {
+                    std::cerr << "verification=FAIL bytes=" << bytes
+                              << " stage=H2D_post_check\n";
+                    return 4;
+                }
+                return 0;
+            };
+
             if (h2d_first) {
+                // Ímpar: H2D primeiro
                 CUDA_CHECK(cudaDeviceSynchronize());
                 const Measurement h2d = measure_copy(
                     d_buffer, h_src, bytes, cudaMemcpyHostToDevice);
                 print_row(property, pci_bus_id, bytes, "H2D",
                           repetition, 1, h2d,
                           "NOT_DIRECTLY_CHECKED");
+
+                // Verifica H2D após medição, fora da janela
+                if (verify_h2d_post() != 0) return 4;
 
                 CUDA_CHECK(cudaDeviceSynchronize());
                 std::memset(h_dst, 0x00, bytes);
@@ -248,6 +267,7 @@ int main(int argc, char** argv) {
                     return 4;
                 }
             } else {
+                // Par: D2H primeiro
                 CUDA_CHECK(cudaDeviceSynchronize());
                 std::memset(h_dst, 0x00, bytes);
                 const Measurement d2h = measure_copy(
@@ -268,6 +288,9 @@ int main(int argc, char** argv) {
                 print_row(property, pci_bus_id, bytes, "H2D",
                           repetition, 2, h2d,
                           "NOT_DIRECTLY_CHECKED");
+
+                // Verifica H2D após medição, fora da janela
+                if (verify_h2d_post() != 0) return 4;
             }
 
             CUDA_CHECK(cudaFree(d_buffer));

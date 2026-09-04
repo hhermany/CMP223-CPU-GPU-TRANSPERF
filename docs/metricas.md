@@ -79,3 +79,9 @@ As transferências D2H reproduzem no host um padrão conhecido e são verificada
 byte a byte após o término da cópia. As linhas H2D usam
 `NOT_DIRECTLY_CHECKED`, pois não é realizada uma transferência adicional
 exclusivamente para verificar cada observação H2D.
+
+---
+
+## Nota metodológica: assimetria H2D/D2H
+
+No branch de repetições pares (D2H-first), a transferência H2D é medida mas não verificada imediatamente; sua integridade é validada via leitura de verificação pós-H2D fora da janela cronometrada (a partir da correção de 2026-09-04). Apenas repetições ímpares (H2D-first) validam H2D indiretamente de forma imediata via D2H subsequente. Isso cria uma assimetria metodológica conhecida, documentada para transparência experimental.

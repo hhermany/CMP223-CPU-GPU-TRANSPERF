@@ -33,3 +33,7 @@ campaigns/*.tar.gz
 *.pem
 *.key
 .env
+
+# Local audit reports
+audit_report.md
+*.bak
