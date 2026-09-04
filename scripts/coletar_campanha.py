@@ -70,6 +70,8 @@ def parse_csv(path: Path) -> dict:
         rows = list(csv.DictReader(file))
     by_direction: dict[str, int] = {}
     statuses: dict[str, int] = {}
+    gpu_names = sorted({row.get("gpu_name", "") for row in rows if row.get("gpu_name")})
+    pci_bus_ids = sorted({row.get("pci_bus_id", "") for row in rows if row.get("pci_bus_id")})
     for row in rows:
         direction = row.get("direction", "unknown")
         status = row.get("operation_status", "unknown")
@@ -80,6 +82,9 @@ def parse_csv(path: Path) -> dict:
         "rows": len(rows),
         "rows_by_direction": by_direction,
         "operation_status": statuses,
+        "gpu_names": gpu_names,
+        "pci_bus_ids": pci_bus_ids,
+        "single_gpu_identity": len(gpu_names) == 1 and len(pci_bus_ids) == 1,
         "header": list(rows[0].keys()) if rows else [],
     }
 
@@ -97,10 +102,12 @@ def main() -> int:
     parser.add_argument("--benchmark-source", type=Path, default=None)
     parser.add_argument("--project-root", type=Path, default=Path.cwd())
     parser.add_argument("--label", default=None)
-    parser.add_argument("--repetitions", type=int, default=30)
-    parser.add_argument("--warmup", type=int, default=5)
-    parser.add_argument("--seed", type=int, default=22301)
-    parser.add_argument("--device", type=int, default=0)
+    parser.add_argument("--repetitions", type=int, required=True)
+    parser.add_argument("--warmup", type=int, required=True)
+    parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--source-git-commit", default=None)
+    parser.add_argument("--source-git-branch", default=None)
+    parser.add_argument("--source-git-dirty", choices=["true", "false"], default=None)
     parser.add_argument("--sizes", nargs="+", type=int, required=True)
     args = parser.parse_args()
 
@@ -124,7 +131,10 @@ def main() -> int:
         *[str(size) for size in args.sizes],
     ]
 
-    git_commit = git_value(["rev-parse", "HEAD"])
+    git_commit = args.source_git_commit or git_value(["rev-parse", "HEAD"])
+    git_branch = args.source_git_branch or git_value(["branch", "--show-current"])
+    git_status = git_value(["status", "--porcelain"])
+    git_dirty = (None if git_status == "unavailable" else bool(git_status)) if args.source_git_dirty is None else (args.source_git_dirty == "true")
     manifest = {
         "campaign_id": campaign_id,
         "timestamp_utc": now.isoformat(),
@@ -144,12 +154,15 @@ def main() -> int:
             "allocation": "cudaMallocHost",
             "timed_operation": "blocking cudaMemcpy only",
             "timer": "std::chrono::steady_clock",
+            "size_order": "randomized once per campaign by seed; repetitions for each size remain contiguous",
             "direction_order": "alternating by repetition",
+            "primary_direction": "H2D",
+            "complementary_direction": "D2H",
         },
         "git": {
             "commit": git_commit,
-            "branch": git_value(["branch", "--show-current"]),
-            "dirty_before": bool(git_value(["status", "--porcelain"])),
+            "branch": git_branch,
+            "dirty_before": git_dirty,
         },
         "platform_visible": {
             "os": platform.platform(),
@@ -179,11 +192,11 @@ def main() -> int:
         raise RuntimeError("benchmark falhou; consulte benchmark.stderr")
 
     if args.benchmark_source and args.benchmark_source.exists():
-        shutil.copy2(args.benchmark_source, campaign_dir / args.benchmark_source.name)
+        shutil.copy2(args.benchmark_source, campaign_dir / "benchmark_source.cu")
 
     optional = [
-        (["nvidia-smi", "--query-gpu=name,uuid,driver_version,pstate,temperature.gpu,clocks.current.graphics,power.draw,power.limit", "--format=csv,noheader", "-i", str(args.device)], "gpu_identity.txt"),
-        (["nvidia-smi", "--query-gpu=name,pci.bus_id,pcie.link.gen.current,pcie.link.gen.max,pcie.link.width.current,pcie.link.width.max", "--format=csv,noheader", "-i", str(args.device)], "pcie_query.txt"),
+        (["nvidia-smi", "--query-gpu=name,uuid,pci.bus_id,driver_version,pstate,temperature.gpu,clocks.current.graphics,power.draw,power.limit", "--format=csv,noheader"], "gpu_identity.txt"),
+        (["nvidia-smi", "--query-gpu=name,uuid,pci.bus_id,pcie.link.gen.current,pcie.link.gen.max,pcie.link.width.current,pcie.link.width.max", "--format=csv,noheader"], "pcie_query.txt"),
         (["nvidia-smi", "topo", "-m"], "gpu_topology.txt"),
         (["nvidia-smi", "--version"], "nvidia_smi_version.txt"),
         (["lspci", "-nn"], "pci_devices.txt"),
@@ -206,6 +219,17 @@ def main() -> int:
     (campaign_dir / "git_revision.txt").write_text(
         git_commit + "\n", encoding="utf-8"
     )
+
+    slurm_environment = {
+        key: value for key, value in sorted(os.environ.items())
+        if key.startswith("SLURM_")
+    }
+    if slurm_environment:
+        slurm_environment["CUDA_VISIBLE_DEVICES"] = os.environ.get("CUDA_VISIBLE_DEVICES", "unavailable")
+        (campaign_dir / "slurm_environment.txt").write_text(
+            "".join(f"{key}={value}\n" for key, value in slurm_environment.items()),
+            encoding="utf-8",
+        )
 
     manifest["csv_summary"] = parse_csv(campaign_dir / "transfer.csv")
     manifest["files"] = {}

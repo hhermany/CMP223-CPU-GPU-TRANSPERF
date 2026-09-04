@@ -2,14 +2,20 @@
 
 ## Questão principal
 
-Como o tamanho dos dados, a direção da transferência e a configuração da GPU/PCIe influenciam o tempo e o throughput efetivo das transferências entre RAM e GPURAM?
+Como o tamanho dos dados e a configuração observada da plataforma GPU/PCIe se relacionam com o tempo e o throughput efetivo observado na transferência da RAM para a memória da GPU (H2D), utilizando memória host pinned?
 
-## Objetivo
+## Objetivo principal
 
-Medir o custo das transferências H2D e D2H em diferentes tamanhos de buffer e comparar configurações de GPU e PCIe somente quando elas estiverem efetivamente disponíveis para medição.
+Medir o custo das transferências H2D para diferentes tamanhos de buffer e caracterizar os resultados nas plataformas efetivamente disponíveis para medição.
+
+## Objetivo complementar
+
+Coletar transferências D2H nas mesmas campanhas para caracterização complementar do caminho inverso.
 
 ## Hipótese de trabalho
 
-Para buffers pequenos, o custo fixo da operação deverá representar uma parcela maior do tempo, resultando em menor throughput efetivo. Com o aumento do tamanho do buffer, espera-se aproximação a um regime de throughput sustentado.
+O throughput efetivo H2D varia com o tamanho do buffer transferido.
 
-Essa hipótese será confrontada com as observações. O trabalho não assume que H2D e D2H terão o mesmo desempenho nem que uma GPU será universalmente superior.
+A forma e a magnitude dessa relação não serão assumidas previamente: serão determinadas pelas observações experimentais.
+
+Comparações entre plataformas somente serão interpretadas de acordo com as características efetivamente observadas em cada campanha, sem atribuir automaticamente diferenças a fabricante, GPU ou largura PCIe de forma isolada.

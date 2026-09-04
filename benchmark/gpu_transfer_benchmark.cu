@@ -1,13 +1,15 @@
-// CMP223 — Microbenchmark de transferência RAM <-> memória da GPU.
+// CMP223 — Microbenchmark de transferência RAM -> memória da GPU.
 //
-// Escopo: somente transferências H2D/D2H. Nenhum kernel é executado.
+// Objeto principal: transferência H2D (RAM -> memória da GPU).
+// D2H é coletada como caracterização complementar.
+// Nenhum kernel é executado.
 // A campanha utiliza exclusivamente memória host pinned/page-locked.
 //
 // Uso:
-//   ./gpu_transfer_benchmark_v4_pinned REPETITIONS WARMUP SEED BYTES [BYTES ...]
+//   ./gpu_transfer_benchmark REPETITIONS WARMUP SEED BYTES [BYTES ...]
 //
-// Exemplo:
-//   ./gpu_transfer_benchmark_v4_pinned 30 5 22301 \
+// Exemplo de execução piloto:
+//   ./gpu_transfer_benchmark 30 5 22301 \
 //       1024 4096 16384 65536 262144 1048576 4194304 \
 //       16777216 67108864 268435456
 //
@@ -38,9 +40,9 @@
     } while (false)
 
 struct Options {
-    int repetitions = 30;
-    int warmup = 5;
-    std::uint64_t seed = 22301;
+    int repetitions = 0;
+    int warmup = 0;
+    std::uint64_t seed = 0;
     std::vector<std::size_t> sizes;
 };
 

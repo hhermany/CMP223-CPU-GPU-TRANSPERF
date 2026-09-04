@@ -5,14 +5,14 @@ Uso básico:
   python3 executar_campanha_pcad.py submit \
     --partition NOME_DA_PARTICAO \
     --label pcad-nvidia \
-    --repetitions 3 --warmup 1 \
+    --repetitions 3 --warmup 1 --seed 22301 \
     --sizes 4096 1048576 16777216
 
-Depois de validar a campanha pequena, use os parâmetros formais:
+Exemplo de uma campanha piloto maior:
   python3 executar_campanha_pcad.py submit \
     --partition NOME_DA_PARTICAO \
     --label pcad-nvidia \
-    --repetitions 30 --warmup 5 \
+    --repetitions 30 --warmup 5 --seed 22301 \
     --sizes 1024 4096 16384 65536 262144 1048576 4194304 \
             16777216 67108864 268435456
 
@@ -45,15 +45,16 @@ def require_file(path: Path, executable: bool = False) -> None:
 
 def submit(args: argparse.Namespace) -> int:
     root = Path(args.project_root).resolve()
-    benchmark = root / args.benchmark
     source = root / args.benchmark_source
     collector = root / args.collector
 
-    require_file(benchmark, executable=True)
     require_file(source)
     require_file(collector)
-    if shutil.which("sbatch") is None:
-        raise SystemExit("sbatch não encontrado; execute este comando em um ambiente com Slurm")
+
+    git_commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+    git_branch = subprocess.check_output(["git", "-C", str(root), "branch", "--show-current"], text=True).strip() or "detached"
+    git_status = subprocess.check_output(["git", "-C", str(root), "status", "--porcelain"], text=True).strip()
+    git_dirty = "true" if git_status else "false"
 
     jobs_dir = root / "jobs"
     logs_dir = root / "slurm-logs"
@@ -89,10 +90,8 @@ WORK_ROOT="${{SCRATCH:-/tmp}}/cmp223-transfer-${{SLURM_JOB_ID}}"
 WORK_PROJECT="$WORK_ROOT/project"
 
 mkdir -p "$WORK_PROJECT"
-cp "$PROJECT_ROOT/{args.benchmark}" "$WORK_PROJECT/gpu_transfer_benchmark"
 cp "$PROJECT_ROOT/{args.benchmark_source}" "$WORK_PROJECT/gpu_transfer_benchmark.cu"
 cp "$PROJECT_ROOT/{args.collector}" "$WORK_PROJECT/coletar_campanha.py"
-chmod +x "$WORK_PROJECT/gpu_transfer_benchmark"
 
 cd "$WORK_PROJECT"
 
@@ -119,7 +118,9 @@ python3 coletar_campanha.py \\
   --repetitions {args.repetitions} \\
   --warmup {args.warmup} \\
   --seed {args.seed} \\
-  --device 0 \\
+  --source-git-commit {q(git_commit)} \\
+  --source-git-branch {q(git_branch)} \\
+  --source-git-dirty {git_dirty} \\
   --sizes {size_arguments}
 
 mkdir -p "$PROJECT_ROOT/campaigns"
@@ -137,6 +138,9 @@ find "$PROJECT_ROOT/campaigns" -maxdepth 1 -type f -name "pcad-*-job${{SLURM_JOB
     if args.dry_run:
         print("dry_run=true; job não submetido")
         return 0
+
+    if shutil.which("sbatch") is None:
+        raise SystemExit("sbatch não encontrado; execute este comando em um ambiente com Slurm")
 
     result = subprocess.run(
         ["sbatch", str(job_file)], text=True, capture_output=True, check=False
@@ -163,12 +167,11 @@ def main() -> int:
     submit_parser = subparsers.add_parser("submit")
     submit_parser.add_argument("--partition", required=True)
     submit_parser.add_argument("--label", required=True)
-    submit_parser.add_argument("--benchmark", default="gpu_transfer_benchmark")
-    submit_parser.add_argument("--benchmark-source", default="gpu_transfer_benchmark.cu")
-    submit_parser.add_argument("--collector", default="coletar_campanha.py")
+    submit_parser.add_argument("--benchmark-source", default="benchmark/gpu_transfer_benchmark.cu")
+    submit_parser.add_argument("--collector", default="scripts/coletar_campanha.py")
     submit_parser.add_argument("--repetitions", type=int, required=True)
     submit_parser.add_argument("--warmup", type=int, required=True)
-    submit_parser.add_argument("--seed", type=int, default=22301)
+    submit_parser.add_argument("--seed", type=int, required=True)
     submit_parser.add_argument("--sizes", nargs="+", type=int, required=True)
     submit_parser.add_argument("--time", default="00:20:00")
     submit_parser.add_argument("--nodelist")

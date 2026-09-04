@@ -29,10 +29,18 @@ references/     referências consultadas
 
 ## Execução local
 
+Compilação:
+
 ```bash
 nvcc -O3 -std=c++17 benchmark/gpu_transfer_benchmark.cu \
   -o benchmark/gpu_transfer_benchmark
+```
 
+### Exemplo de campanha piloto
+
+Os parâmetros abaixo correspondem a uma execução piloto e não constituem automaticamente o desenho da campanha formal.
+
+```bash
 python3 scripts/coletar_campanha.py \
   --project-root "$PWD" \
   --benchmark ./benchmark/gpu_transfer_benchmark \
@@ -44,9 +52,11 @@ python3 scripts/coletar_campanha.py \
   --sizes 1024 4096 16384 65536 262144 1048576 4194304 16777216 67108864 268435456
 ```
 
+Tamanhos, repetições, aquecimentos e seed da campanha formal deverão ser definidos e justificados antes da coleta utilizada para as conclusões finais.
+
 ## PCAD
 
-A execução no PCAD será feita por Slurm. O job deve compilar e executar no nó alocado, usando `$SCRATCH` para arquivos temporários e copiando os artefatos da campanha para `$HOME` ao final.
+A execução no PCAD será feita por Slurm. O job deve compilar e executar no nó alocado, usando `$SCRATCH` para arquivos temporários e copiando os artefatos da campanha para `campaigns/` no diretório do projeto ao final.
 
 O usuário não precisa de acesso root para executar o benchmark. Informações não visíveis dentro da VM devem ser registradas como limitações, nunca inferidas.
 
