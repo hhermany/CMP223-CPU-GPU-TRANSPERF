@@ -93,6 +93,12 @@ mkdir -p "$WORK_PROJECT"
 cp "$PROJECT_ROOT/{args.benchmark_source}" "$WORK_PROJECT/gpu_transfer_benchmark.cu"
 cp "$PROJECT_ROOT/{args.collector}" "$WORK_PROJECT/coletar_campanha.py"
 
+for provenance_file in flake.nix flake.lock; do
+  if [ -f "$PROJECT_ROOT/$provenance_file" ]; then
+    cp "$PROJECT_ROOT/$provenance_file" "$WORK_PROJECT/$provenance_file"
+  fi
+done
+
 cd "$WORK_PROJECT"
 
 echo "===== SLURM CONTEXT ====="
@@ -118,9 +124,9 @@ python3 coletar_campanha.py \\
   --repetitions {args.repetitions} \\
   --warmup {args.warmup} \\
   --seed {args.seed} \\
-  --source-git-commit {q(git_commit)} \\
-  --source-git-branch {q(git_branch)} \\
-  --source-git-dirty {git_dirty} \\
+  --source-git-commit "{git_commit}" \\
+  --source-git-branch "{git_branch}" \\
+  --source-git-dirty "{git_dirty}" \\
   --sizes {size_arguments}
 
 mkdir -p "$PROJECT_ROOT/campaigns"

@@ -61,3 +61,26 @@ efetivamente observada é preservada nos arquivos de cada campanha.
 Esta caracterização descreve a VM Sisyphus no momento da validação. Ela não
 prova a topologia PCIe física completa do host, o posicionamento físico de
 vCPUs ou a ausência de interferência de outras máquinas virtuais.
+
+## Resultado do smoke test pós-correção
+
+Em 2026-09-04, o benchmark com randomização de tamanhos por repetição foi
+compilado e executado com sucesso fora da shell Nix, usando o CUDA fornecido
+pelo host.
+
+Configuração do smoke test:
+
+```text
+repetitions=1
+warmup=0
+seed=22301
+sizes=1024,4096 bytes
+direções=H2D,D2H
+```
+
+O teste produziu um cabeçalho e quatro observações, com `operation_status=OK`,
+integridade D2H igual a `PASS` e `benchmark_status=PASS`.
+
+Esse smoke test valida a compilação e a execução da nova ordem de tamanhos.
+Ele não é uma campanha experimental: não deve ser usado para estimar throughput,
+variabilidade ou conclusões.

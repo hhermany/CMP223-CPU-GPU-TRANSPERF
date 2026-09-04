@@ -1,82 +1,81 @@
 # Métricas e parâmetros
 
-## Métricas principais
+## Métricas de resposta
 
-### Tempo H2D
-
-`T_H2D` é o tempo observado pelo host para a chamada bloqueante de transferência:
-
-    RAM -> memória da GPU
-
-### Throughput efetivo H2D
-
-Para uma transferência de `B` bytes observada em `T_H2D` segundos:
+Para cada observação de transferência de `B` bytes em `T` segundos:
 
 \[
-BW_{H2D} = \frac{B}{T_{H2D}}
+BW = \frac{B}{T}
 \]
 
-O resultado é reportado em GB/s, usando:
+O throughput é reportado em GB/s, usando `1 GB = 10^9 bytes`.
 
-    1 GB = 10^9 bytes
+Para ambas as direções, o benchmark registra:
 
-A métrica representa o throughput efetivo observado da operação host-device usando memória host pinned.
+- `elapsed_ms`: tempo de parede da chamada bloqueante `cudaMemcpy`;
+- `GBps`: throughput efetivo observado pela aplicação host;
+- `operation_status`: status da operação CUDA;
+- `integrity_status`: verificação de integridade disponível para a observação.
 
-Ela não representa o throughput puro ou isolado do enlace PCIe.
+As métricas representam o comportamento efetivo observado da operação
+host-device com memória host pinned. Elas não representam o throughput puro ou
+isolado do enlace PCIe.
 
-## Métricas complementares
+## Direção da transferência
 
-- `T_D2H`: tempo observado da cópia device -> host.
-- `BW_D2H`: throughput efetivo observado da transferência D2H.
+As direções medidas são:
 
-D2H é utilizado como caracterização complementar.
+```text
+H2D: RAM -> memória da GPU
+D2H: memória da GPU -> RAM
+```
 
-## Variável experimental principal
+H2D pode receber destaque na análise por ser a direção mencionada explicitamente
+no tema aprovado. D2H permanece uma direção medida comparável sob o mesmo
+protocolo.
 
-- tamanho do buffer `B`.
+## Fatores e características
 
-## Características da plataforma
+### Fatores controlados no protocolo
+
+- tamanho do buffer `B`;
+- direção da transferência: H2D ou D2H;
+- ordem das direções na repetição;
+- número de repetições;
+- número de aquecimentos;
+- seed e ordem de execução.
+
+### Características observadas da plataforma
 
 Devem ser registradas quando observáveis:
 
-- GPU;
-- fabricante;
-- driver;
-- runtime/toolkit;
-- CPU;
-- memória;
+- GPU e fabricante;
+- PCI Bus ID;
+- driver e runtime/toolkit;
+- CPU e memória;
 - virtualização;
 - geração PCIe observada;
 - largura PCIe observada;
-- topologia/NUMA visível.
+- topologia/NUMA visível;
+- contexto Slurm, quando aplicável.
 
-Essas características descrevem a plataforma da campanha.
+Essas características descrevem a configuração da campanha. Elas não serão
+tratadas automaticamente como fatores causais independentes quando variarem
+simultaneamente.
 
-Elas não serão tratadas automaticamente como fatores causais independentes quando variarem simultaneamente.
+## Condições fixadas
 
-## Condição fixada nesta campanha
-
-- memória host pinned/page-locked, alocada com `cudaMallocHost`.
-
-## Parâmetros de coleta
-
-- repetições;
-- aquecimentos;
-- seed;
-- ordem dos níveis de tamanho;
-- ordem das direções;
-- versão do código;
-- ambiente de execução.
+- memória host pinned/page-locked, alocada com `cudaMallocHost`;
+- chamada bloqueante `cudaMemcpy`;
+- nenhuma execução de kernel na janela medida;
+- timer `std::chrono::steady_clock`;
+- inicialização, aquecimento e verificação fora da janela cronometrada.
 
 ## Integridade
 
 A operação CUDA deve retornar sucesso.
 
-As transferências D2H reproduzem no host um padrão conhecido e são verificadas byte a byte.
-
-O benchmark registra separadamente:
-
-- `operation_status`;
-- `integrity_status`.
-
-As linhas H2D são identificadas como `NOT_DIRECTLY_CHECKED`, pois não é realizada uma transferência adicional exclusivamente para verificar cada observação H2D.
+As transferências D2H reproduzem no host um padrão conhecido e são verificadas
+byte a byte após o término da cópia. As linhas H2D usam
+`NOT_DIRECTLY_CHECKED`, pois não é realizada uma transferência adicional
+exclusivamente para verificar cada observação H2D.

@@ -2,68 +2,108 @@
 
 ## Propósito
 
-Este diretório descreve como obter um ambiente consistente para desenvolver,
-validar e analisar o projeto CMP223 de transferência entre RAM e GPURAM.
+Este diretório descreve como reproduzir o ambiente de ferramentas, o código e as
+campanhas do projeto CMP223 de transferência entre RAM e GPURAM.
 
-A definição Nix fixa as ferramentas de usuário usadas pelo projeto, incluindo
-Python, Git e utilitários de shell. O benchmark CUDA é mantido como código-fonte
-e compilado no ambiente que efetivamente fornece a GPU e o toolkit CUDA.
+A reprodução é dividida em duas camadas:
 
-## Entrada no ambiente
+1. **Ferramentas de usuário:** Nix fixa Python, Git e utilitários usados para
+   documentação, validação, hashes, compactação e análise.
+2. **Execução CUDA:** o benchmark é compilado e executado no ambiente que
+   fornece efetivamente `nvcc`, o driver NVIDIA e a GPU — a VM Sisyphus ou um
+   nó alocado pelo Slurm no PCAD.
+
+## Shell Nix para ferramentas de usuário
 
 Na raiz do repositório:
 
 ```bash
-nix develop
+nix \
+  --extra-experimental-features 'nix-command flakes' \
+  develop
 ```
 
-Para sair:
+A shell Nix fornece ferramentas de usuário definidas em `flake.nix`. A revisão
+exata do conjunto de pacotes é registrada em `flake.lock`.
+
+## Compilação e execução CUDA
+
+Na VM Sisyphus, a execução CUDA deve ocorrer fora da shell Nix atual:
 
 ```bash
-exit
+nvcc -O3 -std=c++17 \
+  benchmark/gpu_transfer_benchmark.cu \
+  -o benchmark/gpu_transfer_benchmark
+
+python3 scripts/coletar_campanha.py \
+  --project-root "$PWD" \
+  --benchmark ./benchmark/gpu_transfer_benchmark \
+  --benchmark-source ./benchmark/gpu_transfer_benchmark.cu \
+  --label piloto-local \
+  --repetitions 30 \
+  --warmup 5 \
+  --seed 22301 \
+  --sizes 1024 4096 16384 65536 262144 1048576 4194304 16777216 67108864 268435456
 ```
 
-## Verificação
+O binário compilado é um produto local e é ignorado pelo Git. O código-fonte,
+o comando, o commit, a configuração Nix e os metadados do ambiente são
+preservados na campanha.
 
-Dentro da shell:
+## Verificação do ambiente
+
+Antes de compilar ou medir:
 
 ```bash
-python3 --version
-git --version
+command -v nvcc
 nvcc --version
-nvidia-smi
+command -v nvidia-smi
+nvidia-smi --query-gpu=name,uuid,driver_version --format=csv,noheader
 ```
 
-`nvcc` e `nvidia-smi` dependem do ambiente que fornece CUDA e o driver NVIDIA.
-Eles não são fornecidos por este flake. A versão observada deve ser registrada
-em cada campanha pelo coletor.
+As versões observadas de CUDA, driver e GPU devem ser registradas pela campanha.
+
+## Resultado da validação Nix/CUDA
+
+Em 2026-09-04, a shell Nix forneceu corretamente Python, Git, `jq`, GNU
+coreutils e GNU tar. Porém, compilar/executar CUDA dentro de `nix develop`
+falhou nesta VM com incompatibilidade entre a `glibc` fornecida por Nix e as
+bibliotecas CUDA do Ubuntu.
+
+Por esse motivo, nesta plataforma a shell Nix é usada para ferramentas de
+usuário e análise, enquanto `nvcc` e o benchmark usam o ambiente CUDA do host.
+Essa separação é registrada explicitamente, em vez de assumir uma compatibilidade
+não demonstrada.
 
 ## Reprodução de uma campanha
 
 1. Obter o commit Git indicado em `git_revision.txt`.
-2. Entrar na shell Nix com `nix develop`.
-3. Compilar o benchmark com o `nvcc` disponível no host ou no nó Slurm.
-4. Executar `scripts/coletar_campanha.py` com os mesmos parâmetros registrados
-   em `command.txt`.
-5. Comparar o ambiente observado, o CSV, o manifesto e os checksums.
+2. Consultar a cópia de `flake.nix`, `flake.lock` e `nix_version.txt` incluída
+   na campanha, quando disponíveis.
+3. Usar Nix para as ferramentas de usuário necessárias.
+4. Disponibilizar um ambiente CUDA compatível no host ou nó Slurm.
+5. Compilar o código-fonte preservado em `benchmark_source.cu`.
+6. Executar o comando equivalente aos parâmetros registrados em `command.txt`.
+7. Comparar o ambiente observado, CSV, manifesto e checksums.
 
-Uma reprodução exata de throughput depende de GPU, driver, enlace PCIe,
-alocação de CPU/NUMA, carga do sistema e política do escalonador. Esses fatores
-não devem ser ocultados: eles são registrados no manifesto de cada campanha.
+Throughput não deve ser esperado como idêntico entre GPU, driver, enlace PCIe,
+CPU/NUMA, carga do sistema ou política de escalonamento diferentes. Esses
+fatores são parte da caracterização da campanha.
 
 ## PCAD
 
-Antes de executar no PCAD, verificar:
+Antes de executar no PCAD, verificar dentro do nó alocado:
 
 ```bash
 command -v nix
 nix --version
-nix flake show
+nix --extra-experimental-features 'nix-command flakes' flake show
 command -v nvcc
 nvcc --version
 nvidia-smi
 ```
 
-Se Nix e flakes forem permitidos, execute `nix develop` a partir do commit
-do experimento. Caso o PCAD use um mecanismo institucional para CUDA, registre
-o módulo, perfil ou ambiente utilizado no manifesto e no log do job Slurm.
+Se Nix e flakes forem permitidos, use-os para as ferramentas de usuário.
+O CUDA deve ser provido pelo mecanismo autorizado no PCAD — por exemplo,
+módulos de ambiente, Nix institucional ou outro ambiente fornecido pelo cluster.
+O job Slurm deve registrar esse contexto, a GPU alocada e `CUDA_VISIBLE_DEVICES`.

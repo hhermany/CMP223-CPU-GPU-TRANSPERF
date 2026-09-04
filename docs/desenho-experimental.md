@@ -1,16 +1,23 @@
 # Desenho experimental
 
-## Objeto principal
+## Objeto e operações
 
-A variável de interesse principal é o desempenho da transferência H2D:
+O objeto de estudo é a transferência entre RAM e GPURAM.
 
-    RAM -> memória da GPU
+As operações medidas são:
 
-D2H é coletada como caracterização complementar.
+```text
+H2D: RAM -> memória da GPU
+D2H: memória da GPU -> RAM
+```
+
+A análise poderá destacar H2D por ser a direção explicitamente mencionada no
+tema aprovado. D2H será medida como operação comparável sob o mesmo protocolo.
 
 ## Campanha piloto
 
-A campanha piloto inicial utiliza uma NVIDIA GeForce RTX 3060 e memória host pinned/page-locked.
+A campanha piloto inicial utiliza uma NVIDIA GeForce RTX 3060 e memória host
+pinned/page-locked.
 
 Os parâmetros atualmente utilizados servem para validar:
 
@@ -23,45 +30,59 @@ Eles não constituem automaticamente o desenho definitivo da campanha formal.
 
 ## Tamanhos do piloto
 
-    1024
-    4096
-    16384
-    65536
-    262144
-    1048576
-    4194304
-    16777216
-    67108864
-    268435456
+```text
+1024
+4096
+16384
+65536
+262144
+1048576
+4194304
+16777216
+67108864
+268435456
+```
 
-A seleção definitiva dos níveis de tamanho para a campanha formal deverá ser justificada antes da coleta final.
+A grade candidata segue progressão geométrica de fator 4, cobrindo de 1 KiB a
+256 MiB. Ela investiga várias ordens de grandeza: tamanhos pequenos, nos quais
+overheads podem dominar o tempo observado, e tamanhos maiores, nos quais o
+throughput pode se aproximar de um regime sustentado.
+
+Essa grade é uma escolha de projeto para amostrar a curva de desempenho; não
+deve ser interpretada como prova de limiares universais. A seleção definitiva
+dos níveis da campanha formal será justificada antes da coleta final.
 
 ## Repetições e aquecimento
 
-O número de repetições e de aquecimentos da campanha formal será definido antes da coleta utilizada para as conclusões finais.
+O número de repetições e de aquecimentos da campanha formal será definido antes
+da coleta utilizada para as conclusões finais.
 
-Valores utilizados em testes e pilotos devem ser identificados explicitamente como tais.
+Valores usados em testes e pilotos devem ser identificados explicitamente como
+tais. A escolha considerará a variabilidade observada, o custo operacional e a
+necessidade de resumir distribuições por tamanho e direção sem afirmar
+suficiência estatística sem evidência.
 
-## Ordem dos tamanhos
+## Ordem de execução
 
 A seed é registrada.
 
-O benchmark randomiza uma vez, no início da campanha, a ordem dos níveis de tamanho fornecidos.
+Na campanha piloto, a ordem dos níveis de tamanho foi randomizada uma vez e
+todas as repetições de cada tamanho foram executadas antes do próximo nível.
+Essa limitação deve ser considerada ao interpretar o piloto.
 
-Depois de selecionado um tamanho, todas as suas repetições são executadas antes de o benchmark prosseguir para o próximo tamanho.
+Na campanha formal, cada repetição percorrerá os níveis de tamanho em uma ordem
+determinística randomizada a partir da seed. Assim, observações de cada tamanho
+ficarão distribuídas ao longo da campanha.
 
-Portanto, a randomização é da ordem dos níveis de tamanho da campanha, e não da ordem individual de todas as observações.
+Para cada tamanho, a direção executada primeiro alternará entre repetições:
 
-## Ordem das direções
+```text
+repetição ímpar: H2D -> D2H
+repetição par:   D2H -> H2D
+```
 
-Para cada tamanho, a direção executada primeiro alterna entre repetições:
-
-    repetição ímpar: H2D -> D2H
-    repetição par:   D2H -> H2D
-
-H2D permanece o objeto principal.
-
-A alternância reduz a associação sistemática entre direção e posição dentro da repetição.
+A alternância reduz a associação sistemática entre direção e posição dentro da
+repetição.
 
 ## Comparações entre plataformas
 
@@ -81,6 +102,9 @@ Devem ser registradas, quando observáveis:
 - largura PCIe observada;
 - contexto do escalonador.
 
-Fabricante, GPU e largura PCIe não serão tratados como fatores causais independentes quando outras características da plataforma também variarem.
+Fabricante, GPU e largura PCIe não serão tratados como fatores causais
+independentes quando outras características da plataforma também variarem.
 
-Diferenças entre campanhas serão interpretadas como diferenças entre configurações observadas, salvo quando houver desenho experimental que isole explicitamente um fator.
+Diferenças entre campanhas serão interpretadas como diferenças entre
+configurações observadas, salvo quando houver desenho experimental que isole
+explicitamente um fator.

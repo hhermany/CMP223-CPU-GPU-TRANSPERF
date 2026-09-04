@@ -1,7 +1,6 @@
-// CMP223 — Microbenchmark de transferência RAM -> memória da GPU.
+// CMP223 — Microbenchmark de transferência entre RAM e memória da GPU.
 //
-// Objeto principal: transferência H2D (RAM -> memória da GPU).
-// D2H é coletada como caracterização complementar.
+// Operações medidas: H2D (RAM -> GPU) e D2H (GPU -> RAM).
 // Nenhum kernel é executado.
 // A campanha utiliza exclusivamente memória host pinned/page-locked.
 //
@@ -175,7 +174,6 @@ int main(int argc, char** argv) {
     CUDA_CHECK(cudaFree(nullptr));
 
     std::mt19937_64 engine(options.seed);
-    std::shuffle(options.sizes.begin(), options.sizes.end(), engine);
 
     std::cerr << "benchmark=cmp223_gpu_transfer\n"
               << "gpu_name=" << property.name << '\n'
@@ -188,43 +186,45 @@ int main(int argc, char** argv) {
               << "seed=" << options.seed << '\n'
               << "timer=std::chrono::steady_clock\n"
               << "timed_operation=blocking cudaMemcpy only\n"
-              << "size_order=randomized_by_seed\n"
+              << "size_order=randomized_for_each_repetition_by_seed\n"
               << "pcie_metadata=collect_with_external_preflight\n";
 
     std::cout << "gpu_name,pci_bus_id,host_memory,bytes,direction,"
               << "repetition,order_in_repetition,elapsed_ms,GBps,"
               << "operation_status,integrity_status\n";
 
-    for (const std::size_t bytes : options.sizes) {
-        void* h_src = nullptr;
-        void* h_dst = nullptr;
-        void* d_buffer = nullptr;
+    for (int repetition = 1;
+         repetition <= options.repetitions;
+         ++repetition) {
+        std::vector<std::size_t> ordered_sizes = options.sizes;
+        std::shuffle(ordered_sizes.begin(), ordered_sizes.end(), engine);
+        const bool h2d_first = (repetition % 2) == 1;
 
-        CUDA_CHECK(cudaMallocHost(&h_src, bytes));
-        CUDA_CHECK(cudaMallocHost(&h_dst, bytes));
-        CUDA_CHECK(cudaMalloc(&d_buffer, bytes));
+        for (const std::size_t bytes : ordered_sizes) {
+            void* h_src = nullptr;
+            void* h_dst = nullptr;
+            void* d_buffer = nullptr;
 
-        std::memset(h_src, 0xA5, bytes);
-        std::memset(h_dst, 0x00, bytes);
+            CUDA_CHECK(cudaMallocHost(&h_src, bytes));
+            CUDA_CHECK(cudaMallocHost(&h_dst, bytes));
+            CUDA_CHECK(cudaMalloc(&d_buffer, bytes));
 
-        // Aquecimento: não entra no CSV.
-        for (int i = 0; i < options.warmup; ++i) {
+            std::memset(h_src, 0xA5, bytes);
+            std::memset(h_dst, 0x00, bytes);
+
+            // Aquecimento: não entra no CSV.
+            for (int i = 0; i < options.warmup; ++i) {
+                CUDA_CHECK(cudaMemcpy(
+                    d_buffer, h_src, bytes, cudaMemcpyHostToDevice));
+                CUDA_CHECK(cudaMemcpy(
+                    h_dst, d_buffer, bytes, cudaMemcpyDeviceToHost));
+            }
+            CUDA_CHECK(cudaDeviceSynchronize());
+
+            // Garante conteúdo conhecido para uma eventual primeira medição D2H.
             CUDA_CHECK(cudaMemcpy(
                 d_buffer, h_src, bytes, cudaMemcpyHostToDevice));
-            CUDA_CHECK(cudaMemcpy(
-                h_dst, d_buffer, bytes, cudaMemcpyDeviceToHost));
-        }
-        CUDA_CHECK(cudaDeviceSynchronize());
-
-        // Garante conteúdo conhecido para uma eventual primeira medição D2H.
-        CUDA_CHECK(cudaMemcpy(
-            d_buffer, h_src, bytes, cudaMemcpyHostToDevice));
-        CUDA_CHECK(cudaDeviceSynchronize());
-
-        for (int repetition = 1;
-             repetition <= options.repetitions;
-             ++repetition) {
-            const bool h2d_first = (repetition % 2) == 1;
+            CUDA_CHECK(cudaDeviceSynchronize());
 
             if (h2d_first) {
                 CUDA_CHECK(cudaDeviceSynchronize());
@@ -269,11 +269,11 @@ int main(int argc, char** argv) {
                           repetition, 2, h2d,
                           "NOT_DIRECTLY_CHECKED");
             }
-        }
 
-        CUDA_CHECK(cudaFree(d_buffer));
-        CUDA_CHECK(cudaFreeHost(h_src));
-        CUDA_CHECK(cudaFreeHost(h_dst));
+            CUDA_CHECK(cudaFree(d_buffer));
+            CUDA_CHECK(cudaFreeHost(h_src));
+            CUDA_CHECK(cudaFreeHost(h_dst));
+        }
     }
 
     std::cerr << "benchmark_status=PASS\n";

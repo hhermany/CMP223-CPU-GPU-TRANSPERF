@@ -154,10 +154,9 @@ def main() -> int:
             "allocation": "cudaMallocHost",
             "timed_operation": "blocking cudaMemcpy only",
             "timer": "std::chrono::steady_clock",
-            "size_order": "randomized once per campaign by seed; repetitions for each size remain contiguous",
+            "size_order": "a fresh copy of the size list is shuffled for each repetition using one deterministic generator seeded by the recorded seed",
             "direction_order": "alternating by repetition",
-            "primary_direction": "H2D",
-            "complementary_direction": "D2H",
+            "directions_measured": ["H2D", "D2H"],
         },
         "git": {
             "commit": git_commit,
@@ -194,7 +193,18 @@ def main() -> int:
     if args.benchmark_source and args.benchmark_source.exists():
         shutil.copy2(args.benchmark_source, campaign_dir / "benchmark_source.cu")
 
+    for provenance_name in ("flake.nix", "flake.lock"):
+        provenance_path = args.project_root / provenance_name
+        if provenance_path.is_file():
+            shutil.copy2(provenance_path, campaign_dir / provenance_name)
+
+    (campaign_dir / "cuda_visible_devices.txt").write_text(
+        os.environ.get("CUDA_VISIBLE_DEVICES", "unavailable") + "\n",
+        encoding="utf-8",
+    )
+
     optional = [
+        (["nix", "--version"], "nix_version.txt"),
         (["nvidia-smi", "--query-gpu=name,uuid,pci.bus_id,driver_version,pstate,temperature.gpu,clocks.current.graphics,power.draw,power.limit", "--format=csv,noheader"], "gpu_identity.txt"),
         (["nvidia-smi", "--query-gpu=name,uuid,pci.bus_id,pcie.link.gen.current,pcie.link.gen.max,pcie.link.width.current,pcie.link.width.max", "--format=csv,noheader"], "pcie_query.txt"),
         (["nvidia-smi", "topo", "-m"], "gpu_topology.txt"),
@@ -232,6 +242,16 @@ def main() -> int:
         )
 
     manifest["csv_summary"] = parse_csv(campaign_dir / "transfer.csv")
+    manifest["gpu_identity_validation"] = {
+        "single_gpu_identity": manifest["csv_summary"].get("single_gpu_identity"),
+        "gpu_names": manifest["csv_summary"].get("gpu_names", []),
+        "pci_bus_ids": manifest["csv_summary"].get("pci_bus_ids", []),
+        "result": (
+            "PASS"
+            if manifest["csv_summary"].get("single_gpu_identity") is True
+            else "REVIEW_REQUIRED"
+        ),
+    }
     manifest["files"] = {}
     for path in sorted(campaign_dir.iterdir()):
         if path.is_file() and path.name not in {"manifest.json", "checksums.sha256"}:
