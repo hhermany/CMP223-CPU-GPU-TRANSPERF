@@ -92,18 +92,28 @@ fatores são parte da caracterização da campanha.
 
 ## PCAD
 
-Antes de executar no PCAD, verificar dentro do nó alocado:
+A caracterização realizada em 2026-09-05 no nó `poti4` confirmou que o GNU
+Guix institucional está disponível no nó de computação, enquanto Nix não está
+disponível nessa plataforma. A campanha PCAD deve usar Guix para as ferramentas
+de usuário, com os arquivos versionados:
+
+- `reproducibility/guix-manifest.scm`
+- `reproducibility/guix-channels-pcad-2026-09-05.scm`
+
+A shell de ferramentas deve ser aberta no nó alocado pelo Slurm com:
 
 ```bash
-command -v nix
-nix --version
-nix --extra-experimental-features 'nix-command flakes' flake show
-command -v nvcc
-nvcc --version
-nvidia-smi
+guix shell -m reproducibility/guix-manifest.scm
 ```
 
-Se Nix e flakes forem permitidos, use-os para as ferramentas de usuário.
-O CUDA deve ser provido pelo mecanismo autorizado no PCAD — por exemplo,
-módulos de ambiente, Nix institucional ou outro ambiente fornecido pelo cluster.
-O job Slurm deve registrar esse contexto, a GPU alocada e `CUDA_VISIBLE_DEVICES`.
+O CUDA é uma dependência externa fornecida pelo PCAD. No smoke test validado,
+o toolkit usado foi CUDA 12.4.131, em `/usr/local/cuda-12.4`; o compilador deve
+ser chamado explicitamente como `/usr/local/cuda-12.4/bin/nvcc`. O job Slurm
+deve registrar `guix --version`, `guix describe -f channels`, `nvcc --version`,
+`nvidia-smi`, `CUDA_VISIBLE_DEVICES`, o contexto `SLURM_*` e a GPU observada.
+
+Guix, compilação CUDA, preflight, coleta e empacotamento devem ocorrer somente
+no nó obtido via Slurm. O frontend PCAD é usado apenas para operações leves de
+Git e administração do Slurm. Consulte
+`reproducibility/pcad-poti4-smoke-test-2026-09-05.md` para a evidência da
+integração Guix–CUDA validada.
