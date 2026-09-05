@@ -1,0 +1,5 @@
+gpu_name,pci_bus_id,host_memory,bytes,direction,repetition,order_in_repetition,elapsed_ms,GBps,operation_status,integrity_status
+"NVIDIA GeForce RTX 4070","0000:01:00.0",pinned,1024,H2D,1,1,0.003805,0.269120,OK,NOT_DIRECTLY_CHECKED
+"NVIDIA GeForce RTX 4070","0000:01:00.0",pinned,1024,D2H,1,2,0.003559,0.287721,OK,PASS
+"NVIDIA GeForce RTX 4070","0000:01:00.0",pinned,4096,H2D,1,1,0.004081,1.003676,OK,NOT_DIRECTLY_CHECKED
+"NVIDIA GeForce RTX 4070","0000:01:00.0",pinned,4096,D2H,1,2,0.003479,1.177350,OK,PASS

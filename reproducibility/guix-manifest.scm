@@ -1,0 +1,14 @@
+(specifications->manifest
+  '(
+    "bash"
+    "coreutils"
+    "findutils"
+    "gawk"
+    "git"
+    "grep"
+    "sed"
+    "tar"
+    "gzip"
+    "jq"
+    "python"
+    "which"))

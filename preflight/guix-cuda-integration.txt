@@ -1,0 +1,17 @@
+timestamp=2026-09-05T00:21:00-03:00
+test=guix_shell_host_cuda_toolkit_visibility
+guix_version=guix (GNU Guix) a729c88f6702478ab2405bc719cb74b14d13f387
+guix_commit=a729c88f6702478ab2405bc719cb74b14d13f387
+guix_channels=preflight/guix-channels-observed.scm
+manifest=reproducibility/guix-manifest.scm
+cuda_home=/usr/local/cuda-12.4
+cuda_nvcc=/usr/local/cuda-12.4/bin/nvcc
+cuda_toolkit_version=12.4.131
+cuda_runtime_header=present
+cuda_runtime_library=present
+gpu_name=NVIDIA GeForce RTX 4070
+gpu_uuid=GPU-09b828d8-05af-677d-63f3-e3ddd87d55a6
+nvidia_driver=590.44.01
+result=PASS_host_cuda_toolkit_visible_from_guix_shell_by_absolute_path
+limitation=nvcc_is_not_automatically_available_in_Guix_shell_PATH
+next_validation=compile_and_smoke_test_with_host_CUDA_invoked_from_Guix_shell
