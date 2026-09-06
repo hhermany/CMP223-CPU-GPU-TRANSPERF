@@ -52,6 +52,7 @@ chmod +x gpu_transfer_benchmark
 echo "===== NVIDIA-SMI ====="
 nvidia-smi || true
 echo "===== COLETA ====="
+set +e
 python3 coletar_campanha.py \
   --project-root "$WORK_PROJECT" \
   --benchmark ./gpu_transfer_benchmark \
@@ -61,8 +62,23 @@ python3 coletar_campanha.py \
   --warmup 5 \
   --seed 22301 \
   --sizes 1024 4096 16384 65536 262144 1048576 4194304 16777216 67108864 268435456
+COLETA_STATUS=$?
+set -e
+
+LATEST_CAMPAIGN_DIR="$(ls -dt "$WORK_PROJECT"/campaigns/*/ 2>/dev/null | head -n1 || true)"
+if [ -n "$LATEST_CAMPAIGN_DIR" ] && [ -f "${LATEST_CAMPAIGN_DIR}benchmark.stderr" ]; then
+  echo "===== BENCHMARK STDERR (${LATEST_CAMPAIGN_DIR}benchmark.stderr) ====="
+  cat "${LATEST_CAMPAIGN_DIR}benchmark.stderr"
+fi
+
 echo "===== COPIA RESULTADOS ====="
 mkdir -p "$PROJECT_ROOT/campaigns"
 cp -a "$WORK_PROJECT/campaigns/." "$PROJECT_ROOT/campaigns/" || true
+
+if [ "$COLETA_STATUS" -ne 0 ]; then
+  echo "ERROR: coleta falhou (ver benchmark.stderr acima); resultados parciais copiados para campaigns/" >&2
+  exit 26
+fi
+
 echo "===== RESULTADOS ====="
 find "$PROJECT_ROOT/campaigns" -maxdepth 1 -type f -name "pcad-*-job${SLURM_JOB_ID}*.tar.gz" -printf '%p\n' || true
