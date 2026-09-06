@@ -226,10 +226,15 @@ def main() -> int:
     if args.benchmark_source and args.benchmark_source.exists():
         shutil.copy2(args.benchmark_source, campaign_dir / "benchmark_source.cu")
 
-    for provenance_name in ("flake.nix", "flake.lock"):
+    for provenance_name in (
+        "flake.nix",
+        "flake.lock",
+        "reproducibility/guix-manifest.scm",
+        "reproducibility/guix-channels-pcad-2026-09-05.scm",
+    ):
         provenance_path = args.project_root / provenance_name
         if provenance_path.is_file():
-            shutil.copy2(provenance_path, campaign_dir / provenance_name)
+            shutil.copy2(provenance_path, campaign_dir / Path(provenance_name).name)
 
     (campaign_dir / "cuda_visible_devices.txt").write_text(
         os.environ.get("CUDA_VISIBLE_DEVICES", "unavailable") + "\n",
@@ -238,6 +243,9 @@ def main() -> int:
 
     optional = [
         (["nix", "--version"], "nix_version.txt"),
+        (["guix", "--version"], "guix_version.txt"),
+        (["guix", "describe"], "guix_describe.txt"),
+        (["guix", "describe", "-f", "channels"], "guix_channels_observed.scm"),
         (["nvidia-smi", "--query-gpu=name,uuid,pci.bus_id,driver_version,pstate,temperature.gpu,clocks.current.graphics,power.draw,power.limit", "--format=csv,noheader"], "gpu_identity.txt"),
         (["nvidia-smi", "--query-gpu=name,uuid,pci.bus_id,pcie.link.gen.current,pcie.link.gen.max,pcie.link.width.current,pcie.link.width.max", "--format=csv,noheader"], "pcie_query.txt"),
         (["nvidia-smi", "topo", "-m"], "gpu_topology.txt"),
@@ -273,6 +281,11 @@ def main() -> int:
             "".join(f"{key}={value}\n" for key, value in slurm_environment.items()),
             encoding="utf-8",
         )
+
+    manifest["cuda_environment"] = {
+        "cuda_home": os.environ.get("CUDA_HOME", "unavailable"),
+        "ld_library_path_present": bool(os.environ.get("LD_LIBRARY_PATH")),
+    }
 
     manifest["csv_summary"] = parse_csv(campaign_dir / "transfer.csv")
     manifest["gpu_identity_validation"] = {

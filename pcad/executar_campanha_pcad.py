@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """Submete, opcionalmente acompanha e coleta uma campanha CMP223 no PCAD/Slurm.
 
-Uso básico:
+Uso basico:
   python3 executar_campanha_pcad.py submit \
     --partition NOME_DA_PARTICAO \
     --label pcad-nvidia \
     --repetitions 3 --warmup 1 --seed 22301 \
     --sizes 4096 1048576 16777216
 
-Exemplo de uma campanha piloto maior:
-  python3 executar_campanha_pcad.py submit \
-    --partition NOME_DA_PARTICAO \
-    --label pcad-nvidia \
-    --repetitions 30 --warmup 5 --seed 22301 \
-    --sizes 1024 4096 16384 65536 262144 1048576 4194304 \
-            16777216 67108864 268435456
-
 O script cria um arquivo .slurm em jobs/ e o submete via sbatch.
 O job executa o benchmark em $SCRATCH, chama coletar_campanha.py e copia os
-artefatos gerados de volta para campaigns/ no diretório do projeto.
+artefatos gerados de volta para campaigns/ no diretorio do projeto.
+
+Requisitos de integracao Guix-CUDA-Slurm:
+  - Guix, compilacao CUDA, preflight, coleta e empacotamento ocorrem no no Slurm.
+  - O job copia reproducibility/guix-manifest.scm e
+    reproducibility/guix-channels-pcad-2026-09-05.scm para o diretorio de trabalho.
+  - O job registra guix --version, guix describe -f channels, nvcc --version,
+    nvidia-smi, CUDA_HOME e o contexto SLURM_*.
+  - O job executa scripts/gpu_transfer_preflight_nvidia.sh antes da coleta.
+  - Logs e artefatos sao preservados mesmo em falha.
 """
 
 from __future__ import annotations
@@ -40,16 +41,22 @@ def require_file(path: Path, executable: bool = False) -> None:
     if not path.exists():
         raise SystemExit(f"arquivo ausente: {path}")
     if executable and not os.access(path, os.X_OK):
-        raise SystemExit(f"arquivo não executável: {path}\nExecute: chmod +x {path}")
+        raise SystemExit(f"arquivo nao executavel: {path}\nExecute: chmod +x {path}")
 
 
 def submit(args: argparse.Namespace) -> int:
     root = Path(args.project_root).resolve()
     source = root / args.benchmark_source
     collector = root / args.collector
+    guix_manifest = root / "reproducibility" / "guix-manifest.scm"
+    guix_channels = root / "reproducibility" / "guix-channels-pcad-2026-09-05.scm"
+    preflight_script = root / "scripts" / "gpu_transfer_preflight_nvidia.sh"
 
     require_file(source)
     require_file(collector)
+    require_file(guix_manifest)
+    require_file(guix_channels)
+    require_file(preflight_script, executable=True)
 
     git_commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
     git_branch = subprocess.check_output(["git", "-C", str(root), "branch", "--show-current"], text=True).strip() or "detached"
@@ -93,11 +100,13 @@ mkdir -p "$WORK_PROJECT"
 cp "$PROJECT_ROOT/{args.benchmark_source}" "$WORK_PROJECT/gpu_transfer_benchmark.cu"
 cp "$PROJECT_ROOT/{args.collector}" "$WORK_PROJECT/coletar_campanha.py"
 
-for provenance_file in flake.nix flake.lock; do
-  if [ -f "$PROJECT_ROOT/$provenance_file" ]; then
-    cp "$PROJECT_ROOT/$provenance_file" "$WORK_PROJECT/$provenance_file"
-  fi
-done
+# Proveniencia Guix
+cp "$PROJECT_ROOT/reproducibility/guix-manifest.scm" "$WORK_PROJECT/guix-manifest.scm"
+cp "$PROJECT_ROOT/reproducibility/guix-channels-pcad-2026-09-05.scm" "$WORK_PROJECT/guix-channels.scm"
+
+# Preflight
+cp "$PROJECT_ROOT/scripts/gpu_transfer_preflight_nvidia.sh" "$WORK_PROJECT/preflight.sh"
+chmod +x "$WORK_PROJECT/preflight.sh"
 
 cd "$WORK_PROJECT"
 
@@ -108,14 +117,50 @@ echo "HOSTNAME=$(hostname)"
 echo "PWD=$PWD"
 echo "SCRATCH=${{SCRATCH:-unavailable}}"
 
+echo "===== GUIX VERSION ====="
+if command -v guix >/dev/null 2>&1; then
+  guix --version || true
+  echo "===== GUIX DESCRIBE ====="
+  guix describe -f channels || true
+else
+  echo "guix nao encontrado no PATH do job" >&2
+fi
+
+echo "===== PREFLIGHT ====="
+if ! ./preflight.sh; then
+  echo "PREFLIGHT FAILED" >&2
+  mkdir -p "$PROJECT_ROOT/campaigns"
+  find "$WORK_PROJECT" -maxdepth 1 -type f \\( -name "*.txt" -o -name "*.scm" -o -name "*.json" -o -name "*.tar.gz" \\) -exec cp -t "$PROJECT_ROOT/campaigns/" {{}} + 2>/dev/null || true
+  exit 30
+fi
+
+echo "===== CUDA ENVIRONMENT ====="
+export CUDA_HOME=/usr/local/cuda-12.4
+echo "CUDA_HOME=$CUDA_HOME"
+echo "LD_LIBRARY_PATH=${{LD_LIBRARY_PATH:-unavailable}}"
+
 if ! command -v nvcc >/dev/null 2>&1; then
-  echo "ERROR: nvcc não encontrado no ambiente do job" >&2
-  echo "Verifique os módulos ou o ambiente Guix/Nix disponibilizado pelo PCAD." >&2
+  echo "nvcc nao encontrado no PATH; tentando CUDA_HOME explicito" >&2
+  export PATH="$CUDA_HOME/bin:$PATH"
+fi
+
+if ! command -v nvcc >/dev/null 2>&1; then
+  echo "ERROR: nvcc ainda nao encontrado" >&2
+  mkdir -p "$PROJECT_ROOT/campaigns"
+  find "$WORK_PROJECT" -maxdepth 1 -type f \\( -name "*.txt" -o -name "*.scm" -o -name "*.json" -o -name "*.tar.gz" \\) -exec cp -t "$PROJECT_ROOT/campaigns/" {{}} + 2>/dev/null || true
   exit 20
 fi
 
+echo "===== NVCC VERSION ====="
+nvcc --version
+
+echo "===== NVIDIA-SMI ====="
+nvidia-smi || true
+
+echo "===== COMPILACAO CUDA ====="
 nvcc -O3 -std=c++17 gpu_transfer_benchmark.cu -o gpu_transfer_benchmark
 
+echo "===== COLETA ====="
 python3 coletar_campanha.py \\
   --project-root "$WORK_PROJECT" \\
   --benchmark ./gpu_transfer_benchmark \\
@@ -129,8 +174,9 @@ python3 coletar_campanha.py \\
   --source-git-dirty "{git_dirty}" \\
   --sizes {size_arguments}
 
+echo "===== COPIA RESULTADOS ====="
 mkdir -p "$PROJECT_ROOT/campaigns"
-cp -a "$WORK_PROJECT/campaigns/." "$PROJECT_ROOT/campaigns/"
+cp -a "$WORK_PROJECT/campaigns/." "$PROJECT_ROOT/campaigns/" || true
 
 echo "===== RESULTADOS ====="
 find "$PROJECT_ROOT/campaigns" -maxdepth 1 -type f -name "pcad-*-job${{SLURM_JOB_ID}}*.tar.gz" -printf '%p\\n' || true
@@ -138,15 +184,15 @@ find "$PROJECT_ROOT/campaigns" -maxdepth 1 -type f -name "pcad-*-job${{SLURM_JOB
 
     job_file.write_text(script, encoding="utf-8")
     print(f"job_script={job_file}")
-    print("----- conteúdo -----")
+    print("----- conteudo -----")
     print(script)
 
     if args.dry_run:
-        print("dry_run=true; job não submetido")
+        print("dry_run=true; job nao submetido")
         return 0
 
     if shutil.which("sbatch") is None:
-        raise SystemExit("sbatch não encontrado; execute este comando em um ambiente com Slurm")
+        raise SystemExit("sbatch nao encontrado; execute este comando em um ambiente com Slurm")
 
     result = subprocess.run(
         ["sbatch", str(job_file)], text=True, capture_output=True, check=False
@@ -160,7 +206,7 @@ find "$PROJECT_ROOT/campaigns" -maxdepth 1 -type f -name "pcad-*-job${{SLURM_JOB
 
 def status(args: argparse.Namespace) -> int:
     if shutil.which("squeue") is None:
-        raise SystemExit("squeue não encontrado")
+        raise SystemExit("squeue nao encontrado")
     command = ["squeue", "-u", os.environ.get("USER", "")]
     return subprocess.run(command).returncode
 
