@@ -158,7 +158,7 @@ echo "===== NVIDIA-SMI ====="
 nvidia-smi || true
 
 echo "===== COMPILACAO CUDA ====="
-nvcc -O3 -std=c++17 gpu_transfer_benchmark.cu -o gpu_transfer_benchmark
+nvcc -O3 -std=c++17 -allow-unsupported-compiler gpu_transfer_benchmark.cu -o gpu_transfer_benchmark
 
 echo "===== COLETA ====="
 python3 coletar_campanha.py \\
