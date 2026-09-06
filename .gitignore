@@ -37,3 +37,6 @@ campaigns/*.tar.gz
 # Local audit reports
 audit_report.md
 *.bak
+
+.work/
+*.before-*
