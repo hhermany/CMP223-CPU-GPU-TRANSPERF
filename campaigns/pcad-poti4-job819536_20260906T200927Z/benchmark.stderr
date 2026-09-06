@@ -1,0 +1,13 @@
+benchmark=cmp223_gpu_transfer
+gpu_name=NVIDIA GeForce RTX 4070
+pci_bus_id=0000:01:00.0
+compute_capability=8.9
+host_memory=pinned/page-locked
+repetitions=10
+warmup=2
+seed=22301
+timer=std::chrono::steady_clock
+timed_operation=blocking cudaMemcpy only
+size_order=randomized_for_each_repetition_by_seed
+pcie_metadata=collect_with_external_preflight
+benchmark_status=PASS
