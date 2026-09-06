@@ -36,10 +36,15 @@ if ! ./preflight.sh; then
   exit 30
 fi
 echo "===== CUDA ENVIRONMENT ====="
-export CUDA_HOME=/usr/local/cuda-12.4
-echo "CUDA_HOME=$CUDA_HOME"
+NVCC_BIN="$(command -v nvcc || true)"
+if [ -z "$NVCC_BIN" ]; then
+  echo "ERROR: nvcc nao encontrado no PATH padrao deste node" >&2
+  exit 20
+fi
+NVCC_BIN="$(readlink -f "$NVCC_BIN")"
+echo "NVCC_BIN=$NVCC_BIN"
 echo "===== COMPILACAO CUDA (GCC 11 via Guix, corrige incompatibilidade de host compiler) ====="
-if ! guix shell gcc-toolchain@11 -- "$CUDA_HOME/bin/nvcc" -O3 -std=c++17 -ccbin g++ gpu_transfer_benchmark.cu -o gpu_transfer_benchmark; then
+if ! guix shell gcc-toolchain@11 -- "$NVCC_BIN" -O3 -std=c++17 -ccbin g++ gpu_transfer_benchmark.cu -o gpu_transfer_benchmark; then
   echo "ERROR: compilacao falhou" >&2
   exit 25
 fi
