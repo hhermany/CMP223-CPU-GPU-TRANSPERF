@@ -21,4 +21,19 @@
 
 6. **Nesi, L. L., Schnorr, L. M.** *Detection, Evaluation and Mitigation of Resource Affinity and Communication Contention Problems in a Task-Based Runtime over Heterogeneous Clusters.* In Anais do XXI Simpósio em Sistemas Computacionais de Alto Desempenho (WSCAD), Sociedade Brasileira de Computação, 2020, p. 275–286.
 
-7. **Collberg, C., Proebsting, T., Warren, A. M.** *Repeatability and Benefaction in Computer Systems Research.* Technical Report, University of Arizona, 2015.
+    **Nota:** Este artigo e relevante para o presente trabalho pois discute afinidade de recursos e contencao de comunicacao em sistemas heterogeneos CPU-GPU — problemas que podem afetar medicoes de transferencia quando a topologia NUMA, afinidade de CPU e estado do enlace PCIe nao sao controlados. Nossa metodologia de preflight e coleta de metadados (Secao Controles e Limitacoes) incorpora essas recomendacoes para evitar variabilidade nao explicada nas medicoes.
+
+
+7. **Collberg, C., Proebsting, T., Warren, A. M.** *Repeatability and Benefaction in Computer Systems Research — A Study and a Modest Proposal.* Technical Report, University of Arizona, 2015.
+
+## Benchmarking e metodologia estatística
+
+8. **Hoefler, T., Belli, R.** *Scientific Benchmarking of Parallel Computing Systems: Twelve Ways to Tell the Masses when Reporting Performance Results.* In: Proceedings of SC15 (International Conference for High Performance Computing, Networking, Storage and Analysis), 2015. DOI: 10.1145/2807591.2807644. URL: https://htor.inf.ethz.ch/publications/img/hoefler-scientific-benchmarking.pdf
+
+9. **Georges, A., Buytaert, D., Eeckhout, L.** *Statistically Rigorous Java Performance Evaluation.* In: Proceedings of OOPSLA, 2007. DOI: 10.1145/1297027.1297033. URL: https://www2.ccs.neu.edu/racket/Performance/andy-georges-paper.pdf
+
+10. **Kalibera, T., Jones, R.** *Rigorous Benchmarking in Reasonable Time.* In: Proceedings of ISMM (International Symposium on Memory Management), 2013. DOI: 10.1145/2464157.2464160.
+
+11. **Bailey, D. H.** *Twelve Ways to Fool the Masses When Giving Performance Results on Parallel Computers.* Supercomputing Review, 1991. URL: https://www.davidhbailey.com/dhbpapers/twelve-ways.pdf
+
+12. **Hockney, R. W.** *The Communication Challenge for MPP: Intel Paragon and Meiko CS-2.* Parallel Computing, v. 20, n. 3, p. 389–398, 1994. DOI: 10.1016/0167-8191(94)90171-6.

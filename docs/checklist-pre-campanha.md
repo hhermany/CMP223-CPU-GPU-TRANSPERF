@@ -22,7 +22,7 @@ Antes de submeter qualquer campanha formal, verificar:
 ## Código e versionamento
 
 - [ ] Benchmark (`*.cu`) compilado e testado localmente.
-- [ ] Coletor (`coletarcampanha.py`) capturando git commit, branch e estado dirty.
+- [ ] Coletor (`coletar_campanha.py`) capturando git commit, branch e estado dirty.
 - [ ] Manifesto JSON preenchido com todos os campos obrigatórios.
 - [ ] Checksums SHA-256 gerados para todos os artefatos da campanha.
 
