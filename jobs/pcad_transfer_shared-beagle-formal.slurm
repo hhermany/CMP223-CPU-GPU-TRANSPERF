@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=cmp223-shared-beagle-formal
+#SBATCH --partition=beagle
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --gres=gpu:1
+#SBATCH --time=01:00:00
+#SBATCH --output=/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/slurm-logs/%x-%j.out
+#SBATCH --error=/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/slurm-logs/%x-%j.err
+set -euo pipefail
+PROJECT_ROOT=/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF
+WORK_ROOT="${SCRATCH:-/tmp}/cmp223-transfer-${SLURM_JOB_ID}"
+WORK_PROJECT="$WORK_ROOT/project"
+mkdir -p "$WORK_PROJECT"
+cp "$PROJECT_ROOT/benchmark/gpu_transfer_benchmark.cu" "$WORK_PROJECT/gpu_transfer_benchmark.cu"
+cp "$PROJECT_ROOT/scripts/coletar_campanha.py" "$WORK_PROJECT/coletar_campanha.py"
+cp "$PROJECT_ROOT/reproducibility/guix-manifest.scm" "$WORK_PROJECT/guix-manifest.scm"
+cp "$PROJECT_ROOT/reproducibility/guix-channels-pcad-2026-09-05.scm" "$WORK_PROJECT/guix-channels.scm"
+cp "$PROJECT_ROOT/scripts/gpu_transfer_preflight_nvidia.sh" "$WORK_PROJECT/preflight.sh"
+chmod +x "$WORK_PROJECT/preflight.sh"
+cd "$WORK_PROJECT"
+echo "===== SLURM CONTEXT ====="
+env | grep '^SLURM_' | sort || true
+echo "HOSTNAME=$(hostname)"
+echo "===== GUIX VERSION ====="
+if command -v guix >/dev/null 2>&1; then
+  guix --version || true
+else
+  echo "guix nao encontrado no PATH do job" >&2
+  exit 40
+fi
+echo "===== PREFLIGHT ====="
+if ! ./preflight.sh; then
+  echo "PREFLIGHT FAILED" >&2
+  exit 30
+fi
+echo "===== CUDA ENVIRONMENT ====="
+export CUDA_HOME=/usr/local/cuda-12.4
+echo "CUDA_HOME=$CUDA_HOME"
+echo "===== COMPILACAO CUDA (GCC 11 via Guix, corrige incompatibilidade de host compiler) ====="
+if ! guix shell gcc-toolchain@11 -- "$CUDA_HOME/bin/nvcc" -O3 -std=c++17 -ccbin g++ gpu_transfer_benchmark.cu -o gpu_transfer_benchmark; then
+  echo "ERROR: compilacao falhou" >&2
+  exit 25
+fi
+chmod +x gpu_transfer_benchmark
+echo "===== NVIDIA-SMI ====="
+nvidia-smi || true
+echo "===== COLETA ====="
+python3 coletar_campanha.py \
+  --project-root "$WORK_PROJECT" \
+  --benchmark ./gpu_transfer_benchmark \
+  --benchmark-source ./gpu_transfer_benchmark.cu \
+  --label "pcad-${SLURMD_NODENAME:-$(hostname)}-job${SLURM_JOB_ID}" \
+  --repetitions 30 \
+  --warmup 5 \
+  --seed 22301 \
+  --sizes 1024 4096 16384 65536 262144 1048576 4194304 16777216 67108864 268435456
+echo "===== COPIA RESULTADOS ====="
+mkdir -p "$PROJECT_ROOT/campaigns"
+cp -a "$WORK_PROJECT/campaigns/." "$PROJECT_ROOT/campaigns/" || true
+echo "===== RESULTADOS ====="
+find "$PROJECT_ROOT/campaigns" -maxdepth 1 -type f -name "pcad-*-job${SLURM_JOB_ID}*.tar.gz" -printf '%p\n' || true
