@@ -98,6 +98,7 @@ WORK_PROJECT="$WORK_ROOT/project"
 
 mkdir -p "$WORK_PROJECT"
 cp "$PROJECT_ROOT/{args.benchmark_source}" "$WORK_PROJECT/gpu_transfer_benchmark.cu"
+cp "$PROJECT_ROOT/benchmark/gpu_transfer_benchmark" "$WORK_PROJECT/gpu_transfer_benchmark" 2>/dev/null || echo "Binario nao encontrado, serao compilados no node"
 cp "$PROJECT_ROOT/{args.collector}" "$WORK_PROJECT/coletar_campanha.py"
 
 # Proveniencia Guix
