@@ -24,7 +24,6 @@ gpu_transfer_benchmark
 tmp/
 scratch/
 slurm-logs/
-jobs/
 
 # Campaign archives are redundant with tracked campaign directories
 campaigns/*.tar.gz
