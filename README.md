@@ -10,8 +10,8 @@ A campanha principal é um microbenchmark de transferências H2D e D2H. Nenhum k
 - D2H: device → host, memória da GPU → RAM.
 - Memória host: pinned/page-locked, alocada com `cudaMallocHost` (NVIDIA) ou `hipHostMalloc` (AMD).
 - Métrica principal: throughput efetivo em GB/s.
-- Plataformas medidas: 6 máquinas do laboratório PCAD — 5 NVIDIA (`beagle`, `poti2`, `cidia`, `tupi3`, `grace1`) e 1 AMD (`lunaris`, via ROCm/HIP; ver `analysis/resultados-comparativos.md`) — e o piloto original em RTX 3060 na VM `Sisyphus`.
-- Extensão: suporte a GPUs AMD via ROCm/HIP implementado (`benchmark/gpu_transfer_benchmark_hip.cpp`) e validado com campanha formal real em `lunaris`. Pendente: nós de classe "Tesla" (`blaise`, `hype5`, `draco1-7`) — ver `proposal/README.md`, "Próximos passos".
+- Plataformas medidas: 8 máquinas do laboratório PCAD — 5 NVIDIA "consumer" (`beagle`, `poti2`, `cidia`, `tupi3`, `grace1`), 1 AMD (`lunaris`, via ROCm/HIP) e 2 NVIDIA "Tesla" (`hype5`, Tesla K80; `draco1`, Tesla K20m; ver `analysis/resultados-comparativos.md`) — e o piloto original em RTX 3060 na VM `Sisyphus`.
+- Extensão: suporte a GPUs AMD via ROCm/HIP implementado (`benchmark/gpu_transfer_benchmark_hip.cpp`) e validado com campanha formal real em `lunaris`; classe "Tesla" com campanha formal real em `hype5` e `draco1`. Pendente: `blaise` (Tesla P100, piloto na fila do Slurm) — ver `proposal/README.md`, "Próximos passos".
 
 ## Estrutura
 
@@ -48,8 +48,9 @@ hipcc -O3 -std=c++17 benchmark/gpu_transfer_benchmark_hip.cpp \
 Aquecimentos (**5**), seed (**22301**) e os 10 tamanhos (1 KiB a 256 MiB) são fixos para todas as
 máquinas. O número de repetições **não é mais um valor único**: é decidido por máquina/arquitetura a
 partir de um piloto curto e depois verificado contra a precisão real atingida — ver `docs/metricas.md`,
-seção "Número de repetições". Valores decididos até o momento: **N=30** (5 máquinas NVIDIA já medidas),
-**N=50** (campanha formal AMD em `lunaris`, ainda pendente). Exemplo de execução local (NVIDIA, N=30;
+seção "Número de repetições". Valores decididos até o momento: **N=30** (5 máquinas NVIDIA "consumer" já
+medidas), **N=50** (campanha formal AMD em `lunaris` e Tesla em `hype5`), **N=60** (campanha formal Tesla
+em `draco1`). Exemplo de execução local (NVIDIA, N=30;
 para AMD, trocar `--benchmark`/`--benchmark-source` pelos equivalentes `_hip` e `--repetitions` para 50):
 
 ```bash

@@ -65,8 +65,9 @@ A campanha formal usa **5** aquecimentos por tamanho e direção e seed
 de um procedimento uniforme de duas etapas (piloto curto → projeção; campanha
 formal → verificação da precisão real atingida), detalhado em
 `docs/metricas.md`, seção "Número de repetições". Valores decididos até o
-momento: **N=30** para as 5 máquinas NVIDIA já medidas, **N=50** para a
-campanha formal AMD (`lunaris`).
+momento: **N=30** para as 5 máquinas NVIDIA "consumer" já medidas, **N=50**
+para a campanha formal AMD (`lunaris`) e para `hype5` (Tesla K80), **N=60**
+para `draco1` (Tesla K20m).
 
 Essa mudança (2026-09-07) corrige uma limitação da versão anterior deste
 desenho: o N=30 usado nas 5 campanhas NVIDIA foi decidido a partir da projeção
@@ -154,8 +155,15 @@ hardware real** via smoke test em `lunaris` (job 819607) e **campanha formal
 concluída** (job 819647, N=50, 1000 medições, todas `operation_status=OK`;
 19/20 condições atingem a meta de precisão de 5% — ver `docs/metricas.md` e
 `analysis/resultados-comparativos.md`). Maior eficiência de PCIe de pico
-observada entre as 6 máquinas medidas (~87%).
+observada entre as 8 máquinas medidas (~87%).
 
-Nós de classe "Tesla" (NVIDIA datacenter — `blaise`, `hype5`, `draco1-7`):
-identificados no inventário, ainda sem nenhuma campanha (piloto ou formal)
-executada — única extensão pendente no momento.
+Nós de classe "Tesla" (NVIDIA datacenter — `blaise`, `hype5`, `draco1-7`, ver
+`docs/inventario-maquinas.md`): duas máquinas com **campanha formal
+concluída** (2026-09-07) — `hype5` (Tesla K80, job 819665, N=50, 1000
+medições, todas `operation_status=OK`, 20/20 condições dentro da meta de
+precisão de 5%) e `draco1` (Tesla K20m, job 819680, N=60, 1200 medições,
+todas `operation_status=OK`, 20/20 condições dentro da meta) — ver
+`docs/metricas.md` e `analysis/resultados-comparativos.md`. A terceira,
+`blaise` (Tesla P100), está com um piloto (N=10, job 819682) pendente na fila
+do Slurm, aguardando o nó liberar de outro job em execução — única extensão
+ainda pendente no momento.

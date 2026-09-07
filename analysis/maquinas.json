@@ -40,5 +40,19 @@
     "campaign_id": "pcad-lunaris-job819647_20260907T160453Z",
     "git_commit": "4fdfed5e175a",
     "total_rows": 1000
+  },
+  "draco1": {
+    "gpu_name": "Tesla K20m",
+    "pci_bus_id": "0000:42:00.0",
+    "campaign_id": "pcad-draco1-job819680_20260907T175249Z",
+    "git_commit": "11adab41be65",
+    "total_rows": 1200
+  },
+  "hype5": {
+    "gpu_name": "Tesla K80",
+    "pci_bus_id": "0000:83:00.0",
+    "campaign_id": "pcad-hype5-job819665_20260907T174254Z",
+    "git_commit": "11adab41be65",
+    "total_rows": 1000
   }
 }

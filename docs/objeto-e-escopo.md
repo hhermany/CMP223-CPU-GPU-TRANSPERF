@@ -105,12 +105,15 @@ AMD (`lunaris`): validado em hardware real via smoke test (2026-09-07, job 81960
 preflight e piloto de N=10 com sucesso) e **campanha formal concluída** (job 819647, N=50 — decidido a
 partir do piloto real, não N=30 — justificativa completa em `docs/metricas.md`). Resultado: 1000
 medições, todas `operation_status=OK`, 19/20 condições dentro da meta de precisão de 5%, e a maior
-eficiência de PCIe de pico entre as 6 máquinas já medidas (~87%) — ver
+eficiência de PCIe de pico entre as 8 máquinas já medidas (~87%) — ver
 `analysis/resultados-comparativos.md`.
 
-Nós "Tesla" (`blaise`, `hype5`, `draco1-7`): ainda sem piloto ou campanha formal — única extensão
-pendente no momento. O código já suporta as duas famílias de acelerador — detecção automática, benchmark
-HIP e preflight ROCm — falta apenas a execução em hardware real, que depende de acesso operacional ao
-PCAD. Enquanto essas campanhas não existirem, este projeto não fará nenhuma afirmação comparativa entre
-fabricantes de classe "Tesla" — apenas entre as configurações já efetivamente medidas (5 NVIDIA consumer
-+ 1 AMD).
+Nós "Tesla" (`blaise`, `hype5`, `draco1-7`): duas máquinas com **campanha formal concluída**
+(2026-09-07) — `hype5` (Tesla K80, job 819665, N=50, 1000 medições, todas `operation_status=OK`, 20/20
+condições dentro da meta de 5%) e `draco1` (Tesla K20m, job 819680, N=60, 1200 medições, todas
+`operation_status=OK`, 20/20 condições dentro da meta) — ver `docs/metricas.md` e
+`analysis/resultados-comparativos.md`. `blaise` (Tesla P100) tem um piloto (N=10, job 819682) pendente
+na fila do Slurm, aguardando o nó liberar — única extensão ainda pendente no momento. Com `hype5` e
+`draco1` medidos, este projeto já pode fazer afirmações comparativas envolvendo a classe "Tesla" (5
+NVIDIA consumer + 1 AMD + 2 NVIDIA Tesla); a comparação ficará completa quando `blaise` também tiver
+dados reais.

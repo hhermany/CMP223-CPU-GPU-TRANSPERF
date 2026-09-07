@@ -62,13 +62,16 @@ detalhamento por nó; reconsultar antes de assumir disponibilidade atual.)
   `analysis/resultados-comparativos.md`): `beagle`, `cidia`, `tupi` (`tupi3` usado), `poti` (`poti2`
   usado), `grace` (`grace1` usado). `saude` é a mesma classe (GTX 1080 Ti) mas ainda sem campanha
   formal própria.
-- **NVIDIA, datacenter "Tesla"** (extensão pendente de execução — único fabricante/classe do inventário
-  ainda sem dados reais): `blaise` (Tesla P100, a opção mais forte tecnicamente, mas ocupada no momento
-  da consulta), `hype5` (Tesla K80, livre), `draco1-7` (Tesla K20m, a geração mais antiga do cluster —
-  partição `shared`, não uma partição dedicada).
+- **NVIDIA, datacenter "Tesla"** — duas máquinas com **campanha formal concluída** (2026-09-07):
+  `hype5` (Tesla K80, job 819665, N=50, 1000 medições, todas `operation_status=OK`, 20/20 condições
+  dentro da meta de precisão de 5%) e `draco1` (Tesla K20m, a geração mais antiga do cluster — partição
+  `shared`, job 819680, N=60, 1200 medições, todas `operation_status=OK`, 20/20 condições dentro da
+  meta) — ver `analysis/resultados-comparativos.md`. `blaise` (Tesla P100, a opção mais forte
+  tecnicamente) tem um piloto (N=10, job 819682) pendente na fila do Slurm, aguardando o nó liberar
+  (estava ocupado por um job de outro usuário) — única extensão ainda pendente no inventário.
 - **AMD/ROCm** — `lunaris` (2 GPUs): **campanha formal concluída** (job 819647, N=50, 1000 medições,
   todas `operation_status=OK`, 19/20 condições dentro da meta de precisão de 5%, maior eficiência de
-  PCIe de pico entre as 6 máquinas já medidas — ver `analysis/resultados-comparativos.md`). `sirius`
+  PCIe de pico entre as 8 máquinas já medidas — ver `analysis/resultados-comparativos.md`). `sirius`
   (1 GPU, livre, sem limite de tempo) segue como candidata caso se queira uma segunda máquina AMD.
 
 Nota sobre `lunaris`/`sirius`: a Radeon RX 7900 XT é uma GPU **consumer** (arquitetura RDNA3), não da

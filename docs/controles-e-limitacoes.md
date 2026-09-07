@@ -81,4 +81,29 @@ que deve ser usada em qualquer análise de PCIe daqui para frente; a leitura do 
 do benchmark e por isso não pode saber ainda qual placa será usada) deve ser tratada como checagem
 rápida/aproximada, não autoritativa, em nodes multi-GPU.
 
-A ausência desses dados não impede a campanha. Ela deve ser registrada no manifesto e considerada na interpretação. Os resultados caracterizam a configuração observada pelo job, não necessariamente toda a topologia física do host.
+## Limitação confirmada (2026-09-07, testes reais em `hype5` e `draco1`): preflight não captura geração/largura PCIe em drivers NVIDIA mais antigos, mesmo em node com uma única GPU
+
+Nos smoke tests e pilotos em `hype5` (Tesla K80, driver 450.248.02) e `draco1` (Tesla K20m, mesmo
+driver), o preflight (`scripts/gpu_transfer_preflight_nvidia.sh`) não conseguiu capturar geração/largura
+PCIe **de forma alguma** — nem via `nvidia-smi --query-gpu=pcie.link.*` (campos vieram `unavailable`),
+nem via o fallback de sysfs do próprio preflight (`sysfs_path=unavailable`). Isso é diferente da limitação
+já documentada para o `lunaris` (que era sobre qual GPU física é endereçada em nodes com mais de uma
+GPU): aqui o problema apareceu mesmo com uma única GPU alocada pelo Slurm.
+
+Causa provável (não totalmente confirmada, mas consistente com a evidência): nesses dois nodes,
+`nvidia-smi` reporta o `pci_bus_id` com zeros à esquerda extras (ex. `00000000:83:00.0` no `hype5`,
+`00000000:42:00.0` no `draco1`), um formato que não bate com o nome de diretório usado pelo sysfs do
+kernel Linux (`/sys/bus/pci/devices/<bus_id>`, sem os zeros extras). O próprio benchmark, por outro lado,
+sempre reportou o `pci_bus_id` corretamente formatado (`0000:83:00.0`, `0000:42:00.0`) — o mesmo padrão
+já visto no `lunaris`.
+
+**A correção já existente resolveu esse caso também**: como `scripts/coletar_campanha.py` endereça o
+sysfs pelo `pci_bus_id` que o **benchmark** reportou (não o do preflight/`nvidia-smi`), a captura
+autoritativa (`manifest["pcie_confirmed"]`) funcionou perfeitamente nos dois nodes — confirmando
+`current_link_speed`/`current_link_width` reais (Gen3 x16 no `hype5`, Gen2 x16 no `draco1`), apesar de o
+preflight não ter conseguido nada. Isso reforça que a captura via `pci_bus_id` do benchmark, adotada
+originalmente por causa da ambiguidade de índice em multi-GPU (`lunaris`), também é a solução correta
+para esse problema de formatação de bus-id em drivers mais antigos — dois problemas distintos, uma única
+correção que cobre ambos.
+
+A ausência desses dados no preflight não impede a campanha. Ela deve ser registrada no manifesto e considerada na interpretação. Os resultados caracterizam a configuração observada pelo job, não necessariamente toda a topologia física do host.

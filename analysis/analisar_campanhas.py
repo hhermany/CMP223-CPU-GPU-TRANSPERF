@@ -37,6 +37,8 @@ FORMAL_CAMPAIGNS = {
     "tupi3": "pcad-tupi3-job819589_20260907T014757Z",
     "grace1": "pcad-grace1-job819597_20260907T020311Z",
     "lunaris": "pcad-lunaris-job819647_20260907T160453Z",
+    "draco1": "pcad-draco1-job819680_20260907T175249Z",
+    "hype5": "pcad-hype5-job819665_20260907T174254Z",
 }
 
 # Meta de precisao relativa (meia-largura do IC95% / media) usada para
@@ -46,11 +48,13 @@ META_PRECISAO_PCT = 5.0
 
 # t(0.975, df) exato de tabela padrao de Student, para os graus de liberdade
 # efetivamente usados neste projeto: piloto n=10 (df=9), campanha formal
-# NVIDIA N=30 (df=29), campanha formal AMD N=50 (df=49).
+# NVIDIA N=30 (df=29), campanha formal AMD N=50 (df=49), campanha formal
+# draco1/Tesla K20m N=60 (df=59).
 T_TABLE_975 = {
     9: 2.262,
     29: 2.045,
     49: 2.010,
+    59: 2.001,
 }
 
 # Quantil normal padrao para p=0.975 (usado apenas na aproximacao abaixo).
