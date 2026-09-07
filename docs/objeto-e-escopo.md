@@ -86,12 +86,14 @@ Conforme orientação do Prof. Lucas (feedback verbal, 2026-09-04):
 
 ### Estado desta extensão (atualizado 2026-09-07)
 
-Executado e analisado: campanhas formais (n=30) nas 5 máquinas NVIDIA do
+Executado e analisado: campanhas formais (N=30) nas 5 máquinas NVIDIA do
 laboratório (`beagle`, `poti2`, `cidia`, `tupi3`, `grace1`), cobrindo GPUs de
 gerações e larguras de PCIe distintas (de Gen2 x8 a Gen4 x16) — ver
 `analysis/resultados-comparativos.md` para a comparação completa, incluindo a
 validação do throughput medido contra a banda teórica do link PCIe real de
-cada máquina.
+cada máquina e a verificação da precisão real (IC95%) atingida por máquina
+(ver `docs/metricas.md`) — o `cidia` não atinge a meta de 5% em 7 das 20
+condições medidas.
 
 Identificado (2026-09-07) via `sinfo`/`scontrol` no PCAD e documentado por completo em
 `docs/inventario-maquinas.md`: partições AMD/ROCm (`lunaris`, 2× Radeon RX 7900 XT; `sirius`, 1× Radeon
@@ -99,8 +101,14 @@ RX 7900 XT) e partições NVIDIA classe "Tesla" (`blaise`, 4× Tesla P100; `hype
 na partição `shared`, Tesla K20m — a geração mais antiga do laboratório). "AMD" e "Tesla" são alvos
 distintos: Tesla é a linha de GPU de datacenter da própria NVIDIA, não uma marca AMD.
 
-Pendente: reservar e rodar a campanha formal (n=30) nessas partições. O código já suporta as duas —
-detecção automática de acelerador, benchmark HIP e preflight ROCm — falta apenas a execução em hardware
-real, que depende de acesso operacional ao PCAD. Enquanto essas campanhas não existirem, este projeto
-não fará nenhuma afirmação comparativa entre fabricantes — apenas entre as configurações já efetivamente
-medidas.
+AMD (`lunaris`): validado em hardware real via smoke test (2026-09-07, job 819607 — compilação `hipcc`,
+preflight e piloto de N=10 com sucesso, ver `docs/controles-e-limitacoes.md`). Pendente: rodar a
+campanha formal com **N=50** (não N=30 — o piloto real mostrou CoV de pior caso muito maior que nas
+máquinas NVIDIA; justificativa completa em `docs/metricas.md`) e repetir a verificação de precisão real
+sobre esses dados.
+
+Nós "Tesla" (`blaise`, `hype5`, `draco1-7`): ainda sem piloto ou campanha formal. O código já suporta as
+duas famílias de acelerador — detecção automática, benchmark HIP e preflight ROCm — falta apenas a
+execução em hardware real, que depende de acesso operacional ao PCAD. Enquanto essas campanhas não
+existirem, este projeto não fará nenhuma afirmação comparativa entre fabricantes — apenas entre as
+configurações já efetivamente medidas.

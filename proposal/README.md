@@ -37,7 +37,7 @@ Medição experimental em sistema real por microbenchmark CUDA/HIP.
 - Direção: H2D ou D2H.
 - GPU, fabricante do acelerador (NVIDIA/AMD), driver e versão CUDA/ROCm.
 - Geração e largura PCIe expostas.
-- Número de repetições (N=30, justificado estatisticamente — ver `docs/metricas.md`).
+- Número de repetições (decidido por máquina/arquitetura via piloto + verificação de precisão real; N=30 nas 5 máquinas NVIDIA, N=50 na campanha AMD — ver `docs/metricas.md`).
 - Número de warm-ups.
 - Seed e ordem da execução.
 - Nó Slurm, quando aplicável.
@@ -64,18 +64,26 @@ Medição experimental em sistema real por microbenchmark CUDA/HIP.
 - Extensão a AMD/ROCm **implementada** (`benchmark/gpu_transfer_benchmark_hip.cpp`,
   `scripts/gpu_transfer_preflight_rocm.sh`), com detecção automática de acelerador no job Slurm — sem
   intervenção manual para escolher entre NVIDIA e AMD. Sugerida explicitamente pelo Prof. Lucas
-  ("talvez até em AMD").
-- **Ainda não executado**: nenhuma campanha em hardware AMD real, por falta de acesso a um nó AMD do PCAD
-  até o momento; nome de partição AMD/Tesla ainda não confirmado.
+  ("talvez até em AMD"). Inventário completo de partições NVIDIA/AMD/"Tesla" em `docs/inventario-maquinas.md`.
+- **AMD validado em hardware real**: smoke test em `lunaris` (job 819607) — compilação `hipcc`, preflight
+  e piloto de N=10 executados com sucesso.
+- **Correção metodológica importante**: a verificação retroativa da precisão real (IC95%, não apenas
+  projeção de piloto) nas 5 campanhas NVIDIA mostrou que a alegação anterior de "margem de ~8,2×" não se
+  sustentava para o `cidia` (7 de 20 condições abaixo da meta de 5%). O procedimento de decisão de N foi
+  corrigido para ser uniforme e verificado a posteriori em todas as máquinas — ver `docs/metricas.md`. O
+  piloto real do `lunaris` também projetou um N bem maior (N=50, não 30) que o das máquinas NVIDIA.
+- **Ainda não executado**: a campanha formal em hardware AMD real (usará N=50, ver acima); nós "Tesla"
+  (`blaise`, `hype5`, `draco1-7`) sem piloto ou campanha até o momento.
 
 ## Próximos passos
 
-1. Identificar e reservar nó(s) AMD e nó(s) de classe "Tesla" do PCAD (nome de partição via `sinfo`/inventário do laboratório).
-2. Compilar e validar `gpu_transfer_benchmark_hip.cpp` com `hipcc` em hardware AMD real (smoke test, análogo ao já feito para CUDA).
-3. Rodar piloto curto (n≈10) na(s) máquina(s) nova(s) para recalcular CoV/N antes da campanha formal.
-4. Executar campanhas formais (n=30) nas máquinas AMD/Tesla, com a mesma proveniência já usada nas NVIDIA.
-5. Estender `analysis/analisar_campanhas.py`/`analysis/resultados-comparativos.md` com os novos dados.
-6. Revisar proposta e apresentação da Etapa 1 com os resultados e a extensão multi-fabricante já implementada.
+1. ~~Identificar e reservar nó(s) AMD do PCAD~~ — feito (`lunaris`, ver `docs/inventario-maquinas.md`).
+2. ~~Compilar e validar `gpu_transfer_benchmark_hip.cpp` com `hipcc` em hardware AMD real~~ — feito (smoke test, job 819607).
+3. ~~Rodar piloto curto (n=10) no `lunaris` para recalcular CoV/N~~ — feito; N decidido: **50**.
+4. Executar a campanha formal (N=50) no `lunaris`, com a mesma proveniência já usada nas NVIDIA (comando em `pcad/README.md`).
+5. Identificar e reservar nó(s) de classe "Tesla" do PCAD e repetir o ciclo piloto → decisão de N → campanha formal.
+6. Estender `analysis/analisar_campanhas.py`/`analysis/resultados-comparativos.md` com os novos dados, incluindo a verificação de precisão real (IC95%) de cada nova campanha.
+7. Revisar proposta e apresentação da Etapa 1 com os resultados e a extensão multi-fabricante já implementada.
 
 ## Limitações conhecidas
 
@@ -105,3 +113,55 @@ inferidas.
 
 ### 4. Campanha de validação versionada
 - `campaigns/pos-correcao_20260904T041827Z/` commitada com protocolo corrigido.
+
+---
+
+## Correções metodológicas (07 de setembro de 2026)
+
+### 1. Inventário de hardware e identificação automática de GPU
+- **Problema:** não havia documentação versionada de quais partições do PCAD são AMD/ROCm vs. NVIDIA
+  classe "Tesla" (são coisas diferentes — Tesla é uma linha de datacenter da própria NVIDIA).
+- **Correção:** `docs/inventario-maquinas.md` criado a partir de `sinfo`/`scontrol` reais; job Slurm
+  passou a logar `GPU_MODEL=` explicitamente, cruzável com o inventário.
+
+### 2. Proveniência ROCm ausente em `scripts/coletar_campanha.py`
+- **Problema:** o coletor só registrava proveniência de GPU/PCIe via `nvidia-smi`/`nvcc`; uma campanha
+  AMD real teria zero proveniência de hardware no manifesto.
+- **Correção:** adicionados os comandos equivalentes ROCm (`rocm-smi`, `amd-smi`, `hipcc --version`) e o
+  campo `manifest["rocm_environment"]`.
+
+### 3. Bug de case-sensitivity na identificação de GPU AMD
+- **Problema:** encontrado em smoke test real no `lunaris` — o grep de `rocm-smi --showproductname`
+  usava `Card series:` (minúsculo) mas a saída real é `Card Series:`, resultando em `GPU_MODEL=unknown`.
+- **Correção:** grep case-insensitive (`-Eio`) em `jobs/pcad_transfer_formal.slurm`,
+  `pcad/executar_campanha_pcad.py` e `scripts/gpu_transfer_preflight_rocm.sh`.
+
+### 4. Limitação de ASPM sem privilégio root
+- **Problema:** tentativa de capturar estado de ASPM (`lspci -vv`, campo `LnkCtl`) para investigar a
+  anomalia do `cidia`.
+- **Resultado:** confirmado em teste real que `lspci -vv` sem root não expõe esses campos neste cluster.
+  Documentado honestamente como limitação em `docs/controles-e-limitacoes.md`, em vez de deixado como
+  correção aparente mas não funcional.
+
+### 5. Índice de GPU ambíguo em nós multi-GPU
+- **Problema:** confirmado em teste real no `lunaris` (2 GPUs físicas) — `rocm-smi`/`nvidia-smi` sem
+  índice explícito podem identificar uma placa física diferente da que o benchmark de fato usa; o
+  preflight capturou `0000:03:00.0` enquanto o benchmark reportou `0000:43:00.0`. Afeta potencialmente
+  qualquer node multi-GPU já medido (`cidia`, `beagle`), gerando uma nova hipótese para a anomalia do
+  `cidia`.
+- **Correção:** `scripts/coletar_campanha.py` passou a ler geração/largura PCIe via sysfs, endereçada
+  pelo `pci_bus_id` real reportado pelo próprio benchmark (`manifest["pcie_confirmed"]`), eliminando a
+  ambiguidade de índice para campanhas futuras.
+
+### 6. Alegação de precisão estatística não se sustentava para todas as máquinas
+- **Problema:** a alegação de "margem de ~8,2× sobre o mínimo estatístico" para N=30 era calculada a
+  partir de um único piloto (`poti4`) e presumida válida para qualquer máquina. Ao calcular a precisão
+  real (IC95%) **a partir dos dados já coletados** das 5 campanhas formais (não apenas da projeção do
+  piloto), constatou-se que o `cidia` não atinge a meta de 5% em 7 das 20 condições medidas (pior caso
+  18,09%), e o `grace1` tem uma condição limítrofe (5,46%).
+- **Correção:** metodologia reformulada para duas etapas uniformes, aplicadas a qualquer máquina — (1)
+  projeção de N a partir de piloto curto, (2) verificação da precisão real atingida a partir dos dados da
+  campanha formal, sempre reportada explicitamente por `(máquina, bytes, direção)` em vez de uma margem
+  única presumida. Implementado em `analysis/analisar_campanhas.py`; detalhado em `docs/metricas.md`.
+  Também motivou a decisão de N=50 (em vez de 30) para a campanha formal AMD, cujo piloto real mostrou
+  CoV de pior caso (14,26%) bem acima do observado nas máquinas NVIDIA.

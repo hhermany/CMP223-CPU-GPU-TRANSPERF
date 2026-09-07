@@ -1,11 +1,36 @@
 # Resultados comparativos: campanhas formais nas 5 máquinas do laboratório PCAD
 
 ## Metodologia
-- n=30 repetições, warmup=5, seed=22301, por máquina — justificado em `docs/metricas.md` a partir do cálculo real de CoV/n no piloto (margem de ~8,2x sobre o mínimo estatístico, fórmula de Hoefler & Belli).
+- N=30 repetições, warmup=5, seed=22301, por máquina — N decidido por um procedimento uniforme de duas etapas (projeção a partir de piloto curto + verificação da precisão real atingida a partir dos dados da própria campanha formal), detalhado em `docs/metricas.md`. **A precisão real atingida não é a mesma para todas as máquinas** — ver seção "Precisão real atingida (IC95%)" abaixo; em particular, o `cidia` não atinge a meta de 5% em 7 das 20 condições.
 - Cada máquina corresponde a um job Slurm formal isolado (`jobs/pcad_transfer_formal.slurm`), com `--gres=gpu:1` e partição dedicada (uma partição por nome de máquina física no cluster PCAD).
 - Métrica: throughput (GB/s) de `cudaMemcpy` H2D e D2H, memória host pinned (`cudaMallocHost`), tempo isolado via `std::chrono::steady_clock` (nenhuma alocação/kernel incluído na medição).
 - Dados brutos, proveniência completa (git commit, driver, topologia PCIe, `nvidia-smi`, `lscpu`, checksums SHA-256) em `campaigns/<id>/manifest.json` para cada uma das 5 campanhas.
-- Script de análise: `analysis/analisar_campanhas.py` (biblioteca padrão do Python apenas). Saída: `analysis/resumo_estatistico.csv` e `analysis/maquinas.json`.
+- Script de análise: `analysis/analisar_campanhas.py` (biblioteca padrão do Python apenas). Saída: `analysis/resumo_estatistico.csv` (inclui, por `(máquina, bytes, direção)`, a meia-largura do IC95% real e se a meta de 5% foi atingida) e `analysis/maquinas.json`.
+
+## Precisão real atingida (IC95%)
+
+Diferente de uma alegação única de "margem de segurança" calculada a partir de
+um piloto de uma única máquina (prática anterior, corrigida em 2026-09-07 —
+ver `docs/metricas.md`), a precisão de cada campanha formal é reportada aqui a
+partir dos dados **reais** de N=30 amostras de cada máquina, seguindo a
+prática recomendada por Georges, Buytaert & Eeckhout (2007) — ver
+`docs/referencias.md`, referência 10.
+
+| Máquina | Condições dentro da meta (5%) | Pior caso (meia-largura IC95%) |
+|---|---:|---|
+| beagle | 20/20 | 4,73% (bytes=1024, H2D) |
+| poti2 | 20/20 | 4,53% (bytes=262144, D2H) |
+| tupi3 | 20/20 | 3,16% (bytes=65536, H2D) |
+| grace1 | 19/20 | 5,46% (bytes=65536, D2H) — limítrofe |
+| **cidia** | **13/20** | **18,09%** (bytes=16384, H2D) |
+
+O `cidia` é a única máquina cuja campanha formal não atinge a meta de precisão
+em uma parcela relevante das condições (todas nos tamanhos menores, ≤65536
+bytes) — consistente com a alta variabilidade já observada nesta máquina (ver
+seção seguinte). Isso não invalida os dados coletados, mas significa que
+comparações envolvendo o `cidia` nos tamanhos pequenos devem ser lidas com essa
+imprecisão em mente, e não como uma medição igualmente confiável às demais
+4 máquinas. Tabela completa por condição em `analysis/resumo_estatistico.csv`.
 
 ## Achado principal: a configuração real do link PCIe explica a maior parte da variação de throughput de pico
 
@@ -62,10 +87,21 @@ Cada linha do resumo estatístico é rastreável ao commit git e ao job Slurm ex
 ## Extensão pendente: AMD/ROCm e nós "Tesla"
 
 As 5 máquinas acima são todas NVIDIA. O suporte a GPUs AMD via ROCm/HIP está implementado no benchmark e
-no job Slurm (detecção automática de acelerador — ver `docs/objeto-e-escopo.md`), mas nenhuma campanha
-formal foi executada em hardware AMD ainda, por falta de acesso a um nó AMD/"Tesla" do PCAD até o momento.
+no job Slurm (detecção automática de acelerador — ver `docs/objeto-e-escopo.md`) e **validado em hardware
+real** via smoke test em `lunaris` (job 819607, ver `docs/controles-e-limitacoes.md`), mas a campanha
+formal em si ainda não foi executada. Inventário completo de partições NVIDIA/AMD/"Tesla" em
+`docs/inventario-maquinas.md`.
 
-Quando essas campanhas existirem, a extensão desta análise é mecânica: adicionar as novas entradas ao
+A campanha formal AMD usará **N=50** (decisão e justificativa estatística completa em
+`docs/metricas.md`, seção "Número de repetições"), em vez do N=30 usado nas máquinas NVIDIA — o piloto
+real em `lunaris` (n=10) projetou um requisito de repetições bem maior que o observado nos pilotos
+NVIDIA (CoV de pior caso 14,26% vs. ~4,2%).
+
+Quando essa campanha existir, a extensão desta análise é mecânica: adicionar a nova entrada ao
 dicionário `FORMAL_CAMPAIGNS` em `analysis/analisar_campanhas.py` e reexecutar o script — ele já gera
 `resumo_estatistico.csv` e `maquinas.json` de forma agregada para qualquer conjunto de campanhas ali
-listado, sem exigir mudança de lógica.
+listado (incluindo a verificação de precisão real/IC95%, com o `t` de Student correto para N=50),
+sem exigir mudança de lógica.
+
+Nós de classe "Tesla" (NVIDIA datacenter — `blaise`, `hype5`, `draco1-7`, ver
+`docs/inventario-maquinas.md`): sem nenhuma campanha (piloto ou formal) executada até o momento.

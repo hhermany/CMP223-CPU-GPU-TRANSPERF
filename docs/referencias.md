@@ -44,6 +44,15 @@
 
 10. **Georges, A., Buytaert, D., Eeckhout, L.** *Statistically Rigorous Java Performance Evaluation.* In: Proceedings of OOPSLA, 2007. DOI: 10.1145/1297027.1297033. URL: https://www2.ccs.neu.edu/racket/Performance/andy-georges-paper.pdf
 
+    **Nota:** referência que justifica a prática, adotada a partir de
+    2026-09-07 e implementada em `analysis/analisar_campanhas.py`, de
+    reportar o intervalo de confiança de 95% calculado sobre os dados
+    **reais** de cada campanha formal (não apenas uma projeção feita a
+    partir de um piloto de outra máquina) — ver `docs/metricas.md`, seção
+    "Número de repetições". Essa verificação retroativa mostrou que a
+    campanha formal do `cidia` não atinge a meta de precisão de 5% em 7 das
+    20 condições medidas, o que motivou a correção metodológica.
+
 11. **Kalibera, T., Jones, R.** *Rigorous Benchmarking in Reasonable Time.* In: Proceedings of ISMM (International Symposium on Memory Management), 2013. DOI: 10.1145/2464157.2464160.
 
 12. **Bailey, D. H.** *Twelve Ways to Fool the Masses When Giving Performance Results on Parallel Computers.* Supercomputing Review, 1991. URL: https://www.davidhbailey.com/dhbpapers/twelve-ways.pdf
