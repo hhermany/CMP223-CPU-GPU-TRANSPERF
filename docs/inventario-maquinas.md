@@ -24,6 +24,11 @@ estável — não muda entre consultas. O estado de disponibilidade muda o tempo
 e deve ser reconsultado com o mesmo comando antes de reservar um nó, em vez de confiar no valor
 registrado aqui.
 
+Uma segunda consulta, dessa vez **sem nenhum filtro** (a consulta original passou por `grep` em alguns
+pontos do levantamento), foi feita depois para confirmar que a tabela abaixo cobre literalmente todo node
+do PCAD, sem omissão — ver a seção "Confirmação de cobertura completa dos modelos de GPU do PCAD" mais
+abaixo.
+
 ## Tabela completa
 
 | Nó | Partição | GPU (GRES) | Fabricante | Classe | Estado em 2026-09-07 |
@@ -55,6 +60,64 @@ registrado aqui.
 
 (Estados de `poti`/`tupi`/`cidia` acima refletem a consulta original de `sinfo` sem `-N`, cruzada com o
 detalhamento por nó; reconsultar antes de assumir disponibilidade atual.)
+
+## Confirmação de cobertura completa dos modelos de GPU do PCAD (2026-09-07)
+
+Pergunta levantada pelo Henrique: será que a metodologia de "uma medição por classe de hardware" (ver
+"Classificação-resumo" abaixo) realmente cobre **todos** os modelos de GPU que existem no PCAD, ou existe
+hardware fora do escopo já mapeado que ainda não apareceu nesta tabela? Para responder com certeza, sem
+depender de suposição, foi feita uma nova consulta **sem nenhum filtro**:
+
+```bash
+sinfo -N -o "%N %P %G %t"
+```
+
+Essa consulta retornou 32 linhas — um node por linha, cobrindo literalmente todo node do PCAD nesse
+momento, sem nenhuma omissão. A análise dessas 32 linhas confirma duas coisas.
+
+**1) Homogeneidade de hardware dentro de cada partição com múltiplos nodes.** Preocupação original: será
+que, por exemplo, dentro de `tupi` (tupi1 a tupi6), algum node tem uma placa diferente dos demais?
+
+| Partição | Nodes com GPU | Modelo | Homogênea? |
+|---|---|---|---|
+| `tupi` | tupi1–tupi6 (todos) | RTX 4090 | Sim — mesmo modelo e mesma contagem (1 GPU) em todos os 6 |
+| `poti` | poti1–poti5 (todos) | RTX 4070 | Sim — mesmo modelo e mesma contagem em todos os 5 |
+| `grace` | grace1–grace2 (todos) | L40S | Sim — mesmo modelo em ambos |
+| `hype` | apenas hype4 e hype5 (hype1/hype2/hype3 sem GPU) | Tesla K80 | Modelo igual entre os dois que têm GPU; a partição em si é mista |
+| `shared` (`shared*`) | draco1–draco7 (bali2 sem GPU) | Tesla K20m | Modelo igual em todos; contagem varia — draco1–draco6 têm 1 GPU cada, draco7 tem 2 |
+
+Confirmado: nenhuma das partições homogêneas (`tupi`, `poti`, `grace`) esconde um node com hardware
+diferente. `hype` e `shared` já eram tratadas como não-homogêneas antes desta consulta — por isso os jobs
+formais usaram `--nodelist=hype5` e `--nodelist=draco1` explicitamente, nunca deixando o Slurm escolher
+livremente dentro da partição — e esta consulta apenas confirma isso com números exatos, incluindo o
+detalhe novo de que `draco7` tem 2 GPUs onde `draco1`–`draco6` têm 1 (mesmo modelo K20m; a campanha
+formal real usou `draco1`, que tem 1 GPU, então não é afetada por essa diferença).
+
+**2) Cobertura de modelos de GPU distintos no PCAD inteiro.** Levantando cada modelo único que aparece
+nas 32 linhas:
+
+| Modelo | Onde existe no PCAD | Testado com campanha real? |
+|---|---|---|
+| GeForce GTX 1080 Ti | `beagle`, `saude` | Sim — via `beagle` |
+| GeForce RTX 2080 Ti | `cidia` | Sim |
+| GeForce RTX 4090 | `tupi1`–`tupi6` | Sim — via `tupi3` |
+| GeForce RTX 4070 | `poti1`–`poti5` | Sim — via `poti2` |
+| L40S | `grace1`, `grace2` | Sim — via `grace1` |
+| Radeon RX 7900 XT (AMD) | `lunaris`, `sirius` | Sim — via `lunaris` |
+| Tesla K80 | `hype4` (down, indisponível), `hype5` | Sim — via `hype5` |
+| Tesla K20m | `draco1`–`draco7` | Sim — via `draco1` |
+| **Tesla P100** | **`blaise` — único node do PCAD inteiro com esse modelo** | **Não — pendente** |
+
+Confirmado também: `gpu:p100` aparece em **uma única linha** das 32 — a do `blaise`. Não existe nenhum
+outro node em nenhuma outra partição do PCAD com Tesla P100, então não há atalho possível para essa
+pendência: fechar o inventário depende especificamente do `blaise` ficar livre, não de "qualquer node com
+P100 livre em algum lugar".
+
+**Conclusão**: dos **9 modelos de GPU distintos que existem no PCAD**, **8 já têm campanha formal real
+executada**. O único pendente é o Tesla P100 (`blaise`). Assim que a campanha formal do `blaise` for
+concluída, o projeto terá medido **100% dos modelos de GPU disponíveis no PCAD** — não apenas as classes
+originalmente combinadas com o Prof. Lucas, mas o inventário de hardware completo do laboratório, com
+essa afirmação verificada por consulta direta ao Slurm (não por suposição).
 
 ## Classificação-resumo
 
