@@ -1,0 +1,37 @@
+{
+  "beagle": {
+    "gpu_name": "NVIDIA GeForce GTX 1080 Ti",
+    "pci_bus_id": "0000:05:00.0",
+    "campaign_id": "pcad-beagle-job819583_20260907T003123Z",
+    "git_commit": "bcde1d22070a",
+    "total_rows": 600
+  },
+  "poti2": {
+    "gpu_name": "NVIDIA GeForce RTX 4070",
+    "pci_bus_id": "0000:01:00.0",
+    "campaign_id": "pcad-poti2-job819587_20260907T014231Z",
+    "git_commit": "d67edb5ef77e",
+    "total_rows": 600
+  },
+  "cidia": {
+    "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+    "pci_bus_id": "0000:AF:00.0",
+    "campaign_id": "pcad-cidia-job819588_20260907T014340Z",
+    "git_commit": "a2a14d38895a",
+    "total_rows": 600
+  },
+  "tupi3": {
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "pci_bus_id": "0000:01:00.0",
+    "campaign_id": "pcad-tupi3-job819589_20260907T014757Z",
+    "git_commit": "c2201660a1e7",
+    "total_rows": 600
+  },
+  "grace1": {
+    "gpu_name": "NVIDIA L40S",
+    "pci_bus_id": "0016:01:00.0",
+    "campaign_id": "pcad-grace1-job819597_20260907T020311Z",
+    "git_commit": "108edd8bf9ef",
+    "total_rows": 600
+  }
+}
