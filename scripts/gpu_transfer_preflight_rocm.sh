@@ -37,7 +37,11 @@ GPU_NAME="unknown"
 GPU_BDF=""
 
 if [[ "$ROCM_TOOL" == "rocm-smi" ]]; then
-  GPU_NAME="$(rocm-smi --showproductname 2>/dev/null | grep -m1 -Eo 'Card series:.*' | sed 's/Card series:[[:space:]]*//' || true)"
+  # -Eio (case-insensitive): a saida real do rocm-smi usa "Card Series:"
+  # (S maiusculo) - confirmado em teste real no lunaris em 2026-09-07. Um
+  # grep sensivel a caixa aqui simplesmente nao casava nada e devolvia
+  # gpu_name=unknown mesmo com a GPU identificada corretamente pelo comando.
+  GPU_NAME="$(rocm-smi --showproductname 2>/dev/null | grep -m1 -Eio 'Card series:.*' | sed -E 's/[Cc]ard [Ss]eries:[[:space:]]*//' || true)"
   GPU_BDF="$(rocm-smi --showbus 2>/dev/null | grep -m1 -Eo '[0-9a-fA-F]{4}:[0-9a-fA-F]{2}:[0-9a-fA-F]{2}\.[0-9]' || true)"
 else
   GPU_NAME="$(amd-smi list 2>/dev/null | grep -m1 -Eo 'ASIC:.*' | sed 's/ASIC:[[:space:]]*//' || true)"
