@@ -15,4 +15,13 @@ O acesso root não é necessário para o benchmark. Se a topologia física do ho
 
 ## Máquinas NVIDIA vs. AMD/Tesla
 
-As 5 máquinas NVIDIA do laboratório já têm campanha formal executada (ver `analysis/resultados-comparativos.md`). A extensão a AMD/ROCm está implementada no código (benchmark, preflight, detecção automática no job), mas ainda não foi executada em hardware real — falta identificar e reservar o(s) nó(s) AMD e "Tesla" do PCAD (nome de partição a confirmar via `sinfo` ou junto à administração do laboratório) e validar a compilação com `hipcc` no nó real antes da primeira campanha formal lá.
+As 5 máquinas NVIDIA "consumer" do laboratório já têm campanha formal executada (ver
+`analysis/resultados-comparativos.md`). A extensão a AMD/ROCm está implementada no código (benchmark,
+preflight, detecção automática no job), mas ainda não foi executada em hardware real.
+
+O inventário completo de partições por fabricante/classe de GPU (incluindo qual partição é AMD e qual é
+NVIDIA "Tesla" — são coisas diferentes, Tesla é uma linha da própria NVIDIA) está em
+`docs/inventario-maquinas.md`, levantado via `sinfo -N -o "%N %P %G"` em 2026-09-07. Resumo: `lunaris`/
+`sirius` para AMD/ROCm; `blaise`/`hype5`/`draco1-7` (partição `shared`) para NVIDIA Tesla. Falta apenas
+reservar essas partições e rodar a campanha — inclui validar a compilação com `hipcc` no nó AMD real
+antes da primeira campanha formal lá.

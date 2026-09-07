@@ -79,9 +79,15 @@ if [[ -n "$GPU_BDF" ]]; then
 
   echo
   echo "[pci_link]"
+  # Inclui LnkCtl (sem o "2") propositalmente: e ali, nao em LnkCtl2, que o
+  # lspci reporta o estado de ASPM (ex. "ASPM Disabled" / "ASPM L1 Enabled").
+  # ASPM e a principal hipotese nao verificada para a anomalia de throughput
+  # observada no cidia, NVIDIA (ver analysis/resultados-comparativos.md) -
+  # capturar isso tambem no caminho AMD, desde a primeira campanha formal,
+  # evita o mesmo ponto cego que so foi percebido depois nas campanhas NVIDIA.
   lspci -s "$GPU_BDF_SHORT" -vv 2>/dev/null |
     grep -E \
-      '^[[:space:]]*(LnkCap|LnkSta|LnkCtl2|DevCap|DevCtl2|Physical Slot|NUMA node)' \
+      '^[[:space:]]*(LnkCap|LnkSta|LnkCtl:|LnkCtl2|DevCap|DevCtl2|Physical Slot|NUMA node)' \
     || true
 
   echo
@@ -104,6 +110,19 @@ if [[ -n "$GPU_BDF" ]]; then
 else
   echo
   echo "[pci_device] gpu_bus_id indisponivel; pulando lspci/sysfs"
+fi
+
+echo
+echo "[gpu_exclusivity_check]"
+# Verificacao informativa (nao falha o preflight): o Slurm ja garante
+# alocacao exclusiva da GPU via --gres=gpu:1, mas registrar quais processos
+# a GPU enxerga no momento da coleta documenta essa premissa em vez de so
+# assumi-la - relevante porque contencao de GPU e um fator que pode
+# interferir na medicao. Espelha a mesma checagem do caminho NVIDIA.
+if [[ "$ROCM_TOOL" == "rocm-smi" ]]; then
+  rocm-smi --showpids 2>/dev/null || echo "gpu_processes=unavailable"
+else
+  amd-smi process 2>/dev/null || echo "gpu_processes=unavailable"
 fi
 
 echo

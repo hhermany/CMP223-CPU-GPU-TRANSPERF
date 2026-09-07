@@ -87,7 +87,7 @@ echo "width_max_field=${WIDTH_MAX_FIELD:-unavailable}"
 echo
 echo "[gpu_identity]"
 nvidia-smi \
-  --query-gpu=name,uuid,driver_version,pstate,temperature.gpu,clocks.current.graphics,power.draw,power.limit \
+  --query-gpu=name,uuid,driver_version,pstate,persistence_mode,temperature.gpu,clocks.current.graphics,power.draw,power.limit \
   --format=csv,noheader \
   -i "$DEVICE_INDEX"
 
@@ -123,10 +123,26 @@ lspci -s "$GPU_BDF_SHORT" -nn 2>/dev/null || true
 
 echo
 echo "[pci_link]"
+# Inclui LnkCtl (sem o "2") propositalmente: e ali, nao em LnkCtl2, que o
+# lspci reporta o estado de ASPM (ex. "ASPM Disabled" / "ASPM L1 Enabled").
+# ASPM e a principal hipotese nao verificada para a anomalia de throughput
+# observada no cidia (ver analysis/resultados-comparativos.md) - capturar
+# isso no preflight de toda campanha formal, a partir de agora, permite
+# checar a hipotese diretamente em vez de so especular sobre ela.
 lspci -s "$GPU_BDF_SHORT" -vv 2>/dev/null |
   grep -E \
-    '^[[:space:]]*(LnkCap|LnkSta|LnkCtl2|DevCap|DevCtl2|Physical Slot|NUMA node)' \
+    '^[[:space:]]*(LnkCap|LnkSta|LnkCtl:|LnkCtl2|DevCap|DevCtl2|Physical Slot|NUMA node)' \
   || true
+
+echo
+echo "[gpu_exclusivity_check]"
+# Verificacao informativa (nao falha o preflight): o Slurm ja garante
+# alocacao exclusiva da GPU via --gres=gpu:1, mas registrar quais processos
+# a GPU via nvidia-smi enxerga no momento da coleta documenta essa premissa
+# em vez de so assumi-la - relevante porque contencao de GPU e um fator que
+# pode interferir na medicao.
+nvidia-smi --query-compute-apps=pid,process_name,used_memory \
+  --format=csv,noheader -i "$DEVICE_INDEX" 2>/dev/null || echo "gpu_processes=unavailable"
 
 echo
 echo "[pci_sysfs]"
