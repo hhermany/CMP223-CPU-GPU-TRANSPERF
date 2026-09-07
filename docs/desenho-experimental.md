@@ -59,10 +59,23 @@ efetivamente usados nas campanhas formais executadas (ver "Estado" ao final).
 
 ## Repetições e aquecimento
 
-A campanha formal usa **n=30** repetições e **5** aquecimentos por tamanho e
-direção, com seed **22301** — justificado em `docs/metricas.md` a partir do
-coeficiente de variação observado no piloto (margem de ~8,2× sobre o mínimo
-estatístico calculado pela fórmula de Hoefler & Belli).
+A campanha formal usa **5** aquecimentos por tamanho e direção e seed
+**22301**, em todas as máquinas. O número de repetições **não é mais um valor
+único fixo para todo o projeto**: é decidido por máquina/arquitetura, a partir
+de um procedimento uniforme de duas etapas (piloto curto → projeção; campanha
+formal → verificação da precisão real atingida), detalhado em
+`docs/metricas.md`, seção "Número de repetições". Valores decididos até o
+momento: **N=30** para as 5 máquinas NVIDIA já medidas, **N=50** para a
+campanha formal AMD (`lunaris`).
+
+Essa mudança (2026-09-07) corrige uma limitação da versão anterior deste
+desenho: o N=30 usado nas 5 campanhas NVIDIA foi decidido a partir da projeção
+de um único piloto (`poti4`) e presumido como suficiente para qualquer
+máquina, com uma "margem de segurança" única. A verificação retroativa da
+precisão real atingida (não apenas projetada) mostrou que essa margem **não**
+se sustentava para os dados reais do `cidia` (7 de 20 condições abaixo da meta
+de 5% de precisão) — ver `docs/metricas.md` para a tabela completa e a
+correção metodológica.
 
 Valores usados em testes e pilotos são identificados explicitamente como tais
 nos próprios diretórios de campanha (`campaigns/piloto-*`, `campaigns/teste-*`)
@@ -120,18 +133,29 @@ explicitamente um fator.
 
 ## Estado da execução (atualizado 2026-09-07)
 
-Executadas e analisadas: campanhas formais (n=30) em 5 máquinas NVIDIA do PCAD
+Executadas e analisadas: campanhas formais (N=30) em 5 máquinas NVIDIA do PCAD
 — `beagle` (GTX 1080 Ti, Gen2 x8), `poti2` (RTX 4070, Gen4 x16), `cidia`
 (RTX 2080 Ti, Gen3 x16), `tupi3` (RTX 4090, Gen4 x16) e `grace1` (L40S,
 Gen4 x16, CPU ARM Grace). Ver `analysis/resultados-comparativos.md` para a
 comparação completa, incluindo a validação do throughput medido contra a banda
 teórica de cada configuração PCIe e uma observação não totalmente explicada no
-`cidia` (eficiência de pico abaixo do esperado), registrada como limitação em
-aberto em vez de atribuída a uma causa não verificada.
+`cidia` (eficiência de pico abaixo do esperado, e a única máquina cuja
+precisão real não atinge a meta de 5% em 7 das 20 condições — ver
+`docs/metricas.md`), registrada como limitação em aberto em vez de atribuída
+a uma causa não verificada.
 
-Implementado, ainda não executado: suporte a AMD/ROCm (mesmo protocolo, via
+Inventário completo de GPUs por partição do PCAD (NVIDIA "consumer", NVIDIA
+"Tesla" e AMD) em `docs/inventario-maquinas.md`.
+
+AMD/ROCm: implementado (mesmo protocolo, via
 `benchmark/gpu_transfer_benchmark_hip.cpp`, detectado automaticamente pelo job
-Slurm sem intervenção manual — ver `docs/objeto-e-escopo.md`). Pendente:
-identificar e reservar o(s) nó(s) AMD e o(s) nó(s) de classe "Tesla" do PCAD
-(nome de partição a confirmar por quem tem acesso operacional ao cluster) e
-executar as campanhas correspondentes.
+Slurm sem intervenção manual — ver `docs/objeto-e-escopo.md`) e **validado em
+hardware real** via smoke test em `lunaris` (job 819607: compilação com
+`hipcc`, preflight, coleta e um piloto de N=10, todos executados com sucesso —
+ver `docs/controles-e-limitacoes.md`). Pendente: rodar a campanha formal em
+`lunaris` com **N=50** (decisão justificada em `docs/metricas.md`) e repetir a
+verificação de precisão real (Etapa 2) sobre os dados dessa campanha.
+
+Nós de classe "Tesla" (NVIDIA datacenter — `blaise`, `hype5`, `draco1-7`):
+identificados no inventário, ainda sem nenhuma campanha (piloto ou formal)
+executada.

@@ -1,7 +1,25 @@
 #!/usr/bin/env python3
-"""Analisa as campanhas formais (n=30) do benchmark de transferencia GPURAM
-nas 5 maquinas do laboratorio PCAD e gera uma tabela resumo (media/desvio/CoV
-por tamanho e direcao, por maquina)."""
+"""Analisa as campanhas formais do benchmark de transferencia GPURAM nas
+maquinas do laboratorio PCAD e gera uma tabela resumo (media/desvio/CoV por
+tamanho e direcao, por maquina), incluindo a precisao real (IC95%) de fato
+atingida por cada combinacao (tamanho, direcao), a partir dos dados
+efetivamente executados — nao de uma projecao de piloto.
+
+Metodologia (ver docs/metricas.md, secao "Numero de repeticoes" e
+"Verificacao da precisao real atingida"):
+  1. Um piloto curto (n=10) projeta, via formula de Hoefler & Belli (2015),
+     quantas repeticoes (N) sao necessarias para atingir uma precisao relativa
+     alvo (e=5%) com 95% de confianca, por (tamanho, direcao).
+  2. A campanha formal roda com N >= a projecao (mais margem justificada pela
+     incerteza de estimar CoV com um piloto pequeno).
+  3. Apos a campanha formal, este script calcula a precisao REAL atingida
+     (meia-largura do IC95%, com o t de Student e os graus de liberdade reais
+     de N) e reporta explicitamente quais combinacoes nao atingiram a meta —
+     em vez de presumir uma margem de seguranca fixa calculada uma unica vez
+     a partir de um piloto de outra maquina. Essa e a pratica recomendada por
+     Georges, Buytaert & Eeckhout (2007) de reportar intervalos de confianca
+     calculados sobre os dados reais, nao estimativas a priori.
+"""
 import csv
 import json
 import math
@@ -18,7 +36,42 @@ FORMAL_CAMPAIGNS = {
     "cidia": "pcad-cidia-job819588_20260907T014340Z",
     "tupi3": "pcad-tupi3-job819589_20260907T014757Z",
     "grace1": "pcad-grace1-job819597_20260907T020311Z",
+    # Quando a campanha formal AMD (lunaris, N=50 - ver docs/metricas.md)
+    # existir, adicionar aqui: "lunaris": "pcad-lunaris-job<ID>_<timestamp>".
 }
+
+# Meta de precisao relativa (meia-largura do IC95% / media) usada para
+# reportar quais combinacoes (tamanho, direcao) atingem o alvo do desenho
+# experimental. Ver docs/metricas.md.
+META_PRECISAO_PCT = 5.0
+
+# t(0.975, df) exato de tabela padrao de Student, para os graus de liberdade
+# efetivamente usados neste projeto: piloto n=10 (df=9), campanha formal
+# NVIDIA N=30 (df=29), campanha formal AMD N=50 (df=49).
+T_TABLE_975 = {
+    9: 2.262,
+    29: 2.045,
+    49: 2.010,
+}
+
+# Quantil normal padrao para p=0.975 (usado apenas na aproximacao abaixo).
+_Z_975 = 1.959963984540054
+
+
+def valor_critico_t(df: int) -> tuple[float, bool]:
+    """Retorna (t(0.975, df), veio_de_tabela_exata).
+
+    Para os df usados neste projeto, usa valor exato de tabela t padrao.
+    Para qualquer outro df (ex.: um N diferente usado no futuro), cai para
+    uma aproximacao por expansao de Cornish-Fisher a partir do quantil
+    normal — suficiente para dimensionamento, mas deve ser conferida contra
+    uma tabela t real antes de qualquer uso em texto final.
+    """
+    if df in T_TABLE_975:
+        return T_TABLE_975[df], True
+    z = _Z_975
+    t_approx = z + (z**3 + z) / (4 * df) + (5 * z**5 + 16 * z**3 + 3 * z) / (96 * df**2)
+    return t_approx, False
 
 
 def load_manifest(campaign_id):
@@ -55,12 +108,19 @@ def summarize(rows):
         groups.setdefault(key, []).append(row["GBps"])
     summary = []
     for (size, direction), values in sorted(groups.items()):
+        n = len(values)
         m = mean(values)
         s = stdev(values)
         cov = (s / m * 100) if m else 0.0
+        df = n - 1
+        t_val, t_exato = valor_critico_t(df)
+        half_width_pct = (t_val * cov / math.sqrt(n)) if n > 0 else 0.0
         summary.append({
-            "bytes": size, "direction": direction, "n": len(values),
+            "bytes": size, "direction": direction, "n": n,
             "mean_gbps": m, "stdev_gbps": s, "cov_pct": cov,
+            "t_value": t_val, "t_exato": t_exato,
+            "half_width_pct": half_width_pct,
+            "atingiu_meta": half_width_pct <= META_PRECISAO_PCT,
         })
     return summary
 
@@ -84,13 +144,16 @@ def main():
     with out_csv.open("w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["machine", "gpu_name", "bytes", "direction", "n",
-                          "mean_gbps", "stdev_gbps", "cov_pct"])
+                          "mean_gbps", "stdev_gbps", "cov_pct",
+                          "half_width_ic95_pct", "atingiu_meta_5pct"])
         for machine, summary in all_summaries.items():
             gpu_name = machine_info[machine]["gpu_name"]
             for row in summary:
                 writer.writerow([machine, gpu_name, row["bytes"], row["direction"],
                                   row["n"], f"{row['mean_gbps']:.4f}",
-                                  f"{row['stdev_gbps']:.4f}", f"{row['cov_pct']:.2f}"])
+                                  f"{row['stdev_gbps']:.4f}", f"{row['cov_pct']:.2f}",
+                                  f"{row['half_width_pct']:.2f}",
+                                  "sim" if row["atingiu_meta"] else "nao"])
     print(f"Resumo estatistico escrito em {out_csv}")
 
     machine_info_path = OUTPUT_DIR / "maquinas.json"
@@ -115,6 +178,16 @@ def main():
         d2h = next(r for r in summary if r["bytes"] == min_size and r["direction"] == "D2H")
         print(f"{machine:8s} ({gpu_name:26s}) H2D={h2d['mean_gbps']:6.4f} GB/s (cov={h2d['cov_pct']:.1f}%)  "
               f"D2H={d2h['mean_gbps']:6.4f} GB/s (cov={d2h['cov_pct']:.1f}%)")
+
+    print(f"\n=== Precisao real atingida (IC95%, meta={META_PRECISAO_PCT:.0f}%) por maquina ===")
+    print("Meia-largura do IC95% calculada sobre os dados REAIS de cada campanha ja")
+    print("executada (nao e uma projecao de piloto) - ver docs/metricas.md.")
+    for machine, summary in all_summaries.items():
+        falhas = [r for r in summary if not r["atingiu_meta"]]
+        pior = max(summary, key=lambda r: r["half_width_pct"])
+        status = f"{len(falhas)}/{len(summary)} condicoes NAO atingiram a meta" if falhas else "todas as condicoes atingiram a meta"
+        print(f"{machine:8s}: {status} | pior caso: bytes={pior['bytes']} dir={pior['direction']} "
+              f"meia-largura={pior['half_width_pct']:.2f}%")
 
 
 if __name__ == "__main__":

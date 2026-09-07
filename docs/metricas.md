@@ -91,27 +91,39 @@ No branch de repetições pares (D2H-first), a transferência H2D é medida mas 
 
 ## Número de repetições
 
-O número de repetições da campanha formal é **30** por tamanho e direção.
+O número de repetições da campanha formal é **N=30** por tamanho e direção
+para as 5 máquinas NVIDIA já medidas, e **N=50** para a campanha formal AMD
+(`lunaris`) — valores obtidos por um procedimento uniforme, aplicado a
+qualquer máquina, e descrito abaixo. Esse procedimento tem duas etapas
+distintas que não devem ser confundidas: (1) uma **projeção** feita a partir
+de um piloto curto, usada apenas para decidir o N da campanha formal antes de
+rodá-la; e (2) a **verificação da precisão real**, calculada depois, a partir
+dos dados de fato coletados na campanha formal — que é a alegação
+efetivamente reportada nos resultados. A distinção importa porque, como
+descrito abaixo, a etapa 1 sozinha se mostrou insuficiente para garantir a
+meta de precisão em pelo menos uma das máquinas já medidas.
 
 **Justificativa qualitativa (Jain):**
 - Jain recomenda apresentar medidas de dispersão (mediana, média, min, max).
-- 30 repetições permite calcular essas métricas com alguma robustez.
+- 30+ repetições permite calcular essas métricas com alguma robustez.
 - Compatível com prática em benchmarks de sistemas (SHOC usa 10–30 repetições tipicamente).
 
-**Justificativa estatística (Hoefler & Belli — de onde vem o valor 30):**
+### Etapa 1 — projeção do N a partir de um piloto curto (Hoefler & Belli)
 
-A partir do piloto formal em `poti4` (job Slurm 819536, RTX 4070, 10 repetições
-× 10 tamanhos × 2 direções, `campaigns/pcad-poti4-job819536_20260906T200927Z/transfer.csv`),
-calculou-se o número de repetições necessário para uma precisão relativa `e`
-com 95% de confiança, pela fórmula de Hoefler & Belli (2015):
+A partir de um piloto curto (n=10, arquitetura da máquina-alvo), calcula-se o
+número de repetições necessário para uma precisão relativa `e` com 95% de
+confiança, pela fórmula de Hoefler & Belli (2015):
 
 \[
-n = \left(\frac{t_{0{,}975;\,9} \cdot s}{e \cdot \bar{x}}\right)^2
+n = \left(\frac{t_{0{,}975;\,df} \cdot s}{e \cdot \bar{x}}\right)^2
 \]
 
-com `s` o desvio-padrão amostral e `t₀,₉₇₅;₉ = 2.262` (Student, df=9, para as
-n=10 amostras do piloto). Resultado por tamanho e direção (script de cálculo:
-ver Anexo abaixo):
+com `s` o desvio-padrão amostral e `t₀,₉₇₅;df` o valor crítico de Student para
+os graus de liberdade do piloto (`df=9` para um piloto de n=10).
+
+**NVIDIA — piloto em `poti4`** (job Slurm 819536, RTX 4070, 10 repetições ×
+10 tamanhos × 2 direções,
+`campaigns/pcad-poti4-job819536_20260906T200927Z/transfer.csv`):
 
 | bytes | direção | CoV% observado | n necessário (e=10%) | n necessário (e=5%) |
 |---:|---|---:|---:|---:|
@@ -121,24 +133,100 @@ ver Anexo abaixo):
 | 4096–16777216 (demais) | ambas | 0,04–3,16 | ≤0,51 | ≤2,04 |
 | 268435456 | ambas | 0,01–0,40 | ~0,00 | ~0,00 |
 
-O pior caso observado no piloto é 1024 bytes/D2H, com CoV≈4,22%, exigindo
-apenas ~3,6 repetições para 5% de precisão relativa a 95% de confiança.
-**N=30 fornece uma margem de segurança de ~8,2× acima do mínimo estatístico
-calculado no pior caso.** Esse mesmo procedimento (piloto curto → cálculo de
-CoV/n → decisão de N) deve ser reaplicado antes de qualquer campanha formal em
-máquina com arquitetura muito diferente das já medidas (ex.: primeiro nó AMD
-ou nó "Tesla"), pois o CoV pode variar por arquitetura e não deve ser
-assumido a partir de máquinas NVIDIA já medidas.
+Pior caso do piloto NVIDIA: 1024 bytes/D2H, CoV≈4,22%, exigindo ~3,6
+repetições para 5% de precisão. Isso motivou a escolha original de N=30 (uma
+margem de ~8,2× sobre esse mínimo projetado).
+
+**AMD — piloto em `lunaris`** (job Slurm 819607, Radeon RX 7900 XT, 10
+repetições × 10 tamanhos × 2 direções,
+`campaigns/pcad-lunaris-job819607_20260907T054133Z/transfer.csv`): o pior caso
+foi bytes=65536/H2D, com **CoV=14,26%**, projetando **n=41,60** para 5% de
+precisão — mais de 10× o pior caso NVIDIA, e sozinho já suficiente para
+invalidar a suposição de que a margem de ~8,2× calculada só para o `poti4`
+valeria para qualquer arquitetura.
+
+### Etapa 2 — verificação da precisão real atingida (dados reais, não projeção)
+
+A projeção da Etapa 1 depende de um piloto pequeno (n=10): o próprio CoV
+estimado nesse piloto tem incerteza de amostragem (erro-padrão relativo
+≈1/√(2·9) ≈ 23,6% do CoV medido), então a projeção pontual pode subestimar o
+N realmente necessário. Por isso, a alegação de precisão deste projeto **não**
+se baseia apenas na projeção do piloto: depois de cada campanha formal,
+`analysis/analisar_campanhas.py` recalcula a meia-largura do intervalo de
+confiança de 95% **a partir dos N dados reais coletados**, por `(bytes,
+direção)`:
+
+\[
+\text{meia-largura}_{\%} = \frac{t_{0{,}975;\,N-1} \cdot s}{\sqrt{N} \cdot \bar{x}} \times 100
+\]
+
+com `t₀,₉₇₅;N-1` o valor crítico de Student real para os graus de liberdade da
+campanha formal (`df=29` para N=30, `df=49` para N=50) — não o `t` do piloto.
+Essa é a prática recomendada por Georges, Buytaert & Eeckhout (2007) de
+reportar intervalos de confiança computados sobre os dados efetivamente
+coletados, em vez de presumir uma margem de segurança fixa calculada uma
+única vez a partir de um piloto de outra máquina (ver `docs/referencias.md`,
+referência 10).
+
+**Resultado da verificação nas 5 campanhas formais NVIDIA já executadas**
+(meta de precisão: meia-largura do IC95% ≤ 5%; ver
+`analysis/resumo_estatistico.csv` para a tabela completa por condição):
+
+| Máquina | Condições que atingem a meta | Pior caso |
+|---|---:|---|
+| beagle | 20/20 | bytes=1024, H2D, meia-largura=4,73% |
+| poti2 | 20/20 | bytes=262144, D2H, meia-largura=4,53% |
+| tupi3 | 20/20 | bytes=65536, H2D, meia-largura=3,16% |
+| grace1 | 19/20 | bytes=65536, D2H, meia-largura=**5,46%** (limítrofe) |
+| **cidia** | **13/20** | bytes=16384, H2D, meia-largura=**18,09%** |
+
+**Achado importante:** a alegação anterior de "margem de ~8,2× sobre o
+mínimo estatístico" — baseada só na projeção do piloto `poti4` — **não se
+sustenta para os dados reais do `cidia`**: 7 das 20 condições medidas (todos
+os tamanhos ≤65536 bytes, ambas as direções em alguns casos) não atingem a
+meta de 5% de precisão, com o pior caso quase 4× acima da meta (18,09%). O
+`grace1` também tem uma condição limítrofe (5,46%, marginalmente acima da
+meta). As demais 3 máquinas atingem a meta em todas as 20 condições.
+
+Isso é consistente com a observação já registrada em
+`analysis/resultados-comparativos.md` de que o `cidia` tem variabilidade
+anormalmente alta em tamanhos pequenos (CoV de até 48% em 16384 bytes/H2D) —
+a causa dessa variabilidade permanece uma limitação em aberto (ver hipóteses
+naquele documento), mas o efeito sobre a precisão da campanha já executada
+agora está quantificado e reportado explicitamente, em vez de mascarado por
+uma alegação de margem que não se aplicava a essa máquina.
+
+**Consequência prática:** este projeto não reporta mais uma margem de
+segurança única para todas as máquinas. Cada tabela de resultados deve
+reportar a meia-largura do IC95% real por `(máquina, bytes, direção)`, e
+qualquer condição que não atinja a meta de 5% deve ser identificada
+explicitamente como tal — nunca generalizada a partir do desempenho de outra
+máquina.
+
+### Decisão de N para a campanha formal AMD (`lunaris`)
+
+Usando a projeção da Etapa 1 (n=41,60 no pior caso) mais uma margem de ~20%
+para cobrir a incerteza de estimar CoV com um piloto de apenas 10 amostras
+(erro-padrão relativo do CoV ≈23,6%, o que pode deslocar a projeção
+sensivelmente), a campanha formal AMD usa **N=50**. Após executá-la, a mesma
+verificação da Etapa 2 deve ser aplicada aos dados reais — se alguma condição
+ainda não atingir 5% mesmo com N=50, isso deve ser documentado como limitação
+real, não escondido, seguindo o mesmo padrão adotado para o `cidia`.
 
 **Cálculo do custo operacional:**
-- 30 repetições × 10 tamanhos × 2 direções = **600 medições** por campanha formal.
-- Tempo observado nas 5 campanhas formais já executadas: da ordem de 1 a 2
-  minutos por campanha (ver `command.txt`/timestamps em cada
-  `campaigns/pcad-<máquina>-job<id>_*/manifest.json`), plenamente viável para
-  o número de máquinas do laboratório.
+- NVIDIA: 30 repetições × 10 tamanhos × 2 direções = **600 medições** por campanha formal.
+- AMD: 50 repetições × 10 tamanhos × 2 direções = **1000 medições** por campanha formal.
+- Tempo observado nas campanhas formais já executadas: da ordem de 1 a 2
+  minutos por campanha NVIDIA (N=30) (ver `command.txt`/timestamps em cada
+  `campaigns/pcad-<máquina>-job<id>_*/manifest.json`); a campanha AMD (N=50)
+  deve levar proporcionalmente mais tempo, mas continua plenamente viável.
 
-**Anexo — reprodução do cálculo:** o cálculo acima foi obtido lendo
-diretamente `campaigns/pcad-poti4-job819536_20260906T200927Z/transfer.csv`,
-agrupando por `(bytes, direction)`, calculando média e desvio-padrão amostral
-de `GBps`, e aplicando a fórmula com `t=2.262`. Não depende de nenhum valor
-copiado de fora do próprio repositório.
+**Anexo — reprodução dos cálculos:** a projeção da Etapa 1 (NVIDIA e AMD) foi
+obtida lendo diretamente os CSVs dos respectivos pilotos, agrupando por
+`(bytes, direction)`, calculando média e desvio-padrão amostral de `GBps`, e
+aplicando a fórmula com o `t` correspondente ao df do piloto (`t=2.262`,
+df=9). A verificação da Etapa 2 é feita por
+`analysis/analisar_campanhas.py`, que lê os CSVs das campanhas formais já
+commitadas em `campaigns/` e escreve `analysis/resumo_estatistico.csv` com a
+meia-largura do IC95% e o indicador de meta atingida por condição. Nenhum dos
+dois cálculos depende de valor copiado de fora do próprio repositório.

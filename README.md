@@ -45,9 +45,12 @@ hipcc -O3 -std=c++17 benchmark/gpu_transfer_benchmark_hip.cpp \
 
 ### Parâmetros da campanha formal
 
-Fixados e justificados em `docs/metricas.md`: **n=30** repetições, **5** aquecimentos, seed **22301**,
-10 tamanhos de 1 KiB a 256 MiB. Exemplo de execução local (NVIDIA; para AMD, trocar `--benchmark` e
-`--benchmark-source` pelos equivalentes `_hip`):
+Aquecimentos (**5**), seed (**22301**) e os 10 tamanhos (1 KiB a 256 MiB) são fixos para todas as
+máquinas. O número de repetições **não é mais um valor único**: é decidido por máquina/arquitetura a
+partir de um piloto curto e depois verificado contra a precisão real atingida — ver `docs/metricas.md`,
+seção "Número de repetições". Valores decididos até o momento: **N=30** (5 máquinas NVIDIA já medidas),
+**N=50** (campanha formal AMD em `lunaris`, ainda pendente). Exemplo de execução local (NVIDIA, N=30;
+para AMD, trocar `--benchmark`/`--benchmark-source` pelos equivalentes `_hip` e `--repetitions` para 50):
 
 ```bash
 python3 scripts/coletar_campanha.py \
