@@ -96,17 +96,25 @@ formal real usou `draco1`, que tem 1 GPU, então não é afetada por essa difere
 **2) Cobertura de modelos de GPU distintos no PCAD inteiro.** Levantando cada modelo único que aparece
 nas 32 linhas:
 
-| Modelo | Onde existe no PCAD | Testado com campanha real? |
-|---|---|---|
-| GeForce GTX 1080 Ti | `beagle`, `saude` | Sim — via `beagle` |
-| GeForce RTX 2080 Ti | `cidia` | Sim |
-| GeForce RTX 4090 | `tupi1`–`tupi6` | Sim — via `tupi3` |
-| GeForce RTX 4070 | `poti1`–`poti5` | Sim — via `poti2` |
-| L40S | `grace1`, `grace2` | Sim — via `grace1` |
-| Radeon RX 7900 XT (AMD) | `lunaris`, `sirius` | Sim — via `lunaris` |
-| Tesla K80 | `hype4` (down, indisponível), `hype5` | Sim — via `hype5` |
-| Tesla K20m | `draco1`–`draco7` | Sim — via `draco1` |
-| **Tesla P100** | **`blaise` — único node do PCAD inteiro com esse modelo** | **Não — pendente** |
+| Modelo | Onde existe no PCAD | PCIe máx. (spec do fabricante) [ref.] | PCIe medido no PCAD | Testado com campanha real? |
+|---|---|---|---|---|
+| GeForce GTX 1080 Ti | `beagle`, `saude` | Gen3 x16 [14] | **Gen2 x8** (`beagle` — abaixo do spec) | Sim — via `beagle` |
+| GeForce RTX 2080 Ti | `cidia` | Gen3 x16 [15] | Gen3 x16 | Sim |
+| GeForce RTX 4090 | `tupi1`–`tupi6` | Gen4 x16 [16] | Gen4 x16 | Sim — via `tupi3` |
+| GeForce RTX 4070 | `poti1`–`poti5` | Gen4 x16 [17] | Gen4 x16 | Sim — via `poti2` |
+| L40S | `grace1`, `grace2` | Gen4 x16 [18] | Gen4 x16 | Sim — via `grace1` |
+| Radeon RX 7900 XT (AMD) | `lunaris`, `sirius` | Gen4 x16 [19] | Gen4 x16 | Sim — via `lunaris` |
+| Tesla K80 | `hype4` (down, indisponível), `hype5` | Gen3 x16 [20] | Gen3 x16 | Sim — via `hype5` |
+| Tesla K20m | `draco1`–`draco7` | Gen2 x16 [21] (travado no VBIOS da placa) | Gen2 x16 | Sim — via `draco1` |
+| **Tesla P100** | **`blaise` — único node do PCAD inteiro com esse modelo** | Gen3 x16 [22] | — (campanha ainda não rodou) | **Não — pendente** |
+
+As referências `[14]`–`[22]` apontam para a documentação oficial de cada fabricante, listada em
+`docs/referencias.md`, seção "Especificações oficiais de hardware (geração/lanes PCIe por modelo de
+GPU)". O `beagle` é o único caso, entre as 8 máquinas já medidas, em que o link PCIe real fica abaixo do
+máximo suportado pela própria placa segundo o fabricante — nas outras sete, incluindo o `draco1` (cujo
+teto de Gen2 é da própria placa Tesla K20m, não da topologia do laboratório), o link medido bate
+exatamente com o spec. Detalhamento completo do throughput nominal vs. efetivamente medido (GB/s,
+eficiência) em `analysis/resultados-comparativos.md`, seção "Achado principal".
 
 Confirmado também: `gpu:p100` aparece em **uma única linha** das 32 — a do `blaise`. Não existe nenhum
 outro node em nenhuma outra partição do PCAD com Tesla P100, então não há atalho possível para essa

@@ -46,18 +46,26 @@ completa por condição em `analysis/resumo_estatistico.csv`.
 
 ## Achado principal: a configuração real do link PCIe explica a maior parte da variação de throughput de pico
 
-| Máquina | GPU | Link PCIe real (medido via `nvidia-smi`/sysfs) | Teórico aproximado | H2D medido (256 MiB) | D2H medido (256 MiB) | Eficiência (H2D) |
-|---|---|---|---:|---:|---:|---:|
-| beagle | GTX 1080 Ti | **Gen2 x8** | ~4,0 GB/s | 3,18 GB/s | 3,41 GB/s | ~80% |
-| cidia | RTX 2080 Ti | Gen3 x16 | ~15,75 GB/s | 7,20 GB/s | 7,84 GB/s | ~46% |
-| poti2 | RTX 4070 | Gen4 x16 | ~31,5 GB/s | 23,90 GB/s | 26,31 GB/s | ~76% |
-| tupi3 | RTX 4090 | Gen4 x16 | ~31,5 GB/s | 23,88 GB/s | 26,25 GB/s | ~76% |
-| grace1 | L40S (CPU ARM Grace) | Gen4 x16 | ~31,5 GB/s | 26,51 GB/s | 26,30 GB/s | ~84% |
-| **lunaris** (AMD) | Radeon RX 7900 XT | Gen4 x16 (16,0 GT/s x16, sysfs) | ~31,5 GB/s | **27,45 GB/s** | 27,54 GB/s | **~87%** |
-| **draco1** (Tesla) | Tesla K20m | Gen2 x16 (5,0 GT/s x16, sysfs) | ~8,0 GB/s | 6,23 GB/s | 6,68 GB/s | ~78% |
-| **hype5** (Tesla) | Tesla K80 | Gen3 x16 (8,0 GT/s x16, sysfs) | ~15,75 GB/s | 9,04 GB/s | 10,16 GB/s | ~57% |
+| Máquina | GPU | PCIe máx. (spec do fabricante) [ref.] | Link PCIe real (medido via `nvidia-smi`/sysfs) | Bate com o spec? | Teórico aproximado (do link real) | H2D medido (256 MiB) | D2H medido (256 MiB) | Eficiência (H2D) |
+|---|---|---|---|---|---:|---:|---:|---:|
+| beagle | GTX 1080 Ti | Gen3 x16 [14] | **Gen2 x8** | **Não** — abaixo do spec | ~4,0 GB/s | 3,18 GB/s | 3,41 GB/s | ~80% |
+| cidia | RTX 2080 Ti | Gen3 x16 [15] | Gen3 x16 | Sim | ~15,75 GB/s | 7,20 GB/s | 7,84 GB/s | ~46% |
+| poti2 | RTX 4070 | Gen4 x16 [17] | Gen4 x16 | Sim | ~31,5 GB/s | 23,90 GB/s | 26,31 GB/s | ~76% |
+| tupi3 | RTX 4090 | Gen4 x16 [16] | Gen4 x16 | Sim | ~31,5 GB/s | 23,88 GB/s | 26,25 GB/s | ~76% |
+| grace1 | L40S (CPU ARM Grace) | Gen4 x16 [18] | Gen4 x16 | Sim | ~31,5 GB/s | 26,51 GB/s | 26,30 GB/s | ~84% |
+| **lunaris** (AMD) | Radeon RX 7900 XT | Gen4 x16 [19] | Gen4 x16 (16,0 GT/s x16, sysfs) | Sim | ~31,5 GB/s | **27,45 GB/s** | 27,54 GB/s | **~87%** |
+| **draco1** (Tesla) | Tesla K20m | Gen2 x16 [21] | Gen2 x16 (5,0 GT/s x16, sysfs) | Sim (limite é do VBIOS da placa, não do host — ver [21]) | ~8,0 GB/s | 6,23 GB/s | 6,68 GB/s | ~78% |
+| **hype5** (Tesla) | Tesla K80 | Gen3 x16 [20] | Gen3 x16 (8,0 GT/s x16, sysfs) | Sim | ~15,75 GB/s | 9,04 GB/s | 10,16 GB/s | ~57% |
 
-O link PCIe real de cada GPU foi obtido automaticamente por campanha via `nvidia-smi --query-gpu=...,pcie.link.gen.current,pcie.link.width.current,...` (caminho NVIDIA) ou via leitura de sysfs endereçada pelo `pci_bus_id` real reportado pelo benchmark (caminho AMD/Tesla, `manifest["pcie_confirmed"]` — ver `docs/controles-e-limitacoes.md`) — **não foi assumido a partir da especificação nominal da placa**. Isso revelou que o `beagle`, apesar de a GTX 1080 Ti suportar PCIe 3.0 x16, está fisicamente conectado a um link **Gen2 x8** nessa máquina do laboratório — a causa direta do throughput baixo observado, e exatamente o tipo de efeito de topologia física que motivou o pedido original do professor por medições em hardware real e diverso.
+A coluna "PCIe máx. (spec do fabricante)" vem das especificações oficiais de cada modelo — ver
+`docs/referencias.md`, seção "Especificações oficiais de hardware (geração/lanes PCIe por modelo de
+GPU)", referências [14]–[22] (`[N]` entre colchetes nesta tabela aponta para o número da referência
+naquele documento). A coluna "Teórico aproximado" usa a banda teórica por geração/lane do PCI-SIG (ver
+`docs/referencias.md`, referências [3] e [23]) aplicada ao **link real medido**, não ao spec máximo —
+por isso o valor do `beagle` (~4,0 GB/s, baseado no Gen2 x8 real) é metade do que a GTX 1080 Ti
+suportaria no seu spec máximo (Gen3 x16 ⇒ ~15,75 GB/s).
+
+O link PCIe real de cada GPU foi obtido automaticamente por campanha via `nvidia-smi --query-gpu=...,pcie.link.gen.current,pcie.link.width.current,...` (caminho NVIDIA) ou via leitura de sysfs endereçada pelo `pci_bus_id` real reportado pelo benchmark (caminho AMD/Tesla, `manifest["pcie_confirmed"]` — ver `docs/controles-e-limitacoes.md`) — **não foi assumido a partir da especificação nominal da placa**. Isso revelou que o `beagle`, apesar de a GTX 1080 Ti suportar PCIe 3.0 x16 segundo a especificação oficial da NVIDIA [14], está fisicamente conectado a um link **Gen2 x8** nessa máquina do laboratório — a causa direta do throughput baixo observado, e exatamente o tipo de efeito de topologia física que motivou o pedido original do professor por medições em hardware real e diverso. É o único caso, entre as 8 máquinas já medidas, em que o link real fica abaixo do máximo suportado pela própria placa — em todas as outras sete, o link medido bate exatamente com o spec do fabricante (incluindo o `draco1`, cujo limite de Gen2 é da própria placa Tesla K20m, travado no VBIOS, não da topologia do laboratório — ver referência [21]).
 
 O `lunaris` (AMD, Gen4 x16 real) teve a **maior eficiência de pico de todas as 8 máquinas** (~87%, contra ~84% do `grace1` e ~76% das RTX 4070/4090) — um resultado que só pôde ser afirmado com confiança porque a geração/largura do link foi lida via sysfs endereçada pelo `pci_bus_id` real do benchmark (`0000:43:00.0`), não pelo índice ambíguo do preflight (`0000:03:00.0` — ver a limitação de índice de GPU documentada em `docs/controles-e-limitacoes.md`, que motivou essa correção).
 
@@ -137,7 +145,17 @@ seguinte.
 `blaise` é a única máquina do inventário ainda sem nenhum dado real coletado. No momento em que este
 documento foi atualizado, o nó estava ocupado por um job de longa duração de outro usuário do laboratório
 (partição de nó único, sem outro node alternativo na mesma partição), e um piloto (N=10, job 819682) foi
-submetido e ficou pendente na fila aguardando o nó liberar. Quando essa campanha (piloto e, em seguida,
+submetido e ficou pendente na fila aguardando o nó liberar.
+
+**Spec de fabricante já registrada de antemão (2026-09-08)**: a Tesla P100 tem interface PCIe 3.0 x16
+segundo o *product brief* oficial da NVIDIA (`docs/referencias.md`, referência [22]) — o mesmo Gen3 x16
+nominal do `hype5`/Tesla K80 e do `cidia`/RTX 2080 Ti. Isso é registrado aqui **antes** da campanha real
+rodar, de propósito: quando o `blaise` tiver dados, a linha dele poderá ser adicionada à tabela "Achado
+principal" acima comparando o link realmente medido contra este valor de spec já fixado, sem qualquer
+ajuste feito a posteriori. Teórico aproximado para Gen3 x16 (se o link medido bater com o spec): ~15,75
+GB/s (mesma referência [23] usada para as demais máquinas).
+
+Quando essa campanha (piloto e, em seguida,
 formal) existir, a extensão desta análise é mecânica: adicionar a nova entrada ao dicionário
 `FORMAL_CAMPAIGNS` em `analysis/analisar_campanhas.py` e reexecutar o script — ele já gera
 `resumo_estatistico.csv` e `maquinas.json` de forma agregada para qualquer conjunto de campanhas ali
