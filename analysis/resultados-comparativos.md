@@ -1,7 +1,7 @@
 # Resultados comparativos: campanhas formais nas 5 máquinas do laboratório PCAD
 
 ## Metodologia
-- n=30 repetições, warmup=5, seed=22301, por máquina — justificado em `docs/metricas.md` a partir do cálculo real de CoV/n no piloto (margem de ~7x sobre o mínimo estatístico).
+- n=30 repetições, warmup=5, seed=22301, por máquina — justificado em `docs/metricas.md` a partir do cálculo real de CoV/n no piloto (margem de ~8,2x sobre o mínimo estatístico, fórmula de Hoefler & Belli).
 - Cada máquina corresponde a um job Slurm formal isolado (`jobs/pcad_transfer_formal.slurm`), com `--gres=gpu:1` e partição dedicada (uma partição por nome de máquina física no cluster PCAD).
 - Métrica: throughput (GB/s) de `cudaMemcpy` H2D e D2H, memória host pinned (`cudaMallocHost`), tempo isolado via `std::chrono::steady_clock` (nenhuma alocação/kernel incluído na medição).
 - Dados brutos, proveniência completa (git commit, driver, topologia PCIe, `nvidia-smi`, `lscpu`, checksums SHA-256) em `campaigns/<id>/manifest.json` para cada uma das 5 campanhas.
@@ -41,3 +41,14 @@ Cada linha do resumo estatístico é rastreável ao commit git e ao job Slurm ex
 | cidia | pcad-cidia-job819588_20260907T014340Z | 819588 | a2a14d3 |
 | tupi3 | pcad-tupi3-job819589_20260907T014757Z | 819589 | c220166 |
 | grace1 | pcad-grace1-job819597_20260907T020311Z | 819597 | 108edd8 |
+
+## Extensão pendente: AMD/ROCm e nós "Tesla"
+
+As 5 máquinas acima são todas NVIDIA. O suporte a GPUs AMD via ROCm/HIP está implementado no benchmark e
+no job Slurm (detecção automática de acelerador — ver `docs/objeto-e-escopo.md`), mas nenhuma campanha
+formal foi executada em hardware AMD ainda, por falta de acesso a um nó AMD/"Tesla" do PCAD até o momento.
+
+Quando essas campanhas existirem, a extensão desta análise é mecânica: adicionar as novas entradas ao
+dicionário `FORMAL_CAMPAIGNS` em `analysis/analisar_campanhas.py` e reexecutar o script — ele já gera
+`resumo_estatistico.csv` e `maquinas.json` de forma agregada para qualquer conjunto de campanhas ali
+listado, sem exigir mudança de lógica.

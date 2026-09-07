@@ -234,7 +234,12 @@ def main() -> int:
         raise RuntimeError("benchmark falhou; consulte benchmark.stderr")
 
     if args.benchmark_source and args.benchmark_source.exists():
-        shutil.copy2(args.benchmark_source, campaign_dir / "benchmark_source.cu")
+        # Preserva a extensao real do fonte (.cu para NVIDIA/CUDA, .cpp para
+        # AMD/ROCm/HIP) em vez de fixar ".cu" para qualquer fabricante -
+        # nomear um fonte HIP como "benchmark_source.cu" seria enganoso para
+        # quem for reproduzir a campanha a partir dos artefatos preservados.
+        destination_name = "benchmark_source" + args.benchmark_source.suffix
+        shutil.copy2(args.benchmark_source, campaign_dir / destination_name)
 
     for provenance_name in (
         "flake.nix",

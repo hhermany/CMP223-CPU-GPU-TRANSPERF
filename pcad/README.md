@@ -1,12 +1,18 @@
 # Execução no PCAD
 
-A execução será feita via Slurm. O job deve:
+A execução é feita via Slurm. O job:
 
-1. receber uma GPU e um nó;
-2. usar `$SCRATCH` para arquivos temporários;
-3. compilar o benchmark no nó alocado;
-4. executar a coleta;
-5. copiar a campanha para `campaigns/` no diretório do projeto;
-6. preservar o contexto Slurm.
+1. recebe uma GPU e um nó (`--gres=gpu:1`, partição indicada em `--partition`);
+2. usa `$SCRATCH` para arquivos temporários;
+3. detecta automaticamente, sem intervenção manual, se o nó tem `nvcc` (NVIDIA/CUDA) ou `hipcc`
+   (AMD/ROCm) no `PATH`, e compila o benchmark correspondente no próprio nó alocado — nunca compilar numa
+   máquina e rodar noutra;
+4. executa o preflight correspondente ao acelerador detectado e a coleta;
+5. copia a campanha para `campaigns/` no diretório do projeto, mesmo em caso de falha parcial;
+6. preserva o contexto Slurm.
 
 O acesso root não é necessário para o benchmark. Se a topologia física do host não estiver visível, o manifesto deve registrar a limitação.
+
+## Máquinas NVIDIA vs. AMD/Tesla
+
+As 5 máquinas NVIDIA do laboratório já têm campanha formal executada (ver `analysis/resultados-comparativos.md`). A extensão a AMD/ROCm está implementada no código (benchmark, preflight, detecção automática no job), mas ainda não foi executada em hardware real — falta identificar e reservar o(s) nó(s) AMD e "Tesla" do PCAD (nome de partição a confirmar via `sinfo` ou junto à administração do laboratório) e validar a compilação com `hipcc` no nó real antes da primeira campanha formal lá.

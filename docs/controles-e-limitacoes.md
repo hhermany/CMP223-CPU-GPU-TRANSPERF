@@ -7,7 +7,8 @@
 - fixar tamanhos, repetições, aquecimento e seed;
 - alternar a ordem H2D/D2H;
 - executar uma GPU por job;
-- registrar driver, CUDA, GPU, PCIe exposto, CPU e memória visíveis;
+- registrar driver, CUDA/ROCm, GPU, PCIe exposto, CPU e memória visíveis;
+- usar o mesmo esquema de colunas do CSV independente do fabricante do acelerador (NVIDIA/AMD), para comparabilidade direta entre campanhas;
 - usar `$SCRATCH` no PCAD para arquivos temporários.
 
 ## Informações observadas

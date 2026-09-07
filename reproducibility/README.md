@@ -9,9 +9,10 @@ A reprodução é dividida em duas camadas:
 
 1. **Ferramentas de usuário:** Nix fixa Python, Git e utilitários usados para
    documentação, validação, hashes, compactação e análise.
-2. **Execução CUDA:** o benchmark é compilado e executado no ambiente que
-   fornece efetivamente `nvcc`, o driver NVIDIA e a GPU — a VM Sisyphus ou um
-   nó alocado pelo Slurm no PCAD.
+2. **Execução CUDA/ROCm:** o benchmark é compilado e executado no ambiente que
+   fornece efetivamente `nvcc` + driver NVIDIA (ou `hipcc` + driver AMD) e a
+   GPU — a VM Sisyphus ou um nó alocado pelo Slurm no PCAD. O job Slurm
+   detecta automaticamente qual dos dois toolchains o nó expõe.
 
 ## Shell Nix para ferramentas de usuário
 
@@ -50,9 +51,32 @@ O binário compilado é um produto local e é ignorado pelo Git. O código-fonte
 o comando, o commit, a configuração Nix e os metadados do ambiente são
 preservados na campanha.
 
+## Compilação e execução ROCm (AMD)
+
+Equivalente ao fluxo CUDA acima, trocando o compilador e o binário:
+
+```bash
+hipcc -O3 -std=c++17 \
+  benchmark/gpu_transfer_benchmark_hip.cpp \
+  -o benchmark/gpu_transfer_benchmark_hip
+
+python3 scripts/coletar_campanha.py \
+  --project-root "$PWD" \
+  --benchmark ./benchmark/gpu_transfer_benchmark_hip \
+  --benchmark-source ./benchmark/gpu_transfer_benchmark_hip.cpp \
+  --label piloto-local-amd \
+  --repetitions 30 \
+  --warmup 5 \
+  --seed 22301 \
+  --sizes 1024 4096 16384 65536 262144 1048576 4194304 16777216 67108864 268435456
+```
+
+**Não verificado**: este fluxo ainda não foi executado em hardware AMD real (sem GPU AMD disponível no
+ambiente onde o código foi escrito) — ver `benchmark/README.md`, "Verificação pendente".
+
 ## Verificação do ambiente
 
-Antes de compilar ou medir:
+Antes de compilar ou medir (NVIDIA):
 
 ```bash
 command -v nvcc
@@ -61,7 +85,16 @@ command -v nvidia-smi
 nvidia-smi --query-gpu=name,uuid,driver_version --format=csv,noheader
 ```
 
-As versões observadas de CUDA, driver e GPU devem ser registradas pela campanha.
+Antes de compilar ou medir (AMD):
+
+```bash
+command -v hipcc
+hipcc --version
+command -v rocm-smi
+rocm-smi --showproductname
+```
+
+As versões observadas de CUDA/ROCm, driver e GPU devem ser registradas pela campanha.
 
 ## Resultado da validação Nix/CUDA
 
@@ -106,14 +139,37 @@ A shell de ferramentas deve ser aberta no nó alocado pelo Slurm com:
 guix shell -m reproducibility/guix-manifest.scm
 ```
 
-O CUDA é uma dependência externa fornecida pelo PCAD. No smoke test validado,
-o toolkit usado foi CUDA 12.4.131, em `/usr/local/cuda-12.4`; o compilador deve
-ser chamado explicitamente como `/usr/local/cuda-12.4/bin/nvcc`. O job Slurm
-deve registrar `guix --version`, `guix describe -f channels`, `nvcc --version`,
-`nvidia-smi`, `CUDA_VISIBLE_DEVICES`, o contexto `SLURM_*` e a GPU observada.
+O CUDA é uma dependência externa fornecida pelo PCAD. No smoke test original
+(2026-09-05, nó `poti4`), o toolkit observado foi CUDA 12.4.131, em
+`/usr/local/cuda-12.4`, chamado explicitamente como
+`/usr/local/cuda-12.4/bin/nvcc`. As campanhas formais já executadas (5
+máquinas NVIDIA, ver `analysis/resultados-comparativos.md`) usam, em vez
+disso, detecção dinâmica via `command -v nvcc` combinada com `-ccbin` para um
+host compiler nativo do sistema (`g++-11`/`-10`/`-9`, nunca via Guix — ver
+"Bug de ABI" abaixo) — mais robusta a variações de instalação entre nós, e a
+que o job Slurm (`jobs/pcad_transfer_formal.slurm`) efetivamente usa hoje. O
+job registra `guix --version`, `guix describe -f channels`, `nvcc --version`,
+`nvidia-smi` e o contexto `SLURM_*`.
 
-Guix, compilação CUDA, preflight, coleta e empacotamento devem ocorrer somente
-no nó obtido via Slurm. O frontend PCAD é usado apenas para operações leves de
+Para nós AMD, o job usa o caminho equivalente com `hipcc` (detecção via
+`command -v hipcc`), registrando `hipcc --version`, `rocm-smi`/`amd-smi` e o
+contexto `SLURM_*`. A escolha entre os dois caminhos é automática, sem
+intervenção manual — ver `pcad/guix-cuda-slurm-integration-plan.md`.
+
+Guix, compilação, preflight, coleta e empacotamento devem ocorrer somente no
+nó obtido via Slurm. O frontend PCAD é usado apenas para operações leves de
 Git e administração do Slurm. Consulte
 `reproducibility/pcad-poti4-smoke-test-2026-09-05.md` para a evidência da
-integração Guix–CUDA validada.
+integração Guix–CUDA original, e `analysis/resultados-comparativos.md` para os
+resultados das 5 campanhas formais NVIDIA já executadas.
+
+### Bug de ABI: Guix vs. glibc do sistema (nvcc)
+
+Compilar via `guix shell gcc-toolchain@11 -- nvcc ...` produz um binário
+linkado contra a `glibc` do próprio Guix, que falha em runtime com
+`CUDA driver version is insufficient` — incompatibilidade de ABI com o driver
+NVIDIA do sistema. Corrigido usando sempre um host compiler nativo do sistema
+via `-ccbin`, nunca o toolchain do Guix, para compilar o benchmark CUDA. Se
+existe uma pegadinha análoga para `hipcc` neste cluster ainda não foi
+verificado (sem hardware AMD disponível para testar) — checar antes da
+primeira campanha formal em nó AMD.

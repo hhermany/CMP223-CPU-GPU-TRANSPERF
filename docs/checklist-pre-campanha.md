@@ -16,22 +16,24 @@ Antes de submeter qualquer campanha formal, verificar:
 - [ ] Afinidade de CPU e threads configurada (evitar migração).
 - [ ] NUMA: CPU, memória e GPU no mesmo domínio quando possível.
 - [ ] Temperatura e clocks da GPU monitorados (sem throttling).
-- [ ] Driver e toolkit CUDA registrados (versões exatas).
+- [ ] Driver e toolkit CUDA (ou ROCm, em nó AMD) registrados (versões exatas).
 - [ ] PCIe: geração e largura negociadas registradas via preflight.
+- [ ] Acelerador do nó identificado automaticamente pelo job (`ACCELERATOR=cuda|rocm` no log do Slurm) — nenhuma suposição manual sobre qual fabricante a partição tem.
 
 ## Código e versionamento
 
-- [ ] Benchmark (`*.cu`) compilado e testado localmente.
+- [ ] Benchmark compilado e testado no nó alocado (`*.cu` com `nvcc`, ou `gpu_transfer_benchmark_hip.cpp` com `hipcc`, conforme o acelerador detectado).
 - [ ] Coletor (`coletar_campanha.py`) capturando git commit, branch e estado dirty.
 - [ ] Manifesto JSON preenchido com todos os campos obrigatórios.
 - [ ] Checksums SHA-256 gerados para todos os artefatos da campanha.
 
 ## Preflight
 
-- [ ] Script de preflight executado e stdout/stderr preservados.
+- [ ] Script de preflight correspondente ao acelerador executado (`gpu_transfer_preflight_nvidia.sh` ou `gpu_transfer_preflight_rocm.sh`) e stdout/stderr preservados.
 - [ ] PCIe gen/width registrados (ex.: `Gen3 x16`, `Gen4 x8`, etc.).
-- [ ] GPU identity (nome, UUID, driver) registrada.
+- [ ] GPU identity (nome, UUID/identificador, driver) registrada.
 - [ ] Topologia CPU/GPU/NUMA registrada.
+- [ ] Em nó AMD: `gpu_transfer_preflight_rocm.sh` conferido linha a linha contra a versão real de `rocm-smi`/`amd-smi` instalada (flags exatas variam entre versões — ver nota no cabeçalho do script).
 
 ## Pós-campanha
 

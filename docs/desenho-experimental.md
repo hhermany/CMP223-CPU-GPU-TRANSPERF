@@ -16,17 +16,22 @@ tema aprovado. D2H será medida como operação comparável sob o mesmo protocol
 
 ## Campanha piloto
 
-A campanha piloto inicial utiliza uma NVIDIA GeForce RTX 3060 e memória host
-pinned/page-locked.
+A campanha piloto inicial utilizou uma NVIDIA GeForce RTX 3060 (VM Sisyphus) e,
+em seguida, uma NVIDIA GeForce RTX 4070 no nó `poti4` do PCAD (job 819536),
+sempre com memória host pinned/page-locked.
 
-Os parâmetros atualmente utilizados servem para validar:
+Os parâmetros do piloto serviram para validar:
 
 - o instrumento;
 - a automação;
 - a coleta de proveniência;
-- o comportamento básico das medições.
+- o comportamento básico das medições;
+- o cálculo do coeficiente de variação usado para justificar o `n` da campanha
+  formal (ver `docs/metricas.md`).
 
-Eles não constituem automaticamente o desenho definitivo da campanha formal.
+Eles não constituíram o desenho definitivo da campanha formal — esse desenho
+está registrado nas seções abaixo e já foi executado (ver "Estado" ao final
+deste documento).
 
 ## Tamanhos do piloto
 
@@ -49,32 +54,36 @@ overheads podem dominar o tempo observado, e tamanhos maiores, nos quais o
 throughput pode se aproximar de um regime sustentado.
 
 Essa grade é uma escolha de projeto para amostrar a curva de desempenho; não
-deve ser interpretada como prova de limiares universais. A seleção definitiva
-dos níveis da campanha formal será justificada antes da coleta final.
+deve ser interpretada como prova de limiares universais. Estes são os níveis
+efetivamente usados nas campanhas formais executadas (ver "Estado" ao final).
 
 ## Repetições e aquecimento
 
-O número de repetições e de aquecimentos da campanha formal será definido antes
-da coleta utilizada para as conclusões finais.
+A campanha formal usa **n=30** repetições e **5** aquecimentos por tamanho e
+direção, com seed **22301** — justificado em `docs/metricas.md` a partir do
+coeficiente de variação observado no piloto (margem de ~8,2× sobre o mínimo
+estatístico calculado pela fórmula de Hoefler & Belli).
 
-Valores usados em testes e pilotos devem ser identificados explicitamente como
-tais. A escolha considerará a variabilidade observada, o custo operacional e a
-necessidade de resumir distribuições por tamanho e direção sem afirmar
-suficiência estatística sem evidência.
+Valores usados em testes e pilotos são identificados explicitamente como tais
+nos próprios diretórios de campanha (`campaigns/piloto-*`, `campaigns/teste-*`)
+e não são combinados com os dados da campanha formal em nenhuma análise.
 
 ## Ordem de execução
 
-A seed é registrada.
+A seed é registrada em cada campanha (`manifest.json` e `command.txt`).
 
-Na campanha piloto, a ordem dos níveis de tamanho foi randomizada uma vez e
-todas as repetições de cada tamanho foram executadas antes do próximo nível.
-Essa limitação deve ser considerada ao interpretar o piloto.
+Na campanha piloto original (RTX 3060 / Sisyphus), a ordem dos níveis de
+tamanho foi randomizada uma vez e todas as repetições de cada tamanho foram
+executadas antes do próximo nível. Essa limitação foi considerada ao
+interpretar aquele piloto e **corrigida** antes da campanha formal.
 
-Na campanha formal, cada repetição percorrerá os níveis de tamanho em uma ordem
-determinística randomizada a partir da seed. Assim, observações de cada tamanho
-ficarão distribuídas ao longo da campanha.
+Na campanha formal, cada repetição percorre os níveis de tamanho em uma ordem
+determinística randomizada a partir da seed (implementado em
+`benchmark/gpu_transfer_benchmark.cu`, replicado identicamente em
+`benchmark/gpu_transfer_benchmark_hip.cpp`). Assim, observações de cada
+tamanho ficam distribuídas ao longo da campanha.
 
-Para cada tamanho, a direção executada primeiro alternará entre repetições:
+Para cada tamanho, a direção executada primeiro alterna entre repetições:
 
 ```text
 repetição ímpar: H2D -> D2H
@@ -108,3 +117,21 @@ independentes quando outras características da plataforma também variarem.
 Diferenças entre campanhas serão interpretadas como diferenças entre
 configurações observadas, salvo quando houver desenho experimental que isole
 explicitamente um fator.
+
+## Estado da execução (atualizado 2026-09-07)
+
+Executadas e analisadas: campanhas formais (n=30) em 5 máquinas NVIDIA do PCAD
+— `beagle` (GTX 1080 Ti, Gen2 x8), `poti2` (RTX 4070, Gen4 x16), `cidia`
+(RTX 2080 Ti, Gen3 x16), `tupi3` (RTX 4090, Gen4 x16) e `grace1` (L40S,
+Gen4 x16, CPU ARM Grace). Ver `analysis/resultados-comparativos.md` para a
+comparação completa, incluindo a validação do throughput medido contra a banda
+teórica de cada configuração PCIe e uma observação não totalmente explicada no
+`cidia` (eficiência de pico abaixo do esperado), registrada como limitação em
+aberto em vez de atribuída a uma causa não verificada.
+
+Implementado, ainda não executado: suporte a AMD/ROCm (mesmo protocolo, via
+`benchmark/gpu_transfer_benchmark_hip.cpp`, detectado automaticamente pelo job
+Slurm sem intervenção manual — ver `docs/objeto-e-escopo.md`). Pendente:
+identificar e reservar o(s) nó(s) AMD e o(s) nó(s) de classe "Tesla" do PCAD
+(nome de partição a confirmar por quem tem acesso operacional ao cluster) e
+executar as campanhas correspondentes.
