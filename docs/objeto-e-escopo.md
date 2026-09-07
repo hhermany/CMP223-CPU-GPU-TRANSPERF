@@ -78,7 +78,7 @@ Conforme orientação do Prof. Lucas (feedback verbal, 2026-09-04):
 - O laboratório dispõe de múltiplas máquinas com configurações variadas de PCIe (x4, x8, x16) e GPUs de diferentes fabricantes, incluindo nós AMD e nós de classe "Tesla".
 - A abordagem correta é **reservar máquinas físicas** para medição direta, **não simular** essas configurações.
 - Procedimento:
-  1. Identificar no inventário do laboratório quais máquinas têm PCIe x4/x8/x16 e GPUs de outros fabricantes.
+  1. Identificar no inventário do laboratório (`docs/inventario-maquinas.md`) quais máquinas têm PCIe x4/x8/x16 e GPUs de outros fabricantes.
   2. Reservar cada máquina via sistema de alocação do laboratório (Slurm).
   3. Submeter o job de campanha formal (`jobs/pcad_transfer_formal.slurm`, via `pcad/executar_campanha_pcad.py submit --partition <partição>`). O acelerador do nó (NVIDIA ou AMD) é detectado automaticamente pelo job, sem necessidade de informá-lo na submissão.
   4. Coletar manifest, CSV e checksums como campanha válida.
@@ -93,10 +93,14 @@ gerações e larguras de PCIe distintas (de Gen2 x8 a Gen4 x16) — ver
 validação do throughput medido contra a banda teórica do link PCIe real de
 cada máquina.
 
-Pendente: identificar e reservar o(s) nó(s) AMD e o(s) nó(s) de classe "Tesla"
-do laboratório PCAD. O nome exato da partição Slurm de cada um não pôde ser
-confirmado durante esta rodada de trabalho — é uma informação de inventário do
-cluster que só quem tem acesso operacional ao PCAD consegue obter (ex.: via
-`sinfo` ou consulta à administração do laboratório). Enquanto essas campanhas
-não existirem, este projeto não fará nenhuma afirmação comparativa entre
-fabricantes — apenas entre as configurações já efetivamente medidas.
+Identificado (2026-09-07) via `sinfo`/`scontrol` no PCAD e documentado por completo em
+`docs/inventario-maquinas.md`: partições AMD/ROCm (`lunaris`, 2× Radeon RX 7900 XT; `sirius`, 1× Radeon
+RX 7900 XT) e partições NVIDIA classe "Tesla" (`blaise`, 4× Tesla P100; `hype5`, 2× Tesla K80; `draco1-7`
+na partição `shared`, Tesla K20m — a geração mais antiga do laboratório). "AMD" e "Tesla" são alvos
+distintos: Tesla é a linha de GPU de datacenter da própria NVIDIA, não uma marca AMD.
+
+Pendente: reservar e rodar a campanha formal (n=30) nessas partições. O código já suporta as duas —
+detecção automática de acelerador, benchmark HIP e preflight ROCm — falta apenas a execução em hardware
+real, que depende de acesso operacional ao PCAD. Enquanto essas campanhas não existirem, este projeto
+não fará nenhuma afirmação comparativa entre fabricantes — apenas entre as configurações já efetivamente
+medidas.

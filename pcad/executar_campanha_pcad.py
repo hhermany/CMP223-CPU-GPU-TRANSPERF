@@ -164,6 +164,23 @@ else
 fi
 echo "ACCELERATOR=$ACCELERATOR"
 
+echo "===== IDENTIFICACAO DO MODELO DE GPU (documentado em docs/inventario-maquinas.md) ====="
+# Alem de detectar o toolchain (acima), o job identifica e registra o modelo
+# real da GPU do node, para conferencia cruzada com o inventario de hardware
+# do laboratorio e para o log do job ficar auditavel sem precisar abrir o
+# manifest.json. O nome final e mais confiavel, por medicao, ainda vem de
+# dentro do proprio benchmark (coluna gpu_name do CSV).
+if [ "$ACCELERATOR" = "cuda" ]; then
+  GPU_MODEL="$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -n1 || true)"
+else
+  GPU_MODEL="$(rocm-smi --showproductname 2>/dev/null | grep -m1 -Eo 'Card series:.*' | sed 's/Card series:[[:space:]]*//' || true)"
+  if [ -z "$GPU_MODEL" ]; then
+    GPU_MODEL="$(amd-smi list 2>/dev/null | grep -m1 -Eo 'ASIC:.*' | sed 's/ASIC:[[:space:]]*//' || true)"
+  fi
+fi
+echo "GPU_MODEL=${{GPU_MODEL:-unknown}}"
+echo "NODE=$(hostname) PARTITION=${{SLURM_JOB_PARTITION:-unavailable}}"
+
 echo "===== PREFLIGHT ====="
 if [ "$ACCELERATOR" = "cuda" ]; then
   PREFLIGHT_SCRIPT="./preflight_nvidia.sh"

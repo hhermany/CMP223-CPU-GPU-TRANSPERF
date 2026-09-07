@@ -30,6 +30,16 @@ Hipóteses não confirmadas (não investigadas a fundo nesta rodada):
 
 Optamos por registrar esta observação como uma limitação em aberto, em vez de atribuir uma causa não verificada experimentalmente. Investigação adicional (isolar o node, checar uso concorrente da segunda GPU via `nvidia-smi`/`sacct` no momento exato da coleta, repetir a campanha em horário de baixa contenção) fica como trabalho futuro.
 
+**Atualização (2026-09-07)**: as duas primeiras hipóteses acima agora têm captura direta a partir da
+próxima campanha executada — não foi possível aplicar retroativamente às 5 campanhas já concluídas,
+porque a coleta delas é anterior a esta mudança. O preflight (`scripts/gpu_transfer_preflight_nvidia.sh`
+e, por simetria, `scripts/gpu_transfer_preflight_rocm.sh`) passou a registrar o estado de ASPM
+(`lspci -vv`, campo `LnkCtl`) e uma checagem informativa de processos concorrentes na GPU
+(`nvidia-smi --query-compute-apps`/`rocm-smi --showpids`) — ver `docs/controles-e-limitacoes.md`. Se a
+hipótese de ASPM estiver correta, uma repetição futura da campanha no `cidia` com esses dados deve
+mostrar reentreinamento de link (mudança de `current_link_speed` entre medições, ou `LnkCtl` indicando
+ASPM ativo) coincidindo com os tempos mais altos e instáveis em 1 KiB.
+
 ## Rastreabilidade
 
 Cada linha do resumo estatístico é rastreável ao commit git e ao job Slurm exato que a gerou, via o campo `git.commit` e `campaign_id` no `manifest.json` de cada `campaigns/<id>/`:

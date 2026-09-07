@@ -255,16 +255,38 @@ def main() -> int:
         os.environ.get("CUDA_VISIBLE_DEVICES", "unavailable") + "\n",
         encoding="utf-8",
     )
+    (campaign_dir / "amd_visible_devices.txt").write_text(
+        "HIP_VISIBLE_DEVICES=" + os.environ.get("HIP_VISIBLE_DEVICES", "unavailable") + "\n"
+        + "ROCR_VISIBLE_DEVICES=" + os.environ.get("ROCR_VISIBLE_DEVICES", "unavailable") + "\n",
+        encoding="utf-8",
+    )
 
     optional = [
         (["nix", "--version"], "nix_version.txt"),
         (["guix", "--version"], "guix_version.txt"),
         (["guix", "describe"], "guix_describe.txt"),
         (["guix", "describe", "-f", "channels"], "guix_channels_observed.scm"),
-        (["nvidia-smi", "--query-gpu=name,uuid,pci.bus_id,driver_version,pstate,temperature.gpu,clocks.current.graphics,power.draw,power.limit", "--format=csv,noheader"], "gpu_identity.txt"),
+        # Comandos NVIDIA/CUDA e AMD/ROCm sao tentados incondicionalmente: em
+        # qualquer node, so um dos dois conjuntos vai de fato existir no
+        # PATH. collect_optional() ja degrada de forma graciosa
+        # (command_unavailable=...) quando o binario nao existe - o mesmo
+        # padrao ja usado aqui para nix vs. guix. Sem isso, uma campanha
+        # rodada num node AMD ficaria sem NENHUM registro de identidade de
+        # GPU/PCIe/toolchain no manifest.json, porque so nvidia-smi/nvcc
+        # eram tentados.
+        (["nvidia-smi", "--query-gpu=name,uuid,pci.bus_id,driver_version,pstate,persistence_mode,temperature.gpu,clocks.current.graphics,power.draw,power.limit", "--format=csv,noheader"], "gpu_identity.txt"),
         (["nvidia-smi", "--query-gpu=name,uuid,pci.bus_id,pcie.link.gen.current,pcie.link.gen.max,pcie.link.width.current,pcie.link.width.max", "--format=csv,noheader"], "pcie_query.txt"),
         (["nvidia-smi", "topo", "-m"], "gpu_topology.txt"),
         (["nvidia-smi", "--version"], "nvidia_smi_version.txt"),
+        (["nvcc", "--version"], "nvcc_version.txt"),
+        (["rocm-smi", "--showproductname", "--showuniqueid", "--showdriverversion"], "gpu_identity_rocm.txt"),
+        (["rocm-smi", "--showpcieinfo"], "pcie_query_rocm.txt"),
+        (["rocm-smi", "--showtoposeparate"], "gpu_topology_rocm.txt"),
+        (["rocm-smi", "--version"], "rocm_smi_version.txt"),
+        (["amd-smi", "static"], "gpu_identity_amdsmi.txt"),
+        (["amd-smi", "metric", "--pcie"], "pcie_query_amdsmi.txt"),
+        (["amd-smi", "version"], "amd_smi_version.txt"),
+        (["hipcc", "--version"], "hipcc_version.txt"),
         (["lspci", "-nn"], "pci_devices.txt"),
         (["uname", "-a"], "uname.txt"),
         (["lscpu"], "cpu_topology.txt"),
@@ -272,7 +294,6 @@ def main() -> int:
         (["swapon", "--show"], "swap.txt"),
         (["numactl", "--hardware"], "numa.txt"),
         (["systemd-detect-virt"], "virtualization.txt"),
-        (["nvcc", "--version"], "nvcc_version.txt"),
     ]
     for command, filename in optional:
         record = collect_optional(command, campaign_dir / filename)
@@ -292,6 +313,8 @@ def main() -> int:
     }
     if slurm_environment:
         slurm_environment["CUDA_VISIBLE_DEVICES"] = os.environ.get("CUDA_VISIBLE_DEVICES", "unavailable")
+        slurm_environment["HIP_VISIBLE_DEVICES"] = os.environ.get("HIP_VISIBLE_DEVICES", "unavailable")
+        slurm_environment["ROCR_VISIBLE_DEVICES"] = os.environ.get("ROCR_VISIBLE_DEVICES", "unavailable")
         (campaign_dir / "slurm_environment.txt").write_text(
             "".join(f"{key}={value}\n" for key, value in slurm_environment.items()),
             encoding="utf-8",
@@ -300,6 +323,14 @@ def main() -> int:
     manifest["cuda_environment"] = {
         "cuda_home": os.environ.get("CUDA_HOME", "unavailable"),
         "ld_library_path_present": bool(os.environ.get("LD_LIBRARY_PATH")),
+    }
+    # Bloco paralelo ao "cuda_environment" acima, mesmo quando vazio numa
+    # campanha NVIDIA - mantem o schema do manifest simetrico entre
+    # fabricantes em vez de so existir quando o acelerador e AMD.
+    manifest["rocm_environment"] = {
+        "rocm_path": os.environ.get("ROCM_PATH", "unavailable"),
+        "hip_visible_devices": os.environ.get("HIP_VISIBLE_DEVICES", "unavailable"),
+        "rocr_visible_devices": os.environ.get("ROCR_VISIBLE_DEVICES", "unavailable"),
     }
 
     manifest["csv_summary"] = parse_csv(campaign_dir / "transfer.csv")
