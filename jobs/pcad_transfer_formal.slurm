@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-#SBATCH --job-name=cmp223-shared-beagle-formal
-#SBATCH --partition=beagle
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
