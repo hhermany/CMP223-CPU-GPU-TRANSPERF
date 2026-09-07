@@ -10,6 +10,16 @@
 #SBATCH --error=/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/slurm-logs/%x-%j.err
 set -euo pipefail
 PROJECT_ROOT=/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF
+SOURCE_GIT_COMMIT="$(git -C "$PROJECT_ROOT" rev-parse HEAD 2>/dev/null || echo unavailable)"
+SOURCE_GIT_BRANCH="$(git -C "$PROJECT_ROOT" rev-parse --abbrev-ref HEAD 2>/dev/null || echo unavailable)"
+if git -C "$PROJECT_ROOT" status --porcelain 2>/dev/null | grep -q .; then
+  SOURCE_GIT_DIRTY="true"
+else
+  SOURCE_GIT_DIRTY="false"
+fi
+echo "SOURCE_GIT_COMMIT=$SOURCE_GIT_COMMIT"
+echo "SOURCE_GIT_BRANCH=$SOURCE_GIT_BRANCH"
+echo "SOURCE_GIT_DIRTY=$SOURCE_GIT_DIRTY"
 WORK_ROOT="${SCRATCH:-/tmp}/cmp223-transfer-${SLURM_JOB_ID}"
 WORK_PROJECT="$WORK_ROOT/project"
 mkdir -p "$WORK_PROJECT"
@@ -66,6 +76,9 @@ python3 coletar_campanha.py \
   --repetitions 30 \
   --warmup 5 \
   --seed 22301 \
+  --source-git-commit "$SOURCE_GIT_COMMIT" \
+  --source-git-branch "$SOURCE_GIT_BRANCH" \
+  --source-git-dirty "$SOURCE_GIT_DIRTY" \
   --sizes 1024 4096 16384 65536 262144 1048576 4194304 16777216 67108864 268435456
 COLETA_STATUS=$?
 set -e
