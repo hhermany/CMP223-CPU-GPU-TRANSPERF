@@ -27,18 +27,25 @@ Hipóteses não confirmadas (não investigadas a fundo nesta rodada):
 - Gerenciamento de energia do link PCIe (ASPM), causando re-treinamento do link entre transferências isoladas e não saturadas.
 - Contenção de recursos com a segunda GPU RTX 2080 Ti presente no mesmo node (não utilizada nesta campanha, mas fisicamente compartilhando o mesmo root complex/chipset).
 - Particularidade de topologia ou chipset específica dessa máquina do laboratório.
+- **(adicionada em 2026-09-07)** O preflight pode ter capturado a geração/largura PCIe da GPU errada:
+  `cidia` tem 2 GPUs físicas no mesmo node (ver `docs/inventario-maquinas.md`), e um teste real em
+  outro node multi-GPU do cluster (`lunaris`, ver `docs/controles-e-limitacoes.md`) confirmou que o
+  índice "0" que `nvidia-smi`/`rocm-smi` usam por padrão não é garantidamente a mesma placa física que
+  o job de fato usou. Não temos como confirmar isso retroativamente para a campanha já executada no
+  `cidia`.
 
 Optamos por registrar esta observação como uma limitação em aberto, em vez de atribuir uma causa não verificada experimentalmente. Investigação adicional (isolar o node, checar uso concorrente da segunda GPU via `nvidia-smi`/`sacct` no momento exato da coleta, repetir a campanha em horário de baixa contenção) fica como trabalho futuro.
 
-**Atualização (2026-09-07)**: as duas primeiras hipóteses acima agora têm captura direta a partir da
-próxima campanha executada — não foi possível aplicar retroativamente às 5 campanhas já concluídas,
-porque a coleta delas é anterior a esta mudança. O preflight (`scripts/gpu_transfer_preflight_nvidia.sh`
-e, por simetria, `scripts/gpu_transfer_preflight_rocm.sh`) passou a registrar o estado de ASPM
-(`lspci -vv`, campo `LnkCtl`) e uma checagem informativa de processos concorrentes na GPU
-(`nvidia-smi --query-compute-apps`/`rocm-smi --showpids`) — ver `docs/controles-e-limitacoes.md`. Se a
-hipótese de ASPM estiver correta, uma repetição futura da campanha no `cidia` com esses dados deve
-mostrar reentreinamento de link (mudança de `current_link_speed` entre medições, ou `LnkCtl` indicando
-ASPM ativo) coincidindo com os tempos mais altos e instáveis em 1 KiB.
+**Atualização (2026-09-07)**: tentamos adicionar captura direta das duas primeiras hipóteses acima —
+não foi possível aplicar retroativamente às 5 campanhas já concluídas, porque a coleta delas é anterior
+a essa mudança, e a captura de ASPM especificamente **se mostrou indisponível** num teste real (smoke
+test em `lunaris`): `lspci -vv` sem privilégio de root não expõe os campos de ASPM neste cluster, então
+essa hipótese permanece genuinamente em aberto, sem forma conhecida de verificação sem acesso root. Já a
+quarta hipótese (índice de GPU errado) passou a ter uma correção real: `scripts/coletar_campanha.py`
+agora captura a PCIe de forma autoritativa via sysfs, endereçada pelo `pci_bus_id` que o benchmark
+realmente reportou no CSV, eliminando a ambiguidade de índice para campanhas futuras — ver
+`docs/controles-e-limitacoes.md`. Uma repetição futura da campanha no `cidia` com essa captura corrigida
+ajudaria a descartar (ou confirmar) a quarta hipótese, mesmo sem poder testar a de ASPM.
 
 ## Rastreabilidade
 

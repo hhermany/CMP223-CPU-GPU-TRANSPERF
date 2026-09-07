@@ -123,6 +123,50 @@ def parse_csv(path: Path) -> dict:
     }
 
 
+def read_sysfs_pcie(bus_id: str) -> dict:
+    """Le geracao/largura PCIe diretamente do sysfs, endereçado pelo bus_id
+    real que o benchmark de fato usou (coluna pci_bus_id do CSV) - nao pelo
+    indice "0"/"1" de nvidia-smi ou rocm-smi.
+
+    Isso importa em nodes com mais de uma GPU (beagle, cidia, saude, blaise,
+    hype, lunaris - ver docs/inventario-maquinas.md): um teste real em
+    lunaris (2026-09-07) mostrou que o indice 0 do rocm-smi nao e
+    necessariamente a mesma placa fisica que o runtime HIP escolhe como
+    "device 0" - o preflight viu bus 0000:03:00.0, mas o benchmark de fato
+    usou 0000:43:00.0. Enderecar pelo bus_id confirmado no CSV, via sysfs,
+    elimina essa ambiguidade: e a mesma tecnica ja usada nos preflights
+    (scripts/gpu_transfer_preflight_nvidia.sh e _rocm.sh), aplicada aqui de
+    forma pos-hoc e garantidamente correta, porque so roda depois que o
+    benchmark ja revelou qual placa ele realmente usou.
+    """
+    candidates = [bus_id]
+    if bus_id.startswith("0000:"):
+        candidates.append(bus_id[len("0000:"):])
+    else:
+        candidates.append("0000:" + bus_id)
+
+    for candidate in candidates:
+        sysfs_path = Path(f"/sys/bus/pci/devices/{candidate}")
+        if sysfs_path.is_dir():
+            def read_field(name: str) -> str:
+                try:
+                    return (sysfs_path / name).read_text().strip()
+                except OSError:
+                    return "unavailable"
+
+            return {
+                "bus_id": bus_id,
+                "sysfs_path": str(sysfs_path.resolve()),
+                "numa_node": read_field("numa_node"),
+                "current_link_speed": read_field("current_link_speed"),
+                "current_link_width": read_field("current_link_width"),
+                "max_link_speed": read_field("max_link_speed"),
+                "max_link_width": read_field("max_link_width"),
+            }
+
+    return {"bus_id": bus_id, "sysfs_path": "unavailable"}
+
+
 def collect_optional(command: list[str], output: Path) -> dict | None:
     if not command_exists(command[0]):
         output.write_text(f"command_unavailable={command[0]}\n", encoding="utf-8")
@@ -344,6 +388,15 @@ def main() -> int:
             else "REVIEW_REQUIRED"
         ),
     }
+    # Captura de PCIe autoritativa, endereçada pelo(s) bus_id(s) que o
+    # benchmark de fato reportou no CSV - nao pelo indice 0/1 de
+    # nvidia-smi/rocm-smi, que pode nao corresponder a mesma placa fisica em
+    # nodes com mais de uma GPU (ver docstring de read_sysfs_pcie() acima).
+    # Esta e a fonte que deve ser usada em analise, nao o preflight.
+    manifest["pcie_confirmed"] = [
+        read_sysfs_pcie(bus_id)
+        for bus_id in manifest["csv_summary"].get("pci_bus_ids", [])
+    ]
     manifest["files"] = {
         path.name: {
             "bytes": path.stat().st_size,

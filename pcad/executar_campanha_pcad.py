@@ -173,7 +173,9 @@ echo "===== IDENTIFICACAO DO MODELO DE GPU (documentado em docs/inventario-maqui
 if [ "$ACCELERATOR" = "cuda" ]; then
   GPU_MODEL="$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -n1 || true)"
 else
-  GPU_MODEL="$(rocm-smi --showproductname 2>/dev/null | grep -m1 -Eo 'Card series:.*' | sed 's/Card series:[[:space:]]*//' || true)"
+  # -Eio (case-insensitive): a saida real do rocm-smi usa "Card Series:" (S
+  # maiusculo) - confirmado em teste real no lunaris em 2026-09-07.
+  GPU_MODEL="$(rocm-smi --showproductname 2>/dev/null | grep -m1 -Eio 'Card series:.*' | sed -E 's/[Cc]ard [Ss]eries:[[:space:]]*//' || true)"
   if [ -z "$GPU_MODEL" ]; then
     GPU_MODEL="$(amd-smi list 2>/dev/null | grep -m1 -Eo 'ASIC:.*' | sed 's/ASIC:[[:space:]]*//' || true)"
   fi
