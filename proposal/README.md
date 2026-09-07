@@ -37,7 +37,7 @@ Medição experimental em sistema real por microbenchmark CUDA/HIP.
 - Direção: H2D ou D2H.
 - GPU, fabricante do acelerador (NVIDIA/AMD), driver e versão CUDA/ROCm.
 - Geração e largura PCIe expostas.
-- Número de repetições (decidido por máquina/arquitetura via piloto + verificação de precisão real; N=30 nas 5 máquinas NVIDIA, N=50 na campanha AMD — ver `docs/metricas.md`).
+- Número de repetições (decidido por máquina/arquitetura via piloto + verificação de precisão real; N=30 nas 5 máquinas NVIDIA "consumer", N=50 na campanha AMD e em `hype5` (Tesla), N=60 em `draco1` (Tesla) — ver `docs/metricas.md`).
 - Número de warm-ups.
 - Seed e ordem da execução.
 - Nó Slurm, quando aplicável.
@@ -54,10 +54,13 @@ Medição experimental em sistema real por microbenchmark CUDA/HIP.
 
 ## Estado em 07 de setembro de 2026
 
-- Acesso ao PCAD confirmado; campanhas formais executadas e commitadas em **6 máquinas** do laboratório:
-  **5 NVIDIA** (n=30 — `beagle`, `poti2`, `cidia`, `tupi3`, `grace1`, cobrindo PCIe de Gen2 x8 a Gen4 x16)
-  e **1 AMD** (N=50 — `lunaris`, job 819647, Gen4 x16, maior eficiência de pico observada entre as 6, ~87%).
-- Análise comparativa entre as 6 máquinas produzida (`analysis/resultados-comparativos.md`,
+- Acesso ao PCAD confirmado; campanhas formais executadas e commitadas em **8 máquinas** do laboratório:
+  **5 NVIDIA "consumer"** (n=30 — `beagle`, `poti2`, `cidia`, `tupi3`, `grace1`, cobrindo PCIe de Gen2 x8 a Gen4 x16),
+  **1 AMD** (N=50 — `lunaris`, job 819647, Gen4 x16, maior eficiência de pico observada entre as 8, ~87%)
+  e **2 NVIDIA "Tesla"** (`hype5`, Tesla K80, N=50, job 819665, Gen3 x16; `draco1`, Tesla K20m, N=60, job
+  819680, Gen2 x16 — ambas com 20/20 condições dentro da meta de precisão de 5%). Falta apenas `blaise`
+  (Tesla P100, piloto na fila do Slurm) para completar o inventário.
+- Análise comparativa entre as 8 máquinas produzida (`analysis/resultados-comparativos.md`,
   `analysis/analisar_campanhas.py`), incluindo a validação do throughput medido contra a banda teórica do
   link PCIe real de cada máquina — item central do experimento conforme o Prof. Lucas.
 - Justificativa estatística de N=30 fortalecida com cálculo formal de CoV/n (Hoefler & Belli) a partir dos
@@ -76,18 +79,26 @@ Medição experimental em sistema real por microbenchmark CUDA/HIP.
 - **Campanha formal AMD concluída** (job 819647, N=50, 1000 medições, todas `operation_status=OK`,
   19/20 condições dentro da meta de precisão de 5%) — ver `docs/metricas.md` e
   `analysis/resultados-comparativos.md`.
-- **Ainda não executado**: nós "Tesla" (`blaise`, `hype5`, `draco1-7`) — sem piloto ou campanha até o
-  momento; único fabricante/classe do inventário ainda sem dados reais.
+- **Campanhas formais Tesla concluídas em duas máquinas** (`hype5`, Tesla K80, job 819665, N=50, 1000
+  medições, todas `operation_status=OK`, 20/20 condições dentro da meta de 5%; `draco1`, Tesla K20m, job
+  819680, N=60, 1200 medições, todas `operation_status=OK`, 20/20 condições dentro da meta) — nenhum bug
+  encontrado em nenhuma das duas, diferente do AMD (3 bugs corrigidos). O `hype5` teve a **menor
+  eficiência de pico de PCIe** entre todas as máquinas com link "cheio" (~57% H2D, contra ~46% do
+  `cidia` com link também Gen3 x16 nominal) — hipótese em aberto sobre o switch PCIe interno compartilhado
+  entre as duas GPUs da placa K80 — ver `analysis/resultados-comparativos.md`.
+- **Ainda pendente**: `blaise` (Tesla P100) — piloto (N=10, job 819682) submetido e pendente na fila do
+  Slurm, aguardando o nó liberar (ocupado por outro usuário); única máquina do inventário ainda sem
+  nenhum dado real.
 
 ## Próximos passos
 
 1. ~~Identificar e reservar nó(s) AMD do PCAD~~ — feito (`lunaris`, ver `docs/inventario-maquinas.md`).
 2. ~~Compilar e validar `gpu_transfer_benchmark_hip.cpp` com `hipcc` em hardware AMD real~~ — feito (smoke test, job 819607).
 3. ~~Rodar piloto curto (n=10) no `lunaris` para recalcular CoV/N~~ — feito; N decidido: **50**.
-4. ~~Executar a campanha formal (N=50) no `lunaris`~~ — **feito** (job 819647, 1000 medições, todas `operation_status=OK`, 19/20 condições dentro da meta de 5% de precisão, maior eficiência de PCIe de pico entre as 6 máquinas medidas ~87%).
-5. Identificar e reservar nó(s) de classe "Tesla" do PCAD e repetir o ciclo piloto → decisão de N → campanha formal — **único fabricante/classe do inventário ainda sem dados reais**.
-6. ~~Estender `analysis/analisar_campanhas.py`/`analysis/resultados-comparativos.md` com os novos dados do AMD~~ — feito.
-7. Revisar proposta e apresentação da Etapa 1 com os resultados e a extensão multi-fabricante já implementada e validada em hardware real (5 NVIDIA + 1 AMD).
+4. ~~Executar a campanha formal (N=50) no `lunaris`~~ — **feito** (job 819647, 1000 medições, todas `operation_status=OK`, 19/20 condições dentro da meta de 5% de precisão, maior eficiência de PCIe de pico entre as 8 máquinas medidas ~87%).
+5. ~~Identificar e reservar nó(s) de classe "Tesla" do PCAD e repetir o ciclo piloto → decisão de N → campanha formal~~ — **feito em 2 das 3 máquinas** (`hype5`, Tesla K80, N=50, job 819665, 20/20 condições dentro da meta; `draco1`, Tesla K20m, N=60, job 819680, 20/20 condições dentro da meta). Falta `blaise` (Tesla P100, piloto job 819682 pendente na fila do Slurm).
+6. ~~Estender `analysis/analisar_campanhas.py`/`analysis/resultados-comparativos.md` com os novos dados do AMD~~ — feito. Mesma extensão feita para `hype5` e `draco1`.
+7. Revisar proposta e apresentação da Etapa 1 com os resultados e a extensão multi-fabricante já implementada e validada em hardware real (5 NVIDIA + 1 AMD + 2 Tesla; falta `blaise` para fechar o inventário completo).
 8. Criar os slides da apresentação da Proposta (`presentation/` ainda vazia).
 
 ## Limitações conhecidas
@@ -170,3 +181,23 @@ inferidas.
   única presumida. Implementado em `analysis/analisar_campanhas.py`; detalhado em `docs/metricas.md`.
   Também motivou a decisão de N=50 (em vez de 30) para a campanha formal AMD, cujo piloto real mostrou
   CoV de pior caso (14,26%) bem acima do observado nas máquinas NVIDIA.
+
+### 7. Extensão à classe "Tesla" (NVIDIA datacenter) validada em duas máquinas reais
+- **Contexto:** com a metodologia de N corrigida (item 6), o mesmo ciclo (smoke test → piloto →
+  decisão de N → campanha formal → verificação de precisão real) foi aplicado às duas máquinas Tesla
+  disponíveis no momento (`hype5`, Tesla K80; `draco1`, Tesla K20m — a terceira, `blaise`, estava
+  ocupada por outro usuário e ficou com um piloto pendente na fila).
+- **Resultado:** nenhum bug de código encontrado em nenhuma das duas máquinas (diferente do AMD, que
+  teve 3 bugs reais corrigidos). Pilotos reais mostraram piores casos de CoV semelhantes ou maiores que
+  o AMD (14,25% no `hype5`, 15,58% no `draco1` — o maior entre as 8 máquinas já pilotadas), motivando
+  N=50 e N=60 respectivamente. As duas campanhas formais atingiram a meta de precisão de 5% em **todas**
+  as 20 condições cada.
+- **Achado adicional:** a captura de PCIe via sysfs (`manifest["pcie_confirmed"]`, criada originalmente
+  para resolver a ambiguidade de índice em multi-GPU no `lunaris`) também resolveu, nas duas máquinas
+  Tesla, um problema distinto — o preflight não conseguia capturar geração/largura PCIe **de forma
+  alguma** nesses drivers mais antigos (não só em multi-GPU), aparentemente por formatação divergente do
+  `pci_bus_id` entre `nvidia-smi` e sysfs. Documentado em `docs/controles-e-limitacoes.md`.
+- **Observação em aberto:** o `hype5` (Tesla K80) teve a menor eficiência de pico de PCIe entre todas as
+  máquinas com link "cheio" (~57% H2D contra ~87% do `lunaris`) — hipótese não verificada sobre o switch
+  PCIe interno compartilhado entre as duas GPUs físicas da placa K80, registrada como limitação em vez de
+  conclusão — ver `analysis/resultados-comparativos.md`.

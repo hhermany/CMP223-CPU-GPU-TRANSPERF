@@ -1,0 +1,1 @@
+Tesla K20m, GPU-52961cdd-b4cd-ff85-c6e7-ddb080b2dc1e, 00000000:42:00.0, 450.248.02, P0, Enabled, 24, 705 MHz, 47.12 W, 225.00 W

@@ -1,7 +1,7 @@
-# Resultados comparativos: campanhas formais nas máquinas do laboratório PCAD (5 NVIDIA + 1 AMD)
+# Resultados comparativos: campanhas formais nas máquinas do laboratório PCAD (5 NVIDIA + 1 AMD + 2 NVIDIA Tesla)
 
 ## Metodologia
-- N=30 repetições nas 5 máquinas NVIDIA, **N=50 na máquina AMD (`lunaris`)**, warmup=5, seed=22301 — N decidido por um procedimento uniforme de duas etapas (projeção a partir de piloto curto + verificação da precisão real atingida a partir dos dados da própria campanha formal), detalhado em `docs/metricas.md`. **A precisão real atingida não é a mesma para todas as máquinas** — ver seção "Precisão real atingida (IC95%)" abaixo; em particular, o `cidia` não atinge a meta de 5% em 7 das 20 condições.
+- N=30 repetições nas 5 máquinas NVIDIA "consumer/workstation", **N=50 na máquina AMD (`lunaris`)**, **N=50 em `hype5` (Tesla K80)**, **N=60 em `draco1` (Tesla K20m)**, warmup=5, seed=22301 — N decidido por um procedimento uniforme de duas etapas (projeção a partir de piloto curto + verificação da precisão real atingida a partir dos dados da própria campanha formal), detalhado em `docs/metricas.md`. **A precisão real atingida não é a mesma para todas as máquinas** — ver seção "Precisão real atingida (IC95%)" abaixo; em particular, o `cidia` não atinge a meta de 5% em 7 das 20 condições.
 - Cada máquina corresponde a um job Slurm formal isolado (`jobs/pcad_transfer_formal.slurm`, gerado por `pcad/executar_campanha_pcad.py`), com `--gres=gpu:1` e partição dedicada (uma partição por nome de máquina física no cluster PCAD), com detecção automática de acelerador (NVIDIA/CUDA ou AMD/ROCm).
 - Métrica: throughput (GB/s) de `cudaMemcpy`/`hipMemcpy` H2D e D2H, memória host pinned (`cudaMallocHost`/`hipHostMalloc`), tempo isolado via `std::chrono::steady_clock` (nenhuma alocação/kernel incluído na medição). Mesmo esquema de colunas de CSV para as duas famílias de acelerador.
 - Dados brutos, proveniência completa (git commit, driver, topologia PCIe, `nvidia-smi`/`rocm-smi`, `lscpu`, checksums SHA-256) em `campaigns/<id>/manifest.json` para cada uma das 6 campanhas.
@@ -12,9 +12,9 @@
 Diferente de uma alegação única de "margem de segurança" calculada a partir de
 um piloto de uma única máquina (prática anterior, corrigida em 2026-09-07 —
 ver `docs/metricas.md`), a precisão de cada campanha formal é reportada aqui a
-partir dos dados **reais** de cada máquina (N=30 nas NVIDIA, N=50 no AMD),
-seguindo a prática recomendada por Georges, Buytaert & Eeckhout (2007) — ver
-`docs/referencias.md`, referência 10.
+partir dos dados **reais** de cada máquina (N=30 nas NVIDIA consumer, N=50 no
+AMD e no `hype5`, N=60 no `draco1`), seguindo a prática recomendada por
+Georges, Buytaert & Eeckhout (2007) — ver `docs/referencias.md`, referência 10.
 
 | Máquina | Condições dentro da meta (5%) | Pior caso (meia-largura IC95%) |
 |---|---:|---|
@@ -24,6 +24,8 @@ seguindo a prática recomendada por Georges, Buytaert & Eeckhout (2007) — ver
 | grace1 | 19/20 | 5,46% (bytes=65536, D2H) — limítrofe |
 | **lunaris** (AMD, N=50) | 19/20 | 5,47% (bytes=65536, D2H) — limítrofe |
 | **cidia** | **13/20** | **18,09%** (bytes=16384, H2D) |
+| **draco1** (Tesla K20m, N=60) | 20/20 | 3,24% (bytes=65536, H2D) |
+| **hype5** (Tesla K80, N=50) | 20/20 | 3,50% (bytes=65536, H2D) |
 
 O `cidia` é a única máquina cuja campanha formal não atinge a meta de precisão
 em uma parcela relevante das condições (todas nos tamanhos menores, ≤65536
@@ -35,8 +37,12 @@ máquinas. O `lunaris` (AMD, N=50) confirma que a escolha de N=50 — maior que 
 N=30 das NVIDIA, decidida a partir da projeção do piloto real dessa máquina —
 foi bem calibrada: apenas 1 de 20 condições fica levemente acima da meta
 (5,47% vs. 5% alvo, `bytes=65536, D2H`), no mesmo patamar do caso limítrofe do
-`grace1` (5,46%), e nada perto da falha do `cidia`. Tabela completa por
-condição em `analysis/resumo_estatistico.csv`.
+`grace1` (5,46%), e nada perto da falha do `cidia`. As duas máquinas Tesla
+(`hype5`, N=50; `draco1`, N=60) atingem a meta em **todas** as 20 condições
+cada, com folga confortável (piores casos 3,50% e 3,24%) — os N maiores que 30,
+decididos a partir da projeção do piloto real de cada máquina (ver
+`docs/metricas.md`), se mostraram bem calibrados nos dois casos. Tabela
+completa por condição em `analysis/resumo_estatistico.csv`.
 
 ## Achado principal: a configuração real do link PCIe explica a maior parte da variação de throughput de pico
 
@@ -48,10 +54,14 @@ condição em `analysis/resumo_estatistico.csv`.
 | tupi3 | RTX 4090 | Gen4 x16 | ~31,5 GB/s | 23,88 GB/s | 26,25 GB/s | ~76% |
 | grace1 | L40S (CPU ARM Grace) | Gen4 x16 | ~31,5 GB/s | 26,51 GB/s | 26,30 GB/s | ~84% |
 | **lunaris** (AMD) | Radeon RX 7900 XT | Gen4 x16 (16,0 GT/s x16, sysfs) | ~31,5 GB/s | **27,45 GB/s** | 27,54 GB/s | **~87%** |
+| **draco1** (Tesla) | Tesla K20m | Gen2 x16 (5,0 GT/s x16, sysfs) | ~8,0 GB/s | 6,23 GB/s | 6,68 GB/s | ~78% |
+| **hype5** (Tesla) | Tesla K80 | Gen3 x16 (8,0 GT/s x16, sysfs) | ~15,75 GB/s | 9,04 GB/s | 10,16 GB/s | ~57% |
 
-O link PCIe real de cada GPU foi obtido automaticamente por campanha via `nvidia-smi --query-gpu=...,pcie.link.gen.current,pcie.link.width.current,...` (caminho NVIDIA) ou via leitura de sysfs endereçada pelo `pci_bus_id` real reportado pelo benchmark (caminho AMD, `manifest["pcie_confirmed"]` — ver `docs/controles-e-limitacoes.md`) — **não foi assumido a partir da especificação nominal da placa**. Isso revelou que o `beagle`, apesar de a GTX 1080 Ti suportar PCIe 3.0 x16, está fisicamente conectado a um link **Gen2 x8** nessa máquina do laboratório — a causa direta do throughput baixo observado, e exatamente o tipo de efeito de topologia física que motivou o pedido original do professor por medições em hardware real e diverso.
+O link PCIe real de cada GPU foi obtido automaticamente por campanha via `nvidia-smi --query-gpu=...,pcie.link.gen.current,pcie.link.width.current,...` (caminho NVIDIA) ou via leitura de sysfs endereçada pelo `pci_bus_id` real reportado pelo benchmark (caminho AMD/Tesla, `manifest["pcie_confirmed"]` — ver `docs/controles-e-limitacoes.md`) — **não foi assumido a partir da especificação nominal da placa**. Isso revelou que o `beagle`, apesar de a GTX 1080 Ti suportar PCIe 3.0 x16, está fisicamente conectado a um link **Gen2 x8** nessa máquina do laboratório — a causa direta do throughput baixo observado, e exatamente o tipo de efeito de topologia física que motivou o pedido original do professor por medições em hardware real e diverso.
 
-O `lunaris` (AMD, Gen4 x16 real) teve a **maior eficiência de pico de todas as 6 máquinas** (~87%, contra ~84% do `grace1` e ~76% das RTX 4070/4090) — um resultado que só pôde ser afirmado com confiança porque a geração/largura do link foi lida via sysfs endereçada pelo `pci_bus_id` real do benchmark (`0000:43:00.0`), não pelo índice ambíguo do preflight (`0000:03:00.0` — ver a limitação de índice de GPU documentada em `docs/controles-e-limitacoes.md`, que motivou essa correção).
+O `lunaris` (AMD, Gen4 x16 real) teve a **maior eficiência de pico de todas as 8 máquinas** (~87%, contra ~84% do `grace1` e ~76% das RTX 4070/4090) — um resultado que só pôde ser afirmado com confiança porque a geração/largura do link foi lida via sysfs endereçada pelo `pci_bus_id` real do benchmark (`0000:43:00.0`), não pelo índice ambíguo do preflight (`0000:03:00.0` — ver a limitação de índice de GPU documentada em `docs/controles-e-limitacoes.md`, que motivou essa correção).
+
+Nas duas máquinas Tesla, a mesma captura autoritativa via sysfs (`docs/controles-e-limitacoes.md`) funcionou apesar de o preflight não ter conseguido capturar geração/largura PCIe em nenhum dos dois casos (aqui não por ambiguidade de índice como no `lunaris`, mas porque o campo veio simplesmente indisponível — ver seção a seguir): `draco1` (Gen2 x16) teve eficiência de ~78%/~84% (H2D/D2H), razoável para uma GPU de 2012; já o `hype5` (Gen3 x16, mesma geração/largura nominal do `cidia`) teve a **menor eficiência de pico entre todas as máquinas com link "cheio"** (~57%/~64%, H2D/D2H) — abaixo até do `cidia` (~46%/~50%), que até agora era a mais baixa observada. Isso é uma observação, não uma conclusão: a Tesla K80 é fisicamente **duas GPUs GK210 na mesma placa**, conectadas ao host por um switch PCIe interno compartilhado — se esse switch divide a banda entre as duas GPUs mesmo quando só uma está em uso (Slurm aloca `--gres=gpu:1`, mas a topologia física da placa é compartilhada), isso explicaria uma eficiência efetiva menor sem que o link nominal (Gen3 x16 até o switch) mude. Essa hipótese não foi verificada experimentalmente nesta rodada — fica registrada como observação em aberto, no mesmo espírito da anomalia do `cidia` a seguir, não como conclusão definitiva.
 
 ## Observação não totalmente explicada: throughput anômalo no `cidia`
 
@@ -93,6 +103,8 @@ Cada linha do resumo estatístico é rastreável ao commit git e ao job Slurm ex
 | tupi3 | pcad-tupi3-job819589_20260907T014757Z | 819589 | c220166 |
 | grace1 | pcad-grace1-job819597_20260907T020311Z | 819597 | 108edd8 |
 | lunaris (AMD, N=50) | pcad-lunaris-job819647_20260907T160453Z | 819647 | 4fdfed5 |
+| draco1 (Tesla K20m, N=60) | pcad-draco1-job819680_20260907T175249Z | 819680 | 11adab4 |
+| hype5 (Tesla K80, N=50) | pcad-hype5-job819665_20260907T174254Z | 819665 | 11adab4 |
 
 ## AMD/ROCm: campanha formal concluída (2026-09-07)
 
@@ -102,13 +114,32 @@ acelerador — ver `docs/objeto-e-escopo.md`), foi validado em hardware real via
 `operation_status=OK`) — ver tabelas acima. Inventário completo de partições NVIDIA/AMD/"Tesla" em
 `docs/inventario-maquinas.md`.
 
-## Extensão pendente: nós "Tesla"
+## Tesla (NVIDIA datacenter): duas máquinas com campanha formal concluída (2026-09-07)
 
-Nós de classe "Tesla" (NVIDIA datacenter — `blaise`, `hype5`, `draco1-7`, ver
-`docs/inventario-maquinas.md`): sem nenhuma campanha (piloto ou formal) executada até o momento — único
-fabricante/classe do inventário ainda sem dados reais. Quando essas campanhas existirem, a extensão desta
-análise é mecânica: adicionar a nova entrada ao dicionário `FORMAL_CAMPAIGNS` em
-`analysis/analisar_campanhas.py` e reexecutar o script — ele já gera `resumo_estatistico.csv` e
-`maquinas.json` de forma agregada para qualquer conjunto de campanhas ali listado (incluindo a
-verificação de precisão real/IC95%, com o `t` de Student correto para qualquer N), sem exigir mudança de
-lógica, como já demonstrado ao adicionar o `lunaris`.
+Das três máquinas de classe "Tesla" identificadas no inventário (`blaise`, `hype5`, `draco1-7` — ver
+`docs/inventario-maquinas.md`), duas já têm ciclo completo (smoke test → piloto → decisão de N →
+campanha formal → verificação de precisão real) executado em hardware real, sem nenhum bug encontrado em
+nenhuma das duas (diferente do AMD, que teve 3 bugs reais corrigidos ao longo do processo):
+
+- **`hype5`** (Tesla K80, job formal 819665): N=50 (mesma projeção de pior caso do piloto — CoV=14,25%,
+  n=41,57 — que motivou o N=50 do AMD), 1000 medições, todas `operation_status=OK`, **20/20 condições**
+  dentro da meta de precisão de 5% (pior caso 3,50%).
+- **`draco1`** (Tesla K20m, job formal 819680, geração mais antiga do laboratório): N=60 (piloto mostrou
+  pior caso CoV=15,58%, n=49,65 — maior que o do `hype5`/AMD, justificando o N maior), 1200 medições,
+  todas `operation_status=OK`, **20/20 condições** dentro da meta de precisão de 5% (pior caso 3,24%).
+
+A terceira máquina Tesla, `blaise` (Tesla P100 ×4, "a opção mais forte tecnicamente" segundo o
+inventário), está com um piloto (N=10, job 819682) submetido e pendente na fila do Slurm — ver seção
+seguinte.
+
+## Extensão pendente: `blaise` (Tesla P100)
+
+`blaise` é a única máquina do inventário ainda sem nenhum dado real coletado. No momento em que este
+documento foi atualizado, o nó estava ocupado por um job de longa duração de outro usuário do laboratório
+(partição de nó único, sem outro node alternativo na mesma partição), e um piloto (N=10, job 819682) foi
+submetido e ficou pendente na fila aguardando o nó liberar. Quando essa campanha (piloto e, em seguida,
+formal) existir, a extensão desta análise é mecânica: adicionar a nova entrada ao dicionário
+`FORMAL_CAMPAIGNS` em `analysis/analisar_campanhas.py` e reexecutar o script — ele já gera
+`resumo_estatistico.csv` e `maquinas.json` de forma agregada para qualquer conjunto de campanhas ali
+listado (incluindo a verificação de precisão real/IC95%, com o `t` de Student correto para qualquer N),
+sem exigir mudança de lógica, como já demonstrado ao adicionar o `lunaris`, o `draco1` e o `hype5`.

@@ -92,9 +92,10 @@ No branch de repetições pares (D2H-first), a transferência H2D é medida mas 
 ## Número de repetições
 
 O número de repetições da campanha formal é **N=30** por tamanho e direção
-para as 5 máquinas NVIDIA já medidas, e **N=50** para a campanha formal AMD
-(`lunaris`) — valores obtidos por um procedimento uniforme, aplicado a
-qualquer máquina, e descrito abaixo. Esse procedimento tem duas etapas
+para as 5 máquinas NVIDIA "consumer/workstation" já medidas, **N=50** para a
+campanha formal AMD (`lunaris`) e para `hype5` (Tesla K80), e **N=60** para
+`draco1` (Tesla K20m) — valores obtidos por um procedimento uniforme, aplicado
+a qualquer máquina, e descrito abaixo. Esse procedimento tem duas etapas
 distintas que não devem ser confundidas: (1) uma **projeção** feita a partir
 de um piloto curto, usada apenas para decidir o N da campanha formal antes de
 rodá-la; e (2) a **verificação da precisão real**, calculada depois, a partir
@@ -145,6 +146,20 @@ precisão — mais de 10× o pior caso NVIDIA, e sozinho já suficiente para
 invalidar a suposição de que a margem de ~8,2× calculada só para o `poti4`
 valeria para qualquer arquitetura.
 
+**Tesla — piloto em `hype5`** (job Slurm 819658, Tesla K80, 10 repetições × 10
+tamanhos × 2 direções,
+`campaigns/pcad-hype5-job819658_20260907T164813Z/transfer.csv`): o pior caso
+foi bytes=65536/D2H, com **CoV=14,25%**, projetando **n=41,57** para 5% de
+precisão — praticamente idêntico em magnitude ao pior caso do `lunaris`
+(41,60), motivando a mesma escolha de N=50.
+
+**Tesla — piloto em `draco1`** (job Slurm 819679, Tesla K20m — a geração mais
+antiga do laboratório, 10 repetições × 10 tamanhos × 2 direções,
+`campaigns/pcad-draco1-job819679_20260907T174737Z/transfer.csv`): o pior caso
+foi bytes=4096/H2D, com **CoV=15,58%**, projetando **n=49,65** para 5% de
+precisão — o maior pior-caso projetado entre as 8 máquinas já pilotadas,
+motivando N=60 (em vez de 50) para essa máquina.
+
 ### Etapa 2 — verificação da precisão real atingida (dados reais, não projeção)
 
 A projeção da Etapa 1 depende de um piloto pequeno (n=10): o próprio CoV
@@ -168,9 +183,10 @@ coletados, em vez de presumir uma margem de segurança fixa calculada uma
 única vez a partir de um piloto de outra máquina (ver `docs/referencias.md`,
 referência 10).
 
-**Resultado da verificação nas 6 campanhas formais já executadas** (5 NVIDIA,
-N=30; 1 AMD, N=50 — meta de precisão: meia-largura do IC95% ≤ 5%; ver
-`analysis/resumo_estatistico.csv` para a tabela completa por condição):
+**Resultado da verificação nas 8 campanhas formais já executadas** (5 NVIDIA,
+N=30; 1 AMD, N=50; `hype5`, N=50; `draco1`, N=60 — meta de precisão:
+meia-largura do IC95% ≤ 5%; ver `analysis/resumo_estatistico.csv` para a
+tabela completa por condição):
 
 | Máquina | Condições que atingem a meta | Pior caso |
 |---|---:|---|
@@ -180,6 +196,8 @@ N=30; 1 AMD, N=50 — meta de precisão: meia-largura do IC95% ≤ 5%; ver
 | grace1 | 19/20 | bytes=65536, D2H, meia-largura=**5,46%** (limítrofe) |
 | lunaris (AMD, N=50) | 19/20 | bytes=65536, D2H, meia-largura=**5,47%** (limítrofe) |
 | **cidia** | **13/20** | bytes=16384, H2D, meia-largura=**18,09%** |
+| draco1 (Tesla K20m, N=60) | 20/20 | bytes=65536, H2D, meia-largura=3,24% |
+| hype5 (Tesla K80, N=50) | 20/20 | bytes=65536, H2D, meia-largura=3,50% |
 
 **Achado importante:** a alegação anterior de "margem de ~8,2× sobre o
 mínimo estatístico" — baseada só na projeção do piloto `poti4` — **não se
@@ -190,7 +208,11 @@ meta de 5% de precisão, com o pior caso quase 4× acima da meta (18,09%). O
 meta). As demais 3 máquinas NVIDIA atingem a meta em todas as 20 condições, e
 o `lunaris` (AMD, N=50) fica no mesmo patamar do `grace1` — apenas 1 condição
 levemente acima da meta (5,47%), validando que N=50 foi uma escolha bem
-calibrada para essa máquina (ver "Decisão de N" abaixo).
+calibrada para essa máquina (ver "Decisão de N" abaixo). As duas máquinas
+Tesla (`hype5`, N=50; `draco1`, N=60) atingem a meta em todas as 20 condições
+cada, com folga confortável (piores casos 3,50% e 3,24%) — os N maiores que
+30, decididos a partir da projeção do piloto real de cada máquina, se
+mostraram bem calibrados nos dois casos.
 
 Isso é consistente com a observação já registrada em
 `analysis/resultados-comparativos.md` de que o `cidia` tem variabilidade
@@ -225,15 +247,43 @@ consistente com a proposta desta metodologia de reportar a exceção
 honestamente em vez de escondê-la atrás de uma margem presumida — o mesmo
 padrão já adotado para o `cidia` e o `grace1`.
 
+### Decisão de N para as campanhas formais Tesla (`hype5` e `draco1`)
+
+**`hype5` (Tesla K80):** o pior caso do piloto (n=41,57, bytes=65536/D2H,
+CoV=14,25%) é praticamente idêntico em magnitude ao pior caso do `lunaris`
+(41,60) — aplicando a mesma margem de ~20%, a campanha formal usou **N=50**.
+
+**Resultado real (job Slurm 819665, 2026-09-07, 1000 medições, todas
+`operation_status=OK`)**: aplicando a Etapa 2, **20 das 20 condições atingem a
+meta de 5%**, pior caso 3,50% (bytes=65536, H2D) — folga maior que a do
+`lunaris`/`grace1`, confirmando N=50 como uma escolha bem calibrada também
+para essa máquina.
+
+**`draco1` (Tesla K20m):** o pior caso do piloto (n=49,65, bytes=4096/H2D,
+CoV=15,58%) é o maior entre as 8 máquinas já pilotadas. Aplicando a mesma
+margem de ~20% (49,65 × 1,20 ≈ 59,58), a campanha formal usou **N=60** — o
+único N do projeto diferente de 30/50, decidido especificamente por essa
+máquina ter mostrado mais variabilidade no piloto que qualquer outra já
+medida.
+
+**Resultado real (job Slurm 819680, 2026-09-07, 1200 medições, todas
+`operation_status=OK`)**: aplicando a Etapa 2, **20 das 20 condições atingem a
+meta de 5%**, pior caso 3,24% (bytes=65536, H2D) — a melhor folga entre todas
+as máquinas com N>30, confirmando que N=60 (em vez de manter N=50 por
+consistência numérica) foi a decisão correta para essa máquina.
+
 **Cálculo do custo operacional:**
 - NVIDIA: 30 repetições × 10 tamanhos × 2 direções = **600 medições** por campanha formal.
-- AMD: 50 repetições × 10 tamanhos × 2 direções = **1000 medições** por campanha formal.
+- AMD e `hype5` (Tesla K80): 50 repetições × 10 tamanhos × 2 direções = **1000 medições** por campanha formal.
+- `draco1` (Tesla K20m): 60 repetições × 10 tamanhos × 2 direções = **1200 medições** por campanha formal.
 - Tempo observado nas campanhas formais já executadas: da ordem de 1 a 2
   minutos por campanha NVIDIA (N=30) (ver `command.txt`/timestamps em cada
-  `campaigns/pcad-<máquina>-job<id>_*/manifest.json`); a campanha AMD (N=50)
-  deve levar proporcionalmente mais tempo, mas continua plenamente viável.
+  `campaigns/pcad-<máquina>-job<id>_*/manifest.json`); as campanhas com N=50/60
+  levam proporcionalmente mais tempo, mas continuam plenamente viáveis (a do
+  `draco1`, a mais longa até agora, terminou em minutos, bem dentro do limite
+  de tempo do job).
 
-**Anexo — reprodução dos cálculos:** a projeção da Etapa 1 (NVIDIA e AMD) foi
+**Anexo — reprodução dos cálculos:** a projeção da Etapa 1 (NVIDIA, AMD e Tesla) foi
 obtida lendo diretamente os CSVs dos respectivos pilotos, agrupando por
 `(bytes, direction)`, calculando média e desvio-padrão amostral de `GBps`, e
 aplicando a fórmula com o `t` correspondente ao df do piloto (`t=2.262`,
