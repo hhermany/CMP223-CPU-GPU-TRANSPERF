@@ -24,13 +24,16 @@ NVIDIA "Tesla" — são coisas diferentes, Tesla é uma linha da própria NVIDIA
 `docs/inventario-maquinas.md`, levantado via `sinfo -N -o "%N %P %G"` em 2026-09-07. Resumo: `lunaris`/
 `sirius` para AMD/ROCm; `blaise`/`hype5`/`draco1-7` (partição `shared`) para NVIDIA Tesla.
 
-**AMD (`lunaris`): validado em hardware real** (2026-09-07, job 819607) — compilação com `hipcc`,
-preflight e um piloto de N=10 rodaram com sucesso. Faltava, na origem, apenas identificar o N correto da
-campanha formal: o piloto mostrou CoV de pior caso 14,26% (bem acima do observado nas máquinas NVIDIA),
-levando à decisão de **N=50** em vez do N=30 usado nas demais máquinas — justificativa completa em
-`docs/metricas.md`, seção "Número de repetições".
+**AMD (`lunaris`): campanha formal concluída** (2026-09-07). Sequência completa: smoke test (job 819607,
+compilação `hipcc`/preflight/piloto N=10 com sucesso) → decisão de N=50 (piloto mostrou CoV de pior caso
+14,26%, bem acima do observado nas máquinas NVIDIA — justificativa completa em `docs/metricas.md`, seção
+"Número de repetições") → campanha formal (job 819647, N=50, submetida com o comando abaixo). Resultado:
+1000 medições, todas `operation_status=OK`, 19/20 condições dentro da meta de precisão de 5% (pior caso
+5,47%), maior eficiência de PCIe de pico entre as 6 máquinas já medidas (~87%) — ver
+`analysis/resultados-comparativos.md`.
 
-**Comando para submeter a campanha formal AMD (via o gerador, não editar `jobs/*.slurm` manualmente):**
+**Comando usado para submeter a campanha formal AMD** (via o gerador, não editar `jobs/*.slurm`
+manualmente — reutilizável para qualquer campanha futura, bastando trocar `--partition`/`--label`):
 
 ```bash
 python3 pcad/executar_campanha_pcad.py submit \
@@ -43,9 +46,10 @@ python3 pcad/executar_campanha_pcad.py submit \
   --time 00:30:00
 ```
 
-Após a campanha rodar e os resultados serem copiados para `campaigns/`, adicionar a entrada
-`"lunaris": "pcad-lunaris-job<ID>_<timestamp>"` ao dicionário `FORMAL_CAMPAIGNS` em
-`analysis/analisar_campanhas.py` e reexecutar o script — ele calcula automaticamente a precisão real
+A entrada `"lunaris": "pcad-lunaris-job819647_20260907T160453Z"` já está no dicionário
+`FORMAL_CAMPAIGNS` de `analysis/analisar_campanhas.py` — o script calcula automaticamente a precisão real
 (IC95%) atingida por `(bytes, direção)` usando o `t` de Student correto para N=50 (df=49).
 
-Nós "Tesla" (`blaise`, `hype5`, `draco1-7`): ainda sem piloto ou campanha formal executados.
+Nós "Tesla" (`blaise`, `hype5`, `draco1-7`): ainda sem piloto ou campanha formal executados — único
+fabricante/classe pendente no inventário. O procedimento é o mesmo: piloto curto (N≈10) → decidir N via
+`docs/metricas.md` → submeter com este mesmo gerador, trocando `--partition` e `--repetitions`.

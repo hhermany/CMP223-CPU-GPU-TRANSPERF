@@ -1,0 +1,1 @@
+AMDSMI Tool: 26.2.2+c2d9476115 | AMDSMI Library version: 26.2.2 | ROCm version: 7.2.3 | amdgpu version: 6.3.6 | hsmp version: N/A

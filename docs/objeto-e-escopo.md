@@ -102,13 +102,15 @@ na partição `shared`, Tesla K20m — a geração mais antiga do laboratório).
 distintos: Tesla é a linha de GPU de datacenter da própria NVIDIA, não uma marca AMD.
 
 AMD (`lunaris`): validado em hardware real via smoke test (2026-09-07, job 819607 — compilação `hipcc`,
-preflight e piloto de N=10 com sucesso, ver `docs/controles-e-limitacoes.md`). Pendente: rodar a
-campanha formal com **N=50** (não N=30 — o piloto real mostrou CoV de pior caso muito maior que nas
-máquinas NVIDIA; justificativa completa em `docs/metricas.md`) e repetir a verificação de precisão real
-sobre esses dados.
+preflight e piloto de N=10 com sucesso) e **campanha formal concluída** (job 819647, N=50 — decidido a
+partir do piloto real, não N=30 — justificativa completa em `docs/metricas.md`). Resultado: 1000
+medições, todas `operation_status=OK`, 19/20 condições dentro da meta de precisão de 5%, e a maior
+eficiência de PCIe de pico entre as 6 máquinas já medidas (~87%) — ver
+`analysis/resultados-comparativos.md`.
 
-Nós "Tesla" (`blaise`, `hype5`, `draco1-7`): ainda sem piloto ou campanha formal. O código já suporta as
-duas famílias de acelerador — detecção automática, benchmark HIP e preflight ROCm — falta apenas a
-execução em hardware real, que depende de acesso operacional ao PCAD. Enquanto essas campanhas não
-existirem, este projeto não fará nenhuma afirmação comparativa entre fabricantes — apenas entre as
-configurações já efetivamente medidas.
+Nós "Tesla" (`blaise`, `hype5`, `draco1-7`): ainda sem piloto ou campanha formal — única extensão
+pendente no momento. O código já suporta as duas famílias de acelerador — detecção automática, benchmark
+HIP e preflight ROCm — falta apenas a execução em hardware real, que depende de acesso operacional ao
+PCAD. Enquanto essas campanhas não existirem, este projeto não fará nenhuma afirmação comparativa entre
+fabricantes de classe "Tesla" — apenas entre as configurações já efetivamente medidas (5 NVIDIA consumer
++ 1 AMD).

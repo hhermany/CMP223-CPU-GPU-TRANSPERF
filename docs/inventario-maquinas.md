@@ -62,12 +62,14 @@ detalhamento por nó; reconsultar antes de assumir disponibilidade atual.)
   `analysis/resultados-comparativos.md`): `beagle`, `cidia`, `tupi` (`tupi3` usado), `poti` (`poti2`
   usado), `grace` (`grace1` usado). `saude` é a mesma classe (GTX 1080 Ti) mas ainda sem campanha
   formal própria.
-- **NVIDIA, datacenter "Tesla"** (extensão pendente de execução): `blaise` (Tesla P100, a opção mais
-  forte tecnicamente, mas ocupada no momento da consulta), `hype5` (Tesla K80, livre), `draco1-7`
-  (Tesla K20m, a geração mais antiga do cluster — partição `shared`, não uma partição dedicada).
-- **AMD/ROCm** (extensão pendente de execução, código já implementado — ver
-  `benchmark/gpu_transfer_benchmark_hip.cpp`): `lunaris` (2 GPUs, livre — melhor opção para a primeira
-  campanha AMD) e `sirius` (1 GPU, livre, sem limite de tempo).
+- **NVIDIA, datacenter "Tesla"** (extensão pendente de execução — único fabricante/classe do inventário
+  ainda sem dados reais): `blaise` (Tesla P100, a opção mais forte tecnicamente, mas ocupada no momento
+  da consulta), `hype5` (Tesla K80, livre), `draco1-7` (Tesla K20m, a geração mais antiga do cluster —
+  partição `shared`, não uma partição dedicada).
+- **AMD/ROCm** — `lunaris` (2 GPUs): **campanha formal concluída** (job 819647, N=50, 1000 medições,
+  todas `operation_status=OK`, 19/20 condições dentro da meta de precisão de 5%, maior eficiência de
+  PCIe de pico entre as 6 máquinas já medidas — ver `analysis/resultados-comparativos.md`). `sirius`
+  (1 GPU, livre, sem limite de tempo) segue como candidata caso se queira uma segunda máquina AMD.
 
 Nota sobre `lunaris`/`sirius`: a Radeon RX 7900 XT é uma GPU **consumer** (arquitetura RDNA3), não da
 linha "Instinct" (datacenter) da AMD. O suporte ROCm em GPUs consumer costuma funcionar, mas é

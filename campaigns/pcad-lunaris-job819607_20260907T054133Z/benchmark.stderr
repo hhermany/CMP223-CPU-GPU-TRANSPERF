@@ -1,0 +1,14 @@
+benchmark=cmp223_gpu_transfer
+accelerator=AMD/ROCm(HIP)
+gpu_name=Radeon RX 7900 XT
+pci_bus_id=0000:43:00.0
+compute_capability=11.0
+host_memory=pinned/page-locked
+repetitions=10
+warmup=5
+seed=22301
+timer=std::chrono::steady_clock
+timed_operation=blocking hipMemcpy only
+size_order=randomized_for_each_repetition_by_seed
+pcie_metadata=collect_with_external_preflight
+benchmark_status=PASS

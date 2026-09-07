@@ -168,8 +168,8 @@ coletados, em vez de presumir uma margem de segurança fixa calculada uma
 única vez a partir de um piloto de outra máquina (ver `docs/referencias.md`,
 referência 10).
 
-**Resultado da verificação nas 5 campanhas formais NVIDIA já executadas**
-(meta de precisão: meia-largura do IC95% ≤ 5%; ver
+**Resultado da verificação nas 6 campanhas formais já executadas** (5 NVIDIA,
+N=30; 1 AMD, N=50 — meta de precisão: meia-largura do IC95% ≤ 5%; ver
 `analysis/resumo_estatistico.csv` para a tabela completa por condição):
 
 | Máquina | Condições que atingem a meta | Pior caso |
@@ -178,6 +178,7 @@ referência 10).
 | poti2 | 20/20 | bytes=262144, D2H, meia-largura=4,53% |
 | tupi3 | 20/20 | bytes=65536, H2D, meia-largura=3,16% |
 | grace1 | 19/20 | bytes=65536, D2H, meia-largura=**5,46%** (limítrofe) |
+| lunaris (AMD, N=50) | 19/20 | bytes=65536, D2H, meia-largura=**5,47%** (limítrofe) |
 | **cidia** | **13/20** | bytes=16384, H2D, meia-largura=**18,09%** |
 
 **Achado importante:** a alegação anterior de "margem de ~8,2× sobre o
@@ -186,7 +187,10 @@ sustenta para os dados reais do `cidia`**: 7 das 20 condições medidas (todos
 os tamanhos ≤65536 bytes, ambas as direções em alguns casos) não atingem a
 meta de 5% de precisão, com o pior caso quase 4× acima da meta (18,09%). O
 `grace1` também tem uma condição limítrofe (5,46%, marginalmente acima da
-meta). As demais 3 máquinas atingem a meta em todas as 20 condições.
+meta). As demais 3 máquinas NVIDIA atingem a meta em todas as 20 condições, e
+o `lunaris` (AMD, N=50) fica no mesmo patamar do `grace1` — apenas 1 condição
+levemente acima da meta (5,47%), validando que N=50 foi uma escolha bem
+calibrada para essa máquina (ver "Decisão de N" abaixo).
 
 Isso é consistente com a observação já registrada em
 `analysis/resultados-comparativos.md` de que o `cidia` tem variabilidade
@@ -208,10 +212,18 @@ máquina.
 Usando a projeção da Etapa 1 (n=41,60 no pior caso) mais uma margem de ~20%
 para cobrir a incerteza de estimar CoV com um piloto de apenas 10 amostras
 (erro-padrão relativo do CoV ≈23,6%, o que pode deslocar a projeção
-sensivelmente), a campanha formal AMD usa **N=50**. Após executá-la, a mesma
-verificação da Etapa 2 deve ser aplicada aos dados reais — se alguma condição
-ainda não atingir 5% mesmo com N=50, isso deve ser documentado como limitação
-real, não escondido, seguindo o mesmo padrão adotado para o `cidia`.
+sensivelmente), a campanha formal AMD usou **N=50**.
+
+**Resultado real (job Slurm 819647, 2026-09-07, 1000 medições, todas
+`operation_status=OK`)**: aplicando a Etapa 2 sobre os dados reais, **19 das
+20 condições atingem a meta de 5%**; a única exceção é `bytes=65536, D2H`,
+com meia-largura de **5,47%** — levemente acima da meta, no mesmo patamar do
+caso limítrofe já observado no `grace1` (5,46%), e muito distante da falha
+séria do `cidia` (18,09%). N=50 se mostrou uma escolha bem calibrada: não
+perfeita (uma condição ainda fica marginalmente acima do alvo), mas
+consistente com a proposta desta metodologia de reportar a exceção
+honestamente em vez de escondê-la atrás de uma margem presumida — o mesmo
+padrão já adotado para o `cidia` e o `grace1`.
 
 **Cálculo do custo operacional:**
 - NVIDIA: 30 repetições × 10 tamanhos × 2 direções = **600 medições** por campanha formal.

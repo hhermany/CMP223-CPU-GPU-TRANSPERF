@@ -36,8 +36,7 @@ FORMAL_CAMPAIGNS = {
     "cidia": "pcad-cidia-job819588_20260907T014340Z",
     "tupi3": "pcad-tupi3-job819589_20260907T014757Z",
     "grace1": "pcad-grace1-job819597_20260907T020311Z",
-    # Quando a campanha formal AMD (lunaris, N=50 - ver docs/metricas.md)
-    # existir, adicionar aqui: "lunaris": "pcad-lunaris-job<ID>_<timestamp>".
+    "lunaris": "pcad-lunaris-job819647_20260907T160453Z",
 }
 
 # Meta de precisao relativa (meia-largura do IC95% / media) usada para
