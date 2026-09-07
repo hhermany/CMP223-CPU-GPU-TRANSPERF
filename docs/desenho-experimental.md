@@ -149,13 +149,13 @@ Inventário completo de GPUs por partição do PCAD (NVIDIA "consumer", NVIDIA
 
 AMD/ROCm: implementado (mesmo protocolo, via
 `benchmark/gpu_transfer_benchmark_hip.cpp`, detectado automaticamente pelo job
-Slurm sem intervenção manual — ver `docs/objeto-e-escopo.md`) e **validado em
-hardware real** via smoke test em `lunaris` (job 819607: compilação com
-`hipcc`, preflight, coleta e um piloto de N=10, todos executados com sucesso —
-ver `docs/controles-e-limitacoes.md`). Pendente: rodar a campanha formal em
-`lunaris` com **N=50** (decisão justificada em `docs/metricas.md`) e repetir a
-verificação de precisão real (Etapa 2) sobre os dados dessa campanha.
+Slurm sem intervenção manual — ver `docs/objeto-e-escopo.md`), **validado em
+hardware real** via smoke test em `lunaris` (job 819607) e **campanha formal
+concluída** (job 819647, N=50, 1000 medições, todas `operation_status=OK`;
+19/20 condições atingem a meta de precisão de 5% — ver `docs/metricas.md` e
+`analysis/resultados-comparativos.md`). Maior eficiência de PCIe de pico
+observada entre as 6 máquinas medidas (~87%).
 
 Nós de classe "Tesla" (NVIDIA datacenter — `blaise`, `hype5`, `draco1-7`):
 identificados no inventário, ainda sem nenhuma campanha (piloto ou formal)
-executada.
+executada — única extensão pendente no momento.

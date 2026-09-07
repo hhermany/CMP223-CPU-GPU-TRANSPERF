@@ -33,5 +33,12 @@
     "campaign_id": "pcad-grace1-job819597_20260907T020311Z",
     "git_commit": "108edd8bf9ef",
     "total_rows": 600
+  },
+  "lunaris": {
+    "gpu_name": "Radeon RX 7900 XT",
+    "pci_bus_id": "0000:43:00.0",
+    "campaign_id": "pcad-lunaris-job819647_20260907T160453Z",
+    "git_commit": "4fdfed5e175a",
+    "total_rows": 1000
   }
 }

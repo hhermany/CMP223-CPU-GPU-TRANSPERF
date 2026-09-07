@@ -1,0 +1,31 @@
+
+
+============================ ROCm System Management Interface ============================
+============================== Version of System Component ===============================
+Driver version: 6.3.6
+==========================================================================================
+======================================= Unique ID ========================================
+GPU[0]		: Unique ID: 0xf182ffe37ff41e92
+GPU[1]		: Unique ID: 0x21556f108e5669a9
+==========================================================================================
+====================================== Product Info ======================================
+GPU[0]		: Card Series: 		Radeon RX 7900 XT
+GPU[0]		: Card Model: 		0x744c
+GPU[0]		: Card Vendor: 		Advanced Micro Devices, Inc. [AMD/ATI]
+GPU[0]		: Card SKU: 		TIC106715
+GPU[0]		: Subsystem ID: 	0x2423
+GPU[0]		: Device Rev: 		0xcc
+GPU[0]		: Node ID: 		2
+GPU[0]		: GUID: 		647
+GPU[0]		: GFX Version: 		gfx1100
+GPU[1]		: Card Series: 		Radeon RX 7900 XT
+GPU[1]		: Card Model: 		0x744c
+GPU[1]		: Card Vendor: 		Advanced Micro Devices, Inc. [AMD/ATI]
+GPU[1]		: Card SKU: 		TIC106715
+GPU[1]		: Subsystem ID: 	0x2423
+GPU[1]		: Device Rev: 		0xcc
+GPU[1]		: Node ID: 		1
+GPU[1]		: GUID: 		45221
+GPU[1]		: GFX Version: 		gfx1100
+==========================================================================================
+================================== End of ROCm SMI Log ===================================

@@ -54,9 +54,10 @@ Medição experimental em sistema real por microbenchmark CUDA/HIP.
 
 ## Estado em 07 de setembro de 2026
 
-- Acesso ao PCAD confirmado; campanhas formais (n=30) executadas e commitadas em **5 máquinas NVIDIA**
-  do laboratório (`beagle`, `poti2`, `cidia`, `tupi3`, `grace1`), cobrindo PCIe de Gen2 x8 a Gen4 x16.
-- Análise comparativa entre as 5 máquinas produzida (`analysis/resultados-comparativos.md`,
+- Acesso ao PCAD confirmado; campanhas formais executadas e commitadas em **6 máquinas** do laboratório:
+  **5 NVIDIA** (n=30 — `beagle`, `poti2`, `cidia`, `tupi3`, `grace1`, cobrindo PCIe de Gen2 x8 a Gen4 x16)
+  e **1 AMD** (N=50 — `lunaris`, job 819647, Gen4 x16, maior eficiência de pico observada entre as 6, ~87%).
+- Análise comparativa entre as 6 máquinas produzida (`analysis/resultados-comparativos.md`,
   `analysis/analisar_campanhas.py`), incluindo a validação do throughput medido contra a banda teórica do
   link PCIe real de cada máquina — item central do experimento conforme o Prof. Lucas.
 - Justificativa estatística de N=30 fortalecida com cálculo formal de CoV/n (Hoefler & Belli) a partir dos
@@ -72,18 +73,22 @@ Medição experimental em sistema real por microbenchmark CUDA/HIP.
   sustentava para o `cidia` (7 de 20 condições abaixo da meta de 5%). O procedimento de decisão de N foi
   corrigido para ser uniforme e verificado a posteriori em todas as máquinas — ver `docs/metricas.md`. O
   piloto real do `lunaris` também projetou um N bem maior (N=50, não 30) que o das máquinas NVIDIA.
-- **Ainda não executado**: a campanha formal em hardware AMD real (usará N=50, ver acima); nós "Tesla"
-  (`blaise`, `hype5`, `draco1-7`) sem piloto ou campanha até o momento.
+- **Campanha formal AMD concluída** (job 819647, N=50, 1000 medições, todas `operation_status=OK`,
+  19/20 condições dentro da meta de precisão de 5%) — ver `docs/metricas.md` e
+  `analysis/resultados-comparativos.md`.
+- **Ainda não executado**: nós "Tesla" (`blaise`, `hype5`, `draco1-7`) — sem piloto ou campanha até o
+  momento; único fabricante/classe do inventário ainda sem dados reais.
 
 ## Próximos passos
 
 1. ~~Identificar e reservar nó(s) AMD do PCAD~~ — feito (`lunaris`, ver `docs/inventario-maquinas.md`).
 2. ~~Compilar e validar `gpu_transfer_benchmark_hip.cpp` com `hipcc` em hardware AMD real~~ — feito (smoke test, job 819607).
 3. ~~Rodar piloto curto (n=10) no `lunaris` para recalcular CoV/N~~ — feito; N decidido: **50**.
-4. Executar a campanha formal (N=50) no `lunaris`, com a mesma proveniência já usada nas NVIDIA (comando em `pcad/README.md`).
-5. Identificar e reservar nó(s) de classe "Tesla" do PCAD e repetir o ciclo piloto → decisão de N → campanha formal.
-6. Estender `analysis/analisar_campanhas.py`/`analysis/resultados-comparativos.md` com os novos dados, incluindo a verificação de precisão real (IC95%) de cada nova campanha.
-7. Revisar proposta e apresentação da Etapa 1 com os resultados e a extensão multi-fabricante já implementada.
+4. ~~Executar a campanha formal (N=50) no `lunaris`~~ — **feito** (job 819647, 1000 medições, todas `operation_status=OK`, 19/20 condições dentro da meta de 5% de precisão, maior eficiência de PCIe de pico entre as 6 máquinas medidas ~87%).
+5. Identificar e reservar nó(s) de classe "Tesla" do PCAD e repetir o ciclo piloto → decisão de N → campanha formal — **único fabricante/classe do inventário ainda sem dados reais**.
+6. ~~Estender `analysis/analisar_campanhas.py`/`analysis/resultados-comparativos.md` com os novos dados do AMD~~ — feito.
+7. Revisar proposta e apresentação da Etapa 1 com os resultados e a extensão multi-fabricante já implementada e validada em hardware real (5 NVIDIA + 1 AMD).
+8. Criar os slides da apresentação da Proposta (`presentation/` ainda vazia).
 
 ## Limitações conhecidas
 
