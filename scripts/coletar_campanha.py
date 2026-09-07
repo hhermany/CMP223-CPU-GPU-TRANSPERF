@@ -65,21 +65,31 @@ def sha256(path: Path) -> str:
 
 def execute(command: list[str], stdout_path: Path, stderr_path: Path) -> dict:
     started = dt.datetime.now(dt.timezone.utc)
-    with stdout_path.open("w", encoding="utf-8") as stdout, stderr_path.open(
-        "w", encoding="utf-8"
-    ) as stderr:
-        result = subprocess.run(
-            command,
-            stdout=stdout,
-            stderr=stderr,
-            text=True,
-            check=False,
-        )
+    try:
+        with stdout_path.open("w", encoding="utf-8") as stdout, stderr_path.open(
+            "w", encoding="utf-8"
+        ) as stderr:
+            result = subprocess.run(
+                command,
+                stdout=stdout,
+                stderr=stderr,
+                text=True,
+                check=False,
+            )
+        returncode = result.returncode
+    except OSError as exc:
+        # Comando nao pode nem ser executado (ex: binario de arquitetura
+        # incompativel, "Exec format error" em nodes ARM/aarch64 como o
+        # grace). Registrar como falha em vez de derrubar a coleta inteira.
+        stderr_path.write_text(f"OSError ao executar {command!r}: {exc}\n", encoding="utf-8")
+        if not stdout_path.exists():
+            stdout_path.write_text("", encoding="utf-8")
+        returncode = -1
     finished = dt.datetime.now(dt.timezone.utc)
     return {
         "command": command,
         "command_shell": shlex.join(command),
-        "returncode": result.returncode,
+        "returncode": returncode,
         "started_utc": started.isoformat(),
         "finished_utc": finished.isoformat(),
         "stdout_file": stdout_path.name,
