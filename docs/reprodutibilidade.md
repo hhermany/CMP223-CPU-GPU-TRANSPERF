@@ -2,11 +2,16 @@
 
 Cada campanha deve resultar em um diretório identificado por host, contexto e data/hora UTC.
 
+`benchmark_source` preserva o código-fonte efetivamente compilado — `.cu`
+(NVIDIA/CUDA) ou `.cpp` (AMD/ROCm/HIP), conforme o acelerador detectado
+automaticamente pelo job no nó alocado (ver `docs/objeto-e-escopo.md`). A
+estrutura do restante do diretório é idêntica para as duas variantes.
+
 ```text
 campaigns/<campaign_id>/
 ├── transfer.csv
 ├── benchmark.stderr
-├── benchmark_source.cu
+├── benchmark_source.cu | benchmark_source.cpp
 ├── gpu_identity.txt
 ├── pcie_query.txt
 ├── gpu_topology.txt

@@ -8,10 +8,10 @@ A campanha principal é um microbenchmark de transferências H2D e D2H. Nenhum k
 
 - H2D: host → device, RAM → memória da GPU.
 - D2H: device → host, memória da GPU → RAM.
-- Memória host: pinned/page-locked, alocada com `cudaMallocHost`.
+- Memória host: pinned/page-locked, alocada com `cudaMallocHost` (NVIDIA) ou `hipHostMalloc` (AMD).
 - Métrica principal: throughput efetivo em GB/s.
-- Plataforma inicial: NVIDIA GeForce RTX 3060 na VM `Sisyphus`.
-- Extensão: outras GPUs e configurações PCIe somente quando houver acesso e evidência medida.
+- Plataformas medidas: 5 máquinas NVIDIA do laboratório PCAD (`beagle`, `poti2`, `cidia`, `tupi3`, `grace1`; ver `analysis/resultados-comparativos.md`) e o piloto original em RTX 3060 na VM `Sisyphus`.
+- Extensão: suporte a GPUs AMD via ROCm/HIP implementado (`benchmark/gpu_transfer_benchmark_hip.cpp`); campanha em hardware AMD real ainda pendente de acesso a um nó do PCAD — ver `proposal/README.md`, "Próximos passos".
 
 ## Estrutura
 
@@ -29,16 +29,25 @@ references/     referências consultadas
 
 ## Execução local
 
-Compilação:
+Compilação (NVIDIA/CUDA):
 
 ```bash
 nvcc -O3 -std=c++17 benchmark/gpu_transfer_benchmark.cu \
   -o benchmark/gpu_transfer_benchmark
 ```
 
-### Exemplo de campanha piloto
+Compilação (AMD/ROCm):
 
-Os parâmetros abaixo correspondem a uma execução piloto e não constituem automaticamente o desenho da campanha formal.
+```bash
+hipcc -O3 -std=c++17 benchmark/gpu_transfer_benchmark_hip.cpp \
+  -o benchmark/gpu_transfer_benchmark_hip
+```
+
+### Parâmetros da campanha formal
+
+Fixados e justificados em `docs/metricas.md`: **n=30** repetições, **5** aquecimentos, seed **22301**,
+10 tamanhos de 1 KiB a 256 MiB. Exemplo de execução local (NVIDIA; para AMD, trocar `--benchmark` e
+`--benchmark-source` pelos equivalentes `_hip`):
 
 ```bash
 python3 scripts/coletar_campanha.py \
@@ -52,13 +61,20 @@ python3 scripts/coletar_campanha.py \
   --sizes 1024 4096 16384 65536 262144 1048576 4194304 16777216 67108864 268435456
 ```
 
-Tamanhos, repetições, aquecimentos e seed da campanha formal deverão ser definidos e justificados antes da coleta utilizada para as conclusões finais.
-
 ## PCAD
 
-A execução no PCAD será feita por Slurm. O job deve compilar e executar no nó alocado, usando `$SCRATCH` para arquivos temporários e copiando os artefatos da campanha para `campaigns/` no diretório do projeto ao final.
+A execução no PCAD é feita por Slurm (`jobs/pcad_transfer_formal.slurm`, gerado por
+`pcad/executar_campanha_pcad.py submit --partition <partição> ...`). O job compila e executa no nó
+alocado, usando `$SCRATCH` para arquivos temporários e copiando os artefatos da campanha para
+`campaigns/` no diretório do projeto ao final — mesmo em caso de falha parcial.
 
-O usuário não precisa de acesso root para executar o benchmark. Informações não visíveis dentro da VM devem ser registradas como limitações, nunca inferidas.
+O job detecta automaticamente, sem intervenção manual, se o nó tem `nvcc` (NVIDIA/CUDA) ou `hipcc`
+(AMD/ROCm) no `PATH`, e compila/executa a variante de benchmark correspondente — o mesmo comando de
+submissão serve para qualquer partição do PCAD, independente do fabricante do acelerador.
+
+O usuário não precisa de acesso root para executar o benchmark. Informações de topologia física não
+observáveis pelo sistema operacional do nó (ex.: root port completo do PCIe, atividade de outras VMs)
+devem ser registradas como limitações, nunca inferidas.
 
 ## Reprodutibilidade
 
@@ -66,10 +82,11 @@ Cada campanha deve preservar:
 
 - CSV bruto;
 - stderr do benchmark;
+- código-fonte compilado (`.cu` ou `.cpp`, conforme o acelerador);
 - comando completo;
 - commit Git, quando disponível;
 - identidade da GPU;
-- driver e CUDA;
+- driver e CUDA/ROCm;
 - PCIe exposto;
 - CPU/NUMA visíveis;
 - memória e swap;

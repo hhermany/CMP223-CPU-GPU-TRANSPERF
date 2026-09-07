@@ -12,13 +12,25 @@ O script cria um arquivo .slurm em jobs/ e o submete via sbatch.
 O job executa o benchmark em $SCRATCH, chama coletar_campanha.py e copia os
 artefatos gerados de volta para campaigns/ no diretorio do projeto.
 
-Requisitos de integracao Guix-CUDA-Slurm:
-  - Guix, compilacao CUDA, preflight, coleta e empacotamento ocorrem no no Slurm.
+Requisitos de integracao Guix-CUDA/ROCm-Slurm:
+  - Guix, compilacao, preflight, coleta e empacotamento ocorrem no no Slurm.
   - O job copia reproducibility/guix-manifest.scm e
     reproducibility/guix-channels-pcad-2026-09-05.scm para o diretorio de trabalho.
-  - O job registra guix --version, guix describe -f channels, nvcc --version,
-    nvidia-smi, CUDA_HOME e o contexto SLURM_*.
-  - O job executa scripts/gpu_transfer_preflight_nvidia.sh antes da coleta.
+  - O job detecta automaticamente, sem intervencao manual, se o no alocado tem
+    `nvcc` (NVIDIA/CUDA) ou `hipcc` (AMD/ROCm) no PATH, e compila/executa a
+    variante de benchmark correspondente (benchmark/gpu_transfer_benchmark.cu ou
+    benchmark/gpu_transfer_benchmark_hip.cpp) — ver benchmark/README.md. Isso
+    permite submeter o mesmo comando para qualquer particao do PCAD (NVIDIA,
+    AMD ou "Tesla") sem saber de antemao qual acelerador a maquina tem.
+  - Caminho CUDA: registra guix --version, guix describe -f channels,
+    nvcc --version, nvidia-smi e o contexto SLURM_*; compila com o host
+    compiler nativo (g++-11/-10/-9) via `-ccbin`, nunca via Guix (mismatch de
+    ABI/glibc com libcuda.so, ja documentado).
+  - Caminho ROCm: registra hipcc --version, rocm-smi/amd-smi e o contexto
+    SLURM_*.
+  - O job executa scripts/gpu_transfer_preflight_nvidia.sh ou
+    scripts/gpu_transfer_preflight_rocm.sh antes da coleta, conforme o
+    acelerador detectado.
   - Logs e artefatos sao preservados mesmo em falha.
 """
 
@@ -46,17 +58,26 @@ def require_file(path: Path, executable: bool = False) -> None:
 
 def submit(args: argparse.Namespace) -> int:
     root = Path(args.project_root).resolve()
-    source = root / args.benchmark_source
+    source_cuda = root / args.benchmark_source
+    source_rocm = root / args.benchmark_source_rocm
     collector = root / args.collector
     guix_manifest = root / "reproducibility" / "guix-manifest.scm"
     guix_channels = root / "reproducibility" / "guix-channels-pcad-2026-09-05.scm"
-    preflight_script = root / "scripts" / "gpu_transfer_preflight_nvidia.sh"
+    preflight_nvidia = root / "scripts" / "gpu_transfer_preflight_nvidia.sh"
+    preflight_rocm = root / "scripts" / "gpu_transfer_preflight_rocm.sh"
 
-    require_file(source)
+    # Ambas as fontes (CUDA e ROCm) e ambos os preflights sao copiados para o
+    # node em toda submissao, porque a decisao de qual usar so e tomada em
+    # tempo de execucao, la no node alocado (deteccao automatica de
+    # acelerador) — quem submete o job nao precisa saber de antemao se a
+    # particao/maquina de destino tem GPU NVIDIA ou AMD.
+    require_file(source_cuda)
+    require_file(source_rocm)
     require_file(collector)
     require_file(guix_manifest)
     require_file(guix_channels)
-    require_file(preflight_script, executable=True)
+    require_file(preflight_nvidia, executable=True)
+    require_file(preflight_rocm, executable=True)
 
     git_commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
     git_branch = subprocess.check_output(["git", "-C", str(root), "branch", "--show-current"], text=True).strip() or "detached"
@@ -98,16 +119,17 @@ WORK_PROJECT="$WORK_ROOT/project"
 
 mkdir -p "$WORK_PROJECT"
 cp "$PROJECT_ROOT/{args.benchmark_source}" "$WORK_PROJECT/gpu_transfer_benchmark.cu"
-cp "$PROJECT_ROOT/benchmark/gpu_transfer_benchmark" "$WORK_PROJECT/gpu_transfer_benchmark" 2>/dev/null || echo "Binario nao encontrado, serao compilados no node"
+cp "$PROJECT_ROOT/{args.benchmark_source_rocm}" "$WORK_PROJECT/gpu_transfer_benchmark_hip.cpp"
 cp "$PROJECT_ROOT/{args.collector}" "$WORK_PROJECT/coletar_campanha.py"
 
 # Proveniencia Guix
 cp "$PROJECT_ROOT/reproducibility/guix-manifest.scm" "$WORK_PROJECT/guix-manifest.scm"
 cp "$PROJECT_ROOT/reproducibility/guix-channels-pcad-2026-09-05.scm" "$WORK_PROJECT/guix-channels.scm"
 
-# Preflight
-cp "$PROJECT_ROOT/scripts/gpu_transfer_preflight_nvidia.sh" "$WORK_PROJECT/preflight.sh"
-chmod +x "$WORK_PROJECT/preflight.sh"
+# Preflight (ambos copiados; a escolha e feita em tempo de execucao abaixo)
+cp "$PROJECT_ROOT/scripts/gpu_transfer_preflight_nvidia.sh" "$WORK_PROJECT/preflight_nvidia.sh"
+cp "$PROJECT_ROOT/scripts/gpu_transfer_preflight_rocm.sh" "$WORK_PROJECT/preflight_rocm.sh"
+chmod +x "$WORK_PROJECT/preflight_nvidia.sh" "$WORK_PROJECT/preflight_rocm.sh"
 
 cd "$WORK_PROJECT"
 
@@ -127,43 +149,75 @@ else
   echo "guix nao encontrado no PATH do job" >&2
 fi
 
+echo "===== DETECCAO DE ACELERADOR (sem intervencao manual) ====="
+NVCC_BIN="$(command -v nvcc || true)"
+HIPCC_BIN="$(command -v hipcc || true)"
+if [ -n "$NVCC_BIN" ]; then
+  ACCELERATOR="cuda"
+elif [ -n "$HIPCC_BIN" ]; then
+  ACCELERATOR="rocm"
+else
+  echo "ERROR: nem nvcc nem hipcc encontrados no PATH deste node ($(hostname))" >&2
+  mkdir -p "$PROJECT_ROOT/campaigns"
+  find "$WORK_PROJECT" -maxdepth 1 -type f \\( -name "*.txt" -o -name "*.scm" -o -name "*.json" -o -name "*.tar.gz" \\) -exec cp -t "$PROJECT_ROOT/campaigns/" {{}} + 2>/dev/null || true
+  exit 20
+fi
+echo "ACCELERATOR=$ACCELERATOR"
+
 echo "===== PREFLIGHT ====="
-if ! ./preflight.sh; then
-  echo "PREFLIGHT FAILED" >&2
+if [ "$ACCELERATOR" = "cuda" ]; then
+  PREFLIGHT_SCRIPT="./preflight_nvidia.sh"
+else
+  PREFLIGHT_SCRIPT="./preflight_rocm.sh"
+fi
+if ! "$PREFLIGHT_SCRIPT"; then
+  echo "PREFLIGHT FAILED ($PREFLIGHT_SCRIPT)" >&2
   mkdir -p "$PROJECT_ROOT/campaigns"
   find "$WORK_PROJECT" -maxdepth 1 -type f \\( -name "*.txt" -o -name "*.scm" -o -name "*.json" -o -name "*.tar.gz" \\) -exec cp -t "$PROJECT_ROOT/campaigns/" {{}} + 2>/dev/null || true
   exit 30
 fi
 
-echo "===== CUDA ENVIRONMENT ====="
-export CUDA_HOME=/usr/local/cuda-12.4
-echo "CUDA_HOME=$CUDA_HOME"
-echo "LD_LIBRARY_PATH=${{LD_LIBRARY_PATH:-unavailable}}"
-
-if ! command -v nvcc >/dev/null 2>&1; then
-  echo "nvcc nao encontrado no PATH; tentando CUDA_HOME explicito" >&2
-  export PATH="$CUDA_HOME/bin:$PATH"
+if [ "$ACCELERATOR" = "cuda" ]; then
+  echo "===== CUDA ENVIRONMENT ====="
+  NVCC_BIN="$(readlink -f "$NVCC_BIN")"
+  echo "NVCC_BIN=$NVCC_BIN"
+  HOST_CXX=""
+  for candidate in g++-11 g++-10 g++-9; do
+    if command -v "$candidate" >/dev/null 2>&1; then
+      HOST_CXX="$(command -v "$candidate")"
+      break
+    fi
+  done
+  if [ -z "$HOST_CXX" ]; then
+    echo "ERROR: nenhum g++ nativo <=11 encontrado neste node (nvcc nao aceita GCC 12+)" >&2
+    exit 21
+  fi
+  echo "HOST_CXX=$HOST_CXX"
+  echo "===== COMPILACAO CUDA (host compiler nativo $HOST_CXX, SEM Guix - evita mismatch de ABI/glibc com libcuda.so) ====="
+  "$NVCC_BIN" -O3 -std=c++17 -ccbin "$HOST_CXX" gpu_transfer_benchmark.cu -o gpu_transfer_benchmark
+  chmod +x gpu_transfer_benchmark
+  BENCHMARK_BIN="./gpu_transfer_benchmark"
+  BENCHMARK_SRC="./gpu_transfer_benchmark.cu"
+  echo "===== NVIDIA-SMI ====="
+  nvidia-smi || true
+else
+  echo "===== ROCM ENVIRONMENT ====="
+  HIPCC_BIN="$(readlink -f "$HIPCC_BIN")"
+  echo "HIPCC_BIN=$HIPCC_BIN"
+  echo "===== COMPILACAO HIP ====="
+  "$HIPCC_BIN" -O3 -std=c++17 gpu_transfer_benchmark_hip.cpp -o gpu_transfer_benchmark_hip
+  chmod +x gpu_transfer_benchmark_hip
+  BENCHMARK_BIN="./gpu_transfer_benchmark_hip"
+  BENCHMARK_SRC="./gpu_transfer_benchmark_hip.cpp"
+  echo "===== ROCM-SMI ====="
+  rocm-smi || amd-smi list || true
 fi
-
-if ! command -v nvcc >/dev/null 2>&1; then
-  echo "ERROR: nvcc ainda nao encontrado" >&2
-  mkdir -p "$PROJECT_ROOT/campaigns"
-  find "$WORK_PROJECT" -maxdepth 1 -type f \\( -name "*.txt" -o -name "*.scm" -o -name "*.json" -o -name "*.tar.gz" \\) -exec cp -t "$PROJECT_ROOT/campaigns/" {{}} + 2>/dev/null || true
-  exit 20
-fi
-
-echo "===== NVCC VERSION ====="
-nvcc --version
-
-echo "===== NVIDIA-SMI ====="
-nvidia-smi || true
-
 
 echo "===== COLETA ====="
 python3 coletar_campanha.py \\
   --project-root "$WORK_PROJECT" \\
-  --benchmark ./gpu_transfer_benchmark \\
-  --benchmark-source ./gpu_transfer_benchmark.cu \\
+  --benchmark "$BENCHMARK_BIN" \\
+  --benchmark-source "$BENCHMARK_SRC" \\
   --label "pcad-${{SLURMD_NODENAME:-$(hostname)}}-job${{SLURM_JOB_ID}}" \\
   --repetitions {args.repetitions} \\
   --warmup {args.warmup} \\
@@ -219,6 +273,7 @@ def main() -> int:
     submit_parser.add_argument("--partition", required=True)
     submit_parser.add_argument("--label", required=True)
     submit_parser.add_argument("--benchmark-source", default="benchmark/gpu_transfer_benchmark.cu")
+    submit_parser.add_argument("--benchmark-source-rocm", default="benchmark/gpu_transfer_benchmark_hip.cpp")
     submit_parser.add_argument("--collector", default="scripts/coletar_campanha.py")
     submit_parser.add_argument("--repetitions", type=int, required=True)
     submit_parser.add_argument("--warmup", type=int, required=True)

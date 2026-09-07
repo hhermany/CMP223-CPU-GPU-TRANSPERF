@@ -1,4 +1,18 @@
 #!/usr/bin/env bash
+# NOTA: este arquivo é o último job gerado por `pcad/executar_campanha_pcad.py
+# submit` (mantido versionado como exemplo/histórico — o caminho PROJECT_ROOT
+# e os caminhos de --output/--error abaixo refletem a alocação em que foi
+# submetido). Para uma nova submissão, use o gerador (que recalcula esses
+# caminhos automaticamente); não edite manualmente os caminhos hardcoded
+# abaixo para uma nova máquina.
+#
+# A partir de 2026-09-07 este job detecta automaticamente, sem qualquer
+# intervenção manual, se o nó alocado tem toolchain NVIDIA/CUDA (`nvcc`) ou
+# AMD/ROCm (`hipcc`) disponível no PATH, e compila/executa a variante de
+# benchmark correspondente (ver benchmark/README.md). Isso é o que permite
+# submeter o mesmo job para qualquer partição do PCAD — NVIDIA, AMD ou
+# "Tesla" — sem que quem submete precise saber de antemão qual acelerador a
+# máquina tem.
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
@@ -22,54 +36,90 @@ WORK_ROOT="${SCRATCH:-/tmp}/cmp223-transfer-${SLURM_JOB_ID}"
 WORK_PROJECT="$WORK_ROOT/project"
 mkdir -p "$WORK_PROJECT"
 cp "$PROJECT_ROOT/benchmark/gpu_transfer_benchmark.cu" "$WORK_PROJECT/gpu_transfer_benchmark.cu"
+cp "$PROJECT_ROOT/benchmark/gpu_transfer_benchmark_hip.cpp" "$WORK_PROJECT/gpu_transfer_benchmark_hip.cpp"
 cp "$PROJECT_ROOT/scripts/coletar_campanha.py" "$WORK_PROJECT/coletar_campanha.py"
 cp "$PROJECT_ROOT/reproducibility/guix-manifest.scm" "$WORK_PROJECT/guix-manifest.scm"
 cp "$PROJECT_ROOT/reproducibility/guix-channels-pcad-2026-09-05.scm" "$WORK_PROJECT/guix-channels.scm"
-cp "$PROJECT_ROOT/scripts/gpu_transfer_preflight_nvidia.sh" "$WORK_PROJECT/preflight.sh"
-chmod +x "$WORK_PROJECT/preflight.sh"
+cp "$PROJECT_ROOT/scripts/gpu_transfer_preflight_nvidia.sh" "$WORK_PROJECT/preflight_nvidia.sh"
+cp "$PROJECT_ROOT/scripts/gpu_transfer_preflight_rocm.sh" "$WORK_PROJECT/preflight_rocm.sh"
+chmod +x "$WORK_PROJECT/preflight_nvidia.sh" "$WORK_PROJECT/preflight_rocm.sh"
 cd "$WORK_PROJECT"
 echo "===== SLURM CONTEXT ====="
 env | grep '^SLURM_' | sort || true
 echo "HOSTNAME=$(hostname)"
-echo "===== PREFLIGHT ====="
-if ! ./preflight.sh; then
-  echo "PREFLIGHT FAILED" >&2
-  exit 30
-fi
-echo "===== CUDA ENVIRONMENT ====="
+
+echo "===== DETECCAO DE ACELERADOR (sem intervencao manual) ====="
 NVCC_BIN="$(command -v nvcc || true)"
-if [ -z "$NVCC_BIN" ]; then
-  echo "ERROR: nvcc nao encontrado no PATH padrao deste node" >&2
+HIPCC_BIN="$(command -v hipcc || true)"
+if [ -n "$NVCC_BIN" ]; then
+  ACCELERATOR="cuda"
+elif [ -n "$HIPCC_BIN" ]; then
+  ACCELERATOR="rocm"
+else
+  echo "ERROR: nem nvcc nem hipcc encontrados no PATH deste node ($(hostname))" >&2
   exit 20
 fi
-NVCC_BIN="$(readlink -f "$NVCC_BIN")"
-echo "NVCC_BIN=$NVCC_BIN"
-HOST_CXX=""
-for candidate in g++-11 g++-10 g++-9; do
-  if command -v "$candidate" >/dev/null 2>&1; then
-    HOST_CXX="$(command -v "$candidate")"
-    break
+echo "ACCELERATOR=$ACCELERATOR"
+
+echo "===== PREFLIGHT ====="
+if [ "$ACCELERATOR" = "cuda" ]; then
+  PREFLIGHT_SCRIPT="./preflight_nvidia.sh"
+else
+  PREFLIGHT_SCRIPT="./preflight_rocm.sh"
+fi
+if ! "$PREFLIGHT_SCRIPT"; then
+  echo "PREFLIGHT FAILED ($PREFLIGHT_SCRIPT)" >&2
+  exit 30
+fi
+
+if [ "$ACCELERATOR" = "cuda" ]; then
+  echo "===== CUDA ENVIRONMENT ====="
+  NVCC_BIN="$(readlink -f "$NVCC_BIN")"
+  echo "NVCC_BIN=$NVCC_BIN"
+  HOST_CXX=""
+  for candidate in g++-11 g++-10 g++-9; do
+    if command -v "$candidate" >/dev/null 2>&1; then
+      HOST_CXX="$(command -v "$candidate")"
+      break
+    fi
+  done
+  if [ -z "$HOST_CXX" ]; then
+    echo "ERROR: nenhum g++ nativo <=11 encontrado neste node (nvcc nao aceita GCC 12+)" >&2
+    exit 21
   fi
-done
-if [ -z "$HOST_CXX" ]; then
-  echo "ERROR: nenhum g++ nativo <=11 encontrado neste node (nvcc nao aceita GCC 12+)" >&2
-  exit 21
+  echo "HOST_CXX=$HOST_CXX"
+  echo "===== COMPILACAO CUDA (host compiler nativo $HOST_CXX, SEM Guix - evita mismatch de ABI/glibc com libcuda.so) ====="
+  if ! "$NVCC_BIN" -O3 -std=c++17 -ccbin "$HOST_CXX" gpu_transfer_benchmark.cu -o gpu_transfer_benchmark; then
+    echo "ERROR: compilacao falhou" >&2
+    exit 25
+  fi
+  chmod +x gpu_transfer_benchmark
+  BENCHMARK_BIN="./gpu_transfer_benchmark"
+  BENCHMARK_SRC="./gpu_transfer_benchmark.cu"
+  echo "===== NVIDIA-SMI ====="
+  nvidia-smi || true
+else
+  echo "===== ROCM ENVIRONMENT ====="
+  HIPCC_BIN="$(readlink -f "$HIPCC_BIN")"
+  echo "HIPCC_BIN=$HIPCC_BIN"
+  echo "===== COMPILACAO HIP ====="
+  if ! "$HIPCC_BIN" -O3 -std=c++17 gpu_transfer_benchmark_hip.cpp -o gpu_transfer_benchmark_hip; then
+    echo "ERROR: compilacao falhou" >&2
+    exit 25
+  fi
+  chmod +x gpu_transfer_benchmark_hip
+  BENCHMARK_BIN="./gpu_transfer_benchmark_hip"
+  BENCHMARK_SRC="./gpu_transfer_benchmark_hip.cpp"
+  echo "===== ROCM-SMI ====="
+  rocm-smi || amd-smi list || true
 fi
-echo "HOST_CXX=$HOST_CXX"
-echo "===== COMPILACAO CUDA (host compiler nativo $HOST_CXX, SEM Guix - evita mismatch de ABI/glibc com libcuda.so) ====="
-if ! "$NVCC_BIN" -O3 -std=c++17 -ccbin "$HOST_CXX" gpu_transfer_benchmark.cu -o gpu_transfer_benchmark; then
-  echo "ERROR: compilacao falhou" >&2
-  exit 25
-fi
-chmod +x gpu_transfer_benchmark
-echo "===== NVIDIA-SMI ====="
-nvidia-smi || true
+
 echo "===== COLETA ====="
 set +e
 python3 coletar_campanha.py \
   --project-root "$WORK_PROJECT" \
-  --benchmark ./gpu_transfer_benchmark \
-  --benchmark-source ./gpu_transfer_benchmark.cu \
+  --benchmark "$BENCHMARK_BIN" \
+  --benchmark-source "$BENCHMARK_SRC" \
   --label "pcad-${SLURMD_NODENAME:-$(hostname)}-job${SLURM_JOB_ID}" \
   --repetitions 30 \
   --warmup 5 \
