@@ -23,13 +23,6 @@ cd "$WORK_PROJECT"
 echo "===== SLURM CONTEXT ====="
 env | grep '^SLURM_' | sort || true
 echo "HOSTNAME=$(hostname)"
-echo "===== GUIX VERSION ====="
-if command -v guix >/dev/null 2>&1; then
-  guix --version || true
-else
-  echo "guix nao encontrado no PATH do job" >&2
-  exit 40
-fi
 echo "===== PREFLIGHT ====="
 if ! ./preflight.sh; then
   echo "PREFLIGHT FAILED" >&2
@@ -43,8 +36,20 @@ if [ -z "$NVCC_BIN" ]; then
 fi
 NVCC_BIN="$(readlink -f "$NVCC_BIN")"
 echo "NVCC_BIN=$NVCC_BIN"
-echo "===== COMPILACAO CUDA (GCC 11 via Guix, corrige incompatibilidade de host compiler) ====="
-if ! guix shell gcc-toolchain@11 -- "$NVCC_BIN" -O3 -std=c++17 -ccbin g++ gpu_transfer_benchmark.cu -o gpu_transfer_benchmark; then
+HOST_CXX=""
+for candidate in g++-11 g++-10 g++-9; do
+  if command -v "$candidate" >/dev/null 2>&1; then
+    HOST_CXX="$(command -v "$candidate")"
+    break
+  fi
+done
+if [ -z "$HOST_CXX" ]; then
+  echo "ERROR: nenhum g++ nativo <=11 encontrado neste node (nvcc nao aceita GCC 12+)" >&2
+  exit 21
+fi
+echo "HOST_CXX=$HOST_CXX"
+echo "===== COMPILACAO CUDA (host compiler nativo $HOST_CXX, SEM Guix - evita mismatch de ABI/glibc com libcuda.so) ====="
+if ! "$NVCC_BIN" -O3 -std=c++17 -ccbin "$HOST_CXX" gpu_transfer_benchmark.cu -o gpu_transfer_benchmark; then
   echo "ERROR: compilacao falhou" >&2
   exit 25
 fi
