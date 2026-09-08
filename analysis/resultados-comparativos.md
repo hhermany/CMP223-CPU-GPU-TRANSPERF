@@ -90,6 +90,16 @@ Hipóteses não confirmadas (não investigadas a fundo nesta rodada):
   índice "0" que `nvidia-smi`/`rocm-smi` usam por padrão não é garantidamente a mesma placa física que
   o job de fato usou. Não temos como confirmar isso retroativamente para a campanha já executada no
   `cidia`.
+- **(adicionada em 2026-09-08)** Contenção com outro job de outro usuário no mesmo nó: `scontrol show
+  partition cidia` confirma `OverSubscribe=NO` — ou seja, ao contrário de 7 das outras 8 partições
+  usadas neste projeto, a partição `cidia` **não garante isolamento de nó por padrão**. A campanha do
+  `cidia` foi submetida sem `--exclusive` (correção só aplicada depois, ver
+  `docs/controles-e-limitacoes.md`), então não podemos descartar que outro job estivesse rodando no
+  mesmo nó, disputando CPU/memória/PCIe, durante parte da coleta. Isso é consistente com o padrão
+  observado (instabilidade concentrada no tamanho mais sensível a latência, não um deslocamento
+  uniforme de todas as medições) mas, como as outras hipóteses desta lista, não foi confirmado
+  experimentalmente — não temos um registro de `squeue`/`sacct` do momento exato da coleta do `cidia`
+  para verificar se havia de fato outro job concorrente.
 
 Optamos por registrar esta observação como uma limitação em aberto, em vez de atribuir uma causa não verificada experimentalmente. Investigação adicional (isolar o node, checar uso concorrente da segunda GPU via `nvidia-smi`/`sacct` no momento exato da coleta, repetir a campanha em horário de baixa contenção) fica como trabalho futuro.
 
@@ -103,6 +113,14 @@ agora captura a PCIe de forma autoritativa via sysfs, endereçada pelo `pci_bus_
 realmente reportou no CSV, eliminando a ambiguidade de índice para campanhas futuras — ver
 `docs/controles-e-limitacoes.md`. Uma repetição futura da campanha no `cidia` com essa captura corrigida
 ajudaria a descartar (ou confirmar) a quarta hipótese, mesmo sem poder testar a de ASPM.
+
+**Atualização (2026-09-08)**: adicionamos a quinta hipótese acima (contenção de nó, `OverSubscribe=NO`)
+depois de investigar a política real de exclusividade das partições do PCAD. A partir desta data,
+`pcad/executar_campanha_pcad.py` inclui `--exclusive` em todo job gerado, o que fecha essa lacuna para
+campanhas futuras (incluindo uma eventual repetição da campanha do `cidia`). Assim como a quarta
+hipótese, esta também permanece não confirmada para a campanha já coletada — só uma repetição com
+`--exclusive` e/ou um registro de `squeue`/`sacct` do momento exato da coleta anterior poderia confirmar
+ou descartar sua contribuição para a anomalia observada.
 
 ## Rastreabilidade
 
