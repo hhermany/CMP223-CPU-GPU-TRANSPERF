@@ -170,6 +170,7 @@ medições, todas `operation_status=OK`, 20/20 condições dentro da meta de
 precisão de 5%) e `draco1` (Tesla K20m, job 819680, N=60, 1200 medições,
 todas `operation_status=OK`, 20/20 condições dentro da meta) — ver
 `docs/metricas.md` e `analysis/resultados-comparativos.md`. A terceira,
-`blaise` (Tesla P100), está com um piloto (N=10, job 819682) pendente na fila
-do Slurm, aguardando o nó liberar de outro job em execução — única extensão
-ainda pendente no momento.
+`blaise` (Tesla P100), já tem piloto real concluído (N=10, job 819682, pior
+caso CoV=11,85%, N=40 decidido — ver `docs/metricas.md`); a campanha de
+validação com N=40 ainda não foi executada — única extensão ainda pendente
+no momento.

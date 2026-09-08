@@ -119,7 +119,9 @@ eficiência) em `analysis/resultados-comparativos.md`, seção "Achado principal
 Confirmado também: `gpu:p100` aparece em **uma única linha** das 32 — a do `blaise`. Não existe nenhum
 outro node em nenhuma outra partição do PCAD com Tesla P100, então não há atalho possível para essa
 pendência: fechar o inventário depende especificamente do `blaise` ficar livre, não de "qualquer node com
-P100 livre em algum lugar".
+P100 livre em algum lugar". **Atualização (2026-09-08)**: o nó já liberou e o piloto (N=10, job 819682)
+já foi concluído com sucesso, com N=40 decidido a partir do CoV real observado — ver `docs/metricas.md`.
+Falta só a campanha de validação em si.
 
 **Conclusão**: dos **9 modelos de GPU distintos que existem no PCAD**, **8 já têm campanha de validação real
 executada**. O único pendente é o Tesla P100 (`blaise`). Assim que a campanha de validação do `blaise` for
@@ -138,8 +140,8 @@ essa afirmação verificada por consulta direta ao Slurm (não por suposição).
   dentro da meta de precisão de 5%) e `draco1` (Tesla K20m, a geração mais antiga do cluster — partição
   `shared`, job 819680, N=60, 1200 medições, todas `operation_status=OK`, 20/20 condições dentro da
   meta) — ver `analysis/resultados-comparativos.md`. `blaise` (Tesla P100, a opção mais forte
-  tecnicamente) tem um piloto (N=10, job 819682) pendente na fila do Slurm, aguardando o nó liberar
-  (estava ocupado por um job de outro usuário) — única extensão ainda pendente no inventário.
+  tecnicamente) já tem piloto concluído (N=10, job 819682, N=40 decidido — ver `docs/metricas.md`);
+  falta a campanha de validação em si — única extensão ainda pendente no inventário.
 - **AMD/ROCm** — `lunaris` (2 GPUs): **campanha de validação concluída** (job 819647, N=50, 1000 medições,
   todas `operation_status=OK`, 19/20 condições dentro da meta de precisão de 5%, maior eficiência de
   PCIe de pico entre as 8 máquinas já medidas — ver `analysis/resultados-comparativos.md`). `sirius`

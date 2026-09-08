@@ -59,7 +59,8 @@ Medição experimental em sistema real por microbenchmark CUDA/HIP.
   **1 AMD** (N=50 — `lunaris`, job 819647, Gen4 x16, maior eficiência de pico observada entre as 8, ~87%)
   e **2 NVIDIA "Tesla"** (`hype5`, Tesla K80, N=50, job 819665, Gen3 x16; `draco1`, Tesla K20m, N=60, job
   819680, Gen2 x16 — ambas com 20/20 condições dentro da meta de precisão de 5%). Falta apenas `blaise`
-  (Tesla P100, piloto na fila do Slurm) para completar o inventário.
+  (Tesla P100, piloto concluído, N=40 decidido, campanha de validação ainda não executada) para completar
+  o inventário.
 - Análise comparativa entre as 8 máquinas produzida (`analysis/resultados-comparativos.md`,
   `analysis/analisar_campanhas.py`), incluindo a validação do throughput medido contra a banda teórica do
   link PCIe real de cada máquina — item central do experimento conforme o Prof. Lucas.
@@ -86,9 +87,10 @@ Medição experimental em sistema real por microbenchmark CUDA/HIP.
   eficiência de pico de PCIe** entre todas as máquinas com link "cheio" (~57% H2D, contra ~46% do
   `cidia` com link também Gen3 x16 nominal) — hipótese em aberto sobre o switch PCIe interno compartilhado
   entre as duas GPUs da placa K80 — ver `analysis/resultados-comparativos.md`.
-- **Ainda pendente**: `blaise` (Tesla P100) — piloto (N=10, job 819682) submetido e pendente na fila do
-  Slurm, aguardando o nó liberar (ocupado por outro usuário); única máquina do inventário ainda sem
-  nenhum dado real.
+- **Ainda pendente**: `blaise` (Tesla P100) — piloto concluído (N=10, job 819682, 200 medições, todas
+  `operation_status=OK`), pior caso CoV=11,85%, N=40 decidido (ver `docs/metricas.md`); falta rodar a
+  campanha de validação em si (comando pronto em `pcad/README.md`) — única máquina do inventário ainda
+  sem campanha de validação completa.
 
 ## Próximos passos
 
@@ -96,7 +98,7 @@ Medição experimental em sistema real por microbenchmark CUDA/HIP.
 2. ~~Compilar e validar `gpu_transfer_benchmark_hip.cpp` com `hipcc` em hardware AMD real~~ — feito (smoke test, job 819607).
 3. ~~Rodar piloto curto (n=10) no `lunaris` para recalcular CoV/N~~ — feito; N decidido: **50**.
 4. ~~Executar a campanha de validação (N=50) no `lunaris`~~ — **feito** (job 819647, 1000 medições, todas `operation_status=OK`, 19/20 condições dentro da meta de 5% de precisão, maior eficiência de PCIe de pico entre as 8 máquinas medidas ~87%).
-5. ~~Identificar e reservar nó(s) de classe "Tesla" do PCAD e repetir o ciclo piloto → decisão de N → campanha de validação~~ — **feito em 2 das 3 máquinas** (`hype5`, Tesla K80, N=50, job 819665, 20/20 condições dentro da meta; `draco1`, Tesla K20m, N=60, job 819680, 20/20 condições dentro da meta). Falta `blaise` (Tesla P100, piloto job 819682 pendente na fila do Slurm).
+5. ~~Identificar e reservar nó(s) de classe "Tesla" do PCAD e repetir o ciclo piloto → decisão de N → campanha de validação~~ — **feito em 2 das 3 máquinas** (`hype5`, Tesla K80, N=50, job 819665, 20/20 condições dentro da meta; `draco1`, Tesla K20m, N=60, job 819680, 20/20 condições dentro da meta). Falta `blaise` (Tesla P100, piloto job 819682 concluído, N=40 decidido, campanha de validação pendente).
 6. ~~Estender `analysis/analisar_campanhas.py`/`analysis/resultados-comparativos.md` com os novos dados do AMD~~ — feito. Mesma extensão feita para `hype5` e `draco1`.
 7. Revisar proposta e apresentação da Etapa 1 com os resultados e a extensão multi-fabricante já implementada e validada em hardware real (5 NVIDIA + 1 AMD + 2 Tesla; falta `blaise` para fechar o inventário completo).
 8. Criar os slides da apresentação da Proposta (`presentation/` ainda vazia).
@@ -186,7 +188,8 @@ inferidas.
 - **Contexto:** com a metodologia de N corrigida (item 6), o mesmo ciclo (smoke test → piloto →
   decisão de N → campanha de validação → verificação de precisão real) foi aplicado às duas máquinas Tesla
   disponíveis no momento (`hype5`, Tesla K80; `draco1`, Tesla K20m — a terceira, `blaise`, estava
-  ocupada por outro usuário e ficou com um piloto pendente na fila).
+  ocupada por outro usuário na época; o nó liberou depois e o piloto foi concluído, com N=40 decidido —
+  ver `docs/metricas.md`; falta a campanha de validação em si).
 - **Resultado:** nenhum bug de código encontrado em nenhuma das duas máquinas (diferente do AMD, que
   teve 3 bugs reais corrigidos). Pilotos reais mostraram piores casos de CoV semelhantes ou maiores que
   o AMD (14,25% no `hype5`, 15,58% no `draco1` — o maior entre as 8 máquinas já pilotadas), motivando

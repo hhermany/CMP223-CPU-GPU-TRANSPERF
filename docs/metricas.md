@@ -182,6 +182,19 @@ foi bytes=4096/H2D, com **CoV=15,58%**, projetando **n=49,65** para 5% de
 precisão — o maior pior-caso projetado entre as 8 máquinas já pilotadas,
 motivando N=60 (em vez de 50) para essa máquina.
 
+**Tesla — piloto em `blaise`** (job Slurm 819682, Tesla P100-SXM2-16GB, 10
+repetições × 10 tamanhos × 2 direções,
+`campaigns/pcad-blaise-job819682_20260908T080359Z/transfer.csv`, via
+`scripts/dimensionar_n.py`): o pior caso foi bytes=65536/H2D, com
+**CoV=11,85%**, projetando **n=28,73** para 5% de precisão — abaixo dos
+piores casos de AMD/`hype5`/`draco1` (14-16%), mas ainda quase 3× acima do
+pior caso NVIDIA "consumer" (~4,2%). Aplicando a mesma margem de ~20% sobre
+a projeção pontual já usada nas outras três máquinas de maior variabilidade,
+o N sugerido seria 35; decidido **N=40** (margem adicional, sem base
+metodológica além da já documentada para as demais Tesla/AMD, escolhida por
+precaução). A campanha de validação do `blaise` com N=40 ainda não foi
+executada — ver `docs/inventario-maquinas.md`.
+
 ### Etapa 2 — verificação da precisão real atingida (dados reais, não projeção)
 
 A projeção da Etapa 1 depende de um piloto pequeno (n=10): o próprio CoV

@@ -97,7 +97,22 @@ As entradas `"hype5": "pcad-hype5-job819665_20260907T174254Z"` e `"draco1":
 `analysis/analisar_campanhas.py`, junto com o valor de `t` de Student para `df=59` (N=60).
 
 `blaise` (Tesla P100, "a opção mais forte tecnicamente" segundo o inventário): único fabricante/classe
-ainda sem campanha de validação. Um piloto (N=10, job 819682) foi submetido e está pendente na fila do Slurm,
-aguardando o nó liberar (estava ocupado por um job de longa duração de outro usuário do laboratório). O
-procedimento é o mesmo: piloto curto (N≈10) → decidir N via `docs/metricas.md` → submeter com este mesmo
-gerador, trocando `--partition` e `--repetitions`.
+ainda sem campanha de validação. Piloto concluído (N=10, job 819682, 200 medições, todas
+`operation_status=OK`, GPU identificada de forma única — `Tesla P100-SXM2-16GB`, bus `0000:05:00.0`):
+pior caso bytes=65536/H2D, CoV=11,85%, projetando n=28,73 para 5% de precisão (`scripts/dimensionar_n.py`,
+ver `docs/metricas.md`). N decidido: **40**. Falta rodar a campanha de validação em si:
+
+```bash
+python3 pcad/executar_campanha_pcad.py submit \
+  --partition blaise \
+  --label blaise-formal \
+  --repetitions 40 \
+  --warmup 5 \
+  --seed 22301 \
+  --sizes 1024 4096 16384 65536 262144 1048576 4194304 16777216 67108864 268435456 \
+  --time 00:30:00
+```
+
+Depois de concluída, adicionar a entrada ao dicionário `FORMAL_CAMPAIGNS` de
+`analysis/analisar_campanhas.py` (mesmo padrão já usado para `lunaris`/`hype5`/`draco1`) e reexecutar o
+script para obter a verificação de precisão real (IC95%).
