@@ -32,6 +32,15 @@ Requisitos de integracao Guix-CUDA/ROCm-Slurm:
     scripts/gpu_transfer_preflight_rocm.sh antes da coleta, conforme o
     acelerador detectado.
   - Logs e artefatos sao preservados mesmo em falha.
+  - Todo job gerado inclui `#SBATCH --exclusive` (a partir de 2026-09-08).
+    Investigacao real via `scontrol show partition` (ver
+    docs/controles-e-limitacoes.md) confirmou que 7 das 9 particoes do PCAD
+    usadas neste projeto ja tem `OverSubscribe=EXCLUSIVE` por padrao (a
+    diretiva e redundante mas inofensiva nelas); em 2 particoes (`cidia` e
+    `shared`, esta ultima usada por `draco1`) o padrao e `OverSubscribe=NO`,
+    ou seja, sem essa diretiva outro job de outro usuario poderia rodar no
+    mesmo no durante a coleta. `--gres=gpu:1` sozinho reserva a GPU, mas nao
+    o no inteiro.
 """
 
 from __future__ import annotations
@@ -107,6 +116,7 @@ def submit(args: argparse.Namespace) -> int:
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --gres=gpu:1
+#SBATCH --exclusive
 #SBATCH --time={args.time}
 #SBATCH --output={q(logs_dir)}/%x-%j.out
 #SBATCH --error={q(logs_dir)}/%x-%j.err

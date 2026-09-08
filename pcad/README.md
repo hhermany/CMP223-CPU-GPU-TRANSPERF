@@ -2,7 +2,10 @@
 
 A execução é feita via Slurm. O job:
 
-1. recebe uma GPU e um nó (`--gres=gpu:1`, partição indicada em `--partition`);
+1. recebe uma GPU e um nó (`--gres=gpu:1` reserva a GPU; `--exclusive`, a
+   partir de 2026-09-08, reserva o nó inteiro — necessário em 2 das 9
+   partições usadas neste projeto, ver `docs/controles-e-limitacoes.md`),
+   partição indicada em `--partition`;
 2. usa `$SCRATCH` para arquivos temporários;
 3. detecta automaticamente, sem intervenção manual, se o nó tem `nvcc` (NVIDIA/CUDA) ou `hipcc`
    (AMD/ROCm) no `PATH`, e compila o benchmark correspondente no próprio nó alocado — nunca compilar numa

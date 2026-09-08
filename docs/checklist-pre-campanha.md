@@ -14,10 +14,13 @@ Antes de submeter qualquer campanha (piloto ou formal), verificar:
 
 ## Ambiente e controles
 
-- [ ] GPU exclusiva: confirmar se a partição do PCAD garante isolamento de nó
-      por padrão ou se depende de `--exclusive` no job (ver
-      `docs/controles-e-limitacoes.md`); registrar qual dos dois casos se
-      aplica, não presumir.
+- [ ] GPU exclusiva: `pcad/executar_campanha_pcad.py` inclui `--exclusive` em
+      todo job gerado desde 2026-09-08 (investigação real via `scontrol show
+      partition` confirmou 7/9 partições já `OverSubscribe=EXCLUSIVE` por
+      padrão e 2/9 — `cidia`, `shared` — `OverSubscribe=NO`; ver
+      `docs/controles-e-limitacoes.md`). Para campanhas submetidas pelo
+      gerador não há mais nada a confirmar aqui; só marcar este item como
+      pendente se o job for submetido por outro caminho (fora do gerador).
 - [ ] Afinidade de CPU e threads: controlar quando possível; caso contrário,
       observar e registrar o que o sistema alocou (não presumir controle que
       pode não existir neste cluster).

@@ -32,8 +32,10 @@
 - **modo de persistência da GPU** (`nvidia-smi persistence_mode`, caminho NVIDIA) — afeta se o driver
   mantém contexto residente entre execuções, o que pode mudar a latência da primeira transferência;
 - **processos concorrentes na GPU no momento da coleta** (`nvidia-smi --query-compute-apps`/
-  `rocm-smi --showpids`) — verificação informativa de que a alocação exclusiva do Slurm
-  (`--gres=gpu:1`) está de fato sendo respeitada, em vez de só presumir isso;
+  `rocm-smi --showpids`) — verificação informativa de que a GPU não está sendo usada por outro
+  processo, em vez de só presumir isso. **Atenção**: isso verifica só a GPU, não o nó inteiro —
+  `--gres=gpu:1` sozinho reserva a GPU, mas **não** garante isolamento de CPU/memória/PCIe do
+  resto do nó; ver "Limitação confirmada (2026-09-08)" abaixo sobre `--exclusive`;
 - CPU e NUMA visíveis;
 - memória e swap;
 - virtualização;
@@ -107,3 +109,30 @@ para esse problema de formatação de bus-id em drivers mais antigos — dois pr
 correção que cobre ambos.
 
 A ausência desses dados no preflight não impede a campanha. Ela deve ser registrada no manifesto e considerada na interpretação. Os resultados caracterizam a configuração observada pelo job, não necessariamente toda a topologia física do host.
+
+## Limitação confirmada e corrigida (2026-09-08): `--gres=gpu:1` não garante isolamento do nó em todas as partições
+
+O checklist de pré-campanha (`docs/checklist-pre-campanha.md`) apontava como pendente confirmar se cada
+partição do PCAD garante isolamento de nó por padrão ou se depende de `--exclusive` no job. Essa
+investigação foi feita rodando `scontrol show partition <nome> | grep -E "OverSubscribe|..."` para as 9
+partições usadas neste projeto (as 5 NVIDIA "consumer", `lunaris`, `hype`, `shared` e `cidia`).
+
+Resultado: **7 das 9 partições já têm `OverSubscribe=EXCLUSIVE` por padrão** (isolamento de nó garantido
+pelo Slurm mesmo sem `--exclusive` explícito no job) — `beagle`, `poti`, `tupi`, `grace`, `lunaris`,
+`hype`. **2 das 9 têm `OverSubscribe=NO`**: `cidia` e `shared` (esta última é a partição de `draco1`,
+compartilhada entre `draco1-7`). Nessas duas, sem `--exclusive`, o Slurm pode alocar outro job de outro
+usuário do laboratório no mesmo nó ao mesmo tempo — `--gres=gpu:1` reserva a GPU, mas não reserva CPU,
+memória nem largura de banda do PCIe do resto do nó para uso exclusivo desta campanha.
+
+**Correção aplicada**: `pcad/executar_campanha_pcad.py` agora inclui `#SBATCH --exclusive` em todo job
+gerado, para qualquer partição — redundante mas inofensivo nas 7 partições que já eram exclusivas por
+padrão, e fechando a lacuna real nas 2 que não eram. Campanhas de validação já concluídas em `cidia`
+(`OverSubscribe=NO`, confirmado) foram coletadas **sem** essa diretiva — ver a quinta hipótese
+adicionada à discussão da anomalia do `cidia` em `analysis/resultados-comparativos.md`. As campanhas em
+`shared`/`draco1` (`hype5-formal`, `draco1-formal`) também foram coletadas sem `--exclusive`, mas
+`draco1` não apresentou a mesma anomalia de variabilidade que `cidia` — a lacuna existia igualmente lá,
+mas não temos evidência de que ela tenha se manifestado nos resultados.
+
+Isso não invalida as campanhas já coletadas — os resultados continuam válidos como medições da
+configuração real observada pelo job (não necessariamente isolada no nível de nó). É registrado aqui
+como limitação conhecida dessas campanhas específicas e como correção para todas as campanhas futuras.
