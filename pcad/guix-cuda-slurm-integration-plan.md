@@ -42,7 +42,7 @@ Ele não define parâmetros experimentais nem constitui resultado de benchmark.
   ver `benchmark/README.md`, "Verificação pendente").
 - O job registra `hipcc --version`, `rocm-smi`/`amd-smi` e o contexto `SLURM_*`.
 - **Não verificado**: se a combinação Guix + `hipcc` neste cluster tem um problema de ABI/glibc análogo ao
-  já documentado para `nvcc` + Guix. Deve ser checado com um smoke test antes da primeira campanha formal
+  já documentado para `nvcc` + Guix. Deve ser checado com um smoke test antes da primeira campanha de validação
   em nó AMD, análogo ao already feito para CUDA (`reproducibility/pcad-poti4-smoke-test-2026-09-05.md`).
 
 ## Preflight e falhas
@@ -56,7 +56,7 @@ Ele não define parâmetros experimentais nem constitui resultado de benchmark.
 
 ## Validação
 
-Antes de qualquer campanha formal, o script deve passar em:
+Antes de qualquer campanha de validação, o script deve passar em:
 
 - validação de sintaxe Python;
 - geração do job com `--dry-run`;
@@ -64,7 +64,7 @@ Antes de qualquer campanha formal, o script deve passar em:
 - um job Slurm curto de validação de pipeline;
 - revisão do pacote gerado e de seus checksums.
 
-Para o caminho AMD especificamente, adicionar antes da primeira campanha formal:
+Para o caminho AMD especificamente, adicionar antes da primeira campanha de validação:
 
 - compilação de `gpu_transfer_benchmark_hip.cpp` com `hipcc` no nó real;
 - smoke test curto (poucas repetições/tamanhos), com resultado registrado em `reproducibility/`, análogo ao já feito para CUDA no `poti4`.

@@ -27,9 +27,9 @@ Os parâmetros do piloto serviram para validar:
 - a coleta de proveniência;
 - o comportamento básico das medições;
 - o cálculo do coeficiente de variação usado para justificar o `n` da campanha
-  formal (ver `docs/metricas.md`).
+  de validação (ver `docs/metricas.md`).
 
-Eles não constituíram o desenho definitivo da campanha formal — esse desenho
+Eles não constituíram o desenho definitivo da campanha de validação — esse desenho
 está registrado nas seções abaixo e já foi executado (ver "Estado" ao final
 deste documento).
 
@@ -55,18 +55,18 @@ throughput pode se aproximar de um regime sustentado.
 
 Essa grade é uma escolha de projeto para amostrar a curva de desempenho; não
 deve ser interpretada como prova de limiares universais. Estes são os níveis
-efetivamente usados nas campanhas formais executadas (ver "Estado" ao final).
+efetivamente usados nas campanhas de validação executadas (ver "Estado" ao final).
 
 ## Repetições e aquecimento
 
-A campanha formal usa **5** aquecimentos por tamanho e direção e seed
+A campanha de validação usa **5** aquecimentos por tamanho e direção e seed
 **22301**, em todas as máquinas. O número de repetições **não é mais um valor
 único fixo para todo o projeto**: é decidido por máquina/arquitetura, a partir
 de um procedimento uniforme de duas etapas (piloto curto → projeção; campanha
-formal → verificação da precisão real atingida), detalhado em
+de validação → verificação da precisão real atingida), detalhado em
 `docs/metricas.md`, seção "Número de repetições". Valores decididos até o
 momento: **N=30** para as 5 máquinas NVIDIA "consumer" já medidas, **N=50**
-para a campanha formal AMD (`lunaris`) e para `hype5` (Tesla K80), **N=60**
+para a campanha de validação AMD (`lunaris`) e para `hype5` (Tesla K80), **N=60**
 para `draco1` (Tesla K20m).
 
 Essa mudança (2026-09-07) corrige uma limitação da versão anterior deste
@@ -80,7 +80,7 @@ correção metodológica.
 
 Valores usados em testes e pilotos são identificados explicitamente como tais
 nos próprios diretórios de campanha (`campaigns/piloto-*`, `campaigns/teste-*`)
-e não são combinados com os dados da campanha formal em nenhuma análise.
+e não são combinados com os dados da campanha de validação em nenhuma análise.
 
 ## Ordem de execução
 
@@ -89,9 +89,9 @@ A seed é registrada em cada campanha (`manifest.json` e `command.txt`).
 Na campanha piloto original (RTX 3060 / Sisyphus), a ordem dos níveis de
 tamanho foi randomizada uma vez e todas as repetições de cada tamanho foram
 executadas antes do próximo nível. Essa limitação foi considerada ao
-interpretar aquele piloto e **corrigida** antes da campanha formal.
+interpretar aquele piloto e **corrigida** antes da campanha de validação.
 
-Na campanha formal, cada repetição percorre os níveis de tamanho em uma ordem
+Na campanha de validação, cada repetição percorre os níveis de tamanho em uma ordem
 determinística randomizada a partir da seed (implementado em
 `benchmark/gpu_transfer_benchmark.cu`, replicado identicamente em
 `benchmark/gpu_transfer_benchmark_hip.cpp`). Assim, observações de cada
@@ -134,7 +134,13 @@ explicitamente um fator.
 
 ## Estado da execução (atualizado 2026-09-07)
 
-Executadas e analisadas: campanhas formais (N=30) em 5 máquinas NVIDIA do PCAD
+**Nota de escopo:** tudo listado nesta seção é trabalho de validação do
+instrumento e da metodologia (piloto e campanhas de validação/dimensionamento
+de $N$), preparatório para a campanha formal da Etapa 2 — não é a campanha
+formal em si, e os dados abaixo não são apresentados como resultado final de
+tese.
+
+Executadas e analisadas: campanhas de validação (N=30) em 5 máquinas NVIDIA do PCAD
 — `beagle` (GTX 1080 Ti, Gen2 x8), `poti2` (RTX 4070, Gen4 x16), `cidia`
 (RTX 2080 Ti, Gen3 x16), `tupi3` (RTX 4090, Gen4 x16) e `grace1` (L40S,
 Gen4 x16, CPU ARM Grace). Ver `analysis/resultados-comparativos.md` para a
@@ -151,14 +157,14 @@ Inventário completo de GPUs por partição do PCAD (NVIDIA "consumer", NVIDIA
 AMD/ROCm: implementado (mesmo protocolo, via
 `benchmark/gpu_transfer_benchmark_hip.cpp`, detectado automaticamente pelo job
 Slurm sem intervenção manual — ver `docs/objeto-e-escopo.md`), **validado em
-hardware real** via smoke test em `lunaris` (job 819607) e **campanha formal
+hardware real** via smoke test em `lunaris` (job 819607) e **campanha de validação
 concluída** (job 819647, N=50, 1000 medições, todas `operation_status=OK`;
 19/20 condições atingem a meta de precisão de 5% — ver `docs/metricas.md` e
 `analysis/resultados-comparativos.md`). Maior eficiência de PCIe de pico
 observada entre as 8 máquinas medidas (~87%).
 
 Nós de classe "Tesla" (NVIDIA datacenter — `blaise`, `hype5`, `draco1-7`, ver
-`docs/inventario-maquinas.md`): duas máquinas com **campanha formal
+`docs/inventario-maquinas.md`): duas máquinas com **campanha de validação
 concluída** (2026-09-07) — `hype5` (Tesla K80, job 819665, N=50, 1000
 medições, todas `operation_status=OK`, 20/20 condições dentro da meta de
 precisão de 5%) e `draco1` (Tesla K20m, job 819680, N=60, 1200 medições,

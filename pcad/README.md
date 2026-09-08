@@ -16,7 +16,7 @@ O acesso root não é necessário para o benchmark. Se a topologia física do ho
 ## Máquinas NVIDIA vs. AMD/Tesla
 
 As 5 máquinas NVIDIA "consumer" do laboratório, a máquina AMD/ROCm (`lunaris`) e duas das três máquinas
-NVIDIA "Tesla" (`hype5`, `draco1`) já têm campanha formal executada (ver
+NVIDIA "Tesla" (`hype5`, `draco1`) já têm campanha de validação executada (ver
 `analysis/resultados-comparativos.md`).
 
 O inventário completo de partições por fabricante/classe de GPU (incluindo qual partição é AMD e qual é
@@ -24,15 +24,15 @@ NVIDIA "Tesla" — são coisas diferentes, Tesla é uma linha da própria NVIDIA
 `docs/inventario-maquinas.md`, levantado via `sinfo -N -o "%N %P %G"` em 2026-09-07. Resumo: `lunaris`/
 `sirius` para AMD/ROCm; `blaise`/`hype5`/`draco1-7` (partição `shared`) para NVIDIA Tesla.
 
-**AMD (`lunaris`): campanha formal concluída** (2026-09-07). Sequência completa: smoke test (job 819607,
+**AMD (`lunaris`): campanha de validação concluída** (2026-09-07). Sequência completa: smoke test (job 819607,
 compilação `hipcc`/preflight/piloto N=10 com sucesso) → decisão de N=50 (piloto mostrou CoV de pior caso
 14,26%, bem acima do observado nas máquinas NVIDIA — justificativa completa em `docs/metricas.md`, seção
-"Número de repetições") → campanha formal (job 819647, N=50, submetida com o comando abaixo). Resultado:
+"Número de repetições") → campanha de validação (job 819647, N=50, submetida com o comando abaixo). Resultado:
 1000 medições, todas `operation_status=OK`, 19/20 condições dentro da meta de precisão de 5% (pior caso
 5,47%), maior eficiência de PCIe de pico entre as 6 máquinas já medidas (~87%) — ver
 `analysis/resultados-comparativos.md`.
 
-**Comando usado para submeter a campanha formal AMD** (via o gerador, não editar `jobs/*.slurm`
+**Comando usado para submeter a campanha de validação AMD** (via o gerador, não editar `jobs/*.slurm`
 manualmente — reutilizável para qualquer campanha futura, bastando trocar `--partition`/`--label`):
 
 ```bash
@@ -50,21 +50,21 @@ A entrada `"lunaris": "pcad-lunaris-job819647_20260907T160453Z"` já está no di
 `FORMAL_CAMPAIGNS` de `analysis/analisar_campanhas.py` — o script calcula automaticamente a precisão real
 (IC95%) atingida por `(bytes, direção)` usando o `t` de Student correto para N=50 (df=49).
 
-**Tesla (`hype5`, `draco1`): campanhas formais concluídas** (2026-09-07), mesmo procedimento do AMD, sem
+**Tesla (`hype5`, `draco1`): campanhas de validação concluídas** (2026-09-07), mesmo procedimento do AMD, sem
 nenhum bug encontrado em nenhuma das duas máquinas:
 
 - **`hype5`** (Tesla K80, partição `hype`, nó específico via `--nodelist=hype5`): smoke test manual
   (compilação/preflight/benchmark sem `sbatch`) → piloto (job 819658, N=10, pior caso CoV=14,25%,
-  n=41,57 projetado) → decisão de N=50 (mesma magnitude do piloto AMD) → campanha formal (job 819665,
+  n=41,57 projetado) → decisão de N=50 (mesma magnitude do piloto AMD) → campanha de validação (job 819665,
   N=50). Resultado: 1000 medições, todas `operation_status=OK`, 20/20 condições dentro da meta de
   precisão de 5% (pior caso 3,50%).
 - **`draco1`** (Tesla K20m, partição `shared`, nó específico via `--nodelist=draco1`): smoke test manual
   → piloto (job 819679, N=10, pior caso CoV=15,58%, n=49,65 projetado — o maior entre as 8 máquinas já
   pilotadas) → decisão de N=60 (maior que AMD/`hype5`, por causa da maior variabilidade do piloto) →
-  campanha formal (job 819680, N=60). Resultado: 1200 medições, todas `operation_status=OK`, 20/20
+  campanha de validação (job 819680, N=60). Resultado: 1200 medições, todas `operation_status=OK`, 20/20
   condições dentro da meta de precisão de 5% (pior caso 3,24%).
 
-**Comando usado para submeter as campanhas formais Tesla** (mesmo gerador, trocando `--partition`,
+**Comando usado para submeter as campanhas de validação Tesla** (mesmo gerador, trocando `--partition`,
 `--nodelist` e `--repetitions`):
 
 ```bash
@@ -94,7 +94,7 @@ As entradas `"hype5": "pcad-hype5-job819665_20260907T174254Z"` e `"draco1":
 `analysis/analisar_campanhas.py`, junto com o valor de `t` de Student para `df=59` (N=60).
 
 `blaise` (Tesla P100, "a opção mais forte tecnicamente" segundo o inventário): único fabricante/classe
-ainda sem campanha formal. Um piloto (N=10, job 819682) foi submetido e está pendente na fila do Slurm,
+ainda sem campanha de validação. Um piloto (N=10, job 819682) foi submetido e está pendente na fila do Slurm,
 aguardando o nó liberar (estava ocupado por um job de longa duração de outro usuário do laboratório). O
 procedimento é o mesmo: piloto curto (N≈10) → decidir N via `docs/metricas.md` → submeter com este mesmo
 gerador, trocando `--partition` e `--repetitions`.

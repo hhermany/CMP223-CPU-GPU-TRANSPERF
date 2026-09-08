@@ -142,7 +142,7 @@ guix shell -m reproducibility/guix-manifest.scm
 O CUDA é uma dependência externa fornecida pelo PCAD. No smoke test original
 (2026-09-05, nó `poti4`), o toolkit observado foi CUDA 12.4.131, em
 `/usr/local/cuda-12.4`, chamado explicitamente como
-`/usr/local/cuda-12.4/bin/nvcc`. As campanhas formais já executadas (5
+`/usr/local/cuda-12.4/bin/nvcc`. As campanhas de validação já executadas (5
 máquinas NVIDIA, ver `analysis/resultados-comparativos.md`) usam, em vez
 disso, detecção dinâmica via `command -v nvcc` combinada com `-ccbin` para um
 host compiler nativo do sistema (`g++-11`/`-10`/`-9`, nunca via Guix — ver
@@ -161,7 +161,7 @@ nó obtido via Slurm. O frontend PCAD é usado apenas para operações leves de
 Git e administração do Slurm. Consulte
 `reproducibility/pcad-poti4-smoke-test-2026-09-05.md` para a evidência da
 integração Guix–CUDA original, e `analysis/resultados-comparativos.md` para os
-resultados das 5 campanhas formais NVIDIA já executadas.
+resultados das 5 campanhas de validação NVIDIA já executadas.
 
 ### Bug de ABI: Guix vs. glibc do sistema (nvcc)
 
@@ -172,4 +172,4 @@ NVIDIA do sistema. Corrigido usando sempre um host compiler nativo do sistema
 via `-ccbin`, nunca o toolchain do Guix, para compilar o benchmark CUDA. Se
 existe uma pegadinha análoga para `hipcc` neste cluster ainda não foi
 verificado (sem hardware AMD disponível para testar) — checar antes da
-primeira campanha formal em nó AMD.
+primeira campanha de validação em nó AMD.

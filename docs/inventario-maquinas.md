@@ -88,10 +88,10 @@ que, por exemplo, dentro de `tupi` (tupi1 a tupi6), algum node tem uma placa dif
 
 Confirmado: nenhuma das partições homogêneas (`tupi`, `poti`, `grace`) esconde um node com hardware
 diferente. `hype` e `shared` já eram tratadas como não-homogêneas antes desta consulta — por isso os jobs
-formais usaram `--nodelist=hype5` e `--nodelist=draco1` explicitamente, nunca deixando o Slurm escolher
+de validação usaram `--nodelist=hype5` e `--nodelist=draco1` explicitamente, nunca deixando o Slurm escolher
 livremente dentro da partição — e esta consulta apenas confirma isso com números exatos, incluindo o
 detalhe novo de que `draco7` tem 2 GPUs onde `draco1`–`draco6` têm 1 (mesmo modelo K20m; a campanha
-formal real usou `draco1`, que tem 1 GPU, então não é afetada por essa diferença).
+de validação real usou `draco1`, que tem 1 GPU, então não é afetada por essa diferença).
 
 **2) Cobertura de modelos de GPU distintos no PCAD inteiro.** Levantando cada modelo único que aparece
 nas 32 linhas:
@@ -121,26 +121,26 @@ outro node em nenhuma outra partição do PCAD com Tesla P100, então não há a
 pendência: fechar o inventário depende especificamente do `blaise` ficar livre, não de "qualquer node com
 P100 livre em algum lugar".
 
-**Conclusão**: dos **9 modelos de GPU distintos que existem no PCAD**, **8 já têm campanha formal real
-executada**. O único pendente é o Tesla P100 (`blaise`). Assim que a campanha formal do `blaise` for
+**Conclusão**: dos **9 modelos de GPU distintos que existem no PCAD**, **8 já têm campanha de validação real
+executada**. O único pendente é o Tesla P100 (`blaise`). Assim que a campanha de validação do `blaise` for
 concluída, o projeto terá medido **100% dos modelos de GPU disponíveis no PCAD** — não apenas as classes
 originalmente combinadas com o Prof. Lucas, mas o inventário de hardware completo do laboratório, com
 essa afirmação verificada por consulta direta ao Slurm (não por suposição).
 
 ## Classificação-resumo
 
-- **NVIDIA, consumer/workstation** (já com campanha formal n=30 concluída — ver
+- **NVIDIA, consumer/workstation** (já com campanha de validação n=30 concluída — ver
   `analysis/resultados-comparativos.md`): `beagle`, `cidia`, `tupi` (`tupi3` usado), `poti` (`poti2`
   usado), `grace` (`grace1` usado). `saude` é a mesma classe (GTX 1080 Ti) mas ainda sem campanha
-  formal própria.
-- **NVIDIA, datacenter "Tesla"** — duas máquinas com **campanha formal concluída** (2026-09-07):
+  de validação própria.
+- **NVIDIA, datacenter "Tesla"** — duas máquinas com **campanha de validação concluída** (2026-09-07):
   `hype5` (Tesla K80, job 819665, N=50, 1000 medições, todas `operation_status=OK`, 20/20 condições
   dentro da meta de precisão de 5%) e `draco1` (Tesla K20m, a geração mais antiga do cluster — partição
   `shared`, job 819680, N=60, 1200 medições, todas `operation_status=OK`, 20/20 condições dentro da
   meta) — ver `analysis/resultados-comparativos.md`. `blaise` (Tesla P100, a opção mais forte
   tecnicamente) tem um piloto (N=10, job 819682) pendente na fila do Slurm, aguardando o nó liberar
   (estava ocupado por um job de outro usuário) — única extensão ainda pendente no inventário.
-- **AMD/ROCm** — `lunaris` (2 GPUs): **campanha formal concluída** (job 819647, N=50, 1000 medições,
+- **AMD/ROCm** — `lunaris` (2 GPUs): **campanha de validação concluída** (job 819647, N=50, 1000 medições,
   todas `operation_status=OK`, 19/20 condições dentro da meta de precisão de 5%, maior eficiência de
   PCIe de pico entre as 8 máquinas já medidas — ver `analysis/resultados-comparativos.md`). `sirius`
   (1 GPU, livre, sem limite de tempo) segue como candidata caso se queira uma segunda máquina AMD.
