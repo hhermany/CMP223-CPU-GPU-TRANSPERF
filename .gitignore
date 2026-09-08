@@ -39,3 +39,10 @@ audit_report.md
 
 .work/
 *.before-*
+
+# Snakemake: arquivos-sentinela que só marcam "esta coleta já rodou" (o dado
+# real fica no diretório de campanha correspondente, que é sempre rastreado
+# normalmente) e o cache interno do Snakemake.
+campaigns/.piloto_*.done
+campaigns/.campanha_*.done
+.snakemake/
