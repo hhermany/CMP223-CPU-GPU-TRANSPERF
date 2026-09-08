@@ -1,0 +1,34 @@
+Resumo estatistico escrito em /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/analysis/resumo_estatistico.csv
+Info das maquinas escrita em /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/analysis/maquinas.json
+
+=== Throughput de pico (256 MiB) por maquina ===
+beagle   (NVIDIA GeForce GTX 1080 Ti) H2D=  3.18 GB/s (cov=0.2%)  D2H=  3.41 GB/s (cov=0.5%)
+poti2    (NVIDIA GeForce RTX 4070   ) H2D= 23.90 GB/s (cov=0.0%)  D2H= 26.31 GB/s (cov=0.2%)
+cidia    (NVIDIA GeForce RTX 2080 Ti) H2D=  7.20 GB/s (cov=0.8%)  D2H=  7.84 GB/s (cov=0.8%)
+tupi3    (NVIDIA GeForce RTX 4090   ) H2D= 23.88 GB/s (cov=0.1%)  D2H= 26.25 GB/s (cov=0.1%)
+grace1   (NVIDIA L40S               ) H2D= 26.51 GB/s (cov=0.6%)  D2H= 26.30 GB/s (cov=0.0%)
+lunaris  (Radeon RX 7900 XT         ) H2D= 27.45 GB/s (cov=1.5%)  D2H= 27.54 GB/s (cov=0.3%)
+draco1   (Tesla K20m                ) H2D=  6.23 GB/s (cov=0.2%)  D2H=  6.68 GB/s (cov=0.2%)
+hype5    (Tesla K80                 ) H2D=  9.04 GB/s (cov=0.1%)  D2H= 10.16 GB/s (cov=0.3%)
+
+=== Throughput no menor tamanho (1 KiB) por maquina (mede latencia/overhead) ===
+beagle   (NVIDIA GeForce GTX 1080 Ti) H2D=0.1314 GB/s (cov=12.7%)  D2H=0.1445 GB/s (cov=3.4%)
+poti2    (NVIDIA GeForce RTX 4070   ) H2D=0.3026 GB/s (cov=3.8%)  D2H=0.3013 GB/s (cov=3.9%)
+cidia    (NVIDIA GeForce RTX 2080 Ti) H2D=0.0002 GB/s (cov=41.9%)  D2H=0.1308 GB/s (cov=19.3%)
+tupi3    (NVIDIA GeForce RTX 4090   ) H2D=0.2277 GB/s (cov=4.3%)  D2H=0.2330 GB/s (cov=2.1%)
+grace1   (NVIDIA L40S               ) H2D=0.1237 GB/s (cov=4.4%)  D2H=0.1229 GB/s (cov=4.1%)
+lunaris  (Radeon RX 7900 XT         ) H2D=0.0502 GB/s (cov=6.6%)  D2H=0.0503 GB/s (cov=8.2%)
+draco1   (Tesla K20m                ) H2D=0.0964 GB/s (cov=11.5%)  D2H=0.1077 GB/s (cov=9.4%)
+hype5    (Tesla K80                 ) H2D=0.1096 GB/s (cov=11.8%)  D2H=0.1186 GB/s (cov=11.3%)
+
+=== Precisao real atingida (IC95%, meta=5%) por maquina ===
+Meia-largura do IC95% calculada sobre os dados REAIS de cada campanha ja
+executada (nao e uma projecao de piloto) - ver docs/metricas.md.
+beagle  : todas as condicoes atingiram a meta | pior caso: bytes=1024 dir=H2D meia-largura=4.73%
+poti2   : todas as condicoes atingiram a meta | pior caso: bytes=262144 dir=D2H meia-largura=4.53%
+cidia   : 7/20 condicoes NAO atingiram a meta | pior caso: bytes=16384 dir=H2D meia-largura=18.09%
+tupi3   : todas as condicoes atingiram a meta | pior caso: bytes=65536 dir=H2D meia-largura=3.16%
+grace1  : 1/20 condicoes NAO atingiram a meta | pior caso: bytes=65536 dir=D2H meia-largura=5.46%
+lunaris : 1/20 condicoes NAO atingiram a meta | pior caso: bytes=65536 dir=D2H meia-largura=5.47%
+draco1  : todas as condicoes atingiram a meta | pior caso: bytes=65536 dir=H2D meia-largura=3.24%
+hype5   : todas as condicoes atingiram a meta | pior caso: bytes=65536 dir=H2D meia-largura=3.50%

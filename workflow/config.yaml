@@ -1,0 +1,63 @@
+# Configuração do Snakefile -- um registro por plataforma já usada no
+# projeto. "n_p" é o N de repetições DECIDIDO (não recalculado
+# automaticamente) para a campanha de validação daquela plataforma -- ver
+# docs/desenho-experimental.md, tabela de N por plataforma, e
+# docs/metricas.md, seção "Número de repetições". "n_p: null" marca uma
+# plataforma cujo piloto ainda não projetou/decidiu N (ex.: blaise).
+#
+# Adicionar uma plataforma nova é só adicionar uma entrada aqui -- nenhuma
+# regra do Snakefile precisa mudar.
+
+sizes: [1024, 4096, 16384, 65536, 262144, 1048576, 4194304, 16777216, 67108864, 268435456]
+seed: 22301
+warmup: 5
+piloto_repetitions: 10
+
+machines:
+  beagle:
+    partition: beagle
+    nodelist: beagle
+    accelerator: cuda
+    n_p: 30
+  cidia:
+    partition: cidia
+    nodelist: cidia
+    accelerator: cuda
+    n_p: 30
+  grace1:
+    partition: grace
+    nodelist: grace1
+    accelerator: cuda
+    n_p: 30
+  poti2:
+    partition: poti
+    nodelist: poti2
+    accelerator: cuda
+    n_p: 30
+  tupi3:
+    partition: tupi
+    nodelist: tupi3
+    accelerator: cuda
+    n_p: 30
+  lunaris:
+    partition: lunaris
+    nodelist: lunaris
+    accelerator: rocm
+    n_p: 50
+  hype5:
+    partition: hype
+    nodelist: hype5
+    accelerator: cuda
+    n_p: 50
+  draco1:
+    partition: shared
+    nodelist: draco1
+    accelerator: cuda
+    n_p: 60
+  blaise:
+    partition: blaise
+    nodelist: blaise
+    accelerator: cuda
+    n_p: null  # piloto (job 819682) rodado; N ainda não decidido -- rodar
+               # `snakemake dimensionar_n_blaise` e preencher aqui antes de
+               # `snakemake campanha_blaise`.

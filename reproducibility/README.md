@@ -163,6 +163,18 @@ Git e administração do Slurm. Consulte
 integração Guix–CUDA original, e `analysis/resultados-comparativos.md` para os
 resultados das 5 campanhas de validação NVIDIA já executadas.
 
+## Orquestração do pipeline (Snakemake)
+
+O `Snakefile` na raiz do repositório orquestra o pipeline (preflight →
+piloto → dimensionar N → campanha de validação → validar → relatório),
+chamando os scripts já existentes e descritos acima — não reimplementa
+nenhuma lógica. `snakemake` está incluído em `guix-manifest.scm` e foi
+testado rodando de fato dentro de uma alocação Slurm real. O alvo padrão
+(`snakemake` ou `snakemake all`) só reconstrói a análise a partir das
+campanhas já coletadas, sem tocar no cluster. Ver `docs/workflow-snakemake.md`
+para o registro completo da decisão e o escopo exato do que está e não está
+automatizado.
+
 ### Bug de ABI: Guix vs. glibc do sistema (nvcc)
 
 Compilar via `guix shell gcc-toolchain@11 -- nvcc ...` produz um binário

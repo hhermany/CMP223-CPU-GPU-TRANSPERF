@@ -98,3 +98,16 @@ Cada campanha deve preservar:
 - manifesto JSON;
 - checksums;
 - arquivo `.tar.gz`.
+
+## Orquestração (Snakemake)
+
+O `Snakefile` na raiz orquestra o pipeline (preflight → piloto → dimensionar
+N → campanha de validação → validar → relatório) chamando os scripts acima
+— ver `docs/workflow-snakemake.md` para o escopo exato e
+`reproducibility/guix-manifest.scm` para a dependência. Reconstruir a
+análise a partir do que já foi coletado, sem tocar no cluster:
+
+```bash
+guix shell -m reproducibility/guix-manifest.scm
+snakemake --cores 1
+```
