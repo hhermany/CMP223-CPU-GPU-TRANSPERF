@@ -1,8 +1,13 @@
-# Resultados comparativos: campanhas formais nas máquinas do laboratório PCAD (5 NVIDIA + 1 AMD + 2 NVIDIA Tesla)
+# Resultados comparativos: campanhas de validação nas máquinas do laboratório PCAD (5 NVIDIA + 1 AMD + 2 NVIDIA Tesla)
+
+**Nota de escopo:** os dados abaixo vêm de campanhas de validação do
+instrumento e da metodologia (dimensionamento de $N_p$ + verificação de
+precisão real), preparatórias para a campanha formal da Etapa 2 — não são
+apresentadas aqui como resultado final de tese.
 
 ## Metodologia
-- N=30 repetições nas 5 máquinas NVIDIA "consumer/workstation", **N=50 na máquina AMD (`lunaris`)**, **N=50 em `hype5` (Tesla K80)**, **N=60 em `draco1` (Tesla K20m)**, warmup=5, seed=22301 — N decidido por um procedimento uniforme de duas etapas (projeção a partir de piloto curto + verificação da precisão real atingida a partir dos dados da própria campanha formal), detalhado em `docs/metricas.md`. **A precisão real atingida não é a mesma para todas as máquinas** — ver seção "Precisão real atingida (IC95%)" abaixo; em particular, o `cidia` não atinge a meta de 5% em 7 das 20 condições.
-- Cada máquina corresponde a um job Slurm formal isolado (`jobs/pcad_transfer_formal.slurm`, gerado por `pcad/executar_campanha_pcad.py`), com `--gres=gpu:1` e partição dedicada (uma partição por nome de máquina física no cluster PCAD), com detecção automática de acelerador (NVIDIA/CUDA ou AMD/ROCm).
+- N=30 repetições nas 5 máquinas NVIDIA "consumer/workstation", **N=50 na máquina AMD (`lunaris`)**, **N=50 em `hype5` (Tesla K80)**, **N=60 em `draco1` (Tesla K20m)**, warmup=5, seed=22301 — N decidido por um procedimento uniforme de duas etapas (projeção a partir de piloto curto + verificação da precisão real atingida a partir dos dados da própria campanha de validação), detalhado em `docs/metricas.md`. **A precisão real atingida não é a mesma para todas as máquinas** — ver seção "Precisão real atingida (IC95%)" abaixo; em particular, o `cidia` não atinge a meta de 5% em 7 das 20 condições.
+- Cada máquina corresponde a um job Slurm de validação isolado (`jobs/pcad_transfer_formal.slurm` — nome do arquivo mantido por ora; ver nota sobre nomenclatura de arquivos abaixo —, gerado por `pcad/executar_campanha_pcad.py`), com `--gres=gpu:1` e partição dedicada (uma partição por nome de máquina física no cluster PCAD), com detecção automática de acelerador (NVIDIA/CUDA ou AMD/ROCm).
 - Métrica: throughput (GB/s) de `cudaMemcpy`/`hipMemcpy` H2D e D2H, memória host pinned (`cudaMallocHost`/`hipHostMalloc`), tempo isolado via `std::chrono::steady_clock` (nenhuma alocação/kernel incluído na medição). Mesmo esquema de colunas de CSV para as duas famílias de acelerador.
 - Dados brutos, proveniência completa (git commit, driver, topologia PCIe, `nvidia-smi`/`rocm-smi`, `lscpu`, checksums SHA-256) em `campaigns/<id>/manifest.json` para cada uma das 6 campanhas.
 - Script de análise: `analysis/analisar_campanhas.py` (biblioteca padrão do Python apenas). Saída: `analysis/resumo_estatistico.csv` (inclui, por `(máquina, bytes, direção)`, a meia-largura do IC95% real e se a meta de 5% foi atingida) e `analysis/maquinas.json`.
@@ -11,7 +16,7 @@
 
 Diferente de uma alegação única de "margem de segurança" calculada a partir de
 um piloto de uma única máquina (prática anterior, corrigida em 2026-09-07 —
-ver `docs/metricas.md`), a precisão de cada campanha formal é reportada aqui a
+ver `docs/metricas.md`), a precisão de cada campanha de validação é reportada aqui a
 partir dos dados **reais** de cada máquina (N=30 nas NVIDIA consumer, N=50 no
 AMD e no `hype5`, N=60 no `draco1`), seguindo a prática recomendada por
 Georges, Buytaert & Eeckhout (2007) — ver `docs/referencias.md`, referência 10.
@@ -27,7 +32,7 @@ Georges, Buytaert & Eeckhout (2007) — ver `docs/referencias.md`, referência 1
 | **draco1** (Tesla K20m, N=60) | 20/20 | 3,24% (bytes=65536, H2D) |
 | **hype5** (Tesla K80, N=50) | 20/20 | 3,50% (bytes=65536, H2D) |
 
-O `cidia` é a única máquina cuja campanha formal não atinge a meta de precisão
+O `cidia` é a única máquina cuja campanha de validação não atinge a meta de precisão
 em uma parcela relevante das condições (todas nos tamanhos menores, ≤65536
 bytes) — consistente com a alta variabilidade já observada nesta máquina (ver
 seção seguinte). Isso não invalida os dados coletados, mas significa que
@@ -114,25 +119,25 @@ Cada linha do resumo estatístico é rastreável ao commit git e ao job Slurm ex
 | draco1 (Tesla K20m, N=60) | pcad-draco1-job819680_20260907T175249Z | 819680 | 11adab4 |
 | hype5 (Tesla K80, N=50) | pcad-hype5-job819665_20260907T174254Z | 819665 | 11adab4 |
 
-## AMD/ROCm: campanha formal concluída (2026-09-07)
+## AMD/ROCm: campanha de validação concluída (2026-09-07)
 
 O suporte a GPUs AMD via ROCm/HIP está implementado no benchmark e no job Slurm (detecção automática de
 acelerador — ver `docs/objeto-e-escopo.md`), foi validado em hardware real via smoke test em `lunaris`
-(job 819607) e agora tem **campanha formal completa** (job 819647, N=50, 1000 medições, todas
+(job 819607) e agora tem **campanha de validação completa** (job 819647, N=50, 1000 medições, todas
 `operation_status=OK`) — ver tabelas acima. Inventário completo de partições NVIDIA/AMD/"Tesla" em
 `docs/inventario-maquinas.md`.
 
-## Tesla (NVIDIA datacenter): duas máquinas com campanha formal concluída (2026-09-07)
+## Tesla (NVIDIA datacenter): duas máquinas com campanha de validação concluída (2026-09-07)
 
 Das três máquinas de classe "Tesla" identificadas no inventário (`blaise`, `hype5`, `draco1-7` — ver
 `docs/inventario-maquinas.md`), duas já têm ciclo completo (smoke test → piloto → decisão de N →
-campanha formal → verificação de precisão real) executado em hardware real, sem nenhum bug encontrado em
+campanha de validação → verificação de precisão real) executado em hardware real, sem nenhum bug encontrado em
 nenhuma das duas (diferente do AMD, que teve 3 bugs reais corrigidos ao longo do processo):
 
-- **`hype5`** (Tesla K80, job formal 819665): N=50 (mesma projeção de pior caso do piloto — CoV=14,25%,
+- **`hype5`** (Tesla K80, job de validação 819665): N=50 (mesma projeção de pior caso do piloto — CoV=14,25%,
   n=41,57 — que motivou o N=50 do AMD), 1000 medições, todas `operation_status=OK`, **20/20 condições**
   dentro da meta de precisão de 5% (pior caso 3,50%).
-- **`draco1`** (Tesla K20m, job formal 819680, geração mais antiga do laboratório): N=60 (piloto mostrou
+- **`draco1`** (Tesla K20m, job de validação 819680, geração mais antiga do laboratório): N=60 (piloto mostrou
   pior caso CoV=15,58%, n=49,65 — maior que o do `hype5`/AMD, justificando o N maior), 1200 medições,
   todas `operation_status=OK`, **20/20 condições** dentro da meta de precisão de 5% (pior caso 3,24%).
 

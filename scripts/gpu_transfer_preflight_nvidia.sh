@@ -127,7 +127,7 @@ echo "[pci_link]"
 # lspci reporta o estado de ASPM (ex. "ASPM Disabled" / "ASPM L1 Enabled").
 # ASPM e a principal hipotese nao verificada para a anomalia de throughput
 # observada no cidia (ver analysis/resultados-comparativos.md) - capturar
-# isso no preflight de toda campanha formal, a partir de agora, permite
+# isso no preflight de toda campanha de validação, a partir de agora, permite
 # checar a hipotese diretamente em vez de so especular sobre ela.
 lspci -s "$GPU_BDF_SHORT" -vv 2>/dev/null |
   grep -E \

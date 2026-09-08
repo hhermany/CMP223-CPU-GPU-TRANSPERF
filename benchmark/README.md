@@ -51,8 +51,8 @@ a lógica já validada em `gpu_transfer_benchmark.cu` (mesma ordem de operaçõe
 mesma janela cronometrada, mesma verificação de integridade), usando a
 correspondência de API HIP/CUDA documentada no cabeçalho do arquivo. Ele ainda
 **não foi compilado nem executado em hardware AMD real** — não há GPU AMD
-disponível no ambiente onde este código foi escrito. Antes da primeira campanha
-formal em um nó AMD do PCAD:
+disponível no ambiente onde este código foi escrito. Antes da primeira
+campanha de validação em um nó AMD do PCAD:
 
 1. Compilar com `hipcc` no nó alocado e verificar que não há erro de compilação.
 2. Rodar um smoke test curto (ex.: `repetitions=1 warmup=0`, poucos tamanhos),

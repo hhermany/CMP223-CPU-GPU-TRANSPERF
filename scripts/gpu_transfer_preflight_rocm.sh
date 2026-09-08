@@ -87,7 +87,7 @@ if [[ -n "$GPU_BDF" ]]; then
   # lspci reporta o estado de ASPM (ex. "ASPM Disabled" / "ASPM L1 Enabled").
   # ASPM e a principal hipotese nao verificada para a anomalia de throughput
   # observada no cidia, NVIDIA (ver analysis/resultados-comparativos.md) -
-  # capturar isso tambem no caminho AMD, desde a primeira campanha formal,
+  # capturar isso tambem no caminho AMD, desde a primeira campanha de validação,
   # evita o mesmo ponto cego que so foi percebido depois nas campanhas NVIDIA.
   lspci -s "$GPU_BDF_SHORT" -vv 2>/dev/null |
     grep -E \

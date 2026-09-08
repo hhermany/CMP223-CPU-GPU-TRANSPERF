@@ -47,10 +47,10 @@
     **Nota:** referência que justifica a prática, adotada a partir de
     2026-09-07 e implementada em `analysis/analisar_campanhas.py`, de
     reportar o intervalo de confiança de 95% calculado sobre os dados
-    **reais** de cada campanha formal (não apenas uma projeção feita a
+    **reais** de cada campanha de validação (não apenas uma projeção feita a
     partir de um piloto de outra máquina) — ver `docs/metricas.md`, seção
     "Número de repetições". Essa verificação retroativa mostrou que a
-    campanha formal do `cidia` não atinge a meta de precisão de 5% em 7 das
+    campanha de validação do `cidia` não atinge a meta de precisão de 5% em 7 das
     20 condições medidas, o que motivou a correção metodológica.
 
 11. **Kalibera, T., Jones, R.** *Rigorous Benchmarking in Reasonable Time.* In: Proceedings of ISMM (International Symposium on Memory Management), 2013. DOI: 10.1145/2464157.2464160.
@@ -134,7 +134,7 @@ entrega.
 22. **NVIDIA Corporation.** *Tesla P100 PCIe GPU Accelerator — Product Brief (PB-08248-001, v01).*
     - URL: https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/NV-tesla-p100-pcie-PB-08248-001-v01.pdf
     - **Nota:** especifica "PCI Express 3.0 ×16" — referência de spec para `blaise` (Tesla P100), única
-      máquina do inventário ainda sem campanha formal executada. Registrado aqui **antes** da coleta
+      máquina do inventário ainda sem campanha de validação executada. Registrado aqui **antes** da coleta
       real, para que a comparação nominal-vs-medido do `blaise` seja feita contra um valor já fixado de
       antemão, e não ajustado a posteriori.
 

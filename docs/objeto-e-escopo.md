@@ -33,7 +33,7 @@ Nenhum kernel computacional é executado dentro da janela de medição.
 - uma GPU usada pelo processo por campanha;
 - memória host pinned/page-locked;
 - vários tamanhos de buffer;
-- repetição e aquecimento definidos antes da campanha formal;
+- repetição e aquecimento definidos antes da campanha de validação;
 - coleta de metadados observáveis no ambiente de execução.
 
 ## Extensão multiplataforma
@@ -80,13 +80,13 @@ Conforme orientação do Prof. Lucas (feedback verbal, 2026-09-04):
 - Procedimento:
   1. Identificar no inventário do laboratório (`docs/inventario-maquinas.md`) quais máquinas têm PCIe x4/x8/x16 e GPUs de outros fabricantes.
   2. Reservar cada máquina via sistema de alocação do laboratório (Slurm).
-  3. Submeter o job de campanha formal (`jobs/pcad_transfer_formal.slurm`, via `pcad/executar_campanha_pcad.py submit --partition <partição>`). O acelerador do nó (NVIDIA ou AMD) é detectado automaticamente pelo job, sem necessidade de informá-lo na submissão.
+  3. Submeter o job de campanha de validação (`jobs/pcad_transfer_formal.slurm`, via `pcad/executar_campanha_pcad.py submit --partition <partição>`). O acelerador do nó (NVIDIA ou AMD) é detectado automaticamente pelo job, sem necessidade de informá-lo na submissão.
   4. Coletar manifest, CSV e checksums como campanha válida.
   5. Liberar a máquina após o experimento.
 
 ### Estado desta extensão (atualizado 2026-09-07)
 
-Executado e analisado: campanhas formais (N=30) nas 5 máquinas NVIDIA do
+Executado e analisado: campanhas de validação (N=30) nas 5 máquinas NVIDIA do
 laboratório (`beagle`, `poti2`, `cidia`, `tupi3`, `grace1`), cobrindo GPUs de
 gerações e larguras de PCIe distintas (de Gen2 x8 a Gen4 x16) — ver
 `analysis/resultados-comparativos.md` para a comparação completa, incluindo a
@@ -102,13 +102,13 @@ na partição `shared`, Tesla K20m — a geração mais antiga do laboratório).
 distintos: Tesla é a linha de GPU de datacenter da própria NVIDIA, não uma marca AMD.
 
 AMD (`lunaris`): validado em hardware real via smoke test (2026-09-07, job 819607 — compilação `hipcc`,
-preflight e piloto de N=10 com sucesso) e **campanha formal concluída** (job 819647, N=50 — decidido a
+preflight e piloto de N=10 com sucesso) e **campanha de validação concluída** (job 819647, N=50 — decidido a
 partir do piloto real, não N=30 — justificativa completa em `docs/metricas.md`). Resultado: 1000
 medições, todas `operation_status=OK`, 19/20 condições dentro da meta de precisão de 5%, e a maior
 eficiência de PCIe de pico entre as 8 máquinas já medidas (~87%) — ver
 `analysis/resultados-comparativos.md`.
 
-Nós "Tesla" (`blaise`, `hype5`, `draco1-7`): duas máquinas com **campanha formal concluída**
+Nós "Tesla" (`blaise`, `hype5`, `draco1-7`): duas máquinas com **campanha de validação concluída**
 (2026-09-07) — `hype5` (Tesla K80, job 819665, N=50, 1000 medições, todas `operation_status=OK`, 20/20
 condições dentro da meta de 5%) e `draco1` (Tesla K20m, job 819680, N=60, 1200 medições, todas
 `operation_status=OK`, 20/20 condições dentro da meta) — ver `docs/metricas.md` e

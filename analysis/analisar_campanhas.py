@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Analisa as campanhas formais do benchmark de transferencia GPURAM nas
+"""Analisa as campanhas de validação do benchmark de transferencia GPURAM nas
 maquinas do laboratorio PCAD e gera uma tabela resumo (media/desvio/CoV por
 tamanho e direcao, por maquina), incluindo a precisao real (IC95%) de fato
 atingida por cada combinacao (tamanho, direcao), a partir dos dados
@@ -10,9 +10,9 @@ Metodologia (ver docs/metricas.md, secao "Numero de repeticoes" e
   1. Um piloto curto (n=10) projeta, via formula de Hoefler & Belli (2015),
      quantas repeticoes (N) sao necessarias para atingir uma precisao relativa
      alvo (e=5%) com 95% de confianca, por (tamanho, direcao).
-  2. A campanha formal roda com N >= a projecao (mais margem justificada pela
+  2. A campanha de validação roda com N >= a projecao (mais margem justificada pela
      incerteza de estimar CoV com um piloto pequeno).
-  3. Apos a campanha formal, este script calcula a precisao REAL atingida
+  3. Apos a campanha de validação, este script calcula a precisao REAL atingida
      (meia-largura do IC95%, com o t de Student e os graus de liberdade reais
      de N) e reporta explicitamente quais combinacoes nao atingiram a meta —
      em vez de presumir uma margem de seguranca fixa calculada uma unica vez
@@ -47,8 +47,8 @@ FORMAL_CAMPAIGNS = {
 META_PRECISAO_PCT = 5.0
 
 # t(0.975, df) exato de tabela padrao de Student, para os graus de liberdade
-# efetivamente usados neste projeto: piloto n=10 (df=9), campanha formal
-# NVIDIA N=30 (df=29), campanha formal AMD N=50 (df=49), campanha formal
+# efetivamente usados neste projeto: piloto n=10 (df=9), campanha de validação
+# NVIDIA N=30 (df=29), campanha de validação AMD N=50 (df=49), campanha de validação
 # draco1/Tesla K20m N=60 (df=59).
 T_TABLE_975 = {
     9: 2.262,

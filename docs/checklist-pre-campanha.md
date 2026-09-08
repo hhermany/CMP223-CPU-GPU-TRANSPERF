@@ -1,20 +1,28 @@
-# Checklist de pré-campanha formal
+# Checklist de pré-campanha
 
-Antes de submeter qualquer campanha formal, verificar:
+Antes de submeter qualquer campanha (piloto ou formal), verificar:
 
 ## Metodologia e parâmetros
 
 - [ ] Níveis de tamanhos definidos e congelados (1 KiB a 256 MiB, razão 4).
-- [ ] Número de repetições definido (30) e registrado no manifesto.
+- [ ] Número de repetições definido para a plataforma-alvo ($N_p$, decidido a
+      partir do piloto daquela plataforma — ver `docs/desenho-experimental.md`,
+      Tabela de $N$ por plataforma) e registrado no manifesto.
 - [ ] Warm-up definido (5) e registrado.
 - [ ] Seed de randomização definida e registrada.
-- [ ] Regra de integridade explícita (OK + PASS/NOT_DIRECTLY_CHECKED com verificação posterior).
+- [ ] Regra de integridade explícita (OK + PASS/NOT_DIRECTLY_CHECKED com verificação posterior — ver nota em `docs/metricas.md` sobre como o H2D é de fato verificado).
 
 ## Ambiente e controles
 
-- [ ] GPU exclusiva (sem outras cargas concorrentes).
-- [ ] Afinidade de CPU e threads configurada (evitar migração).
-- [ ] NUMA: CPU, memória e GPU no mesmo domínio quando possível.
+- [ ] GPU exclusiva: confirmar se a partição do PCAD garante isolamento de nó
+      por padrão ou se depende de `--exclusive` no job (ver
+      `docs/controles-e-limitacoes.md`); registrar qual dos dois casos se
+      aplica, não presumir.
+- [ ] Afinidade de CPU e threads: controlar quando possível; caso contrário,
+      observar e registrar o que o sistema alocou (não presumir controle que
+      pode não existir neste cluster).
+- [ ] NUMA: controlar (CPU, memória e GPU no mesmo domínio) quando possível;
+      caso contrário, observar e registrar a topologia real obtida.
 - [ ] Temperatura e clocks da GPU monitorados (sem throttling).
 - [ ] Driver e toolkit CUDA (ou ROCm, em nó AMD) registrados (versões exatas).
 - [ ] PCIe: geração e largura negociadas registradas via preflight.

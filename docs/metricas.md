@@ -79,9 +79,22 @@ simultaneamente.
 A operação CUDA/HIP deve retornar sucesso.
 
 As transferências D2H reproduzem no host um padrão conhecido e são verificadas
-byte a byte após o término da cópia. As linhas H2D usam
-`NOT_DIRECTLY_CHECKED`, pois não é realizada uma transferência adicional
-exclusivamente para verificar cada observação H2D.
+byte a byte após o término da cópia, e o resultado dessa verificação
+(`PASS`/`FAIL`) é gravado na própria linha do CSV daquela observação D2H.
+
+As linhas H2D usam `NOT_DIRECTLY_CHECKED` nesse mesmo campo, mas isso **não
+significa que a integridade do H2D não é verificada** — significa apenas que
+o resultado não é gravado na linha daquela observação específica. Na
+prática, o benchmark executa uma cópia de verificação adicional
+(device→host) logo após cada observação H2D, **fora da janela cronometrada**,
+e compara byte a byte (`memcmp`) o conteúdo copiado contra o buffer original
+(ver `verify_h2d_post()` em `benchmark/gpu_transfer_benchmark.cu` e
+`benchmark/gpu_transfer_benchmark_hip.cpp`); se essa verificação falhar, o
+próprio benchmark aborta a execução (`stderr: verification=FAIL ...
+stage=H2D_post_check`) em vez de silenciosamente gravar um dado incorreto.
+Ou seja: H2D e D2H são igualmente verificados byte a byte — a diferença é
+apenas *onde* o resultado dessa verificação fica registrado (linha do CSV
+para D2H; abort do processo, visível no log do job, para H2D).
 
 ---
 
@@ -91,15 +104,24 @@ No branch de repetições pares (D2H-first), a transferência H2D é medida mas 
 
 ## Número de repetições
 
-O número de repetições da campanha formal é **N=30** por tamanho e direção
+**Nota de escopo:** as execuções descritas nesta seção ("campanhas de
+validação") são pilotos de validação do instrumento e da metodologia,
+executados para dimensionar corretamente o $N$ de cada plataforma e verificar
+a precisão real atingida — não são a campanha formal da Etapa 2 do projeto.
+Os números abaixo ($N_p$ por plataforma) são reais e já coletados; o que muda
+é apenas a classificação: preparação/validação de instrumento, não resultado
+final de tese.
+
+O número de repetições ($N_p$) decidido para cada plataforma, a partir desse
+procedimento, é **N=30** por tamanho e direção
 para as 5 máquinas NVIDIA "consumer/workstation" já medidas, **N=50** para a
-campanha formal AMD (`lunaris`) e para `hype5` (Tesla K80), e **N=60** para
+campanha de validação AMD (`lunaris`) e para `hype5` (Tesla K80), e **N=60** para
 `draco1` (Tesla K20m) — valores obtidos por um procedimento uniforme, aplicado
 a qualquer máquina, e descrito abaixo. Esse procedimento tem duas etapas
 distintas que não devem ser confundidas: (1) uma **projeção** feita a partir
-de um piloto curto, usada apenas para decidir o N da campanha formal antes de
+de um piloto curto, usada apenas para decidir o N da campanha de validação antes de
 rodá-la; e (2) a **verificação da precisão real**, calculada depois, a partir
-dos dados de fato coletados na campanha formal — que é a alegação
+dos dados de fato coletados na campanha de validação — que é a alegação
 efetivamente reportada nos resultados. A distinção importa porque, como
 descrito abaixo, a etapa 1 sozinha se mostrou insuficiente para garantir a
 meta de precisão em pelo menos uma das máquinas já medidas.
@@ -166,7 +188,7 @@ A projeção da Etapa 1 depende de um piloto pequeno (n=10): o próprio CoV
 estimado nesse piloto tem incerteza de amostragem (erro-padrão relativo
 ≈1/√(2·9) ≈ 23,6% do CoV medido), então a projeção pontual pode subestimar o
 N realmente necessário. Por isso, a alegação de precisão deste projeto **não**
-se baseia apenas na projeção do piloto: depois de cada campanha formal,
+se baseia apenas na projeção do piloto: depois de cada campanha de validação,
 `analysis/analisar_campanhas.py` recalcula a meia-largura do intervalo de
 confiança de 95% **a partir dos N dados reais coletados**, por `(bytes,
 direção)`:
@@ -176,14 +198,14 @@ direção)`:
 \]
 
 com `t₀,₉₇₅;N-1` o valor crítico de Student real para os graus de liberdade da
-campanha formal (`df=29` para N=30, `df=49` para N=50) — não o `t` do piloto.
+campanha de validação (`df=29` para N=30, `df=49` para N=50) — não o `t` do piloto.
 Essa é a prática recomendada por Georges, Buytaert & Eeckhout (2007) de
 reportar intervalos de confiança computados sobre os dados efetivamente
 coletados, em vez de presumir uma margem de segurança fixa calculada uma
 única vez a partir de um piloto de outra máquina (ver `docs/referencias.md`,
 referência 10).
 
-**Resultado da verificação nas 8 campanhas formais já executadas** (5 NVIDIA,
+**Resultado da verificação nas 8 campanhas de validação já executadas** (5 NVIDIA,
 N=30; 1 AMD, N=50; `hype5`, N=50; `draco1`, N=60 — meta de precisão:
 meia-largura do IC95% ≤ 5%; ver `analysis/resumo_estatistico.csv` para a
 tabela completa por condição):
@@ -229,12 +251,12 @@ qualquer condição que não atinja a meta de 5% deve ser identificada
 explicitamente como tal — nunca generalizada a partir do desempenho de outra
 máquina.
 
-### Decisão de N para a campanha formal AMD (`lunaris`)
+### Decisão de N para a campanha de validação AMD (`lunaris`)
 
 Usando a projeção da Etapa 1 (n=41,60 no pior caso) mais uma margem de ~20%
 para cobrir a incerteza de estimar CoV com um piloto de apenas 10 amostras
 (erro-padrão relativo do CoV ≈23,6%, o que pode deslocar a projeção
-sensivelmente), a campanha formal AMD usou **N=50**.
+sensivelmente), a campanha de validação AMD usou **N=50**.
 
 **Resultado real (job Slurm 819647, 2026-09-07, 1000 medições, todas
 `operation_status=OK`)**: aplicando a Etapa 2 sobre os dados reais, **19 das
@@ -247,11 +269,11 @@ consistente com a proposta desta metodologia de reportar a exceção
 honestamente em vez de escondê-la atrás de uma margem presumida — o mesmo
 padrão já adotado para o `cidia` e o `grace1`.
 
-### Decisão de N para as campanhas formais Tesla (`hype5` e `draco1`)
+### Decisão de N para as campanhas de validação Tesla (`hype5` e `draco1`)
 
 **`hype5` (Tesla K80):** o pior caso do piloto (n=41,57, bytes=65536/D2H,
 CoV=14,25%) é praticamente idêntico em magnitude ao pior caso do `lunaris`
-(41,60) — aplicando a mesma margem de ~20%, a campanha formal usou **N=50**.
+(41,60) — aplicando a mesma margem de ~20%, a campanha de validação usou **N=50**.
 
 **Resultado real (job Slurm 819665, 2026-09-07, 1000 medições, todas
 `operation_status=OK`)**: aplicando a Etapa 2, **20 das 20 condições atingem a
@@ -261,7 +283,7 @@ para essa máquina.
 
 **`draco1` (Tesla K20m):** o pior caso do piloto (n=49,65, bytes=4096/H2D,
 CoV=15,58%) é o maior entre as 8 máquinas já pilotadas. Aplicando a mesma
-margem de ~20% (49,65 × 1,20 ≈ 59,58), a campanha formal usou **N=60** — o
+margem de ~20% (49,65 × 1,20 ≈ 59,58), a campanha de validação usou **N=60** — o
 único N do projeto diferente de 30/50, decidido especificamente por essa
 máquina ter mostrado mais variabilidade no piloto que qualquer outra já
 medida.
@@ -273,10 +295,10 @@ as máquinas com N>30, confirmando que N=60 (em vez de manter N=50 por
 consistência numérica) foi a decisão correta para essa máquina.
 
 **Cálculo do custo operacional:**
-- NVIDIA: 30 repetições × 10 tamanhos × 2 direções = **600 medições** por campanha formal.
-- AMD e `hype5` (Tesla K80): 50 repetições × 10 tamanhos × 2 direções = **1000 medições** por campanha formal.
-- `draco1` (Tesla K20m): 60 repetições × 10 tamanhos × 2 direções = **1200 medições** por campanha formal.
-- Tempo observado nas campanhas formais já executadas: da ordem de 1 a 2
+- NVIDIA: 30 repetições × 10 tamanhos × 2 direções = **600 medições** por campanha de validação.
+- AMD e `hype5` (Tesla K80): 50 repetições × 10 tamanhos × 2 direções = **1000 medições** por campanha de validação.
+- `draco1` (Tesla K20m): 60 repetições × 10 tamanhos × 2 direções = **1200 medições** por campanha de validação.
+- Tempo observado nas campanhas de validação já executadas: da ordem de 1 a 2
   minutos por campanha NVIDIA (N=30) (ver `command.txt`/timestamps em cada
   `campaigns/pcad-<máquina>-job<id>_*/manifest.json`); as campanhas com N=50/60
   levam proporcionalmente mais tempo, mas continuam plenamente viáveis (a do
@@ -288,7 +310,7 @@ obtida lendo diretamente os CSVs dos respectivos pilotos, agrupando por
 `(bytes, direction)`, calculando média e desvio-padrão amostral de `GBps`, e
 aplicando a fórmula com o `t` correspondente ao df do piloto (`t=2.262`,
 df=9). A verificação da Etapa 2 é feita por
-`analysis/analisar_campanhas.py`, que lê os CSVs das campanhas formais já
+`analysis/analisar_campanhas.py`, que lê os CSVs das campanhas de validação já
 commitadas em `campaigns/` e escreve `analysis/resumo_estatistico.csv` com a
 meia-largura do IC95% e o indicador de meta atingida por condição. Nenhum dos
 dois cálculos depende de valor copiado de fora do próprio repositório.
