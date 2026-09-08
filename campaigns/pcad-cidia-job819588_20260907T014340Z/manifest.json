@@ -426,5 +426,22 @@
       "bytes": 5,
       "sha256": "fcf33dfbe13c2354bf0e1b063f9fb422747a46cee00b7420bceff2b81457b345"
     }
-  }
+  },
+  "pcie_confirmed": [
+    {
+      "bus_id": "0000:AF:00.0",
+      "source": "pcie_query.txt (nvidia-smi, capturado durante a campanha original)",
+      "current_link_gen": "3",
+      "current_link_width": "16",
+      "max_link_gen": "3",
+      "max_link_width": "16"
+    }
+  ],
+  "pcie_confirmed_backfill_history": [
+    {
+      "date": "2026-09-08T19:25:29Z",
+      "script": "scripts/backfill_pcie_confirmed.py (v2, a partir de pcie_query.txt)",
+      "note": "preenchido a partir do pcie_query.txt já capturado na campanha original (nvidia-smi, minutos depois do benchmark, mesma alocacao Slurm) -- nao de uma releitura de sysfs a frio, que mostrou divergencia real por gerenciamento de energia do link em GPU ociosa (ver docstring do script)"
+    }
+  ]
 }
