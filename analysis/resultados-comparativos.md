@@ -160,15 +160,18 @@ nenhuma das duas (diferente do AMD, que teve 3 bugs reais corrigidos ao longo do
   todas `operation_status=OK`, **20/20 condições** dentro da meta de precisão de 5% (pior caso 3,24%).
 
 A terceira máquina Tesla, `blaise` (Tesla P100 ×4, "a opção mais forte tecnicamente" segundo o
-inventário), está com um piloto (N=10, job 819682) submetido e pendente na fila do Slurm — ver seção
-seguinte.
+inventário), já tem piloto real concluído e N decidido — ver seção seguinte. A campanha de validação em
+si ainda não foi executada.
 
 ## Extensão pendente: `blaise` (Tesla P100)
 
-`blaise` é a única máquina do inventário ainda sem nenhum dado real coletado. No momento em que este
-documento foi atualizado, o nó estava ocupado por um job de longa duração de outro usuário do laboratório
-(partição de nó único, sem outro node alternativo na mesma partição), e um piloto (N=10, job 819682) foi
-submetido e ficou pendente na fila aguardando o nó liberar.
+`blaise` é a única máquina do inventário ainda sem campanha de validação completa. O piloto (N=10, job
+819682, submetido depois que o nó liberou de um job de longa duração de outro usuário do laboratório) já
+foi concluído: 200 medições, todas `operation_status=OK`, GPU identificada de forma única
+(`Tesla P100-SXM2-16GB`, bus `0000:05:00.0`). Pior caso: bytes=65536/H2D, CoV=11,85%, projetando n=28,73
+para 5% de precisão (`scripts/dimensionar_n.py`) — abaixo dos piores casos de AMD/`hype5`/`draco1`
+(14-16%), mas quase 3× acima do pior caso NVIDIA "consumer" (~4,2%). **N decidido: 40** (ver
+`docs/metricas.md`). Falta rodar a campanha de validação com esse N — comando em `pcad/README.md`.
 
 **Spec de fabricante já registrada de antemão (2026-09-08)**: a Tesla P100 tem interface PCIe 3.0 x16
 segundo o *product brief* oficial da NVIDIA (`docs/referencias.md`, referência [22]) — o mesmo Gen3 x16

@@ -3,7 +3,7 @@
 # automaticamente) para a campanha de validação daquela plataforma -- ver
 # docs/desenho-experimental.md, tabela de N por plataforma, e
 # docs/metricas.md, seção "Número de repetições". "n_p: null" marca uma
-# plataforma cujo piloto ainda não projetou/decidiu N (ex.: blaise).
+# plataforma cujo piloto ainda não projetou/decidiu N.
 #
 # Adicionar uma plataforma nova é só adicionar uma entrada aqui -- nenhuma
 # regra do Snakefile precisa mudar.
@@ -58,6 +58,7 @@ machines:
     partition: blaise
     nodelist: blaise
     accelerator: cuda
-    n_p: null  # piloto (job 819682) rodado; N ainda não decidido -- rodar
-               # `snakemake dimensionar_n_blaise` e preencher aqui antes de
-               # `snakemake campanha_blaise`.
+    n_p: 40  # decidido em 2026-09-08 a partir do piloto real (job 819682):
+             # pior caso bytes=65536/H2D, CoV=11,85%, n_proj(e=5%)=28,73 --
+             # ver docs/metricas.md. Campanha de validação com este N ainda
+             # não foi executada (`snakemake campanha_blaise`).

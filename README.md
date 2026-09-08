@@ -11,7 +11,7 @@ A campanha principal é um microbenchmark de transferências H2D e D2H. Nenhum k
 - Memória host: pinned/page-locked, alocada com `cudaMallocHost` (NVIDIA) ou `hipHostMalloc` (AMD).
 - Métrica principal: throughput efetivo em GB/s.
 - Plataformas medidas: 8 máquinas do laboratório PCAD — 5 NVIDIA "consumer" (`beagle`, `poti2`, `cidia`, `tupi3`, `grace1`), 1 AMD (`lunaris`, via ROCm/HIP) e 2 NVIDIA "Tesla" (`hype5`, Tesla K80; `draco1`, Tesla K20m; ver `analysis/resultados-comparativos.md`) — e o piloto original em RTX 3060 na VM `Sisyphus`.
-- Extensão: suporte a GPUs AMD via ROCm/HIP implementado (`benchmark/gpu_transfer_benchmark_hip.cpp`) e validado com campanha de validação real em `lunaris`; classe "Tesla" com campanha de validação real em `hype5` e `draco1`. Pendente: `blaise` (Tesla P100, piloto na fila do Slurm) — ver `proposal/README.md`, "Próximos passos".
+- Extensão: suporte a GPUs AMD via ROCm/HIP implementado (`benchmark/gpu_transfer_benchmark_hip.cpp`) e validado com campanha de validação real em `lunaris`; classe "Tesla" com campanha de validação real em `hype5` e `draco1`. Pendente: `blaise` (Tesla P100, piloto concluído, N=40 decidido, campanha de validação ainda não executada) — ver `proposal/README.md`, "Próximos passos".
 
 ## Estrutura
 
