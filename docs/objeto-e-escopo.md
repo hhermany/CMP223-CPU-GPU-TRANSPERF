@@ -59,8 +59,8 @@ da plataforma, no mesmo sentido que GPU, driver e configuração PCIe já são �
 não é tratado como fator causal isolado quando outras características também
 variarem entre campanhas.
 
-A extensão a AMD segue sugestão direta do Prof. Lucas no feedback verbal de
-2026-09-04 ("é tu fazer o programa em Cuda e de repente talvez até em AMD").
+A extensão a AMD amplia a comparação de plataformas do estudo, cobrindo um
+segundo fabricante de acelerador sob o mesmo protocolo experimental.
 `benchmark/gpu_transfer_benchmark_hip.cpp` implementa o mesmo protocolo
 experimental desta seção e de `docs/metodologia.md`, trocando apenas a API de
 cópia (`hipMemcpy` bloqueante em vez de `cudaMemcpy` bloqueante) e a alocação
@@ -70,13 +70,9 @@ de colunas do CSV de saída é idêntico entre as duas variantes — ver
 `analysis/analisar_campanhas.py` processem campanhas de qualquer fabricante
 sem alteração de código.
 
-Estado em 2026-09-07: implementado, ainda não executado em hardware AMD real
-(sem GPU AMD disponível no ambiente onde o código foi escrito — ver a seção de
-verificação pendente em `benchmark/README.md`).
-
 ## Plano de uso de máquinas físicas do laboratório (PCIe x4/x8/x16, outros fabricantes)
 
-Conforme orientação do Prof. Lucas (feedback verbal, 2026-09-04):
+Diretrizes para o uso de máquinas físicas do laboratório nesta extensão:
 
 - O laboratório dispõe de múltiplas máquinas com configurações variadas de PCIe (x4, x8, x16) e GPUs de diferentes fabricantes, incluindo nós AMD e nós de classe "Tesla".
 - A abordagem correta é **reservar máquinas físicas** para medição direta, **não simular** essas configurações.
@@ -115,8 +111,10 @@ Nós "Tesla" (`blaise`, `hype5`, `draco1-7`): duas máquinas com **campanha de v
 (2026-09-07) — `hype5` (Tesla K80, job 819665, N=50, 1000 medições, todas `operation_status=OK`, 20/20
 condições dentro da meta de 5%) e `draco1` (Tesla K20m, job 819680, N=60, 1200 medições, todas
 `operation_status=OK`, 20/20 condições dentro da meta) — ver `docs/metricas.md` e
-`analysis/resultados-comparativos.md`. `blaise` (Tesla P100) tem um piloto (N=10, job 819682) pendente
-na fila do Slurm, aguardando o nó liberar — única extensão ainda pendente no momento. Com `hype5` e
-`draco1` medidos, este projeto já pode fazer afirmações comparativas envolvendo a classe "Tesla" (5
-NVIDIA consumer + 1 AMD + 2 NVIDIA Tesla); a comparação ficará completa quando `blaise` também tiver
-dados reais.
+`analysis/resultados-comparativos.md`. `blaise` (Tesla P100) já tem piloto concluído (N=10, job 819682,
+200 medições, todas `operation_status=OK`) com $N_p=40$ decidido a partir do CoV real observado; a
+campanha de validação com N=40 já foi submetida (job 820175) e segue na fila do Slurm aguardando o nó
+liberar — única extensão ainda com campanha de validação pendente no momento. Com `hype5` e `draco1`
+medidos, este projeto já pode fazer afirmações comparativas envolvendo a classe "Tesla" (5 NVIDIA
+consumer + 1 AMD + 2 NVIDIA Tesla); a comparação ficará completa quando a campanha de validação de
+`blaise` também tiver dados reais.

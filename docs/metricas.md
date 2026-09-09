@@ -24,6 +24,39 @@ As métricas representam o comportamento efetivo observado da operação
 host-device com memória host pinned. Elas não representam o throughput puro ou
 isolado do enlace PCIe.
 
+### Classificação formal das métricas
+
+Para transferências válidas, o tempo é uma métrica de **responsividade** (LB,
+*lower is better*) e o throughput uma métrica de **produtividade** (HB,
+*higher is better*). A tabela abaixo separa as métricas principais (H2D) das
+correspondentes medidas complementares (D2H) — mesma classificação usada na
+proposta (`proposal/`, Tabela "Métricas de desempenho"):
+
+| Métrica | Classe | Util. | Escopo | Obtenção |
+|---|---|---|---|---|
+| $T_{H2D}$ | Responsividade | LB | principal | tempo RAM→GPURAM; ms |
+| $BW_{H2D}$ | Produtividade | HB | principal | Eq. throughput abaixo; GB/s |
+| $\eta_{link,H2D}$ | Eficiência | HB | principal | Eq. eficiência abaixo; % |
+| $T_{D2H}$ | Responsividade | LB | complementar | tempo GPURAM→RAM; ms |
+| $BW_{D2H}$ | Produtividade | HB | complementar | Eq. throughput abaixo; GB/s |
+
+A capacidade de referência do enlace PCIe não deve ser confundida com a taxa
+obtida pela operação. Para $L$ lanes, taxa de sinalização $R$ e eficiência de
+codificação $\eta_{enc}$ ($8/10$ em Gen2; $128/130$ em Gen3 e Gen4):
+
+\[
+BW_{PCIe,ref} = \frac{R \cdot L \cdot \eta_{enc}}{8}
+\]
+
+Indicador contextual de eficiência (não isola o barramento PCIe — memória
+host, runtime, controladores e topologia continuam fazendo parte do caminho
+observado; é o que aparece como "eficiência de pico de PCIe" em
+`analysis/resultados-comparativos.md`):
+
+\[
+\eta_{link,d}(B) = 100 \cdot \frac{BW_d(B)}{BW_{PCIe,ref}}
+\]
+
 ## Direção da transferência
 
 As direções medidas são:
