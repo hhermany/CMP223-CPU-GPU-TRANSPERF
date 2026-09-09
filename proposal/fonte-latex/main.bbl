@@ -1,0 +1,23 @@
+\begin{thebibliography}{22}
+\bibitem{jain1991} Raj Jain. 1991. \emph{The Art of Computer Systems Performance Analysis}. Wiley.
+\bibitem{hoefler2015} Torsten Hoefler and Roberto Belli. 2015. Scientific Benchmarking of Parallel Computing Systems. In \emph{SC}. DOI: 10.1145/2807591.2807644.
+\bibitem{georges2007} Andy Georges, Dries Buytaert, and Lieven Eeckhout. 2007. Statistically Rigorous Java Performance Evaluation. In \emph{OOPSLA}. DOI: 10.1145/1297027.1297033.
+\bibitem{nvidiaBestPractices} NVIDIA Corporation. 2026. \emph{CUDA C++ Best Practices Guide: Data Transfer Between Host and Device}.
+\bibitem{nvidiaTransferBlog} Mark Harris. 2012. \emph{How to Optimize Data Transfers in CUDA C/C++}. NVIDIA.
+\bibitem{amdHipHostMemory} Advanced Micro Devices, Inc. 2026. \emph{HIP Documentation: Host Memory}.
+\bibitem{amdAffinity} Advanced Micro Devices, Inc. 2024. \emph{AMD GPUOpen: Affinity, Placement, and Order}.
+\bibitem{pcisig} PCI-SIG. 2026. \emph{PCI Express Base Specification}.
+\bibitem{gtx1080tiGuide} NVIDIA Corporation. 2017. \emph{GeForce GTX 1080 Ti User Guide}.
+\bibitem{rtx2080tiGuide} NVIDIA Corporation. 2018. \emph{GeForce RTX 2080 Ti User Guide}.
+\bibitem{pny4070} PNY Technologies. 2023. \emph{GeForce RTX 4070 12GB VERTO: Product Specifications}.
+\bibitem{pny4090} PNY Technologies. 2022. \emph{GeForce RTX 4090 24GB VERTO: Product Specifications}.
+\bibitem{nvidiaL40S} NVIDIA Corporation. 2026. \emph{NVIDIA L40S GPU Specifications}.
+\bibitem{sapphire7900xt} SAPPHIRE Technology. 2022. \emph{PULSE AMD Radeon RX 7900 XT 20G GDDR6}.
+\bibitem{teslaK80} NVIDIA Corporation. 2015. \emph{Tesla K80 GPU Accelerator Board Specification}.
+\bibitem{teslaK20} NVIDIA Corporation. 2012. \emph{Tesla K20 GPU Active Accelerator Board Specification}.
+\bibitem{teslaP100SXM2} NVIDIA Corporation. 2016. \emph{Tesla P100 GPU Accelerator}.
+\bibitem{nvidiaTuring} NVIDIA Corporation. 2018. \emph{NVIDIA Turing Architecture In-Depth}.
+\bibitem{amd7900xt} Advanced Micro Devices, Inc. 2022. \emph{AMD Radeon RX 7900 XT Specifications}.
+\bibitem{teslaK80Web} NVIDIA Corporation. 2014. \emph{NVIDIA Tesla K80}.
+\bibitem{teslaP100Data} NVIDIA Corporation. 2016. \emph{NVIDIA Tesla P100 GPU Accelerator Data Sheet}.
+\end{thebibliography}

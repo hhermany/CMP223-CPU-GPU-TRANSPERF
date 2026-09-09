@@ -1,0 +1,23 @@
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=4.0mm and 5.0mm,
+  every node/.style={font=\scriptsize,align=center},
+  box/.style={draw,rounded corners,inner sep=2.7pt},
+  >=Latex
+]
+\node[box] (q) {Pergunta\\científica};
+\node[box,right=of q] (p) {Protocolo\\e desenho};
+\node[box,right=of p] (r) {Dados\\brutos};
+\node[box,below=of r] (d) {Dados\\derivados};
+\node[box,left=of d] (f) {Figuras/\\tabelas};
+\node[box,left=of f] (a) {Relatório};
+\draw[->] (q)--(p);
+\draw[->] (p)--(r);
+\draw[->] (r)--(d);
+\draw[->] (d)--(f);
+\draw[->] (f)--(a);
+\end{tikzpicture}
+\caption{Cadeia de proveniência planejada.}
+\label{fig:proveniencia}
+\end{figure}

@@ -1,0 +1,36 @@
+\section{Métricas, resultados do serviço e cálculo}
+\label{sec:metricas}
+
+A seleção das métricas começa pelo resultado do serviço. Para cada tentativa, a cópia pode concluir corretamente, concluir de forma incorreta ou não concluir. A Tabela~\ref{tab:resultados-servico} define o tratamento operacional; somente transferências válidas entram nas métricas de desempenho \cite{jain1991}.
+
+\input{tables/resultados-servico}
+\FloatBarrier
+
+A integridade é verificada fora da janela cronometrada. Em D2H, o conteúdo retornado é comparado diretamente. Após H2D, o benchmark realiza uma cópia de verificação de volta ao host, também fora da janela medida; eventual falha invalida a execução.
+
+Para transferências válidas, o tempo é uma métrica de \textbf{responsividade} (LB, \emph{Lower is Better}) e o throughput uma métrica de \textbf{produtividade} (HB, \emph{Higher is Better}). A Tabela~\ref{tab:metricas} separa as métricas principais H2D das correspondentes medidas complementares D2H.
+
+\input{tables/metricas}
+\FloatBarrier
+
+Para uma transferência de $B$ bytes em $T_d(B)$ segundos, com $d\in\{\mathrm{H2D},\mathrm{D2H}\}$, o throughput efetivo é
+\begin{equation}
+BW_d(B)=\frac{B}{T_d(B)}\times10^{-9}\quad[\mathrm{GB/s}].
+\label{eq:bw}
+\end{equation}
+
+O throughput efetivo caracteriza a taxa observada entre RAM e GPURAM no caminho da plataforma. A capacidade PCIe é usada como referência, sem ser confundida com a taxa obtida pela operação. Para $L$ lanes, taxa de sinalização $R$ e eficiência de codificação $\eta_{\mathrm{enc}}$,
+\begin{equation}
+BW_{\mathrm{PCIe,ref}}=\frac{R\,L\,\eta_{\mathrm{enc}}}{8}.
+\label{eq:pcie}
+\end{equation}
+Em Gen2, $\eta_{\mathrm{enc}}=8/10$; em Gen3 e Gen4, $\eta_{\mathrm{enc}}=128/130$ \cite{pcisig}. A análise usará geração e largura observadas na GPU efetivamente utilizada quando disponíveis.
+
+Como indicador contextual, será calculada
+\begin{equation}
+\eta_{\mathrm{PCIe},d}(B)=100\frac{BW_d(B)}{BW_{\mathrm{PCIe,ref}}}.
+\label{eq:eff}
+\end{equation}
+Esse indicador expressa a fração da capacidade de referência do enlace alcançada pela operação, mas não isola o barramento PCIe: memória host, runtime, controladores e topologia continuam fazendo parte do caminho observado.
+
+A média será acompanhada de $s$, coeficiente de variação $CV=100s/\bar{x}$ e da precisão do IC95\% dada pela Eq.~\ref{eq:ci}. Esses descritores avaliam estabilidade e precisão; não são novas metas de desempenho.

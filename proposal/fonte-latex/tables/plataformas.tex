@@ -1,0 +1,28 @@
+\begin{table}[H]
+\caption{Plataformas GPU e PCIe no escopo.}
+\label{tab:plataformas}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.10}
+\setlength{\extrarowheight}{1pt}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{0.15\columnwidth}
+                               >{\raggedright\arraybackslash}X
+                               >{\raggedright\arraybackslash}p{0.13\columnwidth}
+                               >{\raggedright\arraybackslash}p{0.18\columnwidth}
+                               >{\raggedright\arraybackslash}p{0.17\columnwidth}}
+\toprule
+Host/partição & GPU & Backend & Interface nominal & Enlace observado \\
+\midrule
+beagle/saude & GeForce GTX 1080 Ti & CUDA & Gen3 x16 \cite{gtx1080tiGuide} & Gen2 x8 (máx. x16) \\
+cidia & GeForce RTX 2080 Ti & CUDA & Gen3 x16 \cite{rtx2080tiGuide} & Gen3 x16 \\
+poti & GeForce RTX 4070 & CUDA & Gen4 x16 \cite{pny4070} & Gen4 x16 \\
+tupi & GeForce RTX 4090 & CUDA & Gen4 x16 \cite{pny4090} & Gen4 x16 \\
+grace & NVIDIA L40S & CUDA & Gen4 x16 \cite{nvidiaL40S} & Gen4 x16 \\
+lunaris & Radeon RX 7900 XT & HIP & Gen4 x16 \cite{sapphire7900xt} & Gen4 x16 \\
+sirius & Radeon RX 7900 XT & HIP & Gen4 x16 \cite{sapphire7900xt} & a confirmar \\
+hype5 & Tesla K80 & CUDA & Gen3 x16 \cite{teslaK80} & Gen3 x16 \\
+draco & Tesla K20m & CUDA & Gen2 x16 \cite{teslaK20} & Gen2 x16 \\
+blaise & Tesla P100-SXM2-16GB & CUDA & PCIe x16 (SXM2) \cite{teslaP100SXM2} & Gen3 x16 \\
+\bottomrule
+\end{tabularx}
+\end{table}

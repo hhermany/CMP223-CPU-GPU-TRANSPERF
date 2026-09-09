@@ -1,0 +1,11 @@
+\section{Parâmetros que podem afetar a medição}
+\label{sec:parametros}
+
+A lista de parâmetros é mais ampla que a lista de fatores. O objetivo é registrar variáveis plausivelmente capazes de alterar H2D/D2H e evitar que seu efeito seja confundido com o dos fatores selecionados \cite{jain1991}. No PCAD, vários parâmetros do sistema não podem ser modificados pelo usuário. A Tabela~\ref{tab:controles} resume o tratamento previsto: controlar quando o protocolo permite, observar quando a infraestrutura expõe a informação e declarar limitação quando não há observabilidade suficiente.
+
+\input{tables/controles}
+\FloatBarrier
+
+NUMA pode alterar o caminho entre memória host e GPU, porém o benchmark não força política NUMA no PCAD; topologia e afinidade concedida pelo Slurm são registradas quando visíveis \cite{amdHipHostMemory,amdAffinity}. CPU/SMT podem contribuir para o overhead host-side, sobretudo em cópias curtas, e por isso são caracterizados, não manipulados. Estado térmico/energético da GPU, driver/runtime e pressão de memória seguem a mesma regra.
+
+PCIe recebe atenção direta: geração e largura nominais servem apenas como referência, enquanto o estado negociado é associado ao PCI Bus ID reportado pelo benchmark. Quando uma propriedade não puder ser observada sem privilégios administrativos, ela será declarada como limitação, nunca inferida.
