@@ -6,6 +6,15 @@
 # caminhos automaticamente); não edite manualmente os caminhos hardcoded
 # abaixo para uma nova máquina.
 #
+# ATENÇÃO: o `--repetitions 30` na chamada de `coletar_campanha.py` abaixo é,
+# pelo mesmo motivo, apenas uma FOTO da submissão específica que gerou este
+# arquivo (uma das 5 máquinas NVIDIA consumer) — NÃO é um valor padrão do
+# projeto. O número de repetições (N_p) é decidido por plataforma a partir de
+# um piloto curto: 30 (5 NVIDIA consumer), 50 (lunaris, hype5), 60 (draco1),
+# 40 (blaise) — ver `docs/metricas.md`, seção "Número de repetições". Uma
+# nova submissão via `pcad/executar_campanha_pcad.py submit --repetitions N_p
+# ...` deve sempre informar o N_p correto da plataforma-alvo explicitamente.
+#
 # A partir de 2026-09-07 este job detecta automaticamente, sem qualquer
 # intervenção manual, se o nó alocado tem toolchain NVIDIA/CUDA (`nvcc`) ou
 # AMD/ROCm (`hipcc`) disponível no PATH, e compila/executa a variante de
