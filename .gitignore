@@ -46,3 +46,10 @@ audit_report.md
 campaigns/.piloto_*.done
 campaigns/.campanha_*.done
 .snakemake/
+
+# Jobs Slurm gerados por pcad/executar_campanha_pcad.py (efêmeros: o
+# comando exato para regerar cada um já fica documentado em pcad/README.md
+# e no manifest.json da campanha correspondente) — o template versionado
+# continua rastreado normalmente.
+jobs/pcad_transfer_*.slurm
+!jobs/pcad_transfer_formal.slurm
