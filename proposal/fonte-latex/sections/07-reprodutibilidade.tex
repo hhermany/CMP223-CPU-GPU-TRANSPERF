@@ -1,0 +1,10 @@
+\section{Ambiente, proveniência e reprodutibilidade}
+
+A reprodutibilidade será tratada como uma cadeia de evidências: cada observação deve poder ser ligada à condição experimental, ao código, ao ambiente e aos dados que a produziram. A Tabela~\ref{tab:infra} resume os mecanismos já usados no projeto e a evidência preservada.
+
+\input{tables/infraestrutura}
+\FloatBarrier
+
+O Slurm fornece a alocação do nó e da GPU; os jobs da campanha principal solicitam exclusividade do nó. CUDA/ROCm, driver e compiladores de GPU pertencem ao ambiente do nó. O Guix declara ferramentas de usuário e preserva manifesto/canais quando aplicável, sem substituir o toolchain nativo da GPU. O Snakemake 7.7.0, validado dentro de uma alocação Slurm via Guix, orquestra as dependências do workflow sem reimplementar a lógica dos scripts. Cada campanha registra, quando observável, OS/kernel, identidade da GPU, PCIe, driver, runtime, compiladores, Python, contexto Slurm e revisão Git. O manifesto preserva parâmetros, seed, comandos e status; checksums verificam a integridade dos artefatos.
+
+Dados brutos permanecem imutáveis. Limpeza, agregação, estatística, tabelas e figuras são regeneradas por código versionado, mantendo a cadeia \emph{pergunta $\rightarrow$ protocolo $\rightarrow$ observação $\rightarrow$ análise $\rightarrow$ evidência apresentada}. Falhas e exclusões permanecem registradas segundo as regras definidas no protocolo.

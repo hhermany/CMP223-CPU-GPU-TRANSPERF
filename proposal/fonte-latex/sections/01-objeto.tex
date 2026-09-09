@@ -1,0 +1,16 @@
+\section{Problema, objetivo e limites do sistema}
+
+GPUs discretas mantêm memória própria. Assim, dados residentes na RAM precisam atravessar o caminho host--dispositivo para chegar à GPURAM. Essa movimentação tem custo mensurável, e a taxa obtida por uma operação de cópia não é determinada apenas pela especificação nominal da GPU ou do enlace PCIe \cite{nvidiaBestPractices,nvidiaTransferBlog,amdHipHostMemory}.
+
+\textbf{Problema:} a capacidade nominal do enlace PCIe não determina o custo efetivamente observado de uma transferência RAM$\rightarrow$GPURAM. Nas plataformas do PCAD, é necessário medir como o tempo e o throughput efetivo de H2D variam com o volume transferido e com a configuração GPU/PCIe efetivamente disponível.
+
+\textbf{Objetivo:} medir e caracterizar, por microbenchmark, o tempo e o throughput efetivo de transferências H2D para diferentes tamanhos de buffer e plataformas GPU/PCIe. A capacidade nominal e o estado observado do enlace serão usados para contextualizar os resultados. Transferências D2H serão coletadas sob o mesmo protocolo como caracterização complementar.
+
+A pergunta de pesquisa é:
+\begin{quote}
+\textbf{Como o custo de transferir dados da RAM para a GPURAM varia com o tamanho do buffer nas diferentes plataformas GPU/PCIe disponíveis no PCAD?}
+\end{quote}
+
+Neste trabalho, \emph{custo} significa o tempo observado da cópia H2D e o throughput efetivo derivado desse tempo. O sistema medido começa com um buffer já alocado em memória host \emph{pinned/page-locked}, inclui uma única chamada bloqueante de cópia e termina quando essa chamada retorna. Alocação, inicialização, aquecimento, validação e kernels computacionais ficam fora da janela cronometrada. Portanto, o objeto é o serviço de transferência RAM$\rightarrow$GPURAM, não o desempenho fim a fim de uma aplicação.
+
+O protocolo classifica cada tentativa como concluída corretamente, concluída com erro detectável de integridade ou não concluída. Essa classificação define quais observações podem alimentar as métricas de desempenho, conforme a Seção~\ref{sec:metricas}.

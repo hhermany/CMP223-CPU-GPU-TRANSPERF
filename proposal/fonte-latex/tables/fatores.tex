@@ -1,0 +1,18 @@
+\begin{table}[H]
+\caption{Fatores principais e seus níveis.}
+\label{tab:fatores}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\extrarowheight}{1.5pt}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{0.25\columnwidth}
+                               >{\raggedright\arraybackslash}p{0.42\columnwidth}
+                               >{\raggedright\arraybackslash}X}
+\toprule
+Fator & Níveis & Gerenciamento \\
+\midrule
+Tamanho do buffer $B$ & 10 níveis: 1~KiB, 4~KiB, 16~KiB, 64~KiB, 256~KiB, 1~MiB, 4~MiB, 16~MiB, 64~MiB, 256~MiB & manipulado; ordem pseudoaleatorizada \\
+Plataforma $p$ & hosts/GPU da Tab.~\ref{tab:plataformas} & comparação da máquina completa; sem decomposição causal dos componentes \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,28 @@
+\section{Parâmetros, fatores e desenho experimental}
+
+O desenho separa fatores selecionados para responder à pergunta científica de parâmetros do ambiente que apenas precisam ser mantidos constantes ou registrados \cite{jain1991}. A Tabela~\ref{tab:fatores} resume os fatores principais e seus níveis.
+
+\input{tables/fatores}
+\FloatBarrier
+
+O \textbf{tamanho do buffer} possui dez níveis em progressão de fator quatro, de 1~KiB a 256~MiB. A \textbf{plataforma} representa cada máquina/GPU incluída na comparação. O desenho principal contém, portanto, dez condições H2D por plataforma. D2H é coletada para os mesmos tamanhos e com o mesmo número de repetições, mas permanece uma caracterização complementar e não altera a pergunta principal.
+
+A ordem dos tamanhos é pseudoaleatorizada a cada repetição com seed registrada. Quando H2D e D2H são coletadas no mesmo bloco, a direção inicial alterna entre repetições. Cinco aquecimentos por tamanho/direção são descartados. Para $P$ plataformas e $N_p$ repetições na plataforma $p$, a análise principal contém $10\sum_{p=1}^{P}N_p$ observações H2D válidas; a coleta complementar D2H produz o mesmo número de observações.
+
+\subsection{Hipóteses e número de repetições}
+
+Duas hipóteses testáveis orientam a análise: \textbf{H1}: o tamanho do buffer altera o tempo e o throughput efetivo de H2D; \textbf{H2}: sob o mesmo protocolo, a relação entre tamanho e custo H2D difere entre plataformas. Nenhuma delas antecipa qual plataforma será mais rápida.
+
+Não será imposto um $N$ global. Para cada plataforma, um piloto com $n_0=10$ observações por condição fornece $\bar{x}$ e o desvio-padrão amostral $s$. Para 95\% de confiança e meta de erro relativo $e=5\%$, projeta-se
+\begin{equation}
+N_{\mathrm{proj}}=\left\lceil\left(\frac{t_{0.975;\,n_0-1}\,s}{e\,\bar{x}}\right)^2\right\rceil .
+\label{eq:n}
+\end{equation}
+
+O $N_p$ é escolhido conservadoramente a partir das condições H2D e fixado antes da campanha principal. Os pilotos de validação já permitiram definir $N_p=30$ para \texttt{beagle}, \texttt{cidia}, \texttt{poti}, \texttt{tupi} e \texttt{grace}; $N_p=50$ para \texttt{lunaris} e \texttt{hype5}; $N_p=60$ para \texttt{draco}; e $N_p=40$ para \texttt{blaise}. O mesmo $N_p$ é usado na coleta complementar D2H. Para \texttt{sirius}, ainda sem piloto próprio, $N_p$ será definido pelo mesmo procedimento após a primeira alocação. O procedimento vincula o esforço amostral à variabilidade observada e a uma meta comum de precisão \cite{hoefler2015,georges2007}.
+
+Após a campanha, a precisão de cada condição será verificada pela meia-largura relativa do IC95\%:
+\begin{equation}
+h_{95,\%}=100\frac{t_{0.975;\,N_p-1}\,s}{\sqrt{N_p}\,\bar{x}}.
+\label{eq:ci}
+\end{equation}

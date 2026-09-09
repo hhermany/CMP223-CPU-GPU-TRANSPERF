@@ -1,0 +1,9 @@
+\section{Técnica e instrumento de medição}
+
+A técnica escolhida é \textbf{medição em sistema real}. O objeto existe, pode ser instrumentado e a pergunta trata do custo efetivamente observado da cópia RAM$\rightarrow$GPURAM; a medição direta é, portanto, adequada ao problema \cite{jain1991}.
+
+O instrumento é um microbenchmark próprio que executa uma única cópia bloqueante de tamanho conhecido. A simplicidade do instrumento é deliberada: ela isola a transferência, enquanto a análise de desempenho vem da variação sistemática do tamanho, da comparação entre plataformas e da avaliação estatística das observações. Ele representa deliberadamente o serviço estudado, e não uma aplicação GPU completa: computação, alocação, inicialização, aquecimento e validação ficam fora da janela cronometrada. A faixa de 1~KiB a 256~MiB cobre várias ordens de grandeza, permitindo observar como o custo muda com o volume transferido \cite{nvidiaBestPractices,nvidiaTransferBlog}.
+
+As variantes CUDA e HIP mantêm a mesma semântica experimental. Em NVIDIA, o host usa \texttt{cudaMallocHost}, o dispositivo \texttt{cudaMalloc} e a cópia \texttt{cudaMemcpy}. Em AMD, os correspondentes são \texttt{hipHostMalloc}, \texttt{hipMalloc} e \texttt{hipMemcpy}. Em ambos os casos, a memória host é \emph{pinned/page-locked} \cite{nvidiaBestPractices,amdHipHostMemory}. As GPUs Tesla utilizam a mesma variante CUDA das demais GPUs NVIDIA.
+
+Antes da chamada medida, o benchmark sincroniza o dispositivo; em seguida registra o início, executa a cópia bloqueante e registra o fim quando a chamada retorna. O campo \texttt{elapsed\_ms} representa esse tempo de parede observado pela thread host. Smoke tests, pilotos e campanhas de validação verificam o instrumento, a observabilidade da plataforma e a variabilidade necessária ao dimensionamento de $N_p$; não constituem resultados da campanha principal.

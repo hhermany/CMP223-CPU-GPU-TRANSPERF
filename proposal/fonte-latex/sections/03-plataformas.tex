@@ -1,0 +1,15 @@
+\section{Plataformas experimentais}
+
+A comparação entre diferentes placas e fabricantes faz parte do escopo do estudo. A Tabela~\ref{tab:plataformas} separa a interface nominal documentada da GPU do enlace efetivamente observado nas verificações preliminares. Essa distinção permite confrontar a capacidade de referência com a configuração realmente disponível à cópia.
+
+\input{tables/plataformas}
+\FloatBarrier
+
+O caso de \texttt{beagle} ilustra a diferença: a GTX 1080 Ti possui interface nominal Gen3 x16, mas a GPU usada pelo benchmark foi observada em Gen2 x8, com máximo exposto x16. Em \texttt{lunaris}, a RX 7900 XT foi confirmada por \texttt{sysfs} em Gen4 x16; \texttt{sirius}, embora possua o mesmo modelo de GPU, ainda depende de alocação própria para confirmar o enlace. Em \texttt{blaise}, a GPU identificada pelo runtime é uma Tesla P100-SXM2-16GB; o enlace observado para a cópia foi confirmado em Gen3 x16. Na campanha principal, o estado do enlace será associado ao PCI Bus ID reportado pelo próprio benchmark e preservado como metadado da execução.
+
+Além do enlace host--dispositivo, as GPUs possuem subsistemas de memória distintos. A Tabela~\ref{tab:memoria-gpu} registra tipo, capacidade e largura de banda nominal da memória local como características da plataforma. Esses valores ajudam a contextualizar o destino/origem da cópia, mas não representam a taxa H2D/D2H: a operação medida atravessa o caminho entre memória host e GPU, no qual o enlace PCIe e os demais componentes da plataforma também participam.
+
+\input{tables/memoria-gpu}
+\FloatBarrier
+
+As plataformas diferem também em CPU, memória, software e topologia. Por isso, a comparação é feita entre máquinas completas. Geração/largura PCIe, modelo da GPU e subsistema de memória são usados na interpretação, sem atribuir causalidade isolada quando essas características variam conjuntamente. Recursos de capacidade computacional, como clocks de núcleo, número de CUDA/Tensor cores e TFLOPS, não são usados como fatores do estudo porque não há kernel computacional na janela H2D/D2H medida.
