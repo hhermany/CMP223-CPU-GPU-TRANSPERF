@@ -11,8 +11,12 @@ H2D: RAM -> memória da GPU
 D2H: memória da GPU -> RAM
 ```
 
-A análise poderá destacar H2D por ser a direção explicitamente mencionada no
-tema aprovado. D2H será medida como operação comparável sob o mesmo protocolo.
+**H2D é o objeto do tema e a análise principal**, por ser a direção
+explicitamente mencionada no tema aprovado (“Measure the cost of
+transferring data from RAM to GPURAM”). D2H é coletada sob o mesmo
+protocolo, a mesma grade de tamanhos e o mesmo $N_p$, mas como
+**caracterização complementar** — direção não é tratada como dimensão
+científica co-principal da pergunta de pesquisa.
 
 ## Campanha piloto
 

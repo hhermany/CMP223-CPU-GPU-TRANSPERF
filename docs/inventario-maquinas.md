@@ -106,7 +106,7 @@ nas 32 linhas:
 | Radeon RX 7900 XT (AMD) | `lunaris`, `sirius` | Gen4 x16 [19] | Gen4 x16 | Sim — via `lunaris` |
 | Tesla K80 | `hype4` (down, indisponível), `hype5` | Gen3 x16 [20] | Gen3 x16 | Sim — via `hype5` |
 | Tesla K20m | `draco1`–`draco7` | Gen2 x16 [21] (travado no VBIOS da placa) | Gen2 x16 | Sim — via `draco1` |
-| **Tesla P100** | **`blaise` — único node do PCAD inteiro com esse modelo** | Gen3 x16 [22] | — (campanha ainda não rodou) | **Não — pendente** |
+| **Tesla P100** | **`blaise` — único node do PCAD inteiro com esse modelo** | Gen3 x16 [22] | **Gen3 x16** (`8.0 GT/s x16`, bus `0000:05:00.0`, piloto job 819682) | Sim — via `blaise` |
 
 As referências `[14]`–`[22]` apontam para a documentação oficial de cada fabricante, listada em
 `docs/referencias.md`, seção "Especificações oficiais de hardware (geração/lanes PCIe por modelo de

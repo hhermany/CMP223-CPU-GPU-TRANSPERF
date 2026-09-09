@@ -15,9 +15,12 @@ H2D: RAM do host -> memória da GPU
 D2H: memória da GPU -> RAM do host
 ```
 
-A análise pode dar destaque a H2D por corresponder diretamente ao enunciado
-“Measure the cost of transferring data from RAM to GPURAM”. D2H é preservada
-como operação medida comparável, sob as mesmas condições experimentais.
+**H2D é o objeto do tema e a análise principal**, por corresponder diretamente
+ao enunciado “Measure the cost of transferring data from RAM to GPURAM”. D2H
+é coletada sob o mesmo protocolo experimental, a mesma grade de tamanhos e o
+mesmo $N_p$ por plataforma, mas é tratada como **caracterização
+complementar** — direção não é apresentada como dimensão científica
+co-principal da pergunta de pesquisa.
 
 ## Operação medida
 
