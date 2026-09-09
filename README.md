@@ -19,11 +19,21 @@ A campanha principal é um microbenchmark de transferências H2D e D2H. Nenhum k
 proposal/       proposta da Etapa 1
 presentation/   apresentação
 benchmark/      código e instruções do benchmark
+scripts/        scripts de coleta, preflight e análise usados pelo pipeline
+                (coletar_campanha.py, dimensionar_n.py, preflights nvidia/rocm)
 campaigns/      campanhas coletadas, cada uma em seu diretório
 analysis/       análises posteriores e figuras
+workflow/       configuração do Snakemake (N por plataforma e demais parâmetros)
 reproducibility/manifestos, ambiente e proveniência
 docs/           documentação metodológica
 pcad/           scripts para execução via Slurm/PCAD
+jobs/           jobs Slurm; só o template (pcad_transfer_formal.slurm) é
+                versionado — instâncias por campanha são geradas e ignoradas
+                (ver .gitignore)
+preflight/      artefatos históricos da verificação inicial Guix/CUDA
+                (2026-09-06), anteriores aos preflights atuais em scripts/
+results/        registro histórico do piloto inicial em poti4; resultados
+                atuais estão em campaigns/ e analysis/
 references/     referências consultadas
 ```
 
