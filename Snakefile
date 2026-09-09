@@ -41,6 +41,10 @@ SIZES = " ".join(str(s) for s in config["sizes"])
 SEED = config["seed"]
 WARMUP = config["warmup"]
 PILOTO_REPS = config["piloto_repetitions"]
+# Fatores M e K do desenho B x M x D x K (docs/desenho-experimental.md) --
+# valores provisórios em workflow/config.yaml, ver comentário lá.
+MEMORY_MODES = " ".join(config["memory_modes"])
+K_LEVELS = " ".join(str(k) for k in config["k_levels"])
 
 
 def _machine_param(wildcards, key):
@@ -93,11 +97,14 @@ rule piloto:
         warmup=WARMUP,
         seed=SEED,
         sizes=SIZES,
+        memory_modes=MEMORY_MODES,
+        k_levels=K_LEVELS,
     shell:
         "python3 pcad/executar_campanha_pcad.py submit "
         "--partition {params.partition} --nodelist {params.nodelist} "
         "--label {params.label} "
         "--repetitions {params.repetitions} --warmup {params.warmup} --seed {params.seed} "
+        "--memory-modes {params.memory_modes} --k-levels {params.k_levels} "
         "--sizes {params.sizes} --time 00:20:00 --dry-run && "
         "sbatch --wait jobs/pcad_transfer_{params.label}.slurm"
 
@@ -133,6 +140,8 @@ rule campanha:
         warmup=WARMUP,
         seed=SEED,
         sizes=SIZES,
+        memory_modes=MEMORY_MODES,
+        k_levels=K_LEVELS,
     shell:
         """
         if [ "{params.n_p}" = "None" ]; then
@@ -143,6 +152,7 @@ rule campanha:
           --partition {params.partition} --nodelist {params.nodelist} \
           --label {params.label} \
           --repetitions {params.n_p} --warmup {params.warmup} --seed {params.seed} \
+          --memory-modes {params.memory_modes} --k-levels {params.k_levels} \
           --sizes {params.sizes} --time 00:30:00 --dry-run
         sbatch --wait jobs/pcad_transfer_{params.label}.slurm
         """

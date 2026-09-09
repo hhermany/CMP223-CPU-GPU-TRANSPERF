@@ -1,0 +1,1 @@
+/scratch/hhermany/cmp223-transfer-820374/project/gpu_transfer_benchmark 10 3 22301 --memory-modes pageable pinned --k-levels 1 2 4 8 16 32 64 128 --sizes 1048576 16777216 268435456

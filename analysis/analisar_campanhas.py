@@ -89,6 +89,15 @@ def load_csv_rows(campaign_id):
             row["bytes"] = int(row["bytes"])
             row["elapsed_ms"] = float(row["elapsed_ms"])
             row["GBps"] = float(row["GBps"])
+            # CSVs do desenho B x M x D x K (2026-09-09) trazem "host_memory"
+            # variável e uma coluna "k"; CSVs do esquema anterior (8 campanhas
+            # de validação já commitadas) não têm "k" -- tratamos como
+            # host_memory="pinned"/k=1 explicitamente, em vez de deixar
+            # "unknown" se espalhar pelos agrupamentos abaixo (ver
+            # docs/desenho-experimental.md sobre por que pinned/k=1 é o
+            # equivalente do desenho antigo).
+            row["host_memory"] = row.get("host_memory") or "pinned"
+            row["k"] = int(row["k"]) if row.get("k") not in (None, "") else 1
             rows.append(row)
     return rows
 
@@ -105,12 +114,17 @@ def stdev(values):
 
 
 def summarize(rows):
+    # Chave de agrupamento completa do desenho B x M x D x K: (bytes,
+    # direction, host_memory, k). Para as 8 campanhas antigas (esquema
+    # anterior), host_memory é sempre "pinned" e k é sempre 1 (ver
+    # load_csv_rows), então essa chave reduz exatamente à chave antiga
+    # (bytes, direction) nesses dados -- nenhuma linha muda de grupo.
     groups = {}
     for row in rows:
-        key = (row["bytes"], row["direction"])
+        key = (row["bytes"], row["direction"], row["host_memory"], row["k"])
         groups.setdefault(key, []).append(row["GBps"])
     summary = []
-    for (size, direction), values in sorted(groups.items()):
+    for (size, direction, host_memory, k), values in sorted(groups.items()):
         n = len(values)
         m = mean(values)
         s = stdev(values)
@@ -119,13 +133,30 @@ def summarize(rows):
         t_val, t_exato = valor_critico_t(df)
         half_width_pct = (t_val * cov / math.sqrt(n)) if n > 0 else 0.0
         summary.append({
-            "bytes": size, "direction": direction, "n": n,
+            "bytes": size, "direction": direction,
+            "host_memory": host_memory, "k": k, "n": n,
             "mean_gbps": m, "stdev_gbps": s, "cov_pct": cov,
             "t_value": t_val, "t_exato": t_exato,
             "half_width_pct": half_width_pct,
             "atingiu_meta": half_width_pct <= META_PRECISAO_PCT,
         })
     return summary
+
+
+def _select(summary, size, direction, host_memory="pinned", k=1):
+    """Seleciona uma condição específica (usada nos resumos de console
+    abaixo). Default host_memory="pinned"/k=1 é a condição-baseline,
+    equivalente ao único ponto que existia no desenho anterior a B x M x D x
+    K -- retorna None (em vez de lançar) se essa condição não existir na
+    campanha (ex.: campanha rodada só com pageable)."""
+    return next(
+        (
+            r for r in summary
+            if r["bytes"] == size and r["direction"] == direction
+            and r["host_memory"] == host_memory and r["k"] == k
+        ),
+        None,
+    )
 
 
 def main():
@@ -146,13 +177,15 @@ def main():
     out_csv = OUTPUT_DIR / "resumo_estatistico.csv"
     with out_csv.open("w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["machine", "gpu_name", "bytes", "direction", "n",
+        writer.writerow(["machine", "gpu_name", "bytes", "direction",
+                          "host_memory", "k", "n",
                           "mean_gbps", "stdev_gbps", "cov_pct",
                           "half_width_ic95_pct", "atingiu_meta_5pct"])
         for machine, summary in all_summaries.items():
             gpu_name = machine_info[machine]["gpu_name"]
             for row in summary:
                 writer.writerow([machine, gpu_name, row["bytes"], row["direction"],
+                                  row["host_memory"], row["k"],
                                   row["n"], f"{row['mean_gbps']:.4f}",
                                   f"{row['stdev_gbps']:.4f}", f"{row['cov_pct']:.2f}",
                                   f"{row['half_width_pct']:.2f}",
@@ -164,21 +197,27 @@ def main():
         json.dump(machine_info, f, indent=2, ensure_ascii=False)
     print(f"Info das maquinas escrita em {machine_info_path}")
 
-    print("\n=== Throughput de pico (256 MiB) por maquina ===")
+    print("\n=== Throughput de pico (256 MiB) por maquina (condicao-baseline: pinned, k=1) ===")
     max_size = 268435456
     for machine, summary in all_summaries.items():
         gpu_name = machine_info[machine]["gpu_name"]
-        h2d = next(r for r in summary if r["bytes"] == max_size and r["direction"] == "H2D")
-        d2h = next(r for r in summary if r["bytes"] == max_size and r["direction"] == "D2H")
+        h2d = _select(summary, max_size, "H2D")
+        d2h = _select(summary, max_size, "D2H")
+        if h2d is None or d2h is None:
+            print(f"{machine:8s} ({gpu_name:26s}) condicao-baseline (pinned, k=1) ausente nesta campanha -- pulado")
+            continue
         print(f"{machine:8s} ({gpu_name:26s}) H2D={h2d['mean_gbps']:6.2f} GB/s (cov={h2d['cov_pct']:.1f}%)  "
               f"D2H={d2h['mean_gbps']:6.2f} GB/s (cov={d2h['cov_pct']:.1f}%)")
 
-    print("\n=== Throughput no menor tamanho (1 KiB) por maquina (mede latencia/overhead) ===")
+    print("\n=== Throughput no menor tamanho (1 KiB) por maquina (mede latencia/overhead; condicao-baseline: pinned, k=1) ===")
     min_size = 1024
     for machine, summary in all_summaries.items():
         gpu_name = machine_info[machine]["gpu_name"]
-        h2d = next(r for r in summary if r["bytes"] == min_size and r["direction"] == "H2D")
-        d2h = next(r for r in summary if r["bytes"] == min_size and r["direction"] == "D2H")
+        h2d = _select(summary, min_size, "H2D")
+        d2h = _select(summary, min_size, "D2H")
+        if h2d is None or d2h is None:
+            print(f"{machine:8s} ({gpu_name:26s}) condicao-baseline (pinned, k=1) ausente nesta campanha -- pulado")
+            continue
         print(f"{machine:8s} ({gpu_name:26s}) H2D={h2d['mean_gbps']:6.4f} GB/s (cov={h2d['cov_pct']:.1f}%)  "
               f"D2H={d2h['mean_gbps']:6.4f} GB/s (cov={d2h['cov_pct']:.1f}%)")
 

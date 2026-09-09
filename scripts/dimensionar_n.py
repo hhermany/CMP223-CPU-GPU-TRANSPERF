@@ -44,14 +44,21 @@ def stdev(values: list[float]) -> float:
 
 
 def analyze(csv_path: Path) -> list[dict]:
-    groups: dict[tuple[int, str], list[float]] = {}
+    # Chave completa do desenho B x M x D x K: (bytes, direction,
+    # host_memory, k). CSVs do esquema anterior (sem coluna "k",
+    # host_memory sempre "pinned") caem em (bytes, direction, "pinned", 1) --
+    # a mesma chave que o desenho antigo já usava, então pilotos antigos
+    # continuam analisáveis por este script sem alteração de comportamento.
+    groups: dict[tuple[int, str, str, int], list[float]] = {}
     with csv_path.open(newline="") as f:
         for row in csv.DictReader(f):
-            key = (int(row["bytes"]), row["direction"])
+            host_memory = row.get("host_memory") or "pinned"
+            k = int(row["k"]) if row.get("k") not in (None, "") else 1
+            key = (int(row["bytes"]), row["direction"], host_memory, k)
             groups.setdefault(key, []).append(float(row["GBps"]))
 
     resultados = []
-    for (size, direction), values in sorted(groups.items()):
+    for (size, direction, host_memory, k), values in sorted(groups.items()):
         n = len(values)
         m = mean(values)
         s = stdev(values)
@@ -63,6 +70,8 @@ def analyze(csv_path: Path) -> list[dict]:
             {
                 "bytes": size,
                 "direction": direction,
+                "host_memory": host_memory,
+                "k": k,
                 "n": n,
                 "mean_gbps": m,
                 "cov_pct": cov,
@@ -85,17 +94,19 @@ def main() -> None:
     resultados = analyze(args.piloto_csv)
 
     print(f"Lido: {args.piloto_csv}")
-    print(f"Total de combinacoes (bytes, direcao): {len(resultados)}\n")
-    print(f"{'bytes':>10} {'dir':>4} {'n':>3} {'media(GB/s)':>12} "
+    print(f"Total de combinacoes (bytes, direcao, memoria, k): {len(resultados)}\n")
+    print(f"{'bytes':>10} {'dir':>4} {'mem':>8} {'k':>3} {'n':>3} {'media(GB/s)':>12} "
           f"{'CoV%':>8} {'n_proj(e=5%)':>13}")
     for r in resultados:
-        print(f"{r['bytes']:>10} {r['direction']:>4} {r['n']:>3} {r['mean_gbps']:>12.4f} "
+        print(f"{r['bytes']:>10} {r['direction']:>4} {r['host_memory']:>8} {r['k']:>3} "
+              f"{r['n']:>3} {r['mean_gbps']:>12.4f} "
               f"{r['cov_pct']:>8.2f} {r['n_proj']:>13.2f}")
 
     pior = max(resultados, key=lambda r: r["n_proj"])
     n_sugerido = math.ceil(pior["n_proj"] * (1 + args.margem_pct / 100))
     print("\n=== Pior caso (maior N projetado) ===")
     print(f"bytes={pior['bytes']} direcao={pior['direction']} "
+          f"memoria={pior['host_memory']} k={pior['k']} "
           f"CoV={pior['cov_pct']:.2f}% -> n_projetado(e=5%)={pior['n_proj']:.2f}")
     print(f"N sugerido (pior caso + margem de {args.margem_pct:.0f}%): {n_sugerido}")
     print("\nLembrete (docs/metricas.md, Etapa 1): esta e apenas a projecao "
