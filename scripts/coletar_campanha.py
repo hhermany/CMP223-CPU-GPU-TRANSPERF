@@ -103,18 +103,33 @@ def parse_csv(path: Path) -> dict:
     with path.open(newline="", encoding="utf-8") as file:
         rows = list(csv.DictReader(file))
     by_direction: dict[str, int] = {}
+    by_memory_mode: dict[str, int] = {}
+    by_k: dict[str, int] = {}
     statuses: dict[str, int] = {}
+    conditions: set[tuple[str, str, str]] = set()
     gpu_names = sorted({row.get("gpu_name", "") for row in rows if row.get("gpu_name")})
     pci_bus_ids = sorted({row.get("pci_bus_id", "") for row in rows if row.get("pci_bus_id")})
     for row in rows:
         direction = row.get("direction", "unknown")
         status = row.get("operation_status", "unknown")
+        # "host_memory" e "k" só existem no esquema de CSV do desenho B x M x
+        # D x K (2026-09-09); CSVs do esquema anterior não têm "k" e sempre
+        # tem host_memory="pinned" -- ambos caem em "unknown"/"absent" aqui
+        # em vez de quebrar, para que campanhas antigas ainda sejam somadas.
+        memory_mode = row.get("host_memory", "unknown")
+        k = row.get("k", "unknown")
         by_direction[direction] = by_direction.get(direction, 0) + 1
+        by_memory_mode[memory_mode] = by_memory_mode.get(memory_mode, 0) + 1
+        by_k[k] = by_k.get(k, 0) + 1
         statuses[status] = statuses.get(status, 0) + 1
+        conditions.add((row.get("bytes", "unknown"), memory_mode, k))
     return {
         "exists": True,
         "rows": len(rows),
         "rows_by_direction": by_direction,
+        "rows_by_memory_mode": by_memory_mode,
+        "rows_by_k": by_k,
+        "distinct_conditions_bytes_memory_k": len(conditions),
         "operation_status": statuses,
         "gpu_names": gpu_names,
         "pci_bus_ids": pci_bus_ids,
@@ -187,10 +202,31 @@ def main() -> int:
     parser.add_argument("--source-git-branch", default=None)
     parser.add_argument("--source-git-dirty", choices=["true", "false"], default=None)
     parser.add_argument("--sizes", nargs="+", type=int, required=True)
+    parser.add_argument(
+        "--memory-modes", nargs="+", default=["pinned"],
+        help="Fator M: pageable e/ou pinned (default: pinned, igual ao comportamento anterior a este desenho).",
+    )
+    parser.add_argument(
+        "--k-levels", nargs="+", type=int, default=[1],
+        help="Fator K: granularidade -- em quantas chamadas de cópia o mesmo total B é dividido (default: 1, igual ao comportamento anterior).",
+    )
     args = parser.parse_args()
 
     if args.repetitions <= 0 or args.warmup < 0 or any(size <= 0 for size in args.sizes):
         parser.error("repetitions deve ser > 0, warmup >= 0 e tamanhos devem ser > 0")
+    if any(mode not in ("pageable", "pinned") for mode in args.memory_modes):
+        parser.error("--memory-modes só aceita 'pageable' e/ou 'pinned'")
+    if any(k <= 0 for k in args.k_levels):
+        parser.error("--k-levels deve conter apenas inteiros positivos")
+    invalid_bk = [
+        (size, k) for size in args.sizes for k in args.k_levels if size % k != 0
+    ]
+    if invalid_bk:
+        pairs = ", ".join(f"(bytes={b}, k={k})" for b, k in invalid_bk)
+        parser.error(
+            f"combinações (bytes, k) sem divisão exata: {pairs} -- escolha uma "
+            "grade de --sizes/--k-levels sem resto em nenhuma combinação"
+        )
     if not args.benchmark.exists() or not os.access(args.benchmark, os.X_OK):
         parser.error(f"benchmark inexistente ou não executável: {args.benchmark}")
 
@@ -206,7 +242,17 @@ def main() -> int:
         str(args.repetitions),
         str(args.warmup),
         str(args.seed),
-        *[str(size) for size in args.sizes],
+        "--memory-modes", *args.memory_modes,
+        "--k-levels", *[str(k) for k in args.k_levels],
+        # "--sizes" precisa vir explícita aqui (rodada 14): sem ela, o laço
+        # de parsing de --k-levels no benchmark (.cu/_hip.cpp) não tem como
+        # distinguir "mais um nível de k" de "primeiro tamanho" -- os dois
+        # são só inteiros positivos -- e acaba consumindo os tamanhos junto,
+        # deixando a lista de tamanhos vazia e o benchmark saindo com
+        # código 2 sem nenhuma mensagem (foi exatamente essa a causa raiz
+        # do job 820366/820367 falhando: "benchmark falhou; consulte
+        # benchmark.stderr" com benchmark.stderr vazio).
+        "--sizes", *[str(size) for size in args.sizes],
     ]
 
     # Usar capture_git_info se --source-git-commit não for passado
@@ -235,14 +281,27 @@ def main() -> int:
             "warmup": args.warmup,
             "seed": args.seed,
             "sizes_bytes": args.sizes,
+            "memory_modes": args.memory_modes,
+            "k_levels": args.k_levels,
+        },
+        # Desenho fatorial B x M x D x K (2026-09-09) -- ver
+        # docs/desenho-experimental.md. B (sizes_bytes), M (memory_modes) e K
+        # (k_levels), acima em "parameters", sao fatores manipulados pelo
+        # protocolo, nao condicoes fixas: cada campanha registra a grade
+        # efetivamente usada. "factors" abaixo documenta como cada um e
+        # controlado; "fixed_condition" fica só com o que de fato não varia
+        # neste desenho.
+        "factors": {
+            "B_transfer_size": "manipulated; levels = parameters.sizes_bytes (bytes)",
+            "M_host_memory": "manipulated; levels = parameters.memory_modes (pageable, pinned)",
+            "D_direction": "manipulated; levels = H2D, D2H (always both)",
+            "K_granularity": "manipulated; levels = parameters.k_levels (number of chunked copy calls per condition; BW_eff = bytes/T, never k*bytes/T)",
         },
         "fixed_condition": {
-            "host_memory": "pinned/page-locked",
-            "allocation": "cudaMallocHost",
-            "timed_operation": "blocking cudaMemcpy only",
+            "timed_operation": "blocking cudaMemcpy/hipMemcpy only (a single timer spans all k sub-calls of a condition)",
             "timer": "std::chrono::steady_clock",
-            "size_order": "a fresh copy of the size list is shuffled for each repetition using one deterministic generator seeded by the recorded seed",
-            "direction_order": "alternating by repetition",
+            "condition_order": "the full cross of (bytes, memory_mode, k) is rebuilt and shuffled together for each repetition, using one deterministic generator seeded by the recorded seed",
+            "direction_order": "alternating by repetition (applies to every condition within that repetition)",
             "directions_measured": ["H2D", "D2H"],
         },
         "git": {

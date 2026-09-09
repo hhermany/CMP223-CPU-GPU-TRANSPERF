@@ -104,6 +104,8 @@ def submit(args: argparse.Namespace) -> int:
     job_file = jobs_dir / f"pcad_transfer_{label}.slurm"
     job_name = f"cmp223-{label}"[:128]
     size_arguments = " ".join(str(size) for size in args.sizes)
+    memory_mode_arguments = " ".join(args.memory_modes)
+    k_level_arguments = " ".join(str(k) for k in args.k_levels)
     nodelist_directive = f"#SBATCH --nodelist={args.nodelist}\n" if args.nodelist else ""
     account_directive = f"#SBATCH --account={args.account}\n" if args.account else ""
     reservation_directive = f"#SBATCH --reservation={args.reservation}\n" if args.reservation else ""
@@ -243,6 +245,14 @@ else
 fi
 
 echo "===== COLETA ====="
+# A partir da rodada 13: a coleta roda com "set +e" para que uma falha do
+# benchmark (exit code != 0) NAO aborte o script imediatamente por causa do
+# "set -euo pipefail" la em cima -- sem isso, o passo "COPIA RESULTADOS"
+# abaixo nunca chegava a rodar, e o benchmark.stderr (o unico arquivo que
+# explica POR QUE o benchmark falhou) ficava preso dentro de $WORK_PROJECT,
+# que e apagado pelo PCAD pouco depois do job terminar. Mesmo padrao ja
+# usado e comprovado em jobs/pcad_transfer_formal.slurm.
+set +e
 python3 coletar_campanha.py \\
   --project-root "$WORK_PROJECT" \\
   --benchmark "$BENCHMARK_BIN" \\
@@ -254,11 +264,26 @@ python3 coletar_campanha.py \\
   --source-git-commit "{git_commit}" \\
   --source-git-branch "{git_branch}" \\
   --source-git-dirty "{git_dirty}" \\
+  --memory-modes {memory_mode_arguments} \\
+  --k-levels {k_level_arguments} \\
   --sizes {size_arguments}
+COLETA_STATUS=$?
+set -e
+
+LATEST_CAMPAIGN_DIR="$(ls -dt "$WORK_PROJECT"/campaigns/*/ 2>/dev/null | head -n1 || true)"
+if [ -n "$LATEST_CAMPAIGN_DIR" ] && [ -f "${{LATEST_CAMPAIGN_DIR}}benchmark.stderr" ]; then
+  echo "===== BENCHMARK STDERR (${{LATEST_CAMPAIGN_DIR}}benchmark.stderr) ====="
+  cat "${{LATEST_CAMPAIGN_DIR}}benchmark.stderr"
+fi
 
 echo "===== COPIA RESULTADOS ====="
 mkdir -p "$PROJECT_ROOT/campaigns"
 cp -a "$WORK_PROJECT/campaigns/." "$PROJECT_ROOT/campaigns/" || true
+
+if [ "$COLETA_STATUS" -ne 0 ]; then
+  echo "ERROR: coleta falhou (ver benchmark.stderr acima); resultados parciais copiados para campaigns/" >&2
+  exit 26
+fi
 
 echo "===== RESULTADOS ====="
 find "$PROJECT_ROOT/campaigns" -maxdepth 1 -type f -name "pcad-*-job${{SLURM_JOB_ID}}*.tar.gz" -printf '%p\\n' || true
@@ -308,6 +333,14 @@ def main() -> int:
     submit_parser.add_argument("--warmup", type=int, required=True)
     submit_parser.add_argument("--seed", type=int, required=True)
     submit_parser.add_argument("--sizes", nargs="+", type=int, required=True)
+    submit_parser.add_argument(
+        "--memory-modes", nargs="+", default=["pinned"],
+        help="Fator M: pageable e/ou pinned (default: pinned, igual ao comportamento anterior a este desenho).",
+    )
+    submit_parser.add_argument(
+        "--k-levels", nargs="+", type=int, default=[1],
+        help="Fator K: granularidade -- em quantas chamadas de cópia o mesmo total B é dividido (default: 1, igual ao comportamento anterior).",
+    )
     submit_parser.add_argument("--time", default="00:20:00")
     submit_parser.add_argument("--nodelist")
     submit_parser.add_argument("--account")
@@ -322,6 +355,21 @@ def main() -> int:
     args = parser.parse_args()
     if getattr(args, "repetitions", 1) <= 0 or getattr(args, "warmup", 0) < 0:
         parser.error("repetitions deve ser > 0 e warmup deve ser >= 0")
+    memory_modes = getattr(args, "memory_modes", None)
+    if memory_modes is not None and any(mode not in ("pageable", "pinned") for mode in memory_modes):
+        parser.error("--memory-modes só aceita 'pageable' e/ou 'pinned'")
+    k_levels = getattr(args, "k_levels", None)
+    if k_levels is not None and any(k <= 0 for k in k_levels):
+        parser.error("--k-levels deve conter apenas inteiros positivos")
+    sizes = getattr(args, "sizes", None)
+    if sizes is not None and k_levels is not None:
+        invalid_bk = [(size, k) for size in sizes for k in k_levels if size % k != 0]
+        if invalid_bk:
+            pairs = ", ".join(f"(bytes={b}, k={k})" for b, k in invalid_bk)
+            parser.error(
+                f"combinações (bytes, k) sem divisão exata: {pairs} -- escolha uma "
+                "grade de --sizes/--k-levels sem resto em nenhuma combinação"
+            )
     return args.handler(args)
 
 

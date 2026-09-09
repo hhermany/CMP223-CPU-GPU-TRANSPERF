@@ -1,0 +1,82 @@
+{
+  "campaign_id": "pcad-poti2-job820367_20260909T225906Z",
+  "timestamp_utc": "2026-09-09T22:59:06.723687+00:00",
+  "hostname": "poti2",
+  "user": "hhermany",
+  "benchmark": "gpu_transfer_benchmark",
+  "benchmark_path": "/scratch/hhermany/cmp223-transfer-820367/project/gpu_transfer_benchmark",
+  "benchmark_source": "/scratch/hhermany/cmp223-transfer-820367/project/gpu_transfer_benchmark.cu",
+  "parameters": {
+    "repetitions": 2,
+    "warmup": 0,
+    "seed": 1,
+    "sizes_bytes": [
+      1024,
+      4096
+    ],
+    "memory_modes": [
+      "pageable",
+      "pinned"
+    ],
+    "k_levels": [
+      1,
+      4
+    ]
+  },
+  "factors": {
+    "B_transfer_size": "manipulated; levels = parameters.sizes_bytes (bytes)",
+    "M_host_memory": "manipulated; levels = parameters.memory_modes (pageable, pinned)",
+    "D_direction": "manipulated; levels = H2D, D2H (always both)",
+    "K_granularity": "manipulated; levels = parameters.k_levels (number of chunked copy calls per condition; BW_eff = bytes/T, never k*bytes/T)"
+  },
+  "fixed_condition": {
+    "timed_operation": "blocking cudaMemcpy/hipMemcpy only (a single timer spans all k sub-calls of a condition)",
+    "timer": "std::chrono::steady_clock",
+    "condition_order": "the full cross of (bytes, memory_mode, k) is rebuilt and shuffled together for each repetition, using one deterministic generator seeded by the recorded seed",
+    "direction_order": "alternating by repetition (applies to every condition within that repetition)",
+    "directions_measured": [
+      "H2D",
+      "D2H"
+    ]
+  },
+  "git": {
+    "commit": "d345c62c985da24de4f783f94109031abc447c7b",
+    "branch": "main",
+    "dirty_before": true
+  },
+  "platform_visible": {
+    "os": "Linux-6.1.0-45-amd64-x86_64-with-glibc2.36",
+    "kernel": "6.1.0-45-amd64",
+    "architecture": "x86_64",
+    "python": "3.11.2"
+  },
+  "commands": [
+    {
+      "command": [
+        "/scratch/hhermany/cmp223-transfer-820367/project/gpu_transfer_benchmark",
+        "2",
+        "0",
+        "1",
+        "--memory-modes",
+        "pageable",
+        "pinned",
+        "--k-levels",
+        "1",
+        "4",
+        "1024",
+        "4096"
+      ],
+      "command_shell": "/scratch/hhermany/cmp223-transfer-820367/project/gpu_transfer_benchmark 2 0 1 --memory-modes pageable pinned --k-levels 1 4 1024 4096",
+      "returncode": 2,
+      "started_utc": "2026-09-09T22:59:06.734732+00:00",
+      "finished_utc": "2026-09-09T22:59:06.735488+00:00",
+      "stdout_file": "transfer.csv",
+      "stderr_file": "benchmark.stderr"
+    }
+  ],
+  "limitations": {
+    "physical_host_pcie_topology": "may_be_unavailable_from_guest",
+    "hypervisor_cpu_placement": "not_assumed_from_guest",
+    "other_guest_load": "not_observed_unless_reported"
+  }
+}
