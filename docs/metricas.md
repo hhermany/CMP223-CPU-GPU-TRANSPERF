@@ -48,6 +48,12 @@ protocolo.
 - número de aquecimentos;
 - seed e ordem de execução.
 
+Direção é um fator controlado do protocolo de coleta (as duas são medidas sob
+as mesmas condições), mas não é uma dimensão científica co-principal da
+pergunta de pesquisa: **H2D é o objeto do tema e a análise principal**; D2H é
+coletada sob o mesmo protocolo, a mesma grade de tamanhos e o mesmo $N_p$,
+como caracterização complementar (ver `docs/objeto-e-escopo.md`).
+
 ### Características observadas da plataforma
 
 Devem ser registradas quando observáveis:
