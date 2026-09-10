@@ -144,3 +144,37 @@ entrega.
       especificação oficial PCI-SIG, referência 3 acima), usada para a coluna "teórico aproximado" das
       tabelas de eficiência: Gen1 ×16 ≈ 4,0 GB/s; Gen2 ×16 ≈ 8,0 GB/s; Gen3 ×16 ≈ 15,75 GB/s; Gen4 ×16
       ≈ 31,5 GB/s (valores unidirecionais, útil payload, sem overhead de codificação de linha).
+
+## Modelos de comunicação (fator K) e boas práticas de DoE citadas em aula (09/09/2026)
+
+24. **Culler, D., Karp, R., Patterson, D., Sahay, A., Schauser, K. E., Santos, E., Subramonian, R., von Eicken, T.** *LogP: Towards a Realistic Model of Parallel Computation.* In: Proceedings of PPoPP '93, ACM, 1993, p. 1–12. DOI: 10.1145/155332.155333
+
+    **Nota:** modelo LogP — separa overhead fixo de CPU por chamada da latência de rede. Usado, junto
+    com Hockney (referência 13 acima) e van Werkhoven et al. (referência 25 abaixo), como fundamentação
+    teórica do fator K (granularidade) do desenho B×M×D×K — ver `docs/desenho-experimental.md`, seção
+    "Granularidade (K)".
+
+25. **van Werkhoven, B., Maassen, J., Seinstra, F. J., Bal, H. E.** *Performance models for CPU-GPU data transfers.* In: Proceedings of CCGrid 2014, IEEE, 2014. DOI: 10.1109/CCGrid.2014.16
+
+    **Nota:** modelo `T = L + o + k·G` específico para transferências CPU-GPU (análogo ao de
+    Hockney/LogP, mas voltado a esse tipo de transferência). `scripts/estimar_overhead_k.py` usa a
+    mesma forma funcional, reajustando `alfa` (overhead por chamada) e `G` (custo por byte) sobre dados
+    reais medidos no PCAD — os valores que os autores mediram no hardware deles não são importados
+    diretamente, apenas a forma do modelo. Base do fechamento dos níveis de K em
+    `docs/desenho-experimental.md`, seção "Granularidade (K)".
+
+26. **Smith, S. A., Lowenthal, D. K.** *Jigsaw: A High-Utilization, Interference-Free Job Scheduler for Fat-Tree Clusters.* In: Proceedings of the 30th International Symposium on High-Performance Parallel and Distributed Computing (HPDC '21), ACM, 2021, p. 201–213. DOI: 10.1145/3431379.3460635
+
+    **Nota:** citado pelo Prof. Lucas Schnorr na aula de Design of Experiments (09/09/2026) como
+    exemplo do erro "não controlar parâmetros importantes" — interferência de outros jobs
+    compartilhando o mesmo nó. Diretamente relevante para `docs/controles-e-limitacoes.md`, seção sobre
+    `--exclusive`/`OverSubscribe`: nas 2 das 9 partições do PCAD sem isolamento de nó garantido por
+    padrão (`cidia`, `shared`/`draco1`), esse é exatamente o risco descrito pelos autores. Complementa a
+    referência 7 (Nesi & Schnorr, 2020), já citada neste projeto para a mesma preocupação.
+
+27. **Millani, L. F., Mello Schnorr, L.** *Computation-Aware Dynamic Frequency Scaling: Parsimonious Evaluation of the Time-Energy Trade-Off Using Design of Experiments.* In: Desprez, F. et al. (eds), Euro-Par 2016: Parallel Processing Workshops, Lecture Notes in Computer Science, vol. 10104, Springer, Cham, 2017. DOI: 10.1007/978-3-319-58943-5_47
+
+    **Nota:** apresentado pelo próprio Prof. Lucas Schnorr na aula de DoE (09/09/2026) como exemplo de
+    aplicação de Design of Experiments a um problema de sistemas de computação de alto desempenho.
+    Citado aqui como modelo metodológico para a abordagem de desenho fatorial deste projeto — não por um
+    resultado específico reaproveitado, mas pela adequação da abordagem (mesmo autor, mesma disciplina).

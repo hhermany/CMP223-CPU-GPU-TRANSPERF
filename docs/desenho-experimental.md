@@ -61,6 +61,73 @@ Essa grade é uma escolha de projeto para amostrar a curva de desempenho; não
 deve ser interpretada como prova de limiares universais. Estes são os níveis
 efetivamente usados nas campanhas de validação executadas (ver "Estado" ao final).
 
+## Modo de memória (M)
+
+Adicionado em 2026-09-09 (rodada 12) como segundo fator primário do desenho,
+ao lado de B e D. Níveis: `pageable` (alocação comum de host, `malloc`/`new`)
+e `pinned`/page-locked (`cudaMallocHost`/`hipHostMalloc`) — a definição
+formal está em `docs/metricas.md`, seção "Fatores e características". Antes
+da rodada 12, o protocolo usava apenas pinned, sempre; as 8 campanhas de
+validação já executadas (ver "Estado da execução" abaixo) foram todas
+coletadas nessa condição e continuam válidas como o nível `pinned` do desenho
+atual.
+
+## Granularidade (K)
+
+Também adicionado em 2026-09-09 (rodada 12) como quarto fator primário:
+quantas sub-chamadas de `cudaMemcpy`/`hipMemcpy` dividem a transferência dos
+`B` bytes da condição, com uma única marcação de tempo cobrindo todas as
+sub-chamadas (a métrica de throughput usa sempre `B`/tempo total, nunca
+`K·B`/tempo — ver `docs/metricas.md`).
+
+Os níveis finais — **K ∈ {1, 4, 16, 64}** — foram fechados em 2026-09-09
+(rodada 16) a partir de um piloto real de overhead/banda em `poti2` (RTX
+4070, job 820374, N=10, 960 medições, K de 1 a 128, 3 tamanhos
+representativos), ajustado por `scripts/estimar_overhead_k.py` (regressão
+`T_ms = beta0 + alfa·K + G·bytes`, mesma forma dos modelos de Hockney (1994),
+do LogP (Culler et al., 1993) e do modelo específico CPU-GPU de van Werkhoven
+et al. (2014) — ver `docs/referencias.md`), não por valor arbitrário. Ajuste
+com R² ≥ 0,994 nas 4 combinações direção×memória medidas (R²=1,0000 nas duas
+`pinned`). Overhead por chamada medido: ~3,4–3,8 µs (pinned) vs. ~14,4–16,4
+µs (pageable) — pageable tem overhead ~4× maior e banda assintótica ~metade
+da pinned neste node. Ponto de virada overhead↔banda medido: ~87–89 KiB
+(pinned), ~193–223 KiB (pageable).
+
+`K=[1,4,16,64]` usa o mesmo espaçamento geométrico ×4 da grade de tamanhos
+(consistência de desenho); cobre a faixa onde a virada overhead↔banda
+efetivamente ocorre para os tamanhos médios/grandes da grade, sem precisar de
+K=256/512/1024 (custo de campanha proporcionalmente maior para pouco ganho
+adicional — o maior tamanho da grade, 256 MiB, só cruzaria a virada perto de
+K≈1789, inatingível de qualquer forma dentro do limite de divisibilidade
+imposto pelo menor tamanho da grade, 1 KiB).
+
+**Limitação conhecida, registrada explicitamente:** os valores de
+overhead/banda acima são medidos especificamente no `poti2` (RTX 4070, PCIe
+Gen4). O piloto não foi repetido nas outras 8 plataformas do inventário
+(algumas com PCIe/driver bem mais antigos, ex. `draco1`/Tesla K20m) por
+restrição de tempo em 2026-09-09; `k_levels` é global (não por máquina)
+nesta decisão. Refinar por máquina é melhoria futura caso a campanha formal
+mostre que a virada varia muito entre plataformas — não bloqueia fechar isso
+agora. Histórico completo desta decisão (rodadas 12–16: implementação de M/K,
+um bug real de parsing de linha de comando encontrado e corrigido, validação
+em hardware real, a ferramenta de estimativa de overhead, e o fechamento dos
+níveis de K) está registrado em detalhe fora deste repositório, no projeto
+Claude associado (`rodadas-12-13-14-bmdk.md`) — resumido aqui e em
+`workflow/config.yaml` para que a decisão fique rastreável sem depender
+daquele documento externo.
+
+## Fatores primários e secundários
+
+Na terminologia da disciplina (fator primário = efeito a quantificar; fator
+secundário = afeta o desempenho mas não é estudado em detalhe): os 4 fatores
+acima — B, M, D, K — são os fatores primários deste desenho. A plataforma
+(GPU, geração, driver, topologia PCIe) é o principal fator secundário — ver
+`docs/metricas.md`, seção "Fatores primários e secundários", para a definição
+completa, e "Comparações entre plataformas" abaixo para como ela é tratada.
+Uma investigação exploratória específica sobre um fator secundário
+(geração/largura de link PCIe) está em `docs/plano-analise-interacoes.md`,
+fora do escopo da proposta atual.
+
 ## Repetições e aquecimento
 
 A campanha de validação usa **5** aquecimentos por tamanho e direção e seed
@@ -95,11 +162,14 @@ tamanho foi randomizada uma vez e todas as repetições de cada tamanho foram
 executadas antes do próximo nível. Essa limitação foi considerada ao
 interpretar aquele piloto e **corrigida** antes da campanha de validação.
 
-Na campanha de validação, cada repetição percorre os níveis de tamanho em uma ordem
-determinística randomizada a partir da seed (implementado em
+Na campanha de validação, cada repetição percorre o cruzamento completo de
+tamanho × modo de memória (M) × granularidade (K) em uma ordem determinística
+randomizada a partir da seed (implementado em
 `benchmark/gpu_transfer_benchmark.cu`, replicado identicamente em
-`benchmark/gpu_transfer_benchmark_hip.cpp`). Assim, observações de cada
-tamanho ficam distribuídas ao longo da campanha.
+`benchmark/gpu_transfer_benchmark_hip.cpp`; M e K entraram nesse sorteio a
+partir da rodada 12 — antes disso só havia tamanho para randomizar, já que M
+e K não existiam como fatores). Assim, observações de cada condição (B, M, K)
+ficam distribuídas ao longo da campanha, em vez de agrupadas por condição.
 
 Para cada tamanho, a direção executada primeiro alterna entre repetições:
 
@@ -178,3 +248,16 @@ todas `operation_status=OK`, 20/20 condições dentro da meta) — ver
 caso CoV=11,85%, N=40 decidido — ver `docs/metricas.md`); a campanha de
 validação com N=40 ainda não foi executada — única extensão ainda pendente
 no momento.
+
+**Estado de M e K (atualizado 2026-09-09):** os fatores M e K descritos
+acima estão implementados, com bug real de parsing encontrado e corrigido, e
+validados em hardware real via smoke test (job 820369, `poti2`, todas as 32
+condições B×M×K corretas) — mas **nenhuma campanha de validação formal sob o
+desenho completo B×M×D×K foi executada ainda** em nenhuma das 9 máquinas do
+inventário. O que existe até aqui, além do smoke test, é um piloto dedicado
+de overhead/banda (job 820374, N=10, usado só para fechar os níveis de K —
+ver seção "Granularidade (K)" acima), não uma campanha de validação com o
+N de cada máquina. As 8 campanhas de validação listadas nesta seção
+continuam sendo, todas, o nível `pinned`/K=1 do desenho atual — não cobrem
+`pageable` nem K>1. Rodar a campanha formal B×M×D×K em pelo menos uma
+máquina é a próxima extensão pendente deste desenho.

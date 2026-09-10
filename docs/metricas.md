@@ -21,8 +21,9 @@ O esquema de colunas é idêntico entre as campanhas NVIDIA e AMD — ver
 `benchmark/README.md`.
 
 As métricas representam o comportamento efetivo observado da operação
-host-device com memória host pinned. Elas não representam o throughput puro ou
-isolado do enlace PCIe.
+host-device, sob o modo de memória host (M) e a granularidade (K) da condição
+medida — ver "Fatores e características" abaixo. Elas não representam o
+throughput puro ou isolado do enlace PCIe.
 
 ### Classificação formal das métricas
 
@@ -74,18 +75,53 @@ protocolo.
 
 ### Fatores controlados no protocolo
 
-- tamanho do buffer `B`;
-- direção da transferência: H2D ou D2H;
+O desenho experimental é fatorial em 4 fatores primários — B×M×D×K —,
+descritos aqui na terminologia usada na disciplina (fator = parâmetro que
+afeta a resposta; nível = cada valor testado desse fator):
+
+- **B** — tamanho do buffer, em bytes. Níveis: grade geométrica de fator 4,
+  de 1 KiB a 256 MiB (10 níveis) — ver `docs/desenho-experimental.md`.
+- **M** — modo de alocação da memória host. Níveis: `pageable` (alocação
+  comum, `malloc`/`new`) e `pinned`/page-locked (`cudaMallocHost`/
+  `hipHostMalloc`). Adicionado em 2026-09-09 (rodada 12); antes disso o
+  protocolo usava apenas pinned.
+- **D** — direção da transferência. Níveis: H2D e D2H. É um fator controlado
+  do protocolo de coleta (as duas são medidas sob as mesmas condições), mas
+  não é uma dimensão científica co-principal da pergunta de pesquisa: **H2D é
+  o objeto do tema e a análise principal**; D2H é coletada sob o mesmo
+  protocolo, a mesma grade de tamanhos e o mesmo $N_p$, como caracterização
+  complementar (ver `docs/objeto-e-escopo.md`).
+- **K** — granularidade: em quantas sub-chamadas de `cudaMemcpy`/`hipMemcpy`
+  o total de `B` bytes da condição é dividido (uma única marcação de tempo
+  cobre as `K` sub-chamadas; a métrica de throughput usa sempre `B`/tempo
+  total, nunca `K·B`/tempo). Níveis finais (fechados em 2026-09-09, rodada
+  16, a partir de piloto real de overhead/banda — ver
+  `docs/desenho-experimental.md`): **1, 4, 16, 64**. Adicionado em 2026-09-09
+  (rodada 12); antes disso o protocolo usava apenas K=1 (uma chamada só).
+
+Outros fatores controlados do protocolo de coleta, não variados como
+dimensão de estudo:
+
 - ordem das direções na repetição;
 - número de repetições;
 - número de aquecimentos;
-- seed e ordem de execução.
+- seed e ordem de execução (randomização do cruzamento B×M×K a cada
+  repetição — ver `docs/desenho-experimental.md`, seção "Ordem de
+  execução").
 
-Direção é um fator controlado do protocolo de coleta (as duas são medidas sob
-as mesmas condições), mas não é uma dimensão científica co-principal da
-pergunta de pesquisa: **H2D é o objeto do tema e a análise principal**; D2H é
-coletada sob o mesmo protocolo, a mesma grade de tamanhos e o mesmo $N_p$,
-como caracterização complementar (ver `docs/objeto-e-escopo.md`).
+### Fatores primários e secundários
+
+Na terminologia da disciplina: **fatores primários** são os efeitos que este
+projeto quer quantificar — B, M, D e K, os 4 acima. **Fatores secundários**
+afetam o desempenho mas não são estudados em detalhe nesta etapa — a
+plataforma (GPU, geração/fabricante, driver, topologia PCIe — ver
+"Características observadas da plataforma" abaixo) é o principal fator
+secundário deste projeto: é registrada e comparada entre campanhas, mas não
+tratada como fator causal isolado dentro de uma única campanha (ver também
+`docs/desenho-experimental.md`, seção "Comparações entre plataformas"). Uma
+investigação exploratória específica sobre um fator secundário (geração ×
+largura de link PCIe, usando `beagle`/`saude`) está registrada separadamente
+em `docs/plano-analise-interacoes.md`, fora do escopo da proposta atual.
 
 ### Características observadas da plataforma
 
@@ -107,11 +143,14 @@ simultaneamente.
 
 ## Condições fixadas
 
-- memória host pinned/page-locked, alocada com `cudaMallocHost` (NVIDIA) ou `hipHostMalloc` (AMD);
-- chamada bloqueante `cudaMemcpy` ou `hipMemcpy`;
+- chamada(s) bloqueante(s) `cudaMemcpy` ou `hipMemcpy` (uma por sub-chamada de K);
 - nenhuma execução de kernel na janela medida;
 - timer `std::chrono::steady_clock`;
 - inicialização, aquecimento e verificação fora da janela cronometrada.
+
+(Memória host pinned era uma condição fixada até a rodada 12; a partir dela,
+o modo de memória passou a ser o fator M, com dois níveis — ver "Fatores e
+características" acima.)
 
 ## Integridade
 
