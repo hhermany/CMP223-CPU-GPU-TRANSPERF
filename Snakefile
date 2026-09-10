@@ -114,7 +114,10 @@ rule dimensionar_n:
     para a máquina (não precisa ter sido coletado por este Snakefile --
     funciona igual para os pilotos já existentes antes desta rodada).
     A decisão final de N continua humana (ver workflow/config.yaml,
-    campo n_p) -- este alvo só informa a projeção, não decide sozinho."""
+    campo n_p_formal_bmdk) -- este alvo só informa a projeção, não decide
+    sozinho. O piloto usado como entrada precisa cobrir o desenho ATUAL
+    (pageable e K>1 incluídos, não só pinned/K=1) para que a projeção valha
+    para n_p_formal_bmdk -- ver nota em workflow/config.yaml."""
     input:
         "campaigns/.piloto_{machine}.done",
     output:
@@ -127,15 +130,21 @@ rule dimensionar_n:
 
 
 rule campanha:
-    """Coleta a campanha de validação completa (N_p decidido em
-    workflow/config.yaml) numa plataforma. Recusa rodar se n_p não estiver
-    decidido ainda (null) -- não inventa um N sozinho."""
+    """Coleta a campanha de validação completa (n_p_formal_bmdk decidido em
+    workflow/config.yaml) numa plataforma. Recusa rodar se n_p_formal_bmdk
+    não estiver decidido ainda (null) -- não inventa um N sozinho, e
+    principalmente NÃO reaproveita o N histórico do desenho anterior
+    (n_p_historico_bmk_pinned_only), que foi dimensionado sob C=20
+    (pinned/K=1 só) e não é válido para o desenho atual B x M x D x K
+    (C=160) sem um piloto novo que cubra pageable/K>1 -- ver nota em
+    workflow/config.yaml e docs/metricas.md, "Notação: níveis, condições e
+    repetições"."""
     output:
         touch("campaigns/.campanha_{machine}.done"),
     params:
         partition=lambda w: _machine_param(w, "partition"),
         nodelist=lambda w: _machine_param(w, "nodelist"),
-        n_p=lambda w: _machine_param(w, "n_p"),
+        n_p_formal_bmdk=lambda w: _machine_param(w, "n_p_formal_bmdk"),
         label=lambda w: f"{w.machine}-snakemake",
         warmup=WARMUP,
         seed=SEED,
@@ -144,14 +153,14 @@ rule campanha:
         k_levels=K_LEVELS,
     shell:
         """
-        if [ "{params.n_p}" = "None" ]; then
-          echo "ERRO: n_p ainda nao decidido para {wildcards.machine} em workflow/config.yaml -- rode 'snakemake dimensionar_n_{wildcards.machine}' primeiro e preencha n_p manualmente." >&2
+        if [ "{params.n_p_formal_bmdk}" = "None" ]; then
+          echo "ERRO: n_p_formal_bmdk ainda nao decidido para {wildcards.machine} em workflow/config.yaml -- rode um piloto B x M x D x K (cobrindo pageable e K>1), depois 'snakemake dimensionar_n_{wildcards.machine}', e preencha n_p_formal_bmdk manualmente. NAO copie n_p_historico_bmk_pinned_only para ca: ele vale para outro desenho (C=20, so pinned/K=1)." >&2
           exit 1
         fi
         python3 pcad/executar_campanha_pcad.py submit \
           --partition {params.partition} --nodelist {params.nodelist} \
           --label {params.label} \
-          --repetitions {params.n_p} --warmup {params.warmup} --seed {params.seed} \
+          --repetitions {params.n_p_formal_bmdk} --warmup {params.warmup} --seed {params.seed} \
           --memory-modes {params.memory_modes} --k-levels {params.k_levels} \
           --sizes {params.sizes} --time 00:30:00 --dry-run
         sbatch --wait jobs/pcad_transfer_{params.label}.slurm

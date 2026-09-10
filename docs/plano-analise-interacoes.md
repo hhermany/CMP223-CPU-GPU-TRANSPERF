@@ -33,14 +33,131 @@ execuções exponencialmente:
   recomenda fatorial completo em vez de OFAT (*One Factor At a Time*): OFAT
   não consegue estimar interação nenhuma; fatorial completo estima todas de
   uma vez, com o mesmo número de execuções que já estava planejado.
-- **Efeito principal de um fator isolado**: extraído fixando os outros 3
-  fatores na condição-base (H2D, pinned, K=1) e observando como a resposta
-  muda ao longo dos níveis do fator de interesse — sobre os dados já
-  coletados pela campanha B×M×D×K, não uma coleta extra.
+- **Efeito principal de um fator isolado (definição corrigida em
+  2026-09-10 — ver "Correção: definição de efeito principal" abaixo)**:
+  extraído **marginalizando** (calculando a média da resposta) sobre todos
+  os níveis dos outros 3 fatores, para cada nível do fator de interesse, e
+  comparando essas médias marginais entre si — sobre os dados já coletados
+  pela campanha B×M×D×K, não uma coleta extra. **Não** é a resposta numa
+  única condição-base fixa (H2D, pinned, K=1) variando só o fator de
+  interesse — essa é uma comparação condicional, útil como diagnóstico
+  pontual, mas não o efeito principal de um desenho fatorial balanceado.
 - **Interação de 2ª ordem entre um par de fatores**: extraída comparando
   como o efeito de um fator muda entre os níveis do outro — também sobre os
   mesmos dados. Os 6 pares possíveis entre os 4 fatores primários: B×M,
-  B×D, B×K, M×D, M×K, D×K.
+  B×D, B×K, M×D, M×K, D×K. Ver "Pares de interação priorizados" abaixo para
+  quais desses pares têm justificativa teórica prévia, em vez de serem
+  todos igualmente prováveis a priori.
+
+### Correção: definição de efeito principal (2026-09-10)
+
+A versão original deste documento (rodada 17) definia "efeito principal de
+um fator" como fixar os outros 3 fatores numa condição-base (H2D, pinned,
+K=1) e observar como a resposta varia ao longo dos níveis do fator de
+interesse. Henrique identificou, revisando este documento à luz da aula de
+DoE, que essa definição está **errada**: o que ela descreve é uma
+comparação **condicional**, calculada num único ponto fixo do espaço dos
+outros fatores — não um efeito principal no sentido do desenho fatorial.
+
+Num desenho fatorial completo e balanceado (mesmo $n_c$ em toda condição,
+como este projeto usa), o efeito principal correto de um fator é a
+diferença entre as **médias marginais** da resposta em cada nível desse
+fator — a média sendo tomada sobre **todas** as combinações dos demais
+fatores, não sobre uma condição-base isolada. Por exemplo, o efeito
+principal de M (pageable vs. pinned) é a diferença entre (a) a média de
+todas as observações com M=pageable, através de todos os níveis de B, D e K,
+e (b) a mesma média para M=pinned — não a diferença entre pageable e pinned
+observada só em H2D/K=1.
+
+A diferença importa porque, na presença de interação (e a interação M×K já
+está evidenciada com dado real — ver seção "Evidência preliminar" abaixo), a
+comparação condicional numa única condição-base pode dar um número
+diferente do efeito principal marginal, e pode até mudar de sinal dependendo
+de qual condição-base é escolhida — o que tornaria a "condição-base" uma
+escolha arbitrária embutida no resultado, exatamente o tipo de decisão que
+uma pergunta de defesa ("por que essa condição-base e não outra?") expõe.
+A comparação condicional continua útil como diagnóstico complementar (ex.:
+"qual o efeito de K especificamente quando os dados já estão pageable, o
+caso de pior overhead"), mas não deve ser chamada de "efeito principal".
+Isso é uma correção do próprio trabalho anterior deste projeto (rodada 17),
+registrada aqui antes que a definição errada vire metodologia do artigo.
+
+### Pares de interação priorizados
+
+Os 6 pares de interação de 2ª ordem entre B, M, D, K são todos computáveis a
+partir dos mesmos dados do desenho fatorial completo (nenhum precisa de
+coleta separada), mas nem todos têm a mesma justificativa teórica prévia —
+reportar os 6 sem distinção seria um convite a *fishing* (procurar padrões
+nos dados sem uma pergunta prévia, e depois narrar qualquer um que apareça
+como se tivesse sido previsto). Priorização, com a razão de cada uma:
+
+- **M×K** — já **confirmada com dado real** (piloto rodada 15/16, ver seção
+  "Evidência preliminar" abaixo): overhead por chamada em `pageable` é ~4×
+  maior que em `pinned`, então aumentar K penaliza as duas memórias de forma
+  desigual. Prioridade máxima — já tem evidência, falta só reportar
+  formalmente sobre a campanha completa.
+- **B×K** — motivada pelo próprio modelo de custo por chamada usado para
+  fechar os níveis de K (`T_ms = beta0 + alfa·K + G·bytes`,
+  `scripts/estimar_overhead_k.py`): o "ponto de virada" overhead↔banda
+  medido (~87–223 KiB, ver `docs/desenho-experimental.md`, seção
+  "Granularidade (K)") já é, por definição, uma interação entre B e K — o
+  efeito de aumentar K muda de "quase irrelevante" para "dominante"
+  dependendo de B.
+- **B×M** — motivada pelo mecanismo conhecido de *staging* interno do
+  driver para memória pageable (cópia adicional host→host antes do
+  H2D/D2H real): o custo desse staging tende a ser proporcionalmente mais
+  relevante em tamanhos pequenos que em grandes, o que prevê uma interação
+  B×M mensurável.
+- **B×D** — motivada pela possível assimetria de banda entre H2D e D2H já
+  observada informalmente em alguns nós do inventário (ver
+  `analysis/resultados-comparativos.md`); se essa assimetria for
+  proporcional ao tamanho da transferência, aparece como interação B×D.
+- **M×D, D×K** — sem justificativa teórica prévia específica neste projeto;
+  continuam computáveis e serão reportadas (o desenho fatorial completo não
+  exige escolher só um subconjunto de pares para *calcular*), mas sem
+  hipótese prévia — resultado nelas é tratado como exploratório, não
+  confirmatório.
+
+Esta priorização não é um compromisso de só calcular os pares listados
+primeiro — é uma declaração, feita antes de olhar os dados da campanha
+formal, de quais interações o projeto esperava encontrar e por quê. Isso é
+o que separa uma interação "prevista e depois confirmada" de uma
+"encontrada e depois racionalizada".
+
+### Modelagem: fatores quantitativos vs. qualitativos (decisão de análise)
+
+B e K são fatores **quantitativos** (B é um tamanho em bytes, K é uma
+contagem de sub-chamadas — ambos números ordenáveis, com espaçamento
+conhecido, geométrico ×4 nos dois casos). M e D são fatores **qualitativos**
+binários (pageable/pinned; H2D/D2H — categorias, sem ordem numérica). Essa
+distinção já orienta a forma do modelo usado para K (`T_ms = beta0 +
+alfa·K + G·bytes`, ajustado por regressão sobre dado real, não uma tabela de
+médias por nível — ver `docs/desenho-experimental.md`, seção "Granularidade
+(K)"), e a decisão, registrada aqui explicitamente, é **estender esse mesmo
+paradigma** para a análise formal da campanha B×M×D×K, em vez de tratar os
+4 fatores como categóricos e rodar uma ANOVA N-fatorial cega:
+
+- Um modelo de regressão com B e K como variáveis contínuas/ordinais, e M e
+  D como indicadores binários (e seus produtos, para capturar interação —
+  ex. um termo `K × indicador(M=pageable)` para M×K), é mais parcimonioso
+  (menos parâmetros que uma ANOVA 4-fatorial completa com todos os níveis
+  como categorias) e mais interpretável (coeficientes têm significado
+  físico direto: "µs adicionais por sub-chamada de K", não "diferença entre
+  o nível 3 e o nível 1 de um fator categórico sem estrutura").
+- Isso segue diretamente o material da aula de 09/09/2026 (Prof. Lucas),
+  que trata um termo de interação como um produto de variáveis
+  ($b^{(1,2)} X^{(1)} X^{(2)}$) dentro de um modelo de regressão — não como
+  uma célula isolada de uma tabela ANOVA.
+- ANOVA continua útil e será usada como verificação cruzada (principalmente
+  para M e D, os dois fatores qualitativos, onde uma comparação de médias
+  entre 2 níveis é direta), mas o modelo de regressão é o que orienta a
+  análise principal, na mesma linha do que a disciplina recomenda para
+  desenhos com muitas condições (a aula é explícita sobre ANOVA ficar
+  difícil de manejar com muitos fatores/níveis — ver
+  `claude/auditoria-repo-e-plano.md` para o resumo da aula).
+- Continua pendente de implementação em `analysis/analisar_campanhas.py`
+  (ver "O que falta" abaixo) — esta seção registra a decisão de desenho da
+  análise, não a implementação em si.
 
 ### Evidência preliminar já existente (interação M×K)
 

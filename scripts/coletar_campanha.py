@@ -107,6 +107,14 @@ def parse_csv(path: Path) -> dict:
     by_k: dict[str, int] = {}
     statuses: dict[str, int] = {}
     conditions: set[tuple[str, str, str]] = set()
+    # Chave completa do desenho B x M x D x K, uma condição por direção
+    # (2026-09-10 -- antes, direção não fazia parte da condição sorteada, só
+    # alternava por paridade da repetição, ver docs/desenho-experimental.md).
+    # rows_by_repetition guarda o CONJUNTO de condições vistas em cada
+    # repetição para o diagnóstico de completude logo abaixo.
+    conditions_bmdk: set[tuple[str, str, str, str]] = set()
+    rows_by_repetition: dict[str, int] = {}
+    conditions_by_repetition: dict[str, set[tuple[str, str, str, str]]] = {}
     gpu_names = sorted({row.get("gpu_name", "") for row in rows if row.get("gpu_name")})
     pci_bus_ids = sorted({row.get("pci_bus_id", "") for row in rows if row.get("pci_bus_id")})
     for row in rows:
@@ -118,11 +126,36 @@ def parse_csv(path: Path) -> dict:
         # em vez de quebrar, para que campanhas antigas ainda sejam somadas.
         memory_mode = row.get("host_memory", "unknown")
         k = row.get("k", "unknown")
+        bytes_value = row.get("bytes", "unknown")
+        repetition = row.get("repetition", "unknown")
         by_direction[direction] = by_direction.get(direction, 0) + 1
         by_memory_mode[memory_mode] = by_memory_mode.get(memory_mode, 0) + 1
         by_k[k] = by_k.get(k, 0) + 1
         statuses[status] = statuses.get(status, 0) + 1
-        conditions.add((row.get("bytes", "unknown"), memory_mode, k))
+        conditions.add((bytes_value, memory_mode, k))
+        condition_key = (bytes_value, memory_mode, k, direction)
+        conditions_bmdk.add(condition_key)
+        rows_by_repetition[repetition] = rows_by_repetition.get(repetition, 0) + 1
+        conditions_by_repetition.setdefault(repetition, set()).add(condition_key)
+
+    # Diagnóstico de completude por repetição: no desenho B x M x D x K, cada
+    # repetição deveria conter exatamente o mesmo conjunto de condições
+    # (distinct_conditions_bmdk), uma vez cada -- randomização é de ORDEM
+    # (via a coluna condition_order), não de CONJUNTO. Uma repetição com
+    # menos condições distintas que o total esperado, ou com linhas a mais
+    # (repetição incompleta/truncada, ou uma condição repetida por engano),
+    # cai fora daqui em vez de passar em silêncio. Não se aplica a CSVs do
+    # esquema anterior (sem "k"/"repetition" no formato esperado) -- nesse
+    # caso expected_conditions_per_repetition fica 0 e a lista abaixo fica
+    # vazia, sem falso positivo.
+    expected_conditions_per_repetition = len(conditions_bmdk)
+    repetitions_with_incomplete_or_duplicate_conditions = sorted(
+        repetition
+        for repetition, seen in conditions_by_repetition.items()
+        if len(seen) != expected_conditions_per_repetition
+        or rows_by_repetition.get(repetition, 0) != expected_conditions_per_repetition
+    )
+
     return {
         "exists": True,
         "rows": len(rows),
@@ -130,6 +163,12 @@ def parse_csv(path: Path) -> dict:
         "rows_by_memory_mode": by_memory_mode,
         "rows_by_k": by_k,
         "distinct_conditions_bytes_memory_k": len(conditions),
+        "distinct_conditions_bmdk": len(conditions_bmdk),
+        "expected_conditions_per_repetition": expected_conditions_per_repetition,
+        "repetitions_seen": sorted(conditions_by_repetition.keys()),
+        "repetitions_with_incomplete_or_duplicate_conditions": (
+            repetitions_with_incomplete_or_duplicate_conditions
+        ),
         "operation_status": statuses,
         "gpu_names": gpu_names,
         "pci_bus_ids": pci_bus_ids,
@@ -294,14 +333,20 @@ def main() -> int:
         "factors": {
             "B_transfer_size": "manipulated; levels = parameters.sizes_bytes (bytes)",
             "M_host_memory": "manipulated; levels = parameters.memory_modes (pageable, pinned)",
-            "D_direction": "manipulated; levels = H2D, D2H (always both)",
+            "D_direction": "manipulated; levels = H2D, D2H (both; randomized jointly with B/M/K since 2026-09-10, see condition_randomization below -- before, it alternated by repetition parity, not a real randomization of this factor)",
             "K_granularity": "manipulated; levels = parameters.k_levels (number of chunked copy calls per condition; BW_eff = bytes/T, never k*bytes/T)",
         },
         "fixed_condition": {
             "timed_operation": "blocking cudaMemcpy/hipMemcpy only (a single timer spans all k sub-calls of a condition)",
             "timer": "std::chrono::steady_clock",
-            "condition_order": "the full cross of (bytes, memory_mode, k) is rebuilt and shuffled together for each repetition, using one deterministic generator seeded by the recorded seed",
-            "direction_order": "alternating by repetition (applies to every condition within that repetition)",
+            # Nome deliberadamente diferente da coluna do CSV "condition_order"
+            # (inteiro 1..C, a ordem realmente usada numa repetição) -- este
+            # campo aqui é uma descrição textual do MECANISMO de
+            # randomização, não um valor por linha; nomes iguais para coisas
+            # diferentes (um campo de manifest e uma coluna de CSV) já geraram
+            # confusão numa auditoria anterior deste projeto, por isso o nome
+            # próprio.
+            "condition_randomization": "the full cross of (bytes, memory_mode, k, direction) is rebuilt and shuffled together for each repetition, using one deterministic generator seeded by the recorded seed -- see the per-row 'condition_order' CSV column (1..C) for the resulting order actually used in a given run",
             "directions_measured": ["H2D", "D2H"],
         },
         "git": {
@@ -446,6 +491,25 @@ def main() -> int:
             if manifest["csv_summary"].get("single_gpu_identity") is True
             else "REVIEW_REQUIRED"
         ),
+    }
+    # Confirma, a partir do CSV de fato coletado (não do que foi pedido em
+    # --sizes/--memory-modes/--k-levels), que cada repetição contém o mesmo
+    # conjunto de condições (bytes, memory_mode, k, direction), uma vez cada
+    # -- ver o diagnóstico em parse_csv(). Cobre diretamente os itens do
+    # checklist de smoke test "confirmar N condições distintas por
+    # repetição" e "confirmar que cada combinação B,M,D,K aparece exatamente
+    # uma vez por repetição" (auditoria DoE V15, 2026-09-10) sem depender de
+    # inspeção manual do CSV a cada campanha.
+    incomplete_repetitions = manifest["csv_summary"].get(
+        "repetitions_with_incomplete_or_duplicate_conditions", []
+    )
+    manifest["condition_completeness_validation"] = {
+        "expected_conditions_per_repetition": manifest["csv_summary"].get(
+            "expected_conditions_per_repetition"
+        ),
+        "repetitions_seen": manifest["csv_summary"].get("repetitions_seen", []),
+        "repetitions_with_incomplete_or_duplicate_conditions": incomplete_repetitions,
+        "result": "PASS" if not incomplete_repetitions else "REVIEW_REQUIRED",
     }
     # Captura de PCIe autoritativa, endereçada pelo(s) bus_id(s) que o
     # benchmark de fato reportou no CSV - nao pelo indice 0/1 de

@@ -176,19 +176,91 @@ para D2H; abort do processo, visível no log do job, para H2D).
 
 ---
 
-## Nota metodológica: assimetria H2D/D2H
+## Nota metodológica: assimetria H2D/D2H (histórica — resolvida em 2026-09-10)
 
-No branch de repetições pares (D2H-first), a transferência H2D é medida mas não verificada imediatamente; sua integridade é validada via leitura de verificação pós-H2D fora da janela cronometrada (a partir da correção de 2026-09-04). Apenas repetições ímpares (H2D-first) validam H2D indiretamente de forma imediata via D2H subsequente. Isso cria uma assimetria metodológica conhecida, documentada para transparência experimental.
+**Esta seção descreve uma limitação que existiu até a rodada 18 e foi
+resolvida pela correção de randomização de D (ver `docs/desenho-experimental.md`,
+"Ordem de execução"); mantida aqui como registro histórico, não como estado
+atual.**
+
+Até a rodada 18, cada condição (bytes, memory_mode, k) media as duas
+direções dentro da mesma alocação de buffers, numa ordem que alternava por
+paridade da repetição. Isso criava uma assimetria real no número de
+confirmações de integridade que cada medição H2D recebia: em repetições
+ímpares (H2D primeiro), a medição H2D era confirmada duas vezes — pela
+leitura de verificação pós-H2D (`verify_h2d_post()`, fora da janela
+cronometrada) **e** pela medição D2H que vinha logo em seguida, cujo
+`memcmp` também validava o mesmo dado. Em repetições pares (D2H primeiro), a
+medição H2D só recebia a confirmação de `verify_h2d_post()` — a medição D2H
+daquela iteração já tinha acontecido antes, validando o conteúdo do
+*prefill*, não o resultado da medição H2D que viria depois. Ambos os casos
+verificavam H2D corretamente (nenhum dado incorreto passava sem ser
+detectado), mas com números diferentes de confirmações independentes
+conforme a paridade da repetição — daí "assimetria".
+
+A partir de 2026-09-10, cada direção é uma condição própria, com sua própria
+alocação de buffers (ver nota de randomização em
+`benchmark/gpu_transfer_benchmark.cu`): toda condição H2D é sempre
+*prefill* → medição → `verify_h2d_post()`, e toda condição D2H é sempre
+*prefill* → medição → `memcmp` contra o buffer original. Isso elimina a
+assimetria por construção — H2D e D2H passam a ter exatamente **uma**
+confirmação de integridade cada, sempre, independentemente de repetição ou
+posição no sorteio — em vez de ser um efeito colateral buscado
+deliberadamente; a correção foi motivada pela randomização de D (auditoria
+de Henrique), e a simplificação da verificação foi uma consequência, não o
+objetivo original.
 
 ## Número de repetições
 
-**Nota de escopo:** as execuções descritas nesta seção ("campanhas de
-validação") são pilotos de validação do instrumento e da metodologia,
-executados para dimensionar corretamente o $N$ de cada plataforma e verificar
-a precisão real atingida — não são a campanha formal da Etapa 2 do projeto.
-Os números abaixo ($N_p$ por plataforma) são reais e já coletados; o que muda
-é apenas a classificação: preparação/validação de instrumento, não resultado
-final de tese.
+### Notação: níveis, condições e repetições
+
+Para evitar ambiguidade entre "número de níveis de um fator" e "número de
+repetições de uma condição" — risco real neste documento, que já usa $N$
+para coisas diferentes —, a partir daqui:
+
+- $N_B, N_M, N_D, N_K$: número de **níveis** de cada fator primário (B, M, D,
+  K — ver "Fatores e características" acima). Com os níveis atuais: $N_B=10$
+  (tamanhos), $N_M=2$ (pageable/pinned), $N_D=2$ (H2D/D2H), $N_K=4$
+  (1, 4, 16, 64).
+- $C = N_B \cdot N_M \cdot N_D \cdot N_K$: número de **condições** distintas
+  por plataforma no desenho atual. Com os níveis acima,
+  $C = 10 \times 2 \times 2 \times 4 = 160$.
+- $n_c$: número de **repetições** de uma condição $c$ específica. Este
+  projeto usa, por escolha de desenho, um único $n_c$ uniforme para todas as
+  condições de uma plataforma (não varia por condição) — é esse valor
+  uniforme que o restante deste documento chama de $N_p$ (repetições da
+  plataforma $p$), no piloto e na campanha de validação.
+
+**Os valores históricos de $N_p$ abaixo (30/40/50/60) foram projetados sob o
+desenho anterior, com $C=20$** ($N_B=10 \times N_D=2$; M e K ainda não
+existiam como fatores — pinned e K=1 eram condições fixas, não níveis).
+**Não devem ser reaproveitados automaticamente como $n_c$ da campanha formal
+sob o desenho atual ($C=160$)** — os próprios docs deste projeto já
+registram que nenhuma campanha de validação rodou ainda sob o desenho
+completo B×M×D×K (ver `docs/desenho-experimental.md`, seção "Estado de M e
+K"). Em particular, é plausível — não confirmado — que o pior caso de
+variabilidade do desenho atual esteja numa condição `pageable`: o piloto de
+overhead da rodada 15/16 (`docs/desenho-experimental.md`, seção
+"Granularidade (K)") já mostra `pageable` com overhead por chamada ~4× maior
+que `pinned` no mesmo hardware, o que não garante mas torna plausível uma
+CoV também maior. `scripts/dimensionar_n.py` já está pronto para o desenho
+completo — agrupa por `(bytes, direction, host_memory, k)` e usa o pior caso
+entre todas as combinações presentes no CSV de entrada, sem alteração de
+código necessária —, mas só decide corretamente o $n_c$ da campanha formal
+se o piloto usado como entrada efetivamente cobrir `pageable` e K>1, não só
+o subconjunto pinned/K=1 já pilotado até aqui. Repetir o piloto de
+dimensionamento (n=10, cobrindo agora M e K) antes da campanha formal é
+pendência registrada em `docs/desenho-experimental.md`.
+
+**Nota de escopo:** as execuções descritas no restante desta seção
+("campanhas de validação") são pilotos de validação do instrumento e da
+metodologia, executados para dimensionar corretamente o $N_p$ de cada
+plataforma **sob o desenho anterior de $C=20$** e verificar a precisão real
+atingida — não são a campanha formal da Etapa 2 do projeto, e não são ainda
+o dimensionamento do desenho atual de $C=160$ (ver acima). Os números abaixo
+são reais e já coletados; o que muda é apenas a classificação:
+preparação/validação de instrumento sob o desenho anterior, não resultado
+final de tese nem dimensionamento já validado para o desenho atual.
 
 O número de repetições ($N_p$) decidido para cada plataforma, a partir desse
 procedimento, é **N=30** por tamanho e direção
@@ -385,10 +457,15 @@ meta de 5%**, pior caso 3,24% (bytes=65536, H2D) — a melhor folga entre todas
 as máquinas com N>30, confirmando que N=60 (em vez de manter N=50 por
 consistência numérica) foi a decisão correta para essa máquina.
 
-**Cálculo do custo operacional:**
+**Cálculo do custo operacional** (desenho anterior, $C=20$ — ver "Notação"
+acima; os totais abaixo não se aplicam ao desenho atual de $C=160$):
 - NVIDIA: 30 repetições × 10 tamanhos × 2 direções = **600 medições** por campanha de validação.
 - AMD e `hype5` (Tesla K80): 50 repetições × 10 tamanhos × 2 direções = **1000 medições** por campanha de validação.
 - `draco1` (Tesla K20m): 60 repetições × 10 tamanhos × 2 direções = **1200 medições** por campanha de validação.
+- Para referência, sob o desenho atual ($C=160$): mesmo $n_c=30$ já daria
+  $30 \times 160 = 4800$ medições por campanha de validação — 8× o custo do
+  desenho anterior, antes mesmo de qualquer ajuste de $n_c$ que o novo
+  piloto (ainda não rodado) venha a indicar.
 - Tempo observado nas campanhas de validação já executadas: da ordem de 1 a 2
   minutos por campanha NVIDIA (N=30) (ver `command.txt`/timestamps em cada
   `campaigns/pcad-<máquina>-job<id>_*/manifest.json`); as campanhas com N=50/60
