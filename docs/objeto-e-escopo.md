@@ -34,10 +34,21 @@ Nenhum kernel computacional é executado dentro da janela de medição.
 
 - transferências H2D e D2H;
 - uma GPU usada pelo processo por campanha;
-- memória host pinned/page-locked;
-- vários tamanhos de buffer;
+- modo de memória host: pageable ou pinned/page-locked (fator M);
+- granularidade: total de bytes dividido em K sub-chamadas de cópia (fator K);
+- vários tamanhos de buffer (fator B);
 - repetição e aquecimento definidos antes da campanha de validação;
 - coleta de metadados observáveis no ambiente de execução.
+
+O objeto de estudo é, portanto, um desenho fatorial de 4 fatores primários —
+B (tamanho), M (modo de memória), D (direção), K (granularidade) — descrito
+em detalhe em `docs/desenho-experimental.md` e `docs/metricas.md`. M e K
+foram adicionados ao instrumento em 2026-09-09 (histórico completo, incluindo
+o bug de parsing de linha de comando encontrado e corrigido durante a
+implementação, em `docs/desenho-experimental.md`); antes disso, o protocolo
+media apenas B e D, sempre com memória pinned e K=1 — essa é a condição-base
+sobre a qual as 8 campanhas de validação já executadas (ver "Estado desta
+extensão" abaixo) continuam válidas, como um subconjunto do desenho atual.
 
 ## Extensão multiplataforma
 
