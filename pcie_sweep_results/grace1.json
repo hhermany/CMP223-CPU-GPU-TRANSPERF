@@ -1,0 +1,16 @@
+[
+  {
+    "hostname": "grace1",
+    "partition": "grace",
+    "accelerator": "cuda",
+    "gpu_index": "0",
+    "gpu_name": "NVIDIA L40S",
+    "bus_id": "0016:01:00.0",
+    "sysfs_path": "/sys/devices/pci0016:00/0016:00:00.0/0016:01:00.0",
+    "numa_node": "1",
+    "current_link_speed": "16.0 GT/s PCIe",
+    "current_link_width": "16",
+    "max_link_speed": "16.0 GT/s PCIe",
+    "max_link_width": "16"
+  }
+]
