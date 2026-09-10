@@ -66,17 +66,42 @@ motivo, desde a rodada 14.
 
 A saída CSV vai para stdout e os metadados da execução vão para stderr. O
 esquema de colunas do CSV (`gpu_name,pci_bus_id,host_memory,bytes,k,direction,
-repetition,order_in_repetition,elapsed_ms,GBps,operation_status,
+repetition,condition_order,elapsed_ms,GBps,operation_status,
 integrity_status`) é idêntico entre as duas variantes — isso é o que permite
 que `scripts/coletar_campanha.py` e `analysis/analisar_campanhas.py`
 processem campanhas NVIDIA e AMD sem nenhuma alteração, bastando apontar
 `--benchmark` para o binário correspondente.
 
+**Randomização das condições (atualizada em 2026-09-10):** cada repetição
+sorteia, de forma determinística a partir da seed, a ordem de **todas** as
+C = |sizes| × |memory-modes| × |k-levels| × 2 condições (bytes, host_memory,
+k, direction) — direção incluída no sorteio, não mais alternada por
+paridade da repetição como até a rodada 18. A coluna `condition_order`
+registra a posição (1..C) de cada condição dentro do sorteio daquela
+repetição — ela substitui a antiga `order_in_repetition` (que só distinguia
+posição 1/2 dentro de um par H2D/D2H de uma mesma condição bytes/memory/k,
+esquema anterior). Ver `docs/desenho-experimental.md`, seção "Ordem de
+execução", e `docs/metodologia.md`, seção "Ordem registrada e réplicas",
+para o detalhe completo e a motivação da correção.
+
 **Nota de compatibilidade:** CSVs de campanhas coletadas antes deste desenho
-(colunas `...,host_memory,bytes,direction,...`, sem coluna `k`, e
-`host_memory` sempre `pinned`) usam um esquema mais antigo, com uma coluna a
-menos. Eles não devem ser misturados com CSVs do novo esquema na mesma
-análise sem uma conversão explícita — ver `analysis/analisar_campanhas.py`.
+usam esquemas mais antigos e não devem ser misturados com CSVs do esquema
+atual na mesma análise sem uma conversão explícita — ver
+`analysis/analisar_campanhas.py`. Dois esquemas anteriores existem nos
+dados já coletados por este projeto:
+
+- Antes da rodada 12 (fatores M/K inexistentes): colunas
+  `...,host_memory,bytes,direction,...`, sem coluna `k`, `host_memory`
+  sempre `pinned`.
+- Rodada 12 até a rodada 18 (M/K existentes, mas D ainda alternada por
+  paridade da repetição, não sorteada): mesmas colunas do esquema atual,
+  mas com `order_in_repetition` em vez de `condition_order` — os valores na
+  coluna são compatíveis numericamente (inteiro, posição dentro da
+  repetição), mas o que a coluna representa mudou: antes, posição 1 ou 2
+  dentro de um par H2D/D2H de uma mesma condição (bytes, memory_mode, k);
+  agora, posição 1..C dentro do sorteio de C condições independentes
+  (bytes, memory_mode, k, direction) da repetição. Não tratar como a mesma
+  grandeza numa análise que misture os dois esquemas.
 
 ## Verificação pendente (AMD/ROCm)
 

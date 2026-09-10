@@ -13,9 +13,26 @@
 // Prof. Lucas -- ver docs/desenho-experimental.md):
 //   B — tamanho da transferência (--sizes, obrigatório, um ou mais valores).
 //   M — memória host: pageable ou pinned/page-locked (--memory-modes).
-//   D — direção: H2D e D2H (sempre ambas, como já era).
+//   D — direção: H2D e D2H (sempre ambas).
 //   K — granularidade: em quantas chamadas de hipMemcpy o mesmo total de B
 //       bytes é dividido (--k-levels). BW_eff é sempre B/T, nunca (K*B)/T.
+//
+// Randomização (2026-09-10, corrigida a partir de auditoria de Henrique):
+// D agora é sorteada JUNTO com B, M e K, como uma condição só, em vez de
+// alternar deterministicamente por paridade da repetição (esquema antigo,
+// usado até a rodada 18). Antes, o "sorteio" só cobria (bytes, memory_mode,
+// k) -- a ordem H2D/D2H dentro de cada repetição era fixa (ímpar: H2D
+// primeiro; par: D2H primeiro), o que não é uma randomização de fato desse
+// fator. Isso importa porque o projeto trata D como fator manipulado do
+// desenho fatorial (a mesma categoria de B, M e K) -- um fator manipulado
+// cuja ordem de apresentação segue um padrão fixo, e não um sorteio, é
+// inconsistente com essa classificação. Agora cada uma das C = |B|*|M|*|K|*2
+// condições (H2D e D2H tratadas como condições distintas, não como um par
+// medido dentro da mesma alocação de buffers) é sorteada de forma
+// independente a cada repetição, pelo mesmo gerador único (mt19937_64,
+// semeado por SEED, reutilizado/avançado entre repetições -- mesmo
+// mecanismo de antes, só que agora sorteando também a direção). Ver a mesma
+// nota, com o mesmo texto, em gpu_transfer_benchmark.cu.
 //
 // Uso:
 //   ./gpu_transfer_benchmark_hip REPETITIONS WARMUP SEED \
@@ -58,10 +75,10 @@
 //   malloc/free (pageable)     -> malloc/free (idêntico -- host normal, não
 //                                  passa por nenhuma API do acelerador)
 //
-// Nenhuma outra decisão de desenho experimental (ordem das condições,
-// alternância H2D/D2H entre repetições, janela cronometrada, verificação de
-// integridade) foi alterada em relação ao benchmark CUDA — ver
-// docs/metodologia.md.
+// Nenhuma outra decisão de desenho experimental (randomização das condições
+// -- agora incluindo direção, ver nota acima --, janela cronometrada,
+// verificação de integridade) foi alterada em relação ao benchmark CUDA —
+// ver docs/metodologia.md.
 
 #include <hip/hip_runtime.h>
 
@@ -97,10 +114,14 @@ struct Options {
     std::vector<int> k_levels{1};
 };
 
+// Uma condição agora é a combinação completa (bytes, memory_mode, k,
+// direction) -- D deixou de ser tratada à parte (ver nota de randomização no
+// topo do arquivo). Cada condição mede UMA direção só.
 struct Condition {
     std::size_t bytes;
     std::string memory_mode;
     int k;
+    std::string direction;  // "H2D" ou "D2H"
 };
 
 struct InvalidPair {
@@ -334,13 +355,13 @@ static void print_row(
     int k,
     const char* direction,
     int repetition,
-    int order_in_repetition,
+    int condition_order,
     const Measurement& measurement,
     const char* integrity_status) {
     std::cout << '"' << property.name << "\","
               << '"' << pci_bus_id << "\","
               << host_memory << ',' << bytes << ',' << k << ',' << direction << ','
-              << repetition << ',' << order_in_repetition << ','
+              << repetition << ',' << condition_order << ','
               << std::fixed << std::setprecision(6)
               << measurement.elapsed_ms << ','
               << measurement.gbps << ",OK," << integrity_status << '\n';
@@ -387,6 +408,12 @@ int main(int argc, char** argv) {
 
     std::mt19937_64 engine(options.seed);
 
+    // C = |sizes| * |memory_modes| * |k_levels| * 2 (H2D e D2H) --
+    // ver docs/metricas.md, "Notação: níveis, condições e repetições".
+    const std::size_t conditions_per_repetition =
+        options.sizes.size() * options.memory_modes.size() *
+        options.k_levels.size() * 2;
+
     std::cerr << "benchmark=cmp223_gpu_transfer\n"
               << "accelerator=AMD/ROCm(HIP)\n"
               << "gpu_name=" << property.name << '\n'
@@ -399,22 +426,30 @@ int main(int argc, char** argv) {
               << "repetitions=" << options.repetitions << '\n'
               << "warmup=" << options.warmup << '\n'
               << "seed=" << options.seed << '\n'
+              << "conditions_per_repetition=" << conditions_per_repetition << '\n'
               << "timer=std::chrono::steady_clock\n"
               << "timed_operation=blocking hipMemcpy only "
                  "(a single timer spans all k sub-calls of a condition)\n"
               << "condition_order=randomized_for_each_repetition_by_seed "
-                 "(bytes x memory_mode x k, jointly)\n"
+                 "(bytes x memory_mode x k x direction, jointly -- direction "
+                 "included in the shuffle since 2026-09-10; before, it "
+                 "alternated by repetition parity, not randomized)\n"
               << "pcie_metadata=collect_with_external_preflight\n";
 
     std::cout << "gpu_name,pci_bus_id,host_memory,bytes,k,direction,"
-              << "repetition,order_in_repetition,elapsed_ms,GBps,"
+              << "repetition,condition_order,elapsed_ms,GBps,"
               << "operation_status,integrity_status\n";
 
+    // base_conditions agora é o cruzamento completo B x M x K x D -- cada
+    // direção é uma condição própria, não mais um par medido dentro da
+    // mesma alocação de buffers (ver nota de randomização no topo do
+    // arquivo).
     std::vector<Condition> base_conditions;
     for (const std::size_t bytes : options.sizes) {
         for (const std::string& memory_mode : options.memory_modes) {
             for (const int k : options.k_levels) {
-                base_conditions.push_back({bytes, memory_mode, k});
+                base_conditions.push_back({bytes, memory_mode, k, "H2D"});
+                base_conditions.push_back({bytes, memory_mode, k, "D2H"});
             }
         }
     }
@@ -424,13 +459,15 @@ int main(int argc, char** argv) {
          ++repetition) {
         std::vector<Condition> ordered_conditions = base_conditions;
         std::shuffle(ordered_conditions.begin(), ordered_conditions.end(), engine);
-        const bool h2d_first = (repetition % 2) == 1;
 
+        int condition_order = 0;
         for (const Condition& condition : ordered_conditions) {
+            ++condition_order;
             const std::size_t bytes = condition.bytes;
             const std::string& memory_mode = condition.memory_mode;
             const int k = condition.k;
             const bool pinned = (memory_mode == "pinned");
+            const bool is_h2d = (condition.direction == "H2D");
 
             void* h_src = nullptr;
             void* h_dst = nullptr;
@@ -453,7 +490,11 @@ int main(int argc, char** argv) {
             std::memset(h_src, 0xA5, bytes);
             std::memset(h_dst, 0x00, bytes);
 
-            // Aquecimento: não entra no CSV.
+            // Aquecimento: não entra no CSV. Continua cobrindo as duas
+            // direções mesmo quando a condição atual só mede uma -- o
+            // objetivo do aquecimento é estabilizar o estado do driver/
+            // alocador para este (bytes, memory_mode), não só para a
+            // direção que será medida.
             for (int w = 0; w < options.warmup; ++w) {
                 HIP_CHECK(hipMemcpy(
                     d_buffer, h_src, bytes, hipMemcpyHostToDevice));
@@ -462,13 +503,23 @@ int main(int argc, char** argv) {
             }
             HIP_CHECK(hipDeviceSynchronize());
 
-            // Garante conteúdo conhecido para uma eventual primeira medição D2H.
+            // Garante conteúdo conhecido em d_buffer antes da medição, fora
+            // da janela cronometrada -- necessário para D2H (lê o que foi
+            // prefilled aqui) e inofensivo para H2D (só repete, sem medir,
+            // a mesma cópia que a condição vai medir a seguir).
             HIP_CHECK(hipMemcpy(
                 d_buffer, h_src, bytes, hipMemcpyHostToDevice));
             HIP_CHECK(hipDeviceSynchronize());
 
-            // Lambda para verificação pós-H2D (fora da janela cronometrada).
-            auto verify_h2d_post = [&]() -> int {
+            if (is_h2d) {
+                HIP_CHECK(hipDeviceSynchronize());
+                const Measurement h2d = measure_copy_chunked(
+                    d_buffer, h_src, bytes, hipMemcpyHostToDevice, k);
+                print_row(property, pci_bus_id, memory_mode, bytes, k, "H2D",
+                          repetition, condition_order, h2d,
+                          "NOT_DIRECTLY_CHECKED");
+
+                // Verificação pós-H2D, fora da janela cronometrada.
                 std::memset(h_dst, 0x00, bytes);
                 HIP_CHECK(hipMemcpy(
                     h_dst, d_buffer, bytes, hipMemcpyDeviceToHost));
@@ -479,59 +530,20 @@ int main(int argc, char** argv) {
                               << " stage=H2D_post_check\n";
                     return 4;
                 }
-                return 0;
-            };
-
-            if (h2d_first) {
-                // Ímpar: H2D primeiro
-                HIP_CHECK(hipDeviceSynchronize());
-                const Measurement h2d = measure_copy_chunked(
-                    d_buffer, h_src, bytes, hipMemcpyHostToDevice, k);
-                print_row(property, pci_bus_id, memory_mode, bytes, k, "H2D",
-                          repetition, 1, h2d,
-                          "NOT_DIRECTLY_CHECKED");
-
-                // Verifica H2D após medição, fora da janela
-                if (verify_h2d_post() != 0) return 4;
-
-                HIP_CHECK(hipDeviceSynchronize());
-                std::memset(h_dst, 0x00, bytes);
-                const Measurement d2h = measure_copy_chunked(
-                    h_dst, d_buffer, bytes, hipMemcpyDeviceToHost, k);
-                const bool valid = std::memcmp(h_src, h_dst, bytes) == 0;
-                print_row(property, pci_bus_id, memory_mode, bytes, k, "D2H",
-                          repetition, 2, d2h,
-                          valid ? "PASS" : "FAIL");
-                if (!valid) {
-                    std::cerr << "verification=FAIL bytes=" << bytes
-                              << " direction=D2H repetition=" << repetition << '\n';
-                    return 4;
-                }
             } else {
-                // Par: D2H primeiro
                 HIP_CHECK(hipDeviceSynchronize());
                 std::memset(h_dst, 0x00, bytes);
                 const Measurement d2h = measure_copy_chunked(
                     h_dst, d_buffer, bytes, hipMemcpyDeviceToHost, k);
                 const bool valid = std::memcmp(h_src, h_dst, bytes) == 0;
                 print_row(property, pci_bus_id, memory_mode, bytes, k, "D2H",
-                          repetition, 1, d2h,
+                          repetition, condition_order, d2h,
                           valid ? "PASS" : "FAIL");
                 if (!valid) {
                     std::cerr << "verification=FAIL bytes=" << bytes
                               << " direction=D2H repetition=" << repetition << '\n';
                     return 4;
                 }
-
-                HIP_CHECK(hipDeviceSynchronize());
-                const Measurement h2d = measure_copy_chunked(
-                    d_buffer, h_src, bytes, hipMemcpyHostToDevice, k);
-                print_row(property, pci_bus_id, memory_mode, bytes, k, "H2D",
-                          repetition, 2, h2d,
-                          "NOT_DIRECTLY_CHECKED");
-
-                // Verifica H2D após medição, fora da janela
-                if (verify_h2d_post() != 0) return 4;
             }
 
             HIP_CHECK(hipFree(d_buffer));

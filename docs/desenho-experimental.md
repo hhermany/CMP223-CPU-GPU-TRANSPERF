@@ -130,15 +130,25 @@ fora do escopo da proposta atual.
 
 ## Repetições e aquecimento
 
+**Notação (ver `docs/metricas.md`, seção "Notação: níveis, condições e
+repetições", para a definição completa):** $N_B, N_M, N_D, N_K$ são o número
+de níveis de cada fator primário (10, 2, 2, 4 atualmente); $C = N_B N_M N_D
+N_K = 160$ é o número de condições por plataforma no desenho atual; $n_c$ é
+o número de repetições de uma condição. Os valores de $N_p$ abaixo são o
+$n_c$ uniforme decidido **sob o desenho anterior** ($C=20$ — sem M nem K
+como fatores), não do desenho atual — ver o alerta na seção referenciada e
+em "Estado de M e K" mais abaixo nesta página.
+
 A campanha de validação usa **5** aquecimentos por tamanho e direção e seed
 **22301**, em todas as máquinas. O número de repetições **não é mais um valor
 único fixo para todo o projeto**: é decidido por máquina/arquitetura, a partir
 de um procedimento uniforme de duas etapas (piloto curto → projeção; campanha
 de validação → verificação da precisão real atingida), detalhado em
 `docs/metricas.md`, seção "Número de repetições". Valores decididos até o
-momento: **N=30** para as 5 máquinas NVIDIA "consumer" já medidas, **N=50**
-para a campanha de validação AMD (`lunaris`) e para `hype5` (Tesla K80), **N=60**
-para `draco1` (Tesla K20m).
+momento, todos sob o desenho anterior ($C=20$, pinned/K=1): **N=30** para as
+5 máquinas NVIDIA "consumer" já medidas, **N=50** para a campanha de
+validação AMD (`lunaris`) e para `hype5` (Tesla K80), **N=60** para `draco1`
+(Tesla K20m).
 
 Essa mudança (2026-09-07) corrige uma limitação da versão anterior deste
 desenho: o N=30 usado nas 5 campanhas NVIDIA foi decidido a partir da projeção
@@ -163,23 +173,31 @@ executadas antes do próximo nível. Essa limitação foi considerada ao
 interpretar aquele piloto e **corrigida** antes da campanha de validação.
 
 Na campanha de validação, cada repetição percorre o cruzamento completo de
-tamanho × modo de memória (M) × granularidade (K) em uma ordem determinística
-randomizada a partir da seed (implementado em
+tamanho × modo de memória (M) × granularidade (K) × direção (D) em uma ordem
+determinística randomizada a partir da seed (implementado em
 `benchmark/gpu_transfer_benchmark.cu`, replicado identicamente em
 `benchmark/gpu_transfer_benchmark_hip.cpp`; M e K entraram nesse sorteio a
 partir da rodada 12 — antes disso só havia tamanho para randomizar, já que M
-e K não existiam como fatores). Assim, observações de cada condição (B, M, K)
-ficam distribuídas ao longo da campanha, em vez de agrupadas por condição.
+e K não existiam como fatores; D entrou a partir de 2026-09-10, ver a seguir).
+Assim, observações de cada condição (B, M, D, K) ficam distribuídas ao longo
+da campanha, em vez de agrupadas por condição. A posição de cada condição
+dentro do sorteio da repetição é registrada por linha no CSV, coluna
+`condition_order` (1..C) — ver `docs/metodologia.md`, seção "Ordem
+registrada e réplicas".
 
-Para cada tamanho, a direção executada primeiro alterna entre repetições:
-
-```text
-repetição ímpar: H2D -> D2H
-repetição par:   D2H -> H2D
-```
-
-A alternância reduz a associação sistemática entre direção e posição dentro da
-repetição.
+**Correção de 2026-09-10:** até a rodada 18, a direção NÃO fazia parte desse
+sorteio — ela alternava de forma fixa entre repetições (repetição ímpar: H2D
+primeiro; par: D2H primeiro). Uma auditoria de Henrique, à luz da aula de DoE
+de 09/09/2026, identificou que isso é inconsistente com tratar D como fator
+manipulado do desenho (a mesma categoria de B, M e K — um fator manipulado
+deveria ter sua ordem de apresentação sorteada, não seguir um padrão fixo).
+A partir desta rodada, cada direção é uma condição própria dentro do
+cruzamento sorteado — o desenho tem C = N_B·N_M·N_D·N_K condições por
+repetição (160 na grade atual), cada uma medindo uma única direção, em vez de
+N_B·N_M·N_K "pares" com direção fixa por posição. Detalhe completo, incluindo
+por que isso não exigiu nenhuma mudança na verificação de integridade nem na
+janela cronometrada (só na forma como as condições são geradas e sorteadas),
+em `docs/metodologia.md`.
 
 ## Comparações entre plataformas
 
@@ -260,4 +278,27 @@ ver seção "Granularidade (K)" acima), não uma campanha de validação com o
 N de cada máquina. As 8 campanhas de validação listadas nesta seção
 continuam sendo, todas, o nível `pinned`/K=1 do desenho atual — não cobrem
 `pageable` nem K>1. Rodar a campanha formal B×M×D×K em pelo menos uma
-máquina é a próxima extensão pendente deste desenho.
+máquina é a próxima extensão pendente deste desenho — **mas antes disso**,
+$n_c$ (repetições por condição) precisa ser redimensionado com um piloto que
+cubra `pageable` e K>1, não reaproveitado dos $N_p$ antigos (30/40/50/60,
+decididos sob $C=20$) — ver `docs/metricas.md`, seção "Notação: níveis,
+condições e repetições". `workflow/config.yaml` marca isso explicitamente:
+o campo `n_p_formal_bmdk` está `null` para as 9 máquinas, e a regra
+`campanha_<máquina>` do Snakefile recusa rodar enquanto ele não for
+preenchido — os valores antigos (30/40/50/60) ficam preservados só como
+`n_p_historico_bmk_pinned_only`, não lidos por nenhuma regra.
+
+**Estado da randomização de D (atualizado 2026-09-10):** a correção descrita
+em "Ordem de execução" acima (D sorteada junto com B, M e K, em vez de
+alternada por paridade da repetição) está implementada nas duas variantes do
+benchmark e verificada localmente com um harness que substitui a API CUDA
+por um mock em memória (sem hardware real disponível no ambiente onde o
+código foi escrito) — confirmando, sobre uma grade pequena: contagem de
+condições por repetição igual ao C esperado, cada combinação (B,M,K,D)
+aparecendo exatamente uma vez por repetição, ordem idêntica em duas
+execuções com a mesma seed, ordem diferente entre repetições sucessivas e
+entre seeds diferentes, e BW_eff = B/tempo (nunca K·B/tempo) preservado.
+**Ainda não foi compilada com `nvcc`/`hipcc` nem rodada num node real do
+PCAD** — antes de qualquer coleta, repetir o mesmo smoke test já usado para
+M/K (`reproducibility/pcad-poti4-smoke-test-2026-09-05.md`) numa máquina
+NVIDIA e, quando houver GPU AMD disponível, também via `hipcc`.
