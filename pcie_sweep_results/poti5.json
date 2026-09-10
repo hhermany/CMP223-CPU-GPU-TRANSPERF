@@ -1,0 +1,16 @@
+[
+  {
+    "hostname": "poti5",
+    "partition": "poti",
+    "accelerator": "cuda",
+    "gpu_index": "0",
+    "gpu_name": "NVIDIA GeForce RTX 4070",
+    "bus_id": "0000:01:00.0",
+    "sysfs_path": "/sys/devices/pci0000:00/0000:00:01.0/0000:01:00.0",
+    "numa_node": "-1",
+    "current_link_speed": "2.5 GT/s PCIe",
+    "current_link_width": "16",
+    "max_link_speed": "16.0 GT/s PCIe",
+    "max_link_width": "16"
+  }
+]

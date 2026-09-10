@@ -1,0 +1,30 @@
+[
+  {
+    "hostname": "hype5",
+    "partition": "hype",
+    "accelerator": "cuda",
+    "gpu_index": "0",
+    "gpu_name": "Tesla K80",
+    "bus_id": "0000:83:00.0",
+    "sysfs_path": "/sys/devices/pci0000:80/0000:80:03.0/0000:81:00.0/0000:82:08.0/0000:83:00.0",
+    "numa_node": "1",
+    "current_link_speed": "2.5 GT/s PCIe",
+    "current_link_width": "16",
+    "max_link_speed": "8.0 GT/s PCIe",
+    "max_link_width": "16"
+  },
+  {
+    "hostname": "hype5",
+    "partition": "hype",
+    "accelerator": "cuda",
+    "gpu_index": "1",
+    "gpu_name": "Tesla K80",
+    "bus_id": "0000:84:00.0",
+    "sysfs_path": "/sys/devices/pci0000:80/0000:80:03.0/0000:81:00.0/0000:82:10.0/0000:84:00.0",
+    "numa_node": "1",
+    "current_link_speed": "2.5 GT/s PCIe",
+    "current_link_width": "16",
+    "max_link_speed": "8.0 GT/s PCIe",
+    "max_link_width": "16"
+  }
+]

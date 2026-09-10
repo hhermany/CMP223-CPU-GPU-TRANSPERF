@@ -1,0 +1,30 @@
+[
+  {
+    "hostname": "lunaris",
+    "partition": "lunaris",
+    "accelerator": "rocm",
+    "gpu_index": "0",
+    "gpu_name": "Radeon RX 7900 XT",
+    "bus_id": "0000:03:00.0",
+    "sysfs_path": "/sys/devices/pci0000:00/0000:00:01.1/0000:01:00.0/0000:02:00.0/0000:03:00.0",
+    "numa_node": "-1",
+    "current_link_speed": "16.0 GT/s PCIe",
+    "current_link_width": "16",
+    "max_link_speed": "16.0 GT/s PCIe",
+    "max_link_width": "16"
+  },
+  {
+    "hostname": "lunaris",
+    "partition": "lunaris",
+    "accelerator": "rocm",
+    "gpu_index": "1",
+    "gpu_name": "Radeon RX 7900 XT",
+    "bus_id": "0000:43:00.0",
+    "sysfs_path": "/sys/devices/pci0000:40/0000:40:03.1/0000:41:00.0/0000:42:00.0/0000:43:00.0",
+    "numa_node": "-1",
+    "current_link_speed": "16.0 GT/s PCIe",
+    "current_link_width": "16",
+    "max_link_speed": "16.0 GT/s PCIe",
+    "max_link_width": "16"
+  }
+]
