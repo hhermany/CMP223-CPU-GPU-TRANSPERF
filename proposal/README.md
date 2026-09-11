@@ -1,86 +1,58 @@
 # Etapa 1 — Proposta do Trabalho Final
 
-## Título provisório
+## Tema
 
-Custo de transferências de dados entre RAM e GPURAM: uma investigação experimental de H2D e D2H
-
-## Grupo
-
-Grupo H — 12
-
-## Tema registrado
-
-Measure the cost of transferring data from RAM to GPURAM, with an experimental investigation of CPU/GPU execution and data-transfer costs.
-
-## Questão científica
-
-Como o tamanho dos dados, a direção da transferência e a configuração GPU/PCIe influenciam o tempo e o throughput efetivo de transferências entre RAM e GPURAM?
+Medição Experimental do Custo de Transferência de Dados entre RAM e GPURAM.
 
 ## Objeto
 
-Transferências bloqueantes H2D e D2H realizadas por CUDA entre memória host pinned/page-locked e memória da GPU.
+Custo do serviço de transferência entre a memória principal (RAM) e a memória de GPUs discretas (GPURAM), medido por microbenchmark em plataformas reais do PCAD/GPPD-UFRGS.
 
-## Técnica principal
+H2D (RAM → GPURAM) é o objeto principal. D2H é medido de forma complementar.
 
-Medição experimental em sistema real por microbenchmark CUDA.
+## Técnica
+
+Medição experimental em sistema real por microbenchmark com cópias bloqueantes CUDA ou HIP.
+
+A janela cronometrada contém somente as chamadas de cópia. Alocação, inicialização, warm-up, validação e kernels computacionais ficam fora da medição.
+
+## Fatores do desenho
+
+O desenho fatorial completo possui quatro fatores primários:
+
+- B — tamanho total transferido;
+- M — memória host: pageable ou pinned/page-locked;
+- D — direção: H2D ou D2H;
+- K — granularidade: número de chamadas usado para transferir o mesmo volume B.
+
+O produto dos níveis resulta em 160 condições por plataforma e por replicação.
 
 ## Métricas
 
-- Tempo de transferência em segundos.
-- Throughput efetivo em GB/s.
-- Status da operação CUDA.
-- Integridade da transferência D2H por verificação de padrão.
+- tempo de transferência;
+- throughput efetivo;
+- utilização contextual da capacidade de referência do enlace PCIe;
+- tempo e throughput D2H como medidas complementares.
 
-## Fatores e parâmetros
+Somente transferências válidas alimentam as métricas de desempenho.
 
-- Tamanho do buffer.
-- Direção: H2D ou D2H.
-- GPU, fabricante, driver e versão CUDA.
-- Geração e largura PCIe expostas.
-- Número de repetições.
-- Número de warm-ups.
-- Seed e ordem da execução.
-- Nó Slurm, quando aplicável.
+## Plataformas
 
-## Estado em 04 de setembro (pós-correções metodológicas) de 2026
+A campanha utiliza as plataformas GPU disponíveis no PCAD, abrangendo NVIDIA/CUDA e AMD/HIP.
 
-- Benchmark CUDA implementado.
-- Coletor de campanha implementado.
-- Campanha de validação de automação preservada.
-- Campanha piloto em RTX 3060 preservada.
-- Metadados de CPU, GPU, PCIe, NUMA, memória, virtualização e ambiente preservados quando observáveis.
-- Execução em PCAD planejada por Slurm.
-- Comparações entre múltiplas GPUs/fabricantes ainda dependem de acesso aos equipamentos.
+Características como GPU, PCIe, CPU, NUMA, software e estado térmico são registradas para contextualização quando observáveis; não são tratadas automaticamente como fatores causais.
 
-## Próximos passos
+## Replicação
 
-1. Revisar proposta e apresentação da Etapa 1.
-2. Confirmar acesso ao PCAD e às partições GPU.
-3. Executar campanha piloto via Slurm.
-4. Fixar parâmetros da campanha formal.
-5. Executar campanhas comparáveis em diferentes plataformas disponíveis.
-6. Produzir análise e figuras apenas a partir dos dados coletados.
+Um novo piloto do desenho completo será executado em cada plataforma com 10 observações por condição.
 
-## Limitações conhecidas
+O número de replicações da campanha formal será definido antes da coleta para uma meta de IC95% com erro relativo de até 5%.
 
-O ambiente inicial é uma VM. A topologia PCIe física completa, o posicionamento físico de vCPU e a atividade de outras VMs podem não estar visíveis. O projeto registrará o ambiente observável e não inferirá características não observadas.
+## Reprodutibilidade
 
----
+A execução preserva condição experimental, seed, revisão Git, ambiente, nó/GPU, comandos, logs, dados brutos, manifestos e checksums.
 
-## Correções metodológicas (04 de setembro de 2026)
+Os artefatos canônicos desta entrega estão em:
 
-### 1. Verificação de integridade H2D completa
-- **Problema:** Apenas repetições ímpares (H2D-first) validavam H2D indiretamente via D2H subsequente.
-- **Correção:** Implementada função `verify_h2d_post()` que verifica integridade de H2D após medição, fora da janela cronometrada, em ambos os branches (par e ímpar).
-- **Documentação:** Nota de assimetria metodológica adicionada em `docs/metricas.md`.
-
-### 2. Proveniência Git automática
-- **Problema:** Campanhas locais tinham `git_revision=unavailable` porque `--source-git-commit` só era passado via Slurm.
-- **Correção:** Função `capture_git_info()` em `scripts/coletar_campanha.py` faz fallback automático via `git rev-parse HEAD` + `status --porcelain`.
-
-### 3. Plano de máquinas físicas do laboratório
-- **Direcionamento:** Prof. Lucas (feedback verbal, 2026-09-04) orientou usar máquinas físicas com PCIe x4/x8/x16 e GPUs de outros fabricantes, em vez de simulação.
-- **Documentação:** Seção adicionada em `docs/objeto-e-escopo.md` com procedimento de reserva de máquinas.
-
-### 4. Campanha de validação versionada
-- `campaigns/pos-correcao_20260904T041827Z/` commitada com protocolo corrigido.
+- `proposal/etapa1/` — PDF e fontes LaTeX da proposta;
+- `presentation/etapa1/` — PPTX e PDF da apresentação.

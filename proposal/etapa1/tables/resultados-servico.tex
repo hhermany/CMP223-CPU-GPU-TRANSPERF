@@ -1,0 +1,19 @@
+\begin{table}[H]
+\caption{Resultados possíveis do serviço de transferência e tratamento na análise.}
+\label{tab:resultados-servico}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\extrarowheight}{1.5pt}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{0.25\columnwidth}
+                               >{\raggedright\arraybackslash}p{0.34\columnwidth}
+                               >{\raggedright\arraybackslash}X}
+\toprule
+Resultado & Critério operacional & Tratamento \\
+\midrule
+Concluído corretamente (\emph{done correctly}) & chamada retorna sucesso; em D2H, verificação de integridade é PASS & entra em $T$ e $BW$ \\
+Concluído incorretamente (\emph{done incorrectly}) & cópia retorna, mas a verificação D2H detecta conteúdo incorreto & excluído das métricas de velocidade e contabilizado como erro \\
+Não concluído (\emph{cannot do}) & erro de alocação, runtime/cópia ou abortamento do benchmark & excluído das métricas de velocidade e contabilizado como falha \\
+\bottomrule
+\end{tabularx}
+\end{table}

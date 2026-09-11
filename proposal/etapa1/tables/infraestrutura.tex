@@ -1,0 +1,21 @@
+\begin{table}[H]
+\caption{Mecanismos de reprodutibilidade.}
+\label{tab:infra}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\setlength{\extrarowheight}{1pt}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{0.21\columnwidth}
+                               >{\raggedright\arraybackslash}p{0.27\columnwidth}
+                               >{\raggedright\arraybackslash}X}
+\toprule
+Camada & Mecanismo & Evidência preservada \\
+\midrule
+Desenho & Git + configuração & fatores, níveis, seed, $N_p$, warm-up e regras de validade \\
+Execução & Slurm + scripts & nó/GPU, exclusividade, comando, timestamps, status e logs \\
+Ambiente & Guix + inventário & manifesto/canais; OS/kernel, driver, CUDA/ROCm e compiladores \\
+Dados & campanha + checksums & CSV bruto, manifesto e integridade dos arquivos \\
+Workflow/análise & Snakemake + scripts & bruto $\rightarrow$ derivados $\rightarrow$ tabelas/figuras \\
+\bottomrule
+\end{tabularx}
+\end{table}

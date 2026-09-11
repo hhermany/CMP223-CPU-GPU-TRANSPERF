@@ -1,0 +1,302 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{21}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[{Advanced Micro Devices, Inc.}(2024)]%
+        {amdAffinity}
+\bibfield{author}{\bibinfo{person}{{Advanced Micro Devices, Inc.}}}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \bibinfo{title}{AMD GPUOpen: Affinity, Placement, and Order}.
+\newblock
+  \bibinfo{howpublished}{\url{https://gpuopen.com/learn/amd-lab-notes/amd-lab-notes-affinity-affinity_part1/}}.
+\newblock
+\newblock
+\shownote{Acessado em 2026-09-08}.
+
+
+\bibitem[{Advanced Micro Devices, Inc.}(2026)]%
+        {amdHipHostMemory}
+\bibfield{author}{\bibinfo{person}{{Advanced Micro Devices, Inc.}}}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{HIP Documentation: Host Memory}.
+\newblock
+  \bibinfo{howpublished}{\url{https://rocm.docs.amd.com/projects/HIP/en/latest/how-to/hip_runtime_api/memory_management/host_memory.html}}.
+\newblock
+\newblock
+\shownote{Acessado em 2026-09-08}.
+
+
+\bibitem[Georges et~al\mbox{.}(2007)]%
+        {georges2007}
+\bibfield{author}{\bibinfo{person}{Andy Georges}, \bibinfo{person}{Dries
+  Buytaert}, {and} \bibinfo{person}{Lieven Eeckhout}.}
+  \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{Statistically Rigorous Java Performance
+  Evaluation}. In \bibinfo{booktitle}{\emph{Proceedings of OOPSLA}}.
+\newblock
+\href{https://doi.org/10.1145/1297027.1297033}{doi:\nolinkurl{10.1145/1297027.1297033}}
+
+
+\bibitem[{Grupo de Processamento Paralelo e Distribu\'ido, UFRGS}(2026)]%
+        {pcadGppd}
+\bibfield{author}{\bibinfo{person}{{Grupo de Processamento Paralelo e
+  Distribu\'ido, UFRGS}}.} \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{Infraestrutura de Computa\c{c}\~ao do GPPD/PCAD}.
+\newblock
+  \bibinfo{howpublished}{\url{https://gppd-hpc.inf.ufrgs.br/\#orga971cf5}}.
+\newblock
+\newblock
+\shownote{Acessado em 2026-09-10}.
+
+
+\bibitem[Harris(2012)]%
+        {nvidiaTransferBlog}
+\bibfield{author}{\bibinfo{person}{Mark Harris}.}
+  \bibinfo{year}{2012}\natexlab{}.
+\newblock \bibinfo{title}{How to Optimize Data Transfers in CUDA C/C++}.
+\newblock
+  \bibinfo{howpublished}{\url{https://developer.nvidia.com/blog/how-optimize-data-transfers-cuda-cc/}}.
+\newblock
+\newblock
+\shownote{Acessado em 2026-09-08}.
+
+
+\bibitem[Hockney(1994)]%
+        {hockney1994}
+\bibfield{author}{\bibinfo{person}{Roger~W. Hockney}.}
+  \bibinfo{year}{1994}\natexlab{}.
+\newblock \showarticletitle{The Communication Challenge for MPP: Intel Paragon
+  and Meiko CS-2}.
+\newblock \bibinfo{journal}{\emph{Parallel Comput.}} \bibinfo{volume}{20},
+  \bibinfo{number}{3} (\bibinfo{year}{1994}), \bibinfo{pages}{389--398}.
+\newblock
+\href{https://doi.org/10.1016/S0167-8191(06)80021-9}{doi:\nolinkurl{10.1016/S0167-8191(06)80021-9}}
+
+
+\bibitem[Hoefler and Belli(2015)]%
+        {hoefler2015}
+\bibfield{author}{\bibinfo{person}{Torsten Hoefler} {and}
+  \bibinfo{person}{Roberto Belli}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Scientific Benchmarking of Parallel Computing
+  Systems: Twelve Ways to Tell the Masses When Reporting Performance Results}.
+  In \bibinfo{booktitle}{\emph{Proceedings of the International Conference for
+  High Performance Computing, Networking, Storage and Analysis}}.
+\newblock
+\href{https://doi.org/10.1145/2807591.2807644}{doi:\nolinkurl{10.1145/2807591.2807644}}
+
+
+\bibitem[Jain(1991)]%
+        {jain1991}
+\bibfield{author}{\bibinfo{person}{Raj Jain}.} \bibinfo{year}{1991}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{The Art of Computer Systems Performance
+  Analysis: Techniques for Experimental Design, Measurement, Simulation, and
+  Modeling}}.
+\newblock \bibinfo{publisher}{Wiley}.
+\newblock
+
+
+\bibitem[{NVIDIA Corporation}(2012)]%
+        {teslaK20}
+\bibfield{author}{\bibinfo{person}{{NVIDIA Corporation}}.}
+  \bibinfo{year}{2012}\natexlab{}.
+\newblock \bibinfo{title}{Tesla K20 GPU Active Accelerator Board
+  Specification}.
+\newblock
+  \bibinfo{howpublished}{\url{https://www.nvidia.com/content/PDF/kepler/tesla-k20-active-bd-06499-001-v03.pdf}}.
+\newblock
+\newblock
+\shownote{PCI Express Gen2 x16; acessado em 2026-09-08}.
+
+
+\bibitem[{NVIDIA Corporation}(2015)]%
+        {teslaK80}
+\bibfield{author}{\bibinfo{person}{{NVIDIA Corporation}}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \bibinfo{title}{Tesla K80 GPU Accelerator Board Specification}.
+\newblock
+  \bibinfo{howpublished}{\url{https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/Tesla-K80-BoardSpec-07317-001-v05.pdf}}.
+\newblock
+\newblock
+\shownote{PCI Express Gen3 x16; acessado em 2026-09-08}.
+
+
+\bibitem[{NVIDIA Corporation}(2016a)]%
+        {teslaP100SXM2}
+\bibfield{author}{\bibinfo{person}{{NVIDIA Corporation}}.}
+  \bibinfo{year}{2016}\natexlab{a}.
+\newblock \bibinfo{title}{Tesla P100 GPU Accelerator}.
+\newblock
+  \bibinfo{howpublished}{\url{https://www.nvidia.com/en-us/data-center/tesla-p100/}}.
+\newblock
+\newblock
+\shownote{A variante para servidores otimizados para NVLink usa SXM2 e a documentação informa interconexão PCIe x16; acessado em 2026-09-08}.
+
+\bibitem[{NVIDIA Corporation}(2016b)]%
+        {teslaP100Data}
+\bibfield{author}{\bibinfo{person}{{NVIDIA Corporation}}.}
+  \bibinfo{year}{2016}\natexlab{b}.
+\newblock \bibinfo{title}{NVIDIA Tesla P100 GPU Accelerator Data Sheet}.
+\newblock
+  \bibinfo{howpublished}{\url{https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-p100/pdf/nvidia-tesla-p100-datasheet.pdf}}.
+\newblock
+\newblock
+\shownote{SXM2; 16 GB CoWoS HBM2; 732 GB/s; acessado em 2026-09-08}.
+
+
+\bibitem[{NVIDIA Corporation}(2017)]%
+        {gtx1080tiGuide}
+\bibfield{author}{\bibinfo{person}{{NVIDIA Corporation}}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \bibinfo{title}{GeForce GTX 1080 Ti User Guide}.
+\newblock
+  \bibinfo{howpublished}{\url{https://www.nvidia.com/content/geforce-gtx/gtx_1080_ti_user_guide.pdf}}.
+\newblock
+\newblock
+\shownote{PCI Express 3.0 x16; acessado em 2026-09-08}.
+
+
+\bibitem[{NVIDIA Corporation}(2018)]%
+        {rtx2080tiGuide}
+\bibfield{author}{\bibinfo{person}{{NVIDIA Corporation}}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \bibinfo{title}{GeForce RTX 2080 Ti User Guide}.
+\newblock
+  \bibinfo{howpublished}{\url{https://www.nvidia.com/content/geforce-gtx/GEFORCE_RTX_2080Ti_User_Guide.pdf}}.
+\newblock
+\newblock
+\shownote{PCI Express 3.0 x16; acessado em 2026-09-08}.
+
+
+\bibitem[{NVIDIA Corporation}(2026a)]%
+        {nvidiaBestPractices}
+\bibfield{author}{\bibinfo{person}{{NVIDIA Corporation}}.}
+  \bibinfo{year}{2026}\natexlab{a}.
+\newblock \bibinfo{title}{CUDA C++ Best Practices Guide: Data Transfer Between
+  Host and Device}.
+\newblock
+  \bibinfo{howpublished}{\url{https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/}}.
+\newblock
+\newblock
+\shownote{Acessado em 2026-09-08}.
+
+
+\bibitem[{NVIDIA Corporation}(2026b)]%
+        {nvidiaL40S}
+\bibfield{author}{\bibinfo{person}{{NVIDIA Corporation}}.}
+  \bibinfo{year}{2026}\natexlab{b}.
+\newblock \bibinfo{title}{NVIDIA L40S GPU Specifications}.
+\newblock
+  \bibinfo{howpublished}{\url{https://www.nvidia.com/en-us/data-center/l40s/}}.
+\newblock
+\newblock
+\shownote{PCIe Gen4 x16: 64 GB/s bidirectional; acessado em 2026-09-08}.
+
+
+\bibitem[{PCI-SIG}(2026)]%
+        {pcisig}
+\bibfield{author}{\bibinfo{person}{{PCI-SIG}}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{PCI Express Base Specification}.
+\newblock \bibinfo{howpublished}{\url{https://pcisig.com/specifications}}.
+\newblock
+\newblock
+\shownote{Acessado em 2026-09-08}.
+
+
+\bibitem[Pearson et~al\mbox{.}(2019)]%
+        {pearson2019}
+\bibfield{author}{\bibinfo{person}{Carl Pearson}, \bibinfo{person}{Abdul
+  Dakkak}, \bibinfo{person}{S. Hashash}, \bibinfo{person}{Cheng Li},
+  \bibinfo{person}{I-Hsin Chung}, \bibinfo{person}{Jinjun Xiong}, {and}
+  \bibinfo{person}{Wen mei W.~Hwu}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Evaluating Characteristics of CUDA Communication
+  Primitives on High-Bandwidth Interconnects}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 10th ACM/SPEC International
+  Conference on Performance Engineering}}.
+\newblock
+\href{https://doi.org/10.1145/3297663.3310299}{doi:\nolinkurl{10.1145/3297663.3310299}}
+
+
+\bibitem[{PNY Technologies}(2022)]%
+        {pny4090}
+\bibfield{author}{\bibinfo{person}{{PNY Technologies}}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \bibinfo{title}{GeForce RTX 4090 24GB VERTO: Product Specifications}.
+\newblock
+  \bibinfo{howpublished}{\url{https://www.pny.com/pny-geforce-rtx-4090-24gb-verto-triple-fan-led}}.
+\newblock
+\newblock
+\shownote{Bus Type: PCI-Express 4.0 x16; acessado em 2026-09-08}.
+
+
+\bibitem[{PNY Technologies}(2023)]%
+        {pny4070}
+\bibfield{author}{\bibinfo{person}{{PNY Technologies}}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \bibinfo{title}{GeForce RTX 4070 12GB VERTO: Product Specifications}.
+\newblock
+  \bibinfo{howpublished}{\url{https://www.pny.com/geforce-rtx-4070-12gb-verto-dual-fan}}.
+\newblock
+\newblock
+\shownote{Bus Type: PCI-Express 4.0 x16; acessado em 2026-09-08}.
+
+
+\bibitem[{SAPPHIRE Technology}(2022)]%
+        {sapphire7900xt}
+\bibfield{author}{\bibinfo{person}{{SAPPHIRE Technology}}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \bibinfo{title}{PULSE AMD Radeon RX 7900 XT 20G GDDR6}.
+\newblock
+  \bibinfo{howpublished}{\url{https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-7900-xt-20g-gddr6}}.
+\newblock
+\newblock
+\shownote{Interface: PCI-Express 4.0 x16; acessado em 2026-09-08}.
+
+
+\bibitem[van Werkhoven et~al\mbox{.}(2014)]%
+        {werkhoven2014}
+\bibfield{author}{\bibinfo{person}{Ben van Werkhoven}, \bibinfo{person}{Jason
+  Maassen}, \bibinfo{person}{Frank~J. Seinstra}, {and}
+  \bibinfo{person}{Henri~E. Bal}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Performance Models for CPU-GPU Data Transfers}. In
+  \bibinfo{booktitle}{\emph{2014 14th IEEE/ACM International Symposium on
+  Cluster, Cloud and Grid Computing}}. \bibinfo{pages}{11--20}.
+\newblock
+\href{https://doi.org/10.1109/CCGrid.2014.16}{doi:\nolinkurl{10.1109/CCGrid.2014.16}}
+
+
+\end{thebibliography}

@@ -1,0 +1,15 @@
+\section{Plataformas experimentais}
+
+Os experimentos serão executados no PCAD, infraestrutura computacional do GPPD/UFRGS \cite{pcadGppd}. A comparação entre diferentes placas e fabricantes faz parte do escopo do estudo. A Tabela~\ref{tab:plataformas} separa a interface nominal documentada da GPU do enlace efetivamente observado nas verificações preliminares. Essa distinção permite confrontar a capacidade de referência com a configuração realmente disponível à cópia.
+
+\input{tables/plataformas}
+\FloatBarrier
+
+As características da memória das GPUs são registradas para caracterizar as plataformas e auxiliar na interpretação dos resultados. Como variam junto com outras propriedades da máquina, não são tratadas isoladamente como fatores experimentais.
+
+\input{tables/memoria-gpus}
+\FloatBarrier
+
+O par \texttt{beagle}/\texttt{saude} é particularmente útil para caracterização: ambos utilizam GTX~1080~Ti, porém foram observados com enlaces distintos (Gen2~x8 e Gen3~x16, respectivamente). Isso permite uma comparação suplementar mantendo o modelo da GPU constante; como os hosts também diferem em outras características, o contraste não será interpretado como efeito causal isolado de geração ou largura PCIe.
+
+As plataformas diferem também em CPU, memória, software e topologia. Por isso, modelo da GPU, geração/largura PCIe e demais características da máquina são metadados de plataforma usados na interpretação, não fatores primários manipulados. Na campanha principal, o estado do enlace será associado ao PCI Bus ID reportado pelo benchmark e preservado junto à execução.

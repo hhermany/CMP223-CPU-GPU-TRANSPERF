@@ -1,0 +1,33 @@
+\section{Fatores e desenho experimental}
+
+O desenho distingue fatores primários, deliberadamente manipulados para quantificar seus efeitos, das características da plataforma e demais parâmetros que são controlados ou registrados \cite{jain1991}. A Tabela~\ref{tab:fatores} resume os quatro fatores primários.
+
+\input{tables/fatores}
+\FloatBarrier
+
+Com $N_B=10$, $N_M=2$, $N_D=2$ e $N_K=4$, o fatorial completo contém
+\begin{equation}
+C=N_BN_MN_DN_K=160
+\label{eq:conditions}
+\end{equation}
+condições por plataforma em cada replicação. Cada condição corresponde a uma combinação única $(B,M,D,K)$ e produz uma observação de uma única direção. A plataforma não integra esse produto: cada máquina recebe o mesmo desenho e é comparada como sistema completo.
+
+A ordem das 160 condições é pseudoaleatorizada em cada replicação com seed registrada. Assim, direção, tamanho, modo de memória e granularidade são randomizados conjuntamente, reduzindo associação sistemática entre um nível e a posição temporal da execução. Cinco aquecimentos por condição são descartados antes da medição.
+
+O desenho fatorial permite estimar efeitos principais e interações, isto é, situações em que o efeito de um fator depende do nível de outro. A análise priorizará $M\times K$, $B\times K$, $B\times M$ e $B\times D$ por sua relação direta com overhead de chamada, regime de tamanho, memória host e assimetria de direção. $B$ e $K$ serão tratados como quantitativos e $M$ e $D$ como qualitativos; interações adicionais poderão ser descritas exploratoriamente sem ampliar o conjunto de fatores.
+
+\subsection{Replicação e dimensionamento amostral}
+
+Os valores de replicação obtidos em pilotos do desenho anterior não serão reutilizados. Um novo piloto com o fatorial $B\times M\times D\times K$, inicialmente com dez observações por condição, será executado em cada plataforma antes da campanha formal. Para cada condição $c$, o piloto fornece $\bar{x}_c$ e desvio-padrão amostral $s_c$. Para 95\% de confiança e meta de erro relativo $e=5\%$, projeta-se
+\begin{equation}
+n_{c,\mathrm{proj}}=\left\lceil\left(\frac{t_{0.975;\,n_0-1}\,s_c}{e\,\bar{x}_c}\right)^2\right\rceil .
+\label{eq:n}
+\end{equation}
+
+O número de replicações da plataforma será fixado antes da campanha formal de forma conservadora a partir das condições relevantes, sem parada opcional durante a coleta \cite{hoefler2015,georges2007}. Até a conclusão desse piloto, a campanha formal permanece sem valor de replicação autorizado. Para uma plataforma com $n_p$ replicações fixadas, o total planejado é $160n_p$ observações válidas.
+
+As replicações dentro de uma mesma alocação não serão automaticamente tratadas como observações independentes no sentido estatístico forte. A ordem efetiva de cada condição será preservada para permitir verificar deriva temporal e dependência serial antes da inferência. Após a campanha, a precisão de cada condição será verificada pela meia-largura relativa do IC95\%:
+\begin{equation}
+h_{95,\%}=100\frac{t_{0.975;\,n_p-1}\,s}{\sqrt{n_p}\,\bar{x}}.
+\label{eq:ci}
+\end{equation}
