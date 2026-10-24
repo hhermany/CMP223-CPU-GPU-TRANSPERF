@@ -1,16 +1,26 @@
 """Prepara pacote revisável local; não submete ao Moodle nem representa entrega final."""
-import argparse,datetime,json,shutil,tarfile,hashlib
+import argparse,datetime,json,shutil,tarfile,hashlib,subprocess
 from pathlib import Path
 from fluxo_etapa2 import sha
 p=argparse.ArgumentParser();p.add_argument('--analysis',type=Path,required=True);p.add_argument('--out',type=Path);a=p.parse_args()
 root=Path(__file__).resolve().parents[1];out=(a.out or root.parent/'entregas'/('CMP223-Etapa2-preparacao-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))).resolve();out.mkdir(parents=True,exist_ok=False)
 state=json.loads((a.analysis/'status.json').read_text());assert state['status']=='EXPLORATORY_BETWEEN_JOBS_COMPLETE_REVIEW_PENDING'
-for directory in ('benchmark','pcad','scripts','analysis','reproducibility','workflow','docs','manuscript','presentation'):
- shutil.copytree(root/directory,out/directory,ignore=shutil.ignore_patterns('__pycache__','*.pyc','.DS_Store'))
+selected = {'benchmark','pcad','scripts','analysis','reproducibility','workflow','docs','manuscript','presentation'}
+tracked = subprocess.run(['git','-C',str(root),'ls-files','-z'],check=True,capture_output=True).stdout.split(bytes([0]))
+for entry in tracked:
+ if not entry: continue
+ relative = Path(entry.decode('utf-8'))
+ if not relative.parts or relative.parts[0] not in selected: continue
+ source = root/relative
+ if source.is_file() and not source.is_symlink():
+  target = out/relative
+  target.parent.mkdir(parents=True,exist_ok=True)
+  shutil.copy2(source,target)
+ 
 shutil.copytree(a.analysis,out/'pilot-analysis',ignore=shutil.ignore_patterns('__pycache__','*.pyc','package-checksums.sha256'))
 (out/'README.md').write_text('''# CMP223 — preparação da Etapa 2
 
-Versão revisável, não entrega final. Contém texto de trabalho, fontes, seis jobs validados da análise entre execuções e nove campanhas selecionadas para a tabela de ambientes (com sobreposição), análise entre jobs, figuras, logs e instruções. Inclui a apresentação preliminar em presentation/etapa2/, com fonte dos dados e referência da Etapa 1. Não libera campanha formal nem foi enviada ao Moodle.
+Versão revisável e incompleta, não entrega final. O relatório incorpora a revisão científica de 20 jobs, 89.600 medições em oito nós e inventário de 11/11 famílias; seis coletas mais recentes concluídas ainda aguardam revisão e não entram nessa base. A apresentação em presentation/etapa2/ permanece desatualizada, com gráficos de dois nós. Arquivos do repositório são copiados apenas se rastreados pelo Git; artefatos operacionais entram somente pelo caminho explícito --analysis. Não libera campanha formal, não envia nada ao Moodle e exige revisão humana.
 
 ## Ler
 
@@ -18,6 +28,7 @@ Versão revisável, não entrega final. Contém texto de trabalho, fontes, seis 
 - pilot-analysis/analysis/RESULTADOS-GERADOS.md: tabelas geradas dos seis jobs.
 - pilot-analysis/analysis/*between-jobs.png: figuras dos pilotos (K=1; todos os K nos CSVs/modelos).
 - docs/CONTROLES-E-LIMITES-PCAD.md e FECHAMENTO-PREFORMAL-2026-10-17.md: controles/pendências.
+- docs/REVISAO-CIENTIFICA-2026-10-24.md: revisão independente, cobertura e precisão da base de 20 jobs.
 - pilot-analysis/provenance.json e campaign-index.csv: jobs/campanhas/arquivos de origem.
 
 ## Reconstruir somente a análise incluída
