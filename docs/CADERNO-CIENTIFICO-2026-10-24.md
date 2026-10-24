@@ -19,3 +19,8 @@ Achado de contexto:14snapshots pareados; clocksourcetsc igual pré/pós,13pares 
 Reprodução: Guix832988 PASS em17tabelas e1.656hashes, diferença máxima1,04e-13. Locale do shell avisou ausência, mas a sessão R registrou UTF-8 e o PDF de Cidia exibiu acentos corretamente; avisos mantidos.
 
 Falha operacional:832992(Cidia) e832994(Sirius) falharam antes da medição porque fonteclock não entrou no scratch;832990interrompeu e832991recusou coorte incompleta. Beagle832996/97cancelados ainda pendentes. Corrigir transporte do fonte, testar estágio real do script gerado e publicar emenda v2, sem selecionar resultados. Preservar a tentativa e reconciliar seu índice operacional com backup, sem editar os arquivos de bateria.
+
+
+## Retomada operacional confirmada em 24/10/2026
+
+Correção 92416c31fd486ddd93d6ae5939562c6365639f32 publicada e hash remoto conferido. Controlador retomado 833011 em shared/draco4, usando o mesmo índice runs/calibration-calibracao-20261024-v2.json; análise posterior 833015 em shared/draco2 após o controlador, com destino novo runs/calibration-scientific-review-20261024-v2-resumed. Não duplicar submissões. O adaptador consultou RUNNING/PENDING com sucesso; logs completos em runs/scheduler-adapter-833011.jsonl. Sirius 833004/833005 concluído, 4.800 linhas/N30 e preflight de relógio retorno zero. Cidia 833002 coletou; análise 833003 em andamento na consulta. Lunaris 833013/833014 iniciou; Beagle 833006/833007 aguarda recursos/dependência. Estados são históricos e devem ser reconsultados. Evidência datada: docs/scientific-validation-20261024/calibration-resume-check.json. Consultar CALIBRACAO-OPERACAO-2026-10-24.md para retomar em caso de timeout, preservando índice, falhas e arquivos. Precisão e aprovação formal continuam pendentes.

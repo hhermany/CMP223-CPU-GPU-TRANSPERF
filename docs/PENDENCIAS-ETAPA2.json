@@ -77,5 +77,9 @@
   "scientific_review_commit": "58335464daf36e9b0c2b568dd5646211440b7b74",
   "reproduction_job": 832988,
   "calibration_protocol": "workflow/calibracao-prospectiva-2026-10-24-v2.json",
-  "first_attempt": "FAILED_BEFORE_MEASUREMENT_PRESERVED"
+  "first_attempt": "FAILED_BEFORE_MEASUREMENT_PRESERVED",
+  "calibration_controller_job": 833011,
+  "calibration_review_job": 833015,
+  "calibration_index": "runs/calibration-calibracao-20261024-v2.json",
+  "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json"
 }
