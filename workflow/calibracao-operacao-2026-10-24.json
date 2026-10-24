@@ -1,0 +1,11 @@
+{
+  "kind": "OPERATIONAL_AMENDMENT_NO_DATA_OR_DESIGN_CHANGE",
+  "protocol": "workflow/calibracao-prospectiva-2026-10-24-v2.json",
+  "protocol_sha256": "4d3b6bcb48d7e49e0cc7af71701d806345726c93e68424176fe2cd1b2690ebde",
+  "adapter": "scripts/retomar_calibracao_com_scontrol.py",
+  "adapter_sha256": "ec1d8a9cacdeecf458c9cdfb7758f3a3e36762eff44cddbac2df7448564f4c4f",
+  "frozen_controller_source_head": "65727829b6dda03797de61531a20ffe79d31bccf",
+  "reason": "sacct on draco4 tried localhost:6819 and connection refused; use slurmctld read-only scontrol state queries for own jobs",
+  "preservation": "Resume same cohort index with existing child jobs; no resubmission of recorded pairs; unknown scheduler state does not accept completion",
+  "scientific_changes": false
+}
