@@ -1,16 +1,27 @@
 """Prepara pacote revisável local; não submete ao Moodle nem representa entrega final."""
-import argparse,datetime,json,shutil,tarfile,hashlib
+import argparse,datetime,json,shutil,tarfile,hashlib,subprocess
 from pathlib import Path
 from fluxo_etapa2 import sha
 p=argparse.ArgumentParser();p.add_argument('--analysis',type=Path,required=True);p.add_argument('--out',type=Path);a=p.parse_args()
 root=Path(__file__).resolve().parents[1];out=(a.out or root.parent/'entregas'/('CMP223-Etapa2-preparacao-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))).resolve();out.mkdir(parents=True,exist_ok=False)
 state=json.loads((a.analysis/'status.json').read_text());assert state['status']=='EXPLORATORY_BETWEEN_JOBS_COMPLETE_REVIEW_PENDING'
-for directory in ('benchmark','pcad','scripts','analysis','reproducibility','workflow','docs','manuscript','presentation'):
- shutil.copytree(root/directory,out/directory,ignore=shutil.ignore_patterns('__pycache__','*.pyc','.DS_Store'))
+selected = {'benchmark','pcad','scripts','analysis','reproducibility','workflow','docs','manuscript','presentation'}
+tracked = subprocess.run(['git','-C',str(root),'ls-files','-z'],check=True,capture_output=True).stdout.split(bytes([0]))
+for entry in tracked:
+    if not entry:
+        continue
+    relative = Path(entry.decode('utf-8'))
+    if not relative.parts or relative.parts[0] not in selected:
+        continue
+    source = root / relative
+    if source.is_file() and not source.is_symlink():
+        target = out / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
 shutil.copytree(a.analysis,out/'pilot-analysis',ignore=shutil.ignore_patterns('__pycache__','*.pyc','package-checksums.sha256'))
 (out/'README.md').write_text('''# CMP223 — preparação da Etapa 2
 
-Versão revisável, não entrega final. Contém texto de trabalho, fontes, seis jobs validados da análise entre execuções e nove campanhas selecionadas para a tabela de ambientes (com sobreposição), análise entre jobs, figuras, logs e instruções. Inclui a apresentação preliminar em presentation/etapa2/, com fonte dos dados e referência da Etapa 1. Não libera campanha formal nem foi enviada ao Moodle.
+Verso revisvel e incompleta, no entrega final. O relatrio incorpora a reviso de 20 jobs e 89.600 mediçes em oito ns, com inventrio de 11/11 famlias; trs coletas recentes seguem pendentes de reviso cientfica e no entram nessa base. A apresentaço em presentation/etapa2/ ainda usa grficos antigos de dois ns e precisa ser atualizada antes da submisso. Arquivos do repositrio vm apenas de git ls-files; artefatos de anlise entram somente pelo caminho explcito --analysis. No libera campanha formal, no submete ao Moodle e exige reviso humana.
 
 ## Ler
 
