@@ -39,6 +39,8 @@ Versão revisável e incompleta, não entrega final. O relatório incorpora a re
 - docs/CONTROLES-E-LIMITES-PCAD.md e FECHAMENTO-PREFORMAL-2026-10-17.md: controles/pendências.
 - docs/REVISAO-CIENTIFICA-2026-10-24.md: revisão independente, cobertura e precisão da base de 20 jobs.
 - docs/scientific-validation-20261024/calibration-state-20261024T192940Z.json: fotografia da fila e retornos consultados em 24/10.
+- presentation/etapa2/roteiro-etapa2-20261024.md: conteúdo revisado para atualizar os slides e declaração de IA, ainda não aplicado ao PPTX.
+- presentation/etapa2/dados-graficos.json: barras descritivas atualizadas a partir da base de 20 jobs; o PPTX ainda contém valores antigos.
 - pilot-analysis/provenance.json e campaign-index.csv: jobs/campanhas/arquivos de origem.
 - bundle-source.json: branch/commit de origem e hashes do insumo suplementar incluído.
 
