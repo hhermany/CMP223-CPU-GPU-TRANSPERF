@@ -1,0 +1,2 @@
+/usr/bin/python3 -c 'import sys; print("input-result"); print("diagnostic",file=sys.stderr); sys.exit(3)'
+PACKAGE /tmp/tmpmenp5mtl/run.tar.gz

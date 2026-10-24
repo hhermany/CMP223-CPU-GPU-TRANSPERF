@@ -1,0 +1,203 @@
+{
+  "status": "OBSERVED_PILOT_TECHNICAL_COVERAGE_VERIFIED_NOT_PRECISION_APPROVAL",
+  "sources": [
+    {
+      "node": "beagle",
+      "campaign": "pcad-beagle-job832807_20261023T135700Z",
+      "cpu": "Intel(R) Xeon(R) CPU E5-2650 0 @ 2.00GHz",
+      "gpu_reported": "NVIDIA GeForce GTX 1080 Ti",
+      "gpu_bus_id": "0000:05:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-45-amd64",
+      "observed_link": "5.0 GT/s PCIe x8",
+      "numa_reported": "2",
+      "hashes": {
+        "manifest": "73e2f63e62850306cb1824125ec9a81f0b0a1419131bc1b3809014ff4ca7a6ab",
+        "transfer": "801ba4be5b8c497c02a84956e1a07448c3c423364d245a5ca282cb9114d6c142",
+        "cpu_topology": "c34a67398ad766b890939a0e9624effe86ffb3c280a8ace841f07c677569b666",
+        "pcie_query": "9ec3296f57582793458059633b836d66ecc051254922316d9ae1d3d53c3de3c8"
+      },
+      "link_source": "manifest.pcie_confirmed/sysfs"
+    },
+    {
+      "node": "blaise",
+      "campaign": "pcad-blaise-job832809_20261023T065756Z",
+      "cpu": "Intel(R) Xeon(R) CPU E5-2699 v4 @ 2.20GHz",
+      "gpu_reported": "Tesla P100-SXM2-16GB",
+      "gpu_bus_id": "0000:05:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-52-amd64",
+      "observed_link": "8.0 GT/s PCIe x16",
+      "numa_reported": "2",
+      "hashes": {
+        "manifest": "8cca6339c5702163ac1d8b4816b73844865c7a509fb6ec60b307321bb2359f98",
+        "transfer": "f62f015ba662f0b39d4267a541cf831962fed8ab4464f947e0f0e9ddcaac64ca",
+        "cpu_topology": "176a3dede7bbd385553d9ccc14f2fb6590ed795c3fe3c4e9bb8a5796abfcd352",
+        "pcie_query": "26af7a8a8884dca2da950c03e373567fbb61fceecc66ccc557582a73bc2ff906"
+      },
+      "link_source": "manifest.pcie_confirmed/sysfs"
+    },
+    {
+      "node": "cidia",
+      "campaign": "pcad-cidia-job832821_20261023T044006Z",
+      "cpu": "Intel(R) Xeon(R) Silver 4208 CPU @ 2.10GHz",
+      "gpu_reported": "NVIDIA GeForce RTX 2080 Ti",
+      "gpu_bus_id": "0000:af:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-45-amd64",
+      "observed_link": "8.0 GT/s PCIe x16",
+      "numa_reported": "2",
+      "hashes": {
+        "manifest": "f1bd6d24a1a49d55abc0fb838e2a7c4b25497bed7b4d0402cc8ef30983503fd3",
+        "transfer": "66bd195d3890d55abdef2a8d442c4335783caef9b8a817b219fc107861304a72",
+        "cpu_topology": "642325a349404166d87636a34c559a1f743509af443987517d2d1d03cd73b79e",
+        "pcie_query": "4fd60663d3e6f293391f15cbe6a847e36ead76b1db842d859e7a98c93fbb15c2"
+      },
+      "link_source": "pcie_query.txt/nvidia-smi matched BusID"
+    },
+    {
+      "node": "draco3",
+      "campaign": "pcad-draco3-job832013_20261017T212230Z",
+      "cpu": "Intel(R) Xeon(R) CPU E5-2640 v2 @ 2.00GHz",
+      "gpu_reported": "Tesla K20m",
+      "gpu_bus_id": "0000:42:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-45-amd64",
+      "observed_link": "5.0 GT/s PCIe x16",
+      "numa_reported": "2",
+      "hashes": {
+        "manifest": "f6521ce71de99561bd69da355fff3b830c9a3f59d0b180ce3255f6d3db8fe930",
+        "transfer": "a27bc0a39ca241cf0edc4a96a42ff895799437346c4010ea961cccfd374831d5",
+        "cpu_topology": "f00be32e8ad8d4573f34fb1a3affe3e35b8d7b736ec2c9aa995e011c5f78311c",
+        "pcie_query": "79dd65bd027afab0cc2079b0cf35b48a3dff37d166010f2f9c11931ea16c23e2"
+      },
+      "link_source": "manifest.pcie_confirmed/sysfs"
+    },
+    {
+      "node": "grace2",
+      "campaign": "pcad-grace2-job832072_20261018T031937Z",
+      "cpu": "Neoverse-V2",
+      "gpu_reported": "NVIDIA L40S",
+      "gpu_bus_id": "0012:01:00.0",
+      "architecture": "aarch64",
+      "kernel": "6.1.38+",
+      "observed_link": "16.0 GT/s PCIe x16",
+      "numa_reported": "2",
+      "hashes": {
+        "manifest": "0006a5ae71fa8f30cc612b46f32198f39022bc46b02ccc95c0fc48cdedb9630b",
+        "transfer": "5bdb0012102d26b4132fef210a1b4c752cecca99c8ef3b535b2df7ba49a093d8",
+        "cpu_topology": "e67dedac08e1512adb8789b27c354332d9f4d4ce19baa93a319803db7db1c8ed",
+        "pcie_query": "d3bfdefa2c28934a7237243248e3fe893c552a88bffb64b406627e13456738c9"
+      },
+      "link_source": "manifest.pcie_confirmed/sysfs"
+    },
+    {
+      "node": "hype5",
+      "campaign": "pcad-hype5-job832843_20261023T133124Z",
+      "cpu": "Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz",
+      "gpu_reported": "Tesla K80",
+      "gpu_bus_id": "0000:83:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-45-amd64",
+      "observed_link": "8.0 GT/s PCIe x16",
+      "numa_reported": "2",
+      "hashes": {
+        "manifest": "4d572e49a7e7b9a7b560a7d50ee622d4bd4cf5373fc7707f36663ee86c72abee",
+        "transfer": "67319864de449378ce11ea1d9aff3d04a7697cee6f58125972e79869b22ae165",
+        "cpu_topology": "6a137b6d13c54a50596ef52ad9b3053ef52028548d56f2a56bb8f0ae5ccb97ae",
+        "pcie_query": "7c4b963ee5c738f8c18c07c97ea584cc535344e7d6bee804b709553aa152161d"
+      },
+      "link_source": "manifest.pcie_confirmed/sysfs"
+    },
+    {
+      "node": "lunaris",
+      "campaign": "pcad-lunaris-job830191_20261011T052516Z",
+      "cpu": "AMD Ryzen Threadripper PRO 5965WX 24-Cores",
+      "gpu_reported": "Radeon RX 7900 XT",
+      "gpu_bus_id": "0000:43:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-49-amd64",
+      "observed_link": "16.0 GT/s PCIe x16",
+      "numa_reported": "1",
+      "hashes": {
+        "manifest": "6ef1d23389c87a3aaa7a88dee32fe64db75dfea79e71a64bd69538002885148e",
+        "transfer": "6990e033ccd2fe650def732c9b7ae60b243488314e34a7cef8706a48fafd3d89",
+        "cpu_topology": "9b5f89f35bcab699a38fd434216a0c1140521b89bfd78c4f835ae9e6ce1e9351",
+        "pcie_query": "cc61e68680df06133d86647c3950372ea72f3f56f55309f1ec0cce63c4ad6de4"
+      },
+      "link_source": "manifest.pcie_confirmed/sysfs"
+    },
+    {
+      "node": "poti2",
+      "campaign": "pcad-poti2-job830189_20261011T052515Z",
+      "cpu": "Intel(R) Core(TM) i7-14700KF",
+      "gpu_reported": "NVIDIA GeForce RTX 4070",
+      "gpu_bus_id": "0000:01:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-45-amd64",
+      "observed_link": "16.0 GT/s PCIe x16",
+      "numa_reported": "1",
+      "hashes": {
+        "manifest": "2e985ec34af2ad9dbd9933e5dbfd6bd40868ccb4d1170678ec65aeb94a181b95",
+        "transfer": "81052529d2198107ab7b3536149d4990f7bd1a8e184dbcbe1086196da2f010c3",
+        "cpu_topology": "9b9d7304270b17a3f71d7d75d6289810d3f517b3be100c2ddf55c6d46f86ad1c",
+        "pcie_query": "580d94be10846f47e8531a1c64e4a1ebd2c4f4c93baa4bd068c122e02df5ac07"
+      },
+      "link_source": "manifest.pcie_confirmed/sysfs"
+    },
+    {
+      "node": "saude",
+      "campaign": "pcad-saude-job832827_20261023T051208Z",
+      "cpu": "Intel(R) Xeon(R) CPU E5-2620 v4 @ 2.10GHz",
+      "gpu_reported": "NVIDIA GeForce GTX 1080 Ti",
+      "gpu_bus_id": "0000:06:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-45-amd64",
+      "observed_link": "8.0 GT/s PCIe x16",
+      "numa_reported": "1",
+      "hashes": {
+        "manifest": "d711c9b6c049a187b37940c6f6b8149d2047ca691b666deb9e0aa5cebca3b70d",
+        "transfer": "36a3dc9236d9230a153bdc91d6ed559ce9a0ff92c41a5fbe38783e0074fda1da",
+        "cpu_topology": "d1aebf647eab0bf6c306612968e3269e1528c9188f9eaa81914514e8d7c0e416",
+        "pcie_query": "1c26b7649219cdc01b842ca485556a771288a91c398f5b7282d71509611f608c"
+      },
+      "link_source": "manifest.pcie_confirmed/sysfs"
+    },
+    {
+      "node": "sirius",
+      "campaign": "pcad-sirius-job832833_20261023T053350Z",
+      "cpu": "AMD Ryzen 9 3950X 16-Core Processor",
+      "gpu_reported": "AMD Radeon Graphics",
+      "gpu_bus_id": "0000:0b:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-45-amd64",
+      "observed_link": "16.0 GT/s PCIe x16",
+      "numa_reported": "1",
+      "hashes": {
+        "manifest": "2d213c84fedc0f55ef0def3a0be98379a131eb8a75dec462a085485229c9b8a2",
+        "transfer": "23fee5f8e2afdffcfff5b399a543032d609bed1564e7a290633c99de5bf898ca",
+        "cpu_topology": "dca9da2bd465038ead9215de66c747fecc81e2436c4b94822a2b0fa7fec43495",
+        "pcie_query": "cc61e68680df06133d86647c3950372ea72f3f56f55309f1ec0cce63c4ad6de4"
+      },
+      "link_source": "manifest.pcie_confirmed/sysfs"
+    },
+    {
+      "node": "tupi4",
+      "campaign": "pcad-tupi4-job832078_20261018T063429Z",
+      "cpu": "Intel(R) Core(TM) i9-14900KF",
+      "gpu_reported": "NVIDIA GeForce RTX 4090",
+      "gpu_bus_id": "0000:01:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.12.85+deb12-amd64",
+      "observed_link": "16.0 GT/s PCIe x16",
+      "numa_reported": "1",
+      "hashes": {
+        "manifest": "51b62d83a6a8f0d7c33fe5a5743d324e2098f6e7a3da8cacb0afffc2f32af7ee",
+        "transfer": "25a777f1527b5a8ff81957d7a0bd81d26ed04108eebc3bbfd6478d0ce4b81bbc",
+        "cpu_topology": "4d2fd9531eba76b22bbd709aef7747bbcba2749d3e83ad506298239e2ccbc7c6",
+        "pcie_query": "18c14a6395a692ddfccb9bccc1a52ba3761a316ac98cb3d3648ca8014c0bcff3"
+      },
+      "link_source": "manifest.pcie_confirmed/sysfs"
+    }
+  ]
+}

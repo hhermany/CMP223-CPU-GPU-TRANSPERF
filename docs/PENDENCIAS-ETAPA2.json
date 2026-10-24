@@ -19,30 +19,30 @@
     {
       "id": "precision",
       "category": "scientific",
-      "status": "OPEN",
-      "acceptance": "Fixar unidade/estimando e dimensionamento por nó; examinar dependência e sensibilidade, sem parada por significância",
-      "evidence": "docs/PROTOCOLO-E-PLANEJAMENTO-2026-10-23.md"
+      "status": "PROSPECTIVE_CALIBRATION_REQUIRED",
+      "acceptance": "Nenhum nó J3 atende5% em todas160condições; calibração fixa10novosjobs N30/nó planejada, sem aprovação formal",
+      "evidence": "docs/REVISAO-CIENTIFICA-2026-10-24.md"
     },
     {
       "id": "new-pilots-review",
       "category": "scientific",
-      "status": "OPEN",
-      "acceptance": "Revisar distribuições/deriva/ordem e contexto dos pilotos recentes antes de inferir ou integrar ao relatório",
-      "evidence": "docs/retomada/evidence-index.json"
+      "status": "EXPLORATORY_REVIEW_COMPLETE",
+      "acceptance": "89.600medidas/20jobs; distribuições, sequência/ECDF, sensibilidade de classes e contexto examinados, sem causa universal alegada",
+      "evidence": "docs/REVISAO-CIENTIFICA-2026-10-24.md"
     },
     {
       "id": "platform-coverage",
       "category": "scientific",
-      "status": "TECHNICAL_COMPLETE_SCIENTIFIC_REVIEW_OPEN",
-      "acceptance": "Cobertura técnica11/11 com Beagle/Blaise validados N10/J1; revisar distribuições/topologia/software e dimensionar precisão antes de aprovação formal",
-      "evidence": "docs/retomada/evidence-index.json"
+      "status": "TECHNICAL_COVERAGE_REVIEW_COMPLETE",
+      "acceptance": "Inventário11/11 reconstruído; Cidia corrigido por BusID; precisão continua pendente",
+      "evidence": "docs/REVISAO-CIENTIFICA-2026-10-24.md"
     },
     {
       "id": "models",
       "category": "scientific",
-      "status": "OPEN",
-      "acceptance": "Estender análises de interações/pressupostos aos novos dados, distinguindo previsão local de causalidade",
-      "evidence": "analysis/entre-jobs.R"
+      "status": "EXPLORATORY_MODELS_REVIEW_COMPLETE",
+      "acceptance": "8.640predições conferidas independentemente; interações melhoram sobre aditivo, referência por condição expõe estrutura não capturada; pressupostos não aceitos automaticamente",
+      "evidence": "docs/REVISAO-CIENTIFICA-2026-10-24.md"
     },
     {
       "id": "formal-release",

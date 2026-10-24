@@ -200,8 +200,13 @@ def submit(root,plan_path,campaigns):
     ident=dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:8]
     folder=root/'runs'/ident; source=folder/'source'; logs=folder/'logs'
     source.mkdir(parents=True); logs.mkdir()
-    for directory in ('benchmark','scripts','pcad','analysis','reproducibility','workflow','docs','manuscript'):
-        if (root/directory).is_dir(): shutil.copytree(root/directory,source/directory,ignore=shutil.ignore_patterns('__pycache__','*.pyc','.ipynb_checkpoints',*(['inputs'] if directory=='manuscript' else [])))
+    execution_only=plan.get('snapshot_scope')=='execution-only'
+    directories=('benchmark','scripts','pcad','analysis','reproducibility','workflow','docs')+(() if execution_only else ('manuscript',))
+    for directory in directories:
+        ignored=['__pycache__','*.pyc','.ipynb_checkpoints']
+        if directory=='manuscript':ignored.append('inputs')
+        if execution_only and directory=='reproducibility':ignored.append('evidence-archives')
+        if (root/directory).is_dir(): shutil.copytree(root/directory,source/directory,ignore=shutil.ignore_patterns(*ignored))
     for directory in ('jobs','campaigns','slurm-logs'): (source/directory).mkdir(exist_ok=True)
     save(folder/'plan.json',plan)
     if formal_decision: shutil.copy2(formal_decision, folder/'formal-decision.json')
@@ -233,6 +238,8 @@ def submit(root,plan_path,campaigns):
             if mode not in ('aggregate','chunks'): raise ValueError('Modo trace desconhecido')
             script=script.replace('set -euo pipefail','set -euo pipefail\nunset CMP223_TRACE\nexport CMP223_TRACE='+mode,1)
         else: script=script.replace('set -euo pipefail','set -euo pipefail\nunset CMP223_TRACE',1)
+        clock_setting='export CMP223_CLOCK_PREFLIGHT=1' if plan.get('clock_preflight') is True else 'unset CMP223_CLOCK_PREFLIGHT'
+        script=script.replace('set -euo pipefail','set -euo pipefail\n'+clock_setting,1)
         job=folder/'collection.slurm'; job.write_text(script)
         run(['bash','-n',str(job)],logs,'syntax')
         run(['sbatch','--parsable']+(['--dependency=afterany:'+str(plan['collection_dependency'])] if plan.get('collection_dependency') else [])+[str(job)],logs,'submit-collection')

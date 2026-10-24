@@ -1,0 +1,10 @@
+{
+  "archive": "cmp223-scientific-inputs-20261024.tar.gz",
+  "sha256": "f9c3422b0e753ce69ead163bb3772b2ed32f3245405b4c80bb735e88d9ffbe8f",
+  "bytes": 2107803,
+  "jobs_in_statistical_index": 20,
+  "measurement_rows": 89600,
+  "environment_only_campaigns": 3,
+  "location_on_pcad": "runs/cmp223-scientific-inputs-20261024.tar.gz",
+  "external_not_git": true
+}
