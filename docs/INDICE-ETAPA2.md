@@ -22,3 +22,5 @@ O repositório contém fontes e evidências selecionadas. Os arquivos integrais 
 ## Revisão científica de24/10/2026
 
 Ler primeiro `REVISAO-CIENTIFICA-2026-10-24.md`:89.600medidas/20jobs analisadas, modelos e precisão conferidos independentemente, inventário11/11. Não há precisão5% em todas as condições de nenhum nó replicado. `workflow/calibracao-prospectiva-2026-10-24.json` fixa10novosjobs N30 por nó em11nós, em blocos completos, como calibração; submissão e resultados devem ser confirmados nos registros operacionais. O protocolo não aprova a campanha formal. A análise posterior automatizada não substitui interpretação científica.
+
+Emenda: usar `workflow/calibracao-prospectiva-2026-10-24-v2.json`. A primeira tentativa832990falhou por fonte de relógio ausente no scratch antes da medição; logs preservados. Não retomar automaticamente seu índice antigo. Revisão Guix832988 validou17tabelas e1.656hashes. Confirmar IDs/estado da v2 no registro operacional, sem presumir sucesso.

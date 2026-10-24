@@ -13,3 +13,9 @@ Decisão: orçamento prospectivo fixo10novosjobs N30 em cada11nós, blocos compl
 Instrumentação: novo diagnóstico do relógio antes do benchmark/aquecimento; trace e observador periódico desligados na região principal. Guix é análise externa fixada; fontes por bateria limitadas ao necessário para execução, sem duplicar PDFs/resultados anteriores. A validação local do relógio no Mac não prova comportamento dos nós Linux.
 
 Registros: logs locais em etapa2-resultados/revisao-cientifica-2026-10-24; comandos remotos em sessão SecureCRT com logging. IDs reais e retornos serão registrados após submissão; não presumir execução a partir de um plano.
+
+Achado de contexto:14snapshots pareados; clocksourcetsc igual pré/pós,13pares com limites de frequência amostrada diferentes, Beagle sem frequência legível;14com alteração em sensores identificados. Não inferir estabilidade de governorperformance ou causa de outliers.
+
+Reprodução: Guix832988 PASS em17tabelas e1.656hashes, diferença máxima1,04e-13. Locale do shell avisou ausência, mas a sessão R registrou UTF-8 e o PDF de Cidia exibiu acentos corretamente; avisos mantidos.
+
+Falha operacional:832992(Cidia) e832994(Sirius) falharam antes da medição porque fonteclock não entrou no scratch;832990interrompeu e832991recusou coorte incompleta. Beagle832996/97cancelados ainda pendentes. Corrigir transporte do fonte, testar estágio real do script gerado e publicar emenda v2, sem selecionar resultados. Preservar a tentativa e reconciliar seu índice operacional com backup, sem editar os arquivos de bateria.

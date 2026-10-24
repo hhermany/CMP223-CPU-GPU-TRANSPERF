@@ -1,0 +1,117 @@
+{
+  "status": "GUIX_SCIENTIFIC_NUMERIC_REPLAY_PASS",
+  "job": 832988,
+  "archive_sha256": "212d304a7609f0f2460276e717a180ef4940258e0cd1f38bcd90726b9d62953e",
+  "internal_hashes_verified": 1656,
+  "tables_compared": [
+    {
+      "table": "entre-jobs/analysis/paired-memory-by-job.csv",
+      "rows": 1600,
+      "reference_sha256": "2e2a9aa74adb3c5f448d6888d4011d23a6858808e0bdff0c99f2f8381266a5dc",
+      "guix_sha256": "4ec7f5fe0f1ba2a6d737e4244dd659ab490b7a34af99d377d113125035f5824f"
+    },
+    {
+      "table": "entre-jobs/analysis/whole-job-holdout.csv",
+      "rows": 36,
+      "reference_sha256": "6663ee34ccc1ee5bb7f8a32a08351ee9ec91f5f1b409dd429c11af2af5db1146",
+      "guix_sha256": "3154a355b5290388ba1e634608e2dfb92ec858b38145a06c954414fb8fff5b37"
+    },
+    {
+      "table": "entre-jobs/analysis/heldout-diagnostics.csv",
+      "rows": 36,
+      "reference_sha256": "8a673d85fc6b82577be4f3671b21c445efc0a4b5f7a0818c7c22a75817c2a3f0",
+      "guix_sha256": "4b6450a405cb0a88cd37b4043d26fc86f38b4e2a0c81b6754eddd3d06ac10f7f"
+    },
+    {
+      "table": "entre-jobs/analysis/between-job-summary.csv",
+      "rows": 1280,
+      "reference_sha256": "1d5c67edf559f2997c7e089c985cfa741b413edb482bd5372b32ee1529128862",
+      "guix_sha256": "fe3b0f34fca3b6f20016b19c8d7abd08a312586c91784011c0bcc7d86c28a03b"
+    },
+    {
+      "table": "entre-jobs/analysis/job-condition-summary.csv",
+      "rows": 3200,
+      "reference_sha256": "4bce74e1174f9a5c80f4c106b22491a137d64c908ece168437d0491d27850f5e",
+      "guix_sha256": "22c3acf1e5dc5a2800966d98f340333ec1f2e8ec4a060e840169b40077e95465"
+    },
+    {
+      "table": "entre-jobs/analysis/temporal-diagnostics.csv",
+      "rows": 3200,
+      "reference_sha256": "1c78b4e3321ef3ac088231c14d903b260e1faefd656ec1b7923c8cd1d710efce",
+      "guix_sha256": "f8d1127ddcdc297287c94e8d40b9a223efcfb1e0830b3c00c1eb47d9866ef4d4"
+    },
+    {
+      "table": "diagnosticos/heldout-predictions.csv",
+      "rows": 8640,
+      "reference_sha256": "1cbcc9615ed00a1c373c229457e6052f08288ada157338c90171b9a6524d2d16",
+      "guix_sha256": "0547d4bdcba4e1b25c1a11ba9c96e768fe425efa2f9bc797a349cd1f1b15682f"
+    },
+    {
+      "table": "diagnosticos/selected-anomaly-cases.csv",
+      "rows": 24,
+      "reference_sha256": "a2a395f2629a5369419130b55c2b3f5f0474d9298d2c1bb3e45fbeb61f856d2f",
+      "guix_sha256": "d8cec64a75abd789b99cf0a6feb25a8c72a337540970fc18f81d8dbbb1eab8f8"
+    },
+    {
+      "table": "diagnosticos/between-job-temporal-diagnostics.csv",
+      "rows": 1280,
+      "reference_sha256": "634d3cce2fb1ed24235ce1749be892d30e1e789eed05f0e38695fe36d8991a51",
+      "guix_sha256": "28a5cb1c66638af046759e6c18761baf0bf29441f756c4a9df95fa6f0baf5337"
+    },
+    {
+      "table": "diagnosticos/precision-current.csv",
+      "rows": 8,
+      "reference_sha256": "c0c59a81c977e261dae9c219e1edb6393cb685b467eed9f961f04bf09695d1de",
+      "guix_sha256": "4054f8270d640a3d171ecc5c9a4a492e71051324d0dd5ad3faf6906f9764a605"
+    },
+    {
+      "table": "diagnosticos/serial-summary.csv",
+      "rows": 8,
+      "reference_sha256": "6e282211b22741130bc5e90eaf4ee199bf76bf99260ba9776acb805c39bf4a88",
+      "guix_sha256": "710144a724cba09237a03a00349bca9b00e17b5defe3e8aac0bce01c8c33cb80"
+    },
+    {
+      "table": "diagnosticos/histogram-sensitivity.csv",
+      "rows": 48,
+      "reference_sha256": "911a3d7949a3b5b4a4c8f73d2a697b55f75cf2c131a3b3caabd885d1119fc1e1",
+      "guix_sha256": "911a3d7949a3b5b4a4c8f73d2a697b55f75cf2c131a3b3caabd885d1119fc1e1"
+    },
+    {
+      "table": "diagnosticos/model-diagnostic-summary.csv",
+      "rows": 54,
+      "reference_sha256": "a3805c5732d326a8bd8444f30246bb9addea53551b1ae4ba89265defdecf90da",
+      "guix_sha256": "5c56856ad30a1f1119e163028493b34bd6828ec9f0ac2cc2c5d4bb7562628b64"
+    },
+    {
+      "table": "diagnosticos/serial-diagnostics.csv",
+      "rows": 3200,
+      "reference_sha256": "3c1720f045f76fc872bef5d247b7d2b7c7693ac4b186f97c2356b03eefffbf0e",
+      "guix_sha256": "645675bebe4205c3ff1d4e6967e196c2bdd457f60f8764d32b7c7b14e1fcad25"
+    },
+    {
+      "table": "planejamento/planning-latency.csv",
+      "rows": 960,
+      "reference_sha256": "a9550f82e16f535def8314afa2349cc44fb3adfaee3b975a67ae902ec14167ca",
+      "guix_sha256": "4ec660cfad415c962563c96e45664c77aafc75b60d7a3efcfa52f5d654993267"
+    },
+    {
+      "table": "planejamento/planning-summary.csv",
+      "rows": 6,
+      "reference_sha256": "6b5c768b096723ae260c8a40b29c8de76775c58ae4b4c173a125c04e6c1ad095",
+      "guix_sha256": "6b5c768b096723ae260c8a40b29c8de76775c58ae4b4c173a125c04e6c1ad095"
+    },
+    {
+      "table": "replicated-job-condition-summary.csv",
+      "rows": 2880,
+      "reference_sha256": "19081e737cc9a7c30e8f5e495eec2f19b396a468a2c46e2488e0714c3bc616aa",
+      "guix_sha256": "84d985d77b8148e24e3261036c7c4c92e4fac7ad2c5b71b32a8b0e0cc76df483"
+    }
+  ],
+  "table_count": 17,
+  "numeric_cells_with_roundoff": 14327,
+  "maximum_absolute_roundoff": 1.0302869668521453e-13,
+  "relative_tolerance": 1e-09,
+  "absolute_tolerance": 1e-10,
+  "observed_platforms": 11,
+  "scope": "Numerical equivalence across R4.6.1/macOS and pinned Guix R4.5.2/Linux; not scientific approval. PDF bytes may differ."
+}

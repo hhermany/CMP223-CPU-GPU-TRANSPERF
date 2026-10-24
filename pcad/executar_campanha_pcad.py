@@ -155,6 +155,10 @@ trap preserve_battery EXIT
 cp "$PROJECT_ROOT/{args.benchmark_source}" "$WORK_PROJECT/gpu_transfer_benchmark.cu"
 cp "$PROJECT_ROOT/{args.benchmark_source_rocm}" "$WORK_PROJECT/gpu_transfer_benchmark_hip.cpp"
 cp "$PROJECT_ROOT/{args.collector}" "$WORK_PROJECT/coletar_campanha.py"
+if [ "${{CMP223_CLOCK_PREFLIGHT:-0}}" = "1" ]; then
+  mkdir -p "$WORK_PROJECT/benchmark"
+  cp "$PROJECT_ROOT/benchmark/clock_resolution.cpp" "$WORK_PROJECT/benchmark/clock_resolution.cpp"
+fi
 
 # Proveniencia Guix
 cp "$PROJECT_ROOT/reproducibility/guix-manifest.scm" "$WORK_PROJECT/guix-manifest.scm"

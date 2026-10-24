@@ -1,0 +1,56 @@
+{
+  "recorded_utc": "2026-10-24T16:17:54.305628+00:00",
+  "previous_index_sha256": "08a0a649e698314926eac317a48955ac5dd396af5b3555547b54f3454f65c4c0",
+  "reason": "Missing staged clock source before measurement; original battery archives preserved; pending Beagle canceled",
+  "records": [
+    {
+      "node": "cidia",
+      "block": 1,
+      "state": "FAILED",
+      "run": "runs/20261024T160453Z-ad14aab1",
+      "collection_job": "832992",
+      "analysis_job": "832993",
+      "verified_collection_accounting": "FAILED|26:0",
+      "result": {
+        "status": "FAILED",
+        "analysis_job": "832993",
+        "collection_job": "832992",
+        "campaigns": [
+          "source/campaigns/pcad-cidia-job832992_20261024T160510Z"
+        ],
+        "error": "validate-0: exit 1; ver logs",
+        "completed_utc": "2026-10-24T16:05:13.389838+00:00"
+      },
+      "archive_sha256": "6190d93aa23e413c3fa071dc1acdaef8e1d60d88f191ed55a2a5b80d48313c0b"
+    },
+    {
+      "node": "sirius",
+      "block": 1,
+      "state": "FAILED",
+      "run": "runs/20261024T160503Z-2b54e4f4",
+      "collection_job": "832994",
+      "analysis_job": "832995",
+      "verified_collection_accounting": "FAILED|26:0",
+      "result": {
+        "status": "FAILED",
+        "analysis_job": "832995",
+        "collection_job": "832994",
+        "campaigns": [
+          "source/campaigns/pcad-sirius-job832994_20261024T160512Z"
+        ],
+        "error": "validate-0: exit 1; ver logs",
+        "completed_utc": "2026-10-24T16:05:14.905503+00:00"
+      },
+      "archive_sha256": "987c5fa22fd8a7e3613a63415e8174259ead0370975a0c74216231891ff23247"
+    },
+    {
+      "node": "beagle",
+      "block": 1,
+      "state": "CANCELLED_BEFORE_COLLECTION",
+      "run": "runs/20261024T160505Z-ca560e00",
+      "collection_job": "832996",
+      "analysis_job": "832997",
+      "verified_collection_accounting": "CANCELLED by 2293|0:0"
+    }
+  ]
+}

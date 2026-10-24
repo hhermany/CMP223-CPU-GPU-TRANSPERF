@@ -1,0 +1,21 @@
+node,run,snapshots,clock_before,clock_after,allowed_numa,governors,frequency_snapshot_changed,native_binary_metadata
+poti2,runs/20261011T051807Z-f17f727f,not archived,unavailable,unavailable,unavailable,unavailable,unavailable,False
+lunaris,runs/20261011T051807Z-04b0d982,not archived,unavailable,unavailable,unavailable,unavailable,unavailable,False
+poti2,runs/20261011T052139Z-3e5989b0,not archived,unavailable,unavailable,unavailable,unavailable,unavailable,False
+lunaris,runs/20261011T052139Z-709b1c86,not archived,unavailable,unavailable,unavailable,unavailable,unavailable,False
+poti2,runs/20261011T052512Z-a357c8d3,not archived,unavailable,unavailable,unavailable,unavailable,unavailable,False
+lunaris,runs/20261011T052512Z-6179b973,not archived,unavailable,unavailable,unavailable,unavailable,unavailable,False
+cidia,runs/20261023T041430Z-c0b97bf2,present,tsc,tsc,0-1,performance,True,True
+cidia,runs/20261023T042728Z-dccba608,present,tsc,tsc,0-1,performance,True,True
+cidia,runs/20261023T043957Z-847c5a72,present,tsc,tsc,0-1,performance,True,True
+saude,runs/20261023T045250Z-423a0827,present,tsc,tsc,0,performance,True,True
+saude,runs/20261023T050212Z-68a3a7ec,present,tsc,tsc,0,performance,True,True
+saude,runs/20261023T051158Z-3d3582f1,present,tsc,tsc,0,performance,True,True
+sirius,runs/20261023T052200Z-6aece417,present,tsc,tsc,0,performance,True,True
+sirius,runs/20261023T052755Z-44d4eb9f,present,tsc,tsc,0,performance,True,True
+sirius,runs/20261023T053342Z-3f40fec5,present,tsc,tsc,0,performance,True,True
+hype5,runs/20261023T053943Z-bb5140b5,present,tsc,tsc,0-1,performance,True,True
+hype5,runs/20261023T055136Z-57fcaa13,present,tsc,tsc,0-1,performance,True,True
+hype5,runs/20261023T060346Z-af1fe8b6,present,tsc,tsc,0-1,performance,True,True
+beagle,runs/20261023T040825Z-c6e61ab8,present,tsc,tsc,0-1,,unavailable,True
+blaise,runs/20261023T040829Z-11f76256,present,tsc,tsc,0-1,performance,True,True

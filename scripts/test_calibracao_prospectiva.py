@@ -1,10 +1,27 @@
 """Valida retomada/contagem do controlador sem submeter jobs reais."""
-import contextlib, io, json, os, tempfile, unittest
+import contextlib, io, json, os, tempfile, unittest, importlib.util, shutil, subprocess
 from pathlib import Path
 from unittest.mock import patch
 import submeter_calibracao_prospectiva as controller
 
 class CalibrationTests(unittest.TestCase):
+    def test_clock_source_staged_by_generated_slurm(self):
+        project=Path(__file__).resolve().parents[1]
+        spec=importlib.util.spec_from_file_location('pcad_submit',project/'pcad/executar_campanha_pcad.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t)/'project';root.mkdir();scratch=Path(t)/'scratch';scratch.mkdir()
+            for name in ['benchmark/gpu_transfer_benchmark.cu','benchmark/gpu_transfer_benchmark_hip.cpp','benchmark/clock_resolution.cpp','scripts/coletar_campanha.py','scripts/gpu_transfer_preflight_nvidia.sh','scripts/gpu_transfer_preflight_rocm.sh','reproducibility/guix-manifest.scm','reproducibility/guix-channels-pcad-2026-09-05.scm']:
+                dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                if name=='benchmark/clock_resolution.cpp':shutil.copy2(project/name,dest)
+                else:
+                    dest.write_text('#!/bin/sh\n# Fixture: upstream files are not executed in this staging test.\nexit 0\n');dest.chmod(0o755)
+            argv=['pcad','--project-root',str(root),'submit','--dry-run','--label','stage-test','--partition','test','--repetitions','1','--warmup','0','--seed','1','--sizes','1024']
+            with patch('sys.argv',argv),patch.object(module.subprocess,'check_output',return_value='test-git\n'),contextlib.redirect_stdout(io.StringIO()):module.main()
+            text=(root/'jobs/pcad_transfer_stage-test.slurm').read_text()
+            start=text.index('if [ "${CMP223_CLOCK_PREFLIGHT:-0}" = "1" ]');end=text.index('\nfi',start)+3
+            subprocess.run(['bash','-c',text[start:end]],env=dict(os.environ,PROJECT_ROOT=str(root),WORK_PROJECT=str(scratch),CMP223_CLOCK_PREFLIGHT='1'),check=True)
+            self.assertEqual((scratch/'benchmark/clock_resolution.cpp').read_bytes(),(project/'benchmark/clock_resolution.cpp').read_bytes())
     def test_multigpu_link_fallback_uses_measured_bus_not_first_gpu(self):
         from analisar_contexto_pcie import observed_link, payload_capacity
         with tempfile.TemporaryDirectory() as t:
