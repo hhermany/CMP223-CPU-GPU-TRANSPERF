@@ -1,0 +1,71 @@
+{
+  "utc": "2026-10-24T16:37:37.115517+00:00",
+  "resume": {
+    "utc": "2026-10-24T16:36:26.060806+00:00",
+    "controller_job": "833011",
+    "command": "python3 -u /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/scripts/retomar_calibracao_com_scontrol.py --controller /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/scientific-source-20261024-v2/scripts/submeter_calibracao_prospectiva.py --protocol /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/workflow/calibracao-prospectiva-2026-10-24-v2.json",
+    "source_head": "92416c31fd486ddd93d6ae5939562c6365639f32",
+    "cohort_index": "runs/calibration-calibracao-20261024-v2.json",
+    "formal_approved": false,
+    "analysis_job": "833015",
+    "analysis_command": "python3 -u /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/scientific-source-20261024-v2/scripts/revisar_coorte_em_guix.py --cohort-index /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/calibration-calibracao-20261024-v2.json --out /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/calibration-scientific-review-20261024-v2-resumed --descriptor /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-analysis-descriptor-832024/environment.json --descriptor-sha256 95737f7ce1e3bc952f9b037db1bc0a4c8228e1981e63cf93a29361b6dce3928f"
+  },
+  "records": [
+    {
+      "node": "cidia",
+      "block": 1,
+      "state": "SUBMITTED",
+      "run": "runs/20261024T162528Z-ccc41441",
+      "collection_job": "833002",
+      "analysis_job": "833003"
+    },
+    {
+      "node": "sirius",
+      "block": 1,
+      "state": "COMPLETE",
+      "run": "runs/20261024T162530Z-56cd6c4e",
+      "collection_job": "833004",
+      "analysis_job": "833005",
+      "result": {
+        "status": "ANALYSIS_COMPLETE_REVIEW_PENDING",
+        "analysis_job": "833005",
+        "collection_job": "833004",
+        "campaigns": [
+          "source/campaigns/pcad-sirius-job833004_20261024T162537Z"
+        ],
+        "completed_utc": "2026-10-24T16:31:14.498319+00:00"
+      }
+    },
+    {
+      "node": "beagle",
+      "block": 1,
+      "state": "SUBMITTED",
+      "run": "runs/20261024T162532Z-78fd2256",
+      "collection_job": "833006",
+      "analysis_job": "833007"
+    },
+    {
+      "node": "lunaris",
+      "block": 1,
+      "state": "SUBMITTED",
+      "run": "runs/20261024T163628Z-0a733971",
+      "collection_job": "833013",
+      "analysis_job": "833014"
+    }
+  ],
+  "completed_checks": [
+    {
+      "node": "sirius",
+      "rows": 4800,
+      "repetitions": 30,
+      "clock_preflight": {
+        "scope": "empty timer pairs before benchmark; not correction/subtraction or proof of timing error",
+        "source_sha256": "963e035f55957346cc258be4d2e057dd2bf7588a2f198153f370caca0be2dfa2",
+        "returncode": 0
+      },
+      "archive_sha256": "13bad45e874bf6ff6016582caa8ab378bb66780907627c343160ad8eb8770cb6",
+      "run": "runs/20261024T162530Z-56cd6c4e"
+    }
+  ],
+  "queue": "             JOBID    PARTITION                   NAME      STATE         TIME          NODELIST(REASON)\n            833006       beagle cmp223-flow-20261024T1    PENDING         0:00               (Resources)\n            833013      lunaris cmp223-flow-20261024T1    RUNNING         1:00                   lunaris\n            833007       shared                   wrap    PENDING         0:00              (Dependency)\n            833015       shared      cmp223-cal-review    PENDING         0:00              (Dependency)\n            833014       shared                   wrap    PENDING         0:00              (Dependency)\n            833003       shared                   wrap    RUNNING         1:48                    draco2\n            833011       shared      cmp223-cal-resume    RUNNING         1:11                    draco4\n"
+}
