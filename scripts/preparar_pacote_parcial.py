@@ -20,15 +20,16 @@ for entry in tracked:
 shutil.copytree(a.analysis,out/'pilot-analysis',ignore=shutil.ignore_patterns('__pycache__','*.pyc','package-checksums.sha256'))
 (out/'README.md').write_text('''# CMP223 — preparação da Etapa 2
 
-Versão revisável e incompleta, não entrega final. O relatório incorpora a revisão científica de 20 jobs, 89.600 medições em oito nós e inventário de 11/11 famílias; seis coletas mais recentes concluídas ainda aguardam revisão e não entram nessa base. A apresentação em presentation/etapa2/ permanece desatualizada, com gráficos de dois nós. Arquivos do repositório são copiados apenas se rastreados pelo Git; artefatos operacionais entram somente pelo caminho explícito --analysis. Não libera campanha formal, não envia nada ao Moodle e exige revisão humana.
+Versão revisável e incompleta, não entrega final. O relatório incorpora a revisão científica de 20 jobs, 89.600 medições em oito nós e inventário de 11/11 famílias. Em 24/10, os pares de coleta/análise Cidia (833002/833003), Sirius (833004/833005) e Lunaris (833013/833014) terminaram com código 0, mas ainda aguardam revisão e ficam fora da base revisada; Beagle, Blaise e Poti2 aguardam recursos. A apresentação em presentation/etapa2/ permanece desatualizada, com gráficos de dois nós. Arquivos do repositório são copiados apenas se rastreados pelo Git; artefatos operacionais entram somente pelo caminho explícito --analysis. Não libera campanha formal, não envia nada ao Moodle e exige revisão humana.
 
 ## Ler
 
 - manuscript/etapa2-parcial.md: texto metodológico e discussão preliminar.
-- pilot-analysis/analysis/RESULTADOS-GERADOS.md: tabelas geradas dos seis jobs.
-- pilot-analysis/analysis/*between-jobs.png: figuras dos pilotos (K=1; todos os K nos CSVs/modelos).
+- pilot-analysis/analysis/RESULTADOS-GERADOS.md: tabelas do recorte exploratório suplementar de seis jobs fornecido em --analysis; não é a base revisada de 20 jobs.
+- pilot-analysis/analysis/*between-jobs.png: figuras desse mesmo recorte (K=1; todos os K nos CSVs/modelos).
 - docs/CONTROLES-E-LIMITES-PCAD.md e FECHAMENTO-PREFORMAL-2026-10-17.md: controles/pendências.
 - docs/REVISAO-CIENTIFICA-2026-10-24.md: revisão independente, cobertura e precisão da base de 20 jobs.
+- docs/scientific-validation-20261024/calibration-state-20261024T192940Z.json: fotografia da fila e retornos consultados em 24/10.
 - pilot-analysis/provenance.json e campaign-index.csv: jobs/campanhas/arquivos de origem.
 
 ## Reconstruir somente a análise incluída
@@ -37,7 +38,7 @@ Requisitos externos: Python3 e Rscript com R base. Nenhuma GPU, acesso PCAD, pac
 
     python3 scripts/reproduzir_analise_parcial.py --rscript /caminho/para/Rscript
 
-O comando verifica todos os arquivos listados por hash, valida as campanhas incluídas, reexecuta o R, gera tabelas/figuras/logs/pacote timestampado e compara as seis tabelas numéricas com a referência. Também reconstrói a descrição dos ambientes incluídos a partir das campanhas incluídas e compara a proveniência. Quando incluída, a sensibilidade dos histogramas/resumos é reexecutada e suas quatro tabelas são comparadas. O planejamento incluído é reconstruído e comparado em duas tabelas. Com --render-report e RMarkdown/knitr/pandoc disponíveis, também gera relatorio-parcial.html, cuja revisão visual é separada do teste numérico. Não altera entradas nem sobrescreve saídas antigas. Comparação numérica: tolerâncias relativa1e-10/absoluta1e-12; sem promessa de figuras byte-idênticas entre versões. A referência numérica inicial foi local no Mac; validações no Guix estão identificadas por versão e job nas provas incluídas. Isso não promete reprodução física das coletas.
+O comando verifica todos os arquivos listados por hash, valida as campanhas incluídas, reexecuta o R, gera tabelas/figuras/logs/pacote timestampado e compara as seis tabelas numéricas com a referência. Também reconstrói a descrição dos ambientes incluídos a partir das campanhas incluídas e compara a proveniência. Quando incluída, a sensibilidade dos histogramas/resumos é reexecutada e suas quatro tabelas são comparadas. O planejamento incluído é reconstruído e comparado em duas tabelas. Com --render-report e RMarkdown/knitr/pandoc disponíveis, também gera relatorio-parcial.html, cuja revisão visual é separada do teste numérico. Não altera entradas nem sobrescreve saídas antigas. Comparação numérica: tolerâncias relativa 1e-10 e absoluta 1e-12; sem promessa de figuras byte-idênticas entre versões. A referência numérica inicial foi local no Mac; validações no Guix estão identificadas por versão e job nas provas incluídas. Isso não promete reprodução física das coletas.
 
 ## Validação desta análise no Guix
 
@@ -47,7 +48,7 @@ Roteiro em docs/VALIDACAO-PARCIAL-GUIX-PREPARADA.md e scripts/validar_parcial_em
 
 Exigem conta/partição autorizada, alocação Slurm exclusiva confirmada, GPU/runtime/compilador compatíveis e controles aprovados. Seguir docs/REPRODUCAO-FLUXO-GUIX.md e planos workflow/. Não usar este roteiro local para rodar benchmark no frontend. Campanha formal exige decisão científica aprovada, por hash e compatível com o nó/N/J/warmup.
 
-A rota principal R/Tidyverse/ggplot2/RMarkdown requer ambiente descrito e não é instalada implicitamente. Runtime Guix de análise é distribuído separadamente, uma cópia para todas as baterias: archiveSHA25680c1f349a932599d2fc5ece190ffece6e3935a2b6201b048ab027cb174027c46. Kernel, drivers e hardware não são encapsulados. Esta preparação não contém esse arquivo de aproximadamente479MiB, nem todos os pacotes históricos do projeto. Não chamá-la de arquivo integral da campanha.
+A rota principal R/Tidyverse/ggplot2/RMarkdown requer ambiente descrito e não é instalada implicitamente. Runtime Guix de análise é distribuído separadamente, uma cópia para todas as baterias (SHA-256 `80c1f349a932599d2fc5ece190ffece6e3935a2b6201b048ab027cb174027c46`). Kernel, drivers e hardware não são encapsulados. Esta preparação não contém esse arquivo de aproximadamente 479 MiB, nem todos os pacotes históricos do projeto. Não chamá-la de arquivo integral da campanha.
 
 ## Proveniência e limites
 
