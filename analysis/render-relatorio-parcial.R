@@ -1,0 +1,5 @@
+a<-commandArgs(TRUE);stopifnot(length(a)==3)
+bundle<-normalizePath(a[1],mustWork=TRUE);rebuilt<-normalizePath(a[2],mustWork=TRUE)
+stopifnot(requireNamespace('rmarkdown',quietly=TRUE),requireNamespace('knitr',quietly=TRUE))
+rmarkdown::render(file.path(bundle,'analysis/relatorio-parcial.Rmd'),output_file=file.path(normalizePath(dirname(a[3]),mustWork=TRUE),basename(a[3])),params=list(bundle=bundle,reconstructed=rebuilt),envir=new.env(),quiet=FALSE)
+stopifnot(file.exists(a[3]),file.info(a[3])$size>10000)

@@ -1,0 +1,62 @@
+[
+  {
+    "node": "poti2",
+    "manifest_binary_sha256": null,
+    "matching_archived_binaries": [],
+    "status": "NOT_INDEPENDENTLY_MATCHED"
+  },
+  {
+    "node": "lunaris",
+    "manifest_binary_sha256": null,
+    "matching_archived_binaries": [],
+    "status": "NOT_INDEPENDENTLY_MATCHED"
+  },
+  {
+    "node": "draco3",
+    "manifest_binary_sha256": "846932e24437bf698083fa8d4444d60bf8b1a39ae2b3de3f8072c7165417bdae",
+    "matching_archived_binaries": [
+      "etapa2-resultados/validacao-2026-10-17/20261017T212216Z-9b508cac/source/campaigns/battery-832013-20261017T212219Z/gpu_transfer_benchmark"
+    ],
+    "status": "MATCH"
+  },
+  {
+    "node": "cidia",
+    "manifest_binary_sha256": null,
+    "matching_archived_binaries": [],
+    "status": "NOT_INDEPENDENTLY_MATCHED"
+  },
+  {
+    "node": "hype5",
+    "manifest_binary_sha256": null,
+    "matching_archived_binaries": [],
+    "status": "NOT_INDEPENDENTLY_MATCHED"
+  },
+  {
+    "node": "saude",
+    "manifest_binary_sha256": null,
+    "matching_archived_binaries": [],
+    "status": "NOT_INDEPENDENTLY_MATCHED"
+  },
+  {
+    "node": "sirius",
+    "manifest_binary_sha256": null,
+    "matching_archived_binaries": [],
+    "status": "NOT_INDEPENDENTLY_MATCHED"
+  },
+  {
+    "node": "grace2",
+    "manifest_binary_sha256": "9c962ab47bbb918e9a562aea8f75517c0a1826937939c48bf2d12b652ef2bc80",
+    "matching_archived_binaries": [
+      "etapa2-resultados/grace-2026-10-18/20261018T023813Z-f75960a5/source/campaigns/battery-832072-20261018T031934Z/gpu_transfer_benchmark"
+    ],
+    "status": "MATCH"
+  },
+  {
+    "node": "tupi4",
+    "manifest_binary_sha256": "290864a7a59b827e557bf6ed3f942865d8d001a67ed4161b0f984be25ea55a01",
+    "matching_archived_binaries": [
+      "etapa2-resultados/retomada-2026-10-23/20261018T032322Z-e44a7f38/source/campaigns/battery-832078-20261018T063420Z/gpu_transfer_benchmark"
+    ],
+    "status": "MATCH"
+  }
+]

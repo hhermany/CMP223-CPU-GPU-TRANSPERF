@@ -1,0 +1,37 @@
+{
+  "analysis_sha256": "b040d00e1b2a59b09d45c2146826083e2ffe24fdc16b5f5efb75fddbb4cde7c7",
+  "inputs": [
+    {
+      "node": "poti2",
+      "run": "runs/20261011T051807Z-f17f727f",
+      "csv_sha256": "078aecb6362da10badcf192a8df6905249553f6dc9ef84c3b88e8e365b5964a3"
+    },
+    {
+      "node": "lunaris",
+      "run": "runs/20261011T051807Z-04b0d982",
+      "csv_sha256": "6702d4c4ae691aed59f78322a5b57719319a0e935f6cd04cfcad163059bc3ce0"
+    },
+    {
+      "node": "poti2",
+      "run": "runs/20261011T052139Z-3e5989b0",
+      "csv_sha256": "fc3a524e4f408cd2521cdc43a6e1067e9bcc95c89ba40bc93c718f5b8b04b72a"
+    },
+    {
+      "node": "lunaris",
+      "run": "runs/20261011T052139Z-709b1c86",
+      "csv_sha256": "06a7e31fb836ef07ef1697cec69ab4572ee02b8b9d1aeaf798c9cdf609654b78"
+    },
+    {
+      "node": "poti2",
+      "run": "runs/20261011T052512Z-a357c8d3",
+      "csv_sha256": "81052529d2198107ab7b3536149d4990f7bd1a8e184dbcbe1086196da2f010c3"
+    },
+    {
+      "node": "lunaris",
+      "run": "runs/20261011T052512Z-6179b973",
+      "csv_sha256": "6990e033ccd2fe650def732c9b7ae60b243488314e34a7cef8706a48fafd3d89"
+    }
+  ],
+  "independent_verification": "PASS, mean/median direction and maximum rate discrepancy recomputed from raw CSV",
+  "local_runtime": "See R-session.txt; no Guix execution claimed"
+}

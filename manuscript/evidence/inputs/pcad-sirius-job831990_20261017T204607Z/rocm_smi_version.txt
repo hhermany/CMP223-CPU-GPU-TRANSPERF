@@ -1,0 +1,2 @@
+ROCM-SMI version: 4.0.0+1a5c7ec
+ROCM-SMI-LIB version: 7.8.0

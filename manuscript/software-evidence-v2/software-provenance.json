@@ -1,0 +1,296 @@
+{
+  "scope": "observed versions; not environment encapsulation",
+  "records": [
+    {
+      "node": "poti2",
+      "campaign": "0-pcad-poti2-job830181_20261011T051812Z",
+      "compiler_observed": "nvcc 13.2",
+      "benchmark_bus_id": "0000:01:00.0",
+      "nvidia_driver_observed": "590.44.01",
+      "binary_sha256_recorded": null,
+      "ldd_recorded": false,
+      "source_files": {
+        "gpu_identity.txt": {
+          "sha256": "1f42592e7f1ff0c138c3068a1433bc6077d97a04193f4f95280eff00bc225cf4",
+          "text": "NVIDIA GeForce RTX 4070, GPU-1b23348b-c16e-0f07-5db9-25367faaec97, 00000000:01:00.0, 590.44.01, P0, Enabled, 56, 2760 MHz, 40.82 W, 200.00 W\n"
+        },
+        "nvcc_version.txt": {
+          "sha256": "253e71ac127eda861ab854400b5d1a121c923c0250fc211e9ba98774ef6b8bbd",
+          "text": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Thu_Mar_19_11:12:51_PM_PDT_2026\nCuda compilation tools, release 13.2, V13.2.78\nBuild cuda_13.2.r13.2/compiler.37668154_0\n"
+        },
+        "hipcc_version.txt": {
+          "sha256": "7cf1c8ead61cf77e9af2693020cc244fd72e0ff24e2664866ed25b14f4cfe444",
+          "text": "command_unavailable=hipcc\n"
+        },
+        "nvidia_smi_version.txt": {
+          "sha256": "1a0a3d4cc1d939376352013fbf6e128f7270576e1d2a0ed4b358cc1c48962ed4",
+          "text": "NVIDIA-SMI version  : 590.44.01\nNVML version        : 590.44\nDRIVER version      : 590.44.01\nCUDA Version        : 13.1\n"
+        },
+        "rocm_smi_version.txt": {
+          "sha256": "2fa1ae8ce09bb8c0ae5286007b31baa6dbeab157aa45b6428431cf83ab26e407",
+          "text": "command_unavailable=rocm-smi\n"
+        }
+      }
+    },
+    {
+      "node": "lunaris",
+      "campaign": "0-pcad-lunaris-job830183_20261011T051814Z",
+      "compiler_observed": "HIP 7.2.53211-c2d9476115",
+      "benchmark_bus_id": "0000:43:00.0",
+      "nvidia_driver_observed": "n\u00e3o extra\u00eddo; ver logs brutos",
+      "binary_sha256_recorded": null,
+      "ldd_recorded": false,
+      "source_files": {
+        "gpu_identity.txt": {
+          "sha256": "cc61e68680df06133d86647c3950372ea72f3f56f55309f1ec0cce63c4ad6de4",
+          "text": "command_unavailable=nvidia-smi\n"
+        },
+        "nvcc_version.txt": {
+          "sha256": "2cde84141454bc65e9f19fe4ff134780864e539cb92d857a8647be16ff4d1cff",
+          "text": "command_unavailable=nvcc\n"
+        },
+        "hipcc_version.txt": {
+          "sha256": "1c2b240bb1f6ff35354a41c27f11be1f2cc25cf94935059e22612b63f893c6f2",
+          "text": "HIP version: 7.2.53211-c2d9476115\nAMD clang version 22.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.2.3 26084 f58b06dce1f9c15707c5f808fd002e18c2accf7e)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.2.3/lib/llvm/bin\nConfiguration file: /opt/rocm-7.2.3/lib/llvm/bin/clang++.cfg\n"
+        },
+        "nvidia_smi_version.txt": {
+          "sha256": "cc61e68680df06133d86647c3950372ea72f3f56f55309f1ec0cce63c4ad6de4",
+          "text": "command_unavailable=nvidia-smi\n"
+        },
+        "rocm_smi_version.txt": {
+          "sha256": "467441bf4b663818cb6e68d5d7b616e7e8ccbdd6a9edec541243296f51a42493",
+          "text": "ROCM-SMI version: 4.0.0+c2d9476115\nROCM-SMI-LIB version: 7.8.0\n"
+        }
+      }
+    },
+    {
+      "node": "draco3",
+      "campaign": "pcad-draco3-job832013_20261017T212230Z",
+      "compiler_observed": "nvcc 11.8",
+      "benchmark_bus_id": "0000:42:00.0",
+      "nvidia_driver_observed": "450.248.02",
+      "binary_sha256_recorded": "846932e24437bf698083fa8d4444d60bf8b1a39ae2b3de3f8072c7165417bdae",
+      "ldd_recorded": true,
+      "source_files": {
+        "gpu_identity.txt": {
+          "sha256": "01eb7af9749cc37e829b6400a4bd9ab7edd9b2ac7123b030d8ecf2d3c60a9868",
+          "text": "Tesla K20m, GPU-9295edfd-ed91-f7f9-701c-12697754a3d5, 00000000:42:00.0, 450.248.02, P0, Enabled, 38, 705 MHz, 47.01 W, 225.00 W\n"
+        },
+        "nvcc_version.txt": {
+          "sha256": "d311dbfe8f6f9daf71b78669dc82ce000742712243f10463e40ff1490df08420",
+          "text": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2022 NVIDIA Corporation\nBuilt on Wed_Sep_21_10:33:58_PDT_2022\nCuda compilation tools, release 11.8, V11.8.89\nBuild cuda_11.8.r11.8/compiler.31833905_0\n"
+        },
+        "hipcc_version.txt": {
+          "sha256": "7cf1c8ead61cf77e9af2693020cc244fd72e0ff24e2664866ed25b14f4cfe444",
+          "text": "command_unavailable=hipcc\n"
+        },
+        "nvidia_smi_version.txt": {
+          "sha256": "04812ff410d4a0a387fd8bd8de6c6b6ceba5746bcb31770dbf60237c84fdae51",
+          "text": "Invalid combination of input arguments. Please run 'nvidia-smi -h' for help.\n\n"
+        },
+        "rocm_smi_version.txt": {
+          "sha256": "2fa1ae8ce09bb8c0ae5286007b31baa6dbeab157aa45b6428431cf83ab26e407",
+          "text": "command_unavailable=rocm-smi\n"
+        },
+        "native-linked-libraries.txt": {
+          "sha256": "17f3aa0c0f95d053c237d25ee91c536dddf8d89d578a4033c546eacae3ba8f27",
+          "text": "\tlinux-vdso.so.1 (0x00007fff8bd41000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007ff0a0400000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007ff0a07ef000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007ff0a021e000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007ff0a08d6000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007ff0a070f000)\n"
+        }
+      }
+    },
+    {
+      "node": "cidia",
+      "campaign": "pcad-cidia-job831980_20261017T203558Z",
+      "compiler_observed": "nvcc 12.9",
+      "benchmark_bus_id": "0000:AF:00.0",
+      "nvidia_driver_observed": "545.23.08",
+      "binary_sha256_recorded": null,
+      "ldd_recorded": false,
+      "source_files": {
+        "gpu_identity.txt": {
+          "sha256": "24731691e0b96fbe45b44123a7e73707857316af1af061c36e15a7b84a29dd30",
+          "text": "NVIDIA GeForce RTX 2080 Ti, GPU-6e0d47b4-7248-ea3f-b0e3-df26b2ffd1de, 00000000:AF:00.0, 545.23.08, P0, Enabled, 69, 1860 MHz, 111.67 W, 250.00 W\nNVIDIA GeForce RTX 2080 Ti, GPU-78c784db-61ba-52aa-0ada-bd8a235430ca, 00000000:D8:00.0, 545.23.08, P8, Enabled, 46, 300 MHz, 20.68 W, 250.00 W\n"
+        },
+        "nvcc_version.txt": {
+          "sha256": "77d7ef23109cd2437a8b9cf5efbc4e89996b816276077edb86143ee04f6d5269",
+          "text": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:21:03_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0\n"
+        },
+        "hipcc_version.txt": {
+          "sha256": "7cf1c8ead61cf77e9af2693020cc244fd72e0ff24e2664866ed25b14f4cfe444",
+          "text": "command_unavailable=hipcc\n"
+        },
+        "nvidia_smi_version.txt": {
+          "sha256": "05913707dd4a81bfc5db60262141a0317ea2a74a83f41397e3060f1e801a4b81",
+          "text": "ERROR: Option --version is not recognized. Please run 'nvidia-smi -h'.\n\n"
+        },
+        "rocm_smi_version.txt": {
+          "sha256": "2fa1ae8ce09bb8c0ae5286007b31baa6dbeab157aa45b6428431cf83ab26e407",
+          "text": "command_unavailable=rocm-smi\n"
+        }
+      }
+    },
+    {
+      "node": "hype5",
+      "campaign": "pcad-hype5-job831992_20261017T204955Z",
+      "compiler_observed": "nvcc 11.8",
+      "benchmark_bus_id": "0000:83:00.0",
+      "nvidia_driver_observed": "450.248.02",
+      "binary_sha256_recorded": null,
+      "ldd_recorded": false,
+      "source_files": {
+        "gpu_identity.txt": {
+          "sha256": "3c3ce609a7fa7ef97b993a7d679351afa263fe9db2cbc9c159ef718dcf20c265",
+          "text": "Tesla K80, GPU-4cb2f042-5e49-35c8-1d9a-5fb9b692cc60, 00000000:83:00.0, 450.248.02, P0, Enabled, 54, 875 MHz, 67.05 W, 149.00 W\nTesla K80, GPU-b2ca6bc5-5c3d-4388-5066-4c03e48c6744, 00000000:84:00.0, 450.248.02, P8, Enabled, 32, 324 MHz, 32.98 W, 149.00 W\n"
+        },
+        "nvcc_version.txt": {
+          "sha256": "d311dbfe8f6f9daf71b78669dc82ce000742712243f10463e40ff1490df08420",
+          "text": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2022 NVIDIA Corporation\nBuilt on Wed_Sep_21_10:33:58_PDT_2022\nCuda compilation tools, release 11.8, V11.8.89\nBuild cuda_11.8.r11.8/compiler.31833905_0\n"
+        },
+        "hipcc_version.txt": {
+          "sha256": "7cf1c8ead61cf77e9af2693020cc244fd72e0ff24e2664866ed25b14f4cfe444",
+          "text": "command_unavailable=hipcc\n"
+        },
+        "nvidia_smi_version.txt": {
+          "sha256": "04812ff410d4a0a387fd8bd8de6c6b6ceba5746bcb31770dbf60237c84fdae51",
+          "text": "Invalid combination of input arguments. Please run 'nvidia-smi -h' for help.\n\n"
+        },
+        "rocm_smi_version.txt": {
+          "sha256": "2fa1ae8ce09bb8c0ae5286007b31baa6dbeab157aa45b6428431cf83ab26e407",
+          "text": "command_unavailable=rocm-smi\n"
+        }
+      }
+    },
+    {
+      "node": "saude",
+      "campaign": "pcad-saude-job831983_20261017T204138Z",
+      "compiler_observed": "nvcc 12.9",
+      "benchmark_bus_id": "0000:06:00.0",
+      "nvidia_driver_observed": "550.54.15",
+      "binary_sha256_recorded": null,
+      "ldd_recorded": false,
+      "source_files": {
+        "gpu_identity.txt": {
+          "sha256": "75b46c101cb0bb1a105af208b0a0987ab67423b021acc383b4fd083845ddb418",
+          "text": "NVIDIA GeForce GTX 1080 Ti, GPU-7c3459d5-2eaa-742d-3996-74234a2b154a, 00000000:06:00.0, 550.54.15, P0, Enabled, 46, 1898 MHz, 75.98 W, 250.00 W\nNVIDIA GeForce GTX 1080 Ti, GPU-5bfba0ef-b932-857b-6b0f-f0fa0d6787d4, 00000000:09:00.0, 550.54.15, P8, Enabled, 30, 139 MHz, 8.48 W, 250.00 W\nNVIDIA GeForce GTX 1080 Ti, GPU-83820fe7-ea7f-ab58-92df-f1a83db9aafd, 00000000:0A:00.0, 550.54.15, P8, Enabled, 32, 139 MHz, 8.67 W, 250.00 W\n"
+        },
+        "nvcc_version.txt": {
+          "sha256": "77d7ef23109cd2437a8b9cf5efbc4e89996b816276077edb86143ee04f6d5269",
+          "text": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:21:03_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0\n"
+        },
+        "hipcc_version.txt": {
+          "sha256": "7cf1c8ead61cf77e9af2693020cc244fd72e0ff24e2664866ed25b14f4cfe444",
+          "text": "command_unavailable=hipcc\n"
+        },
+        "nvidia_smi_version.txt": {
+          "sha256": "3636f37031ed403688bfabbfe0e34774ac20ed54298f59773b99edf0728210d2",
+          "text": "NVIDIA-SMI version  : 550.54.15\nNVML version        : 550.54\nDRIVER version      : 550.54.15\nCUDA Version        : 12.4\n"
+        },
+        "rocm_smi_version.txt": {
+          "sha256": "2fa1ae8ce09bb8c0ae5286007b31baa6dbeab157aa45b6428431cf83ab26e407",
+          "text": "command_unavailable=rocm-smi\n"
+        }
+      }
+    },
+    {
+      "node": "sirius",
+      "campaign": "pcad-sirius-job831990_20261017T204607Z",
+      "compiler_observed": "HIP 7.0.51831-a3e329ad8",
+      "benchmark_bus_id": "0000:0b:00.0",
+      "nvidia_driver_observed": "n\u00e3o extra\u00eddo; ver logs brutos",
+      "binary_sha256_recorded": null,
+      "ldd_recorded": false,
+      "source_files": {
+        "gpu_identity.txt": {
+          "sha256": "cc61e68680df06133d86647c3950372ea72f3f56f55309f1ec0cce63c4ad6de4",
+          "text": "command_unavailable=nvidia-smi\n"
+        },
+        "nvcc_version.txt": {
+          "sha256": "2cde84141454bc65e9f19fe4ff134780864e539cb92d857a8647be16ff4d1cff",
+          "text": "command_unavailable=nvcc\n"
+        },
+        "hipcc_version.txt": {
+          "sha256": "7ba2ce02281d7f3d8a10db0cec84c2c35052cf682bea41ac2754718bb65bbf56",
+          "text": "HIP version: 7.0.51831-a3e329ad8\nAMD clang version 20.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.0.1 25314 f4087f6b428f0e6f575ebac8a8a724dab123d06e)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm-7.0.1/lib/llvm/bin\nConfiguration file: /opt/rocm-7.0.1/lib/llvm/bin/clang++.cfg\n"
+        },
+        "nvidia_smi_version.txt": {
+          "sha256": "cc61e68680df06133d86647c3950372ea72f3f56f55309f1ec0cce63c4ad6de4",
+          "text": "command_unavailable=nvidia-smi\n"
+        },
+        "rocm_smi_version.txt": {
+          "sha256": "81d4d0b708c24b1854bc6edba6cf7cf1158b2761b0dede4f4066caefbdea3eea",
+          "text": "ROCM-SMI version: 4.0.0+1a5c7ec\nROCM-SMI-LIB version: 7.8.0\n"
+        }
+      }
+    },
+    {
+      "node": "grace2",
+      "campaign": "pcad-grace2-job832072_20261018T031937Z",
+      "compiler_observed": "nvcc 12.4",
+      "benchmark_bus_id": "0012:01:00.0",
+      "nvidia_driver_observed": "590.44.01",
+      "binary_sha256_recorded": "9c962ab47bbb918e9a562aea8f75517c0a1826937939c48bf2d12b652ef2bc80",
+      "ldd_recorded": true,
+      "source_files": {
+        "gpu_identity.txt": {
+          "sha256": "5eb07118f06a00c96c0b43cee45aea083f547bb0a874287ecb5d483089123932",
+          "text": "NVIDIA L40S, GPU-7ad4be38-e8b9-3b0b-e933-91fae0488b35, 00000012:01:00.0, 590.44.01, P0, Enabled, 54, 2520 MHz, 104.69 W, 350.00 W\n"
+        },
+        "nvcc_version.txt": {
+          "sha256": "3ea9fd97e55316904fea83292fe86ea38a30cc30c2402f4d9d53b332df377271",
+          "text": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2024 NVIDIA Corporation\nBuilt on Thu_Mar_28_02:24:28_PDT_2024\nCuda compilation tools, release 12.4, V12.4.131\nBuild cuda_12.4.r12.4/compiler.34097967_0\n"
+        },
+        "hipcc_version.txt": {
+          "sha256": "7cf1c8ead61cf77e9af2693020cc244fd72e0ff24e2664866ed25b14f4cfe444",
+          "text": "command_unavailable=hipcc\n"
+        },
+        "nvidia_smi_version.txt": {
+          "sha256": "1a0a3d4cc1d939376352013fbf6e128f7270576e1d2a0ed4b358cc1c48962ed4",
+          "text": "NVIDIA-SMI version  : 590.44.01\nNVML version        : 590.44\nDRIVER version      : 590.44.01\nCUDA Version        : 13.1\n"
+        },
+        "rocm_smi_version.txt": {
+          "sha256": "2fa1ae8ce09bb8c0ae5286007b31baa6dbeab157aa45b6428431cf83ab26e407",
+          "text": "command_unavailable=rocm-smi\n"
+        },
+        "native-linked-libraries.txt": {
+          "sha256": "5785875900a8d117979d35ea67827396f47b587f08f1ef90656636aa6a9d0f34",
+          "text": "\tlinux-vdso.so.1 (0x0000ffffaffab000)\n\tlibstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000ffffafc80000)\n\tlibgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ffffafc40000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffffafa90000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffffaf9e0000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000ffffaff6e000)\n"
+        }
+      }
+    },
+    {
+      "node": "tupi4",
+      "campaign": "pcad-tupi4-job832078_20261018T063429Z",
+      "compiler_observed": "nvcc 13.2",
+      "benchmark_bus_id": "0000:01:00.0",
+      "nvidia_driver_observed": "590.44.01",
+      "binary_sha256_recorded": "290864a7a59b827e557bf6ed3f942865d8d001a67ed4161b0f984be25ea55a01",
+      "ldd_recorded": true,
+      "source_files": {
+        "gpu_identity.txt": {
+          "sha256": "e89ccfaed52e4ef7f0daba71ba107a6037bd65e39a077046ed52610e2762ce3d",
+          "text": "NVIDIA GeForce RTX 4090, GPU-8452efb4-6ae4-884c-b6ed-31404d320083, 00000000:01:00.0, 590.44.01, P0, Enabled, 47, 2670 MHz, 79.64 W, 450.00 W\n"
+        },
+        "nvcc_version.txt": {
+          "sha256": "253e71ac127eda861ab854400b5d1a121c923c0250fc211e9ba98774ef6b8bbd",
+          "text": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Thu_Mar_19_11:12:51_PM_PDT_2026\nCuda compilation tools, release 13.2, V13.2.78\nBuild cuda_13.2.r13.2/compiler.37668154_0\n"
+        },
+        "hipcc_version.txt": {
+          "sha256": "7cf1c8ead61cf77e9af2693020cc244fd72e0ff24e2664866ed25b14f4cfe444",
+          "text": "command_unavailable=hipcc\n"
+        },
+        "nvidia_smi_version.txt": {
+          "sha256": "1a0a3d4cc1d939376352013fbf6e128f7270576e1d2a0ed4b358cc1c48962ed4",
+          "text": "NVIDIA-SMI version  : 590.44.01\nNVML version        : 590.44\nDRIVER version      : 590.44.01\nCUDA Version        : 13.1\n"
+        },
+        "rocm_smi_version.txt": {
+          "sha256": "2fa1ae8ce09bb8c0ae5286007b31baa6dbeab157aa45b6428431cf83ab26e407",
+          "text": "command_unavailable=rocm-smi\n"
+        },
+        "native-linked-libraries.txt": {
+          "sha256": "803b9dc7e94463489cd1b9ebbd34e2f86f277278e54d4bf29786dc37cde6e11e",
+          "text": "\tlinux-vdso.so.1 (0x00007f4e717b9000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f4e71400000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f4e716bd000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f4e7121e000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f4e717bb000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f4e7113e000)\n"
+        }
+      }
+    }
+  ]
+}

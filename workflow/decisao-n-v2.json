@@ -1,0 +1,22 @@
+{
+  "status": "pending-diagnostic-investigation",
+  "protocol": "completion-sync-v2",
+  "pilot_review": "review-pilot-20261011T052843Z",
+  "pilot_review_sha256": "cefcb35ad23b4322e2afadadc3913677b05308ac18c647c589b7f685fce2ab5d",
+  "within_job_repetitions": 30,
+  "warmup": 5,
+  "planned_jobs": {
+    "poti2": 9,
+    "lunaris": 20
+  },
+  "target_relative_halfwidth": 0.05,
+  "variance_inflation": 1.2,
+  "pilot_jobs_per_node": 3,
+  "reason": "Revisão de 17/10: J permanece projeção de três jobs, não decisão aprovada. Faltam bloco final lunaris, fechamento de controles e pilotos/replicações nas demais plataformas. A decisão não pode liberar campanha formal.",
+  "anomalies_reviewed": false,
+  "controls_reviewed": false,
+  "platform_coverage_reviewed": false,
+  "formal_authorized": false,
+  "planning_estimand": "mean of observed GB/s within each job, then between-job mean; changing estimand requires recalculation",
+  "review_reference": "docs/FECHAMENTO-PREFORMAL-2026-10-17.md"
+}

@@ -124,12 +124,34 @@ def submit(args: argparse.Namespace) -> int:
 #SBATCH --error={q(logs_dir)}/%x-%j.err
 {nodelist_directive}{account_directive}{reservation_directive}{extra_directives}
 set -euo pipefail
+export PS4='+ [$(date -u +%FT%TZ)] ${{BASH_SOURCE}}:${{LINENO}}: '
+set -x
 
 PROJECT_ROOT={q(root)}
 WORK_ROOT="${{SCRATCH:-/tmp}}/cmp223-transfer-${{SLURM_JOB_ID}}"
 WORK_PROJECT="$WORK_ROOT/project"
 
 mkdir -p "$WORK_PROJECT"
+# Guardar a bateria completa mesmo se preflight/compilação/coleta falhar.
+BATTERY_ID="battery-${{SLURM_JOB_ID}}-$(date -u +%Y%m%dT%H%M%SZ)"
+BATTERY_DIR="$PROJECT_ROOT/campaigns/$BATTERY_ID"
+preserve_battery() {{
+  status=$?
+  trap - EXIT
+  set +e
+  mkdir -p "$BATTERY_DIR"
+  cp -a "$WORK_PROJECT/." "$BATTERY_DIR/"
+  printf '%s\n' "$status" > "$BATTERY_DIR/job-exit-code.txt"
+  cp "$0" "$BATTERY_DIR/job.slurm"
+  cp "$PROJECT_ROOT/slurm-logs/{job_name}-${{SLURM_JOB_ID}}.out" "$BATTERY_DIR/slurm.stdout"
+  cp "$PROJECT_ROOT/slurm-logs/{job_name}-${{SLURM_JOB_ID}}.err" "$BATTERY_DIR/slurm.stderr"
+  set +x
+  (cd "$BATTERY_DIR" && find . -type f ! -name battery-checksums.sha256 -print0 | sort -z | xargs -0 sha256sum > battery-checksums.sha256)
+  tar -czf "$BATTERY_DIR.tar.gz" -C "$PROJECT_ROOT/campaigns" "$BATTERY_ID"
+  sha256sum "$BATTERY_DIR.tar.gz" > "$BATTERY_DIR.tar.gz.sha256"
+  exit "$status"
+}}
+trap preserve_battery EXIT
 cp "$PROJECT_ROOT/{args.benchmark_source}" "$WORK_PROJECT/gpu_transfer_benchmark.cu"
 cp "$PROJECT_ROOT/{args.benchmark_source_rocm}" "$WORK_PROJECT/gpu_transfer_benchmark_hip.cpp"
 cp "$PROJECT_ROOT/{args.collector}" "$WORK_PROJECT/coletar_campanha.py"
@@ -162,6 +184,11 @@ else
 fi
 
 echo "===== DETECCAO DE ACELERADOR (sem intervencao manual) ====="
+if [ -n "${{NVHPC_ROOT:-}}" ]; then
+  for bindir in "$NVHPC_ROOT/cuda/bin" "$NVHPC_ROOT/compilers/bin"; do
+    [ ! -d "$bindir" ] || export PATH="$bindir:$PATH"
+  done
+fi
 NVCC_BIN="$(command -v nvcc || true)"
 HIPCC_BIN="$(command -v hipcc || true)"
 if [ -n "$NVCC_BIN" ]; then

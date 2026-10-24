@@ -1,0 +1,22 @@
+{
+  "validation": {
+    "result": "PASS",
+    "campaign": "etapa2-resultados/grace-2026-10-18/20261018T023813Z-f75960a5/source/campaigns/pcad-grace2-job832072_20261018T031937Z",
+    "rows": 1600,
+    "conditions": 160,
+    "repetitions": 10
+  },
+  "run": "20261018T023813Z-f75960a5",
+  "node": "grace2",
+  "gpu": "NVIDIA L40S",
+  "J": 1,
+  "N": 10,
+  "source_csv_sha256": "5bdb0012102d26b4132fef210a1b4c752cecca99c8ef3b535b2df7ba49a093d8",
+  "analysis_script_sha256": "03ccdfed2e99ea7fe51738cc8d4cde968c29149cfeb1bdbeb174a1ce5bccb3fd",
+  "mean_latency_pinned_lower_pairs": 61,
+  "memory_pairs": 80,
+  "cv_over_10_percent": 8,
+  "absolute_lag1_over_half": 19,
+  "early_late_over_10_percent": 5,
+  "scope": "single-job exploratory; lag1 with N10 is unstable; thresholds are descriptive flags, not statistical tests or exclusion rules"
+}

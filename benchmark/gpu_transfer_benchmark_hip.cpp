@@ -316,16 +316,72 @@ static double elapsed_ms(
 // Uma única janela cronometrada cobre as K sub-chamadas de hipMemcpy que,
 // juntas, transferem o total de `bytes`. BW_eff usa sempre `bytes` (o total
 // lógico da condição), nunca k*bytes -- ver docs/metricas.md.
+// Diagnóstico explícito separado: timestamps por hip alteram o custo medido.
+static bool trace_enabled() { return std::getenv("CMP223_TRACE") != nullptr; }
+static bool trace_chunks() { const char* mode=std::getenv("CMP223_TRACE"); return mode && std::strcmp(mode,"chunks")==0; }
+static long long trace_ns() {
+ return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
+}
+struct AggregateTraceEvent { const char* event; long long begin, end; int rep, order, chunks; std::size_t bytes; };
+static std::vector<AggregateTraceEvent> aggregate_trace;
+static void prepare_trace_buffer(std::size_t conditions, int repetitions) {
+ if (!trace_enabled() || trace_chunks()) return;
+ const std::size_t maximum_events=1000000;
+ if (conditions>maximum_events/3/static_cast<std::size_t>(repetitions)) {
+  std::cerr << "Aggregate trace exceeds bounded buffer capacity\n"; std::exit(2);
+ }
+ aggregate_trace.reserve(3*conditions*static_cast<std::size_t>(repetitions));
+}
+static void append_trace(AggregateTraceEvent event) {
+ if(aggregate_trace.size()==aggregate_trace.capacity()) {
+  std::cerr << "Aggregate trace buffer overflow; incomplete trace\n"; std::exit(2);
+ }
+ aggregate_trace.push_back(event);
+}
+static void trace_condition(const char* event, int rep, int order) {
+ if (!trace_enabled()) return;
+ if (trace_chunks()) std::cerr << "TRACE {\"event\":\"" << event << "\",\"repetition\":" << rep << ",\"condition_order\":" << order << ",\"monotonic_ns\":" << trace_ns() << "}\n";
+ else append_trace({event,trace_ns(),0,rep,order,0,0});
+}
+static void flush_aggregate_trace() {
+ for(const auto& e:aggregate_trace) {
+  std::cerr << "TRACE {\"event\":\"" << e.event << "\"";
+  if(std::strcmp(e.event,"transfer_complete")==0)
+   std::cerr << ",\"chunks\":" << e.chunks << ",\"bytes\":" << e.bytes << ",\"begin_ns\":" << e.begin << ",\"end_ns\":" << e.end << ",\"status\":0";
+  else std::cerr << ",\"repetition\":" << e.rep << ",\"condition_order\":" << e.order << ",\"monotonic_ns\":" << e.begin;
+  std::cerr << "}\n";
+ }
+}
+static void completion_sync() { const auto status=hipDeviceSynchronize(); if(status!=hipSuccess) { std::cerr << "Completion sync failed: " << hipGetErrorString(status) << "\n"; std::exit(1); } }
+static Measurement measure_copy_trace(void* dst, const void* src, std::size_t bytes, hipMemcpyKind kind, int k) {
+ struct Event { long long begin, end; int status; };
+ std::vector<Event> events; events.reserve(k);
+ completion_sync();
+ auto begin=std::chrono::steady_clock::now();
+ for(int i=0;i<k;++i) {
+  auto b=trace_ns();
+  hipError_t status=hipMemcpy(static_cast<char*>(dst)+i*(bytes/k),static_cast<const char*>(src)+i*(bytes/k),bytes/k,kind);
+  auto e=trace_ns(); events.push_back({b,e,static_cast<int>(status)});
+  if(status!=hipSuccess) std::exit(1);
+ }
+ completion_sync();
+ auto end=std::chrono::steady_clock::now();
+ for(int i=0;i<k;++i) std::cerr << "TRACE {\"event\":\"hipMemcpy\",\"chunk\":" << i+1 << ",\"chunk_bytes\":" << bytes/k << ",\"kind\":" << static_cast<int>(kind) << ",\"begin_ns\":" << events[i].begin << ",\"end_ns\":" << events[i].end << ",\"status\":" << events[i].status << "}\n";
+ double ms=elapsed_ms(begin,end); return {ms,static_cast<double>(bytes)/(ms*1.0e6)};
+}
+
 static Measurement measure_copy_chunked(
     void* destination,
     const void* source,
     std::size_t bytes,
     hipMemcpyKind kind,
     int k) {
+    if (trace_chunks()) return measure_copy_trace(destination, source, bytes, kind, k);
     const std::size_t chunk_bytes = bytes / static_cast<std::size_t>(k);
     char* dst_bytes = static_cast<char*>(destination);
     const char* src_bytes = static_cast<const char*>(source);
 
+    completion_sync();
     const auto start = std::chrono::steady_clock::now();
     for (int i = 0; i < k; ++i) {
         const std::size_t offset = static_cast<std::size_t>(i) * chunk_bytes;
@@ -337,8 +393,16 @@ static Measurement measure_copy_chunked(
             std::exit(1);
         }
     }
+    completion_sync();
     const auto stop = std::chrono::steady_clock::now();
 
+    // Aggregate event reuses measurement timestamps: no probes inside the copy loop.
+    // Serialization happens after completion and outside the measured window.
+    if (trace_enabled()) {
+        const auto begin_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(start.time_since_epoch()).count();
+        const auto end_ns=std::chrono::duration_cast<std::chrono::nanoseconds>(stop.time_since_epoch()).count();
+        append_trace({"transfer_complete",begin_ns,end_ns,0,0,k,bytes});
+    }
     const double milliseconds = elapsed_ms(start, stop);
     const double seconds = milliseconds / 1000.0;
     const double gbps = seconds > 0.0
@@ -428,7 +492,7 @@ int main(int argc, char** argv) {
               << "seed=" << options.seed << '\n'
               << "conditions_per_repetition=" << conditions_per_repetition << '\n'
               << "timer=std::chrono::steady_clock\n"
-              << "timed_operation=blocking hipMemcpy only "
+              << "timed_operation=K hipMemcpy plus final hipDeviceSynchronize; pre-sync excluded "
                  "(a single timer spans all k sub-calls of a condition)\n"
               << "condition_order=randomized_for_each_repetition_by_seed "
                  "(bytes x memory_mode x k x direction, jointly -- direction "
@@ -454,6 +518,8 @@ int main(int argc, char** argv) {
         }
     }
 
+    prepare_trace_buffer(base_conditions.size(), options.repetitions);
+
     for (int repetition = 1;
          repetition <= options.repetitions;
          ++repetition) {
@@ -463,6 +529,7 @@ int main(int argc, char** argv) {
         int condition_order = 0;
         for (const Condition& condition : ordered_conditions) {
             ++condition_order;
+            trace_condition("condition_begin", repetition, condition_order);
             const std::size_t bytes = condition.bytes;
             const std::string& memory_mode = condition.memory_mode;
             const int k = condition.k;
@@ -554,9 +621,11 @@ int main(int argc, char** argv) {
                 std::free(h_src);
                 std::free(h_dst);
             }
+            trace_condition("condition_end", repetition, condition_order);
         }
     }
 
+    flush_aggregate_trace();
     std::cerr << "benchmark_status=PASS\n";
     return 0;
 }

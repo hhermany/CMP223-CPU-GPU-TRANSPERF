@@ -1,0 +1,7 @@
+EXPLORATORY_NOT_APPROVED
+Target: arithmetic mean elapsed_ms within job, equal weight between jobs.
+Individual 95% t interval; relative halfwidth5%; variance inflation1.2.
+J calculation plugs pilot CV into prospective t formula; not power, assurance, simultaneous coverage or stopping rule.
+Upper-sigma sensitivity assumes independent normal job means; denominator mean uncertainty ignored. With J3 it is a warning about weak planning, not a guaranteed upper bound on J.
+Temporal dependence and platform/protocol changes require review. N30 fixed here; this calculation does not establish N optimal.
+No outlier removal; max across all160conditions reported without selective dropping.

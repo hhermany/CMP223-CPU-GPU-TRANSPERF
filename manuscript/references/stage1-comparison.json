@@ -1,0 +1,6 @@
+{
+  "requirements_pdf_sha256": "7eadfd50aeb0463d7820782a639a9c0298336939102fff9775a649085c52f0e9",
+  "submitted_stage1_archive_sha256": "d65122c9846833e2545b05529ab367c92bdc068a0d6733bba1f1e98910bb36a9",
+  "proposal_member": "CMP223-CPU-GPU-TRANSPERF/proposal/etapa1/CMP223-Etapa1-Proposta-ACM2_14.pdf",
+  "review": "H2D primary; full factorial retained; timing completion changed; warmup workload clarified; N/J explicit; PCIe contextual; partial vs final delivery distinguished"
+}

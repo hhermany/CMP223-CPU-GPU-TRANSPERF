@@ -1,0 +1,420 @@
+{
+  "phase": "after-benchmark",
+  "utc": "2026-10-17T21:27:20.302123+00:00",
+  "monotonic_ns": 14578944402798517,
+  "collector_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "requested_benchmark_binding": null,
+  "process_status": "Name:\tpython3\nUmask:\t0022\nState:\tR (running)\nTgid:\t35547\nNgid:\t0\nPid:\t35547\nPPid:\t35213\nTracerPid:\t0\nUid:\t2293\t2293\t2293\t2293\nGid:\t501\t501\t501\t501\nFDSize:\t256\nGroups:\t501 502 507 509 510 512 519 523 529 530 531 \nNStgid:\t35547\nNSpid:\t35547\nNSpgid:\t35213\nNSsid:\t35209\nVmPeak:\t   31260 kB\nVmSize:\t   29380 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   22080 kB\nVmRSS:\t   22080 kB\nRssAnon:\t   12320 kB\nRssFile:\t    9760 kB\nRssShmem:\t       0 kB\nVmData:\t   12496 kB\nVmStk:\t     136 kB\nVmExe:\t    2768 kB\nVmLib:\t    4976 kB\nVmPTE:\t      88 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nThreads:\t1\nSigQ:\t0/257158\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000000000002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\t0000,ffffffff\nCpus_allowed_list:\t0-31\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000003\nMems_allowed_list:\t0-1\nvoluntary_ctxt_switches:\t25\nnonvoluntary_ctxt_switches:\t1",
+  "clocksource": "tsc",
+  "smt_active": "1",
+  "cpu_frequency": {
+    "cpu21": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu11": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu9": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu7": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu28": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu18": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "1452604",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu5": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu26": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu16": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu3": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu24": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu14": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu1": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu22": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu12": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu30": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu20": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu10": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu8": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu29": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu19": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu6": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu27": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu17": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu4": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu25": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2492713",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu15": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu2": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu23": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu13": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu0": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2001000",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    },
+    "cpu31": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "1200000",
+      "scaling_max_freq": "2001000",
+      "scaling_cur_freq": "2399853",
+      "cpuinfo_min_freq": "1200000",
+      "cpuinfo_max_freq": "2001000"
+    }
+  },
+  "sensors": {
+    "/sys/class/hwmon/hwmon0": {
+      "name": "coretemp",
+      "device": "/sys/devices/platform/coretemp.0",
+      "temperatures": {
+        "temp6_input": {
+          "raw": "31000",
+          "label": "Core 4"
+        },
+        "temp3_input": {
+          "raw": "30000",
+          "label": "Core 1"
+        },
+        "temp7_input": {
+          "raw": "31000",
+          "label": "Core 5"
+        },
+        "temp4_input": {
+          "raw": "31000",
+          "label": "Core 2"
+        },
+        "temp8_input": {
+          "raw": "30000",
+          "label": "Core 6"
+        },
+        "temp1_input": {
+          "raw": "36000",
+          "label": "Package id 0"
+        },
+        "temp5_input": {
+          "raw": "33000",
+          "label": "Core 3"
+        },
+        "temp9_input": {
+          "raw": "29000",
+          "label": "Core 7"
+        },
+        "temp2_input": {
+          "raw": "36000",
+          "label": "Core 0"
+        }
+      }
+    },
+    "/sys/class/hwmon/hwmon1": {
+      "name": "coretemp",
+      "device": "/sys/devices/platform/coretemp.1",
+      "temperatures": {
+        "temp6_input": {
+          "raw": "37000",
+          "label": "Core 4"
+        },
+        "temp3_input": {
+          "raw": "35000",
+          "label": "Core 1"
+        },
+        "temp7_input": {
+          "raw": "31000",
+          "label": "Core 5"
+        },
+        "temp4_input": {
+          "raw": "32000",
+          "label": "Core 2"
+        },
+        "temp8_input": {
+          "raw": "39000",
+          "label": "Core 6"
+        },
+        "temp1_input": {
+          "raw": "39000",
+          "label": "Package id 1"
+        },
+        "temp5_input": {
+          "raw": "34000",
+          "label": "Core 3"
+        },
+        "temp9_input": {
+          "raw": "33000",
+          "label": "Core 7"
+        },
+        "temp2_input": {
+          "raw": "35000",
+          "label": "Core 0"
+        }
+      }
+    }
+  },
+  "scope": "outside benchmark; pre/post snapshots do not demonstrate constant clocks/temperature during measurements; collector affinity is inherited unless explicit child binding"
+}

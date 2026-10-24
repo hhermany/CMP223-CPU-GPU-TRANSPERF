@@ -1,0 +1,854 @@
+{
+  "phase": "before-benchmark",
+  "utc": "2026-10-18T06:34:29.200629+00:00",
+  "monotonic_ns": 143242161111480,
+  "collector_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "requested_benchmark_binding": null,
+  "process_status": "Name:\tpython3\nUmask:\t0022\nState:\tR (running)\nTgid:\t981680\nNgid:\t0\nPid:\t981680\nPPid:\t981441\nTracerPid:\t0\nUid:\t2293\t2293\t2293\t2293\nGid:\t501\t501\t501\t501\nFDSize:\t256\nGroups:\t501 502 507 509 510 512 519 523 529 530 531 \nNStgid:\t981680\nNSpid:\t981680\nNSpgid:\t981441\nNSsid:\t981436\nKthread:\t0\nVmPeak:\t   29412 kB\nVmSize:\t   29412 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   18856 kB\nVmRSS:\t   18856 kB\nRssAnon:\t    9064 kB\nRssFile:\t    9792 kB\nRssShmem:\t       0 kB\nVmData:\t   12528 kB\nVmStk:\t     136 kB\nVmExe:\t    2768 kB\nVmLib:\t    4976 kB\nVmPTE:\t      96 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/513940\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000000000002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0\nSpeculation_Store_Bypass:\tthread vulnerable\nSpeculationIndirectBranch:\tconditional enabled\nCpus_allowed:\tffffffff\nCpus_allowed_list:\t0-31\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t7\nnonvoluntary_ctxt_switches:\t0\nx86_Thread_features:\t\nx86_Thread_features_locked:",
+  "clocksource": "tsc",
+  "smt_active": "1",
+  "cpu_frequency": {
+    "cpu21": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu11": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu9": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu7": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu28": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "4378162",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu18": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu5": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu26": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "4411904",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu16": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu3": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu24": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "4401923",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu14": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu1": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu22": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu12": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu30": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu20": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "4399285",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu10": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu8": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu29": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu19": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu6": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu27": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu17": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "4387467",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu4": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "5700000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu25": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "4399985",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu15": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu2": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu23": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "4393959",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu13": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu0": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "3201000",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    },
+    "cpu31": {
+      "scaling_driver": "acpi-cpufreq",
+      "scaling_governor": "performance",
+      "scaling_min_freq": "800000",
+      "scaling_max_freq": "3201000",
+      "scaling_cur_freq": "4406382",
+      "cpuinfo_min_freq": "800000",
+      "cpuinfo_max_freq": "3201000"
+    }
+  },
+  "sensors": {
+    "/sys/class/hwmon/hwmon6": {
+      "name": "spd5118",
+      "device": "/sys/devices/pci0000:00/0000:00:1f.4/i2c-0/0-0053",
+      "temperatures": {
+        "temp1_input": {
+          "raw": "53750",
+          "label": {
+            "error": "[Errno 2] No such file or directory: '/sys/class/hwmon/hwmon6/temp1_label'"
+          }
+        }
+      }
+    },
+    "/sys/class/hwmon/hwmon4": {
+      "name": "spd5118",
+      "device": "/sys/devices/pci0000:00/0000:00:1f.4/i2c-0/0-0051",
+      "temperatures": {
+        "temp1_input": {
+          "raw": "54000",
+          "label": {
+            "error": "[Errno 2] No such file or directory: '/sys/class/hwmon/hwmon4/temp1_label'"
+          }
+        }
+      }
+    },
+    "/sys/class/hwmon/hwmon2": {
+      "name": "gigabyte_wmi",
+      "device": "/sys/devices/platform/PNP0C14:02/wmi_bus/wmi_bus-PNP0C14:02/DEADBEEF-2001-0000-00A0-C90629100000",
+      "temperatures": {
+        "temp6_input": {
+          "raw": "46000",
+          "label": {
+            "error": "[Errno 2] No such file or directory: '/sys/class/hwmon/hwmon2/temp6_label'"
+          }
+        },
+        "temp3_input": {
+          "raw": "40000",
+          "label": {
+            "error": "[Errno 2] No such file or directory: '/sys/class/hwmon/hwmon2/temp3_label'"
+          }
+        },
+        "temp4_input": {
+          "raw": "49000",
+          "label": {
+            "error": "[Errno 2] No such file or directory: '/sys/class/hwmon/hwmon2/temp4_label'"
+          }
+        },
+        "temp1_input": {
+          "raw": "47000",
+          "label": {
+            "error": "[Errno 2] No such file or directory: '/sys/class/hwmon/hwmon2/temp1_label'"
+          }
+        },
+        "temp5_input": {
+          "raw": "51000",
+          "label": {
+            "error": "[Errno 2] No such file or directory: '/sys/class/hwmon/hwmon2/temp5_label'"
+          }
+        },
+        "temp2_input": {
+          "raw": "51000",
+          "label": {
+            "error": "[Errno 2] No such file or directory: '/sys/class/hwmon/hwmon2/temp2_label'"
+          }
+        }
+      }
+    },
+    "/sys/class/hwmon/hwmon0": {
+      "name": "acpitz",
+      "device": "/sys/devices/virtual/thermal/thermal_zone0",
+      "temperatures": {
+        "temp1_input": {
+          "raw": "16800",
+          "label": {
+            "error": "[Errno 2] No such file or directory: '/sys/class/hwmon/hwmon0/temp1_label'"
+          }
+        },
+        "temp2_input": {
+          "raw": "27800",
+          "label": {
+            "error": "[Errno 2] No such file or directory: '/sys/class/hwmon/hwmon0/temp2_label'"
+          }
+        }
+      }
+    },
+    "/sys/class/hwmon/hwmon7": {
+      "name": "coretemp",
+      "device": "/sys/devices/platform/coretemp.0",
+      "temperatures": {
+        "temp42_input": {
+          "raw": "37000",
+          "label": "Core 40"
+        },
+        "temp26_input": {
+          "raw": "33000",
+          "label": "Core 24"
+        },
+        "temp36_input": {
+          "raw": "37000",
+          "label": "Core 34"
+        },
+        "temp6_input": {
+          "raw": "34000",
+          "label": "Core 4"
+        },
+        "temp46_input": {
+          "raw": "36000",
+          "label": "Core 44"
+        },
+        "temp43_input": {
+          "raw": "37000",
+          "label": "Core 41"
+        },
+        "temp10_input": {
+          "raw": "34000",
+          "label": "Core 8"
+        },
+        "temp37_input": {
+          "raw": "37000",
+          "label": "Core 35"
+        },
+        "temp47_input": {
+          "raw": "35000",
+          "label": "Core 45"
+        },
+        "temp30_input": {
+          "raw": "33000",
+          "label": "Core 28"
+        },
+        "temp14_input": {
+          "raw": "33000",
+          "label": "Core 12"
+        },
+        "temp40_input": {
+          "raw": "34000",
+          "label": "Core 38"
+        },
+        "temp34_input": {
+          "raw": "37000",
+          "label": "Core 32"
+        },
+        "temp18_input": {
+          "raw": "33000",
+          "label": "Core 16"
+        },
+        "temp44_input": {
+          "raw": "37000",
+          "label": "Core 42"
+        },
+        "temp38_input": {
+          "raw": "34000",
+          "label": "Core 36"
+        },
+        "temp48_input": {
+          "raw": "35000",
+          "label": "Core 46"
+        },
+        "temp1_input": {
+          "raw": "38000",
+          "label": "Package id 0"
+        },
+        "temp41_input": {
+          "raw": "34000",
+          "label": "Core 39"
+        },
+        "temp35_input": {
+          "raw": "37000",
+          "label": "Core 33"
+        },
+        "temp45_input": {
+          "raw": "37000",
+          "label": "Core 43"
+        },
+        "temp39_input": {
+          "raw": "34000",
+          "label": "Core 37"
+        },
+        "temp22_input": {
+          "raw": "36000",
+          "label": "Core 20"
+        },
+        "temp49_input": {
+          "raw": "35000",
+          "label": "Core 47"
+        },
+        "temp2_input": {
+          "raw": "32000",
+          "label": "Core 0"
+        }
+      }
+    },
+    "/sys/class/hwmon/hwmon5": {
+      "name": "spd5118",
+      "device": "/sys/devices/pci0000:00/0000:00:1f.4/i2c-0/0-0052",
+      "temperatures": {
+        "temp1_input": {
+          "raw": "54500",
+          "label": {
+            "error": "[Errno 2] No such file or directory: '/sys/class/hwmon/hwmon5/temp1_label'"
+          }
+        }
+      }
+    },
+    "/sys/class/hwmon/hwmon3": {
+      "name": "spd5118",
+      "device": "/sys/devices/pci0000:00/0000:00:1f.4/i2c-0/0-0050",
+      "temperatures": {
+        "temp1_input": {
+          "raw": "52750",
+          "label": {
+            "error": "[Errno 2] No such file or directory: '/sys/class/hwmon/hwmon3/temp1_label'"
+          }
+        }
+      }
+    },
+    "/sys/class/hwmon/hwmon1": {
+      "name": "nvme",
+      "device": "/sys/devices/pci0000:00/0000:00:06.0/0000:02:00.0/nvme/nvme0",
+      "temperatures": {
+        "temp3_input": {
+          "raw": "76850",
+          "label": "Sensor 2"
+        },
+        "temp1_input": {
+          "raw": "50850",
+          "label": "Composite"
+        }
+      }
+    }
+  },
+  "scope": "outside benchmark; pre/post snapshots do not demonstrate constant clocks/temperature during measurements; collector affinity is inherited unless explicit child binding",
+  "system_context": {
+    "/proc/sys/kernel/numa_balancing": "0",
+    "/proc/sys/vm/swappiness": "60",
+    "/sys/kernel/mm/transparent_hugepage/enabled": "[always] madvise never",
+    "/sys/kernel/mm/transparent_hugepage/defrag": "always defer defer+madvise [madvise] never",
+    "/sys/devices/system/cpu/cpufreq/boost": "1",
+    "/sys/devices/system/cpu/intel_pstate/no_turbo": {
+      "error": "[Errno 2] No such file or directory: '/sys/devices/system/cpu/intel_pstate/no_turbo'"
+    },
+    "/sys/devices/system/cpu/intel_pstate/status": {
+      "error": "[Errno 2] No such file or directory: '/sys/devices/system/cpu/intel_pstate/status'"
+    },
+    "/sys/module/pcie_aspm/parameters/policy": "[default] performance powersave powersupersave",
+    "/sys/devices/system/clocksource/clocksource0/available_clocksource": "tsc hpet acpi_pm",
+    "/proc/meminfo": "MemTotal:       131740208 kB\nMemFree:         8934064 kB\nMemAvailable:   129362780 kB\nBuffers:          386664 kB\nCached:         120196588 kB\nSwapCached:            0 kB\nActive:         39114452 kB\nInactive:       81603632 kB\nActive(anon):     113056 kB\nInactive(anon):    32256 kB\nActive(file):   39001396 kB\nInactive(file): 81571376 kB\nUnevictable:       11160 kB\nMlocked:           11152 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              1976 kB\nWriteback:            24 kB\nAnonPages:        130308 kB\nMapped:           143872 kB\nShmem:              1504 kB\nKReclaimable:    1112360 kB\nSlab:            1324368 kB\nSReclaimable:    1112360 kB\nSUnreclaim:       212008 kB\nKernelStack:        8016 kB\nPageTables:         3332 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    65870104 kB\nCommitted_AS:     736772 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       82132 kB\nVmallocChunk:          0 kB\nPercpu:            21248 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:     40960 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:         0 kB\nFilePmdMapped:         0 kB\nUnaccepted:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      673884 kB\nDirectMap2M:    39006208 kB\nDirectMap1G:    96468992 kB",
+    "/proc/loadavg": "0.85 1.00 1.11 1/472 981682",
+    "/proc/pressure/cpu": "some avg10=0.12 avg60=0.10 avg300=0.02 total=277056914\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "/proc/pressure/memory": "some avg10=0.00 avg60=0.00 avg300=0.00 total=83978\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=83797",
+    "/proc/pressure/io": "some avg10=16.81 avg60=3.43 avg300=0.73 total=2523907392\nfull avg10=16.81 avg60=3.43 avg300=0.73 total=2520665065",
+    "/proc/self/cgroup": "0::/system.slice/slurmstepd.scope/job_832078/step_batch/user/task_special",
+    "/proc/self/limits": "Limit                     Soft Limit           Hard Limit           Units     \nMax cpu time              unlimited            unlimited            seconds   \nMax file size             unlimited            unlimited            bytes     \nMax data size             unlimited            unlimited            bytes     \nMax stack size            8388608              unlimited            bytes     \nMax core file size        0                    unlimited            bytes     \nMax resident set          unlimited            unlimited            bytes     \nMax processes             128133               513940               processes \nMax open files            1024                 131072               files     \nMax locked memory         4205662208           unlimited            bytes     \nMax address space         unlimited            unlimited            bytes     \nMax file locks            unlimited            unlimited            locks     \nMax pending signals       513940               513940               signals   \nMax msgqueue size         819200               819200               bytes     \nMax nice priority         0                    0                    \nMax realtime priority     0                    0                    \nMax realtime timeout      unlimited            unlimited            us",
+    "/proc/sys/kernel/perf_event_paranoid": "-1",
+    "/proc/sys/kernel/kptr_restrict": "0"
+  },
+  "cpu_idle": {
+    "/sys/devices/system/cpu/cpu21/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu21/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu21/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu21/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu11/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu11/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu11/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu11/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu9/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu9/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu9/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu9/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu7/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu7/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu7/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu7/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu28/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu28/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu28/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu28/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu18/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu18/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu18/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu18/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu5/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu5/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu5/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu5/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu26/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu26/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu26/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu26/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu16/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu16/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu16/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu16/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu3/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu3/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu3/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu3/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu24/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu24/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu24/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu24/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu14/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu14/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu14/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu14/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu1/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu1/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu1/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu1/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu22/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu22/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu22/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu22/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu12/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu12/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu12/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu12/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu30/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu30/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu30/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu30/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu20/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu20/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu20/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu20/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu10/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu10/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu10/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu10/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu8/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu8/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu8/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu8/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu29/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu29/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu29/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu29/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu19/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu19/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu19/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu19/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu6/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu6/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu6/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu6/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu27/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu27/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu27/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu27/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu17/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu17/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu17/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu17/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu4/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu4/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu4/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu4/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu25/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu25/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu25/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu25/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu15/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu15/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu15/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu15/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu2/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu2/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu2/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu2/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu23/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu23/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu23/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu23/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu13/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu13/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu13/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu13/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu0/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu0/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu0/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu0/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu31/cpuidle/state3/name": "C3_ACPI",
+    "/sys/devices/system/cpu/cpu31/cpuidle/state1/name": "C1_ACPI",
+    "/sys/devices/system/cpu/cpu31/cpuidle/state2/name": "C2_ACPI",
+    "/sys/devices/system/cpu/cpu31/cpuidle/state0/name": "POLL",
+    "/sys/devices/system/cpu/cpu21/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu21/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu21/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu21/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu11/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu11/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu11/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu11/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu9/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu9/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu9/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu9/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu7/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu7/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu7/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu7/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu28/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu28/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu28/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu28/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu18/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu18/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu18/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu18/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu5/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu5/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu5/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu5/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu26/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu26/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu26/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu26/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu16/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu16/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu16/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu16/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu3/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu3/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu3/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu3/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu24/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu24/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu24/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu24/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu14/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu14/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu14/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu14/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu1/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu1/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu1/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu1/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu22/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu22/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu22/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu22/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu12/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu12/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu12/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu12/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu30/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu30/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu30/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu30/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu20/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu20/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu20/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu20/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu10/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu10/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu10/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu10/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu8/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu8/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu8/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu8/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu29/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu29/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu29/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu29/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu19/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu19/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu19/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu19/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu6/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu6/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu6/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu6/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu27/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu27/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu27/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu27/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu17/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu17/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu17/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu17/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu4/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu4/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu4/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu4/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu25/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu25/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu25/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu25/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu15/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu15/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu15/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu15/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu2/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu2/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu2/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu2/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu23/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu23/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu23/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu23/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu13/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu13/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu13/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu13/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu0/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu0/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu0/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu0/cpuidle/state0/disable": "0",
+    "/sys/devices/system/cpu/cpu31/cpuidle/state3/disable": "0",
+    "/sys/devices/system/cpu/cpu31/cpuidle/state1/disable": "0",
+    "/sys/devices/system/cpu/cpu31/cpuidle/state2/disable": "0",
+    "/sys/devices/system/cpu/cpu31/cpuidle/state0/disable": "0"
+  },
+  "scope_limitations": [
+    "Read access does not imply permission to change any setting.",
+    "CPU governor performance does not prove fixed CPU frequency or disabled boost.",
+    "Snapshots cannot identify transient throttling, interrupts, background services or per-transfer link state.",
+    "Exclusive Slurm allocation does not remove OS/firmware work or guarantee identical initial thermal state.",
+    "Collector affinity and allowed NUMA nodes do not establish actual GPU-buffer memory placement.",
+    "Absent or denied paths remain unavailable; no sudo, sysctl writes or administrative changes are attempted."
+  ]
+}

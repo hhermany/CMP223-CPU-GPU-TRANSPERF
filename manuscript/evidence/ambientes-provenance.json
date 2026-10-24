@@ -1,0 +1,149 @@
+{
+  "status": "OBSERVED_PILOTS_NOT_COMPLETE_ELEVEN_PLATFORM_COVERAGE",
+  "sources": [
+    {
+      "node": "poti2",
+      "campaign": "pcad-poti2-job830181_20261011T051812Z",
+      "cpu": "Intel(R) Core(TM) i7-14700KF",
+      "gpu_reported": "NVIDIA GeForce RTX 4070",
+      "gpu_bus_id": "0000:01:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-45-amd64",
+      "observed_link": "16.0 GT/s PCIe x16",
+      "numa_reported": "1",
+      "hashes": {
+        "manifest": "07748b96903dc44bc45c20170396f60091911eb57366bca3cc67e732ea45f60c",
+        "transfer": "078aecb6362da10badcf192a8df6905249553f6dc9ef84c3b88e8e365b5964a3",
+        "cpu_topology": "0c2b7f8d903ec8769c98d7b8e94e679490432efbbaedcd9b696c3a10fc15c98e"
+      }
+    },
+    {
+      "node": "lunaris",
+      "campaign": "pcad-lunaris-job830183_20261011T051814Z",
+      "cpu": "AMD Ryzen Threadripper PRO 5965WX 24-Cores",
+      "gpu_reported": "Radeon RX 7900 XT",
+      "gpu_bus_id": "0000:43:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-49-amd64",
+      "observed_link": "16.0 GT/s PCIe x16",
+      "numa_reported": "1",
+      "hashes": {
+        "manifest": "0945f4d3d6755c923814e9ca91b1c2dfe24582ed87988eaaaba10d303a0c633e",
+        "transfer": "6702d4c4ae691aed59f78322a5b57719319a0e935f6cd04cfcad163059bc3ce0",
+        "cpu_topology": "9e8d96c936114fa0c68d985d67bbe9fb11d9f4bd66980f4df6a9ef0e764a8b76"
+      }
+    },
+    {
+      "node": "draco3",
+      "campaign": "pcad-draco3-job832013_20261017T212230Z",
+      "cpu": "Intel(R) Xeon(R) CPU E5-2640 v2 @ 2.00GHz",
+      "gpu_reported": "Tesla K20m",
+      "gpu_bus_id": "0000:42:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-45-amd64",
+      "observed_link": "5.0 GT/s PCIe x16",
+      "numa_reported": "2",
+      "hashes": {
+        "manifest": "f6521ce71de99561bd69da355fff3b830c9a3f59d0b180ce3255f6d3db8fe930",
+        "transfer": "a27bc0a39ca241cf0edc4a96a42ff895799437346c4010ea961cccfd374831d5",
+        "cpu_topology": "f00be32e8ad8d4573f34fb1a3affe3e35b8d7b736ec2c9aa995e011c5f78311c"
+      }
+    },
+    {
+      "node": "cidia",
+      "campaign": "pcad-cidia-job831980_20261017T203558Z",
+      "cpu": "Intel(R) Xeon(R) Silver 4208 CPU @ 2.10GHz",
+      "gpu_reported": "NVIDIA GeForce RTX 2080 Ti",
+      "gpu_bus_id": "0000:af:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-45-amd64",
+      "observed_link": "indisponível x?",
+      "numa_reported": "2",
+      "hashes": {
+        "manifest": "c898d1f66634d21f934e92880feea4d194a980fc363b4439e2ffea712d6f2364",
+        "transfer": "1323e550ef6be6970032221e436c12610f020748d39629cbe909ce6d1ead2ced",
+        "cpu_topology": "228c26e83c02498a210e62ccb0e09851940b84fb3f00eac78123b3e5ccb25723"
+      }
+    },
+    {
+      "node": "hype5",
+      "campaign": "pcad-hype5-job831992_20261017T204955Z",
+      "cpu": "Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz",
+      "gpu_reported": "Tesla K80",
+      "gpu_bus_id": "0000:83:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-45-amd64",
+      "observed_link": "8.0 GT/s PCIe x16",
+      "numa_reported": "2",
+      "hashes": {
+        "manifest": "b4196f57a2b323c46d3068c03b73f7db4229dffb815fc499777ddbfbb110a89f",
+        "transfer": "e385faa8b774cf480c5df3a12deb2646ef0034f440e33031e095bf007d022f68",
+        "cpu_topology": "2bed058dba3124f403d7cbe338db0f98b59de0d90b052f3dcb953a0a21fa19d8"
+      }
+    },
+    {
+      "node": "saude",
+      "campaign": "pcad-saude-job831983_20261017T204138Z",
+      "cpu": "Intel(R) Xeon(R) CPU E5-2620 v4 @ 2.10GHz",
+      "gpu_reported": "NVIDIA GeForce GTX 1080 Ti",
+      "gpu_bus_id": "0000:06:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-45-amd64",
+      "observed_link": "8.0 GT/s PCIe x16",
+      "numa_reported": "1",
+      "hashes": {
+        "manifest": "e6ebf12e932add597715cc5bf4b1f1ce819555b7c83bf1eda22c8b362f30605d",
+        "transfer": "a768c76a4692ad8b3f36b7fd6904cd905545e54e0194cc2b9898f6599189ea32",
+        "cpu_topology": "991b684e27804a6f11632fae1077fe8261609b7b01d3943fed46611cf353455f"
+      }
+    },
+    {
+      "node": "sirius",
+      "campaign": "pcad-sirius-job831990_20261017T204607Z",
+      "cpu": "AMD Ryzen 9 3950X 16-Core Processor",
+      "gpu_reported": "AMD Radeon Graphics",
+      "gpu_bus_id": "0000:0b:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.1.0-45-amd64",
+      "observed_link": "16.0 GT/s PCIe x16",
+      "numa_reported": "1",
+      "hashes": {
+        "manifest": "4c9281722b3263c4644919a8deb162e77997b18b9126658cbff825e2fcd52490",
+        "transfer": "d14db26d3ccb1007ec2a5cdcf0edf0bd8a96496fdccbeb5129448c82252ca883",
+        "cpu_topology": "800e4e02074cbeeea6cb6d2bfd0e98a64255657c5d6ddbc3f85ece266f9facf2"
+      }
+    },
+    {
+      "node": "grace2",
+      "campaign": "pcad-grace2-job832072_20261018T031937Z",
+      "cpu": "Neoverse-V2",
+      "gpu_reported": "NVIDIA L40S",
+      "gpu_bus_id": "0012:01:00.0",
+      "architecture": "aarch64",
+      "kernel": "6.1.38+",
+      "observed_link": "16.0 GT/s PCIe x16",
+      "numa_reported": "2",
+      "hashes": {
+        "manifest": "0006a5ae71fa8f30cc612b46f32198f39022bc46b02ccc95c0fc48cdedb9630b",
+        "transfer": "5bdb0012102d26b4132fef210a1b4c752cecca99c8ef3b535b2df7ba49a093d8",
+        "cpu_topology": "e67dedac08e1512adb8789b27c354332d9f4d4ce19baa93a319803db7db1c8ed"
+      }
+    },
+    {
+      "node": "tupi4",
+      "campaign": "pcad-tupi4-job832078_20261018T063429Z",
+      "cpu": "Intel(R) Core(TM) i9-14900KF",
+      "gpu_reported": "NVIDIA GeForce RTX 4090",
+      "gpu_bus_id": "0000:01:00.0",
+      "architecture": "x86_64",
+      "kernel": "6.12.85+deb12-amd64",
+      "observed_link": "16.0 GT/s PCIe x16",
+      "numa_reported": "1",
+      "hashes": {
+        "manifest": "51b62d83a6a8f0d7c33fe5a5743d324e2098f6e7a3da8cacb0afffc2f32af7ee",
+        "transfer": "25a777f1527b5a8ff81957d7a0bd81d26ed04108eebc3bbfd6478d0ce4b81bbc",
+        "cpu_topology": "4d2fd9531eba76b22bbd709aef7747bbcba2749d3e83ad506298239e2ccbc7c6"
+      }
+    }
+  ]
+}

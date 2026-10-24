@@ -1,0 +1,47 @@
+[
+  {
+    "key": "doe",
+    "file": "aula09-exp-design.pdf",
+    "sha256": "6fb85280032f418afe9fe2715b077ea679c8b1f272b72ae06adb80c55a930789",
+    "pages": 24,
+    "metadata_title": "Comp. Syst. Perf. Analysis - Experimental Design",
+    "metadata_author": "Prof. Lucas Mello Schnorr",
+    "cover_text": "Comp. Syst. Perf. Analysis\nExperimental Design\nProf. Lucas Mello Schnorr\n1 / 16"
+  },
+  {
+    "key": "measurement",
+    "file": "aula11-medicao-pt-br.pdf",
+    "sha256": "617b2609be6801f43a2a81772921b9248226c393b4900a5edd1bf8d56ba0e230",
+    "pages": 44,
+    "metadata_title": "Análise de Desempenho de Sist. Comp. - Medição",
+    "metadata_author": "Prof. Lucas Mello Schnorr",
+    "cover_text": "Análise de Desempenho de Sist. Comp.\nMedição\nProf. Lucas Mello Schnorr\n1 / 16"
+  },
+  {
+    "key": "literate",
+    "file": "lecture_literate_programming.pdf",
+    "sha256": "74e7fbdc08ad6fcb60ed46c3d82bcc5cf73e18965184360acda06769731bc576",
+    "pages": 12,
+    "metadata_title": "Litterate programming",
+    "metadata_author": "Arnaud Legrand",
+    "cover_text": "Litterate programming\nLucas M. Schnorr\nComp. Syst. Perf. Analysis\n1 / 12"
+  },
+  {
+    "key": "reproducible",
+    "file": "Reproducible Research/lecture_reproducible_research.pdf",
+    "sha256": "ae3a929db4a4ca780ac96a2ac48ad7db52b4c9ddc8e47c929c26719488905a0e",
+    "pages": 77,
+    "metadata_title": "Reproducible Research for Computer Scientists",
+    "metadata_author": "Arnaud Legrand",
+    "cover_text": "Reproducible Research for Computer Scientists\nLucas M. Schnorr\nComp. Syst. Perf. Analysis\n1 / 38"
+  },
+  {
+    "key": "hpc",
+    "file": "Mini-Curso ERAD-RS/2020_ERAD_RS_Controle.pdf",
+    "sha256": "ade07a51b6203ee108d20a46c8de9de028ccf1cd6dc084af1923630adf31c31b",
+    "pages": 19,
+    "metadata_title": "Boas Práticas para Experimentos Computacionais de Alto Desempenho",
+    "metadata_author": "Vinícius Garcia Pinto Vinícius Garcia Pinto possui graduação em Ciência da Computação pela Universidade Federal de Santa Maria (2010), mestrado em Computação pelo Universidade Federal do Rio Grande do Sul (2013) e doutorado em Computação pela Universidade Federal do Rio Grande do Sul em cotutela com a Université Grenoble Alpes / França (2018). Foi professor da Faculdade São Francisco de Assis e da Universidade de Caxias do Sul e atualmente é professor substituto e pós-doutorando no Departamento de Informática Aplicada da Universidade Federal do Rio Grande do Sul. Tem experiência em Programação Paralela e Computação de Alto Desempenho., Lucas Leandro Nesi Lucas Leandro Nesi possui graduação em Ciência da Computação pela Universidade do Estado de Santa Catarina (2017) e mestrado pela Universidade Federal do Rio Grande do Sul (2019) e atualmente persegue um doutorado em Computação pela Universidade Federal do Rio Grande do Sul com bolsa da Coordenação de Aperfeiçoamento de Pessoal de Nível Superior (CAPES). Realiza pesquisas na área de processamento de alto desempenho, especialmente em problemas que envolvem sistemas com múltiplos nós computacionais equipados com múltiplas GPUs e CPUs., Lucas Mello Schnorr Lucas Mello Schnorr possui graduação em Ciência da Computação pela Universidade Federal de Santa Maria (2003), mestrado em Computação pela Universidade Federal do Rio Grande do Sul (2005), doutorado em Computação pela Universidade Federal do Rio Grande do Sul (2009), pós-doutorado pela Centre National de la Recherche Scientifique (2011) e pós-doutorado pela Institut National de Recherche en Informatique et en Automatique(2017). Atualmente é Professor Adjunto da Universidade Federal do Rio Grande do Sul e orientador do Programa de Pós-Graduação em Computação (nível máximo na avaliação da CAPES). Conduz pesquisas em ambiente internacional. Tem experiência na área de Ciência da Computação, com ênfase em Sistemas de Computação e Processamento de Alto Desempenho. Instituto de Informática, Universidade Federal do Rio Grande do Sul Porto Alegre, Brasil",
+    "cover_text": "Capítulo\n1\nBoas Práticas para Experimentos Computacio-\nnais de Alto Desempenho\nVinícius Garcia Pinto 1, Lucas Leandro Nesi 2, Lucas Mello Schnorr 3\nInstituto de Informática, Universidade Federal do Rio Grande do Sul\nPorto Alegre, Brasil\nResumo\nEste minicurso tem foco na análise de desempenho de aplicações paralelas para compu-\ntação de alto desempenho. O objetivo é sensibilizar os participantes sobre os fatores que\nimpactam a coleta de medidas representativas para que os experimentos sejam mais con-\nﬁáveis. O minicurso tem três partes: (a) motivar cuidados essenciais na realização de\nexperimentos computacionais para controlar a variabilidade experimental; (b) apresenta-\nção das principais formas de controlar parâmetros em sistemas Linux; e (c) como analisar\n1Vinícius Garcia Pinto possui graduação em Ciência da Computação pela Universidade Fede-\nral de Santa Maria (2010), mestrado em Computação pelo Universidade Federal do Rio Grande\ndo Sul (2013) e doutorado em Computação pela Universidade Federal do Rio Grande do Sul\nem cotutela com a Université Grenoble Alpes / França (2018). Foi professor da Faculdade São\nFrancisco de Assis e da Universidade de Caxias do Sul e atualmente é professor substituto e pós-\ndoutorando no Departamento de Informática Aplicada da Universidade Federal do Rio Grande\ndo Sul. Tem experiência em Programação Paralela e Computação de Alto Desempenho.\n2Lucas Leandro Nesi possui graduação em Ciência da Computação pela Universidade do Es-\ntado de Santa Catarina (2017) e mestrado pela Universidade Federal do Rio Grande do Sul (2019)\ne atualmente persegue um "
+  }
+]

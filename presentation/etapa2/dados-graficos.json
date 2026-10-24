@@ -1,0 +1,34 @@
+{
+  "source": "etapa2-resultados/analise-entre-jobs-2026-10-17-v3/analysis/between-job-summary.csv",
+  "source_sha256": "af1036d2320dae1af3e6807ad727c3e4e24a55da2079fa02492a302a66fcdcc7",
+  "categories": [
+    "poti2",
+    "lunaris"
+  ],
+  "bytes": 268435456,
+  "k": 1,
+  "estimand": "equal-weight mean between jobs of sum(bytes)/sum(elapsed_ms)/1e6",
+  "scope": "descriptive selected condition; no confidence intervals in these bars",
+  "data": {
+    "H2D": {
+      "pageable": [
+        14.7706835723901,
+        17.3455727662407
+      ],
+      "pinned": [
+        23.8888409563928,
+        27.5650047053678
+      ]
+    },
+    "D2H": {
+      "pageable": [
+        14.2787629745587,
+        17.5978367481127
+      ],
+      "pinned": [
+        26.1477627413499,
+        27.5235013353293
+      ]
+    }
+  }
+}
