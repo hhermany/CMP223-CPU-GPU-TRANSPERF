@@ -1,6 +1,6 @@
 # Análise experimental de transferências RAM–GPU: progresso e validação dos métodos
 
-> Revisão de24/10/2026:89.600medidas/20jobs em8nós analisados; inventário11/11. Distribuições, dependência descritiva, precisão e modelos estão em `docs/REVISAO-CIENTIFICA-2026-10-24.md`. Nenhum nó replicado atende à meta5% em todas as160condições; campanha formal permanece não aprovada.
+> Revisão de 24/10/2026: 89.600 medidas em 20 jobs de 8 nós físicos; inventário das 11 famílias concluído. Distribuições, dependência, precisão e modelos estão em `docs/REVISAO-CIENTIFICA-2026-10-24.md`. Nenhum nó replicado atende à meta de semi-amplitude de 5% nas 160 condições; a campanha formal não está aprovada.
 
 
 **CMP223 — Grupo H — Etapa 2 (versão de trabalho).** Prazo confirmado: 08/11/2026, 23:59. Este texto descreve resultados preliminares e distingue validação técnica de conclusão científica. Não representa campanha formal concluída nem material já entregue.
@@ -13,7 +13,7 @@ A pergunta central é: **como B, M, D e K se associam ao tempo observado pelo ho
 
 ## 2. Ambiente de teste e limites da comparação
 
-O escopo proposto compreende onze famílias: beagle, blaise, cidia, draco, grace, hype, lunaris, poti, saude, sirius e tupi. Há pilotos validados nas onze famílias, incluindo Beagle e Blaise. Cobertura técnica não equivale a replicação ou precisão estatística; a revisão atual usa20jobs em8nós e inventário complementar das outras3famílias. A tabela final de ambientes deverá ser reconstruída dos inventários e manifestos das execuções efetivamente utilizadas, com nó físico, CPU/GPU, BusID, topologia, sistema, driver e compilador. Não substituir essa identificação por nomes de partição ou uma configuração presumida.
+O escopo proposto compreende onze famílias: beagle, blaise, cidia, draco, grace, hype, lunaris, poti, saude, sirius e tupi. Há pilotos validados nas onze famílias, incluindo Beagle e Blaise. Cobertura técnica não equivale a replicação ou precisão estatística; a revisão atual usa 20 jobs em 8 nós e inventário complementar das outras 3 famílias. A tabela final de ambientes deverá ser reconstruída dos inventários e manifestos das execuções efetivamente utilizadas, com nó físico, CPU/GPU, BusID, topologia, sistema, driver e compilador. Não substituir essa identificação por nomes de partição ou uma configuração presumida.
 
 Os jobs são submetidos ao Slurm com exclusividade solicitada. O benchmark é compilado e executado na plataforma correspondente; análise e geração dos artefatos ocorrem depois da coleta, podendo usar outro nó. Isso permite analisar dados de uma plataforma ARM em ambiente de análise x86_64 sem executar o benchmark sob emulação. A alocação e a identidade efetivamente usadas devem ser verificadas pelos registros.
 
@@ -38,7 +38,7 @@ A conta não realiza mudanças administrativas. São registrados parâmetros que
 | sirius | AMD Ryzen 9 3950X 16-Core Processor | AMD Radeon Graphics | 0000:0b:00.0 | 6.1.0-45-amd64 | 16.0 GT/s PCIe x16 | 1 |
 | tupi4 | Intel(R) Core(TM) i9-14900KF | NVIDIA GeForce RTX 4090 | 0000:01:00.0 | 6.12.85+deb12-amd64 | 16.0 GT/s PCIe x16 | 1 |
 
-Dados observados, não configuração presumida nem garantia de constância. GPU genérica permanece com o nome reportado; não completar o modelo por adivinhação. NUMA visíveis não prova posicionamento dos buffers; valor −1 no sysfs não significa nóNUMA válido. A tabela verificou 11 ambientes incluídos; cobertura técnica não aprova precisão estatística nem campanha formal. Manifesto, CPU topology e CSV são identificados por hash no JSON companheiro.
+Dados observados, não configuração presumida nem garantia de constância. GPU genérica permanece com o nome reportado; não completar o modelo por adivinhação. NUMA visíveis não prova posicionamento dos buffers; valor −1 no sysfs não significa nó NUMA válido. A tabela verificou 11 ambientes incluídos; cobertura técnica não aprova precisão estatística nem campanha formal. Manifesto, CPU topology e CSV são identificados por hash no JSON companheiro.
 
 Um piloto selecionado por nó para descrição do ambiente; esta tabela não determina J nem converte partições em réplicas. Drivers/compiladores completos permanecem nos logs e inventários das campanhas; versões não extraídas aqui não são presumidas.
 <!-- END OBSERVED ENVIRONMENTS -->
@@ -66,9 +66,9 @@ O contexto PCIe é obtido pelo BusID da GPU realmente usada pelo benchmark, com 
 
 ### Repetição, replicação e análise
 
-N designa repetições de uma condição dentro do job; J designa jobs por nó/protocolo. Linhas temporalmente dependentes não são tratadas como réplicas independentes. O conjunto ampliado contém três jobs N30 em Cidia, Hype5, Lunaris, Poti2, Saude e Sirius e um job N10 em Beagle/Blaise:89.600medições em20jobs. Pilotos de cobertura N=10 têm finalidade de validar execução nas outras plataformas, sem estimar sozinhos a variância entre jobs.
+N designa repetições de uma condição dentro do job; J designa jobs por nó/protocolo. Linhas temporalmente dependentes não são tratadas como réplicas independentes. O conjunto ampliado contém três jobs N=30 em cada um de Cidia, Hype5, Lunaris, Poti2, Saude e Sirius e um job N=10 em Beagle e Blaise, totalizando 20 jobs e 89.600 medições. Pilotos de cobertura N=10 têm finalidade de validar execução nas outras plataformas, sem estimar sozinhos a variância entre jobs.
 
-O dimensionamento anterior J9/J20 não está aprovado para o estimando atual. A revisão de24/10 mostra intervalos condicionais com semilargura superior a5% em parte das condições de todos os nós replicados. As projeções baseadas em J3 são instáveis; foi fixada calibração prospectiva de10novos jobs N30 por nó em11plataformas, com blocos completos e sem parada por resultado. Não se trata de garantia de precisão ou campanha formal.
+O dimensionamento anterior J9/J20 não está aprovado para o estimando atual. A revisão de 24/10 mostra intervalos condicionais com semi-amplitude superior a 5% em parte das condições de todos os nós replicados. As projeções baseadas em J=3 são instáveis; foi definida uma calibração prospectiva com dez blocos J completos, N=30 por condição e ordem das plataformas aleatorizada em cada bloco, sem parada baseada nos resultados. Isso não garante precisão nem constitui autorização de campanha formal.
 
 A análise examina histogramas com mais de uma definição de classes, ECDF, sequência e autocorrelação. Não remove extremos nem escolhe apenas a modalidade mais rápida de uma distribuição. Resumos por job preservam a unidade de agregação. Modelos aditivos e com interações prioritárias B×K, B×M, B×D e M×K são avaliados retendo jobs completos, sem repartir aleatoriamente linhas da mesma execução entre treino e teste. Diagnósticos de resíduos e dispersão são examinados antes de interpretar pressupostos; R² de ajuste não substitui desempenho em jobs retidos. As análises atuais são exploratórias, sem p-valores confirmatórios.
 
@@ -80,7 +80,7 @@ A análise complementar entre jobs gera médias de latência por execução, tax
 
 No caso poti2/pageable/D2H/64 KiB/K=1, observaram-se agrupamentos de latência e associação com o tamanho da condição medida anterior. Em diagnóstico reduzido com blocos/seed retidos integralmente, o modelo associativo do predecessor apresentou erro relativo absoluto mediano de 2,29–4,04%, contra 14,37–15,64% do modelo constante. A seleção desse caso ocorreu após a observação dos pilotos, portanto o resultado é exploratório. Há alocação, aquecimento e validação entre condições: a associação não identifica mecanismo causal de cache, alocador ou frequência.
 
-No lunaris, o caso selecionado não apresentou ganho material semelhante com essa covariável. Os24diagnósticos de afinidade/observador em Poti/Lunaris foram concluídos, com poucos blocos e incerteza relevante; não demonstram causa universal ou ausência de perturbação. Não é adequado atribuir os patamares a NUMA, temperatura ou relógio apenas por inspeção de histogramas. Resultados não explicados permanecem como limites e motivam diagnósticos, sem transformação dos dados para ocultá-los.
+No lunaris, o caso selecionado não apresentou ganho material semelhante com essa covariável. Os 24 diagnósticos de afinidade/observador em Poti/Lunaris foram concluídos, com poucos blocos e incerteza relevante; não demonstram causa universal ou ausência de perturbação. Não é adequado atribuir os patamares a NUMA, temperatura ou relógio apenas por inspeção de histogramas. Resultados não explicados permanecem como limites e motivam diagnósticos, sem transformação dos dados para ocultá-los.
 
 A revisão ampliada encontrou ganho dos modelos com interações, mas erros menores em referência exploratória por condição e resíduos com caudas/heterogeneidade. Não foram aceitos automaticamente os pressupostos de modelos lineares nem excluídos extremos. A tabela completa de precisão, validação por job retido e limites está em `docs/REVISAO-CIENTIFICA-2026-10-24.md`, com fontes derivadas em `manuscript/scientific-review-20261024/`. Dimensionamento formal depende da calibração prospectiva; a Etapa2 pode comunicar esses resultados preliminares e suas limitações.
 
@@ -107,7 +107,11 @@ O diário registra também tentativas que falharam, hipóteses e aprendizados. P
 
 ### Uso de IA e responsabilidade
 
-IA auxiliou leitura, organização, programação e revisão dos artefatos. Comandos e alterações são registrados e os resultados devem ser verificáveis pelos dados e scripts, sem atribuir validação científica à ferramenta. Referências, explicações e conclusões requerem revisão do grupo. Não declarar ferramentas executadas ou causas identificadas sem evidência. Esta declaração de trabalho deverá ser revisada pelo autor antes da entrega.
+Foi usado um agente de IA (ChatGPT/Codex) para leitura e cruzamento do repositório, inspeção de evidências do PCAD e do Moodle, análise de consistência, revisão metodológica, edição deste texto e preparação de código de apoio. As fontes desta revisão são o branch `etapa2-metodologia-2026-10-11` no commit-base `e545484`, os dados, manifestos, logs e revisões identificados por hash no repositório, o `Projeto.pdf` e materiais da disciplina acessados no Moodle, e os artefatos da Etapa 1 disponibilizados pelo autor.
+
+A análise comparou proveniência e hashes, reproduziu resumos por job em Python/NumPy e no Guix/R, avaliou intervalos t de 95% por condição com médias de job igualmente ponderadas e reteve jobs completos em validação holdout. Foram aceitos como verificação técnica apenas resultados reproduzidos dentro das tolerâncias registradas e entradas com proveniência identificável. Precisão insuficiente, dependência temporal, cobertura parcial ou divergência não foram convertidas em aprovação científica; nenhuma medição extrema foi removida e nenhuma causa foi inferida sem evidência.
+
+O agente consultou a fila Slurm em modo somente leitura; não submeteu, cancelou nem alterou jobs no PCAD. A assistência afetou a revisão das seções metodológicas e de resultados, a consolidação da análise, esta declaração e a organização do pacote. O autor deve conferir interpretação, texto e apresentação. Essa revisão humana ainda está pendente; o uso de IA não substitui sua aprovação. Nenhum arquivo foi enviado ao Moodle nesta revisão.
 
 ## Referências e materiais de apoio
 
@@ -116,101 +120,45 @@ IA auxiliou leitura, organização, programação e revisão dos artefatos. Coma
 - Data Science in a Box: exploração de dados e comunicação visual; materiais efetivamente acessados registrados no contexto. Não se afirma conclusão da atividade de presença.
 - Evidências primárias deste estudo: fontes do microbenchmark, manifestos, CSVs, logs, pacotes e revisões identificados no índice do pacote. Referências conferidas em `references/referencias-verificadas.bib`, com hashes e capas em `references/fontes-verificadas.json`. Créditos de duas apresentações divergem entre capa e metadados; a divergência está explicitada e não foi resolvida por suposição. Dados editoriais pendentes devem ser completados antes da versão final.
 
-<!-- BEGIN GENERATED PILOT RESULTS -->
-## Apêndice: resultados reconstruídos entre jobs
+## 7. Revisão científica e estado da calibração
 
-B=256 MiB, K=1; média com peso igual por job. Não são intervalos confirmatórios nem comparação causal entre fabricantes.
+### Base revisada e precisão
 
-| Nó | Memória | Direção | J | N/job | Latência média (ms) | Média das taxas por job (GB/s) | Média de ΣB/ΣT por job (GB/s) |
-|---|---|---|---:|---:|---:|---:|---:|
-| lunaris | pageable | D2H | 3 | 30 | 15.2828 | 17.8314 | 17.5978 |
-| poti2 | pageable | D2H | 3 | 30 | 18.8002 | 14.2791 | 14.2788 |
-| lunaris | pinned | D2H | 3 | 30 | 9.7530 | 27.5240 | 27.5235 |
-| poti2 | pinned | D2H | 3 | 30 | 10.2662 | 26.1487 | 26.1478 |
-| lunaris | pageable | H2D | 3 | 30 | 15.4759 | 17.3593 | 17.3456 |
-| poti2 | pageable | H2D | 3 | 30 | 18.1742 | 14.7714 | 14.7707 |
-| lunaris | pinned | H2D | 3 | 30 | 9.7383 | 27.5650 | 27.5650 |
-| poti2 | pinned | H2D | 3 | 30 | 11.2369 | 23.8888 | 23.8888 |
+A revisão de 24/10/2026 cobre 20 jobs completos e 89.600 medições em oito nós físicos. O inventário complementar identifica 11 de 11 famílias de nós; cobertura técnica não equivale a replicação. Os resultados abaixo descrevem a base revisada, não a campanha formal. A definição, os diagnósticos, as tabelas e os hashes estão em `docs/REVISAO-CIENTIFICA-2026-10-24.md`.
 
-## Modelos com job inteiro retido
+Para cada condição, a precisão foi calculada sobre médias de latência por job, com pesos iguais entre jobs, por intervalo t de 95%. A coluna informa quantas das 160 condições têm semi-amplitude relativa de até 5%; não é uma taxa de acerto global nem um teste de hipótese.
 
-Alvo: log da média aritmética de latência por job/condição. Erro relativo absoluto mediano nas 160 condições do job retido; intervalo abaixo mostra mínimo–máximo entre os jobs retidos, não IC.
+| Nó | Condições dentro da meta de 5% | Condições avaliadas |
+|---|---:|---:|
+| Cidia | 30 | 160 |
+| Hype5 | 36 | 160 |
+| Lunaris | 131 | 160 |
+| Poti2 | 139 | 160 |
+| Saude | 119 | 160 |
+| Sirius | 95 | 160 |
+| Beagle | Não estimável | 160; J=1, N=10 |
+| Blaise | Não estimável | 160; J=1, N=10 |
 
-| Nó | Modelo | Jobs retidos | Erro mediano relativo: mínimo–máximo |
-|---|---|---:|---:|
-| lunaris | additive | 3 | 45.47%–45.83% |
-| lunaris | interactions | 3 | 4.39%–5.47% |
-| poti2 | additive | 3 | 41.18%–41.36% |
-| poti2 | interactions | 3 | 8.11%–8.35% |
+Nenhum nó replicado atende à meta em todas as 160 condições. Beagle e Blaise têm apenas um job cada e não permitem estimar variabilidade entre jobs. Portanto, a base sustenta descrição e revisão de método, mas ainda não precisão uniforme para a meta definida.
 
-Interações são relevantes para a capacidade preditiva destes modelos/pilotos; não estabelecem mecanismo causal ou desempenho em plataformas ainda não medidas. Os resultados anteriores de modelos-piloto.R têm outro alvo (média do log); não confundir os estimandos.
+### Verificações e limites de interpretação
 
-Proveniência: campaign-index.csv, provenance.json, job-condition-summary.csv, whole-job-holdout.csv e R-session.txt.
+A reprodução independente em Python/NumPy conferiu 3.200 médias e 8.640 previsões holdout; a maior diferença na escala log foi 7,46×10⁻¹⁴. O job Guix 832988 reproduziu 17 tabelas e 1.656 hashes, com diferença absoluta máxima de 1,04×10⁻¹³. Isso valida a reconstrução numérica dos artefatos examinados, não as premissas de amostragem nem uma campanha formal.
 
+A análise exploratória examina distribuição, dependência e previsões entre jobs completos. Picos e diferenças observadas não identificam causas; os fatores de plataforma variam em conjunto, e snapshots não comprovam estabilidade durante cada cópia. Não são usados p-valores como critério de parada, não há exclusão de extremos e não se afirma efeito causal.
 
-### Leitura dos modelos complementares
+### Calibração prospectiva
 
-Erros relativos medianos nos jobs retidos: lunaris: interações 4.39–5.47%; aditivo 45.47–45.83%; poti2: interações 8.11–8.35%; aditivo 41.18–41.36%. Comparar esses erros junto dos diagnósticos, sem seleção automática por significância. O alvo é log da média aritmética por job/condição, diferente da média do log de análises anteriores. O resultado sustenta examinar interações neste desenho; não valida pressupostos de independência, mecanismo causal ou generalização para outros nós. Não foram usados p-valores para escolher um resultado significativo.
+O plano em avaliação prevê dez blocos completos por nó, com N=30 por condição e ordem de plataforma aleatorizada dentro de cada bloco. A regra de parada não usa significância. A calibração permanece distinta da campanha formal e depende de decisão metodológica documentada.
 
-As curvas dos jobs se sobrepõem em várias condições K=1, mas a escala logarítmica e a média por job podem ocultar mudanças dentro da execução. Por isso, devem ser lidas junto das sequências e distribuições, sem interpretar sobreposição visual como equivalência. A queda de latência em64KiB no lunaris é uma observação nos pilotos; sua causa não foi identificada.
+Na consulta somente leitura ao Slurm em 24/10/2026 às 18:48 UTC, completaram coleta e análise os pares Cidia 833002/833003, Sirius 833004/833005 e Lunaris 833013/833014, todos com saída 0. O controlador 833011 continuava `RUNNING` em draco4. As coletas 833006 (Beagle), 833016 (Blaise) e 833023 (Poti2) aguardavam recursos; análises e revisão dependentes também aguardavam. Esses seis jobs concluídos ainda não integram a base revisada: precisam passar por verificação científica antes de serem incorporados. O estado da fila é um registro temporal e deve ser atualizado antes da versão de entrega.
 
+### Pendências para a entrega
 
-![Latência por job em poti2, pilotos K=1](figures/poti2-between-jobs.png)
+1. Aguardar os jobs em execução e na fila sem duplicar coletas.
+2. Revisar integridade, ambiente, diagnóstico temporal e proveniência de cada bateria concluída.
+3. Atualizar a análise de precisão após a inclusão aprovada de novos jobs e manter falhas e desvios registrados.
+4. Atualizar a apresentação para refletir os 20 jobs revisados e a calibração separada; a apresentação atual ainda contém gráficos antigos de dois nós.
+5. Conferir manualmente texto, figuras, referências e pacote antes de qualquer submissão.
 
-![Latência por job em lunaris, pilotos K=1](figures/lunaris-between-jobs.png)
-<!-- END GENERATED PILOT RESULTS -->
-
-<!-- BEGIN SENSITIVITY REVIEW -->
-## Sensibilidade das escolhas de análise
-
-São os seis jobs anteriormente validados, não novas coletas. Sem remoção de extremos, normalização corretiva ou seleção de uma modalidade rápida.
-
-| Nó | Células job/condição | Pares pinned/pageable | Discordâncias de direção média versus mediana | Diferença mediana entre resumos de taxa | Diferença máxima |
-|---|---:|---:|---:|---:|---:|
-| poti2 | 480 | 240 | 0 | 0.0396% | 19.0066% |
-| lunaris | 480 | 240 | 15 | 0.2686% | 13.5804% |
-
-Diferença relativa de taxa = média(B/T)/(ΣB/ΣT)−1, dentro de cada job/condição. Não é viés de um estimador sobre o outro: são resumos distintos. Discordância de direção indica que a conclusão descritiva pinned/pageable depende do resumo; não é teste de significância ou efeito causal.
-Histogramas: FD, Sturges, Scott e cerca de dez classes (R pode ajustar limites). Picos internos estritos ignoram bordas/platôs e são somente diagnóstico de sensibilidade das barras; não estimam o número de modos da população. N=30 torna classes finas especialmente instáveis. Não selecionar a classe que favoreça uma hipótese.
-Condições ilustradas foram selecionadas após observar anomalias anteriores: exploração pós-seleção. Causas térmicas/NUMA/relógio continuam não demonstradas. Histogramas devem ser lidos junto de ECDF, sequências e controles.
-N/J formal permanece pendente; o alvo do planejamento atual é a média de latência por job. Comparações múltiplas e dependência impedem interpretar contagens como confirmação estatística.
-
-
-As figuras a seguir mostram os mesmos dados em quatro escolhas de classes, não novas execuções.
-
-![Sensibilidade das classes no poti2](sensitivity/poti2-histogram-sensitivity.png)
-
-![Sensibilidade das classes no lunaris](sensitivity/lunaris-histogram-sensitivity.png)
-<!-- END SENSITIVITY REVIEW -->
-
-
-### Piloto grace2: ampliação da cobertura
-
-O piloto de 18/10/2026 no grace2 ampliou a cobertura para oito famílias. Foram validadas 1.600 medições, 160 condições e dez repetições por condição em um único job, com CPU ARM Neoverse-V2 e GPU NVIDIA L40S. Em B=256 MiB/K=1, a banda ΣB/ΣT passou de 15,50 para 26,66 GB/s em H2D e de 23,76 para 26,31 GB/s em D2H ao comparar pageable e pinned. Pinned teve menor média de latência em 61 dos 80 pares correspondentes; não é melhoria universal.
-
-Oito condições apresentaram CV de latência acima de 10%, com máximo de 34,19%. Esses sinalizadores exploratórios não justificam exclusão nem atribuição causal a relógio, NUMA ou frequência. N=10/J=1 não dimensiona a variância entre jobs. Revisão e estatísticas estão em `grace-review/`; dados completos em `evidence/inputs/pcad-grace2-job832072_20261018T031937Z`. A campanha formal permanece dependente dos diagnósticos e da decisão N/J.
-
-
-### Piloto tupi4 e conclusão dos diagnósticos
-
-A coleta832078 e a análise832079 concluíram no tupi4, com 1.600 medidas em160condições,N=10/J=1. Integridade, fórmulasB/T e análiseGuix foram aprovadas. Em256MiB/K=1, ΣB/ΣT foi7,47/23,85GB/s H2D e7,28/26,29GB/s D2H (pageable/pinned). São resultados descritivos de uma plataforma completa; não isolam efeito de fabricante, NUMA ouPCIe. A cobertura validada agora é9/11famílias.
-
-O diagnóstico de estado completou24baterias,32condições,60repetições porbateria e quatrobraços CPUlivre/fixa × observadoroff/on. Trêsblocos porplataforma oferecem evidência exploratória limitada. Afixação na primeiraCPUpermitida não garante NUMApróximo daGPU; o terceirobloco lunaris ocorreu emoutradata. Não concluir equivalência porintervalos que incluemzero, nem causalidade térmica porsensores semligação temporal exata. Evidência e limites em `state-review/REVISAO-RETOMADA.md` e `state-review/LIMITACOES.md`. O protocoloformal ainda exige decisãoN/J fundamentada.
-
-
-### Planejamento revisado e validação complementar
-
-A reprodução complementar passou no Guix/R4.5.2, job832806, confrontando dez tabelas numéricas e a proveniência de nove ambientes com a referência localR4.6.1. Logs e343hashes internos foram conferidos. Isso valida a reconstrução da análise incluída, não a reprodução física dos experimentos. Prova: `etapa2-resultados/validacao-guix-2026-10-23`, identificada no diário.
-
-Para o alvo de média de latência por job, o planejamento exploratório com os três jobs existentes por plataforma projetou máximos de J28 no poti2 e J21 no lunaris, considerando cada uma das160condições, meta individual5%/95%t e inflação de variância1,2. A sensibilidade à estimativa incerta de variância evidencia que três jobs ainda oferecem base frágil; esses máximos não são aprovação de campanha formal. Código e tabelas em `planning/`. O controlador832811 iniciou novos pilotos N30/J3 em cidia,saude e sirius, sem remover extremos ou alterar a janela temporal.
-
-
-## Revisão das escolhas da Etapa 1
-
-A conferência da proposta efetivamente entregue confirma H2D como foco e D2H como comparação complementar. O fatorial B/M/D/K e os níveis foram preservados. A janela original terminava no retorno da última chamada; o protocolo completion-sync-v2 acrescenta a sincronização final dentro da janela para observar conclusão efetiva. Resultados das duas janelas não serão misturados como se medissem o mesmo serviço.
-
-O aquecimento atual executa cinco cópias não fracionadas por direção antes de cada condição; ele não reproduz o K da condição. Isso deve constar da descrição, pois “cinco aquecimentos por condição” sozinho não especifica a carga de aquecimento. A evolução N/J separa repetição interna de job, em continuidade com a cautela da proposta sobre dependência. O alvo atual de planejamento é latência média por job, enquanto tempo e banda H2D continuam resultados centrais. A razão com a referência PCIe permanece contextual: não mede utilização nem eficiência isolada do barramento.
-
-Os inventários das nove campanhas selecionadas contêm versões reportadas de compiladores, mas apenas três incluem hash nativo e ldd no manifesto. Os três hashes foram encontrados em executáveis arquivados e conferidos. Nas seis campanhas antigas, a ligação entre manifesto, binário e bibliotecas não está igualmente completa; não presumimos essa evidência. O ldd registra dependências dinâmicas visíveis, não todo componente estático ou carregado via dlopen. A nova coleta amplia esses metadados. Tabela e auditoria em `software-evidence-v2/`.
-
-A Etapa 2 exige progresso e validação dos métodos, resultados preliminares e dificuldades/soluções; a análise completa e o relatório ACM final pertencem à Etapa 3. O tgz de preparação atual é um subconjunto revisável, não a integralidade final do diretório solicitada para submissão. A composição final ainda precisa incluir as evidências selecionadas, fontes e apresentação, com verificação humana declarada. O uso de IA não substitui a interpretação e conferência pelo autor.
+A Etapa 2 segue como relatório parcial revisável. A campanha formal não está aprovada, a apresentação requer atualização e a revisão humana está pendente.
