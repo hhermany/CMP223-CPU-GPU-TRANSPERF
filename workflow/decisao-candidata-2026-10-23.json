@@ -1,0 +1,22 @@
+{
+  "status": "candidate-pending-replicated-pilots",
+  "protocol": "completion-sync-v2",
+  "formal_authorized": false,
+  "primary_estimand": "arithmetic mean elapsed_ms per condition within job, equal job weights within physical node",
+  "within_job_repetitions_pilot": 30,
+  "warmup": 5,
+  "anomalies_reviewed": true,
+  "controls_reviewed": true,
+  "platform_coverage_reviewed": false,
+  "affinity": "allocation default; no forced first CPU",
+  "memory_policy": "system default, observed not controlled",
+  "observer_main": false,
+  "trace_main": false,
+  "target_relative_halfwidth": 0.05,
+  "confidence_level": 0.95,
+  "variance_inflation": 1.2,
+  "planned_formal_jobs": null,
+  "planning_input_sha256": "5ff0774c4c645a9f15841369226960621dd3d7c6c40ebb90c4b2b8ca0b123433",
+  "planning_script_sha256": "9cefd2894fa8ef63a81c3b40a6efc5cf39aacace02ea9fd8803ea8db7e86374c",
+  "review_reference": "docs/PROTOCOLO-E-PLANEJAMENTO-2026-10-23.md"
+}

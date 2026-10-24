@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "conditions": 160,
+  "statistics": [
+    "mean_elapsed_ms",
+    "median_elapsed_ms",
+    "mean_GBps",
+    "measured_window_GBps"
+  ],
+  "relative_tolerance": 1e-12,
+  "absolute_tolerance": 1e-12
+}

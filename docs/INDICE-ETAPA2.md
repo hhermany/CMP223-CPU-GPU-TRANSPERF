@@ -1,0 +1,18 @@
+# Etapa 2 — pontos de entrada
+
+Estado: preparação e pilotos; campanha formal ainda depende de decisão de precisão e controles. Prazo informado: 08/11/2026. Este índice não transforma resultados exploratórios em resultados formais.
+
+- `docs/AUDITORIA-METODOLOGICA-2026-10-23.md`: método, evidências e ajustes pendentes.
+- `docs/PROTOCOLO-E-PLANEJAMENTO-2026-10-23.md`: janela, estimando e dimensionamento candidato.
+- `docs/CONTROLES-E-LIMITES-PCAD.md`: controles possíveis, observáveis e inacessíveis.
+- `docs/REPRODUCAO-FLUXO-GUIX.md`: coleta e análise no PCAD.
+- `scripts/fluxo_etapa2.py`: orquestração, logs, validação, análise e arquivo por bateria.
+- `scripts/reproduzir_analise_parcial.py`: reconstrução da análise arquivada, sem GPU.
+- `scripts/preparar_pacote_parcial.py`: pacote revisável, agora incluindo apresentação.
+- `manuscript/etapa2-parcial.md`: redação de trabalho; `manuscript/rendered/relatorio-parcial.html`: relatório de origem identificada.
+- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx`: slides preliminares no modelo da Etapa 1.
+- `presentation/etapa2/dados-graficos.json`: valores descritivos dos gráficos e hash da fonte; regenerar por `scripts/preparar_dados_slides.py`.
+
+Não executar benchmark no frontend. Usar alocação Slurm e planos apropriados ao nó. Preservar os snapshots dos jobs em andamento; ajustes na árvore de trabalho valem para novas execuções, sem reescrever baterias arquivadas. Não usar projeções intrajob antigas como aprovação de N/J para a média de latência entre jobs. O ambiente Guix de análise não fixa kernel, driver ou hardware.
+
+O repositório contém fontes e evidências selecionadas. Os arquivos integrais de baterias, runtime externo e índices operacionais continuam identificados separadamente; não presumir que todo arquivo não rastreado deva entrar no Git.

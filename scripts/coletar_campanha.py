@@ -15,6 +15,7 @@ import shutil
 import socket
 import subprocess
 import tarfile
+import time
 from pathlib import Path
 
 
@@ -69,14 +70,46 @@ def execute(command: list[str], stdout_path: Path, stderr_path: Path) -> dict:
         with stdout_path.open("w", encoding="utf-8") as stdout, stderr_path.open(
             "w", encoding="utf-8"
         ) as stderr:
-            result = subprocess.run(
+            is_measurement = stdout_path.name == 'transfer.csv'
+            bound_cpu = os.getenv('CMP223_BIND_CPU') if is_measurement else None
+            if bound_cpu == 'first-allowed':
+                bound_cpu = str(min(os.sched_getaffinity(0)))
+            if bound_cpu is not None and int(bound_cpu) not in os.sched_getaffinity(0):
+                raise ValueError('CPU solicitada fora da alocação permitida')
+            monitored = is_measurement and os.getenv('CMP223_DIAGNOSTIC_SAMPLING') == '1'
+            if monitored:
+                process = subprocess.Popen(command, stdout=stdout, stderr=stderr,
+                    preexec_fn=(lambda: os.sched_setaffinity(0,{int(bound_cpu)})) if bound_cpu else None)
+                samples = []
+                while True:
+                    state = {'utc':dt.datetime.now(dt.timezone.utc).isoformat(),
+                             'monotonic_ns':time.monotonic_ns(),'pid':process.pid}
+                    for name in ('status','stat','numa_maps'):
+                        try: state[name]=Path(f'/proc/{process.pid}/{name}').read_text()
+                        except OSError as e: state[name]={'error':str(e)}
+                    paths=list(Path('/sys/devices/system/cpu').glob('cpu[0-9]*/cpufreq/scaling_cur_freq'))
+                    paths+=list(Path('/sys/class/hwmon').glob('hwmon*/temp*_input'))
+                    values={}
+                    for path in paths:
+                        try: values[str(path)]=path.read_text().strip()
+                        except OSError as e: values[str(path)]={'error':str(e)}
+                    state['sysfs']=values; samples.append(state)
+                    if process.poll() is not None: break
+                    time.sleep(1)
+                returncode=process.wait()
+                stdout_path.with_name('diagnostic-state.json').write_text(json.dumps({
+                    'interval_seconds':1,'bound_cpu':bound_cpu,'samples':samples,
+                    'scope':'diagnostic only; observer competes for resources; not main measurements; GPU state is pre/post only'},indent=2))
+            else:
+                result = subprocess.run(
                 command,
                 stdout=stdout,
                 stderr=stderr,
                 text=True,
                 check=False,
+                preexec_fn=(lambda: os.sched_setaffinity(0,{int(bound_cpu)})) if bound_cpu else None,
             )
-        returncode = result.returncode
+                returncode = result.returncode
     except OSError as exc:
         # Comando nao pode nem ser executado (ex: binario de arquitetura
         # incompativel, "Exec format error" em nodes ARM/aarch64 como o
@@ -175,6 +208,58 @@ def parse_csv(path: Path) -> dict:
         "single_gpu_identity": len(gpu_names) == 1 and len(pci_bus_ids) == 1,
         "header": list(rows[0].keys()) if rows else [],
     }
+
+
+def state_snapshot(destination: Path, phase: str) -> None:
+    """Pré/pós-bateria; não concorre com as transferências nem fixa frequências."""
+    def read(path):
+        try:
+            return Path(path).read_text().strip()
+        except OSError as exc:
+            return {"error": str(exc)}
+    state = {
+        "phase": phase, "utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "monotonic_ns": time.monotonic_ns(),
+        "collector_affinity": sorted(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else None,
+        "requested_benchmark_binding": os.getenv('CMP223_BIND_CPU'),
+        "process_status": read('/proc/self/status'),
+        "clocksource": read('/sys/devices/system/clocksource/clocksource0/current_clocksource'),
+        "smt_active": read('/sys/devices/system/cpu/smt/active'),
+        "cpu_frequency": {}, "sensors": {},
+        "scope": "outside benchmark; pre/post snapshots do not demonstrate constant clocks/temperature during measurements; collector affinity is inherited unless explicit child binding",
+    }
+    # Read-only context, outside benchmark timing. Missing/denied values stay explicit.
+    state['system_context'] = {path: read(path) for path in (
+        '/proc/sys/kernel/numa_balancing', '/proc/sys/vm/swappiness',
+        '/sys/kernel/mm/transparent_hugepage/enabled',
+        '/sys/kernel/mm/transparent_hugepage/defrag',
+        '/sys/devices/system/cpu/cpufreq/boost',
+        '/sys/devices/system/cpu/intel_pstate/no_turbo',
+        '/sys/devices/system/cpu/intel_pstate/status',
+        '/sys/module/pcie_aspm/parameters/policy',
+        '/sys/devices/system/clocksource/clocksource0/available_clocksource',
+        '/proc/meminfo', '/proc/loadavg', '/proc/pressure/cpu',
+        '/proc/pressure/memory', '/proc/pressure/io', '/proc/self/cgroup',
+        '/proc/self/limits', '/proc/sys/kernel/perf_event_paranoid',
+        '/proc/sys/kernel/kptr_restrict')}
+    state['cpu_idle'] = {str(p): read(p) for pattern in
+        ('cpu[0-9]*/cpuidle/state*/name', 'cpu[0-9]*/cpuidle/state*/disable')
+        for p in Path('/sys/devices/system/cpu').glob(pattern)}
+    state['scope_limitations'] = [
+        'Read access does not imply permission to change any setting.',
+        'CPU governor performance does not prove fixed CPU frequency or disabled boost.',
+        'Snapshots cannot identify transient throttling, interrupts, background services or per-transfer link state.',
+        'Exclusive Slurm allocation does not remove OS/firmware work or guarantee identical initial thermal state.',
+        'Collector affinity and allowed NUMA nodes do not establish actual GPU-buffer memory placement.',
+        'Absent or denied paths remain unavailable; no sudo, sysctl writes or administrative changes are attempted.'
+    ]
+    for cpu in Path('/sys/devices/system/cpu').glob('cpu[0-9]*/cpufreq'):
+        state['cpu_frequency'][cpu.parent.name] = {name: read(cpu/name) for name in
+            ('scaling_driver','scaling_governor','scaling_min_freq','scaling_max_freq','scaling_cur_freq','cpuinfo_min_freq','cpuinfo_max_freq')}
+    for sensor in Path('/sys/class/hwmon').glob('hwmon*'):
+        state['sensors'][str(sensor)] = {'name': read(sensor/'name'), 'device': str((sensor/'device').resolve()),
+            'temperatures': {p.name: {'raw': read(p), 'label': read(p.with_name(p.name.replace('_input','_label')))} for p in sensor.glob('temp*_input')}}
+    destination.write_text(json.dumps(state, indent=2, ensure_ascii=False)+'\n')
 
 
 def read_sysfs_pcie(bus_id: str) -> dict:
@@ -337,7 +422,8 @@ def main() -> int:
             "K_granularity": "manipulated; levels = parameters.k_levels (number of chunked copy calls per condition; BW_eff = bytes/T, never k*bytes/T)",
         },
         "fixed_condition": {
-            "timed_operation": "blocking cudaMemcpy/hipMemcpy only (a single timer spans all k sub-calls of a condition)",
+            "timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+            "bandwidth_estimand": "effective host-observed completion bandwidth B/(elapsed_ms*1e6) in decimal GB/s; includes API/staging/final wait, not isolated PCIe capacity; K divides B",
             "timer": "std::chrono::steady_clock",
             # Nome deliberadamente diferente da coluna do CSV "condition_order"
             # (inteiro 1..C, a ordem realmente usada numa repetição) -- este
@@ -368,12 +454,19 @@ def main() -> int:
         },
     }
 
+    state_snapshot(campaign_dir / 'state-before.json', 'before-benchmark')
+    manifest['native_binary'] = {'sha256': sha256(args.benchmark),
+        'scope': 'native CUDA/HIP toolchain and GPU driver remain platform dependencies; ldd covers linked libraries, not every dlopen library'}
+    manifest['commands'].append(execute(['ldd', str(args.benchmark.resolve())],
+        campaign_dir/'native-linked-libraries.txt', campaign_dir/'native-linked-libraries.stderr'))
     run_record = execute(
         benchmark_command,
         campaign_dir / "transfer.csv",
         campaign_dir / "benchmark.stderr",
     )
-    manifest["commands"].append(run_record)
+    # Keep the benchmark command first: validation contract checks its exit.
+    manifest["commands"].insert(0, run_record)
+    state_snapshot(campaign_dir / 'state-after.json', 'after-benchmark')
     if run_record["returncode"] != 0:
         (campaign_dir / "manifest.json").write_text(
             json.dumps(manifest, indent=2, ensure_ascii=False) + "\n",

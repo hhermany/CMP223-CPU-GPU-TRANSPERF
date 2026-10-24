@@ -1,0 +1,82 @@
+{
+  "scope": "descriptive only,256MiB,K1;one selected job per platform;sumB/sumT;no confidence intervals or hardware causal ranking",
+  "sources": [
+    {
+      "node": "poti2",
+      "campaign_id": "pcad-poti2-job830181_20261011T051812Z",
+      "csv_sha256": "078aecb6362da10badcf192a8df6905249553f6dc9ef84c3b88e8e365b5964a3",
+      "N": 30,
+      "J": 1,
+      "H2D_pageable": 14.759242922034497,
+      "H2D_pinned": 23.88630375423255,
+      "D2H_pageable": 14.296796506827224,
+      "D2H_pinned": 26.053806271821422
+    },
+    {
+      "node": "lunaris",
+      "campaign_id": "pcad-lunaris-job830183_20261011T051814Z",
+      "csv_sha256": "6702d4c4ae691aed59f78322a5b57719319a0e935f6cd04cfcad163059bc3ce0",
+      "N": 30,
+      "J": 1,
+      "H2D_pageable": 17.283321857638892,
+      "H2D_pinned": 27.56359075125316,
+      "D2H_pageable": 16.57206167909188,
+      "D2H_pinned": 27.521182804537336
+    },
+    {
+      "node": "draco3",
+      "campaign_id": "pcad-draco3-job832013_20261017T212230Z",
+      "csv_sha256": "a27bc0a39ca241cf0edc4a96a42ff895799437346c4010ea961cccfd374831d5",
+      "N": 10,
+      "J": 1,
+      "H2D_pageable": 2.944259170793455,
+      "H2D_pinned": 6.22451830336747,
+      "D2H_pageable": 2.756004899784097,
+      "D2H_pinned": 6.690919641968524
+    },
+    {
+      "node": "cidia",
+      "campaign_id": "pcad-cidia-job831980_20261017T203558Z",
+      "csv_sha256": "1323e550ef6be6970032221e436c12610f020748d39629cbe909ce6d1ead2ced",
+      "N": 10,
+      "J": 1,
+      "H2D_pageable": 7.539527732997694,
+      "H2D_pinned": 7.886152095854574,
+      "D2H_pageable": 4.5550767549534585,
+      "D2H_pinned": 8.54426167186384
+    },
+    {
+      "node": "hype5",
+      "campaign_id": "pcad-hype5-job831992_20261017T204955Z",
+      "csv_sha256": "e385faa8b774cf480c5df3a12deb2646ef0034f440e33031e095bf007d022f68",
+      "N": 10,
+      "J": 1,
+      "H2D_pageable": 7.697385875447801,
+      "H2D_pinned": 9.486399697317802,
+      "D2H_pageable": 9.643001900925631,
+      "D2H_pinned": 10.752160613434365
+    },
+    {
+      "node": "saude",
+      "campaign_id": "pcad-saude-job831983_20261017T204138Z",
+      "csv_sha256": "a768c76a4692ad8b3f36b7fd6904cd905545e54e0194cc2b9898f6599189ea32",
+      "N": 10,
+      "J": 1,
+      "H2D_pageable": 8.899295017966395,
+      "H2D_pinned": 11.998604412278526,
+      "D2H_pageable": 10.983114464491893,
+      "D2H_pinned": 13.163183959771953
+    },
+    {
+      "node": "sirius",
+      "campaign_id": "pcad-sirius-job831990_20261017T204607Z",
+      "csv_sha256": "d14db26d3ccb1007ec2a5cdcf0edf0bd8a96496fdccbeb5129448c82252ca883",
+      "N": 10,
+      "J": 1,
+      "H2D_pageable": 18.018780473073356,
+      "H2D_pinned": 27.974043558148896,
+      "D2H_pageable": 16.238968193194435,
+      "D2H_pinned": 25.240304905863137
+    }
+  ]
+}

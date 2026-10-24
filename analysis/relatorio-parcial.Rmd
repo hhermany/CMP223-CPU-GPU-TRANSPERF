@@ -1,0 +1,73 @@
+---
+title: "CMP223 — Etapa 2: progresso e validação"
+output:
+  html_document:
+    self_contained: true
+    toc: true
+    toc_depth: 2
+    code_folding: hide
+params:
+  bundle: ""
+  reconstructed: ""
+---
+
+```{r setup, include=FALSE}
+bundle<-normalizePath(params$bundle,mustWork=TRUE)
+rebuilt<-normalizePath(params$reconstructed,mustWork=TRUE)
+knitr::opts_chunk$set(echo=TRUE,warning=TRUE,message=FALSE)
+```
+
+<style>
+table { display:block; max-width:100%; overflow-x:auto; }
+th { white-space:normal; overflow-wrap:anywhere; }
+pre { overflow-x:auto; }
+img { max-width:100%; height:auto; }
+</style>
+
+Tabelas largas permitem rolagem horizontal. O código pode ser expandido para auditoria.
+
+Este caderno reúne a interpretação revisada e resultados reconstruídos por código.
+É uma versão parcial para revisão do autor; não declara validação humana já realizada.
+
+```{r interpretation, echo=TRUE, results='asis'}
+text<-paste(readLines(file.path(bundle,'manuscript/etapa2-parcial.md'),warn=FALSE),collapse='\n')
+for(node in c('poti2','lunaris')) {
+ text<-gsub(paste0('figures/',node,'-between-jobs.png'),file.path(rebuilt,'analysis',paste0(node,'-between-jobs.png')),text,fixed=TRUE)
+ text<-gsub(paste0('sensitivity/',node,'-histogram-sensitivity.png'),file.path(rebuilt,'sensitivity',paste0(node,'-histogram-sensitivity.png')),text,fixed=TRUE)
+}
+cat(text,sep='\n')
+```
+
+## Tabelas reconstruídas e interpretação
+
+```{r regenerated-planning}
+planning<-read.csv(file.path(rebuilt,'planning/planning-summary.csv'))
+names(planning)<-c('Nó','Condições','J mediano','J máximo','Sensibilidade σ')
+knitr::kable(planning,caption='Planejamento exploratório por latência; não aprovado para coleta formal.')
+```
+
+A diferença entre projeção pontual e sensibilidade mostra a fragilidade de planejar
+com apenas três jobs. Esses valores não são uma regra de parada nem uma garantia
+de precisão. A identificação das condições extremas permanece na tabela completa.
+
+```{r generated-sensitivity}
+sensitivity<-read.csv(file.path(rebuilt,'sensitivity/sensitivity-summary.csv'))
+display<-data.frame(Nó=sensitivity$node,Pares=sensitivity$paired_memory_cells,Discordâncias=sensitivity$mean_median_memory_direction_disagreements,check.names=FALSE)
+display[['Diferença máxima (%)']]<-round(100*sensitivity$maximum_relative_rate_difference,2)
+knitr::kable(display,caption='Sensibilidade exploratória das classes e resumos; casos escolhidos após o piloto.')
+```
+
+A escolha das classes modifica a aparência dos histogramas. Picos não identificam
+causa; sequência e ECDF são evidências complementares, preservando extremos.
+
+## Proveniência e dependências
+
+```{r provenance}
+index<-read.csv(file.path(rebuilt,'campaign-index.csv'))
+knitr::kable(index[c('node','block','run')],col.names=c('Nó','Bloco','Execução'),caption='Entradas da análise entre jobs; caminhos completos no campaign-index.csv.')
+cat(readLines(file.path(rebuilt,'analysis/R-session.txt')),sep='\n')
+sessionInfo()
+```
+
+Hashes de entrada, comandos, stdout/stderr e comparações numéricas acompanham o
+pacote. A reprodução da análise não substitui repetição física em hardware equivalente.

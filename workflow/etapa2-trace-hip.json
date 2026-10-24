@@ -1,0 +1,30 @@
+{
+  "phase": "diagnostic-trace",
+  "usage_authorized": true,
+  "analysis_engine": "r-project-library",
+  "analysis_partition": "shared",
+  "analysis_node": "draco7",
+  "n_decision": null,
+  "collection": {
+    "partition": "lunaris",
+    "nodelist": "lunaris",
+    "time": "00:10:00",
+    "repetitions": 30,
+    "warmup": 5,
+    "seed": 22301,
+    "sizes_bytes": [
+      1024,
+      1048576
+    ],
+    "memory_modes": [
+      "pageable",
+      "pinned"
+    ],
+    "k_levels": [
+      1,
+      4
+    ]
+  },
+  "analysis_environment": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/R-rebuilt-830390",
+  "trace_mode": "aggregate"
+}

@@ -1,0 +1,88 @@
+---
+title: "CMP223 — caderno de análise de uma bateria"
+output: html_document
+params:
+  campaign: ""
+  output: ""
+---
+
+## Pergunta e protocolo
+
+Como B, M, D e K se associam ao tempo e à banda de transferência bloqueante
+RAM–GPU? K divide o mesmo total B; a banda é B/T. Comparações entre máquinas
+incluem diferenças de CPU, GPU, driver e topologia, sem isolar causalmente o fabricante.
+
+Métrica: o relógio monotônico do host cobre K chamadas que transferem **B total**
+e a sincronização final da GPU. A sincronização anterior, alocação, inicialização,
+aquecimento e validação ficam fora. Banda efetiva = B/(tempo em ms × 10⁶), em
+GB/s decimais; inclui chamadas/staging/espera e não isola a capacidade física PCIe.
+
+`mean_GBps` é a média das taxas B/T por medição. `measured_window_GBps` é
+ΣB/ΣT das janelas medidas, sem contabilizar intervalos entre elas. As duas
+estatísticas têm estimandos diferentes. Latência e banda derivam das mesmas
+observações. IC intrajob/projeções nesta tabela são exploratórios e condicionais;
+não substituem replicação entre jobs nem decisão de N formal.
+
+```{r analyse, echo=TRUE}
+stopifnot(nzchar(params$campaign), nzchar(params$output))
+campaign <- normalizePath(params$campaign, mustWork = TRUE)
+output <- normalizePath(params$output, mustWork = TRUE)
+summary <- readr::read_csv(file.path(output, "summary.csv"), show_col_types = FALSE)
+knitr::kable(summary)
+```
+
+## Figuras reconstruídas desta bateria
+
+```{r figures, echo=TRUE, out.width='100%'}
+knitr::include_graphics(file.path(output,c('bandwidth.png','latency.png')), rel_path=FALSE)
+```
+
+Cada curva mantém B, M, D e K identificados. Linhas ligam condições medidas;
+não representam observações intermediárias nem um modelo físico ajustado.
+Histogramas, ECDF e sequências estão nos arquivos diagnósticos desta análise.
+Escalas livres nesses diagnósticos ajudam a observar forma e deriva, mas não
+permitem comparar diretamente alturas entre painéis. Examinar mais de uma
+configuração de classes antes de descrever uma distribuição como multimodal.
+
+## Interpretação a preencher após a inspeção
+
+- Registrar tendências, interações e condições com maior variabilidade.
+- Investigar multimodalidade: mistura de condições, resolução do relógio,
+  arredondamento, estado térmico, afinidade e concorrência são hipóteses a testar.
+- Conferir dependência temporal antes de interpretar IC, projetar N ou ajustar modelos.
+- Registrar hipóteses corroboradas ou refutadas, dificuldades, falhas e limitações.
+
+## Proveniência
+
+```{r provenance}
+cat(readLines(file.path(output, "provenance.txt")), sep = "\n")
+sessionInfo()
+```
+
+Figuras e tabelas devem ser reconstruídas pelo script etapa2.R a partir desta
+campanha identificada; resultados preliminares não estabelecem a decisão de N.
+
+
+## Contexto do link PCIe
+
+```{r pcie-context, echo=TRUE, results='asis'}
+pcie_file <- file.path(output, 'pcie-context-summary.csv')
+if (file.exists(pcie_file)) {
+  pcie <- readr::read_csv(pcie_file, show_col_types=FALSE)
+  for (i in seq_len(nrow(pcie))) {
+    print(knitr::kable(data.frame(
+      Campo=c('GPU: BusID','Taxa observada','Largura observada','Payload codificado (GB/s)',
+              'Maior razão banda/payload','Medições acima do payload observado','Estado'),
+      Valor=as.character(unlist(pcie[i,c('pci_bus_id','observed_speed','observed_width',
+        'observed_payload_GBps','effective_rate_over_observed_payload_max',
+        'measurements_above_observed_payload','status')])))))
+  }
+}
+```
+
+A razão usa a capacidade de payload codificado do link observado após a bateria,
+associado ao BusID do CSV. Não é utilização medida do barramento nem capacidade
+sustentada garantida. Estados de link durante cada transferência não foram
+observados. Razões acima de um exigem investigação do denominador e da medição;
+não são truncadas ou usadas para excluir dados. Formatos desconhecidos ficam
+indisponíveis, sem inferir geração ou largura.

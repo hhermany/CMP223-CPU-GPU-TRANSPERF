@@ -1,0 +1,19 @@
+{
+  "status": "EXPLORATORY_NOT_APPROVED",
+  "input": "etapa2-resultados/analise-entre-jobs-2026-10-17-v3/analysis/job-condition-summary.csv",
+  "input_sha256": "5ff0774c4c645a9f15841369226960621dd3d7c6c40ebb90c4b2b8ca0b123433",
+  "script": "analysis/planejamento-latencia.R",
+  "script_sha256": "9cefd2894fa8ef63a81c3b40a6efc5cf39aacace02ea9fd8803ea8db7e86374c",
+  "command": [
+    "Rscript",
+    "--vanilla",
+    "analysis/planejamento-latencia.R",
+    "etapa2-resultados/analise-entre-jobs-2026-10-17-v3/analysis/job-condition-summary.csv",
+    "etapa2-resultados/planejamento-latencia-2026-10-23"
+  ],
+  "tables": {
+    "planning-latency.csv": "e585a9cac184fb32bfbcc1974bb2780be086521e1b202ef7106fdfb124848e4d",
+    "planning-summary.csv": "94d549ef34d7c96912f6bfa5f73788889166b8db0166f486c8c00621e64840b0"
+  },
+  "runtime": "R4.6.1 local; not yet Guix validated"
+}

@@ -1,0 +1,8 @@
+{
+  "source_bundle": "CMP223-Etapa2-preparacao-20261023T043415Z",
+  "job": 832820,
+  "status": "GUIX_PARTIAL_NUMERIC_REPRODUCTION_PASS",
+  "html_sha256": "db5896ba6e14a7fe1d9af4ee7f4859e9c04138978669ea8caad5c44d97a85085",
+  "internal_hashes_verified": 356,
+  "visual_review": "Tables inspected in narrow browser panel; 4 embedded figures; expandable code; plot margins widened"
+}
