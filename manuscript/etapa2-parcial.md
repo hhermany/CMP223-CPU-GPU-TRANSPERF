@@ -151,7 +151,7 @@ A análise exploratória examina distribuição, dependência e previsões entre
 
 O plano em avaliação prevê dez blocos completos por nó, com N=30 por condição e ordem de plataforma aleatorizada dentro de cada bloco. A regra de parada não usa significância. A calibração permanece distinta da campanha formal e depende de decisão metodológica documentada.
 
-Na consulta somente leitura ao Slurm em 24/10/2026 às 18:48 UTC, completaram coleta e análise os pares Cidia 833002/833003, Sirius 833004/833005 e Lunaris 833013/833014, todos com saída 0. O controlador 833011 continuava `RUNNING` em draco4. As coletas 833006 (Beagle), 833016 (Blaise) e 833023 (Poti2) aguardavam recursos; análises e revisão dependentes também aguardavam. Esses seis jobs concluídos ainda não integram a base revisada: precisam passar por verificação científica antes de serem incorporados. O estado da fila é um registro temporal e deve ser atualizado antes da versão de entrega.
+Na consulta somente leitura ao Slurm em 24/10/2026 às 19:29 UTC, `sacct` confirmou como `COMPLETED`, código `0:0`, os pares de coleta/análise Cidia 833002/833003, Sirius 833004/833005 e Lunaris 833013/833014. O controlador 833011 estava `RUNNING` em draco4, com 2:53:10 de execução. As coletas 833006 (Beagle), 833016 (Blaise) e 833023 (Poti2) continuavam `PENDING (Resources)`; análises 833007, 833017 e 833024 e revisão 833015 estavam `PENDING (Dependency)`. Esses seis jobs concluídos ainda não integram a base revisada: precisam passar por verificação científica antes de serem incorporados. A fotografia da fila e os comandos estão em `docs/scientific-validation-20261024/calibration-state-20261024T192940Z.json`; o estado é temporal.
 
 ### Pendências para a entrega
 

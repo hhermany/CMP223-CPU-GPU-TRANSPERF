@@ -1,0 +1,127 @@
+{
+  "observed_utc": "2026-10-24T19:29:40Z",
+  "host": "gppd-hpc.inf.ufrgs.br",
+  "repository_path": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF",
+  "repository_branch": "etapa2-metodologia-2026-10-11",
+  "pcad_checkout_commit_at_query": "2f3ca52cb9484043fc06d0700a108fc8d759d3e4",
+  "github_branch_head_at_query": "48d71f6d79f294aafb8d10052db579da63806182",
+  "access_mode": "read-only",
+  "formal_approved": false,
+  "queries": [
+    {
+      "command": "squeue -u hhermany",
+      "returncode": 0,
+      "jobs": [
+        {
+          "job_id": "833011",
+          "partition": "shared",
+          "name": "cmp223-cal-resume",
+          "state": "RUNNING",
+          "elapsed": "2:53:10",
+          "time_limit": "1-00:00:00",
+          "nodes": 1,
+          "cpus": 1,
+          "node_or_reason": "draco4"
+        },
+        {
+          "job_id": "833006",
+          "partition": "beagle",
+          "name": "cmp223-flow-20261024",
+          "state": "PENDING",
+          "elapsed": "0:00",
+          "time_limit": "40:00",
+          "nodes": 1,
+          "cpus": 1,
+          "node_or_reason": "Resources"
+        },
+        {
+          "job_id": "833007",
+          "partition": "shared",
+          "name": "wrap",
+          "state": "PENDING",
+          "elapsed": "0:00",
+          "time_limit": "10:00",
+          "nodes": 1,
+          "cpus": 1,
+          "node_or_reason": "Dependency"
+        },
+        {
+          "job_id": "833015",
+          "partition": "shared",
+          "name": "cmp223-cal-review",
+          "state": "PENDING",
+          "elapsed": "0:00",
+          "time_limit": "1:00:00",
+          "nodes": 1,
+          "cpus": 1,
+          "node_or_reason": "Dependency"
+        },
+        {
+          "job_id": "833016",
+          "partition": "blaise",
+          "name": "cmp223-flow-20261024",
+          "state": "PENDING",
+          "elapsed": "0:00",
+          "time_limit": "40:00",
+          "nodes": 1,
+          "cpus": 1,
+          "node_or_reason": "Resources"
+        },
+        {
+          "job_id": "833017",
+          "partition": "shared",
+          "name": "wrap",
+          "state": "PENDING",
+          "elapsed": "0:00",
+          "time_limit": "10:00",
+          "nodes": 1,
+          "cpus": 1,
+          "node_or_reason": "Dependency"
+        },
+        {
+          "job_id": "833023",
+          "partition": "poti",
+          "name": "cmp223-flow-20261024",
+          "state": "PENDING",
+          "elapsed": "0:00",
+          "time_limit": "40:00",
+          "nodes": 1,
+          "cpus": 1,
+          "node_or_reason": "Resources"
+        },
+        {
+          "job_id": "833024",
+          "partition": "shared",
+          "name": "wrap",
+          "state": "PENDING",
+          "elapsed": "0:00",
+          "time_limit": "10:00",
+          "nodes": 1,
+          "cpus": 1,
+          "node_or_reason": "Dependency"
+        }
+      ]
+    },
+    {
+      "command": "sacct -j 833002,833003,833004,833005,833006,833007,833011,833013,833014,833015,833016,833017,833023,833024 -o JobID,State,ExitCode,End",
+      "returncode": 0,
+      "jobs": [
+        {"job_id": "833002", "state": "COMPLETED", "exit_code": "0:0", "end_utc": "2026-10-24T13:35:48"},
+        {"job_id": "833003", "state": "COMPLETED", "exit_code": "0:0", "end_utc": "2026-10-24T13:38:31"},
+        {"job_id": "833004", "state": "COMPLETED", "exit_code": "0:0", "end_utc": "2026-10-24T13:28:35"},
+        {"job_id": "833005", "state": "COMPLETED", "exit_code": "0:0", "end_utc": "2026-10-24T13:31:16"},
+        {"job_id": "833006", "state": "PENDING", "exit_code": "0:0", "end_utc": "Unknown"},
+        {"job_id": "833007", "state": "PENDING", "exit_code": "0:0", "end_utc": "Unknown"},
+        {"job_id": "833011", "state": "RUNNING", "exit_code": "0:0", "end_utc": "Unknown"},
+        {"job_id": "833013", "state": "COMPLETED", "exit_code": "0:0", "end_utc": "2026-10-24T13:39:43"},
+        {"job_id": "833014", "state": "COMPLETED", "exit_code": "0:0", "end_utc": "2026-10-24T13:42:21"},
+        {"job_id": "833015", "state": "PENDING", "exit_code": "0:0", "end_utc": "Unknown"},
+        {"job_id": "833016", "state": "PENDING", "exit_code": "0:0", "end_utc": "Unknown"},
+        {"job_id": "833017", "state": "PENDING", "exit_code": "0:0", "end_utc": "Unknown"},
+        {"job_id": "833023", "state": "PENDING", "exit_code": "0:0", "end_utc": "Unknown"},
+        {"job_id": "833024", "state": "PENDING", "exit_code": "0:0", "end_utc": "Unknown"}
+      ]
+    }
+  ],
+  "interpretation": "Os três pares concluídos são verificação técnica, ainda aguardam revisão científica e não entram na base revisada de 20 jobs. A calibração permanece exploratória; nenhum job foi submetido, cancelado ou alterado durante esta consulta."
+}
