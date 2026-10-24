@@ -4,15 +4,15 @@ Criada em 23/10/2026. Doze slides editáveis, com notas de fala e fontes nas not
 
 Atualização: modelo adaptado aos layouts, elementos e logo do PowerPoint efetivamente entregue na Etapa 1, confirmado pelo pacote baixado do Moodle com hash idêntico ao arquivo fornecido. Fundo cinza, identidade vermelha/preta, título e rodapés preservados. Todos os slides adaptados renderizados e inspecionados. `adaptar-modelo-etapa1.js` registra a adaptação no editor; requer `refText` contendo `references/template-etapa1.json`. `criacao-slides.js` é a versão inicial anterior ao ajuste de modelo, não o visual atual.
 
-Os valores dos gráficos atuais são lidos do CSV por `scripts/preparar_dados_slides.py` e registrados com hash em `dados-graficos.json`. São barras descritivas do recorte selecionado, sem intervalos de confiança; não usá-las sozinhas como inferência. A comparação de variabilidade permanece nas análises entre jobs.
+`dados-graficos.json` foi regenerado de `manuscript/scientific-review-20261024/entre-jobs/between-job-summary.csv`, com hash da fonte, seis plataformas com J=3, N=30, B=256 MiB e K=1. As barras são descritivas, sem intervalos de confiança; diferenças entre plataformas também refletem CPU, GPU, PCIe, driver e sistema operacional. Beagle e Blaise ficam fora desse gráfico porque J=1 não estima variabilidade entre jobs.
 
 Artefato no chat: `artifact_rOmW3krwel6MCRq4vfSfk0geuA66FstH`.
 
-Resultados principais apresentados: três jobs de poti2 e três de lunaris, 30 repetições por condição e job. As barras usam B=256 MiB, K=1 e média entre jobs de ΣB/ΣT. H2D é o foco; D2H é complementar. Resultados do Cidia ainda não incorporados aos gráficos.
+O arquivo PowerPoint ainda contém os gráficos antigos de Poti2 e Lunaris; ele não reflete os dados atuais de seis plataformas e não deve ser usado como apresentação atualizada. A revisão do deck precisa substituir os gráficos, atualizar o estado da calibração e incluir a declaração de IA exigida pelo Projeto.pdf.
 
-Os 12 slides foram inspecionados visualmente. Gráficos são editáveis; valores devem continuar ligados aos CSVs e à definição do estimador. Esta é uma versão preliminar para revisão do autor, não uma entrega final aprovada.
+Os 12 slides foram inspecionados visualmente na versão inicial. Gráficos são editáveis; valores devem continuar ligados aos CSVs e à definição do estimador. Esta é uma versão preliminar para revisão do autor, não uma entrega final aprovada.
 
-Sequência: pergunta; desenho; medição; ambientes; H2D; D2H; anomalias; N/J; reprodução; dificuldades; próximos passos, precedidos da abertura.
+O conteúdo planejado para a revisão do deck está em `roteiro-etapa2-20261024.md`: cobertura, medição, gráficos H2D/D2H de seis plataformas, precisão, modelos, dificuldades, reprodutibilidade, calibração e declaração de IA. O roteiro não substitui a edição e inspeção visual do PPTX.
 
 Antes de entregar: atualizar o estado das plataformas e dos pilotos, inserir resultados revisados, ajustar a duração ao tempo oficial e ensaiar a apresentação. Revisão humana e interpretação pelo autor permanecem necessárias.
 
