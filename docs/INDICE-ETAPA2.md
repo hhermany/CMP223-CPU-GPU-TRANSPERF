@@ -18,3 +18,7 @@ Para continuar em outro chat ou com outro agente: ler primeiro `docs/RETOMADA-PA
 Não executar benchmark no frontend. Usar alocação Slurm e planos apropriados ao nó. Preservar os snapshots dos jobs em andamento; ajustes na árvore de trabalho valem para novas execuções, sem reescrever baterias arquivadas. Não usar projeções intrajob antigas como aprovação de N/J para a média de latência entre jobs. O ambiente Guix de análise não fixa kernel, driver ou hardware.
 
 O repositório contém fontes e evidências selecionadas. Os arquivos integrais de baterias, runtime externo e índices operacionais continuam identificados separadamente; não presumir que todo arquivo não rastreado deva entrar no Git.
+
+## Revisão científica de24/10/2026
+
+Ler primeiro `REVISAO-CIENTIFICA-2026-10-24.md`:89.600medidas/20jobs analisadas, modelos e precisão conferidos independentemente, inventário11/11. Não há precisão5% em todas as condições de nenhum nó replicado. `workflow/calibracao-prospectiva-2026-10-24.json` fixa10novosjobs N30 por nó em11nós, em blocos completos, como calibração; submissão e resultados devem ser confirmados nos registros operacionais. O protocolo não aprova a campanha formal. A análise posterior automatizada não substitui interpretação científica.

@@ -1,6 +1,6 @@
 # Análise experimental de transferências RAM–GPU: progresso e validação dos métodos
 
-> Atualização de estado em24/10/2026: Beagle/Blaise concluíram e foram validados; cobertura técnica11/11. Cidia/Saude/Sirius/Hype5 têm três novos jobs N30 cada, totalizando com os dois pilotos de cobertura14baterias e60.800medidas validadas. O catálogo em `docs/retomada/evidence-index.json` é a referência atual. As análises e tabelas abaixo mantêm seus conjuntos e datas próprios; os novos dados ainda exigem revisão científica e integração. Campanha formal não aprovada.
+> Revisão de24/10/2026:89.600medidas/20jobs em8nós analisados; inventário11/11. Distribuições, dependência descritiva, precisão e modelos estão em `docs/REVISAO-CIENTIFICA-2026-10-24.md`. Nenhum nó replicado atende à meta5% em todas as160condições; campanha formal permanece não aprovada.
 
 
 **CMP223 — Grupo H — Etapa 2 (versão de trabalho).** Prazo confirmado: 08/11/2026, 23:59. Este texto descreve resultados preliminares e distingue validação técnica de conclusão científica. Não representa campanha formal concluída nem material já entregue.
@@ -13,7 +13,7 @@ A pergunta central é: **como B, M, D e K se associam ao tempo observado pelo ho
 
 ## 2. Ambiente de teste e limites da comparação
 
-O escopo proposto compreende onze famílias: beagle, blaise, cidia, draco, grace, hype, lunaris, poti, saude, sirius e tupi. Já existem pilotos atuais concluídos em poti2, lunaris, cidia, saude, sirius, hype5, draco3, grace2 e tupi4. As outras duas famílias (beagle e blaise) permanecem no escopo e dependem de agendamento e validação. A tabela final de ambientes deverá ser reconstruída dos inventários e manifestos das execuções efetivamente utilizadas, com nó físico, CPU/GPU, BusID, topologia, sistema, driver e compilador. Não substituir essa identificação por nomes de partição ou uma configuração presumida.
+O escopo proposto compreende onze famílias: beagle, blaise, cidia, draco, grace, hype, lunaris, poti, saude, sirius e tupi. Há pilotos validados nas onze famílias, incluindo Beagle e Blaise. Cobertura técnica não equivale a replicação ou precisão estatística; a revisão atual usa20jobs em8nós e inventário complementar das outras3famílias. A tabela final de ambientes deverá ser reconstruída dos inventários e manifestos das execuções efetivamente utilizadas, com nó físico, CPU/GPU, BusID, topologia, sistema, driver e compilador. Não substituir essa identificação por nomes de partição ou uma configuração presumida.
 
 Os jobs são submetidos ao Slurm com exclusividade solicitada. O benchmark é compilado e executado na plataforma correspondente; análise e geração dos artefatos ocorrem depois da coleta, podendo usar outro nó. Isso permite analisar dados de uma plataforma ARM em ambiente de análise x86_64 sem executar o benchmark sob emulação. A alocação e a identidade efetivamente usadas devem ser verificadas pelos registros.
 
@@ -26,17 +26,19 @@ A conta não realiza mudanças administrativas. São registrados parâmetros que
 
 | Nó físico | CPU reportada | GPU reportada pelo benchmark | BusID | Kernel | Link observado pós-bateria | NUMA visíveis |
 |---|---|---|---|---|---|---:|
-| poti2 | Intel(R) Core(TM) i7-14700KF | NVIDIA GeForce RTX 4070 | 0000:01:00.0 | 6.1.0-45-amd64 | 16.0 GT/s PCIe x16 | 1 |
-| lunaris | AMD Ryzen Threadripper PRO 5965WX 24-Cores | Radeon RX 7900 XT | 0000:43:00.0 | 6.1.0-49-amd64 | 16.0 GT/s PCIe x16 | 1 |
+| beagle | Intel(R) Xeon(R) CPU E5-2650 0 @ 2.00GHz | NVIDIA GeForce GTX 1080 Ti | 0000:05:00.0 | 6.1.0-45-amd64 | 5.0 GT/s PCIe x8 | 2 |
+| blaise | Intel(R) Xeon(R) CPU E5-2699 v4 @ 2.20GHz | Tesla P100-SXM2-16GB | 0000:05:00.0 | 6.1.0-52-amd64 | 8.0 GT/s PCIe x16 | 2 |
+| cidia | Intel(R) Xeon(R) Silver 4208 CPU @ 2.10GHz | NVIDIA GeForce RTX 2080 Ti | 0000:af:00.0 | 6.1.0-45-amd64 | 8.0 GT/s PCIe x16 | 2 |
 | draco3 | Intel(R) Xeon(R) CPU E5-2640 v2 @ 2.00GHz | Tesla K20m | 0000:42:00.0 | 6.1.0-45-amd64 | 5.0 GT/s PCIe x16 | 2 |
-| cidia | Intel(R) Xeon(R) Silver 4208 CPU @ 2.10GHz | NVIDIA GeForce RTX 2080 Ti | 0000:af:00.0 | 6.1.0-45-amd64 | indisponível x? | 2 |
+| grace2 | Neoverse-V2 | NVIDIA L40S | 0012:01:00.0 | 6.1.38+ | 16.0 GT/s PCIe x16 | 2 |
 | hype5 | Intel(R) Xeon(R) CPU E5-2650 v3 @ 2.30GHz | Tesla K80 | 0000:83:00.0 | 6.1.0-45-amd64 | 8.0 GT/s PCIe x16 | 2 |
+| lunaris | AMD Ryzen Threadripper PRO 5965WX 24-Cores | Radeon RX 7900 XT | 0000:43:00.0 | 6.1.0-49-amd64 | 16.0 GT/s PCIe x16 | 1 |
+| poti2 | Intel(R) Core(TM) i7-14700KF | NVIDIA GeForce RTX 4070 | 0000:01:00.0 | 6.1.0-45-amd64 | 16.0 GT/s PCIe x16 | 1 |
 | saude | Intel(R) Xeon(R) CPU E5-2620 v4 @ 2.10GHz | NVIDIA GeForce GTX 1080 Ti | 0000:06:00.0 | 6.1.0-45-amd64 | 8.0 GT/s PCIe x16 | 1 |
 | sirius | AMD Ryzen 9 3950X 16-Core Processor | AMD Radeon Graphics | 0000:0b:00.0 | 6.1.0-45-amd64 | 16.0 GT/s PCIe x16 | 1 |
-| grace2 | Neoverse-V2 | NVIDIA L40S | 0012:01:00.0 | 6.1.38+ | 16.0 GT/s PCIe x16 | 2 |
 | tupi4 | Intel(R) Core(TM) i9-14900KF | NVIDIA GeForce RTX 4090 | 0000:01:00.0 | 6.12.85+deb12-amd64 | 16.0 GT/s PCIe x16 | 1 |
 
-Dados observados, não configuração presumida nem garantia de constância. GPU genérica permanece com o nome reportado; não completar o modelo por adivinhação. NUMA visíveis não prova posicionamento dos buffers; valor −1 no sysfs não significa nóNUMA válido. A tabela cobre apenas os ambientes incluídos; não comprova cobertura das onze famílias. Manifesto, CPU topology e CSV são identificados por hash no JSON companheiro.
+Dados observados, não configuração presumida nem garantia de constância. GPU genérica permanece com o nome reportado; não completar o modelo por adivinhação. NUMA visíveis não prova posicionamento dos buffers; valor −1 no sysfs não significa nóNUMA válido. A tabela verificou 11 ambientes incluídos; cobertura técnica não aprova precisão estatística nem campanha formal. Manifesto, CPU topology e CSV são identificados por hash no JSON companheiro.
 
 Um piloto selecionado por nó para descrição do ambiente; esta tabela não determina J nem converte partições em réplicas. Drivers/compiladores completos permanecem nos logs e inventários das campanhas; versões não extraídas aqui não são presumidas.
 <!-- END OBSERVED ENVIRONMENTS -->
@@ -64,9 +66,9 @@ O contexto PCIe é obtido pelo BusID da GPU realmente usada pelo benchmark, com 
 
 ### Repetição, replicação e análise
 
-N designa repetições de uma condição dentro do job; J designa jobs por nó/protocolo. Linhas temporalmente dependentes não são tratadas como réplicas independentes. O piloto ampliado disponível contém três jobs por plataforma em poti2 e lunaris, N=30 e 160 condições: 28.800 medições no total. Pilotos de cobertura N=10 têm finalidade de validar execução nas outras plataformas, sem estimar sozinhos a variância entre jobs.
+N designa repetições de uma condição dentro do job; J designa jobs por nó/protocolo. Linhas temporalmente dependentes não são tratadas como réplicas independentes. O conjunto ampliado contém três jobs N30 em Cidia, Hype5, Lunaris, Poti2, Saude e Sirius e um job N10 em Beagle/Blaise:89.600medições em20jobs. Pilotos de cobertura N=10 têm finalidade de validar execução nas outras plataformas, sem estimar sozinhos a variância entre jobs.
 
-O planejamento anterior J=9/J=20 é provisório, baseado em apenas três jobs, objetivo individual de semilargura relativa de 5% e inflação de variância de 20%. Não garante precisão, independência ou cobertura simultânea de 160 intervalos. N/J não serão liberados apenas por pressão de prazo, significância ou sucesso técnico. Mudanças de protocolo, controles ou estimando exigem reavaliação do piloto e dimensionamento.
+O dimensionamento anterior J9/J20 não está aprovado para o estimando atual. A revisão de24/10 mostra intervalos condicionais com semilargura superior a5% em parte das condições de todos os nós replicados. As projeções baseadas em J3 são instáveis; foi fixada calibração prospectiva de10novos jobs N30 por nó em11plataformas, com blocos completos e sem parada por resultado. Não se trata de garantia de precisão ou campanha formal.
 
 A análise examina histogramas com mais de uma definição de classes, ECDF, sequência e autocorrelação. Não remove extremos nem escolhe apenas a modalidade mais rápida de uma distribuição. Resumos por job preservam a unidade de agregação. Modelos aditivos e com interações prioritárias B×K, B×M, B×D e M×K são avaliados retendo jobs completos, sem repartir aleatoriamente linhas da mesma execução entre treino e teste. Diagnósticos de resíduos e dispersão são examinados antes de interpretar pressupostos; R² de ajuste não substitui desempenho em jobs retidos. As análises atuais são exploratórias, sem p-valores confirmatórios.
 
@@ -78,9 +80,9 @@ A análise complementar entre jobs gera médias de latência por execução, tax
 
 No caso poti2/pageable/D2H/64 KiB/K=1, observaram-se agrupamentos de latência e associação com o tamanho da condição medida anterior. Em diagnóstico reduzido com blocos/seed retidos integralmente, o modelo associativo do predecessor apresentou erro relativo absoluto mediano de 2,29–4,04%, contra 14,37–15,64% do modelo constante. A seleção desse caso ocorreu após a observação dos pilotos, portanto o resultado é exploratório. Há alocação, aquecimento e validação entre condições: a associação não identifica mecanismo causal de cache, alocador ou frequência.
 
-No lunaris, o caso selecionado não apresentou ganho material semelhante com essa covariável. Comparações de afinidade ainda têm poucos blocos e incerteza relevante; o bloco final aguarda disponibilidade. Não é adequado atribuir os patamares a NUMA, temperatura ou relógio apenas por inspeção de histogramas. Resultados não explicados permanecem como limites e motivam diagnósticos, sem transformação dos dados para ocultá-los.
+No lunaris, o caso selecionado não apresentou ganho material semelhante com essa covariável. Os24diagnósticos de afinidade/observador em Poti/Lunaris foram concluídos, com poucos blocos e incerteza relevante; não demonstram causa universal ou ausência de perturbação. Não é adequado atribuir os patamares a NUMA, temperatura ou relógio apenas por inspeção de histogramas. Resultados não explicados permanecem como limites e motivam diagnósticos, sem transformação dos dados para ocultá-los.
 
-**Pendências desta versão:** completar beagle e blaise, revisar os novos pilotos replicados, consolidar os modelos e aprovar N/J por plataforma. Os 24 diagnósticos de estado foram concluídos; causas não demonstradas permanecem como limites. A ausência desses resultados impede chamar a análise de final, mas não invalida o progresso e a revisão metodológica já demonstrados.
+A revisão ampliada encontrou ganho dos modelos com interações, mas erros menores em referência exploratória por condição e resíduos com caudas/heterogeneidade. Não foram aceitos automaticamente os pressupostos de modelos lineares nem excluídos extremos. A tabela completa de precisão, validação por job retido e limites está em `docs/REVISAO-CIENTIFICA-2026-10-24.md`, com fontes derivadas em `manuscript/scientific-review-20261024/`. Dimensionamento formal depende da calibração prospectiva; a Etapa2 pode comunicar esses resultados preliminares e suas limitações.
 
 ## 5. Dificuldades e soluções verificadas
 

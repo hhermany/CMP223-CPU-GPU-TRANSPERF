@@ -454,6 +454,20 @@ def main() -> int:
         },
     }
 
+    # Optional prospective diagnostic: compile/probe before warmup, never in the timed loop.
+    if os.environ.get('CMP223_CLOCK_PREFLIGHT') == '1':
+        clock_source = args.project_root / 'benchmark/clock_resolution.cpp'
+        manifest['clock_preflight'] = {'scope': 'empty timer pairs before benchmark; not correction/subtraction or proof of timing error', 'source_sha256': sha256(clock_source)}
+        shutil.copy2(clock_source, campaign_dir / 'clock_resolution.cpp')
+        record = collect_optional(['g++', '-O2', '-std=c++17', str(clock_source), '-o', str(campaign_dir / 'clock_resolution')], campaign_dir / 'clock-compile.stdout')
+        if record:
+            manifest['commands'].append(record)
+        if (campaign_dir / 'clock_resolution').is_file():
+            record = execute([str(campaign_dir / 'clock_resolution')], campaign_dir / 'clock-probe.stdout', campaign_dir / 'clock-probe.stderr')
+            manifest['commands'].append(record)
+            manifest['clock_preflight']['returncode'] = record['returncode']
+        else:
+            manifest['clock_preflight']['status'] = 'UNAVAILABLE_COMPILE_FAILED'
     state_snapshot(campaign_dir / 'state-before.json', 'before-benchmark')
     manifest['native_binary'] = {'sha256': sha256(args.benchmark),
         'scope': 'native CUDA/HIP toolchain and GPU driver remain platform dependencies; ldd covers linked libraries, not every dlopen library'}

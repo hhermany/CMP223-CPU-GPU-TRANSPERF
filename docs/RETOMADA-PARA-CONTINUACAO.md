@@ -55,3 +55,7 @@ As prioridades são revisar novos dados/distribuições/inventários, fechar pre
 Texto: `manuscript/etapa2-parcial.md`. Relatório HTML arquivado tem proveniência própria e não é necessariamente a última redação. Slides: `presentation/etapa2/CMP223-Etapa2-Parcial.pptx`; dados dos gráficos e hash em `dados-graficos.json`, gerados por `scripts/preparar_dados_slides.py`. Não transcrever números manualmente. Pacotes de preparação e suas validações devem ser identificados pela versão: sucesso de uma versão não valida automaticamente outra.
 
 Uso de IA deve declarar agente, autonomia, dados fornecidos, método, critérios de aceitação/rejeição, verificação e seções afetadas, conforme requisito arquivado. Revisão humana ainda necessária; não afirmar que Henrique já revisou e validou a interpretação final. Não prometer nota.
+
+## Revisão científica de24/10/2026
+
+Ler primeiro `REVISAO-CIENTIFICA-2026-10-24.md`:89.600medidas/20jobs analisadas, modelos e precisão conferidos independentemente, inventário11/11. Não há precisão5% em todas as condições de nenhum nó replicado. `workflow/calibracao-prospectiva-2026-10-24.json` fixa10novosjobs N30 por nó em11nós, em blocos completos, como calibração; submissão e resultados devem ser confirmados nos registros operacionais. O protocolo não aprova a campanha formal. A análise posterior automatizada não substitui interpretação científica.

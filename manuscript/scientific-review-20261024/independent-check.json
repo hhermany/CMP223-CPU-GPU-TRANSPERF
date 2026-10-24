@@ -1,0 +1,9 @@
+{
+  "status": "INDEPENDENT_NUMERIC_CHECK_PASS",
+  "observations": 89600,
+  "job_condition_means": 3200,
+  "heldout_predictions": 8640,
+  "maximum_absolute_log_prediction_difference": 7.460698725481052e-14,
+  "script_sha256": "f9a6a46218cde87f008ac46408262c4f460f040aff4a31bf2d43b6fcb51ef9c4",
+  "scope": "Arithmetic/rate/conditional t and independent least-squares reconstruction; does not establish sampling assumptions or causal validity."
+}
