@@ -3,7 +3,15 @@ import argparse,datetime,json,shutil,tarfile,hashlib,subprocess
 from pathlib import Path
 from fluxo_etapa2 import sha
 p=argparse.ArgumentParser();p.add_argument('--analysis',type=Path,required=True);p.add_argument('--out',type=Path);a=p.parse_args()
-root=Path(__file__).resolve().parents[1];out=(a.out or root.parent/'entregas'/('CMP223-Etapa2-preparacao-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))).resolve();out.mkdir(parents=True,exist_ok=False)
+root=Path(__file__).resolve().parents[1]
+def git(*args):
+ return subprocess.run(['git','-C',str(root),*args],check=True,capture_output=True,text=True).stdout.strip()
+source_changes=git('status','--porcelain','--untracked-files=all')
+if source_changes:
+ raise SystemExit('A preparação exige árvore Git limpa; registre ou remova alterações locais antes de gerar o pacote.')
+source_commit=git('rev-parse','HEAD')
+source_branch=git('branch','--show-current')
+out=(a.out or root.parent/'entregas'/('CMP223-Etapa2-preparacao-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))).resolve();out.mkdir(parents=True,exist_ok=False)
 state=json.loads((a.analysis/'status.json').read_text());assert state['status']=='EXPLORATORY_BETWEEN_JOBS_COMPLETE_REVIEW_PENDING'
 selected = {'benchmark','pcad','scripts','analysis','reproducibility','workflow','docs','manuscript','presentation'}
 tracked = subprocess.run(['git','-C',str(root),'ls-files','-z'],check=True,capture_output=True).stdout.split(bytes([0]))
@@ -18,6 +26,7 @@ for entry in tracked:
   shutil.copy2(source,target)
  
 shutil.copytree(a.analysis,out/'pilot-analysis',ignore=shutil.ignore_patterns('__pycache__','*.pyc','package-checksums.sha256'))
+(out/'bundle-source.json').write_text(json.dumps({'source_branch':source_branch,'source_commit':source_commit,'source_tree_clean':True,'analysis_status':state['status'],'analysis_jobs':state['jobs'],'analysis_provenance_sha256':sha(a.analysis/'provenance.json')},indent=2)+'\n')
 (out/'README.md').write_text('''# CMP223 — preparação da Etapa 2
 
 Versão revisável e incompleta, não entrega final. O relatório incorpora a revisão científica de 20 jobs, 89.600 medições em oito nós e inventário de 11/11 famílias. Em 24/10, os pares de coleta/análise Cidia (833002/833003), Sirius (833004/833005) e Lunaris (833013/833014) terminaram com código 0, mas ainda aguardam revisão e ficam fora da base revisada; Beagle, Blaise e Poti2 aguardam recursos. A apresentação em presentation/etapa2/ permanece desatualizada, com gráficos de dois nós. Arquivos do repositório são copiados apenas se rastreados pelo Git; artefatos operacionais entram somente pelo caminho explícito --analysis. Não libera campanha formal, não envia nada ao Moodle e exige revisão humana.
@@ -31,6 +40,24 @@ Versão revisável e incompleta, não entrega final. O relatório incorpora a re
 - docs/REVISAO-CIENTIFICA-2026-10-24.md: revisão independente, cobertura e precisão da base de 20 jobs.
 - docs/scientific-validation-20261024/calibration-state-20261024T192940Z.json: fotografia da fila e retornos consultados em 24/10.
 - pilot-analysis/provenance.json e campaign-index.csv: jobs/campanhas/arquivos de origem.
+- bundle-source.json: branch/commit de origem e hashes do insumo suplementar incluído.
+
+## Rubrica da Etapa 2 (Projeto.pdf, seções 3 e 3.1)
+
+| Critério | Peso | Evidência no pacote | Situação |
+|---|---:|---|---|
+| Ambiente de teste/simulação | 1 | Seção 2 do manuscrito e inventários identificados | Coberto |
+| Resultados preliminares com gráficos/tabelas | 2 | Seções 4 e 7, revisão científica e tabelas vinculadas | Coberto por tabelas; gráficos do deck precisam atualização |
+| Dificuldades e soluções | 1 | Seção 5 do manuscrito | Coberto |
+| Reprodutibilidade | 2 | Seção 6, proveniência, checksums e roteiros de reconstrução | Coberto nos limites descritos |
+| Desenho experimental | 2 | Seção 3 e protocolos em workflow/ | Coberto; calibração continua exploratória |
+| Programação literal | 2 | Caderno RMarkdown, scripts e interpretação associada | Evidência no repositório |
+| Boas práticas de controle experimental | 2 | Seções 2–3 e docs/CONTROLES-E-LIMITES-PCAD.md | Coberto com limites explícitos |
+| Ferramentas de ciência de dados | 2 | Seção 6 e scripts de análise | Coberto |
+| Qualidade da apresentação | 2 | presentation/etapa2/CMP223-Etapa2-Parcial.pptx | Revisar: gráficos atuais estão desatualizados |
+| Opinião geral sobre progresso/validação | 4 | Evidências e pendências deste pacote | Depende de revisão humana e avaliação docente |
+
+O Projeto.pdf também exige declaração transparente do uso de IA no relatório e na apresentação. A seção 6 do manuscrito registra agente, modo de uso, dados fornecidos, método de verificação e partes assistidas; a declaração equivalente ainda precisa ser incorporada aos slides atualizados.
 
 ## Reconstruir somente a análise incluída
 
@@ -59,6 +86,6 @@ files=sorted(x for x in out.rglob('*') if x.is_file())
 archive=out.with_suffix('.tar.gz')
 with tarfile.open(archive,'w:gz') as t:t.add(out,arcname=out.name)
 Path(str(archive)+'.sha256').write_text(sha(archive)+'  '+archive.name+'\n')
-report={'folder':str(out),'archive':str(archive),'sha256':sha(archive),'files':len(files),'status':'PREPARATION_NOT_FINAL'}
+report={'folder':str(out),'archive':str(archive),'sha256':sha(archive),'files':len(files),'source_branch':source_branch,'source_commit':source_commit,'status':'PREPARATION_NOT_FINAL'}
 (out.parent/'ultima-preparacao.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))
