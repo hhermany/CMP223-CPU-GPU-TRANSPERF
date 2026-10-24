@@ -1,0 +1,432 @@
+{
+  "observed_utc": "2026-10-24T15:09:54.515799+00:00",
+  "validation_job": "832986",
+  "host": "gppd-hpc.inf.ufrgs.br",
+  "remote_root": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF",
+  "git_head": "8dfa1eb28f35bc106793650e652b050f734a3db9",
+  "scope": "Known 23 October pilots only; integrity and completion do not approve scientific inference or formal collection",
+  "records": [
+    {
+      "node": "cidia",
+      "block": 1,
+      "run": "runs/20261023T041430Z-c0b97bf2",
+      "collection_job": "832813",
+      "analysis_job": "832814",
+      "validation": "PASS",
+      "scientific_review": "PENDING",
+      "formal_approved": false,
+      "archive": "runs/20261023T041430Z-c0b97bf2.tar.gz",
+      "archive_sha256": "43fb847071d414477a2477ffda31c1dcb27a303f0c21d40047e33b06b7861b29",
+      "archive_bytes": 5012205,
+      "internal_hashes": 411,
+      "campaigns": [
+        {
+          "result": "PASS",
+          "campaign": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261023T041430Z-c0b97bf2/source/campaigns/pcad-cidia-job832813_20261023T041444Z",
+          "rows": 4800,
+          "conditions": 160,
+          "repetitions": 30,
+          "path": "runs/20261023T041430Z-c0b97bf2/source/campaigns/pcad-cidia-job832813_20261023T041444Z",
+          "csv_sha256": "3b0a99a9099a1437c0962692a4540f6e67b941815ef8812f4321280a808f269c",
+          "hostname": "cidia",
+          "gpu": "NVIDIA GeForce RTX 2080 Ti",
+          "bus_id": "0000:AF:00.0"
+        }
+      ],
+      "plan_sha256": "c6b1e3849095b86301c34832251c150ca862671f839e7ce2f76d10e415eb8e8d",
+      "source_hashes_path": "runs/20261023T041430Z-c0b97bf2/source-hashes.json"
+    },
+    {
+      "node": "cidia",
+      "block": 2,
+      "run": "runs/20261023T042728Z-dccba608",
+      "collection_job": "832817",
+      "analysis_job": "832818",
+      "validation": "PASS",
+      "scientific_review": "PENDING",
+      "formal_approved": false,
+      "archive": "runs/20261023T042728Z-dccba608.tar.gz",
+      "archive_sha256": "11ac9c47e3b4028be8926113b02d795f776a58b390078f47ace91bc8fa994a54",
+      "archive_bytes": 5004226,
+      "internal_hashes": 412,
+      "campaigns": [
+        {
+          "result": "PASS",
+          "campaign": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261023T042728Z-dccba608/source/campaigns/pcad-cidia-job832817_20261023T042738Z",
+          "rows": 4800,
+          "conditions": 160,
+          "repetitions": 30,
+          "path": "runs/20261023T042728Z-dccba608/source/campaigns/pcad-cidia-job832817_20261023T042738Z",
+          "csv_sha256": "62ec4e1f253ee851293ebec515bb0158cfc1549c79477387a1770ff6a0aa8ec3",
+          "hostname": "cidia",
+          "gpu": "NVIDIA GeForce RTX 2080 Ti",
+          "bus_id": "0000:AF:00.0"
+        }
+      ],
+      "plan_sha256": "8219ea26f6e83fe08f7a05cee626416c57ca237ed0f2a9e2fad3f0ae658ea39a",
+      "source_hashes_path": "runs/20261023T042728Z-dccba608/source-hashes.json"
+    },
+    {
+      "node": "cidia",
+      "block": 3,
+      "run": "runs/20261023T043957Z-847c5a72",
+      "collection_job": "832821",
+      "analysis_job": "832822",
+      "validation": "PASS",
+      "scientific_review": "PENDING",
+      "formal_approved": false,
+      "archive": "runs/20261023T043957Z-847c5a72.tar.gz",
+      "archive_sha256": "f57acd9e5031cc45b615df1e83f24a42c157da4291b1617eaf58b8c5062fa354",
+      "archive_bytes": 5027428,
+      "internal_hashes": 413,
+      "campaigns": [
+        {
+          "result": "PASS",
+          "campaign": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261023T043957Z-847c5a72/source/campaigns/pcad-cidia-job832821_20261023T044006Z",
+          "rows": 4800,
+          "conditions": 160,
+          "repetitions": 30,
+          "path": "runs/20261023T043957Z-847c5a72/source/campaigns/pcad-cidia-job832821_20261023T044006Z",
+          "csv_sha256": "66bd195d3890d55abdef2a8d442c4335783caef9b8a817b219fc107861304a72",
+          "hostname": "cidia",
+          "gpu": "NVIDIA GeForce RTX 2080 Ti",
+          "bus_id": "0000:AF:00.0"
+        }
+      ],
+      "plan_sha256": "7718a6d636f562c619ad4570435cad59419274752c06f425ee1bd7ac8d725ac0",
+      "source_hashes_path": "runs/20261023T043957Z-847c5a72/source-hashes.json"
+    },
+    {
+      "node": "saude",
+      "block": 1,
+      "run": "runs/20261023T045250Z-423a0827",
+      "collection_job": "832823",
+      "analysis_job": "832824",
+      "validation": "PASS",
+      "scientific_review": "PENDING",
+      "formal_approved": false,
+      "archive": "runs/20261023T045250Z-423a0827.tar.gz",
+      "archive_sha256": "52ef0dc0ecbdc300e39a32975a377e61cfd8c448a29a8d65579957f40a6fb67b",
+      "archive_bytes": 4987791,
+      "internal_hashes": 414,
+      "campaigns": [
+        {
+          "result": "PASS",
+          "campaign": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261023T045250Z-423a0827/source/campaigns/pcad-saude-job832823_20261023T045259Z",
+          "rows": 4800,
+          "conditions": 160,
+          "repetitions": 30,
+          "path": "runs/20261023T045250Z-423a0827/source/campaigns/pcad-saude-job832823_20261023T045259Z",
+          "csv_sha256": "7739bdc1168c35f4556ed6389dd4971f104c5886ee988ec32b7afca069c957be",
+          "hostname": "saude",
+          "gpu": "NVIDIA GeForce GTX 1080 Ti",
+          "bus_id": "0000:06:00.0"
+        }
+      ],
+      "plan_sha256": "63d99d616a181ab7bbbb06758cf995749b2408546afb5fb7ead51e5be6569699",
+      "source_hashes_path": "runs/20261023T045250Z-423a0827/source-hashes.json"
+    },
+    {
+      "node": "saude",
+      "block": 2,
+      "run": "runs/20261023T050212Z-68a3a7ec",
+      "collection_job": "832825",
+      "analysis_job": "832826",
+      "validation": "PASS",
+      "scientific_review": "PENDING",
+      "formal_approved": false,
+      "archive": "runs/20261023T050212Z-68a3a7ec.tar.gz",
+      "archive_sha256": "ed285d8c10e5d2aedb472ba9944399c9f03737fa787266b42b1e159bffb4f110",
+      "archive_bytes": 4980371,
+      "internal_hashes": 415,
+      "campaigns": [
+        {
+          "result": "PASS",
+          "campaign": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261023T050212Z-68a3a7ec/source/campaigns/pcad-saude-job832825_20261023T050229Z",
+          "rows": 4800,
+          "conditions": 160,
+          "repetitions": 30,
+          "path": "runs/20261023T050212Z-68a3a7ec/source/campaigns/pcad-saude-job832825_20261023T050229Z",
+          "csv_sha256": "0509d14c9d45afbda66c0fd8a0f87f6f781f68e322da305232ead689466fb89d",
+          "hostname": "saude",
+          "gpu": "NVIDIA GeForce GTX 1080 Ti",
+          "bus_id": "0000:06:00.0"
+        }
+      ],
+      "plan_sha256": "d03c7bde375ad829bc880fc0dce3de814600967efffe9b533418407da05c4db3",
+      "source_hashes_path": "runs/20261023T050212Z-68a3a7ec/source-hashes.json"
+    },
+    {
+      "node": "saude",
+      "block": 3,
+      "run": "runs/20261023T051158Z-3d3582f1",
+      "collection_job": "832827",
+      "analysis_job": "832828",
+      "validation": "PASS",
+      "scientific_review": "PENDING",
+      "formal_approved": false,
+      "archive": "runs/20261023T051158Z-3d3582f1.tar.gz",
+      "archive_sha256": "914dbd8e4f7bd93a68c39666cc3fb0df960d1d84a00dafbd2fcfd32bf255404b",
+      "archive_bytes": 4987424,
+      "internal_hashes": 416,
+      "campaigns": [
+        {
+          "result": "PASS",
+          "campaign": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261023T051158Z-3d3582f1/source/campaigns/pcad-saude-job832827_20261023T051208Z",
+          "rows": 4800,
+          "conditions": 160,
+          "repetitions": 30,
+          "path": "runs/20261023T051158Z-3d3582f1/source/campaigns/pcad-saude-job832827_20261023T051208Z",
+          "csv_sha256": "36a3dc9236d9230a153bdc91d6ed559ce9a0ff92c41a5fbe38783e0074fda1da",
+          "hostname": "saude",
+          "gpu": "NVIDIA GeForce GTX 1080 Ti",
+          "bus_id": "0000:06:00.0"
+        }
+      ],
+      "plan_sha256": "e13b89216e629c381c982912f2234094aafb9203f40c3da0dfe76e4e03ad3db8",
+      "source_hashes_path": "runs/20261023T051158Z-3d3582f1/source-hashes.json"
+    },
+    {
+      "node": "sirius",
+      "block": 1,
+      "run": "runs/20261023T052200Z-6aece417",
+      "collection_job": "832829",
+      "analysis_job": "832830",
+      "validation": "PASS",
+      "scientific_review": "PENDING",
+      "formal_approved": false,
+      "archive": "runs/20261023T052200Z-6aece417.tar.gz",
+      "archive_sha256": "7ea5358f338b408902542b89f151eefdbc4d5eba8515fd3821d93a30abe28faf",
+      "archive_bytes": 4364765,
+      "internal_hashes": 417,
+      "campaigns": [
+        {
+          "result": "PASS",
+          "campaign": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261023T052200Z-6aece417/source/campaigns/pcad-sirius-job832829_20261023T052209Z",
+          "rows": 4800,
+          "conditions": 160,
+          "repetitions": 30,
+          "path": "runs/20261023T052200Z-6aece417/source/campaigns/pcad-sirius-job832829_20261023T052209Z",
+          "csv_sha256": "23d06073c44e2389084d8a67ecb28d2fa9401239d368e323f0bfd498592523cd",
+          "hostname": "sirius",
+          "gpu": "AMD Radeon Graphics",
+          "bus_id": "0000:0b:00.0"
+        }
+      ],
+      "plan_sha256": "91156c2316981ebb42ac089fab6513acfad05854adbc6a26b47090c09cde931e",
+      "source_hashes_path": "runs/20261023T052200Z-6aece417/source-hashes.json"
+    },
+    {
+      "node": "sirius",
+      "block": 2,
+      "run": "runs/20261023T052755Z-44d4eb9f",
+      "collection_job": "832831",
+      "analysis_job": "832832",
+      "validation": "PASS",
+      "scientific_review": "PENDING",
+      "formal_approved": false,
+      "archive": "runs/20261023T052755Z-44d4eb9f.tar.gz",
+      "archive_sha256": "ab9e8373812a8eb2cfde51eb34a9ddf093935331ef262c57fcc9e812fbe994bb",
+      "archive_bytes": 4370573,
+      "internal_hashes": 418,
+      "campaigns": [
+        {
+          "result": "PASS",
+          "campaign": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261023T052755Z-44d4eb9f/source/campaigns/pcad-sirius-job832831_20261023T052802Z",
+          "rows": 4800,
+          "conditions": 160,
+          "repetitions": 30,
+          "path": "runs/20261023T052755Z-44d4eb9f/source/campaigns/pcad-sirius-job832831_20261023T052802Z",
+          "csv_sha256": "6ec237cb4e95616cdcf163c3be9ba5dd19175bb46f9f89bb099fe77727b7ab1a",
+          "hostname": "sirius",
+          "gpu": "AMD Radeon Graphics",
+          "bus_id": "0000:0b:00.0"
+        }
+      ],
+      "plan_sha256": "dcb178f64afd3a31a35b4c653f43114ca5038c3bbc1c39a485e937aba2b22b63",
+      "source_hashes_path": "runs/20261023T052755Z-44d4eb9f/source-hashes.json"
+    },
+    {
+      "node": "sirius",
+      "block": 3,
+      "run": "runs/20261023T053342Z-3f40fec5",
+      "collection_job": "832833",
+      "analysis_job": "832834",
+      "validation": "PASS",
+      "scientific_review": "PENDING",
+      "formal_approved": false,
+      "archive": "runs/20261023T053342Z-3f40fec5.tar.gz",
+      "archive_sha256": "2b08de5942d96a3bdd7563dab76178248fd6b3166896e80fe004b5d101195f78",
+      "archive_bytes": 13491297,
+      "internal_hashes": 455,
+      "campaigns": [
+        {
+          "result": "PASS",
+          "campaign": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261023T053342Z-3f40fec5/source/campaigns/pcad-sirius-job832833_20261023T053350Z",
+          "rows": 4800,
+          "conditions": 160,
+          "repetitions": 30,
+          "path": "runs/20261023T053342Z-3f40fec5/source/campaigns/pcad-sirius-job832833_20261023T053350Z",
+          "csv_sha256": "23fee5f8e2afdffcfff5b399a543032d609bed1564e7a290633c99de5bf898ca",
+          "hostname": "sirius",
+          "gpu": "AMD Radeon Graphics",
+          "bus_id": "0000:0b:00.0"
+        }
+      ],
+      "plan_sha256": "26792d615df0e9d97bdec10d2ce9658653f395e23b5030d5b9f2bc95518f4a98",
+      "source_hashes_path": "runs/20261023T053342Z-3f40fec5/source-hashes.json"
+    },
+    {
+      "node": "hype5",
+      "block": 1,
+      "run": "runs/20261023T053943Z-bb5140b5",
+      "collection_job": "832835",
+      "analysis_job": "832836",
+      "validation": "PASS",
+      "scientific_review": "PENDING",
+      "formal_approved": false,
+      "archive": "runs/20261023T053943Z-bb5140b5.tar.gz",
+      "archive_sha256": "f9dd5e73e7719ed3d6f3923fb6f57c783bba12fbbf4a03837ab634c76bf380ef",
+      "archive_bytes": 16324072,
+      "internal_hashes": 504,
+      "campaigns": [
+        {
+          "result": "PASS",
+          "campaign": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261023T053943Z-bb5140b5/source/campaigns/pcad-hype5-job832835_20261023T054022Z",
+          "rows": 4800,
+          "conditions": 160,
+          "repetitions": 30,
+          "path": "runs/20261023T053943Z-bb5140b5/source/campaigns/pcad-hype5-job832835_20261023T054022Z",
+          "csv_sha256": "b2430aa5135a0f2fde3f2e9608e206457a694651961a510051576bc7d3ef250d",
+          "hostname": "hype5",
+          "gpu": "Tesla K80",
+          "bus_id": "0000:83:00.0"
+        }
+      ],
+      "plan_sha256": "b64505dedd454478c067c6b5efe089bc7fd4cf65270195ceff27954415d37888",
+      "source_hashes_path": "runs/20261023T053943Z-bb5140b5/source-hashes.json"
+    },
+    {
+      "node": "hype5",
+      "block": 2,
+      "run": "runs/20261023T055136Z-57fcaa13",
+      "collection_job": "832837",
+      "analysis_job": "832838",
+      "validation": "PASS",
+      "scientific_review": "PENDING",
+      "formal_approved": false,
+      "archive": "runs/20261023T055136Z-57fcaa13.tar.gz",
+      "archive_sha256": "2341b7bc5ccbbe3198fb0e0af4d3b31faf4cb8d878565449c58ae5a79f13a875",
+      "archive_bytes": 16327216,
+      "internal_hashes": 505,
+      "campaigns": [
+        {
+          "result": "PASS",
+          "campaign": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261023T055136Z-57fcaa13/source/campaigns/pcad-hype5-job832837_20261023T055220Z",
+          "rows": 4800,
+          "conditions": 160,
+          "repetitions": 30,
+          "path": "runs/20261023T055136Z-57fcaa13/source/campaigns/pcad-hype5-job832837_20261023T055220Z",
+          "csv_sha256": "ee369bd7f66f1c18a3babf8a7627dc65001823cd010617562cdf08252cd214f7",
+          "hostname": "hype5",
+          "gpu": "Tesla K80",
+          "bus_id": "0000:83:00.0"
+        }
+      ],
+      "plan_sha256": "0a1fdd6b6ea0f142d78f46846f5f462861c1da2d5c5b47e5d0c5a68a58ea1493",
+      "source_hashes_path": "runs/20261023T055136Z-57fcaa13/source-hashes.json"
+    },
+    {
+      "node": "hype5",
+      "block": 3,
+      "run": "runs/20261023T060346Z-af1fe8b6",
+      "collection_job": "832843",
+      "analysis_job": "832844",
+      "validation": "PASS",
+      "scientific_review": "PENDING",
+      "formal_approved": false,
+      "archive": "runs/20261023T060346Z-af1fe8b6.tar.gz",
+      "archive_sha256": "36c01de474c62402a15865611bf65667b8e842a2bbadc4d7b498800e3940bd67",
+      "archive_bytes": 16313974,
+      "internal_hashes": 506,
+      "campaigns": [
+        {
+          "result": "PASS",
+          "campaign": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261023T060346Z-af1fe8b6/source/campaigns/pcad-hype5-job832843_20261023T133124Z",
+          "rows": 4800,
+          "conditions": 160,
+          "repetitions": 30,
+          "path": "runs/20261023T060346Z-af1fe8b6/source/campaigns/pcad-hype5-job832843_20261023T133124Z",
+          "csv_sha256": "67319864de449378ce11ea1d9aff3d04a7697cee6f58125972e79869b22ae165",
+          "hostname": "hype5",
+          "gpu": "Tesla K80",
+          "bus_id": "0000:83:00.0"
+        }
+      ],
+      "plan_sha256": "417168cb384a8e86b2c7963fc5049c5cd91487b296b4fc8cc41ca4012e790dcd",
+      "source_hashes_path": "runs/20261023T060346Z-af1fe8b6/source-hashes.json"
+    },
+    {
+      "node": "beagle",
+      "block": 1,
+      "run": "runs/20261023T040825Z-c6e61ab8",
+      "collection_job": "832807",
+      "analysis_job": "832808",
+      "validation": "PASS",
+      "scientific_review": "PENDING",
+      "formal_approved": false,
+      "archive": "runs/20261023T040825Z-c6e61ab8.tar.gz",
+      "archive_sha256": "58c940312a7928790e55da8f29937852ba6952d0bcc519340e72fbecf61717f0",
+      "archive_bytes": 4511163,
+      "internal_hashes": 409,
+      "campaigns": [
+        {
+          "result": "PASS",
+          "campaign": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261023T040825Z-c6e61ab8/source/campaigns/pcad-beagle-job832807_20261023T135700Z",
+          "rows": 1600,
+          "conditions": 160,
+          "repetitions": 10,
+          "path": "runs/20261023T040825Z-c6e61ab8/source/campaigns/pcad-beagle-job832807_20261023T135700Z",
+          "csv_sha256": "801ba4be5b8c497c02a84956e1a07448c3c423364d245a5ca282cb9114d6c142",
+          "hostname": "beagle",
+          "gpu": "NVIDIA GeForce GTX 1080 Ti",
+          "bus_id": "0000:05:00.0"
+        }
+      ],
+      "plan_sha256": "85c97c8133c133ba362f66ab75e5062e31e94a77af6f6344e2c629df1af4236d",
+      "source_hashes_path": "runs/20261023T040825Z-c6e61ab8/source-hashes.json"
+    },
+    {
+      "node": "blaise",
+      "block": 1,
+      "run": "runs/20261023T040829Z-11f76256",
+      "collection_job": "832809",
+      "analysis_job": "832810",
+      "validation": "PASS",
+      "scientific_review": "PENDING",
+      "formal_approved": false,
+      "archive": "runs/20261023T040829Z-11f76256.tar.gz",
+      "archive_sha256": "6742180db522b483ffc9a2031dfc21112b87e963457f39ae6de10fa428b7e282",
+      "archive_bytes": 4527023,
+      "internal_hashes": 409,
+      "campaigns": [
+        {
+          "result": "PASS",
+          "campaign": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261023T040829Z-11f76256/source/campaigns/pcad-blaise-job832809_20261023T065756Z",
+          "rows": 1600,
+          "conditions": 160,
+          "repetitions": 10,
+          "path": "runs/20261023T040829Z-11f76256/source/campaigns/pcad-blaise-job832809_20261023T065756Z",
+          "csv_sha256": "f62f015ba662f0b39d4267a541cf831962fed8ab4464f947e0f0e9ddcaac64ca",
+          "hostname": "blaise",
+          "gpu": "Tesla P100-SXM2-16GB",
+          "bus_id": "0000:05:00.0"
+        }
+      ],
+      "plan_sha256": "cad5cadafc7ba4d3c2567298255a244c460afa585255603632befd98e27744d7",
+      "source_hashes_path": "runs/20261023T040829Z-11f76256/source-hashes.json"
+    }
+  ],
+  "failures": [],
+  "operational_indices_reconciled": true
+}

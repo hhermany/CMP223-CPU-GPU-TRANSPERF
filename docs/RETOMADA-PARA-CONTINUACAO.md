@@ -1,0 +1,57 @@
+# Continuação da Etapa 2 sem depender deste chat
+
+## Começar aqui
+
+Trabalhar na branch `etapa2-metodologia-2026-10-11` do repositório `hhermany/CMP223-CPU-GPU-TRANSPERF`. A consolidação foi publicada no commit `8dfa1eb28f35bc106793650e652b050f734a3db9`. Ler este documento, `INDICE-ETAPA2.md`, `AUDITORIA-METODOLOGICA-2026-10-23.md`, o estado de evidências em `retomada/evidence-index.json` e `PENDENCIAS-ETAPA2.json` antes de executar novas coletas. As datas nos documentos históricos não substituem o estado mais recente, cuja observação tem timestamp.
+
+O usuário quer continuidade prática, com autonomia para ajustes e validações, sem repetir a sincronização e sem inventar resultados. Quer visualizar a operação remota no SecureCRT, registrar comandos/saídas e seguir o método ensinado por Lucas. Não instalar componentes administrativos, apagar diretórios históricos nem misturar resíduos não rastreados ao Git. Preservar falhas e dados brutos. Atualizações devem ficar nos arquivos realmente usados e no Git, com validação, não somente em anotações do chat.
+
+## Objetivo e prazo
+
+CMP223, Mestrado/PPGC-UFRGS, Grupo H, Henrique Hermany. Etapa 1 entregue; nota informada pelo autor: 8,4 (DESC10, CHOI10, METR10, PRES6, OPIN8). Etapa 2 é entrega parcial: progresso, ambiente, resultados preliminares, dificuldades/soluções e evidência reproduzível. Prazo informado: 08/11/2026; conferir o horário oficial antes do envio. Não confundir com o artigo final da Etapa 3.
+
+A proposta e a apresentação efetivamente entregues foram relidas. O pacote `hhermany-corrigida.tar.gz` baixado da atividade Moodle6197051 tem SHA256 `d65122c9846833e2545b05529ab367c92bdc068a0d6733bba1f1e98910bb36a9`, idêntico ao arquivo fornecido. Os slides da Etapa 2 seguem os layouts/elementos e identidade cinza/preta/vermelha INF/UFRGS dessa apresentação. Slides são preliminares, não aprovados para entrega.
+
+## Método vigente
+
+- Microbenchmark nativo CUDA/HIP de transferências bloqueantes RAM↔GPU, sem kernel de aplicação. H2D é o foco, D2H é complementar. Comparações entre plataformas comparam sistemas completos; não isolam fabricante, GPU ou PCIe.
+- B: 1/4/16/64/256 KiB e 1/4/16/64/256 MiB; M: pageable/pinned; D: H2D/D2H; K: 1/4/16/64. São160 condições. K divide o mesmo B; não usar K×B na banda.
+- `completion-sync-v2`: sincronização prévia fora, K chamadas e sincronização final dentro da janela; alocação, inicialização, aquecimento e integridade fora. Essa janela difere da proposta original, que terminava no retorno da última chamada. Não juntar protocolos sem distinção.
+- Cinco aquecimentos por direção antes de cada condição, em cópias completas não fracionadas; não equivalem a aquecer exatamente o K medido. Ordem conjunta pseudoaleatória por repetição, seed registrada.
+- Relógio `std::chrono::steady_clock`; B/(T_ms×10⁶) em GB/s decimais. Banda é serviço observado até conclusão, incluindo custos de API/staging/espera, não somente PCIe.
+- Planejamento atual usa média aritmética de latência por condição dentro de cada job e média com peso igual entre jobs do mesmo nó/protocolo. Média(B/T), ΣB/ΣT e mediana são resumos diferentes. N interno não substitui J jobs; jobs distintos não asseguram independência.
+- Meta exploratória individual: semilargura relativa5%/IC95%t; dimensionamento ainda não aprovado. Não reutilizar J9/J20 antigos para o novo estimando, nem adotar J28/21 ou extremos da sensibilidade como plano aprovado. Não parar por significância nem excluir extremos por conveniência.
+- Afinidade livre dentro da alocação e política de memória padrão são a referência. Fixar a primeira CPU não prova proximidade NUMA. Alterar a política requer nova versão e pilotos. Slurm exclusivo e snapshots pré/pós não garantem ausência de perturbação ou frequência/temperatura constantes.
+- Trace/observador periódico desligados na medição principal. Trace agregado diagnóstico usa buffer limitado pré-alocado, timestamps existentes e serialização ao final; `chunks` adiciona sondas e possui outro custo. Não é trace completo de driver/pilha/GPU, nem demonstra overhead zero.
+
+## Ferramentas e evidências
+
+`scripts/fluxo_etapa2.py` encadeia coleta → validação → análise → pacote por bateria. Mantém plano/fontes/hashes, identificadores, comandos, stdout/stderr, horários e retornos. Falha não vira dado válido. Preservar snapshots arquivados; mudanças na árvore valem para execuções futuras.
+
+R/readr/dplyr/ggplot2/RMarkdown estão na análise principal, R base nas análises complementares. RMarkdown já é o caderno computacional; Jupyter não foi declarado necessário nem deve ser apresentado como instalado/validado sem teste. Figuras e tabelas vêm de código. Histogramas precisam de sensibilidade de classes, ECDF e sequência; modos não identificam causa automaticamente. Manter caderno de pergunta/evidência/decisão, além dos logs automáticos.
+
+Guix global teve falhas históricas; a análise atual dispõe de runtime isolado fixado por hashes, validado em alocação Slurm. Não houve reparo administrativo do store. Kernel, driver, bibliotecas GPU e hardware permanecem externos. Somente três campanhas antigas selecionadas tinham metadados explícitos de binário/ldd; não reconstruir os demais por suposição. Identificar a GPU por BusID, especialmente em nós com várias placas.
+
+## Onde retomar
+
+| Local | Uso e limites |
+|---|---|
+| GitHub, branch indicada | Fontes, planos, documentação, evidências selecionadas e slides; não contém todos os arquivos integrais |
+| `hhermany@gppd-hpc.inf.ufrgs.br` | Bastion/Slurm; não rodar benchmark no frontend |
+| `/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF` | Repositório de trabalho correto; diretório externo contém resíduos e não deve ser confundido com este |
+| `<repo>/runs/` | Baterias integrais, pacotes/checksums, índices operacionais e logs; caminhos e hashes dos pilotos recentes no catálogo versionado |
+| `<repo>/environments/guix-analysis-descriptor-832024/environment.json` | Descriptor Guix de análise; SHA256 `95737f7ce1e3bc952f9b037db1bc0a4c8228e1981e63cf93a29361b6dce3928f`; contém caminhos/hashes de runtime, archive e inventory |
+| Moodle, curso163540 | Requisitos/rubrica e entrega; exige sessão do usuário. Nenhum envio automático foi autorizado por este roteiro |
+| Mac, pasta do projeto ChatGPT | Preparação local e contexto adicional; não é checkout Git. Não presumir que outro agente tenha esse espelho |
+
+Não são necessárias credenciais neste documento; usar a sessão autorizada. Sisyphus e Overleaf não são requisitos para a retomada atual, salvo necessidade concreta. O host PCAD não tem unzip; leitura de PPTX pode usar zipfile em Python.
+
+## Resultados e próximos passos
+
+Os seis jobs de poti2/lunaris sustentam a análise entre jobs já reconstruída (28.800 linhas). Outros pilotos de cobertura eram J1/N10. Cidia J3/N30 já tem 14.400 linhas e conferência independente de médias. Novas baterias Saude/Sirius/Hype e Beagle/Blaise devem ser lidas pelo catálogo atualizado: estado de análise concluída não equivale a revisão científica concluída.
+
+As prioridades são revisar novos dados/distribuições/inventários, fechar precisão e dimensionamento por nó, atualizar a cobertura e integrar resultados na redação/figuras. A entrega parcial pode relatar limites honestamente. Não marcar campanha formal como aprovada para facilitar a execução.
+
+Texto: `manuscript/etapa2-parcial.md`. Relatório HTML arquivado tem proveniência própria e não é necessariamente a última redação. Slides: `presentation/etapa2/CMP223-Etapa2-Parcial.pptx`; dados dos gráficos e hash em `dados-graficos.json`, gerados por `scripts/preparar_dados_slides.py`. Não transcrever números manualmente. Pacotes de preparação e suas validações devem ser identificados pela versão: sucesso de uma versão não valida automaticamente outra.
+
+Uso de IA deve declarar agente, autonomia, dados fornecidos, método, critérios de aceitação/rejeição, verificação e seções afetadas, conforme requisito arquivado. Revisão humana ainda necessária; não afirmar que Henrique já revisou e validou a interpretação final. Não prometer nota.

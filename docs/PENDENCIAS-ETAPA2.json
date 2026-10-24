@@ -1,0 +1,77 @@
+{
+  "updated_date": "2026-10-24",
+  "scope": "Continuity state; scientific completion is separate from synchronization",
+  "items": [
+    {
+      "id": "handoff-context",
+      "category": "continuity",
+      "status": "DONE",
+      "acceptance": "Roteiro autocontido e índice de leitura versionados",
+      "evidence": "docs/RETOMADA-PARA-CONTINUACAO.md"
+    },
+    {
+      "id": "external-evidence",
+      "category": "continuity",
+      "status": "DONE",
+      "acceptance": "14 baterias,60.800 linhas,hashes e validação PASS no job832986; índice operacional Hype reconciliado",
+      "evidence": "docs/retomada/evidence-index.json"
+    },
+    {
+      "id": "precision",
+      "category": "scientific",
+      "status": "OPEN",
+      "acceptance": "Fixar unidade/estimando e dimensionamento por nó; examinar dependência e sensibilidade, sem parada por significância",
+      "evidence": "docs/PROTOCOLO-E-PLANEJAMENTO-2026-10-23.md"
+    },
+    {
+      "id": "new-pilots-review",
+      "category": "scientific",
+      "status": "OPEN",
+      "acceptance": "Revisar distribuições/deriva/ordem e contexto dos pilotos recentes antes de inferir ou integrar ao relatório",
+      "evidence": "docs/retomada/evidence-index.json"
+    },
+    {
+      "id": "platform-coverage",
+      "category": "scientific",
+      "status": "TECHNICAL_COMPLETE_SCIENTIFIC_REVIEW_OPEN",
+      "acceptance": "Cobertura técnica11/11 com Beagle/Blaise validados N10/J1; revisar distribuições/topologia/software e dimensionar precisão antes de aprovação formal",
+      "evidence": "docs/retomada/evidence-index.json"
+    },
+    {
+      "id": "models",
+      "category": "scientific",
+      "status": "OPEN",
+      "acceptance": "Estender análises de interações/pressupostos aos novos dados, distinguindo previsão local de causalidade",
+      "evidence": "analysis/entre-jobs.R"
+    },
+    {
+      "id": "formal-release",
+      "category": "scientific",
+      "status": "BLOCKED_BY_EVIDENCE",
+      "acceptance": "Aprovar formal somente após precisão, controles e cobertura documentados; nunca alterar status para contornar a proteção",
+      "evidence": "workflow/decisao-candidata-2026-10-23.json"
+    },
+    {
+      "id": "report-slides",
+      "category": "delivery",
+      "status": "OPEN",
+      "acceptance": "Integrar dados revisados, proveniência e incerteza; revisão humana e ensaio",
+      "evidence": "manuscript/etapa2-parcial.md"
+    },
+    {
+      "id": "final-bundle",
+      "category": "delivery",
+      "status": "OPEN",
+      "acceptance": "Gerar versão coerente e validar em extração limpa; identificar runtime externo e todas as baterias utilizadas",
+      "evidence": "scripts/preparar_pacote_parcial.py"
+    },
+    {
+      "id": "moodle-submit",
+      "category": "delivery",
+      "status": "NOT_EXECUTED",
+      "acceptance": "Conferir horário/rubrica e obter autorização específica de envio; prazo informado08/11/2026",
+      "evidence": "docs/RETOMADA-PARA-CONTINUACAO.md"
+    }
+  ],
+  "evidence_observed_utc": "2026-10-24T15:09:54.515799+00:00"
+}

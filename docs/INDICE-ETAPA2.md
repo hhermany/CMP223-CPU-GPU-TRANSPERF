@@ -2,6 +2,8 @@
 
 Estado: preparação e pilotos; campanha formal ainda depende de decisão de precisão e controles. Prazo informado: 08/11/2026. Este índice não transforma resultados exploratórios em resultados formais.
 
+Para continuar em outro chat ou com outro agente: ler primeiro `docs/RETOMADA-PARA-CONTINUACAO.md`, `docs/PENDENCIAS-ETAPA2.json` e o catálogo `docs/retomada/evidence-index.json`. O catálogo tem data da observação, localização das baterias externas e hashes; os estados históricos abaixo devem ser confrontados com ele.
+
 - `docs/AUDITORIA-METODOLOGICA-2026-10-23.md`: método, evidências e ajustes pendentes.
 - `docs/PROTOCOLO-E-PLANEJAMENTO-2026-10-23.md`: janela, estimando e dimensionamento candidato.
 - `docs/CONTROLES-E-LIMITES-PCAD.md`: controles possíveis, observáveis e inacessíveis.

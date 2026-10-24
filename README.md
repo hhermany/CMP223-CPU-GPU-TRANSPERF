@@ -6,7 +6,7 @@ Projeto de análise de desempenho para medir o custo de transferir dados entre a
 
 O estado atual está em [docs/INDICE-ETAPA2.md](docs/INDICE-ETAPA2.md). O protocolo mede tempo até conclusão e banda efetiva RAM↔GPU, com memória pageable/pinned e fatores B/M/D/K; H2D é o foco e D2H é complementar. A janela atual inclui sincronização final, distinguindo-a dos pilotos históricos abaixo.
 
-A campanha formal ainda depende de dimensionamento por nó, revisão dos diagnósticos e fechamento da cobertura. Há evidências de pilotos em nove das onze famílias propostas; isso não equivale a onze plataformas com precisão aprovada. R/Tidyverse/ggplot2/RMarkdown e a análise complementar em R possuem provas de reprodução identificadas por versão. Guix de análise não congela kernel, driver ou hardware.
+A campanha formal ainda depende de dimensionamento por nó, revisão dos diagnósticos e fechamento da cobertura. Em24/10, a validação dos pilotos Beagle/Blaise completou a cobertura técnica das onze famílias; isso não equivale a onze plataformas com precisão aprovada. Ver `docs/retomada/ESTADO-2026-10-24.md`. R/Tidyverse/ggplot2/RMarkdown e a análise complementar em R possuem provas de reprodução identificadas por versão. Guix de análise não congela kernel, driver ou hardware.
 
 Fontes, planos, logs e pacotes são encadeados pelo framework; figuras e tabelas são reconstruídas por código. Slides preliminares seguem em [presentation/etapa2/](presentation/etapa2/). Não tratar os números de repetição ou estados históricos abaixo como decisões vigentes para a coleta formal.
 

@@ -1,0 +1,25 @@
+{
+  "host": "gppd-hpc.inf.ufrgs.br",
+  "repository_root": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF",
+  "access": "SFTP/SSH com conta autorizada; não inclui credenciais",
+  "preparation_bundle": {
+    "path": "runs/CMP223-Etapa2-preparacao-20261023T053107Z.tar.gz",
+    "sha256": "7d31f34c7eb5d6dac6aca0e1c9b859e6367132650d55aa4b804d482825e32d9b",
+    "scope": "931 arquivos,antes do presente roteiro; inclui seis jobs poti2/lunaris e nove ambientes selecionados",
+    "local_replay": "PASS12tabelas+noveambientes em extração limpa; não declarar testeGuix desta versão"
+  },
+  "analysis_environment": {
+    "descriptor_path": "environments/guix-analysis-descriptor-832024/environment.json",
+    "descriptor_sha256": "95737f7ce1e3bc952f9b037db1bc0a4c8228e1981e63cf93a29361b6dce3928f",
+    "archive": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-isolated-830422/analysis-runtime.tar.gz",
+    "archive_sha256": "80c1f349a932599d2fc5ece190ffece6e3935a2b6201b048ab027cb174027c46",
+    "runtime": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008",
+    "inventory": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-analysis-descriptor-832024/runtime-inventory.json",
+    "inventory_sha256": "5639223509dac313d43f26a36ac55f526f6a2b9aa1b533ee4acd5ab1467f0b30",
+    "architecture": "x86_64",
+    "validation_reference": "runs/guix-pack-validation-20261017T211834Z",
+    "files_and_links": 42405
+  },
+  "recent_batteries": "evidence-index.json",
+  "integrity_note": "Hashes verificam consistência com a referência registrada; não são assinatura nem aprovação científica"
+}
