@@ -1,5 +1,8 @@
 # Análise experimental de transferências RAM–GPU: progresso e validação dos métodos
 
+> Atualização de estado em24/10/2026: Beagle/Blaise concluíram e foram validados; cobertura técnica11/11. Cidia/Saude/Sirius/Hype5 têm três novos jobs N30 cada, totalizando com os dois pilotos de cobertura14baterias e60.800medidas validadas. O catálogo em `docs/retomada/evidence-index.json` é a referência atual. As análises e tabelas abaixo mantêm seus conjuntos e datas próprios; os novos dados ainda exigem revisão científica e integração. Campanha formal não aprovada.
+
+
 **CMP223 — Grupo H — Etapa 2 (versão de trabalho).** Prazo confirmado: 08/11/2026, 23:59. Este texto descreve resultados preliminares e distingue validação técnica de conclusão científica. Não representa campanha formal concluída nem material já entregue.
 
 ## 1. Objetivo e objeto computacional
