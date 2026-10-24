@@ -25,8 +25,12 @@ def main():
                     folder=root/rec['run'];status=folder/'status.json'
                     if status.exists() and folder.with_suffix('.tar.gz').exists():
                         result=json.loads(status.read_text());rec['result']=result
+                        if result['status']!='ANALYSIS_COMPLETE_REVIEW_PENDING':
+                            rec['state']='FAILED';save(index,records)
+                            raise RuntimeError('Preserved failed run: '+rec['run']+'; '+str(result.get('error')))
                         for campaign in result.get('campaigns',[]):
-                            clock=json.loads((folder/campaign/'manifest.json').read_text()).get('clock_preflight',{})
+                            manifest=folder/campaign/'manifest.json'
+                            clock=json.loads(manifest.read_text()).get('clock_preflight',{}) if manifest.exists() else {'status':'MISSING_MANIFEST'}
                             if clock.get('returncode')!=0:
                                 rec['state']='FAILED';rec['clock_validation']=clock;save(index,records)
                                 raise RuntimeError('Clock preflight unavailable/failed; preserve run: '+rec['run'])

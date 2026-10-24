@@ -70,7 +70,7 @@ for(node in unique(s$node)){
   for(j in seq_along(jobs))lines(ecdf(v$elapsed_ms[v$job==jobs[j]]),col=cols[j],do.points=FALSE)
   # Histograms of the flagged job only: avoid mixing jobs as a cause of modes.
   x<-v$elapsed_ms[v$job==cell$job]
-  for(method in c('Sturges','FD')){hh<-hist(x,breaks=method,main=paste('Job sinalizado:',method),xlab='Latência (ms)',ylab='Contagem',col='grey85',border='white');bins[[length(bins)+1]]<-cbind(cell[c('node','job','bytes','host_memory','direction','k')],method=method,bins=length(hh$counts))}
+  for(method in c('Sturges','FD')){hh<-hist(x,breaks=method,main=paste('Job sinalizado:',method),xlab='Latência (ms)',ylab='Contagem',col='grey85',border='grey40');rug(x,col='grey20');bins[[length(bins)+1]]<-cbind(cell[c('node','job','bytes','host_memory','direction','k')],method=method,bins=length(hh$counts))}
   mtext(paste(node,'B=',cell$bytes,cell$host_memory,cell$direction,'K=',cell$k,'; seleção pós-piloto'),outer=TRUE)
  }
  dev.off()

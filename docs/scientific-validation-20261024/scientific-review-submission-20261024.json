@@ -1,0 +1,24 @@
+{
+  "analysis_job": "832988",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "-p",
+    "shared",
+    "-w",
+    "draco2",
+    "-c",
+    "1",
+    "--mem=4G",
+    "-t",
+    "00:30:00",
+    "-o",
+    "runs/scientific-review-%j.out",
+    "-e",
+    "runs/scientific-review-%j.err",
+    "--wrap",
+    "python3 /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/scientific-source-20261024/scripts/revisar_coorte_em_guix.py --campaign-index /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/scientific-inputs-20261024/campaign-index.csv --environment-index /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/scientific-inputs-20261024/environment-source-index.json --out /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/scientific-review-guix-20261024 --descriptor /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-analysis-descriptor-832024/environment.json --descriptor-sha256 95737f7ce1e3bc952f9b037db1bc0a4c8228e1981e63cf93a29361b6dce3928f"
+  ],
+  "source_head": "58335464daf36e9b0c2b568dd5646211440b7b74",
+  "timestamp_utc": "2026-10-24T15:59:01.998262+00:00"
+}

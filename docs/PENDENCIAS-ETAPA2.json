@@ -73,5 +73,9 @@
       "evidence": "docs/RETOMADA-PARA-CONTINUACAO.md"
     }
   ],
-  "evidence_observed_utc": "2026-10-24T15:09:54.515799+00:00"
+  "evidence_observed_utc": "2026-10-24T15:09:54.515799+00:00",
+  "scientific_review_commit": "58335464daf36e9b0c2b568dd5646211440b7b74",
+  "reproduction_job": 832988,
+  "calibration_protocol": "workflow/calibracao-prospectiva-2026-10-24-v2.json",
+  "first_attempt": "FAILED_BEFORE_MEASUREMENT_PRESERVED"
 }

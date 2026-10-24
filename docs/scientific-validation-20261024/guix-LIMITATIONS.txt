@@ -1,0 +1,5 @@
+Exploratory descriptive flags only: CV>.1, |lag1|>.5, early/late median change>.1 are not tests or exclusion rules.
+Jobs are analysed separately per physical node. J1 does not estimate between-job precision. J3 conditional t intervals require assumptions not demonstrated by this output.
+Residual plots inspect heteroscedasticity, skewness and error structure; no p-value selection or claim of normality/independence.
+Post-hoc cases are selected from all series by maximum CV, |lag1| and early/late difference; selection is recorded. Histograms never combine jobs.
+Clock/NUMA/thermal causes require aligned evidence or prospective intervention. No observations removed.
