@@ -1,0 +1,7 @@
+# Continuidade operacional da calibração v2
+
+O controlador833000falhou na consulta sacct, que em draco4apontou localhost:6819e recusou conexão. Isso não corresponde à falha dos experimentos. Os filhos Cidia833002/833003, Sirius833004/833005e Beagle833006/833007continuam identificados no índice `runs/calibration-calibracao-20261024-v2.json`. Não executar nova submissão inicial nem apagar o índice. O finalizador833001recusou corretamente a coorte incompleta; seu diretório de falha será preservado e uma retomada usará novo destino de análise.
+
+O adaptador `scripts/retomar_calibracao_com_scontrol.py` importa o controlador congelado e confere seu hash contra o protocolo original. Substitui somente a consulta sacctde estado por `scontrol -o show job` do mesmo ID. Arquiva comando, stdout/stderr, retorno e estado em `runs/scheduler-adapter-JOB.jsonl`. Estado desconhecido não completa bateria; conclusão exige status validado e arquivo da análise. Não altera benchmark, ordem, seeds, N/J, estimando, dados ou critérios de parada. O índice e a trava continuam os mesmos, impedindo duplicação.
+
+A alteração operacional e seu hash estão em `workflow/calibracao-operacao-2026-10-24.json`. Teste local simulado verificou PENDING e erro/UNKNOWNcom registro completo. Confirmar IDs reais da retomada nos registros do PCAD. O limite do controlador é24h; se houver timeout, usar o mesmo índice para reconciliar e retomar, mantendo todos os arquivos anteriores. A conclusão computacional ainda exige interpretação e decisão de precisão; não aprova campanha formal automaticamente.
