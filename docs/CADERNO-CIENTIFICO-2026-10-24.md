@@ -128,3 +128,15 @@ O controlador 833011 continuava `RUNNING` em draco4, com 16h25 de execução obs
 ## Pacote atualizado e validado — 25/10/2026, 09:16 UTC
 
 O pacote revisável atual é `../entregas/CMP223-Etapa2-preparacao-20261025T091617Z.tar.gz`, gerado da árvore limpa no commit `82dc86b33d871552cffa16209526db8a62b87337`. SHA-256 final: `28743cf9499d9df63305ecca2ce92a48e06eaa83836301de008e1797b02bee5a`. Após atualizar o estado interno do pacote para validação concluída, o arquivo final foi extraído em diretório temporário vazio: os 2.009 hashes passaram; são 2.010 arquivos incluindo `bundle-checksums.sha256`. Validei no conteúdo extraído o commit de origem, os 14 slides, sete pós-checks H2D job-level, sete ordens aleatórias completas, a triagem descritiva e a linha `PREPARATION_GENERATED_VALIDATION_PASSED`. O sidecar SHA-256 confere. Nenhum arquivo foi enviado ao Moodle; trata-se de preparação, não de entrega final.
+
+## Contraste exploratório pinned/pageable nos sete jobs — 25/10/2026
+
+**Pergunta.** O resultado de 256 MiB/K=1 descreve todos os tamanhos e direções?
+
+**Análise.** Estendi o auditor reproduzível para parear ΣB/ΣT de pinned e pageable dentro de cada nó, B, direção e K. Os sete jobs geram 560 contrastes: 80 pares por job, com 30 medições por modalidade/condição. O CSV e JSON derivados são `calibration-block1-memory-contrasts.csv` e `.json`; os dados brutos e CSVs de origem não foram alterados.
+
+**Achado descritivo.** Por tamanho, existem 28 pares (sete nós × quatro valores de K). Em H2D, a mediana pinned/pageable é 0,83–0,90 para B≤64 KiB; pinned é maior nos 28 pares para cada B≥4 MiB, com medianas entre 1,39 e 1,77. Em D2H, pinned é maior em 27/28 pares para B≤16 KiB, e 28/28 desde 64 KiB; as medianas por tamanho variam de 1,15 a 2,10. As diferenças por B e direção qualificam a leitura restrita à condição de 256 MiB.
+
+**Limites.** Os 560 contrastes não são 560 ensaios independentes: compartilham jobs, nós e fatores. Há J=1 por nó; portanto, eles não estimam incerteza entre jobs nem justificam inferência ou causa. Os sete pacotes seguem `ANALYSIS_COMPLETE_REVIEW_PENDING` e fora da base principal. A nova tela é uma descrição expandida, não validação científica final.
+
+**Reprodução e validação.** `python3 scripts/auditar_calibracao_bloco1.py` recompõe as 560 razões após verificar os sete pacotes. Dois testes cobrem completude dos pares e rejeição de condição sem par. A suíte completa e a reextração do pacote serão registradas depois da preparação da nova versão.
