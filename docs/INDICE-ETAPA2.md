@@ -1,6 +1,6 @@
 # Etapa 2 — pontos de entrada
 
-Estado: pacote parcial em atualização; campanha formal ainda depende de decisão sobre precisão e controles. Prazo confirmado na atividade “Etapa 2: Parcial” do Moodle em 24/10/2026: 08/11/2026 às 23h59. Nenhum arquivo foi enviado ao Moodle nesta revisão. Este índice não transforma resultados exploratórios em resultados formais.
+Estado: pacote parcial revisável preparado e validado por extração limpa; campanha formal ainda depende de decisão sobre precisão e controles. Prazo confirmado na atividade “Etapa 2: Parcial” do Moodle em 24/10/2026: 08/11/2026 às 23h59. Nenhum arquivo foi enviado ao Moodle nesta revisão. Este índice não transforma resultados exploratórios em resultados formais.
 
 Para continuar em outro chat ou com outro agente: ler primeiro `docs/RETOMADA-PARA-CONTINUACAO.md`, `docs/PENDENCIAS-ETAPA2.json` e o catálogo `docs/retomada/evidence-index.json`. O catálogo tem data da observação, localização das baterias externas e hashes; os estados históricos abaixo devem ser confrontados com ele.
 
@@ -48,3 +48,5 @@ A proveniência dos sete pares registra árvores de trabalho não limpas. Os arq
 A consulta somente leitura mais recente confirmou sete pares de coleta/análise completos com `0:0`, mas ainda aguardando revisão científica e fora da base de 20 jobs. O controlador 833011 segue em execução; a revisão 833015 e pares de Poti2, Draco3 e Grace2 estão pendentes. Tupi4 ainda não aparece no índice operacional. Detalhes: `docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json` e caderno científico.
 
 O deck contém agora 13 slides: gráficos H2D/D2H dos seis nós J=3/N=30, separação de N/J, precisão, situação da calibração e declaração de IA no slide 13. Todos os slides foram conferidos no Keynote; a declaração e os dois gráficos foram inspecionados em detalhe. Isso não substitui revisão do autor/ensaio. A aderência entre tópicos consultados no Moodle e artefatos do projeto está em `docs/ADERENCIA-AULAS-LUCAS.md`; o mapa não declara conclusão de todo o conteúdo/atividades. O caderno RMarkdown por bateria recebeu tabela dos fatores e limites interpretativos, mas ainda depende de renderização no runtime R descrito, indisponível neste Mac.
+
+O pacote `../entregas/CMP223-Etapa2-preparacao-20261025T021300Z.tar.gz` foi gerado do commit `7614c4be1497bf031d4964aafee3de14438b1f83`. O SHA-256 externo é `bbed6652876851fa92db431367912681f4c70bcf3a424377595152091de20690`; após extração limpa, os 1.987 hashes do manifesto passaram. A preparação inclui arquivos rastreados desse commit e seis jobs suplementares exploratórios, não o runtime Guix externo. A validação foi registrada após a geração, por isso este registro está no commit seguinte.
