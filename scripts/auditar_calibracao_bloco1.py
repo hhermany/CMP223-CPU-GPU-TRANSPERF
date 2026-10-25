@@ -61,7 +61,7 @@ def verify_checksums(archive: tarfile.TarFile, root: str, checksum_path: str) ->
     return len(lines)
 
 
-def verify_h2d_postcheck(manifest: dict, stderr_bytes: bytes, node: str) -> dict:
+def verify_h2d_postcheck(manifest: dict, stderr_bytes: bytes, node: str, expected_seed: int) -> dict:
     """Use the recorded completion of the benchmark's post-H2D memcmp guard."""
     commands = [command for command in manifest.get("commands", [])
                 if command.get("stdout_file") == "transfer.csv"]
@@ -76,14 +76,99 @@ def verify_h2d_postcheck(manifest: dict, stderr_bytes: bytes, node: str) -> dict
     log_lines = stderr_bytes.decode("utf-8", errors="replace").splitlines()
     pass_markers = [line for line in log_lines if line.strip() == "benchmark_status=PASS"]
     fail_markers = [line for line in log_lines if line.strip().startswith("verification=FAIL")]
-    if len(pass_markers) != 1 or fail_markers:
+    seed_markers = [line.partition("=")[2] for line in log_lines if line.startswith("seed=")]
+    if len(pass_markers) != 1 or fail_markers or seed_markers != [str(expected_seed)]:
         raise ValueError(f"Log não confirma conclusão íntegra do benchmark em {node}")
     return {
         "status": "PASS_JOB_LEVEL_POSTCHECK",
         "benchmark_returncode": 0,
         "benchmark_status_markers": len(pass_markers),
         "verification_fail_markers": len(fail_markers),
+        "logged_seed": int(seed_markers[0]),
         "stderr_file": stderr_file,
+    }
+
+
+def verify_randomized_order(rows: list[dict], node: str) -> dict:
+    by_repetition: dict[int, list[int]] = {}
+    for row in rows:
+        repetition = int(row["repetition"])
+        condition_order = int(row["condition_order"])
+        by_repetition.setdefault(repetition, []).append(condition_order)
+    expected_repetitions = set(range(1, 31))
+    expected_orders = list(range(1, 161))
+    if set(by_repetition) != expected_repetitions or any(
+        sorted(orders) != expected_orders for orders in by_repetition.values()
+    ):
+        raise ValueError(f"Ordem aleatória incompleta ou duplicada em {node}")
+    return {
+        "status": "PASS",
+        "repetitions_checked": len(by_repetition),
+        "condition_orders_per_repetition": 160,
+        "order_range": [1, 160],
+        "duplicates": 0,
+    }
+
+
+def descriptive_diagnostics(node: str, rows: list[dict],
+                            by_condition: dict[tuple[int, str, str, int], list[dict]]) -> dict:
+    normalized_by_order: dict[int, list[float]] = {i: [] for i in range(1, 161)}
+    normalized_by_repetition: dict[int, list[float]] = {i: [] for i in range(1, 31)}
+    condition_ratios = []
+    selected_condition_ratios = []
+    for condition, group in by_condition.items():
+        median_elapsed = statistics.median(float(row["elapsed_ms"]) for row in group)
+        early = statistics.median(float(row["elapsed_ms"]) for row in group
+                                  if int(row["repetition"]) <= 10)
+        late = statistics.median(float(row["elapsed_ms"]) for row in group
+                                 if int(row["repetition"]) >= 21)
+        ratio = late / early
+        ratio_row = {
+            "bytes": condition[0],
+            "host_memory": condition[1],
+            "direction": condition[2],
+            "k": condition[3],
+            "last_10_over_first_10_median_latency": ratio,
+        }
+        condition_ratios.append(ratio_row)
+        if condition[0] == 268435456 and condition[3] == 1:
+            selected_condition_ratios.append(ratio_row)
+        for row in group:
+            relative_latency = float(row["elapsed_ms"]) / median_elapsed
+            normalized_by_order[int(row["condition_order"])].append(relative_latency)
+            normalized_by_repetition[int(row["repetition"])].append(relative_latency)
+
+    order_quartiles = []
+    for q, low in enumerate((1, 41, 81, 121), start=1):
+        values = [value for order in range(low, low + 40) for value in normalized_by_order[order]]
+        order_quartiles.append({"quartile": q, "median_normalized_latency": statistics.median(values)})
+    repetition_terciles = []
+    for label, low in (("1-10", 1), ("11-20", 11), ("21-30", 21)):
+        values = [value for repetition in range(low, low + 10)
+                  for value in normalized_by_repetition[repetition]]
+        repetition_terciles.append({"repetitions": label,
+                                    "median_normalized_latency": statistics.median(values)})
+    ratios = [row["last_10_over_first_10_median_latency"] for row in condition_ratios]
+    min_row = min(condition_ratios, key=lambda row: row["last_10_over_first_10_median_latency"])
+    max_row = max(condition_ratios, key=lambda row: row["last_10_over_first_10_median_latency"])
+    return {
+        "node": node,
+        "scope": "within-job descriptive diagnostics; not between-job uncertainty",
+        "normalization": "each elapsed_ms divided by its node × condition median over 30 repetitions",
+        "condition_order_quartiles": order_quartiles,
+        "condition_order_q4_over_q1_change_percent":
+            (order_quartiles[3]["median_normalized_latency"] /
+             order_quartiles[0]["median_normalized_latency"] - 1) * 100,
+        "repetition_terciles": repetition_terciles,
+        "condition_last_10_over_first_10_ratio": {
+            "conditions": len(condition_ratios),
+            "median": statistics.median(ratios),
+            "q05": quantile(ratios, 0.05),
+            "q95": quantile(ratios, 0.95),
+            "min_condition": min_row,
+            "max_condition": max_row,
+        },
+        "selected_256_mib_k1_last_10_over_first_10": selected_condition_ratios,
     }
 
 
@@ -116,6 +201,7 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
     provenance_rows: list[dict] = []
     condition_rows: list[dict] = []
     selected_rows: list[dict] = []
+    descriptive_rows: list[dict] = []
     archive_hashes: dict[str, str] = {}
     all_checks_passed = True
 
@@ -183,10 +269,17 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
                     return inner.extractfile(safe_member(inner, campaign_root, name)).read()
 
                 manifest = json.loads(inner_bytes("manifest.json"))
+                planned_parameters = plan["collection"]
                 if manifest["hostname"] != node:
                     raise ValueError(f"Host do manifesto divergente em {node}")
-                if manifest["parameters"]["repetitions"] != 30 or manifest["parameters"]["warmup"] != 5:
-                    raise ValueError(f"N/warmup divergente em {node}")
+                for parameter in ("repetitions", "warmup", "seed", "sizes_bytes", "memory_modes", "k_levels"):
+                    if manifest["parameters"].get(parameter) != planned_parameters.get(parameter):
+                        raise ValueError(f"Parâmetro {parameter} do manifesto diverge do plano em {node}")
+                if (planned_parameters["repetitions"] != 30 or planned_parameters["warmup"] != 5
+                        or planned_parameters["sizes_bytes"] != SIZES
+                        or planned_parameters["memory_modes"] != MEMORIES
+                        or planned_parameters["k_levels"] != K_LEVELS):
+                    raise ValueError(f"Parâmetros fatoriais/N/warm-up divergem do protocolo em {node}")
                 if manifest["condition_completeness_validation"]["result"] != "PASS":
                     raise ValueError(f"Cobertura de condições reprovada em {node}")
                 if manifest["gpu_identity_validation"]["result"] != "PASS":
@@ -223,9 +316,11 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
                     manifest,
                     inner_bytes(measurement_commands[0]["stderr_file"]),
                     node,
+                    planned_parameters["seed"],
                 )
 
                 rows = list(csv.DictReader(io.StringIO(inner_bytes("transfer.csv").decode("utf-8"))))
+                order_validation = verify_randomized_order(rows, node)
                 expected_conditions = {
                     (size, memory, direction, k)
                     for size in SIZES for memory in MEMORIES for direction in DIRECTIONS for k in K_LEVELS
@@ -288,6 +383,8 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
                     if condition[0] == 268435456 and condition[3] == 1:
                         selected_rows.append(condition_summary)
 
+                descriptive_rows.append(descriptive_diagnostics(node, rows, by_condition))
+
                 identity = manifest["gpu_identity_validation"]
                 recorded_gpus = sorted(set(row["gpu_name"] for row in rows))
                 recorded_bus = sorted(set(row["pci_bus_id"] for row in rows))
@@ -328,6 +425,10 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
                 "benchmark_returncode": h2d_postcheck["benchmark_returncode"],
                 "benchmark_status_markers": h2d_postcheck["benchmark_status_markers"],
                 "verification_fail_markers": h2d_postcheck["verification_fail_markers"],
+                "planned_seed": planned_parameters["seed"],
+                "logged_seed": h2d_postcheck["logged_seed"],
+                "randomized_order_status": order_validation["status"],
+                "repetitions_with_complete_order": order_validation["repetitions_checked"],
                 "benchmark_source": source_path,
                 "benchmark_source_sha256": source_sha,
                 "d2h_integrity_status": "PASS",
@@ -342,6 +443,21 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
     write_csv(output_dir / "calibration-block1-provenance.csv", sorted(provenance_rows, key=lambda r: r["node"]))
     write_csv(output_dir / "calibration-block1-all-conditions.csv", sorted(condition_rows, key=lambda r: (r["node"], r["bytes"], r["host_memory"], r["direction"], r["k"])))
     write_csv(output_dir / "calibration-block1-selected-condition.csv", sorted(selected_rows, key=lambda r: (r["node"], r["host_memory"], r["direction"])))
+    descriptive_review = {
+        "status": "DESCRIPTIVE_SCREEN_COMPLETE_HUMAN_REVIEW_PENDING",
+        "scope": "Exploratory within-job checks of randomized execution order and temporal stability; not a test of between-job precision or formal inference.",
+        "protocol_sha256": protocol_sha,
+        "nodes": sorted(descriptive_rows, key=lambda row: row["node"]),
+        "interpretation": "No material monotonic pattern appears in the pooled robust medians by condition-order quartile or repetition tercile. Condition-specific first-10 versus last-10 medians still vary, and these diagnostics do not prove independence or absence of unobserved temporal effects. The selected 256 MiB/K=1 condition is summarized separately.",
+        "limits": [
+            "J=1 per node; the 30 repetitions are within-job observations and do not estimate between-job uncertainty.",
+            "The first-10/last-10 split is a descriptive diagnostic, not a prespecified hypothesis test or cause attribution.",
+            "All seven jobs remain outside the reviewed 20-job primary dataset and the formal campaign remains unapproved.",
+        ],
+    }
+    (output_dir / "calibration-block1-descriptive-review.json").write_text(
+        json.dumps(descriptive_review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
 
     grouped = {(row["node"], row["host_memory"], row["direction"]): row for row in selected_rows}
     presentation_rows = []
@@ -392,6 +508,9 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
         "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
         "h2d_postcheck_verified_jobs": sum(
             row["h2d_postcheck_status"] == "PASS_JOB_LEVEL_POSTCHECK" for row in provenance_rows
+        ),
+        "randomized_order_verified_jobs": sum(
+            row["randomized_order_status"] == "PASS" for row in provenance_rows
         ),
         "d2h_integrity_status": "PASS",
         "interpretation": "Recorded pilot/calibration measurements, not warm-up-only. Seven complete benchmark jobs pass their post-H2D byte checks at job level; the CSV's H2D row field remains NOT_DIRECTLY_CHECKED because it is written before the post-check. The data remain outside the reviewed 20-job base and cannot estimate between-job precision because J=1 per node.",

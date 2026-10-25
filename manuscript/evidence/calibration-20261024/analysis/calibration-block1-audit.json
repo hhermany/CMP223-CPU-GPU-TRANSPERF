@@ -31,6 +31,7 @@
   "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
   "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
   "h2d_postcheck_verified_jobs": 7,
+  "randomized_order_verified_jobs": 7,
   "d2h_integrity_status": "PASS",
   "interpretation": "Recorded pilot/calibration measurements, not warm-up-only. Seven complete benchmark jobs pass their post-H2D byte checks at job level; the CSV's H2D row field remains NOT_DIRECTLY_CHECKED because it is written before the post-check. The data remain outside the reviewed 20-job base and cannot estimate between-job precision because J=1 per node.",
   "all_checks_passed": true

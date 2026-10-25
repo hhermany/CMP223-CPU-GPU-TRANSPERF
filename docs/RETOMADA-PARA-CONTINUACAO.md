@@ -6,6 +6,8 @@ Trabalhar na branch `etapa2-metodologia-2026-10-11` do repositório `hhermany/CM
 
 O usuário quer continuidade prática, com autonomia para ajustes e validações, sem repetir a sincronização e sem inventar resultados. Quer visualizar a operação remota no SecureCRT, registrar comandos/saídas e seguir o método ensinado por Lucas. Não instalar componentes administrativos, apagar diretórios históricos nem misturar resíduos não rastreados ao Git. Preservar falhas e dados brutos. Atualizações devem ficar nos arquivos realmente usados e no Git, com validação, não somente em anotações do chat.
 
+**Estado revisado em 25/10/2026 09:01 UTC:** o pacote de preparação atual e seu SHA estão no início de `INDICE-ETAPA2.md`; árvore local limpa no commit `24941aa` no momento de sua geração. Os sete jobs da calibração são medições exploratórias, fora da base revisada. Os pós-checks H2D passaram em nível de job nos sete logs; o campo CSV por linha permanece `NOT_DIRECTLY_CHECKED`, pois antecede o `memcmp`. A fila PCAD segue parcial: controlador 833011 em execução, Poti2/Grace2 aguardando recursos e Draco3 bloqueado por associação de grupo. O item `moodle-submit` permanece `NOT_EXECUTED`; não enviar automaticamente.
+
 ## Objetivo e prazo
 
 CMP223, Mestrado/PPGC-UFRGS, Grupo H, Henrique Hermany. Etapa 1 entregue; nota informada pelo autor: 8,4 (DESC10, CHOI10, METR10, PRES6, OPIN8). Etapa 2 é entrega parcial: progresso, ambiente, resultados preliminares, dificuldades/soluções e evidência reproduzível. Prazo informado: 08/11/2026; conferir o horário oficial antes do envio. Não confundir com o artigo final da Etapa 3.

@@ -83,6 +83,11 @@ class PresentationTests(unittest.TestCase):
                 self.assertIn("J=1", table_text)
                 self.assertIn("27.97", table_text)
                 self.assertIn("ppt/notesSlides/notesSlide14.xml", archive.namelist())
+                notes = ET.fromstring(archive.read("ppt/notesSlides/notesSlide14.xml"))
+                notes_text = " ".join(node.text or "" for node in notes.findall(f".//{{{A}}}t"))
+                self.assertIn("Seed do plano", notes_text)
+                self.assertIn("0,023%", notes_text)
+                self.assertIn("0,90–1,17", notes_text)
                 for slide_no, direction in ((6, "h2d"), (7, "d2h")):
                     slide = ET.fromstring(archive.read(f"ppt/slides/slide{slide_no}.xml"))
                     image = next(pic for pic in slide.findall(f".//{{{P}}}pic")
