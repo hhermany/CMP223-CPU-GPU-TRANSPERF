@@ -24,6 +24,7 @@ EXPECTED_STATUS = {
     "blaise": ("833016", "833017"),
     "saude": ("833018", "833019"),
     "hype5": ("833048", "833049"),
+    "grace2": ("833061", "833062"),
 }
 SIZES = [1024, 4096, 16384, 65536, 262144, 1048576, 4194304, 16777216, 67108864, 268435456]
 MEMORIES = ["pageable", "pinned"]
@@ -227,7 +228,7 @@ def paired_memory_contrasts(condition_rows: list[dict]) -> tuple[list[dict], dic
 
     return contrasts, {
         "status": "DESCRIPTIVE_ONLY",
-        "scope": "Paired within-job throughput ratios for the seven first-block calibration jobs; no between-job inference.",
+        "scope": "Paired within-job throughput ratios for the audited first-block calibration jobs; no between-job inference.",
         "measure": "pinned ΣB/ΣT divided by pageable ΣB/ΣT, within node × bytes × direction × K",
         "pairs_total": len(contrasts),
         "pairs_per_direction_and_size": len(EXPECTED_STATUS) * len(K_LEVELS),
@@ -264,7 +265,7 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
     pinned_sources = {**protocol["source_hashes"], **protocol["analysis_source_hashes"]}
     archives = sorted((evidence_dir / "raw-run-archives").glob("*.tar.gz"))
     if len(archives) != len(EXPECTED_STATUS):
-        raise ValueError(f"Esperados 7 pacotes de execução; encontrados {len(archives)}")
+        raise ValueError(f"Esperados {len(EXPECTED_STATUS)} pacotes de execução; encontrados {len(archives)}")
 
     accepted_nodes: set[str] = set()
     provenance_rows: list[dict] = []
@@ -527,7 +528,7 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
         "limits": [
             "J=1 per node; the 30 repetitions are within-job observations and do not estimate between-job uncertainty.",
             "The first-10/last-10 split is a descriptive diagnostic, not a prespecified hypothesis test or cause attribution.",
-            "All seven jobs remain outside the reviewed 20-job primary dataset and the formal campaign remains unapproved.",
+            "All audited jobs remain outside the reviewed 20-job primary dataset and the formal campaign remains unapproved.",
         ],
     }
     (output_dir / "calibration-block1-descriptive-review.json").write_text(
@@ -590,7 +591,7 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
         "d2h_integrity_status": "PASS",
         "memory_contrast_pairs": memory_contrast_summary["pairs_total"],
         "memory_contrast_summary": memory_contrast_summary["summary_by_direction_and_size"],
-        "interpretation": "Recorded pilot/calibration measurements, not warm-up-only. Seven complete benchmark jobs pass their post-H2D byte checks at job level; the CSV's H2D row field remains NOT_DIRECTLY_CHECKED because it is written before the post-check. The data remain outside the reviewed 20-job base and cannot estimate between-job precision because J=1 per node.",
+        "interpretation": f"Recorded pilot/calibration measurements, not warm-up-only. {len(provenance_rows)} complete benchmark jobs pass their post-H2D byte checks at job level; the CSV's H2D row field remains NOT_DIRECTLY_CHECKED because it is written before the post-check. The data remain outside the reviewed 20-job base and cannot estimate between-job precision because J=1 per node.",
         "all_checks_passed": all_checks_passed,
     }
     (output_dir / "calibration-block1-audit.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

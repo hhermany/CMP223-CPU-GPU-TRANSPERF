@@ -54,6 +54,21 @@
       "n_repetitions": 30
     },
     {
+      "node": "grace2",
+      "pageable_h2d_gbs": 15.66834142848826,
+      "pinned_h2d_gbs": 26.659653265762003,
+      "pageable_d2h_gbs": 23.796333270824498,
+      "pinned_d2h_gbs": 26.314480599736417,
+      "pinned_higher_h2d": true,
+      "pinned_higher_d2h": true,
+      "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
+      "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
+      "d2h_integrity_status": "PASS",
+      "j_jobs": 1,
+      "n_repetitions": 30
+    },
+    {
       "node": "hype5",
       "pageable_h2d_gbs": 7.541784225979461,
       "pinned_h2d_gbs": 9.476718433491742,
