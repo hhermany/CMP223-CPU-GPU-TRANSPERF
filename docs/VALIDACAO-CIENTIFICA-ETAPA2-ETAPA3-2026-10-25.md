@@ -6,7 +6,7 @@
 
 A Etapa 2 está **cientificamente consistente como parcial exploratória**, com método, ambiente, resultados preliminares, reprodutibilidade, dificuldades, DOE e limites identificáveis. Ela não é a análise final prometida: a meta de precisão de 5% ainda não foi atingida, a campanha formal não foi autorizada, e conclusões de efeito entre plataformas ou sobre causa não são sustentadas. A calibração nova de oito nós oferece evidência descritiva útil, mas `J=1` por nó não mede variação entre jobs.
 
-A revisão por IA cruzou métricas, código, logs, hashes, resultados derivados, rubrica, limites do desenho e materiais acessíveis no Moodle. Em 25/10, a sessão autenticada permitiu rever a página do curso, os requisitos e a atividade final, além do material complementar da Aula 13 (19 páginas). A revisão direta não cobre integralmente todos os slides, atividades e leituras do semestre. Ela não substitui a confirmação humana expressamente exigida no `Projeto.pdf` §5.3. O pacote de preparação foi gerado de árvore limpa e verificado por extração: 2.015 entradas do manifesto conferidas, SHA-256 externo validado e 25 testes aprovados na cópia extraída. Isso valida integridade técnica do pacote, não a interpretação do autor nem a renderização pendente do RMarkdown.
+A revisão por IA cruzou métricas, código, logs, hashes, resultados derivados, rubrica, limites do desenho e materiais acessíveis no Moodle. Em 25/10, a sessão autenticada permitiu rever a página do curso, os requisitos e a atividade final, além do material complementar da Aula 13 (19 páginas). A revisão direta não cobre integralmente todos os slides, atividades e leituras do semestre. Ela não substitui a confirmação humana expressamente exigida no `Projeto.pdf` §5.3. O pacote de preparação foi gerado de árvore limpa e verificado por extração: 2.016 entradas do manifesto conferidas, SHA-256 externo validado e 25 testes aprovados na cópia final extraída. Isso valida integridade técnica do pacote, não a interpretação do autor nem a renderização pendente do RMarkdown.
 
 ## O que foi prometido na Etapa 1
 
@@ -44,7 +44,7 @@ Os pesos abaixo são os do PDF do professor; a coluna de estado é a avaliação
 | Ambiente de teste (DESC) | 1 | Presente com ambientes observados e limites | Congelar os oito pares de calibração no pacote sem inferir dados invisíveis |
 | Resultados preliminares (RESULTS) | 2 | Presente no manuscrito, gráficos e tabela descritiva de oito nós | Manter interpretação por B/D e a separação da base principal |
 | Dificuldades/soluções (DIFF) | 1 | Presente, com falhas preservadas e correções descritas | Conferência final de ligações e notas do deck |
-| Reprodutibilidade (REPRO) | 2 | Código, dados, hashes, logs e fluxo presentes | Render final do RMarkdown no runtime fixado e pacote atualizado/extraído novamente |
+| Reprodutibilidade (REPRO) | 2 | Código, dados, hashes, logs e fluxo presentes; pacote extraído, manifesto e 25 testes verificados | Render final do RMarkdown no runtime fixado e inspeção das saídas geradas |
 | Projeto experimental (DOE) | 2 | Fatorial, fatores, níveis, seed, warm-up e unidade `J` documentados | Aprovar tamanho amostral/replicação antes de chamar qualquer bloco de campanha formal |
 | Programação literal (LITERAL) | 2 | RMarkdown e interpretação existem | Mostrar render reproduzível completo, conferir figuras/tabelas geradas e leitura humana |
 | Controle experimental (BOAS) | 2 | Controles e limitações explícitos | Não vender snapshot pré/pós ou exclusividade como prova de estabilidade |
@@ -52,7 +52,7 @@ Os pesos abaixo são os do PDF do professor; a coluna de estado é a avaliação
 | Apresentação (PRES) | 2 | Deck de 14 slides com transparência de IA; conteúdo do progresso atualizado | Revisar falas e notas e ensaiar |
 | Opinião de progresso/validação (OPIN) | 4 | Crítica sustentada por resultados e limites | A validação e interpretação do estudante, requeridas pelo professor, não podem ser substituídas pela IA |
 
-**Conclusão da Etapa 2:** a substância científica da parcial está montada e é apropriada ao objetivo de “progresso efetivo e validação dos métodos”. O pacote atual ainda requer fechamento documental e verificação humana; não deve afirmar que o estudo está concluído ou que cumpre a precisão do estudo final.
+**Conclusão da Etapa 2:** a substância científica da parcial está montada e é apropriada ao objetivo de “progresso efetivo e validação dos métodos”. A preparação técnica do pacote foi validada. Antes da entrega, ainda faltam renderizar e revisar o RMarkdown no runtime fixado e a confirmação humana; o material não deve afirmar que o estudo está concluído ou que cumpre a precisão do estudo final.
 
 ## Aplicação de Raj Jain e da Aula 13 — princípios usados na crítica
 
@@ -111,7 +111,7 @@ A lista de 110 jobs (10 blocos × 11 alvos do inventário) é uma **proposta ope
 ## Pendências reais para fechar a Etapa 2
 
 1. **Programação literal/reprodutibilidade:** renderizar `analysis/etapa2.Rmd` no runtime R definido, verificar saída limpa e reconciliar figuras/tabelas com os dados e hashes que compõem o pacote.
-2. **Apresentação/pacote:** a revisão do deck, a inspeção visual dos 14 slides e a suíte local (25 testes) foram concluídas; ainda faltam regeneração do pacote e validação por extração limpa após registrar as alterações.
+2. **Apresentação/pacote:** a revisão e inspeção visual dos 14 slides foram concluídas. O pacote final foi gerado do commit limpo, o SHA-256 externo e os 2.016 hashes foram verificados após extração, e os 25 testes passaram na cópia extraída. A apresentação e o pacote não foram enviados ao Moodle.
 3. **Confirmação humana exigida:** o autor deve conferir as interpretações, aprovar a declaração e as partes assistidas por IA, revisar notas e ensaiar. O enunciado exige validação e interpretação pelos membros do grupo.
 
 O Moodle confirmou a atividade Etapa 3 para **13/12/2026 às 23h59**, Grupo H, sem envio registrado na consulta. O prazo da Etapa 2 permanece **08/11/2026 às 23h59**. Não houve submissão.

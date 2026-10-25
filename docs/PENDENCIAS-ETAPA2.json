@@ -76,14 +76,14 @@
       "id": "report-slides",
       "category": "delivery",
       "status": "DECK_VISUALLY_VERIFIED_PACKAGE_EXTRACTED_TESTS_PASS_AUTHOR_AND_RMARKDOWN_PENDING",
-      "acceptance": "25 testes PASS na árvore de trabalho e após extração do pacote; 2.015 hashes do manifesto conferem e o commit de origem bate. Deck reconstruído e 14 slides inspecionados no Keynote. Ainda faltam render RMarkdown no runtime fixado e revisão humana/ensaio.",
+      "acceptance": "25 testes PASS na árvore de trabalho e após extração do pacote; 2.016 hashes do manifesto conferem e o commit de origem bate. Deck reconstruído e 14 slides inspecionados no Keynote. Ainda faltam render RMarkdown no runtime fixado e revisão humana/ensaio.",
       "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
       "id": "final-bundle",
       "category": "delivery",
       "status": "PREPARATION_EXTRACTED_VALIDATION_COMPLETE_AUTHOR_REVIEW_PENDING",
-      "acceptance": "Pacote gerado de árvore limpa; SHA-256 externo conferido, 2.015 hashes verificados após extração e 25 testes aprovados na cópia extraída. Não submetido; revisão do autor e render RMarkdown continuam pendentes.",
+      "acceptance": "Pacote gerado de árvore limpa; SHA-256 externo conferido, 2.016 hashes verificados após extração e 25 testes aprovados na cópia extraída. Não submetido; revisão do autor e render RMarkdown continuam pendentes.",
       "evidence": "scripts/preparar_pacote_parcial.py; docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
