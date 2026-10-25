@@ -2,6 +2,8 @@
 
 O arquivo `CMP223-Etapa2-Parcial.pptx` tem 13 slides e preserva a identidade visual do deck da Etapa 1. A versão revisada corrige afirmações de cobertura e N/J, substitui os gráficos antigos, registra o estado da calibração e adiciona a declaração de uso de IA exigida pelo `Projeto.pdf` (slide 13 e notas).
 
+A comparação com a entrega original está documentada em `docs/CONTINUIDADE-ETAPA1-ETAPA2.md`. O deck mantém formato 16:9, fundo cinza em gradiente, títulos de seção vermelhos, rodapé vermelho e logo. O conteúdo acrescenta resultados observados, limites de `N/J`, diagnóstico e calibração. A fonte de trabalho é o deck versionado no Git atual; o `.tgz` da Etapa 1 serve como referência histórica.
+
 ## Dados e estimandos dos gráficos
 
 `dados-graficos.json` é gerado por `scripts/preparar_dados_slides.py` a partir de `manuscript/scientific-review-20261024/entre-jobs/between-job-summary.csv`. O hash da fonte está no próprio JSON. Os slides 6 e 7 mostram H2D e D2H para Cidia, Hype5, Lunaris, Poti2, Saude e Sirius, na condição B=256 MiB e K=1. Para exibição consistente no Keynote e PowerPoint, as figuras são PNGs; os caches numéricos dos gráficos OOXML também são atualizados, e `dados-graficos.json` permanece a fonte legível dos valores.
@@ -14,7 +16,7 @@ Cada valor é a média, com peso igual entre jobs, de ΣB/ΣT por job. Cada plat
 - Slides 5–7: cobertura técnica versus base revisada e comparação descritiva H2D/D2H.
 - Slides 8–11: diagnóstico de distribuição, N/J, reprodutibilidade, dificuldades e limites dos controles.
 - Slide 12: precisão observada e próximos passos da calibração.
-- Slide 13: agente, autonomia, dados, método/critério de uso, conferência computacional, artefatos assistidos e revisão humana pendente.
+- Slide 13: ferramentas atuais e históricas, autonomia, dados, método/critério de uso, conferência computacional, artefatos assistidos e revisão humana pendente.
 
 ## Construção e verificação
 

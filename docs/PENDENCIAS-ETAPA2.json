@@ -54,9 +54,9 @@
     {
       "id": "calibration-current-state",
       "category": "operational",
-      "status": "READ_ONLY_OBSERVATION_2026-10-25T012142Z",
-      "acceptance": "Sete pares completos em Slurm permanecem sob revisão científica; três pares pendentes; controlador ativo; Tupi4 não aparece no índice",
-      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json"
+      "status": "READ_ONLY_OBSERVATION_2026-10-25T024109Z",
+      "acceptance": "Sete de 110 coletas completas, ainda sob revisão científica; Poti2 e Grace2 aguardam recursos; Draco3 bloqueado por permissão da partição; controlador ativo; Tupi4 sem entrada operacional; conclusão sem ETA confiável",
+      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T024109Z.json"
     },
     {
       "id": "formal-release",
@@ -87,7 +87,7 @@
       "evidence": "docs/RETOMADA-PARA-CONTINUACAO.md"
     }
   ],
-  "evidence_observed_utc": "2026-10-25T01:21:42Z",
+  "evidence_observed_utc": "2026-10-25T02:41:09Z",
   "scientific_review_commit": "58335464daf36e9b0c2b568dd5646211440b7b74",
   "reproduction_job": 832988,
   "calibration_protocol": "workflow/calibracao-prospectiva-2026-10-24-v2.json",
@@ -96,6 +96,6 @@
   "calibration_review_job": 833015,
   "calibration_index": "runs/calibration-calibracao-20261024-v2.json",
   "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json",
-  "calibration_observed_utc": "2026-10-25T01:21:42Z",
-  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json"
+  "calibration_observed_utc": "2026-10-25T02:41:09Z",
+  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T024109Z.json"
 }
