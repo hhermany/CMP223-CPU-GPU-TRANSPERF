@@ -62,9 +62,11 @@ queue_evidence=json.loads(queue_state_path.read_text())
 complete_nodes=', '.join(item['node'] for item in queue_evidence['complete_pairs'])
 node_by_job={'833023':'Poti2','833024':'Poti2 análise','833051':'Draco3','833052':'Draco3 análise','833110':'Tupi4','833111':'Tupi4 análise','833015':'revisão científica'}
 pending= [item for item in queue_evidence.get('active_queue',[]) if item.get('state')=='PENDING']
+running= [item for item in queue_evidence.get('active_queue',[]) if item.get('state')=='RUNNING']
 resource_jobs=', '.join(f"{item['job_id']} ({item.get('node') or node_by_job.get(item['job_id'], 'nó não informado')})" for item in pending if item.get('reason')=='Resources') or 'nenhum'
 dependency_jobs=', '.join(f"{item['job_id']} ({item.get('node') or node_by_job.get(item['job_id'], 'nó não informado')})" for item in pending if item.get('reason')=='Dependency') or 'nenhum'
 pending_nodes=f"aguardavam recursos: {resource_jobs}; aguardavam dependências: {dependency_jobs}"
+running_jobs=', '.join(f"{item['job_id']} ({item.get('node') or 'nó não informado'}, {item.get('elapsed', 'tempo não informado')})" for item in running) or 'nenhum'
 controller=queue_evidence.get('controller',{})
 review=queue_evidence.get('review_job',{})
 draco3=queue_evidence.get('draco3_collection_job',{})
@@ -82,7 +84,7 @@ else:
 
 A base científica revisada contém 20 jobs e 89.600 medições em oito nós físicos; o inventário técnico cobre 11/11 famílias. Nenhum dos seis nós com J=3 atinge semi-amplitude relativa de 5% em todas as 160 condições. A campanha formal continua não aprovada.
 
-Na consulta somente leitura ao Slurm em {queue_evidence['observed_utc']}, {len(queue_evidence["complete_pairs"])} pares ({complete_nodes}) estavam tecnicamente completos com código 0:0, ainda pendentes de revisão científica e fora da base revisada. Situação: {pending_nodes}. O {controller_summary}; a {review_summary}. {draco3_summary} {tupi4} Consulte `{queue_state_path.relative_to(root)}`; estado de fila é uma fotografia temporal, e `COMPLETED` não valida dados ou inferências.
+Na consulta somente leitura ao Slurm em {queue_evidence['observed_utc']}, {len(queue_evidence["complete_pairs"])} pares ({complete_nodes}) estavam tecnicamente completos com código 0:0, ainda pendentes de revisão científica e fora da base revisada. Situação: em execução: {running_jobs}; {pending_nodes}. O {controller_summary}; a {review_summary}. {draco3_summary} {tupi4} Consulte `{queue_state_path.relative_to(root)}`; estado de fila é uma fotografia temporal, e `COMPLETED` não valida dados ou inferências.
 
 O deck atualizado tem 14 slides; H2D/D2H mostram a mesma condição B=256 MiB, K=1 nos seis nós J=3/N=30, sem intervalos de confiança. A tabela dos oito nós, o diagnóstico de Poti2, a distinção N/J, o progresso e a declaração de IA foram conferidos visualmente no Keynote; todos os 14 slides passaram por inspeção. A suíte local tem 25 testes e passou em 25/10/2026. O autor ainda precisa conferir interpretação/notas e ensaiar. As notas e `docs/uso-de-ia.md` detalham agente, autonomia, dados, método, critérios, validação pendente e partes assistidas.
 
