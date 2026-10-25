@@ -82,9 +82,9 @@
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "REBUILD_REQUIRED_AFTER_DECK_AND_EVIDENCE_UPDATE",
-      "acceptance": "O pacote 20261025T172805Z foi validado para o commit antigo, mas não contém o deck de 9 slides nem a reexecução RMarkdown 833139. Gerar um pacote atualizado do commit limpo, extrair em diretório vazio e conferir manifesto, PPTX, calibração e recibo antes de marcar como validado. Nenhum pacote será enviado ao Moodle sem autorização específica.",
-      "evidence": "docs/CADERNO-CIENTIFICO-2026-10-24.md; presentation/etapa2/CMP223-Etapa2-Parcial.pptx; manuscript/evidence/rmarkdown-render-20261025-job833139/reproducibility-receipt.json"
+      "status": "PREPARATION_GENERATED_VALIDATION_PASSED_NOT_SUBMITTED",
+      "acceptance": "Arquivo CMP223-Etapa2-preparacao-20261025T195914Z.tar.gz, gerado do commit limpo 9b0bef0a989d399e9620fbafb824ea2306c04675. Extração independente em diretório vazio: 2.196 hashes internos conferidos, PPTX com 9 slides e suíte com 27 testes aprovada. SHA-256 externo ee6ea44202adca0972518436ae184f3b793cce5f1d2eb0407c8d2a6fcdbc3efa. Moodle não submetido.",
+      "evidence": "../entregas/CMP223-Etapa2-preparacao-20261025T195914Z.tar.gz; ../entregas/CMP223-Etapa2-preparacao-20261025T195914Z.tar.gz.sha256; docs/scientific-validation-20261025/final-package-validation-20261025T195914Z.json"
     },
     {
       "id": "scientific-validation-2026-10-25",
