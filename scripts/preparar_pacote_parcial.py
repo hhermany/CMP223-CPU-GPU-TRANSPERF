@@ -47,6 +47,9 @@ shutil.copytree(a.analysis,out/'pilot-analysis',ignore=shutil.ignore_patterns('_
 index_path=out/'docs/INDICE-ETAPA2.md'
 index_lines=index_path.read_text().splitlines()
 index_lines[2]=f"Estado: esta preparação reproduz o commit `{source_commit}` da branch `{source_branch}` e inclui a calibração exploratória auditada. É uma preparação revisável, não uma entrega final; veja `README.md` e `bundle-source.json`. A campanha formal ainda depende de precisão e controles. Nenhum arquivo foi enviado ao Moodle."
+for i,line in enumerate(index_lines):
+ if line.startswith('O pacote anterior em `../entregas/CMP223-Etapa2-preparacao-20261025T0241Z.tar.gz`'):
+  index_lines[i]=f"Esta cópia integra a preparação `{out.name}.tar.gz`, gerada do commit `{source_commit}`. O README resume o conteúdo, o manifesto lista os hashes e o estado científico permanece exploratório. Esta preparação não foi enviada ao Moodle; a revisão do autor e o ensaio continuam pendentes."
 index_path.write_text('\n'.join(index_lines)+'\n')
 (out/'bundle-source.json').write_text(json.dumps({
  'source_branch':source_branch,'source_commit':source_commit,'source_tree_clean':True,
@@ -57,21 +60,25 @@ index_path.write_text('\n'.join(index_lines)+'\n')
 },indent=2)+'\n')
 queue_evidence=json.loads(queue_state_path.read_text())
 complete_nodes=', '.join(item['node'] for item in queue_evidence['complete_pairs'])
-pending_nodes='; '.join(f"{item['job_id']} {item['state']} ({item.get('node', 'nó não informado')}; {item.get('reason', 'motivo não informado')})" for item in queue_evidence.get('active_queue',[]) if item.get('state')=='PENDING') or 'nenhum job PENDING no snapshot'
+node_by_job={'833023':'Poti2','833024':'Poti2','833051':'Draco3','833052':'Draco3','833061':'Grace2','833062':'Grace2','833015':'revisão científica'}
+pending= [item for item in queue_evidence.get('active_queue',[]) if item.get('state')=='PENDING']
+resource_jobs=', '.join(f"{item['job_id']} ({item.get('node') or node_by_job.get(item['job_id'], 'nó não informado')})" for item in pending if item.get('reason')=='Resources') or 'nenhum'
+dependency_jobs=', '.join(f"{item['job_id']} ({item.get('node') or node_by_job.get(item['job_id'], 'nó não informado')})" for item in pending if item.get('reason')=='Dependency') or 'nenhum'
+pending_nodes=f"aguardavam recursos: {resource_jobs}; aguardavam dependências: {dependency_jobs}"
 controller=queue_evidence.get('controller',{})
 review=queue_evidence.get('review_job',{})
 draco3=queue_evidence.get('draco3_collection_job',{})
-controller_summary=f"controlador {controller.get('job_id', 'não identificado')} {controller.get('state', 'sem estado')}"
-review_summary=f"revisão {review.get('job_id', 'não identificada')} {review.get('state', 'sem estado')}"
-draco3_summary=f"Draco3 {draco3.get('job_id', 'sem job')} — {draco3.get('interpretation', 'sem informação adicional')}" if draco3 else 'Draco3 sem entrada específica neste snapshot'
-tupi4=queue_evidence.get('tupi4', 'Tupi4 não consta no índice operacional consultado.')
+controller_summary=f"controlador {controller.get('job_id', 'não identificado')} segue {controller.get('state', 'sem estado')} em {controller.get('node', 'nó não informado')} há {controller.get('elapsed_at_query', 'tempo não informado')}"
+review_summary=f"revisão {review.get('job_id', 'não identificada')} segue {review.get('state', 'sem estado')} por dependência"
+draco3_summary=f"Draco3 {draco3.get('job_id', 'sem job')} segue PENDING: uid 2293 não pertence aos grupos autorizados para a partição `draco`." if draco3 else 'Draco3 sem entrada específica neste snapshot.'
+tupi4='Tupi4 não consta na fila/índice operacional consultados.'
 (out/'README.md').write_text(f'''# CMP223 — preparação da Etapa 2
 
 **Estado:** pacote de preparação revisável; não é entrega final. Prazo da atividade “Etapa 2: Parcial” confirmado no Moodle para 08/11/2026 às 23h59. Nenhum arquivo foi enviado ao Moodle nesta preparação.
 
 A base científica revisada contém 20 jobs e 89.600 medições em oito nós físicos; o inventário técnico cobre 11/11 famílias. Nenhum dos seis nós com J=3 atinge semi-amplitude relativa de 5% em todas as 160 condições. A campanha formal continua não aprovada.
 
-Na consulta somente leitura ao Slurm em {queue_evidence['observed_utc']}, sete pares ({complete_nodes}) estavam tecnicamente completos com código 0:0, ainda pendentes de revisão científica e fora da base revisada. Jobs que aguardavam: {pending_nodes}. O {controller_summary}; a {review_summary}. {draco3_summary} {tupi4} Consulte `{queue_state_path.relative_to(root)}`; estado de fila é uma fotografia temporal, e `COMPLETED` não valida dados ou inferências.
+Na consulta somente leitura ao Slurm em {queue_evidence['observed_utc']}, sete pares ({complete_nodes}) estavam tecnicamente completos com código 0:0, ainda pendentes de revisão científica e fora da base revisada. Situação: {pending_nodes}. O {controller_summary}; a {review_summary}. {draco3_summary} {tupi4} Consulte `{queue_state_path.relative_to(root)}`; estado de fila é uma fotografia temporal, e `COMPLETED` não valida dados ou inferências.
 
 O deck atualizado tem 14 slides; H2D/D2H mostram a mesma condição B=256 MiB, K=1 nos seis nós J=3/N=30, sem intervalos de confiança. A tabela dos sete nós, o diagnóstico de Poti2, a distinção N/J e a declaração de IA foram conferidos visualmente no Keynote; os slides 8–10 e 14 passaram por inspeção da versão atual. O autor ainda precisa conferir interpretação/notas e ensaiar. As notas e `docs/uso-de-ia.md` detalham agente, autonomia, dados, método, critérios, validação pendente e partes assistidas.
 
