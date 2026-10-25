@@ -1,0 +1,47 @@
+{
+  "observed_utc": "2026-10-25T03:26:20Z",
+  "host": "gppd-hpc.inf.ufrgs.br",
+  "remote_repository": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF",
+  "query_method": "Read-only commands in the existing authenticated SecureCRT SSH session",
+  "securecrt_session_log": "/Users/hhermany/Documents/SecureCRT Logs/PCAD/session.log",
+  "commands": [
+    "date -u",
+    "squeue -u hhermany",
+    "sacct -j 833002,833003,833004,833005,833006,833007,833011,833013,833014,833015,833016,833017,833018,833019,833023,833024,833048,833049,833051,833052,833061,833062 --format=JobID,State,ExitCode -P",
+    "scontrol show job 833011 -o",
+    "squeue -j 833051 -o '%.18i %.12T %.34j %.24R'",
+    "scontrol show job 833051 -o"
+  ],
+  "complete_pairs": [
+    {"node": "cidia", "collection_job": "833002", "analysis_job": "833003", "state": "COMPLETED", "exit_codes": "0:0/0:0"},
+    {"node": "sirius", "collection_job": "833004", "analysis_job": "833005", "state": "COMPLETED", "exit_codes": "0:0/0:0"},
+    {"node": "beagle", "collection_job": "833006", "analysis_job": "833007", "state": "COMPLETED", "exit_codes": "0:0/0:0"},
+    {"node": "lunaris", "collection_job": "833013", "analysis_job": "833014", "state": "COMPLETED", "exit_codes": "0:0/0:0"},
+    {"node": "blaise", "collection_job": "833016", "analysis_job": "833017", "state": "COMPLETED", "exit_codes": "0:0/0:0"},
+    {"node": "saude", "collection_job": "833018", "analysis_job": "833019", "state": "COMPLETED", "exit_codes": "0:0/0:0"},
+    {"node": "hype5", "collection_job": "833048", "analysis_job": "833049", "state": "COMPLETED", "exit_codes": "0:0/0:0"}
+  ],
+  "active_queue": [
+    {"job_id": "833011", "state": "RUNNING", "node": "draco4", "elapsed": "10:49:54", "time_limit": "1-00:00:00"},
+    {"job_id": "833023", "state": "PENDING", "reason": "Resources"},
+    {"job_id": "833024", "state": "PENDING", "reason": "Dependency"},
+    {"job_id": "833015", "state": "PENDING", "reason": "Dependency"},
+    {"job_id": "833052", "state": "PENDING", "reason": "Dependency"},
+    {"job_id": "833061", "state": "PENDING", "reason": "Resources"},
+    {"job_id": "833062", "state": "PENDING", "reason": "Dependency"}
+  ],
+  "draco3_collection_job": {
+    "job_id": "833051",
+    "sacct_state": "PENDING",
+    "sacct_exit_code": "0:0",
+    "squeue_user_listing": "not present in squeue -u output at query time",
+    "previously_observed_partition_permission_issue": "uid 2293 not in groups permitted for draco; last fully captured in calibration-state-20261025T024109Z.json",
+    "interpretation": "Current state is discrepant between active squeue listing and sacct; not considered resolved or used for an ETA."
+  },
+  "scientific_status_of_complete_pairs": "ANALYSIS_COMPLETE_REVIEW_PENDING; outside the reviewed 20-job dataset",
+  "controller": {"job_id": "833011", "state": "RUNNING", "elapsed_at_query": "10:49:54", "time_limit": "1-00:00:00"},
+  "review_job": {"job_id": "833015", "state": "PENDING", "reason": "Dependency"},
+  "tupi4": "No operational entry in the queue/index inspected.",
+  "interpretation": "Seven of the planned first-block collection/analysis pairs remain technically complete. The first 11-node block is incomplete; Poti2 and Grace2 wait for resources, the Draco3 job is absent from the active queue listing while sacct still reports PENDING, and Tupi4 has no active operational entry. No reliable completion ETA follows from this snapshot.",
+  "actions_taken": "Read-only status inspection only. No benchmark launched and no Slurm job submitted, cancelled, resumed, or modified. No measurements added to the reviewed dataset."
+}

@@ -54,9 +54,16 @@
     {
       "id": "calibration-current-state",
       "category": "operational",
-      "status": "READ_ONLY_OBSERVATION_2026-10-25T024109Z",
-      "acceptance": "Sete de 110 coletas completas, ainda sob revisão científica; Poti2 e Grace2 aguardam recursos; Draco3 bloqueado por permissão da partição; controlador ativo; Tupi4 sem entrada operacional; conclusão sem ETA confiável",
-      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T024109Z.json"
+      "status": "READ_ONLY_OBSERVATION_2026-10-25T040009Z",
+      "acceptance": "Sete pares completos e tecnicamente auditados, ainda sob revisão científica; Poti2 e Grace2 aguardam recursos; Draco3 segue PENDING com restrição explícita de grupo da partição; controlador ativo há 11h23; Tupi4 sem entrada operacional; conclusão sem ETA confiável",
+      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T040009Z.json"
+    },
+    {
+      "id": "calibration-block1-scientific-review",
+      "category": "scientific",
+      "status": "TECHNICAL_AUDIT_PASS_SCIENTIFIC_REVIEW_PENDING",
+      "acceptance": "7 pacotes íntegros e 33.600 tempos; cinco warm-ups/condição descartados; 160 condições × N=30 por job; J=1, H2D NOT_DIRECTLY_CHECKED; dados permanecem fora dos 20 jobs revisados",
+      "evidence": "manuscript/evidence/calibration-20261024/analysis/calibration-block1-audit.json"
     },
     {
       "id": "formal-release",
@@ -68,16 +75,16 @@
     {
       "id": "report-slides",
       "category": "delivery",
-      "status": "UPDATED_PENDING_AUTHOR_REVIEW",
-      "acceptance": "Gráficos de seis nós J=3, calibração separada e declaração de IA; 13 slides inspecionados no Keynote; autor deve revisar interpretação/notas e ensaiar",
+      "status": "VISUAL_QA_PASS_PENDING_AUTHOR_REVIEW",
+      "acceptance": "Deck de 14 slides; tabela dos sete nós, diagnóstico Poti2, distinção N/J e declaração de IA conferidos no Keynote; autor ainda deve revisar interpretação/notas e ensaiar",
       "evidence": "manuscript/etapa2-parcial.md"
     },
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "PREPARED_PACKAGE_VALIDATED",
-      "acceptance": "Tar.gz SHA-256 4d48de38aa676607a12703eac26ccc0d013d3cefcc5a6e4b9734e92da86aea4a; 1.989 hashes conferidos após extração limpa; origem commit 51a0d0b9352b89a92181094c8ab8f789d3b5df2a; ainda não enviado ao Moodle",
-      "evidence": "../entregas/CMP223-Etapa2-preparacao-20261025T0241Z/bundle-source.json"
+      "status": "READY_TO_GENERATE_FROM_CLEAN_COMMIT",
+      "acceptance": "Incluir auditoria e arquivos brutos da calibração, deck de 14 slides e fila atual; gerar de commit limpo, conferir hashes após extração e não enviar ao Moodle",
+      "evidence": "scripts/preparar_pacote_parcial.py"
     },
     {
       "id": "moodle-submit",
@@ -87,7 +94,7 @@
       "evidence": "docs/RETOMADA-PARA-CONTINUACAO.md"
     }
   ],
-  "evidence_observed_utc": "2026-10-25T02:41:09Z",
+  "evidence_observed_utc": "2026-10-25T04:00:09Z",
   "scientific_review_commit": "58335464daf36e9b0c2b568dd5646211440b7b74",
   "reproduction_job": 832988,
   "calibration_protocol": "workflow/calibracao-prospectiva-2026-10-24-v2.json",
@@ -96,6 +103,6 @@
   "calibration_review_job": 833015,
   "calibration_index": "runs/calibration-calibracao-20261024-v2.json",
   "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json",
-  "calibration_observed_utc": "2026-10-25T02:41:09Z",
-  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T024109Z.json"
+  "calibration_observed_utc": "2026-10-25T04:00:09Z",
+  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T040009Z.json"
 }

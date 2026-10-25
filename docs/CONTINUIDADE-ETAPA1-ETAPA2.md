@@ -16,7 +16,7 @@ A Etapa 2 acrescenta as medições observadas e corrige o estado das alegações
 
 ## Declaração acumulada de IA
 
-A proposta da Etapa 1 declara ChatGPT, Claude Code e Perplexity como apoio ao planejamento, revisão de texto, desenvolvimento de scripts e auditoria documental. O histórico do repositório descreve também o trabalho de Claude Code/Cowork na extensão AMD/ROCm e auditoria em setembro de 2026. Esta revisão da Etapa 2 foi feita com ChatGPT/Codex. `docs/uso-de-ia.md`, o manuscrito e o slide 13 mantêm essas contribuições separadas por período, identificam o uso atual e deixam explícita a revisão final humana pendente. Nenhuma ferramenta de IA gerou as medições.
+A proposta da Etapa 1 declara ChatGPT, Claude Code e Perplexity como apoio ao planejamento, revisão de texto, desenvolvimento de scripts e auditoria documental. O histórico do repositório descreve também o trabalho de Claude Code/Cowork na extensão AMD/ROCm e auditoria em setembro de 2026. Esta revisão da Etapa 2 foi feita com ChatGPT/Codex. `docs/uso-de-ia.md`, o manuscrito e o slide 14 mantêm essas contribuições separadas por período, identificam o uso atual e deixam explícita a revisão final humana pendente. Nenhuma ferramenta de IA gerou as medições.
 
 ## Limites da comparação
 

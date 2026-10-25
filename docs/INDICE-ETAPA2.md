@@ -1,6 +1,6 @@
 # Etapa 2 — pontos de entrada
 
-Estado: pacote parcial revisável preparado e validado por extração limpa; campanha formal ainda depende de decisão sobre precisão e controles. Prazo confirmado na atividade “Etapa 2: Parcial” do Moodle em 24/10/2026: 08/11/2026 às 23h59. Nenhum arquivo foi enviado ao Moodle nesta revisão. Este índice não transforma resultados exploratórios em resultados formais.
+Estado: conteúdo da Etapa 2 atualizado com calibração exploratória e deck de 14 slides; a preparação anterior por extração limpa não contém estas últimas alterações e será regenerada. A campanha formal ainda depende de precisão e controles. Prazo confirmado na atividade “Etapa 2: Parcial” do Moodle em 24/10/2026: 08/11/2026 às 23h59. Nenhum arquivo foi enviado ao Moodle. Este índice não transforma resultados exploratórios em resultados formais.
 
 Para continuar em outro chat ou com outro agente: ler primeiro `docs/RETOMADA-PARA-CONTINUACAO.md`, `docs/PENDENCIAS-ETAPA2.json` e o catálogo `docs/retomada/evidence-index.json`. O catálogo tem data da observação, localização das baterias externas e hashes; os estados históricos abaixo devem ser confrontados com ele.
 
@@ -12,9 +12,10 @@ Para continuar em outro chat ou com outro agente: ler primeiro `docs/RETOMADA-PA
 - `scripts/reproduzir_analise_parcial.py`: reconstrução da análise arquivada, sem GPU.
 - `scripts/preparar_pacote_parcial.py`: pacote revisável, agora incluindo apresentação.
 - `manuscript/etapa2-parcial.md`: redação de trabalho; `manuscript/rendered/relatorio-parcial.html`: relatório de origem identificada.
-- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx`: apresentação parcial de 13 slides no modelo da Etapa 1.
+- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx`: apresentação parcial de 14 slides no modelo da Etapa 1; inclui a calibração em slide próprio após os resultados principais.
 - `presentation/etapa2/CMP223-Etapa2-fonte.pptx`: deck editável de 12 slides usado na reconstrução reprodutível.
 - `presentation/etapa2/dados-graficos.json`: valores descritivos dos gráficos e hash da fonte; regenerar por `scripts/preparar_dados_slides.py`.
+- `scripts/auditar_calibracao_bloco1.py` e `manuscript/evidence/calibration-20261024/`: auditoria reproduzível de sete pares, arquivos brutos, hashes remotos, 33.600 medições e tabela derivada. Status técnico aprovado para revisão, análise científica pendente; esses dados não compõem a base principal.
 
 Não executar benchmark no frontend. Usar alocação Slurm e planos apropriados ao nó. Preservar os snapshots dos jobs em andamento; ajustes na árvore de trabalho valem para novas execuções, sem reescrever baterias arquivadas. Não usar projeções intrajob antigas como aprovação de N/J para a média de latência entre jobs. O ambiente Guix de análise não fixa kernel, driver ou hardware.
 
@@ -47,7 +48,7 @@ A proveniência dos sete pares registra árvores de trabalho não limpas. Os arq
 
 A consulta somente leitura mais recente confirmou sete pares de coleta/análise completos com `0:0`, mas ainda aguardando revisão científica e fora da base de 20 jobs. O controlador 833011 segue em execução; a revisão 833015 e pares de Poti2, Draco3 e Grace2 estão pendentes. Tupi4 ainda não aparece no índice operacional. Detalhes: `docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json` e caderno científico.
 
-O deck contém agora 13 slides: gráficos H2D/D2H dos seis nós J=3/N=30, separação de N/J, precisão, situação da calibração e declaração de IA no slide 13. Todos os slides foram conferidos no Keynote; a declaração e os dois gráficos foram inspecionados em detalhe. Isso não substitui revisão do autor/ensaio. A aderência entre tópicos consultados no Moodle e artefatos do projeto está em `docs/ADERENCIA-AULAS-LUCAS.md`; o mapa não declara conclusão de todo o conteúdo/atividades. O caderno RMarkdown por bateria recebeu tabela dos fatores e limites interpretativos, mas ainda depende de renderização no runtime R descrito, indisponível neste Mac.
+O deck atualizado contém 14 slides: gráficos H2D/D2H dos seis nós J=3/N=30, calibração exploratória em tabela separada, diagnóstico com validação retida em Poti2, explicação de N/J, precisão e declaração de IA no slide 14. Os slides 8–10 e 14 da reconstrução atual foram conferidos no Keynote; elementos existentes foram conferidos na versão anterior e permaneceram. Isso não substitui revisão do autor/ensaio. A aderência entre tópicos consultados no Moodle e artefatos do projeto está em `docs/ADERENCIA-AULAS-LUCAS.md`; o mapa não declara conclusão de todo o conteúdo/atividades. O caderno RMarkdown por bateria recebeu tabela dos fatores e limites interpretativos, mas ainda depende de renderização no runtime R descrito, indisponível neste Mac.
 
 O pacote `../entregas/CMP223-Etapa2-preparacao-20261025T021300Z.tar.gz` foi gerado do commit `7614c4be1497bf031d4964aafee3de14438b1f83`. O SHA-256 externo é `bbed6652876851fa92db431367912681f4c70bcf3a424377595152091de20690`; após extração limpa, os 1.987 hashes do manifesto passaram. A preparação inclui arquivos rastreados desse commit e seis jobs suplementares exploratórios, não o runtime Guix externo. A validação foi registrada após a geração, por isso este registro está no commit seguinte.
 
@@ -56,3 +57,11 @@ O pacote `../entregas/CMP223-Etapa2-preparacao-20261025T021300Z.tar.gz` foi gera
 Sete de 110 coletas planejadas estão tecnicamente completas e permanecem fora da base revisada até revisão científica. O controlador 833011 segue ativo; Poti2 e Grace2 aguardam recursos. Draco3 833051 tem bloqueio explícito por associação de grupo à partição `draco`; a estimativa de início do Slurm conflita com esse motivo e não serve como ETA. Tupi4 ainda não consta no índice/fila operacional. A campanha não tem data de conclusão confiável. Evidência e comandos: `docs/scientific-validation-20261025/calibration-state-20261025T024109Z.json`; registro interpretativo em `docs/CADERNO-CIENTIFICO-2026-10-24.md`.
 
 O pacote revisado foi regenerado do commit `51a0d0b9352b89a92181094c8ab8f789d3b5df2a` em `../entregas/CMP223-Etapa2-preparacao-20261025T0241Z.tar.gz` (SHA-256 `4d48de38aa676607a12703eac26ccc0d013d3cefcc5a6e4b9734e92da86aea4a`). A extração limpa passou nos 1.989 hashes do manifesto; PPTX final tem 13 slides e o suplemento permanece exploratório, `formal=false`. A validação está registrada no caderno após a geração.
+
+### Auditoria dos resultados de calibração — 25/10/2026
+
+Os sete pacotes foram recebidos via SFTP e passaram na checagem técnica independente: hashes externos/remotos e internos, plano v2, 21 fontes fixadas, `source.diff`, 160 condições × 30 medições e status das operações. Cinco warm-ups por condição foram excluídos do CSV; as 33.600 linhas são tempos medidos, não aquecimentos. A tabela de B=256 MiB/K=1 pode ser usada como resultado exploratório separado: pinned teve ΣB/ΣT maior nos sete nós nas duas direções. Limites: J=1, H2D sem checagem direta de conteúdo e revisão científica pendente. A nova seção do manuscrito e o slide 8 mantêm a separação da base revisada de 20 jobs/89.600 medidas. O slide 14 traz a declaração de IA.
+
+Na fotografia PCAD de 25/10 às 04:00:09 UTC, os mesmos sete pares seguem completos; 833011 continua `RUNNING` após 11h23, Poti2/Grace2 aguardam recursos, Draco3 833051 segue `PENDING` com restrição explícita de grupo na partição `draco`, e Tupi4 continua sem registro operacional. A fila não dá ETA confiável. Evidência: `docs/scientific-validation-20261025/calibration-state-20261025T040009Z.json`. Não houve lançamento de benchmark nem mudança em jobs.
+
+O pacote anterior em `../entregas/CMP223-Etapa2-preparacao-20261025T0241Z.tar.gz` é pré-auditoria e não contém os sete arquivos brutos nem o deck de 14 slides. A reconstrução atual foi testada (16 testes PASS) e os slides 8–10 e 14 foram conferidos no Keynote; os elementos inalterados têm QA da versão anterior. Gerar pacote novo de commit limpo e validar a extração. Revisão do autor e ensaio continuam pendentes.

@@ -76,6 +76,26 @@ A análise examina histogramas com mais de uma definição de classes, ECDF, seq
 
 O conjunto principal revisado tem 20 jobs e 89.600 medições em oito nós físicos. Para comparar memória host em uma condição legível, os gráficos usam B=256 MiB e K=1 nos seis nós com J=3/N=30. Nessa condição selecionada, a média com peso igual entre jobs de ΣB/ΣT é maior para pinned que pageable em ambas as direções nos seis nós observados. Isso descreve somente essa condição e essa amostra; não implica ganho universal, efeito causal de fabricante ou independência entre as duas métricas. Os gráficos não exibem intervalos de confiança.
 
+### Resultado suplementar: calibração prospectiva do primeiro bloco
+
+Além da base principal, sete pares de coleta/análise da calibração v2 foram auditados e podem ser apresentados como **resultado exploratório suplementar**. Cada pacote tem SHA-256 compatível com o índice remoto e os hashes internos conferem; as 21 fontes fixadas no protocolo têm hash idêntico nos sete jobs, os `source.diff` registrados estão vazios e as medições satisfazem as 160 condições com 30 repetições. Cada bateria contém 4.800 tempos registrados (160 × 30), totalizando 33.600 linhas. O registro do plano identifica cinco aquecimentos por condição, que foram descartados antes da gravação do CSV: os warm-ups não são as linhas tabuladas abaixo; as 30 repetições são tentativas medidas de fato.
+
+Na condição escolhida para exibição (B=256 MiB, K=1), cada número é ΣB/ΣT calculado dentro do único job do nó, em GB/s decimais. A tabela apresenta pageable e pinned para H2D e D2H; os valores são descritivos, sem intervalos de confiança.
+
+| Nó | H2D pageable | H2D pinned | D2H pageable | D2H pinned |
+|---|---:|---:|---:|---:|
+| Beagle | 2,81 | 3,16 | 2,51 | 3,41 |
+| Blaise | 9,17 | 10,08 | 10,29 | 11,15 |
+| Cidia | 4,58 | 7,30 | 4,38 | 7,93 |
+| Hype5 | 7,54 | 9,48 | 9,68 | 10,74 |
+| Lunaris | 20,79 | 27,57 | 17,34 | 27,56 |
+| Saude | 8,84 | 12,00 | 10,95 | 13,16 |
+| Sirius | 18,03 | 27,97 | 17,05 | 25,24 |
+
+Neste recorte, pinned teve banda observada maior que pageable nos sete nós e nas duas direções. Essa regularidade descreve somente os jobs observados e a condição selecionada: há J=1 por nó, então N=30 não fornece variabilidade entre jobs e não sustenta intervalo de confiança para o efeito. As plataformas diferem simultaneamente em hardware, driver, sistema e topologia; portanto, a tabela não estima efeito causal nem autoriza generalização. Em todas as linhas, o estado de integridade H2D é `NOT_DIRECTLY_CHECKED`; D2H consta `PASS`. A auditoria técnica passou, mas os sete pares mantêm status `ANALYSIS_COMPLETE_REVIEW_PENDING`, permanecem fora dos 20 jobs da base revisada e não mudam o dimensionamento formal.
+
+Há ainda uma limitação de proveniência a explicitar: os hashes de todas as fontes fixadas no protocolo coincidem, mas os HEAD registrados variam entre os jobs e as árvores tinham arquivos não rastreados. Os arquivos de submissão, manifesto, hashes e `source.diff` ficam preservados por pacote; não se afirma identidade byte a byte da árvore Git inteira. O índice de hashes remotos, a auditoria executável e as tabelas derivadas estão em `manuscript/evidence/calibration-20261024/`.
+
 A tabela dos sete pilotos de 17/10, em `docs/TABELA-PILOTOS-2026-10-17.md`, e a análise complementar de Poti2/Lunaris continuam como evidência histórica/exploratória, com seu estimando e coorte identificados. Não são misturadas à base principal sem rastreabilidade. A revisão ampliada gera médias de latência por execução, contrastes por job, diagnósticos temporais, precisão por condição e validação de modelos retendo jobs inteiros. Os gráficos e tabelas são descritivos; decisões sobre distribuição, N/J e controles dependem de evidência separada.
 
 No caso poti2/pageable/D2H/64 KiB/K=1, observaram-se agrupamentos de latência e associação com o tamanho da condição medida anterior. Em diagnóstico reduzido com blocos/seed retidos integralmente, o modelo associativo do predecessor apresentou erro relativo absoluto mediano de 2,29–4,04%, contra 14,37–15,64% do modelo constante. A seleção desse caso ocorreu após a observação dos pilotos, portanto o resultado é exploratório. Há alocação, aquecimento e validação entre condições: a associação não identifica mecanismo causal de cache, alocador ou frequência.
@@ -111,7 +131,7 @@ Foi usado ChatGPT/Codex, um agente de linguagem e código, em modo semiautônomo
 
 O fluxo de uso foi: localizar a afirmação no texto, confrontá-la com código, dados, hashes, logs e documentos da disciplina; revisar a interpretação metodológica; e aceitar a redação somente quando a evidência identificável a sustentava. Afirmações sem confirmação foram retiradas ou qualificadas como pendentes. A revisão numérica independente reproduziu resumos por job em Python/NumPy e no Guix/R, avaliou intervalos t de 95% por condição com médias de job igualmente ponderadas e reteve jobs completos em validação holdout. Nenhuma medição foi criada pelo agente, nenhum extremo foi removido e nenhuma causa foi inferida sem evidência. Resultados fora das tolerâncias ou sem proveniência não foram aceitos como validação técnica; precisão insuficiente, dependência temporal e cobertura parcial não foram convertidas em aprovação científica.
 
-O auxílio incidiu parcialmente nas seções 1–7 deste manuscrito, nas tabelas e sínteses textuais, na revisão de `docs/REVISAO-CIENTIFICA-2026-10-24.md`, nesta declaração, no script de atualização dos slides e na organização do pacote. Também foram preparados com auxílio de IA a atualização documental do estado da fila e o texto do README gerado por `scripts/preparar_pacote_parcial.py`; as medições e os resultados numéricos vieram dos scripts e evidências identificados, com conferência computacional independente descrita acima. A apresentação contém uma declaração resumida no slide 13, com detalhes nas notas. A revisão humana final e a interpretação pelo autor ainda estão pendentes; não se afirma validação humana concluída. A consulta ao Slurm foi somente leitura: nenhum job foi submetido, cancelado ou alterado e nenhum arquivo foi enviado ao Moodle nesta revisão.
+O auxílio incidiu parcialmente nas seções 1–7 deste manuscrito, nas tabelas e sínteses textuais, na revisão de `docs/REVISAO-CIENTIFICA-2026-10-24.md`, nesta declaração, no script de atualização dos slides e na organização do pacote. Também foram preparados com auxílio de IA a atualização documental do estado da fila e o texto do README gerado por `scripts/preparar_pacote_parcial.py`; as medições e os resultados numéricos vieram dos scripts e evidências identificados, com conferência computacional independente descrita acima. A apresentação contém uma declaração resumida no slide 14, com detalhes nas notas. A revisão humana final e a interpretação pelo autor ainda estão pendentes; não se afirma validação humana concluída. A consulta ao Slurm foi somente leitura: nenhum job foi submetido, cancelado ou alterado e nenhum arquivo foi enviado ao Moodle nesta revisão.
 
 ## Referências e materiais de apoio
 
@@ -142,7 +162,7 @@ Para cada condição, a precisão foi calculada sobre médias de latência por j
 
 Nenhum nó replicado atende à meta em todas as 160 condições. Beagle e Blaise têm apenas um job cada e não permitem estimar variabilidade entre jobs. Portanto, a base sustenta descrição e revisão de método, mas ainda não precisão uniforme para a meta definida.
 
-Os dois jobs novos de calibração em Beagle e Blaise, com N=30 e J=1, são separados da base revisada e ainda aguardam avaliação científica. Eles não alteram a tabela de precisão acima.
+Os sete jobs novos de calibração, com N=30 e J=1 por nó, permanecem separados da base revisada e ainda aguardam avaliação científica. Eles não alteram a tabela de precisão acima.
 
 ### Verificações e limites de interpretação
 
@@ -160,12 +180,16 @@ Na consulta somente leitura em 25/10/2026 às 00:38 UTC, o índice v2 marcava se
 
 Na consulta somente leitura em 25/10/2026 às 01:21 UTC, `sacct` confirmou sete pares tecnicamente concluídos com códigos `0:0`: Cidia 833002/833003, Sirius 833004/833005, Beagle 833006/833007, Lunaris 833013/833014, Blaise 833016/833017, Saude 833018/833019 e Hype5 833048/833049. Todos permanecem fora da base de 20 jobs e aguardam revisão científica. O controlador 833011 estava `RUNNING` em draco4; a revisão 833015 dependia dele. Poti2 833023/833024, Draco3 833051/833052 e Grace2 833061/833062 permaneciam pendentes por recursos ou dependências; Tupi4 não apareceu na fila/índice operacional consultados. Esta atualização é fotografia da fila, não evidência de integridade nem aprovação de coleta. Comandos, estado e limites: `docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json` e `docs/CADERNO-CIENTIFICO-2026-10-24.md`.
 
+Na leitura somente de estado em 25/10/2026 às 03:26:20 UTC, o controlador 833011 ainda estava `RUNNING`; as análises 833015/833024/833052/833062 aguardavam dependências; as coletas Poti2 833023 e Grace2 833061 aguardavam recursos. A coleta Draco3 833051 aparecia como `PENDING` em `sacct`, mas não em `squeue -u`; Tupi4 continuava sem entrada operacional. A discrepância de Slurm não é tratada como resolvida e não permite uma previsão confiável. Os sete pares completos continuam `0:0`, fora da base principal e sob revisão científica. Snapshot e comandos: `docs/scientific-validation-20261025/calibration-state-20261025T032620Z.json`.
+
+Nova consulta somente leitura em 25/10/2026 às 04:00:09 UTC confirmou os mesmos sete pares completos e o controlador 833011 `RUNNING` após 11h23. Poti2 833023 e Grace2 833061 aguardavam recursos; as análises 833015/833024/833052/833062, dependências. A consulta dirigida de Draco3 833051 confirmou `PENDING` e explicitou a restrição: uid 2293 não pertence aos grupos autorizados para a partição `draco`. Tupi4 segue sem entrada operacional. Não há ETA confiável; nenhum job foi alterado nem novo benchmark lançado. Evidência: `docs/scientific-validation-20261025/calibration-state-20261025T040009Z.json`.
+
 ### Pendências para a entrega
 
 1. Aguardar os jobs em execução e na fila sem duplicar coletas.
 2. Revisar integridade, ambiente, diagnóstico temporal e proveniência de cada bateria concluída.
 3. Atualizar a análise de precisão após a inclusão aprovada de novos jobs e manter falhas e desvios registrados.
-4. Conferir visualmente a apresentação atualizada (gráficos de seis nós, situação da calibração e declaração de IA) e ensaiar a duração.
+4. Conferir visualmente no Keynote os 14 slides atualizados, incluindo os gráficos principais, a tabela de calibração, o caso de Poti2 e a declaração de IA; revisar notas e ensaiar a duração.
 5. Conferir manualmente texto, figuras, referências e pacote antes de qualquer submissão.
 
 A Etapa 2 segue como relatório parcial revisável. A campanha formal não está aprovada, a apresentação atualizada ainda precisa de conferência humana final, e interpretação/revisão pelo autor permanecem pendentes.

@@ -1,54 +1,37 @@
-# Roteiro revisado — apresentação da Etapa 2
+# Roteiro de apresentação — Etapa 2
 
-**Estado:** deck OOXML de 13 slides atualizado em 25/10/2026 a partir dos dados e da revisão científica versionados. A campanha formal não está aprovada. Os 13 slides foram conferidos visualmente no Keynote; o autor ainda precisa revisar interpretação/notas e ensaiar.
+**Versão:** 14 slides, atualizada em 25/10/2026. É uma apresentação parcial: a base principal foi revisada; a calibração nova permanece exploratória e a campanha formal não foi aprovada. A sequência apresenta objeto, desenho, medição, resultados, limites, reprodutibilidade e estado do trabalho conforme os requisitos da Etapa 2.
 
-## 1. Pergunta e progresso
+## Narrativa por slide
 
-Apresentar o microbenchmark de cópias bloqueantes RAM–GPU e a pergunta sobre latência e banda observada pelo host. H2D é o foco; D2H é comparação complementar. Os resultados continuam preliminares.
+1. **Abertura.** Situar o problema: medir o custo observado pelo host nas transferências RAM–GPU e mostrar o que foi verificado desde a proposta.
+2. **Objeto e escopo.** Estudar o serviço de cópias bloqueantes sem kernel de aplicação. H2D é a pergunta principal; D2H é complementar.
+3. **DOE.** Mostrar os quatro fatores: volume B, memória host M, direção D e fracionamento K. O fatorial contém 160 condições. K divide o mesmo B em partes B/K; não multiplica o volume. Explicar a randomização e o registro da seed.
+4. **Medição.** `steady_clock` envolve as chamadas e a sincronização final. Aquecimento, alocação e validação ficam fora da janela. Banda efetiva é B/(T em ms × 10⁶), em GB/s decimais; inclui API, staging possível e espera, não apenas o enlace PCIe.
+5. **Ambiente.** Diferenciar cobertura técnica (11 famílias) da base estatística revisada (20 jobs, oito nós). CPU, GPU, PCIe, sistema, driver e topologia variam juntos; comparar nós não isola causalmente um componente.
+6. **Resultado principal H2D.** Fixar B=256 MiB/K=1 nos seis nós J=3/N=30. Cada barra agrega ΣB/ΣT por job com peso igual entre jobs. Pinned é maior nesse recorte; o gráfico não tem intervalo de confiança e não representa as 160 condições.
+7. **Resultado complementar D2H.** Usar a mesma condição e agregação. Enfatizar que os dois gráficos derivam das mesmas medições e não demonstram ganho universal.
+8. **Calibração do primeiro bloco.** Apresentar a tabela dos sete nós, B=256 MiB/K=1 e os 33.600 tempos registrados. Cinco warm-ups por condição foram excluídos antes do CSV; as linhas tabuladas são tentativas medidas. Pinned supera pageable neste recorte, mas J=1, H2D `NOT_DIRECTLY_CHECKED` e revisão científica pendente impedem tratar o resultado como conclusão aprovada ou inseri-lo na base principal.
+9. **Diagnóstico de Poti2.** Mostrar o caso pageable/D2H/64 KiB/K=1. A validação retém três blocos/seeds inteiros; o erro relativo absoluto mediano por bloco foi 2,29–4,04% com volume da condição anterior e 14,37–15,64% no modelo constante. O caso foi selecionado após os pilotos; Lunaris não reproduziu melhora material. É um sinal preditivo local, sem causa demonstrada e sem generalização automática.
+10. **N e J.** N conta repetições dentro do job e J conta jobs independentes no mesmo nó/protocolo. Os novos jobs da calibração aumentam N para 30 em sete nós, mas J continua 1. Nenhum nó J=3 chega à meta de 5% em todas as condições; Beagle e Blaise J=1 não estimam precisão entre jobs.
+11. **Proveniência e reprodução.** Coleta nativa e análise posterior são separadas. O fluxo registra código, hash, versões, comandos, stdout/stderr, dados e falhas. Guix/R reproduziu 17 tabelas e 1.656 hashes; Python/NumPy conferiu 3.200 médias e 8.640 previsões. Isso verifica os artefatos numéricos examinados, não as premissas do desenho ou a repetição física.
+12. **Dificuldades e soluções.** Uma primeira tentativa de calibração parou antes do benchmark porque `clock_resolution.cpp` não chegou ao scratch. O estágio foi corrigido e o script Slurm gerado foi testado; logs e tentativa original foram preservados. A correção não demonstra funcionamento de todo caminho em toda plataforma.
+13. **Estado e próximos passos.** A auditoria técnica dos sete pares passou, mas a revisão científica está pendente. Na fotografia PCAD de 03:26 UTC, o controlador 833011 ainda estava ativo; Poti2/Grace2 esperavam recursos; Draco3 aparecia em `sacct` mas não em `squeue`; Tupi4 não tinha entrada operacional. Não há ETA confiável. Completar a revisão dos pacotes, resolver os registros de fila e acesso, atualizar precisão apenas depois da aceitação científica e finalizar o render do caderno.
+14. **Uso de IA.** Declarar ferramenta, dados, modo de uso, método e critério de aceitação/rejeição. Nenhuma medição foi gerada por IA. O autor ainda precisa revisar a interpretação e validar a versão final.
 
-## 2. Fatores e desenho
+## Perguntas para o ensaio
 
-B tem dez volumes (1 KiB–256 MiB); M é pageable/pinned; D é H2D/D2H; K é 1/4/16/64. O fatorial completo tem 160 condições. A ordem conjunta é randomizada e seed/ordem efetiva ficam registradas. K divide o mesmo B em partes B/K; não transfere K×B.
+- O que exatamente mede a banda B/T e que parte da operação fica dentro da janela?
+- Por que N=30 com J=1 não permite estimar variabilidade entre jobs?
+- Qual é a diferença entre uma execução tecnicamente íntegra e uma conclusão científica revisada?
+- O que os gráficos permitem afirmar e o que fatores de sistema confundidos impedem concluir?
+- Como os dados, fontes e resultados podem ser reconstruídos? Qual validação ainda está pendente?
 
-## 3. Medição e métrica
+## Verificações antes da apresentação
 
-`steady_clock` cobre as K chamadas e a sincronização final. Sincronização prévia, alocação, inicialização, aquecimento e validação ficam fora. Banda efetiva = B bytes / (T em ms × 10⁶), em GB/s decimais. O tempo inclui chamadas, possível staging e espera; não é o tempo isolado do link PCIe.
+1. Abrir o PPTX atual no Keynote e percorrer todos os 14 slides; a tabela, o gráfico do diagnóstico e a ordem foram reconstruídos e exigem conferência nesta versão.
+2. Ler as notas do apresentador e confirmar que cada frase corresponde à fonte citada.
+3. Reconsultar o estado do Slurm perto da apresentação, pois a fotografia registrada é temporal.
+4. Revisar os dados, referências e interpretação; ensaiar com tempo cronometrado.
 
-## 4. Ambiente e cobertura
-
-O inventário técnico cobre 11/11 famílias; a base científica revisada é de 20 jobs em oito nós. Seis nós têm J=3/N=30; Beagle e Blaise têm J=1/N=10. Draco, Grace e Tupi têm cobertura técnica sem replicação na base de 20. Diferenças entre plataformas comparam sistemas completos e não isolam causalmente CPU, GPU ou geração PCIe.
-
-## 5–6. Resultados H2D e D2H
-
-Os gráficos usam B=256 MiB e K=1 em Cidia, Hype5, Lunaris, Poti2, Saude e Sirius. Cada barra é a média com peso igual entre jobs de ΣB/ΣT. Não há intervalos de confiança. Pinned supera pageable na condição selecionada nos seis nós; isso não é uma conclusão universal sobre todos os volumes, chamadas, sistemas ou aplicações. Latência e banda derivam das mesmas observações.
-
-## 7. Anomalias e controles
-
-Histogramas dependem da regra de classes; sequência e ECDF complementam a inspeção. Extremos e falhas são preservados. Snapshots pré/pós, exclusividade solicitada e monitoramento não provam frequência, temperatura ou ausência de interferência constantes. Associação temporal não demonstra causa.
-
-## 8. N/J e precisão
-
-N são repetições intrajob; J são jobs separados no mesmo nó/protocolo. Com J=3, nenhum nó alcança semi-amplitude relativa de 5% em todas as 160 condições. Beagle/Blaise com J=1 não estimam variância entre jobs. A calibração atual tem N=30/J=1 nos pares completos; não muda a tabela de precisão.
-
-## 9. Reprodutibilidade e programação literal
-
-O repositório preserva scripts, manifestos, fontes, diffs, hashes, logs, dados, versões e falhas. A revisão em Guix/R reproduziu 17 tabelas e 1.656 hashes; conferência independente Python/NumPy reproduziu 3.200 médias e 8.640 predições. Esses resultados validam artefatos numéricos examinados, não pressupostos nem repetição física. RMarkdown liga código, tabelas, figuras e interpretação; a renderização local do caderno revisado ainda depende do runtime R configurado.
-
-## 10. Dificuldades
-
-A janela foi corrigida para cobrir sincronização final; protocolos antigos permanecem separados. Uma primeira tentativa da calibração falhou antes da medição porque `clock_resolution.cpp` não chegou ao scratch; a fonte foi adicionada ao estágio e o script Slurm gerado foi exercitado em teste isolado. A tentativa original e seus logs foram preservados. Isso não prova funcionamento de cada caminho em toda plataforma.
-
-## 11–12. Estado e próximos passos
-
-Fotografia de 25/10/2026 01:21 UTC: sete pares de coleta/análise completos com `0:0` e ainda sob revisão científica; controlador 833011 em execução; revisão 833015 e coletas de Poti2, Draco3 e Grace2 pendentes; Tupi4 ainda não aparece no índice operacional. Não acrescentar os novos dados à análise até revisar fonte/diff/hash, ambiente, integridade e diagnósticos. Não duplicar submissões. A campanha formal continua não aprovada.
-
-## 13. Uso de IA
-
-Identificar ChatGPT/Codex (OpenAI), modo semiautônomo autorizado, dados fornecidos, método de cruzamento com código/hashes/logs/rubrica, critérios de rejeição/qualificação, conferências Python/NumPy e Guix/R e partes assistidas (seções 1–7, scripts, tabelas, sínteses e slides). Nenhuma medição foi criada por IA. A validação humana final pelo autor ainda não foi realizada e deve ocorrer antes da entrega. Detalhes também estão em `docs/uso-de-ia.md` e nas notas do slide.
-
-## Conferência final
-
-1. Testes automáticos confirmam categorias/valores contra o JSON; as figuras PNG foram conferidas nos slides 6 e 7 no Keynote.
-2. Keynote exibiu os 13 slides sem cortes; o slide 13 foi verificado sem transbordamento. O autor deve revisar as notas e a interpretação.
-3. Confirmar os status da fila e os limites da interpretação perto da data da apresentação.
-4. O autor revisa o trabalho, interpreta resultados e ensaia. Não enviar ao Moodle sem instrução específica.
+O deck é revisável e não foi enviado ao Moodle. A campanha formal, a revisão humana final e o render final do caderno ainda estão pendentes.

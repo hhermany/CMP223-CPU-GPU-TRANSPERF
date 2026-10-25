@@ -6,6 +6,7 @@ Não exporta PDFs nem envia arquivos a serviços externos.
 from __future__ import annotations
 
 import argparse
+import csv
 import io
 import json
 import os
@@ -71,12 +72,8 @@ TEXT = {
             "J = 3 · N = 30 por job · seleção descritiva, sem intervalos de confiança",
     },
     8: {
-        "Histogramas dependem das classes; examinar sequência e ECDF.":
-            "Histogramas dependem das classes; sequência e ECDF complementam a leitura.",
-        "24 baterias compararam afinidade e observador periódico.":
-            "Diagnósticos de afinidade e observador periódico são separados da medição principal.",
-        "Associação com a condição anterior não demonstra causa.":
-            "Extremos e falhas são preservados; associação temporal não identifica causa.",
+        "Anomalias: investigar antes de concluir":
+            "Previsão melhora em Poti2; causa permanece aberta",
     },
     9: {
         "Repetições dentro e entre jobs": "N e J: repetição intrajob e replicação entre jobs",
@@ -85,7 +82,7 @@ TEXT = {
         "J: execuções separadas no mesmo nó e protocolo.":
             "Base revisada: seis nós J=3/N=30; Beagle e Blaise J=1/N=10.",
         "Novos pilotos N=30/J=3 ampliam a evidência entre execuções.":
-            "Calibração em 25/10 02:41 UTC: 7 pares completos (J=1), todos aguardam revisão científica.",
+            "Calibração v2: sete nós J=1/N=30; mais N não substitui replicação entre jobs.",
     },
     10: {
         "Coleta: plano, fontes, inventário, comandos, stdout e stderr.":
@@ -137,9 +134,72 @@ AI_BODY_TEXT = {
 PROGRESS_NOTE = (
     "Síntese: base revisada de 20 jobs/89.600 medidas e inventário 11/11; resultados ainda preliminares. "
     "Nenhum nó J=3 alcança a meta individual de 5% em todas as 160 condições. A calibração de N=30 segue separada; "
-    "novos pares precisam de revisão científica e a campanha formal não foi aprovada. Fontes: manuscrito, revisão científica "
-    "de 24/10 e fotografia Slurm de 25/10/2026 02:41 UTC. Revisão humana e ensaio ainda pendentes."
+    "sete pares foram auditados tecnicamente e aguardam revisão científica; o primeiro bloco continua incompleto e "
+    "a campanha formal não foi aprovada. Fontes: manuscrito, auditoria de calibração e fotografia Slurm de 25/10/2026 "
+    "03:26 UTC. Revisão humana e ensaio ainda pendentes."
 )
+
+CALIBRATION_NOTE = (
+    "Resultado exploratório da calibração v2, fora da base principal. O CSV inclui 30 repetições medidas por condição; "
+    "cinco aquecimentos por condição foram descartados antes da gravação. Para B=256 MiB/K=1, pinned apresentou "
+    "ΣB/ΣT maior que pageable em H2D e D2H nos sete nós observados. Há um job por nó (J=1), portanto essas repetições "
+    "não estimam variabilidade entre jobs e não autorizam inferência geral/causal. Os sete pacotes passaram verificações "
+    "técnicas de integridade/proveniência e aguardam revisão científica. D2H tem integridade PASS; H2D consta "
+    "NOT_DIRECTLY_CHECKED. Evidência: manuscript/evidence/calibration-20261024/analysis/calibration-block1-presentation.json "
+    "e calibration-block1-audit.json."
+)
+
+SPEAKER_NOTES = {
+    5: (
+        "Separar o inventário das plataformas da base estatística. O inventário técnico identifica 11/11 famílias; "
+        "a base revisada contém 20 jobs em oito nós. Seis nós têm J=3/N=30 e Beagle/Blaise têm J=1/N=10. "
+        "Cobertura técnica não equivale a replicação nem a evidência de precisão. As sete coletas novas estão em outra "
+        "coorte e não alteram esses números. Diferenças entre nós comparam sistemas completos; não atribuir o contraste "
+        "a CPU, GPU ou PCIe isoladamente. Fonte: docs/REVISAO-CIENTIFICA-2026-10-24.md."
+    ),
+    6: (
+        "H2D é a direção principal. O gráfico fixa B=256 MiB e K=1 em seis nós com J=3/N=30. Cada ponto primeiro "
+        "resume ΣB/ΣT por job e depois recebe o mesmo peso na média entre três jobs. Não é média de B/T e não é "
+        "incerteza entre jobs. Pinned é maior nesta condição em todos os seis nós mostrados; isso não responde a todas "
+        "as 160 condições. Dados reproduzíveis: presentation/etapa2/dados-graficos.json e "
+        "manuscript/scientific-review-20261024/entre-jobs/between-job-summary.csv."
+    ),
+    7: (
+        "D2H é comparação complementar, com a mesma condição e agregação do gráfico H2D. A simetria observada neste "
+        "recorte não demonstra efeito universal nem separa direção de outras diferenças do sistema. Os intervalos de "
+        "confiança não são mostrados; não apresentar as alturas como estimativa precisa de plataforma. Fontes e hash "
+        "em presentation/etapa2/dados-graficos.json e manuscript/scientific-review-20261024/entre-jobs/."
+    ),
+    8: (
+        "Caso exploratório previamente selecionado: Poti2, pageable/D2H, 64 KiB, K=1. Nos três blocos retidos "
+        "integralmente, o erro relativo absoluto mediano foi 4,04%, 2,93% e 2,29% para o modelo com tamanho da "
+        "condição anterior, contra 15,64%, 14,37% e 14,42% para a referência constante. A validação mantém bloco/seed "
+        "completo fora do ajuste. Lunaris não mostrou melhora material. O caso foi escolhido após os pilotos; alocação, "
+        "aquecimento e ordem intervêm entre condições. O padrão não identifica cache, alocador ou frequência como causa, "
+        "não generaliza para outras condições e não justifica remover extremos. Fonte: "
+        "manuscript/state-review/previous-size-heldout-block.csv; docs/FECHAMENTO-PREFORMAL-2026-10-17.md."
+    ),
+    9: (
+        "N é repetição dentro do job; J são jobs separados no mesmo nó e protocolo. Na base revisada, seis nós têm "
+        "J=3/N=30 e Beagle/Blaise têm J=1/N=10. A tabela de calibração (slide anterior) mostra sete nós com J=1/N=30: "
+        "30 repetições não criam replicação entre jobs. Nenhum nó J=3 alcançou a meta de 5% em todas as 160 condições. "
+        "Não converter esses sete jobs em nova linha de precisão até fechar revisão e replicação."
+    ),
+    10: (
+        "A execução nativa e a análise são etapas separadas. Planos, hashes, versões, comandos, logs, dados e falhas "
+        "são preservados por bateria. A reprodução Guix/R conferiu 17 tabelas e 1.656 hashes; Python/NumPy conferiu "
+        "3.200 médias e 8.640 previsões retendo jobs. Isso verifica a reconstrução numérica examinada, não os "
+        "pressupostos do desenho nem a repetição física. O RMarkdown da entrega ainda requer a conferência do render "
+        "final no ambiente configurado."
+    ),
+    11: (
+        "Relatar a dificuldade, a correção e o limite. A primeira tentativa da calibração parou antes do benchmark "
+        "porque clock_resolution.cpp não chegou ao scratch. O estágio foi corrigido e o script Slurm gerado foi "
+        "exercitado em teste isolado; tentativa e logs originais foram preservados. Isso não prova que todos os caminhos "
+        "do PCAD funcionaram. Para GPUs múltiplas, a identificação passou a usar BusID. Fonte: "
+        "docs/CALIBRACAO-OPERACAO-2026-10-24.md e docs/REVISAO-CIENTIFICA-2026-10-24.md."
+    ),
+}
 
 
 def xml_bytes(root: ET.Element) -> bytes:
@@ -177,6 +237,236 @@ def replace_note_text(root: ET.Element, old: str, new: str) -> None:
                 run.text = ""
             return
     raise ValueError("Texto de nota do slide 12 não encontrado")
+
+
+def replace_note_content(root: ET.Element, new: str) -> None:
+    for sp in root.findall(f".//{{{P}}}sp"):
+        old = shape_text(sp)
+        runs = sp.findall(f".//{{{A}}}t")
+        if old.strip() and len(old) > 40 and runs:
+            runs[0].text = new
+            for run in runs[1:]:
+                run.text = ""
+            return
+    raise ValueError("Corpo da nota do apresentador não encontrado")
+
+
+def add_text_shape(tree: ET.Element, shape_id: int, name: str, text: str,
+                   x: int, y: int, cx: int, cy: int, *,
+                   fill: str = "FFFFFF", color: str = "222222", size: int = 1200,
+                   bold: bool = False, align: str = "ctr", border: str = "D5D5D5") -> None:
+    sp = ET.SubElement(tree, f"{{{P}}}sp")
+    nv = ET.SubElement(sp, f"{{{P}}}nvSpPr")
+    ET.SubElement(nv, f"{{{P}}}cNvPr", {"id": str(shape_id), "name": name})
+    ET.SubElement(nv, f"{{{P}}}cNvSpPr")
+    ET.SubElement(nv, f"{{{P}}}nvPr")
+    props = ET.SubElement(sp, f"{{{P}}}spPr")
+    xfrm = ET.SubElement(props, f"{{{A}}}xfrm")
+    ET.SubElement(xfrm, f"{{{A}}}off", {"x": str(x), "y": str(y)})
+    ET.SubElement(xfrm, f"{{{A}}}ext", {"cx": str(cx), "cy": str(cy)})
+    geom = ET.SubElement(props, f"{{{A}}}prstGeom", {"prst": "rect"})
+    ET.SubElement(geom, f"{{{A}}}avLst")
+    solid = ET.SubElement(props, f"{{{A}}}solidFill")
+    ET.SubElement(solid, f"{{{A}}}srgbClr", {"val": fill})
+    line = ET.SubElement(props, f"{{{A}}}ln", {"w": "9525"})
+    line_fill = ET.SubElement(line, f"{{{A}}}solidFill")
+    ET.SubElement(line_fill, f"{{{A}}}srgbClr", {"val": border})
+    body = ET.SubElement(sp, f"{{{P}}}txBody")
+    ET.SubElement(body, f"{{{A}}}bodyPr", {
+        "wrap": "square", "anchor": "ctr", "lIns": "65000", "rIns": "65000",
+        "tIns": "30000", "bIns": "30000",
+    })
+    ET.SubElement(body, f"{{{A}}}lstStyle")
+    para = ET.SubElement(body, f"{{{A}}}p")
+    ET.SubElement(para, f"{{{A}}}pPr", {"algn": align})
+    run = ET.SubElement(para, f"{{{A}}}r")
+    run_props = ET.SubElement(run, f"{{{A}}}rPr", {
+        "lang": "pt-BR", "sz": str(size), "b": "1" if bold else "0",
+    })
+    fill_node = ET.SubElement(run_props, f"{{{A}}}solidFill")
+    ET.SubElement(fill_node, f"{{{A}}}srgbClr", {"val": color})
+    ET.SubElement(run_props, f"{{{A}}}latin", {"typeface": "Arial"})
+    ET.SubElement(run, f"{{{A}}}t").text = text
+    ET.SubElement(para, f"{{{A}}}endParaRPr", {"lang": "pt-BR", "sz": str(size)})
+
+
+def add_poti2_diagnostic(parts: dict[str, bytes], summary_path: Path) -> None:
+    with summary_path.open(encoding="utf-8", newline="") as stream:
+        records = list(csv.DictReader(stream))
+    values = {
+        model: [float(row["median_absolute_relative_error"]) * 100
+                for row in records if row["node"] == "poti2" and row["model"] == model]
+        for model in ("previous_size", "constant")
+    }
+    if any(len(series) != 3 for series in values.values()):
+        raise ValueError("Esperados três blocos retidos para cada modelo em Poti2")
+    slide = ET.fromstring(parts["ppt/slides/slide8.xml"])
+    tree = slide.find(f".//{{{P}}}spTree")
+    for shape in list(tree.findall(f"{{{P}}}sp")):
+        text = shape_text(shape)
+        if text in {
+            "Histogramas dependem das classes; examinar sequência e ECDF.",
+            "24 baterias compararam afinidade e observador periódico.",
+            "Associação com a condição anterior não demonstra causa.",
+        }:
+            tree.remove(shape)
+    # Subtitle and row labels.
+    add_text_shape(tree, 100, "Condição Poti2",
+                   "Poti2 · pageable · D2H · 64 KiB · K = 1",
+                   760000, 1450000, 10640000, 330000, fill="F7F7F7", color="333333",
+                   size=1450, bold=True, border="F7F7F7")
+    add_text_shape(tree, 101, "Modelo anterior",
+                   "Com volume anterior", 800000, 2110000, 2250000, 420000,
+                   fill="F7F7F7", color="A20D0D", size=1500, bold=True,
+                   align="l", border="F7F7F7")
+    add_text_shape(tree, 102, "Modelo constante",
+                   "Constante", 800000, 3200000, 2250000, 420000,
+                   fill="F7F7F7", color="555555", size=1500, bold=True,
+                   align="l", border="F7F7F7")
+
+    plot_x, plot_width, plot_max = 3_000_000, 6_650_000, 18.0
+    colors = {"previous_size": "C60000", "constant": "777777"}
+    for row, model in enumerate(("previous_size", "constant")):
+        lo, hi = min(values[model]), max(values[model])
+        y = 2200000 + row * 1090000
+        bar_x = plot_x + round(lo / plot_max * plot_width)
+        bar_w = max(90000, round((hi - lo) / plot_max * plot_width))
+        add_text_shape(tree, 103 + row, f"Faixa {model}", "", bar_x, y, bar_w, 230000,
+                       fill=colors[model], color=colors[model], size=100, border=colors[model])
+        label = f"{lo:.2f}–{hi:.2f}%".replace(".", ",")
+        add_text_shape(tree, 105 + row, f"Erro {model}", label,
+                       9_780_000, y - 85000, 1_550_000, 400000, fill="F7F7F7",
+                       color=colors[model], size=1550, bold=True, align="l", border="F7F7F7")
+
+    axis_y = 4320000
+    add_text_shape(tree, 107, "Eixo de erro", "", plot_x, axis_y, plot_width, 25000,
+                   fill="888888", color="888888", size=100, border="888888")
+    for tick in (0, 5, 10, 15, 18):
+        tx = plot_x + round(tick / plot_max * plot_width)
+        add_text_shape(tree, 108 + tick, f"Tick {tick}", "", tx - 14000, axis_y - 65000,
+                       28000, 135000, fill="888888", color="888888", size=100, border="888888")
+        add_text_shape(tree, 130 + tick, f"Rótulo {tick}", f"{tick}%",
+                       tx - 210000, axis_y + 90000, 420000, 260000, fill="F7F7F7",
+                       color="555555", size=1050, border="F7F7F7")
+    add_text_shape(tree, 160, "Validação",
+                   "Erro relativo absoluto mediano · 3 blocos retidos integralmente · 240 observações/bloco",
+                   760000, 4850000, 10640000, 360000, fill="F7F7F7", color="333333",
+                   size=1200, border="F7F7F7")
+    add_text_shape(tree, 161, "Limite da interpretação",
+                   "Caso selecionado após os pilotos; Lunaris não repetiu a melhora. Associação não identifica causa.",
+                   760000, 5270000, 10640000, 400000, fill="F7F7F7", color="7A0B0B",
+                   size=1200, bold=True, border="F7F7F7")
+    replace_shape_text(slide, {
+        "Previsão melhora em Poti2; causa permanece aberta":
+            "Previsão melhora em Poti2; causa permanece aberta",
+    })
+    parts["ppt/slides/slide8.xml"] = xml_bytes(slide)
+
+
+def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
+    calibration = json.loads(calibration_data_path.read_text(encoding="utf-8"))
+    if calibration.get("condition") != {"bytes": 268435456, "bytes_label": "256 MiB", "k": 1, "repetitions": 30}:
+        raise ValueError("Condição de calibração inesperada")
+    rows = calibration.get("rows", [])
+    if len(rows) != 7 or any(
+        row.get("j_jobs") != 1 or row.get("n_repetitions") != 30
+        or not row.get("pinned_higher_h2d") or not row.get("pinned_higher_d2h")
+        or row.get("h2d_integrity_status") != "NOT_DIRECTLY_CHECKED"
+        or row.get("d2h_integrity_status") != "PASS"
+        for row in rows
+    ):
+        raise ValueError("Esperados sete jobs de calibração com J=1/N=30")
+
+    slide = ET.fromstring(parts["ppt/slides/slide12.xml"])
+    replace_shape_text(slide, {
+        "ETAPA 2": "CALIBRAÇÃO EXPLORATÓRIA",
+        "Progresso, precisão e próximos passos": "Calibração exploratória: sete nós, J=1",
+    })
+    tree = slide.find(f".//{{{P}}}spTree")
+    for shape in list(tree.findall(f"{{{P}}}sp")):
+        if shape_text(shape) in {
+            "Base revisada: 20 jobs e 89.600 medições; inventário técnico cobre 11/11 famílias.",
+            "Nenhum nó J=3 atinge 5% em todas as 160 condições; calibração segue separada da base.",
+            "Revisar novos pares, fechar N/J e controles, validar o texto e ensaiar a apresentação.",
+        }:
+            tree.remove(shape)
+
+    # Add concise context above an editable five-column table.
+    add_text_shape(tree, 100, "Condição e métrica",
+                   "B = 256 MiB · K = 1 · ΣB/ΣT em GB/s decimais · 33.600 medições",
+                   760000, 1330000, 10640000, 330000, fill="F7F7F7", color="333333",
+                   size=1450, bold=True, border="F7F7F7")
+    x0, y0 = 760000, 1800000
+    widths = [1550000, 2250000, 2250000, 2250000, 2250000]
+    row_h = 345000
+    headers = ["Nó", "H2D pageable", "H2D pinned", "D2H pageable", "D2H pinned"]
+    x = x0
+    for col, (header, width) in enumerate(zip(headers, widths)):
+        add_text_shape(tree, 101 + col, f"Cabeçalho {header}", header, x, y0, width, row_h,
+                       fill="A20D0D", color="FFFFFF", size=1150, bold=True, border="FFFFFF")
+        x += width
+    for row_no, row in enumerate(rows):
+        values = [
+            row["node"],
+            f'{row["pageable_h2d_gbs"]:.2f}', f'{row["pinned_h2d_gbs"]:.2f}',
+            f'{row["pageable_d2h_gbs"]:.2f}', f'{row["pinned_d2h_gbs"]:.2f}',
+        ]
+        x = x0
+        y = y0 + (row_no + 1) * row_h
+        for col, (value, width) in enumerate(zip(values, widths)):
+            fill = "F1F1F1" if row_no % 2 == 0 else "FAFAFA"
+            add_text_shape(tree, 110 + row_no * 5 + col, f"Linha {row_no + 1} coluna {col + 1}",
+                           value, x, y, width, row_h, fill=fill,
+                           color="222222", size=1150, bold=(col == 0), border="D5D5D5")
+            x += width
+
+    add_text_shape(tree, 160, "Warm-ups e recorte",
+                   "Cinco warm-ups por condição foram descartados antes do CSV; as 30 linhas são tentativas medidas.",
+                   760000, 4680000, 10640000, 380000, fill="F7F7F7", color="333333",
+                   size=1230, border="F7F7F7")
+    add_text_shape(tree, 161, "Limites da calibração",
+                   "Pinned > pageable nos sete nós neste recorte. J=1; H2D NOT_DIRECTLY_CHECKED; revisão científica pendente.",
+                   760000, 5100000, 10640000, 470000, fill="F7F7F7", color="7A0B0B",
+                   size=1230, bold=True, border="F7F7F7")
+    parts["ppt/slides/slide14.xml"] = xml_bytes(slide)
+
+    slide_rels = ET.fromstring(parts["ppt/slides/_rels/slide12.xml.rels"])
+    update_relationship_target(slide_rels, "/notesSlide", "/ppt/notesSlides/notesSlide12.xml", "/ppt/notesSlides/notesSlide14.xml")
+    parts["ppt/slides/_rels/slide14.xml.rels"] = xml_bytes(slide_rels)
+    notes = ET.fromstring(parts["ppt/notesSlides/notesSlide12.xml"])
+    replace_note_text(notes, PROGRESS_NOTE, CALIBRATION_NOTE)
+    parts["ppt/notesSlides/notesSlide14.xml"] = xml_bytes(notes)
+    notes_rels = ET.fromstring(parts["ppt/notesSlides/_rels/notesSlide12.xml.rels"])
+    update_relationship_target(notes_rels, "/slide", "/ppt/slides/slide12.xml", "/ppt/slides/slide14.xml")
+    parts["ppt/notesSlides/_rels/notesSlide14.xml.rels"] = xml_bytes(notes_rels)
+
+    presentation = ET.fromstring(parts["ppt/presentation.xml"])
+    slide_ids = presentation.find(f"{{{P}}}sldIdLst")
+    if slide_ids is None:
+        raise ValueError("Lista de slides ausente")
+    next_id = max(int(item.get("id", "0")) for item in slide_ids) + 1
+    new_id = ET.Element(f"{{{P}}}sldId", {"id": str(next_id), f"{{{R}}}id": "RStage2Calibration14"})
+    slide_ids.insert(7, new_id)
+    parts["ppt/presentation.xml"] = xml_bytes(presentation)
+    pres_rels = ET.fromstring(parts["ppt/_rels/presentation.xml.rels"])
+    ET.SubElement(pres_rels, f"{{{PKG}}}Relationship", {
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide",
+        "Target": "/ppt/slides/slide14.xml", "Id": "RStage2Calibration14",
+    })
+    parts["ppt/_rels/presentation.xml.rels"] = xml_bytes(pres_rels)
+    content_types = ET.fromstring(parts["[Content_Types].xml"])
+    for part_name, content_type in (
+        ("/ppt/slides/slide14.xml", "application/vnd.openxmlformats-officedocument.presentationml.slide+xml"),
+        ("/ppt/notesSlides/notesSlide14.xml", "application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"),
+    ):
+        ET.SubElement(content_types, f"{{{CT}}}Override", {"PartName": part_name, "ContentType": content_type})
+    parts["[Content_Types].xml"] = xml_bytes(content_types)
+    app = ET.fromstring(parts["docProps/app.xml"])
+    for key in ("Slides", "Notes"):
+        node = app.find(f"{{{EP}}}{key}")
+        if node is not None:
+            node.text = "14"
+    parts["docProps/app.xml"] = xml_bytes(app)
 
 
 def set_literal(parent: ET.Element, tag: str, values: list[str]) -> None:
@@ -401,6 +691,9 @@ def build(source: Path, output: Path, data_path: Path) -> None:
         root = ET.fromstring(parts[f"ppt/slides/slide{slide_no}.xml"])
         replace_shape_text(root, replacements)
         parts[f"ppt/slides/slide{slide_no}.xml"] = xml_bytes(root)
+    add_poti2_diagnostic(
+        parts, Path(__file__).resolve().parents[1] / "manuscript/state-review/previous-size-heldout-block.csv"
+    )
     for slide_no, direction in ((6, "H2D"), (7, "D2H")):
         chart = ET.fromstring(parts[f"ppt/slides/charts/chart{slide_no - 5}.xml"])
         update_chart(chart, categories, data["data"][direction])
@@ -421,7 +714,14 @@ def build(source: Path, output: Path, data_path: Path) -> None:
     old_note = "Fechar: Etapa2 demonstra progresso e validação; não precisa fingir análise final. IA: Codex/OpenAI auxiliou programação, organização, análise e redação, com autonomia autorizada por etapas; recebeu fontes, PDFs, logs e dados. Aceitação: validações automáticas, hashes, conferências independentes e revisão do autor ainda necessária. Não declarar revisão humana concluída. Fonte: Projeto.pdf seções3,5.3,6; manuscript/etapa2-parcial.md. Preparar respostas sobre B/T, sincronização final, N/J, NUMA e limites de causalidade."
     replace_note_text(notes12, old_note, PROGRESS_NOTE)
     parts["ppt/notesSlides/notesSlide12.xml"] = xml_bytes(notes12)
+    for slide_no, note in SPEAKER_NOTES.items():
+        note_part = f"ppt/notesSlides/notesSlide{slide_no}.xml"
+        presenter_note = ET.fromstring(parts[note_part])
+        replace_note_content(presenter_note, note)
+        parts[note_part] = xml_bytes(presenter_note)
     add_slide_13(parts)
+    calibration_data = Path(__file__).resolve().parents[1] / "manuscript/evidence/calibration-20261024/analysis/calibration-block1-presentation.json"
+    add_slide_14(parts, calibration_data)
     output.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=output.parent, suffix=".pptx", delete=False) as tmp:
         temporary = Path(tmp.name)
