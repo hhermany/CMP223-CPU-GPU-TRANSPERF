@@ -1,5 +1,7 @@
 # Uso de inteligência artificial
 
+Esta declaração consolida o histórico declarado na proposta da Etapa 1 e o auxílio usado nas etapas posteriores; as contribuições, datas e limites ficam separados abaixo.
+
 ## ChatGPT
 
 ### Identificação e autonomia
@@ -21,6 +23,10 @@ Há verificações automatizadas e cruzamentos computacionais identificados nos 
 ### Artefatos com auxílio de IA
 
 O auxílio foi parcial nas seções 1–7 de `manuscript/etapa2-parcial.md`, em revisões e tabelas de `docs/REVISAO-CIENTIFICA-2026-10-24.md`, nos cadernos e mapeamentos metodológicos, em scripts auxiliares de análise/atualização de apresentação, nos slides da Etapa 2 e na documentação do pacote. Os resultados numéricos vêm dos dados e scripts identificados; a IA não gerou medições nem substituiu o benchmark. A declaração resumida também aparece no slide 13 do deck.
+
+## Perplexity (Etapa 1) — uso declarado na proposta entregue
+
+A proposta da Etapa 1 identifica ChatGPT, Claude Code e Perplexity como apoio passo a passo ao planejamento, revisão de texto, desenvolvimento de scripts e auditoria documental. Essa descrição é preservada como declaração histórica do autor, conforme `docs/CONTINUIDADE-ETAPA1-ETAPA2.md`. Os prompts, dados exatos fornecidos ao Perplexity e a contribuição individual por arquivo não foram reconstruídos nesta revisão; não atribuímos a ele trabalho adicional.
 
 ## Claude (Anthropic) — extensão AMD/ROCm e auditoria do repositório (2026-09-07)
 

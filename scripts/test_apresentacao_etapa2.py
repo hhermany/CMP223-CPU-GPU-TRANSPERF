@@ -51,8 +51,10 @@ class PresentationTests(unittest.TestCase):
                 slide13 = ET.fromstring(archive.read("ppt/slides/slide13.xml"))
                 text = "\n".join(update.shape_text(shape) for shape in slide13.findall(f".//{{{P}}}sp"))
                 self.assertIn("ChatGPT/Codex (OpenAI)", text)
+                self.assertIn("Claude Code/Cowork", text)
+                self.assertIn("Perplexity", text)
                 self.assertIn("Projeto.pdf", text)
-                self.assertIn("seções 1–7", text)
+                self.assertIn("Nenhuma medição gerada por IA", text)
                 self.assertIn("Revisão final do autor pendente", text)
                 self.assertIn("ppt/notesSlides/notesSlide13.xml", archive.namelist())
                 for slide_no, direction in ((6, "h2d"), (7, "d2h")):

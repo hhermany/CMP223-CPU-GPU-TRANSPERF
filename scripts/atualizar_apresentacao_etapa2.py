@@ -85,7 +85,7 @@ TEXT = {
         "J: execuções separadas no mesmo nó e protocolo.":
             "Base revisada: seis nós J=3/N=30; Beagle e Blaise J=1/N=10.",
         "Novos pilotos N=30/J=3 ampliam a evidência entre execuções.":
-            "Calibração em 25/10 01:21 UTC: 7 pares completos (J=1), todos aguardam revisão científica.",
+            "Calibração em 25/10 02:41 UTC: 7 pares completos (J=1), todos aguardam revisão científica.",
     },
     10: {
         "Coleta: plano, fontes, inventário, comandos, stdout e stderr.":
@@ -118,11 +118,11 @@ AI_TEXT = {
     "ETAPA 2": "TRANSPARÊNCIA",
     "Progresso, precisão e próximos passos": "Uso de IA e responsabilidade",
     "Base revisada: 20 jobs e 89.600 medições; inventário técnico cobre 11/11 famílias.":
-        "Agente: ChatGPT/Codex (OpenAI), semiautônomo; o autor definiu objetivo e escopo e acompanhou a execução.",
+        "Agentes: ChatGPT/Codex (OpenAI) nesta revisão; Claude Code/Cowork e Perplexity em etapas anteriores, como declarado no histórico.",
     "Nenhum nó J=3 atinge 5% em todas as 160 condições; calibração segue separada da base.":
         "Dados: repositório, PCAD, Moodle, Projeto.pdf e Etapa 1. Método: cruzar código, hashes, logs e rubrica; qualificar o que não tem suporte.",
     "Revisar novos pares, fechar N/J e controles, validar o texto e ensaiar a apresentação.":
-        "Auxílio em texto (seções 1–7), scripts, tabelas e slides. Nenhuma medição gerada por IA; cálculos conferidos com Python/NumPy e Guix/R. Revisão final do autor pendente.",
+        "Auxílio em texto, scripts, tabelas, análises e slides. Nenhuma medição gerada por IA; cálculos conferidos com Python/NumPy e Guix/R. Revisão final do autor pendente.",
 }
 
 AI_BODY_TEXT = {
@@ -138,7 +138,7 @@ PROGRESS_NOTE = (
     "Síntese: base revisada de 20 jobs/89.600 medidas e inventário 11/11; resultados ainda preliminares. "
     "Nenhum nó J=3 alcança a meta individual de 5% em todas as 160 condições. A calibração de N=30 segue separada; "
     "novos pares precisam de revisão científica e a campanha formal não foi aprovada. Fontes: manuscrito, revisão científica "
-    "de 24/10 e fotografia Slurm de 25/10/2026 01:21 UTC. Revisão humana e ensaio ainda pendentes."
+    "de 24/10 e fotografia Slurm de 25/10/2026 02:41 UTC. Revisão humana e ensaio ainda pendentes."
 )
 
 
@@ -336,7 +336,8 @@ def add_slide_13(parts: dict[str, bytes]) -> None:
     notes = ET.fromstring(parts["ppt/notesSlides/notesSlide12.xml"])
     old_note = "Fechar: Etapa2 demonstra progresso e validação; não precisa fingir análise final. IA: Codex/OpenAI auxiliou programação, organização, análise e redação, com autonomia autorizada por etapas; recebeu fontes, PDFs, logs e dados. Aceitação: validações automáticas, hashes, conferências independentes e revisão do autor ainda necessária. Não declarar revisão humana concluída. Fonte: Projeto.pdf seções3,5.3,6; manuscript/etapa2-parcial.md. Preparar respostas sobre B/T, sincronização final, N/J, NUMA e limites de causalidade."
     ai_note = (
-        "Declaração exigida pelo Projeto.pdf, seção 5.3. Agente: ChatGPT/Codex (OpenAI), uso semiautônomo autorizado; "
+        "Declaração exigida pelo Projeto.pdf, seção 5.3. ChatGPT/Codex (OpenAI) foi usado nesta revisão semiautônoma; "
+        "a proposta da Etapa 1 declarou ChatGPT, Claude Code e Perplexity, e o histórico do Git registra Claude Code/Cowork na extensão AMD/ROCm. "
         "o autor definiu objetivo/escopo e o agente iterou sobre código, texto e evidências. Dados: repositório Git, fontes, "
         "dados/manifests/logs do PCAD, Projeto.pdf, materiais Moodle e arquivos da Etapa 1. Método: localizar cada afirmação, "
         "confrontá-la com código, hashes, logs e rubrica; qualificar/rejeitar conteúdo sem suporte; validar aritmética com Python/NumPy "

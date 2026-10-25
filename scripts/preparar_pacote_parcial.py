@@ -4,6 +4,7 @@ from pathlib import Path
 from fluxo_etapa2 import sha
 p=argparse.ArgumentParser();p.add_argument('--analysis',type=Path,required=True);p.add_argument('--out',type=Path);a=p.parse_args()
 root=Path(__file__).resolve().parents[1]
+queue_state_path=root/'docs/scientific-validation-20261025/calibration-state-20261025T024109Z.json'
 def git(*args):
  return subprocess.run(['git','-C',str(root),*args],check=True,capture_output=True,text=True).stdout.strip()
 source_changes=git('status','--porcelain','--untracked-files=all')
@@ -42,18 +43,18 @@ shutil.copytree(a.analysis,out/'pilot-analysis',ignore=shutil.ignore_patterns('_
  'tracked_project_files':len([x for x in tracked if x]),'analysis_status':state['status'],
  'analysis_jobs':state['jobs'],'analysis_provenance_sha256':sha(provenance_path),
  'presentation_sha256':sha(root/'presentation/etapa2/CMP223-Etapa2-Parcial.pptx'),
- 'calibration_observed_utc':json.loads((root/'docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json').read_text())['observed_utc']
+ 'calibration_observed_utc':json.loads(queue_state_path.read_text())['observed_utc']
 },indent=2)+'\n')
-queue_evidence=json.loads((root/'docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json').read_text())
+queue_evidence=json.loads(queue_state_path.read_text())
 complete_nodes=', '.join(item['node'] for item in queue_evidence['complete_pairs'])
-pending_nodes=', '.join(item['node'] for item in queue_evidence['pending_pairs'])
+pending_nodes='; '.join(f"{item['node']} ({item['collection_state']}; {item['analysis_state']})" for item in queue_evidence['pending_pairs'])
 (out/'README.md').write_text(f'''# CMP223 — preparação da Etapa 2
 
 **Estado:** pacote de preparação revisável; não é entrega final. Prazo da atividade “Etapa 2: Parcial” confirmado no Moodle para 08/11/2026 às 23h59. Nenhum arquivo foi enviado ao Moodle nesta preparação.
 
 A base científica revisada contém 20 jobs e 89.600 medições em oito nós físicos; o inventário técnico cobre 11/11 famílias. Nenhum dos seis nós com J=3 atinge semi-amplitude relativa de 5% em todas as 160 condições. A campanha formal continua não aprovada.
 
-Na consulta somente leitura ao Slurm em {queue_evidence['observed_utc']}, sete pares ({complete_nodes}) estavam tecnicamente completos com código 0:0, ainda pendentes de revisão científica e fora da base revisada. Permaneciam pendentes: {pending_nodes}. O controlador 833011 seguia em execução e a revisão 833015 aguardava dependência. {queue_evidence['tupi4']} Consulte `docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json`; estado de fila é uma fotografia temporal, e `COMPLETED` não valida dados ou inferências.
+Na consulta somente leitura ao Slurm em {queue_evidence['observed_utc']}, sete pares ({complete_nodes}) estavam tecnicamente completos com código 0:0, ainda pendentes de revisão científica e fora da base revisada. Permaneciam pendentes: {pending_nodes}. O controlador 833011 seguia em execução e a revisão 833015 aguardava dependência. Bloqueio observado: {queue_evidence['pending_pairs'][1]['reason']}. {queue_evidence['tupi4']} Consulte `docs/scientific-validation-20261025/calibration-state-20261025T024109Z.json`; estado de fila é uma fotografia temporal, e `COMPLETED` não valida dados ou inferências.
 
 O deck atualizado tem 13 slides; H2D/D2H mostram a mesma condição B=256 MiB, K=1 nos seis nós J=3/N=30, sem intervalos de confiança. Todos os 13 slides foram inspecionados no Keynote; gráficos 6–7 e declaração 13 foram conferidos em detalhe. O autor ainda precisa revisar interpretação/notas e ensaiar. As notas e `docs/uso-de-ia.md` detalham agente, autonomia, dados, método, critérios, validação pendente e partes assistidas.
 
