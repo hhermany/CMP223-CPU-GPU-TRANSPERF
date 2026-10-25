@@ -54,9 +54,9 @@
     {
       "id": "calibration-current-state",
       "category": "operational",
-      "status": "READ_ONLY_OBSERVATION_2026-10-25T145732Z",
-      "acceptance": "8/11 pares completos; controlador 833011 ativo 22:21:07; Poti2 e Tupi4 aguardam recursos; Draco3 tem restrição de associação à partição; sem ETA confiável.",
-      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T145732Z.json"
+      "status": "READ_ONLY_OBSERVATION_2026-10-25T160215Z",
+      "acceptance": "8/11 pares completos; Poti2 833023 iniciou e estava RUNNING há 2:36; controlador 833011 RUNNING há 23:25:49; Tupi4 833110 aguarda recursos; Draco3 833051 permanece PENDING por associação de grupo; sem ETA confiável.",
+      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T160215Z.json"
     },
     {
       "id": "calibration-block1-scientific-review",
@@ -82,15 +82,15 @@
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "PREPARATION_EXTRACTED_VALIDATION_COMPLETE_AUTHOR_REVIEW_PENDING",
-      "acceptance": "CMP223-Etapa2-preparacao-20261025T155357Z.tar.gz, do commit científico a9fcbdfee795710c02b8195a076c8481b6df6831; SHA-256 externo conferido, 2.015 entradas verificadas após extração e 25 testes aprovados na cópia extraída. Não submetido; revisão do autor e render RMarkdown continuam pendentes.",
-      "evidence": "../entregas/validacao-CMP223-Etapa2-preparacao-20261025T155357Z.json; docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
+      "status": "PREPARATION_REBUILD_PENDING_AFTER_QUEUE_UPDATE",
+      "acceptance": "A preparação CMP223-Etapa2-preparacao-20261025T155357Z.tar.gz foi validada (2.015 hashes e 25 testes após extração), mas antecede a nova fotografia Slurm de 16:02 UTC; reconstruir o pacote com o estado operacional atual e validar novamente. Sem submissão; revisão do autor e render RMarkdown continuam pendentes.",
+      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T160215Z.json; ../entregas/validacao-CMP223-Etapa2-preparacao-20261025T155357Z.json"
     },
     {
       "id": "scientific-validation-2026-10-25",
       "category": "scientific",
-      "status": "AI_REVIEW_COMPLETE_HUMAN_CONFIRMATION_AND_RMARK_RENDER_PENDING",
-      "acceptance": "Promessas da proposta, rubricas das Etapas 2/3 e material central do curso cruzados com evidências; pacote da revisão foi reconstruído e validado após extração. Raj Jain consultado pelo sumário oficial e materiais de métricas/DOE; livro integral e exercícios/notebooks do curso não foram revisados integralmente. Restam revisão humana e render do RMarkdown.",
+      "status": "AI_REVIEW_COMPLETE_PACKAGE_REFRESH_HUMAN_CONFIRMATION_AND_RMARK_RENDER_PENDING",
+      "acceptance": "Promessas da proposta, rubricas das Etapas 2/3 e material central do curso cruzados com evidências. A atualização do snapshot de PCAD posterior à última preparação requer reconstruir o pacote. Raj Jain consultado pelo sumário oficial e materiais de métricas/DOE; livro integral e exercícios/notebooks do curso não foram revisados integralmente. Restam render RMarkdown no runtime e revisão humana.",
       "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
@@ -104,11 +104,11 @@
       "id": "rmarkdown-render",
       "category": "delivery",
       "status": "PENDING_FIXED_RUNTIME",
-      "acceptance": "analysis/etapa2.Rmd ainda precisa render no R 4.2.2/Guix descrito, com figuras/tabelas revistas; Rscript e Quarto não estão disponíveis localmente, não foi feita escrita/execução remota no PCAD nesta revisão.",
+      "acceptance": "analysis/etapa2.Rmd ainda precisa render no R/Guix fixado e ter figuras/tabelas revistas; R, Rscript, Guix e Pandoc não foram encontrados no Mac nem no shell/login atual do PCAD. Nenhum render R ou submissão Slurm foi executado nesta revisão.",
       "evidence": "analysis/etapa2.Rmd; reproducibility/guix-analysis-manifest.scm; docs/REPRODUCAO-FLUXO-GUIX.md"
     }
   ],
-  "evidence_observed_utc": "2026-10-25T14:57:32Z",
+  "evidence_observed_utc": "2026-10-25T16:02:15Z",
   "scientific_review_commit": "58335464daf36e9b0c2b568dd5646211440b7b74",
   "reproduction_job": 832988,
   "calibration_protocol": "workflow/calibracao-prospectiva-2026-10-24-v2.json",
@@ -117,6 +117,6 @@
   "calibration_review_job": 833015,
   "calibration_index": "runs/calibration-calibracao-20261024-v2.json",
   "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json",
-  "calibration_observed_utc": "2026-10-25T14:57:32Z",
-  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T145732Z.json"
+  "calibration_observed_utc": "2026-10-25T16:02:15Z",
+  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T160215Z.json"
 }
