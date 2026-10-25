@@ -147,7 +147,11 @@ CALIBRATION_NOTE = (
     "técnicas de integridade/proveniência e aguardam revisão científica. Os sete comandos terminaram com código 0, "
     "benchmark_status=PASS e sem verification=FAIL; o fonte fixado aborta se o memcmp pós-H2D falha. Assim, os "
     "pós-checks H2D passam no nível de cada job, enquanto o campo CSV por linha continua NOT_DIRECTLY_CHECKED, "
-    "pois é gravado antes da checagem. D2H mantém PASS por linha. Evidência: manuscript/evidence/calibration-20261024/analysis/ "
+    "pois é gravado antes da checagem. Seed do plano, manifesto e log coincide; cada uma das 30 repetições cobre "
+    "as 160 posições uma vez. Após normalizar pela mediana da condição, Q4/Q1 de ordem muda no máximo 0,023% em "
+    "módulo; na condição exibida, primeiras/últimas dez repetições variam no máximo 0,61%. Em outras condições, "
+    "razões chegam a 0,90–1,17; não interpretar o diagnóstico como prova de ausência de deriva ou independência. "
+    "D2H mantém PASS por linha. Evidência: manuscript/evidence/calibration-20261024/analysis/calibration-block1-descriptive-review.json "
     "e calibration-block1-audit.json."
 )
 

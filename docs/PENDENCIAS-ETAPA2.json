@@ -62,7 +62,7 @@
       "id": "calibration-block1-scientific-review",
       "category": "scientific",
       "status": "TECHNICAL_AUDIT_PASS_SCIENTIFIC_REVIEW_PENDING",
-      "acceptance": "7 pacotes íntegros e 33.600 tempos; cinco warm-ups/condição descartados; 160 condições × N=30 por job; pós-check H2D byte a byte PASS por job em 7/7 logs; CSV conserva NOT_DIRECTLY_CHECKED por linha; J=1, revisão científica pendente e dados fora dos 20 jobs revisados",
+      "acceptance": "7 pacotes íntegros e 33.600 tempos; cinco warm-ups/condição descartados; seed plano/manifesto/log confere e 160 posições únicas em cada uma das 30 repetições; pós-check H2D byte a byte PASS por job em 7/7 logs; diagnóstico de ordem/estabilidade descritivo concluído; CSV conserva NOT_DIRECTLY_CHECKED por linha; J=1, revisão científica humana pendente e dados fora dos 20 jobs revisados",
       "evidence": "manuscript/evidence/calibration-20261024/analysis/calibration-block1-audit.json"
     },
     {
@@ -83,7 +83,7 @@
       "id": "final-bundle",
       "category": "delivery",
       "status": "PREPARATION_GENERATED_VALIDATION_PASSED",
-      "acceptance": "CMP223-Etapa2-preparacao-20261025T040854Z.tar.gz; 2.006 hashes conferidos após extração limpa; SHA-256 5f007087284cea35f907d52609d360319dfc65a6334acaa18c07371b18da81ba; não enviado ao Moodle",
+      "acceptance": "CMP223-Etapa2-preparacao-20261025T090347Z.tar.gz; 2.008 hashes conferidos após extração limpa; SHA-256 7a36778b5e0a6c9a40dd0c32814b6eba7525d8590f7eb4109f589178ce2c1f57; 14 slides, sete pacotes de calibração e snapshot PCAD 09:01:28Z; não enviado ao Moodle",
       "evidence": "scripts/preparar_pacote_parcial.py"
     },
     {

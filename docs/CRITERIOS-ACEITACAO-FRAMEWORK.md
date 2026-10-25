@@ -5,7 +5,7 @@ Rubrica de referência: Projeto.pdf e PLANO-ENTREGA-2026-11-08.md. Práticas de 
 | Aspecto | Evidência/critério verificável | Limite atual |
 |---|---|---|
 | Serviço e métricas | RAM↔GPU, B total, K chamadas, memória pageable/pinned, H2D/D2H; B/(T_ms×10⁶)GB/s e latência até conclusão | Não mede banda brutaPCIe nem kernel de aplicação |
-| Correção | Retorno do benchmark, cobertura exata do fatorial, repetição/ordem sem duplicação, integridade de cópias e hashes | H2D depende da verificação de retorno/roundtrip descrita pelo benchmark; não inventar verificação direta |
+| Correção | Retorno do benchmark, cobertura exata do fatorial, repetição/ordem sem duplicação, integridade de cópias e hashes | D2H registra PASS por linha; H2D usa pós-check byte a byte com abort em divergência. `NOT_DIRECTLY_CHECKED` permanece no CSV por linha; PASS de H2D depende do código de retorno e do log terminal do job |
 | DOE | Dez B × dois M × duas D × quatro K; seed, ordem, aquecimento e nó identificados | N intrajob e J entre jobs pendentes; não tratar linhas como réplicas independentes |
 | Controles | Slurm exclusivo, uma GPU selecionada, afinidade/NUMA/relógio/software registrados | Política formal ainda requer diagnóstico; snapshot não prova constância térmica/frequência |
 | Medição/instrumentação | Janela steady_clock inclui cópias e sync final; pré-sync/alocação/aquecimento fora | Trace e observador periódicos em diagnósticos separados; custo não é presumido zero |
