@@ -83,14 +83,14 @@
       "id": "final-bundle",
       "category": "delivery",
       "status": "PREPARATION_EXTRACTED_VALIDATION_COMPLETE_AUTHOR_REVIEW_PENDING",
-      "acceptance": "Pacote gerado de árvore limpa; SHA-256 externo conferido, 2.016 hashes verificados após extração e 25 testes aprovados na cópia extraída. Não submetido; revisão do autor e render RMarkdown continuam pendentes.",
-      "evidence": "scripts/preparar_pacote_parcial.py; docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
+      "acceptance": "CMP223-Etapa2-preparacao-20261025T155357Z.tar.gz, do commit científico a9fcbdfee795710c02b8195a076c8481b6df6831; SHA-256 externo conferido, 2.015 entradas verificadas após extração e 25 testes aprovados na cópia extraída. Não submetido; revisão do autor e render RMarkdown continuam pendentes.",
+      "evidence": "../entregas/validacao-CMP223-Etapa2-preparacao-20261025T155357Z.json; docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
       "id": "scientific-validation-2026-10-25",
       "category": "scientific",
-      "status": "AI_REVIEW_COMPLETE_PACKAGE_REBUILD_AND_HUMAN_CONFIRMATION_PENDING",
-      "acceptance": "Promessas da proposta, rubricas das Etapas 2/3 e material central do curso cruzados com evidências. Raj Jain consultado pelo sumário oficial e materiais de métricas/DOE; livro integral e exercícios/notebooks do curso não foram revisados integralmente. Documentos científicos atualizados; pacote da nova versão ainda precisa ser reconstruído e testado.",
+      "status": "AI_REVIEW_COMPLETE_HUMAN_CONFIRMATION_AND_RMARK_RENDER_PENDING",
+      "acceptance": "Promessas da proposta, rubricas das Etapas 2/3 e material central do curso cruzados com evidências; pacote da revisão foi reconstruído e validado após extração. Raj Jain consultado pelo sumário oficial e materiais de métricas/DOE; livro integral e exercícios/notebooks do curso não foram revisados integralmente. Restam revisão humana e render do RMarkdown.",
       "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
