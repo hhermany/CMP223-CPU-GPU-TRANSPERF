@@ -24,7 +24,7 @@
 ## Julgamento científico derivado das aulas
 
 1. **Método apropriado à pergunta restrita:** medição de microbenchmark permite observar custo host-a-host da cópia completa. O instrumento não isola utilização do link nem desempenho de aplicação.
-2. **DOE estruturado, precisão ainda insuficiente:** o fatorial e a randomização são claros; os dados de oito pares de calibração têm J=1 e ficam como exploração. A base principal tampouco atingiu a meta de 5% em todas as condições.
+2. **DOE estruturado, precisão ainda insuficiente:** o fatorial e a randomização são claros; os dados de nove pares de calibração têm J=1 e ficam como exploração. A base principal tampouco atingiu a meta de 5% em todas as condições.
 3. **Confundimento entre plataformas é estrutural:** hardware, driver, sistema e topologia mudam juntos. Controle de fila ou regressão não remove esse confundimento retrospectivamente. Fala e relatório devem dizer “diferença observada entre configurações”.
 4. **Interações podem desaparecer em médias globais:** manter B, D, K e modalidade visíveis; qualquer resumo global deve ser acompanhado da distribuição estratificada que define o estimando.
 5. **Reprodutibilidade técnica está adiantada, fechamento analítico não:** pacote extraído, manifesto e testes passam; o RMarkdown ainda precisa de render limpo no runtime documentado e leitura das saídas.

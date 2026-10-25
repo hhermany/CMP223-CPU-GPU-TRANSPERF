@@ -1,0 +1,85 @@
+{
+  "status": "TECHNICAL_CHECKS_PASS_EXPLORATORY_REVIEW_COMPLETE_AUTHOR_CONFIRMATION_PENDING",
+  "observed_utc": "2026-10-25T16:28:00Z",
+  "retrieved_utc": "2026-10-25T16:29:18Z",
+  "prior_eight_node_audit": "manuscript/evidence/calibration-20261024/analysis/calibration-block1-audit.json",
+  "new_run": {
+    "run_id": "20261024T165235Z-f1208d83",
+    "campaign_id": "pcad-poti2-job833023_20261025T155942Z",
+    "collection_job": "833023",
+    "analysis_job": "833024",
+    "collection_state": "COMPLETED",
+    "collection_exit_code": "0:0",
+    "analysis_state": "COMPLETED",
+    "analysis_exit_code": "0:0",
+    "collection_start_utc": "2026-10-25T15:59:43.131708Z",
+    "collection_end_utc": "2026-10-25T16:03:02.164718Z",
+    "analysis_completed_utc": "2026-10-25T16:05:46.470827+00:00",
+    "archive": "manuscript/evidence/calibration-20261025/remote-runs/20261024T165235Z-f1208d83.tar.gz",
+    "archive_bytes": 5192056,
+    "archive_sha256": "81602d3f2c1464de3e8f77beec357eab9174b48fa94ca7cd3c0707818c03cd35",
+    "archive_sha256_matches_remote_sidecar": true,
+    "campaign_file_checksums_verified": 56,
+    "analysis_engine_status": "PASS",
+    "plan_phase": "pilot",
+    "plan_purpose": "prospective-fixed-budget-calibration-not-formal",
+    "formal_sizing_eligible": false,
+    "seed": 242517,
+    "warmups_per_condition_excluded": 5,
+    "source_commit": "e5454849d49a424953a6e0ee870c046eb57b4d56",
+    "source_branch": "etapa2-metodologia-2026-10-11",
+    "working_tree_dirty": true,
+    "untracked_path_count_in_submission_status": 141,
+    "source_hash_inventory_sha256": "2cde97ac4ab133e9d856a52b78cdfa0a91d5012e68cb87b12a90972891969e6e",
+    "full_source_snapshot_archived": true
+  },
+  "combined_block1": {
+    "nodes_with_completed_pair": 9,
+    "planned_nodes": 11,
+    "pending_nodes": [
+      "draco3",
+      "tupi4"
+    ],
+    "recorded_timed_rows": 43200,
+    "conditions_per_node": 160,
+    "repetitions_per_condition": 30,
+    "warmups_per_condition_excluded": 5,
+    "paired_memory_contrasts": 720,
+    "primary_reviewed_dataset_jobs": 20,
+    "primary_reviewed_dataset_rows": 89600,
+    "included_in_primary_reviewed_dataset": false,
+    "included_in_formal_campaign": false
+  },
+  "poti2_row_validation": {
+    "rows": 4800,
+    "conditions": 160,
+    "rows_per_condition": 30,
+    "positions_per_repetition": 160,
+    "operation_status_counts": {
+      "OK": 4800
+    },
+    "integrity_status_counts": {
+      "D2H:PASS": 2400,
+      "H2D:NOT_DIRECTLY_CHECKED": 2400
+    },
+    "D2H_row_integrity": "PASS",
+    "H2D_row_integrity": "NOT_DIRECTLY_CHECKED (written before job-level post-check)",
+    "H2D_job_level_postcheck": "PASS, inferred from archived source and terminal benchmark_status marker",
+    "display_condition_gbs_sumB_over_sumT": {
+      "poti2": {
+        "H2D_pageable": 15.082314088889113,
+        "H2D_pinned": 23.899316043367953,
+        "D2H_pageable": 14.473119263711574,
+        "D2H_pinned": 26.299013480304627
+      }
+    }
+  },
+  "scientific_decision": "Use as exploratory Etapa 2 evidence only. N=30 are within one job (J=1), so they do not estimate between-job variance or authorize formal sizing. The plan explicitly marks this pilot ineligible for formal sizing.",
+  "material_limitations": [
+    "The run records source commit e545484 with dirty_before=true and untracked source/configuration files; the full source snapshot and hashes are preserved in the run archive, so the commit alone is insufficient provenance.",
+    "requested_benchmark_binding is null and the recorded process affinity exposes multiple CPUs; host scheduling remains a possible source of variation, especially for short transfers.",
+    "PCIe link is a context snapshot, not a utilization measurement; it cannot attribute observed throughput to PCIe alone.",
+    "A 95% t interval over N=30 within a job is conditional on within-job independence and does not represent between-job uncertainty."
+  ],
+  "actions": "Read-only SFTP retrieval and local audit. No Slurm job submitted, changed, resumed, or cancelled; no new measurements added to the primary dataset."
+}

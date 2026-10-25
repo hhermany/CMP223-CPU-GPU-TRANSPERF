@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/scientific-source-20261024-v2/scripts/revisar_coorte_em_guix.py", line 51, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/scientific-source-20261024-v2/scripts/revisar_coorte_em_guix.py", line 23, in main
+    records=json.loads(a.cohort_index.read_text());assert records and all(x['state']=='COMPLETE' for x in records)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

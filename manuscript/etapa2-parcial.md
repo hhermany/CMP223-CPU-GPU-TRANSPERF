@@ -1,6 +1,6 @@
 # Análise experimental de transferências RAM–GPU: progresso e validação dos métodos
 
-> Base científica revisada em 24/10/2026: 89.600 medidas em 20 jobs de 8 nós físicos; inventário das 11 famílias concluído. Distribuições, dependência, precisão e modelos estão em `docs/REVISAO-CIENTIFICA-2026-10-24.md`. Nenhum nó replicado atende à meta de semi-amplitude de 5% nas 160 condições; a campanha formal não está aprovada. Oito pares do primeiro bloco de calibração foram tecnicamente auditados e receberam revisão descritiva por IA em 25/10/2026; continuam fora da base principal até revisão humana e decisão metodológica.
+> Base científica revisada em 24/10/2026: 89.600 medidas em 20 jobs de 8 nós físicos; inventário das 11 famílias concluído. Distribuições, dependência, precisão e modelos estão em `docs/REVISAO-CIENTIFICA-2026-10-24.md`. Nenhum nó replicado atende à meta de semi-amplitude de 5% nas 160 condições; a campanha formal não está aprovada. Nove pares do primeiro bloco de calibração foram auditados como evidência exploratória em 25/10/2026, totalizando 43.200 medidas. Permanecem separados da base principal; a confirmação do autor e a decisão metodológica estão pendentes.
 
 
 **CMP223 — Grupo H — Etapa 2 (versão de trabalho).** Prazo confirmado: 08/11/2026, 23:59. Este texto descreve resultados preliminares e distingue validação técnica de conclusão científica. Não representa campanha formal concluída nem material já entregue.
@@ -80,9 +80,9 @@ O conjunto principal revisado tem 20 jobs e 89.600 medições em oito nós físi
 
 ### Resultado suplementar: calibração prospectiva do primeiro bloco
 
-Além da base principal, oito pares de coleta/análise da calibração v2 passaram auditoria de integridade e revisão descritiva e podem ser apresentados como **resultado exploratório suplementar**. Cada pacote tem SHA-256 compatível com o índice remoto e os hashes internos conferem; as 21 fontes fixadas no protocolo têm hash idêntico nos oito jobs, os `source.diff` registrados estão vazios e as medições satisfazem as 160 condições com 30 repetições. Cada bateria contém 4.800 tempos registrados (160 × 30), totalizando 38.400 linhas. O registro do plano identifica cinco aquecimentos por condição, que foram descartados antes da gravação do CSV: os warm-ups não são as linhas tabuladas abaixo; as 30 repetições são tentativas medidas de fato.
+Além da base principal de 20 jobs/89.600 medidas, nove pares de coleta/análise do primeiro bloco da calibração v2 foram auditados tecnicamente e descritos separadamente. Cada job cobriu 160 condições (10 tamanhos B × 2 modalidades M × 2 direções D × 4 valores K), com N=30 medições e cinco warm-ups descartados por condição. São 43.200 medições temporizadas no total. A coleta Poti2 foi recebida via SFTP; o SHA-256 do arquivo remoto confere (`81602d3f2c1464de3e8f77beec357eab9174b48fa94ca7cd3c0707818c03cd35`) e 56 checksums internos foram verificados.
 
-Na condição escolhida para exibição (B=256 MiB, K=1), cada número é ΣB/ΣT calculado dentro do único job do nó, em GB/s decimais. A tabela apresenta pageable e pinned para H2D e D2H; os valores são descritivos, sem intervalos de confiança.
+Na condição escolhida para exibição (B=256 MiB, K=1), cada número é ΣB/ΣT calculado dentro do único job do nó, em GB/s decimais. A tabela apresenta pageable e pinned para H2D e D2H; os valores são descritivos e não têm intervalos de confiança entre jobs.
 
 | Nó | H2D pageable | H2D pinned | D2H pageable | D2H pinned |
 |---|---:|---:|---:|---:|
@@ -92,31 +92,34 @@ Na condição escolhida para exibição (B=256 MiB, K=1), cada número é ΣB/Σ
 | Grace2 | 15,67 | 26,66 | 23,80 | 26,31 |
 | Hype5 | 7,54 | 9,48 | 9,68 | 10,74 |
 | Lunaris | 20,79 | 27,57 | 17,34 | 27,56 |
+| Poti2 | 15,08 | 23,90 | 14,47 | 26,30 |
 | Saude | 8,84 | 12,00 | 10,95 | 13,16 |
 | Sirius | 18,03 | 27,97 | 17,05 | 25,24 |
 
-Para verificar se a conclusão acima se estende a outros volumes, comparei pinned/pageable em todos os 80 pares de B×D×K de cada job. A medida é a razão entre os respectivos ΣB/ΣT dentro do mesmo nó, volume, direção e K. A tabela resume as 32 combinações nó×K por volume e direção; cada razão continua sendo descritiva do único job daquele nó.
+Para verificar como o contraste muda com B e D, comparei pinned/pageable no mesmo nó, volume, direção e K. A tabela resume 36 pares por volume/direção (nove nós × quatro valores de K). Cada razão é descritiva de um job por nó.
 
 | B | H2D: mediana da razão (pares com pinned maior) | D2H: mediana da razão (pares com pinned maior) |
 |---|---:|---:|
-| 1 KiB | 0,89 (6/32) | 1,15 (31/32) |
-| 4 KiB | 0,87 (8/32) | 1,13 (31/32) |
-| 16 KiB | 0,89 (7/32) | 1,15 (31/32) |
-| 64 KiB | 0,89 (14/32) | 1,21 (32/32) |
-| 256 KiB | 1,18 (20/32) | 1,44 (31/32) |
-| 1 MiB | 1,48 (26/32) | 1,79 (32/32) |
-| 4 MiB | 1,77 (32/32) | 1,95 (32/32) |
-| 16 MiB | 1,68 (32/32) | 1,99 (32/32) |
-| 64 MiB | 1,57 (32/32) | 1,55 (32/32) |
-| 256 MiB | 1,51 (32/32) | 1,39 (32/32) |
+| 1 KiB | 0,87 (6/36) | 1,14 (35/36) |
+| 4 KiB | 0,87 (8/36) | 1,13 (35/36) |
+| 16 KiB | 0,89 (7/36) | 1,15 (35/36) |
+| 64 KiB | 0,88 (15/36) | 1,24 (36/36) |
+| 256 KiB | 1,14 (22/36) | 1,47 (35/36) |
+| 1 MiB | 1,40 (29/36) | 1,89 (36/36) |
+| 4 MiB | 1,72 (36/36) | 2,06 (36/36) |
+| 16 MiB | 1,66 (36/36) | 1,99 (36/36) |
+| 64 MiB | 1,57 (36/36) | 1,69 (36/36) |
+| 256 MiB | 1,55 (36/36) | 1,43 (36/36) |
 
-O padrão descritivo varia com B e direção: em H2D, pageable teve maior mediana nos menores volumes, enquanto pinned foi maior nos 28 pares a partir de 4 MiB; em D2H, pinned foi maior em quase todos os pares desde 1 KiB e em todos a partir de 64 KiB. A mediana reúne 32 combinações nó×K e pode esconder heterogeneidade entre estratos; por isso não deve ser lida como um efeito médio geral. As combinações compartilham jobs e não são ensaios independentes. J=1 por nó impede estimar a variação entre jobs, e esta tabela não estabelece causa nem efeito universal. As 640 razões, o resumo legível por máquina e o método estão em `calibration-block1-memory-contrasts.csv` e `calibration-block1-memory-contrasts.json`.
+O padrão descritivo depende de B e D: a mediana H2D é menor que 1 até 64 KiB e maior que 1 de 256 KiB em diante; em D2H é maior que 1 em todos os volumes. Isso não é um efeito médio geral: os pares compartilham jobs, há heterogeneidade entre estratos e J=1 impede estimar variação entre jobs. Não há teste de hipótese nem intervalo entre plataformas.
 
-Também verifiquei a aleatorização registrada: a seed do plano coincide com manifesto/log e cada uma das 30 repetições contém exatamente uma ocorrência das 160 posições de execução. Como diagnóstico intra-job, dividi cada `elapsed_ms` pela mediana da própria condição. Entre quartis de `condition_order`, a variação do Q4 para Q1 ficou entre −0,023% e +0,020% nos oito nós; na condição mostrada (256 MiB/K=1), as razões entre medianas das primeiras e últimas dez repetições variaram de 0,99398 a 1,00688 (aprox. ±0,69%). No conjunto das 160 condições, porém, as razões de medianas últimas/de primeiras dez variaram de 0,90 a 1,17. Isso não demonstra ausência de efeitos temporais nem independência; identifica variação local que permanece visível nos dados. O diagnóstico está em `calibration-block1-descriptive-review.json`.
+A seed e a ordem registrada foram conferidas contra plano, manifesto e log; cada repetição contém uma vez as posições 1–160. No diagnóstico temporal intrajob, a razão de medianas normalizadas Q4/Q1 de ordem varia de −0,023% a +0,020% entre nós. As razões de mediana das repetições 21–30 sobre 1–10 variam de 0,881 a 1,170 entre condições; na condição exibida, de 0,994 a 1,007. São diagnósticos descritivos, não provas de independência, estabilidade ou ausência de deriva. Os dados por condição, contrastes (720 pares), auditoria e diagnóstico estão em `manuscript/evidence/calibration-20261025/analysis/`; o script é `scripts/auditar_calibracao_poti2_833023.py`.
 
-Na condição selecionada de 256 MiB/K=1, pinned teve banda observada maior que pageable nos oito nós e nas duas direções. Essa regularidade se aplica à condição e aos jobs observados; o panorama por todos os volumes mostra que ela não se estende a todos os pares H2D pequenos. N=30 não fornece variabilidade entre jobs nem sustenta intervalo de confiança para o efeito. As plataformas diferem simultaneamente em hardware, driver, sistema e topologia; portanto, as tabelas não estimam efeito causal nem autorizam generalização. O CSV conserva `NOT_DIRECTLY_CHECKED` no campo H2D por linha, que o benchmark grava antes da checagem. A auditoria dos oito manifestos e logs confirmou retorno zero do comando, `benchmark_status=PASS` e nenhum `verification=FAIL` em cada job; as fontes fixadas abortam a execução se o `memcmp` posterior a qualquer cópia H2D falha. Portanto, há evidência de pós-check H2D aprovado no nível de cada job, sem alterar o campo histórico por linha. D2H continua `PASS` por linha. Os oito pares foram aprovados na auditoria técnica e revisão descritiva automatizada, mas seguem fora dos 20 jobs da base revisada até revisão humana e decisão metodológica; não mudam o dimensionamento formal. Os detalhes auditáveis estão em `calibration-block1-audit.json` e `calibration-block1-provenance.csv` dentro de `manuscript/evidence/calibration-20261024/analysis/`.
+Nos nove jobs, D2H aparece como `PASS` por linha. O campo H2D por linha continua `NOT_DIRECTLY_CHECKED`, pois o CSV é gravado antes do pós-check. Para os nove jobs, o retorno 0, o marcador terminal `benchmark_status=PASS`, a ausência de `verification=FAIL` e o código fonte com `memcmp` que aborta em divergência sustentam PASS no nível do job; isso não reescreve o status histórico das linhas. A execução Poti2 foi concluída com coleta e análise `0:0/0:0`.
 
-Há ainda uma limitação de proveniência a explicitar: os hashes de todas as fontes fixadas no protocolo coincidem, mas os HEAD registrados variam entre os jobs e as árvores tinham arquivos não rastreados. Os arquivos de submissão, manifesto, hashes e `source.diff` ficam preservados por pacote; não se afirma identidade byte a byte da árvore Git inteira. O índice de hashes remotos, a auditoria executável e as tabelas derivadas estão em `manuscript/evidence/calibration-20261024/`.
+Há uma ressalva material de proveniência em Poti2: o manifesto registra HEAD `e545484`, `dirty_before=true` e 141 caminhos não rastreados no estado de submissão. O archive remoto conserva snapshot integral, hashes e diff; portanto, o commit isolado não identifica a fonte executada. A afinidade observada abrangia múltiplas CPUs e não foi solicitada uma vinculação específica do benchmark. O snapshot PCIe é contexto, não medição de utilização. Esses limites afetam a reprodutibilidade exata, especialmente nas transferências curtas, e impedem atribuição causal.
+
+Na condição B=256 MiB/K=1, pinned teve ΣB/ΣT maior em H2D e D2H nos nove jobs observados. Essa regularidade é específica da condição e da coorte: em H2D, pinned teve mediana menor nos menores volumes. As diferenças entre nós misturam GPU, CPU, PCIe, driver, sistema e topologia. J=1 não estima incerteza entre jobs; estes resultados são exploratórios, não atualizam os 20 jobs/89.600 medidas da base revisada e não autorizam dimensionamento formal. A confirmação do autor ainda está pendente.
 
 A tabela dos sete pilotos de 17/10, em `docs/TABELA-PILOTOS-2026-10-17.md`, e a análise complementar de Poti2/Lunaris continuam como evidência histórica/exploratória, com seu estimando e coorte identificados. Não são misturadas à base principal sem rastreabilidade. A revisão ampliada gera médias de latência por execução, contrastes por job, diagnósticos temporais, precisão por condição e validação de modelos retendo jobs inteiros. Os gráficos e tabelas são descritivos; decisões sobre distribuição, N/J e controles dependem de evidência separada.
 
@@ -157,7 +160,7 @@ O auxílio incidiu parcialmente nas seções 1–7 deste manuscrito, nas tabelas
 
 ## Referências e materiais de apoio
 
-- Projeto.pdf da disciplina: requisitos e rubrica da Etapa 2; atividade “Etapa 2: Parcial” consultada no Moodle em 24/10/2026, com prazo confirmado para 08/11/2026 às 23h59.
+- Projeto.pdf da disciplina: requisitos e rubrica da Etapa 2; atividade “Etapa 2: Parcial” reaberta no Moodle em 25/10/2026: Grupo H, prazo 08/11/2026 às 23h59 e status “Nada foi enviado”.
 - Aula 13, “Good Practices for Experiments: a 2-phase methodology”: [PDF de slides](https://moodle.ufrgs.br/pluginfile.php/8719752/mod_resource/content/1/2020_ERAD_RS_Controle_slides.pdf) e [capítulo complementar de boas práticas HPC](https://moodle.ufrgs.br/pluginfile.php/8719753/mod_resource/content/1/2020_ERAD_RS_Controle.pdf), consultados no Moodle em 25/10/2026.
 - Raj Jain (1991), *The Art of Computer Systems Performance Analysis*: [sumário oficial](https://www.cse.wustl.edu/~jain/books/perf_toc.htm), [slides de seleção de técnicas e métricas](https://www.cse.wustl.edu/~jain/cse567-08/ftp/k_03tam.pdf), [tutorial de desenho experimental](https://www.cse.wustl.edu/~jain/tutorials/ied_tut.htm) e [aula de introdução ao desenho experimental](https://www.cse.wustl.edu/~jain/cse567-17/k_16ied.htm). A revisão usa esses materiais públicos e não afirma leitura integral do livro.
 - Materiais de Lucas Schnorr sobre desenho experimental, métricas, medição/instrumentação, programação literária e pesquisa reprodutível: inventários de leitura em `contexto-etapa2/` identificam os arquivos estudados. O mapa de aderência em `docs/ADERENCIA-AULAS-LUCAS.md` delimita quais materiais foram consultados diretamente nesta revisão.
@@ -186,7 +189,7 @@ Para cada condição, a precisão foi calculada sobre médias de latência por j
 
 Nenhum nó replicado atende à meta em todas as 160 condições. Beagle e Blaise têm apenas um job cada e não permitem estimar variabilidade entre jobs. Portanto, a base sustenta descrição e revisão de método, mas ainda não precisão uniforme para a meta definida.
 
-Os oito jobs novos de calibração, com N=30 e J=1 por nó, permanecem separados da base revisada; a revisão técnica e descritiva por IA está feita, e a confirmação humana e decisão de incorporação seguem pendentes. Eles não alteram a tabela de precisão acima.
+Os nove jobs novos de calibração, com N=30 e J=1 por nó, permanecem separados da base revisada; a revisão técnica e descritiva por IA está feita, e a confirmação humana e decisão de incorporação seguem pendentes. Eles não alteram a tabela de precisão acima.
 
 ### Verificações e limites de interpretação
 
@@ -212,12 +215,16 @@ Na atualização de 25/10/2026 às 14:13 UTC, Grace2 (coleta/análise 833061/833
 
 Na consulta somente leitura às 14:57:32 UTC, os oito pares completos permaneciam com retorno 0:0 e fora da base principal. O controlador 833011 estava `RUNNING` em draco4 havia 22:21:07, com limite de um dia. Poti2 833023 e Tupi4 833110 aguardavam recursos; análises 833024 e 833111 e revisão 833015 aguardavam dependências. Draco3 833051 continuava `PENDING` por restrição de associação à partição `draco`, confirmada por `scontrol`. Não há ETA confiável, nenhum job foi alterado e nenhuma medição foi incorporada à base revisada. Esta fotografia substitui a de 14:13 como estado operacional mais recente; o snapshot anterior foi preservado como histórico. Evidência: `docs/scientific-validation-20261025/calibration-state-20261025T145732Z.json`.
 
+Na atualização somente leitura de 25/10/2026 às 16:46 UTC, Poti2 833023/833024 concluiu a coleta e análise com `0:0/0:0`; o pacote local passou na auditoria de integridade e proveniência (4.800 linhas, 160 condições × N=30). O primeiro bloco agora tem nove de onze pares (43.200 medições e 720 contrastes descritivos), sempre J=1 por nó e fora da base revisada. Em B=256 MiB/K=1, pinned apresentou ΣB/ΣT maior que pageable em H2D e D2H nos nove nós; no conjunto de B, D e K, as medianas H2D são menores que 1 até 64 KiB e maiores a partir de 256 KiB, enquanto D2H fica acima de 1 em cada faixa de B. São padrões descritivos de jobs únicos, sem inferência entre jobs ou efeito causal. Os pós-checks H2D passaram por job em 9/9 comandos (`benchmark_status=PASS`, sem `verification=FAIL`; a fonte aborta se `memcmp` falha), embora a coluna por linha do CSV continue `NOT_DIRECTLY_CHECKED`, por ter sido gravada antes da checagem. O D2H mantém `PASS` por linha.
+
+O controlador 833011 expirou após 24 h e 11 s; a revisão 833015 falhou com `AssertionError` porque exige todos os registros do índice em `COMPLETE`, incluindo Draco3 e Tupi4 ainda pendentes. Draco3 833051 está bloqueado por associação de grupo na partição `draco`; Tupi4 833110 aguarda recursos. O commit Poti2 `e5454849d49a424953a6e0ee870c046eb57b4d56` tinha árvore suja e 141 caminhos não rastreados; por isso o commit sozinho não é proveniência suficiente. O arquivo integral e os hashes da execução foram preservados em `campaigns/pcad-poti2-job833023_20261025T155942Z/` e `manuscript/evidence/calibration-20261025/`. Esse registro não fecha o bloco planejado nem altera a base principal de 20 jobs/89.600 medições. Estado detalhado: `docs/scientific-validation-20261025/calibration-state-20261025T164600Z.json`; análise: `scripts/auditar_calibracao_poti2_833023.py`.
+
 ### Pendências para a entrega
 
-1. Aguardar os três alvos restantes do primeiro bloco, sem duplicar jobs, e decidir se os resultados entrarão numa nova coorte revisada.
+1. Resolver o bloqueio de partição do Draco3 e a espera de recursos do Tupi4; depois auditar cada par e a coorte, sem duplicar jobs. A revisão em lote 833015 precisa de correção segura para aceitar registros pendentes ou ser substituída por auditoria por par; não reexecutar a revisão com a asserção atual.
 2. Fixar por escrito o estimando, unidade de replicação e cálculo de J/N antes de aprovar campanha formal; a meta 5%/IC95% continua não atendida.
 3. Renderizar o RMarkdown no ambiente fixado e revisar as saídas geradas.
 4. Revisar como autor a interpretação/notas dos 14 slides já reconstruídos e inspecionados visualmente; ensaiar.
-5. Validar o `.tgz` reconstruído por hashes e extração limpa; nenhuma submissão foi feita nesta revisão.
+5. Gerar a preparação atualizada com dados Poti2, testar a cópia extraída e conferir manifesto/sha256. A atividade Etapa 2 no Moodle ainda registra “Nada foi enviado”; não houve submissão nesta revisão.
 
 A Etapa 2 segue como relatório parcial revisável. A campanha formal não está aprovada, a apresentação atualizada ainda precisa de conferência humana final, e interpretação/revisão pelo autor permanecem pendentes.

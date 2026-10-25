@@ -13,8 +13,8 @@
       "id": "external-evidence",
       "category": "continuity",
       "status": "DONE",
-      "acceptance": "14 baterias,60.800 linhas,hashes e validação PASS no job832986; índice operacional Hype reconciliado",
-      "evidence": "docs/retomada/evidence-index.json"
+      "acceptance": "14 baterias históricas e nova calibração Poti2 833023/833024; dados brutos, archive SHA-256, 56 hashes internos, auditoria de 9/11 pares e resultados fora da base principal.",
+      "evidence": "docs/retomada/evidence-index.json; manuscript/evidence/calibration-20261025/analysis/calibration-block1-audit-20261025T162800Z.json"
     },
     {
       "id": "precision",
@@ -54,16 +54,16 @@
     {
       "id": "calibration-current-state",
       "category": "operational",
-      "status": "READ_ONLY_OBSERVATION_2026-10-25T160215Z",
-      "acceptance": "8/11 pares completos; Poti2 833023 iniciou e estava RUNNING há 2:36; controlador 833011 RUNNING há 23:25:49; Tupi4 833110 aguarda recursos; Draco3 833051 permanece PENDING por associação de grupo; sem ETA confiável.",
-      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T160215Z.json"
+      "status": "READ_ONLY_OBSERVATION_2026-10-25T164600Z",
+      "acceptance": "9/11 pares completos; Poti2 833023/833024 concluídos; controlador 833011 TIMEOUT após 24h11s; revisão 833015 FAILED por asserção que exige coorte integral; Draco3 833051 bloqueado por grupo da partição; Tupi4 833110 aguarda recursos; sem ETA confiável.",
+      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T164600Z.json"
     },
     {
       "id": "calibration-block1-scientific-review",
       "category": "scientific",
       "status": "AI_TECHNICAL_AND_DESCRIPTIVE_REVIEW_COMPLETE_AUTHOR_CONFIRMATION_PENDING",
-      "acceptance": "8 pacotes íntegros e 38.400 tempos; cinco warm-ups/condição descartados; seed e ordem verificados; pós-check H2D PASS por job 8/8; 640 contrastes descritivos reproduzíveis; J=1 por nó; CSV H2D conserva NOT_DIRECTLY_CHECKED por linha; fora da base principal",
-      "evidence": "manuscript/evidence/calibration-20261024/analysis/calibration-block1-audit.json"
+      "acceptance": "9 pacotes íntegros e 43.200 tempos; cinco warm-ups/condição descartados; seed e ordem verificados; pós-check H2D PASS por job 9/9; 720 contrastes descritivos reproduzíveis; J=1 por nó; CSV H2D conserva NOT_DIRECTLY_CHECKED por linha; Poti2 executou com árvore suja e snapshot completo preservado; fora da base principal",
+      "evidence": "manuscript/evidence/calibration-20261025/analysis/calibration-block1-audit-20261025T162800Z.json"
     },
     {
       "id": "formal-release",
@@ -75,40 +75,40 @@
     {
       "id": "report-slides",
       "category": "delivery",
-      "status": "DECK_VISUALLY_VERIFIED_PACKAGE_EXTRACTED_TESTS_PASS_AUTHOR_AND_RMARKDOWN_PENDING",
-      "acceptance": "25 testes PASS na árvore de trabalho e após extração do pacote; 2.016 hashes do manifesto conferem e o commit de origem bate. Deck reconstruído e 14 slides inspecionados no Keynote. Ainda faltam render RMarkdown no runtime fixado e revisão humana/ensaio.",
+      "status": "DECK_FINALIZED_AND_VISUALLY_VERIFIED_RMARKDOWN_AND_AUTHOR_REVIEW_PENDING",
+      "acceptance": "14 slides renderizados/inspecionados individualmente; importação Artifact Tool e integridade/layout PASS, 0 achados; 25 testes PASS. Restam render RMarkdown no runtime fixado, validação da preparação extraída e revisão/ensaio pelo autor.",
       "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "PREPARATION_EXTRACTED_VALIDATION_COMPLETE_AUTHOR_REVIEW_PENDING",
-      "acceptance": "CMP223-Etapa2-preparacao-20261025T160821Z.tar.gz, do commit 333c9ced20afbee98cfed04102bc7d2ab042bd62; SHA-256 externo conferido, 2.016 entradas verificadas após extração e 25 testes aprovados na cópia extraída. Inclui o snapshot Slurm das 16:02:15 UTC. Não submetido; revisão do autor e render RMarkdown continuam pendentes.",
+      "status": "PREPARATION_GENERATED_VALIDATION_PENDING_AUTHOR_REVIEW_PENDING",
+      "acceptance": "A preparação com Poti2 ainda será gerada após commit limpo; validar SHA externo, manifesto, extração limpa e testes. Não submetida; revisão do autor e render RMarkdown continuam pendentes.",
       "evidence": "../entregas/validacao-CMP223-Etapa2-preparacao-20261025T160821Z.json; docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
       "id": "scientific-validation-2026-10-25",
       "category": "scientific",
       "status": "AI_REVIEW_COMPLETE_HUMAN_CONFIRMATION_AND_RMARK_RENDER_PENDING",
-      "acceptance": "Promessas da proposta, rubricas das Etapas 2/3 e material central do curso cruzados com evidências; snapshot Slurm atualizado, pacote reconstruído e validado após extração. Raj Jain consultado pelo sumário oficial e materiais de métricas/DOE; livro integral e exercícios/notebooks do curso não foram revisados integralmente. Restam render RMarkdown no runtime e revisão humana.",
-      "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
+      "acceptance": "Promessas da proposta, rubricas, material central do curso e novas evidências cruzados. Calibração 9/11 pares auditada, fora da base de 20 jobs. PPTX validado e 25 testes passam. Raj Jain consultado por fontes oficiais públicas, sem leitura integral do livro. Restam render RMarkdown, validar pacote extraído e revisão humana.",
+      "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md; docs/scientific-validation-20261025/calibration-state-20261025T164600Z.json; docs/scientific-validation-20261025/presentation-validation-20261025.json"
     },
     {
       "id": "moodle-submit",
       "category": "delivery",
       "status": "NOT_EXECUTED",
-      "acceptance": "Conferir horário/rubrica e obter autorização específica de envio; prazo informado08/11/2026",
+      "acceptance": "Moodle confirma Grupo H, prazo 08/11/2026 às 23:59 e status 'Nada foi enviado'. Nenhuma submissão nesta revisão.",
       "evidence": "docs/RETOMADA-PARA-CONTINUACAO.md"
     },
     {
       "id": "rmarkdown-render",
       "category": "delivery",
       "status": "PENDING_FIXED_RUNTIME",
-      "acceptance": "analysis/etapa2.Rmd ainda precisa render no R/Guix fixado e ter figuras/tabelas revistas; R, Rscript, Guix e Pandoc não foram encontrados no Mac nem no shell/login atual do PCAD. Nenhum render R ou submissão Slurm foi executado nesta revisão.",
+      "acceptance": "analysis/etapa2.Rmd ainda precisa render no R/Guix fixado e ter figuras/tabelas revistas; R, Rscript, Guix e Pandoc não foram encontrados no Mac nem no shell/login PCAD observado. Nenhum render R foi executado nesta revisão.",
       "evidence": "analysis/etapa2.Rmd; reproducibility/guix-analysis-manifest.scm; docs/REPRODUCAO-FLUXO-GUIX.md"
     }
   ],
-  "evidence_observed_utc": "2026-10-25T16:02:15Z",
+  "evidence_observed_utc": "2026-10-25T16:46:00Z",
   "scientific_review_commit": "58335464daf36e9b0c2b568dd5646211440b7b74",
   "reproduction_job": 832988,
   "calibration_protocol": "workflow/calibracao-prospectiva-2026-10-24-v2.json",
@@ -117,6 +117,6 @@
   "calibration_review_job": 833015,
   "calibration_index": "runs/calibration-calibracao-20261024-v2.json",
   "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json",
-  "calibration_observed_utc": "2026-10-25T16:02:15Z",
-  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T160215Z.json"
+  "calibration_observed_utc": "2026-10-25T16:46:00Z",
+  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T164600Z.json"
 }
