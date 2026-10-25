@@ -68,3 +68,11 @@ Correção `92416c31fd486ddd93d6ae5939562c6365639f32` publicada e hash remoto co
 **Prognóstico operacional.** São sete jobs de coleta concluídos de 110 previstos no protocolo prospectivo, concentrados no primeiro bloco de 11 nós. O controlador ainda não avançou para a revisão; o primeiro bloco não fechou. A duração mínima nominal da campanha completa é de aproximadamente 26h40 sob execução contínua e limite de três pares ativos, antes de espera de fila, revisão dos dados, bloqueios de acesso e ajustes. Assim, não há previsão confiável para concluir a calibração ou demonstrar a meta de precisão. A etapa parcial continua preparável com os resultados revisados já existentes; os novos pares não devem entrar nos gráficos antes da revisão científica.
 
 **Escopo da consulta.** Esta inspeção executou apenas comandos de leitura do Slurm. Não rodei benchmark interativo numa GPU, nem submeti, cancelei, retomei ou alterei jobs. O controlador e as coletas existentes foram iniciados antes desta consulta.
+
+## Pacote revisado e extração limpa — 25/10/2026, 02:48 UTC
+
+**Artefato.** `../entregas/CMP223-Etapa2-preparacao-20261025T0241Z.tar.gz`, gerado da árvore limpa no commit `51a0d0b9352b89a92181094c8ab8f789d3b5df2a` da branch `etapa2-metodologia-2026-10-11`. SHA-256 externo: `4d48de38aa676607a12703eac26ccc0d013d3cefcc5a6e4b9734e92da86aea4a`.
+
+**Validação.** Extraí em diretório temporário vazio e conferi os 1.989 hashes do manifesto; a árvore extraída contém 1.990 arquivos, incluindo o próprio manifesto. `bundle-source.json` identifica o commit e a observação PCAD de 25/10 02:41:09 UTC. O PPTX final abre como pacote ZIP e contém 13 slides. A análise suplementar de seis jobs mantém `formal=false` e status de revisão pendente. Os 16 testes Python passaram; os slides 9 e 13 alterados foram reabertos e inspecionados no Keynote.
+
+**Limites.** É uma preparação revisável, não foi enviada ao Moodle e não substitui a revisão humana de interpretação/notas nem o ensaio. A campanha prospectiva segue incompleta, sem ETA confiável; o pacote conserva a base revisada anterior e não incorpora os sete pares recém-concluídos.
