@@ -115,7 +115,7 @@ O auxílio incidiu parcialmente nas seções 1–7 deste manuscrito, nas tabelas
 
 ## Referências e materiais de apoio
 
-- Projeto.pdf da disciplina: requisitos e rubrica da Etapa 2, acessado no Moodle; confirmar o prazo exato na atividade antes da entrega.
+- Projeto.pdf da disciplina: requisitos e rubrica da Etapa 2; atividade “Etapa 2: Parcial” consultada no Moodle em 24/10/2026, com prazo confirmado para 08/11/2026 às 23h59.
 - Materiais de Lucas Schnorr sobre desenho experimental, métricas, medição/instrumentação, controle experimental, programação literária e pesquisa reprodutível: inventários de leitura em `contexto-etapa2/` identificam os arquivos estudados.
 - Data Science in a Box: exploração de dados e comunicação visual; materiais efetivamente acessados registrados no contexto. Não se afirma conclusão da atividade de presença.
 - Evidências primárias deste estudo: fontes do microbenchmark, manifestos, CSVs, logs, pacotes e revisões identificados no índice do pacote. Referências conferidas em `references/referencias-verificadas.bib`, com hashes e capas em `references/fontes-verificadas.json`. Créditos de duas apresentações divergem entre capa e metadados; a divergência está explicitada e não foi resolvida por suposição. Dados editoriais pendentes devem ser completados antes da versão final.
