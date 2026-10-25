@@ -58,17 +58,31 @@ class PresentationTests(unittest.TestCase):
             self.assertIn("reexecução analítica parcial", opening)
             self.assertNotIn("GPURAM", opening)
 
-    def test_calibration_table_contains_ten_nodes_and_limits(self):
+    def test_calibration_chart_shows_volume_direction_pattern_and_limits(self):
+        summary_path = ROOT / "manuscript/evidence/calibration-20261025/analysis/calibration-block1-memory-contrasts-20261025.json"
+        labels, series = update.calibration_interaction_series(summary_path)
+        self.assertEqual(len(labels), 10)
+        self.assertLess(series["H2D"][3], 1)
+        self.assertGreater(series["H2D"][4], 1)
+        self.assertTrue(all(value > 1 for value in series["D2H"]))
         with zipfile.ZipFile(FINAL) as archive:
             slide = ET.fromstring(archive.read("ppt/slides/slide14.xml"))
-            text = "\n".join(update.shape_text(shape) for shape in slide.findall(f".//{{{P}}}sp"))
-            for phrase in ("Calibração suplementar: 10 nós, J=1", "48.000 medições",
-                           "800 contrastes", "10/10 jobs PASS", "NOT_DIRECTLY_CHECKED",
-                           "fora da base principal", "tupi4", "10.08"):
+            shapes = slide.findall(f".//{{{P}}}sp")
+            text = "\n".join(update.shape_text(shape) for shape in shapes)
+            for phrase in ("Memória pinned × pageable", "40 contrastes por ponto",
+                           "H2D: mediana <1 até 64 KiB", "D2H: >1 em todos os volumes",
+                           "J=1 por nó", "48.000 tempos", "fora da base principal"):
                 self.assertIn(phrase, text)
-            self.assertEqual(len([line for line in text.splitlines()
-                                  if line.strip() in {"beagle", "blaise", "cidia", "grace2", "hype5",
-                                                      "lunaris", "poti2", "saude", "sirius", "tupi4"}]), 10)
+            pictures = slide.findall(f".//{{{P}}}pic")
+            chart = next(pic for pic in pictures
+                         if pic.find(f".//{{{P}}}cNvPr").get("name") == "stage2-calibration-interaction.png")
+            description = chart.find(f".//{{{P}}}cNvPr").get("descr")
+            self.assertIn("40 contrastes dependentes", description)
+            self.assertIn("sem intervalo entre jobs", description)
+            rel_id = chart.find(f".//{{{A}}}blip").get(f"{{{update.R}}}embed")
+            rels = ET.fromstring(archive.read("ppt/slides/_rels/slide14.xml.rels"))
+            target = next(rel.get("Target") for rel in rels if rel.get("Id") == rel_id)
+            self.assertTrue(archive.read(target.lstrip("/")).startswith(b"\x89PNG\r\n\x1a\n"))
 
     def test_combined_main_chart_is_linked_and_claim_is_qualified(self):
         with zipfile.ZipFile(FINAL) as archive:
@@ -85,7 +99,7 @@ class PresentationTests(unittest.TestCase):
             target = next(rel.get("Target") for rel in rels if rel.get("Id") == rel_id)
             self.assertTrue(archive.read(target.lstrip("/")).startswith(b"\x89PNG\r\n\x1a\n"))
             calibration = ET.fromstring(archive.read("ppt/slides/slide14.xml"))
-            self.assertEqual(len(calibration.findall(f".//{{{P}}}pic")), 1)  # logo do template
+            self.assertEqual(len(calibration.findall(f".//{{{P}}}pic")), 2)  # logo e gráfico
 
     def test_build_preserves_ai_disclosure_notes_and_stage3_limits(self):
         data = json.loads(DATA.read_text())

@@ -1,8 +1,14 @@
 # Reprodutibilidade demonstrada na Etapa 2
 
+## O que significa reproduzir este experimento
+
+Na prática, outra pessoa deve conseguir seguir o protocolo, reconstruir as condições e repetir as medições em uma GPU compatível; depois, deve conseguir refazer a análise a partir dos dados brutos e conferir tabelas, figuras e conclusões. A repetição física não promete números idênticos entre máquinas ou execuções. Ela exige o mesmo protocolo documentado, recursos equivalentes e critérios para decidir quais medições são válidas.
+
+A reexecução da análise e a repetição da coleta são etapas diferentes. A primeira parte de dados já registrados; a segunda mede novamente o hardware. A rastreabilidade — commits, hashes e logs — mostra de onde vieram os arquivos, mas sozinha não prova nenhuma das duas.
+
 ## O que o conteúdo do curso pede aqui
 
-Aula 13 apresenta o experimento em duas fases: automatizar desenho e coleta registrando plataforma, software, dados e tentativas; depois tornar a análise reexecutável e ligar dados brutos, transformações, tabelas/figuras e interpretação. Para este projeto, “reprodutibilidade” precisa ser descrita por esse caminho verificável. Um commit ou um arquivo que abre não prova, sozinho, que a medição física ou a conclusão científica se repetem.
+Aula 13 apresenta o experimento em duas fases: automatizar desenho e coleta registrando plataforma, software, dados e tentativas; depois tornar a análise reexecutável e ligar dados brutos, transformações, tabelas/figuras e interpretação. Neste projeto, esse caminho é rastreável, mas a análise foi reexecutada só para uma campanha e a coleta não foi repetida de forma independente.
 
 ## Evidências disponíveis
 
