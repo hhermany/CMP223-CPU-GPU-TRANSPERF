@@ -22,7 +22,7 @@ Há verificações automatizadas e cruzamentos computacionais identificados nos 
 
 ### Artefatos com auxílio de IA
 
-O auxílio foi parcial nas seções 1–7 de `manuscript/etapa2-parcial.md`, em revisões e tabelas de `docs/REVISAO-CIENTIFICA-2026-10-24.md`, nos cadernos e mapeamentos metodológicos, em scripts auxiliares de análise/atualização de apresentação, nos slides da Etapa 2 e na documentação do pacote. Os resultados numéricos vêm dos dados e scripts identificados; a IA não gerou medições nem substituiu o benchmark. A declaração resumida também aparece no slide 14 do deck.
+O auxílio foi parcial nas seções 1–7 de `manuscript/etapa2-parcial.md`, em revisões e tabelas de `docs/REVISAO-CIENTIFICA-2026-10-24.md`, nos cadernos e mapeamentos metodológicos, em scripts auxiliares de análise/atualização de apresentação, nos slides da Etapa 2 e na documentação do pacote. Os resultados numéricos vêm dos dados e scripts identificados; a IA não gerou medições nem substituiu o benchmark. A declaração resumida também aparece no slide 9 do deck de nove slides ativos.
 
 ## Perplexity (Etapa 1) — uso declarado na proposta entregue
 

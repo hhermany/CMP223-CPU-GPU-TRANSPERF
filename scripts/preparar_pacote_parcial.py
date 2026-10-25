@@ -46,10 +46,7 @@ shutil.copytree(a.analysis,out/'pilot-analysis',ignore=shutil.ignore_patterns('_
 ]},indent=2,ensure_ascii=False)+'\n')
 index_path=out/'docs/INDICE-ETAPA2.md'
 index_lines=index_path.read_text().splitlines()
-index_lines[2]=f"Estado: esta preparação reproduz o commit `{source_commit}` da branch `{source_branch}` e inclui a calibração exploratória auditada. É uma preparação revisável, não uma entrega final; veja `README.md` e `bundle-source.json`. A campanha formal ainda depende de precisão e controles. Nenhum arquivo foi enviado ao Moodle."
-for i,line in enumerate(index_lines):
- if line.startswith('O pacote anterior em `../entregas/CMP223-Etapa2-preparacao-20261025T0241Z.tar.gz`'):
-  index_lines[i]=f"Esta cópia integra a preparação `{out.name}.tar.gz`, gerada do commit `{source_commit}`. O README resume o conteúdo, o manifesto lista os hashes e o estado científico permanece exploratório. Esta preparação não foi enviada ao Moodle; a revisão do autor e o ensaio continuam pendentes."
+index_lines.insert(3, f"Esta cópia reproduz o commit `{source_commit}` da branch `{source_branch}` e inclui a análise suplementar auditada. É uma preparação revisável, não uma entrega final; veja `README.md` e `bundle-source.json`. Nenhum arquivo foi enviado ao Moodle.")
 index_path.write_text('\n'.join(index_lines)+'\n')
 (out/'bundle-source.json').write_text(json.dumps({
  'source_branch':source_branch,'source_commit':source_commit,'source_tree_clean':True,
@@ -107,7 +104,7 @@ A base científica revisada contém 20 jobs e 89.600 medições em oito nós fí
 
 No estado mais recente consultado por {status_method}, {len(queue_evidence["complete_pairs"])} pares ({complete_nodes}) estão tecnicamente completos com código 0:0 e fora da base revisada. Último estado da fila: em execução: {running_jobs}; {pending_nodes}. O {controller_summary}; a {review_summary}. {draco3_summary} {tupi4} Evidência: `{queue_state_path.relative_to(root)}`. O estado de fila é temporal, e `COMPLETED` não valida dados ou inferências.
 
-O deck tem 9 slides para fala de 12 minutos. H2D/D2H mostram B=256 MiB, K=1 nos seis nós da base revisada com J=3/N=30, sem intervalos de confiança. A tabela exploratória separada tem dez nós e J=1. O slide de proveniência classifica explicitamente o job Slurm 833139 como reexecução de uma análise para uma campanha Tupi4, sem afirmar reprodução física ou do estudo inteiro. A versão incluída é verificada pela suíte local; o caderno registra quais slides foram inspecionados visualmente. O grupo ainda deve revisar a redação e ensaiar. As notas e `docs/uso-de-ia.md` detalham dados, método, critérios e uso assistido.
+O deck tem 9 slides para fala de 12 minutos. Os gráficos H2D/D2H mostram B=256 MiB, K=1 nos seis nós da base revisada com J=3/N=30, sem intervalos de confiança. O slide 6 mostra a razão pinned/pageable por volume e direção na calibração separada, com J=1 por nó; descreve um padrão e não estima variação entre jobs. O PDF `histograms.pdf` tem dez páginas e 16 painéis por volume, de uma campanha Tupi4/J=1. Seus histogramas usam oito classes e escalas próprias: servem para examinar distribuições por condição, sem comparar alturas entre painéis ou inferir causas. O slide de proveniência classifica explicitamente o job Slurm 833139 como reexecução de uma análise para uma campanha Tupi4, sem afirmar reprodução física ou do estudo inteiro. A versão incluída é verificada pela suíte local; o caderno registra quais slides foram inspecionados visualmente. O grupo ainda deve revisar a redação e ensaiar. As notas e `docs/uso-de-ia.md` detalham dados, método, critérios e uso assistido.
 
 Os dez pares de calibração auditados ficam em `campaigns/pcad-tupi4-job833110_20261025T171018Z/`, `campaigns/pcad-poti2-job833023_20261025T155942Z/` e `manuscript/evidence/calibration-20261025/`: 48.000 tempos em 160 condições × N=30 por nó, após excluir cinco warm-ups por condição. O resultado é exploratório e separado da base principal; J=1 por nó. Os pós-checks H2D passaram no nível de job em 10/10, enquanto o CSV conserva `NOT_DIRECTLY_CHECKED` por linha quando gravado antes do `memcmp`; D2H tem `PASS` por linha. O diagnóstico temporal é descritivo e não prova ausência de deriva ou independência. Poti2 executou HEAD `e545484` com árvore suja e 141 caminhos não rastreados; Tupi4 executou HEAD `2f3ca52` com árvore suja e 145 caminhos não rastreados. Snapshots integrais e hashes estão preservados; o commit isolado não basta como proveniência. A confirmação do autor e o ensaio continuam pendentes. A calibração suplementar agora tem dez nós/J=1, mas permanece fora da base revisada de 20 jobs.
 
@@ -120,6 +117,7 @@ Todos os arquivos rastreados pelo commit Git de origem estão incluídos, junto 
 - `manuscript/etapa2-parcial.md`: método, resultados preliminares, limitações e interpretação integrada.
 - `docs/ADERENCIA-AULAS-LUCAS.md`: mapa de tópicos consultados no Moodle para evidências do projeto, sem declarar todas as atividades concluídas.
 - `docs/REVISAO-CIENTIFICA-2026-10-24.md`: revisão de precisão, distribuição, modelos e controles da base de 20 jobs.
+- `docs/AUDITORIA-JANELA-MEDIDA-BASE-ETAPA2-2026-10-25.md`: auditoria da janela nos seis jobs mais antigos, incluindo seus limites de proveniência.
 - `docs/CADERNO-CIENTIFICO-2026-10-24.md`: pergunta, evidência, decisões e registros operacionais.
 - `analysis/etapa2.Rmd`: caderno computacional por bateria; uma renderização Tupi4 já foi feita em Slurm/Guix e tem recibo. A reprodução local continua exigindo o runtime externo descrito.
 - `docs/REPRODUTIBILIDADE-ETAPA2.md`: interpretação segundo a Aula 13, evidência alcançada e fronteiras da afirmação.

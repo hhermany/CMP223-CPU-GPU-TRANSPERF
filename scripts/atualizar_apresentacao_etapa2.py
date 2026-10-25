@@ -141,10 +141,9 @@ PROGRESS_NOTE = (
 )
 
 CALIBRATION_NOTE = (
-    "Resultado exploratório da calibração v2, fora da base principal. Dez jobs em dez nós, J=1/N=30, geraram 48.000 tempos. O CSV inclui 30 repetições medidas por condição; "
-    "cinco aquecimentos por condição foram descartados antes da gravação. Para B=256 MiB/K=1, pinned apresentou "
-    "ΣB/ΣT maior que pageable em H2D e D2H nos dez nós observados nessa condição. Em todos os volumes, a mediana pinned/pageable depende de B e D: em H2D é menor que 1 até 64 KiB e maior que 1 de 256 KiB em diante; em D2H é maior que 1 em todas as faixas. Há um job por nó (J=1), portanto essas repetições "
-    "não estimam variabilidade entre jobs e não autorizam inferência geral/causal. Os dez pacotes passaram verificações "
+    "Resultado exploratório da calibração v2, separado da base principal. Dez jobs em dez nós, J=1/N=30, geraram 48.000 tempos; cinco aquecimentos por condição foram descartados. "
+    "A figura resume a razão entre a banda ΣB/ΣT com memória pinned e pageable em cada volume e direção. Em H2D, a mediana é menor que 1 até 64 KiB e maior que 1 a partir de 256 KiB; em D2H, é maior que 1 em todas as faixas. Cada ponto resume 40 contrastes (dez nós × quatro valores de K), que compartilham jobs. "
+    "J=1 não estima variabilidade entre jobs; a figura sugere que a associação depende de B e D, mas não confirma um efeito geral ou causal. Na condição B=256 MiB/K=1, pinned apresentou ΣB/ΣT maior nos dez nós em ambas as direções. Os dez pacotes passaram verificações "
     "técnicas de integridade/proveniência. A revisão científica descritiva por IA está feita; o grupo deve explicar e defender método e limites. Os dez comandos terminaram com código 0, "
     "benchmark_status=PASS e sem verification=FAIL; o fonte fixado aborta se o memcmp pós-H2D falha. Assim, os "
     "pós-checks H2D passam no nível de cada job (10/10), enquanto o campo CSV por linha continua NOT_DIRECTLY_CHECKED, "
@@ -187,7 +186,7 @@ SPEAKER_NOTES = {
     ),
     9: (
         "N é repetição dentro do job; J são jobs separados no mesmo nó e protocolo. Na base revisada, seis nós têm "
-        "J=3/N=30 e Beagle/Blaise têm J=1/N=10. A tabela de calibração (slide anterior) mostra dez nós com J=1/N=30: "
+        "J=3/N=30 e Beagle/Blaise têm J=1/N=10. O gráfico de calibração (slide anterior) resume dez nós com J=1/N=30: "
         "30 repetições não criam replicação entre jobs. Nenhum nó J=3 alcançou a meta de 5% em todas as 160 condições. "
         "Não converter esses dez jobs em nova linha de precisão."
     ),
@@ -314,7 +313,7 @@ def compact_to_nine_slides(parts: dict[str, bytes], data: dict) -> None:
             "Dados: repositório, PCAD, Moodle, Projeto.pdf e Etapa 1. Método: cruzar código, hashes, logs e rubrica; qualificar o que não tem suporte.":
                 "IA auxiliou análise, scripts, tabelas, documentação e slides; nenhuma medição foi gerada por IA. Cálculos foram comparados com Python/NumPy e Guix/R.",
             "Auxílio em texto, scripts, tabelas, análises e slides. Nenhuma medição gerada por IA; cálculos conferidos com Python/NumPy e Guix/R. Grupo deve defender método e limites na apresentação.":
-                "A crítica separa evidência reproduzida, coleta física e limites. Os integrantes devem explicar o método, os resultados e as incertezas na apresentação.",
+                "O grupo responderá pelas escolhas e interpretações apresentadas. A revisão com IA não substitui a leitura dos dados nem a explicação dos limites.",
         },
     }
     for slide_no, replacements in plans.items():
@@ -331,19 +330,6 @@ def compact_to_nine_slides(parts: dict[str, bytes], data: dict) -> None:
                 fill="F7F7F7", color="222222", size=1450, align="l", border="F7F7F7",
             )
         parts[f"ppt/slides/slide{slide_no}.xml"] = xml_bytes(root)
-
-    # Slide 14 is the supplemental table; update its factual labels after Tupi4.
-    table = ET.fromstring(parts["ppt/slides/slide14.xml"])
-    replace_text_and_font(table, {
-        "Calibração exploratória: dez nós, J=1": "Calibração suplementar: 10 nós, J=1",
-        "B = 256 MiB · K = 1 · ΣB/ΣT em GB/s decimais · 48.000 medições":
-            "B = 256 MiB · K = 1 · ΣB/ΣT em GB/s decimais · 48.000 medições",
-        "Cinco warm-ups/condição descartados; pinned > pageable nos dez em 256 MiB/K=1; 800 contrastes variam com B e D.":
-            "Cinco warm-ups/condição descartados; pinned > pageable nos dez em 256 MiB/K=1; 800 contrastes variam com B e D.",
-        "H2D pós-check: 10/10 jobs PASS; CSV NOT_DIRECTLY_CHECKED por linha. J=1; piloto exploratório, fora da base.":
-            "H2D pós-check: 10/10 jobs PASS; CSV NOT_DIRECTLY_CHECKED por linha. J=1; exploratório, fora da base principal.",
-    }, 1100)
-    parts["ppt/slides/slide14.xml"] = xml_bytes(table)
 
     # Put the two primary directions in one figure on the existing H2D slide.
     image = render_combined_chart_png(data["categories"], data["data"])
@@ -652,48 +638,34 @@ def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
         }:
             tree.remove(shape)
 
-    # Add concise context above an editable five-column table.
-    add_text_shape(tree, 100, "Condição e métrica",
-                   "B = 256 MiB · K = 1 · ΣB/ΣT em GB/s decimais · 48.000 medições",
-                   760000, 1180000, 10640000, 300000, fill="F7F7F7", color="333333",
-                   size=1450, bold=True, border="F7F7F7")
-    x0, y0 = 760000, 1570000
-    widths = [1550000, 2250000, 2250000, 2250000, 2250000]
-    row_h = 235000
-    headers = ["Nó", "H2D pageable", "H2D pinned", "D2H pageable", "D2H pinned"]
-    x = x0
-    for col, (header, width) in enumerate(zip(headers, widths)):
-        add_text_shape(tree, 101 + col, f"Cabeçalho {header}", header, x, y0, width, row_h,
-                       fill="A20D0D", color="FFFFFF", size=1080, bold=True, border="FFFFFF")
-        x += width
-    for row_no, row in enumerate(rows):
-        values = [
-            row["node"],
-            f'{row["pageable_h2d_gbs"]:.2f}', f'{row["pinned_h2d_gbs"]:.2f}',
-            f'{row["pageable_d2h_gbs"]:.2f}', f'{row["pinned_d2h_gbs"]:.2f}',
-        ]
-        x = x0
-        y = y0 + (row_no + 1) * row_h
-        for col, (value, width) in enumerate(zip(values, widths)):
-            fill = "F1F1F1" if row_no % 2 == 0 else "FAFAFA"
-            add_text_shape(tree, 110 + row_no * 5 + col, f"Linha {row_no + 1} coluna {col + 1}",
-                           value, x, y, width, row_h, fill=fill,
-                           color="222222", size=1080, bold=(col == 0), border="D5D5D5")
-            x += width
-
-    add_text_shape(tree, 160, "Warm-ups e recorte",
-                   "Cinco warm-ups/condição descartados; pinned > pageable nos dez em 256 MiB/K=1; 800 contrastes variam com B e D.",
-                   760000, 4290000, 10640000, 340000, fill="F7F7F7", color="333333",
-                   size=1130, border="F7F7F7")
+    replace_shape_text(slide, {
+        "Calibração exploratória: dez nós, J=1":
+            "Memória pinned × pageable: a razão varia com B e direção",
+    })
+    add_text_shape(tree, 100, "Definição da razão",
+                   "Mediana de [ΣB/ΣT pinned] ÷ [ΣB/ΣT pageable] · 40 contrastes por ponto (10 nós × 4 valores de K)",
+                   760000, 1120000, 10640000, 350000, fill="F7F7F7", color="333333",
+                   size=1250, bold=True, border="F7F7F7")
+    image_path = Path(__file__).resolve().parents[1] / "manuscript/evidence/calibration-20261025/analysis/calibration-block1-memory-contrasts-20261025.json"
+    image = render_calibration_interaction_chart_png(image_path)
+    add_text_shape(tree, 160, "Leitura do resultado",
+                   "H2D: mediana <1 até 64 KiB e >1 desde 256 KiB. D2H: >1 em todos os volumes.",
+                   760000, 4660000, 10640000, 330000, fill="F7F7F7", color="333333",
+                   size=1250, bold=True, border="F7F7F7")
     add_text_shape(tree, 161, "Limites da calibração",
-                   "H2D pós-check: 10/10 jobs PASS; CSV NOT_DIRECTLY_CHECKED por linha. J=1; piloto exploratório, fora da base.",
-                   760000, 4740000, 10640000, 420000, fill="F7F7F7", color="7A0B0B",
-                   size=1130, bold=True, border="F7F7F7")
+                   "J=1 por nó; 48.000 tempos, cinco warm-ups excluídos. Exploratória, sem IC entre jobs e fora da base principal.",
+                   760000, 5090000, 10640000, 420000, fill="F7F7F7", color="7A0B0B",
+                   size=1120, bold=True, border="F7F7F7")
     parts["ppt/slides/slide14.xml"] = xml_bytes(slide)
-
     slide_rels = ET.fromstring(parts["ppt/slides/_rels/slide12.xml.rels"])
     update_relationship_target(slide_rels, "/notesSlide", "/ppt/notesSlides/notesSlide12.xml", "/ppt/notesSlides/notesSlide14.xml")
     parts["ppt/slides/_rels/slide14.xml.rels"] = xml_bytes(slide_rels)
+    add_picture_to_slide(
+        parts, 14, image, "stage2-calibration-interaction.png", "RStage2CalibrationInteraction",
+        "Medianas descritivas da razão pinned/pageable por volume e direção; H2D cruza 1 entre 64 e 256 KiB; D2H fica acima de 1. Cada ponto resume 40 contrastes dependentes; J=1 por nó, sem intervalo entre jobs.",
+        x=700000, y=1460000, cx=11100000, cy=3150000,
+    )
+
     notes = ET.fromstring(parts["ppt/notesSlides/notesSlide12.xml"])
     replace_note_text(notes, PROGRESS_NOTE, CALIBRATION_NOTE)
     parts["ppt/notesSlides/notesSlide14.xml"] = xml_bytes(notes)
@@ -843,6 +815,102 @@ def replace_chart_frame_with_picture(parts: dict[str, bytes], slide_no: int, ima
     })
     parts[rels_name] = xml_bytes(rels)
     parts[f"ppt/media/{image_name}"] = image
+
+
+def add_picture_to_slide(parts: dict[str, bytes], slide_no: int, image: bytes,
+                         image_name: str, rel_id: str, description: str,
+                         *, x: int, y: int, cx: int, cy: int) -> None:
+    """Insere uma figura PNG com descrição acessível no slide indicado."""
+    slide = ET.fromstring(parts[f"ppt/slides/slide{slide_no}.xml"])
+    tree = slide.find(f".//{{{P}}}spTree")
+    pic = ET.Element(f"{{{P}}}pic")
+    nv = ET.SubElement(pic, f"{{{P}}}nvPicPr")
+    ET.SubElement(nv, f"{{{P}}}cNvPr", {
+        "id": "500", "name": image_name, "descr": description,
+    })
+    pic_props = ET.SubElement(nv, f"{{{P}}}cNvPicPr")
+    ET.SubElement(pic_props, f"{{{A}}}picLocks", {"noChangeAspect": "1"})
+    ET.SubElement(nv, f"{{{P}}}nvPr")
+    fill = ET.SubElement(pic, f"{{{P}}}blipFill")
+    ET.SubElement(fill, f"{{{A}}}blip", {f"{{{R}}}embed": rel_id})
+    stretch = ET.SubElement(fill, f"{{{A}}}stretch")
+    ET.SubElement(stretch, f"{{{A}}}fillRect")
+    props = ET.SubElement(pic, f"{{{P}}}spPr")
+    xfrm = ET.SubElement(props, f"{{{A}}}xfrm")
+    ET.SubElement(xfrm, f"{{{A}}}off", {"x": str(x), "y": str(y)})
+    ET.SubElement(xfrm, f"{{{A}}}ext", {"cx": str(cx), "cy": str(cy)})
+    geom = ET.SubElement(props, f"{{{A}}}prstGeom", {"prst": "rect"})
+    ET.SubElement(geom, f"{{{A}}}avLst")
+    tree.append(pic)
+    parts[f"ppt/slides/slide{slide_no}.xml"] = xml_bytes(slide)
+
+    rels_name = f"ppt/slides/_rels/slide{slide_no}.xml.rels"
+    rels = ET.fromstring(parts[rels_name])
+    ET.SubElement(rels, f"{{{PKG}}}Relationship", {
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image",
+        "Target": f"/ppt/media/{image_name}", "Id": rel_id,
+    })
+    parts[rels_name] = xml_bytes(rels)
+    parts[f"ppt/media/{image_name}"] = image
+
+
+def calibration_interaction_series(summary_path: Path) -> tuple[list[str], dict[str, list[float]]]:
+    """Lê as medianas pareadas da calibração, sem tratar contrastes como réplicas."""
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    if (summary.get("status") != "DESCRIPTIVE_ONLY_J1_PER_NODE"
+            or summary.get("jobs_per_node") != 1
+            or summary.get("paired_condition_contrasts") != 800
+            or len(summary.get("nodes", [])) != 10):
+        raise ValueError("O resumo precisa conter dez nós e 800 contrastes exploratórios J=1")
+    records = summary.get("summary", [])
+    sizes = sorted({record["bytes"] for record in records})
+    expected_sizes = [1024, 4096, 16384, 65536, 262144, 1048576,
+                      4194304, 16777216, 67108864, 268435456]
+    if sizes != expected_sizes:
+        raise ValueError("Níveis B inesperados no resumo dos contrastes")
+    labels = [
+        "1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB",
+        "1 MiB", "4 MiB", "16 MiB", "64 MiB", "256 MiB",
+    ]
+    series: dict[str, list[float]] = {}
+    for direction in ("H2D", "D2H"):
+        selected = sorted((r for r in records if r["direction"] == direction),
+                          key=lambda r: r["bytes"])
+        if (len(selected) != 10 or any(r.get("pairs") != 40 for r in selected)):
+            raise ValueError(f"Esperados dez pontos e 40 contrastes em {direction}")
+        series[direction] = [float(r["median_pinned_to_pageable_ratio"]) for r in selected]
+    return labels, series
+
+
+def render_calibration_interaction_chart_png(summary_path: Path) -> bytes:
+    """Plota a razão pinned/pageable por tamanho, com uma linha de referência em 1."""
+    labels, series = calibration_interaction_series(summary_path)
+    fig, ax = plt.subplots(figsize=(11.1, 3.15), dpi=220)
+    fig.patch.set_facecolor("#f7f7f7")
+    ax.set_facecolor("#f7f7f7")
+    x = list(range(len(labels)))
+    for direction, color in (("H2D", "#b00000"), ("D2H", "#555555")):
+        ax.plot(x, series[direction], marker="o", markersize=4.5,
+                linewidth=2.0, color=color, label=direction)
+    ax.axhline(1.0, color="#222222", linewidth=1.0, linestyle="--", zorder=0)
+    ax.set_xticks(x, labels)
+    ax.set_ylim(0.65, 2.35)
+    ax.set_yticks([0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25])
+    ax.set_xlabel("Volume total B (escala logarítmica)", fontsize=8)
+    ax.set_ylabel("Razão mediana pinned/pageable", fontsize=8)
+    ax.tick_params(axis="both", labelsize=7, length=0, colors="#444444")
+    ax.grid(axis="y", color="#d7d7d7", linewidth=0.65, zorder=0)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color("#999999")
+    ax.spines["bottom"].set_color("#999999")
+    ax.legend(frameon=False, ncols=2, loc="upper center", bbox_to_anchor=(0.5, 1.17),
+              fontsize=8)
+    fig.subplots_adjust(left=0.085, right=0.99, top=0.84, bottom=0.22)
+    output = io.BytesIO()
+    fig.savefig(output, format="png", dpi=220, facecolor=fig.get_facecolor())
+    plt.close(fig)
+    return output.getvalue()
 
 
 def update_relationship_target(root: ET.Element, relationship_type_suffix: str, old_target: str, new_target: str) -> None:

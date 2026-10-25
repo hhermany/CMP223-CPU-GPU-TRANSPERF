@@ -1,131 +1,42 @@
-# CMP223 — Transferência RAM–GPU
+# CMP223 — Transferências RAM–GPU no PCAD
 
-Projeto de análise de desempenho para medir o custo de transferir dados entre a memória do host (RAM) e a memória da GPU (GPURAM).
+Este repositório acompanha a proposta da Etapa 1 e os experimentos preliminares da Etapa 2. O estudo usa um microbenchmark CUDA/HIP para medir cópias entre a memória do host (RAM) e a memória da GPU.
 
-## Etapa 2 — preparação e pilotos (23/10/2026)
+## Pergunta do estudo
 
-O estado atual está em [docs/INDICE-ETAPA2.md](docs/INDICE-ETAPA2.md). O protocolo mede tempo até conclusão e banda efetiva RAM↔GPU, com memória pageable/pinned e fatores B/M/D/K; H2D é o foco e D2H é complementar. A janela atual inclui sincronização final, distinguindo-a dos pilotos históricos abaixo.
+Como o volume total transferido (B), o tipo de memória do host (M), a direção (D) e o número de chamadas (K) se associam ao tempo observado pelo host até a conclusão da cópia?
 
-A campanha formal ainda depende de dimensionamento por nó, revisão dos diagnósticos e fechamento da cobertura. Em24/10, a validação dos pilotos Beagle/Blaise completou a cobertura técnica das onze famílias; isso não equivale a onze plataformas com precisão aprovada. Ver `docs/retomada/ESTADO-2026-10-24.md`. R/Tidyverse/ggplot2/RMarkdown e a análise complementar em R possuem provas de reprodução identificadas por versão. Guix de análise não congela kernel, driver ou hardware.
+H2D é o foco principal; D2H é complementar. O benchmark não executa um kernel de aplicação. Os resultados descrevem o serviço de transferência medido e não isolam o desempenho do enlace PCIe nem de uma GPU específica.
 
-Fontes, planos, logs e pacotes são encadeados pelo framework; figuras e tabelas são reconstruídas por código. Slides preliminares seguem em [presentation/etapa2/](presentation/etapa2/). Não tratar os números de repetição ou estados históricos abaixo como decisões vigentes para a coleta formal.
+## Estado da Etapa 2 — 25/10/2026
 
-## Histórico anterior à consolidação da Etapa 2
+A base principal revisada tem 20 jobs e 89.600 medidas em oito nós físicos. Seis nós têm J=3 jobs com N=30 repetições por condição; Beagle e Blaise têm J=1/N=10 e não permitem estimar variação entre jobs. Nenhum dos seis nós replicados atinge a meta de semi-amplitude relativa de 5% em todas as 160 condições.
 
-A campanha principal é um microbenchmark de transferências H2D e D2H. Nenhum kernel é executado no benchmark principal.
+Os dez jobs coletados em 25/10 são uma calibração suplementar: J=1/N=30 por nó, 48.000 tempos, cinco warm-ups descartados e Draco3 pendente por bloqueio de acesso à partição. Esses dados ficam fora da base principal. Não são os experimentos finais de nenhum host e não dimensionam a campanha formal.
 
-- H2D: host → device, RAM → memória da GPU.
-- D2H: device → host, memória da GPU → RAM.
-- Memória host: pinned/page-locked, alocada com `cudaMallocHost` (NVIDIA) ou `hipHostMalloc` (AMD).
-- Métrica principal: throughput efetivo em GB/s.
-- Plataformas medidas: 8 máquinas do laboratório PCAD — 5 NVIDIA "consumer" (`beagle`, `poti2`, `cidia`, `tupi3`, `grace1`), 1 AMD (`lunaris`, via ROCm/HIP) e 2 NVIDIA "Tesla" (`hype5`, Tesla K80; `draco1`, Tesla K20m; ver `analysis/resultados-comparativos.md`) — e o piloto original em RTX 3060 na VM `Sisyphus`.
-- Extensão: suporte a GPUs AMD via ROCm/HIP implementado (`benchmark/gpu_transfer_benchmark_hip.cpp`) e validado com campanha de validação real em `lunaris`; classe "Tesla" com campanha de validação real em `hype5` e `draco1`. Pendente: `blaise` (Tesla P100, piloto concluído, N=40 decidido, campanha de validação ainda não executada) — ver `proposal/README.md`, "Próximos passos".
+A campanha formal continua sem aprovação. O tamanho final da amostra e os controles precisam ser fechados antes da coleta da Etapa 3. Consulte [o guia para apresentar a Etapa 2](docs/GUIA-ETAPA2-PARA-APRESENTAR.md) para a distinção entre esses conjuntos e para uma explicação dos gráficos.
 
-## Estrutura
+## Protocolo atual
 
-```text
-proposal/       proposta da Etapa 1
-presentation/   apresentação
-benchmark/      código e instruções do benchmark
-scripts/        scripts de coleta, preflight e análise usados pelo pipeline
-                (coletar_campanha.py, dimensionar_n.py, preflights nvidia/rocm)
-campaigns/      campanhas coletadas, cada uma em seu diretório
-analysis/       análises posteriores e figuras
-workflow/       configuração do Snakemake (N por plataforma e demais parâmetros)
-reproducibility/manifestos, ambiente e proveniência
-docs/           documentação metodológica
-pcad/           scripts para execução via Slurm/PCAD
-jobs/           jobs Slurm; só o template (pcad_transfer_formal.slurm) é
-                versionado — instâncias por campanha são geradas e ignoradas
-                (ver .gitignore)
-preflight/      artefatos históricos da verificação inicial Guix/CUDA
-                (2026-09-06), anteriores aos preflights atuais em scripts/
-results/        registro histórico do piloto inicial em poti4; resultados
-                atuais estão em campaigns/ e analysis/
-references/     referências consultadas
-```
+O fatorial tem 160 condições: dez volumes de 1 KiB a 256 MiB; memória `pageable` ou `pinned`; direções H2D e D2H; e K=1, 4, 16 ou 64 chamadas. K divide o mesmo volume B, não multiplica os bytes transferidos.
 
-## Execução local
+No protocolo `completion-sync-v2`, o relógio monotônico do host cobre as K cópias e uma sincronização final da GPU. A sincronização anterior, alocação, inicialização, aquecimento e verificação de integridade ficam fora da janela. Os cinco warm-ups por condição transferem B inteiro em ambas as direções, mesmo quando a condição medida usa K chamadas; não há evidência atual de que isso invalide os dados, mas é uma escolha a congelar ou testar em piloto separado. O tempo é observado pelo host; a banda efetiva é B/T em GB/s decimais e deriva da mesma medida de tempo. Protocolos antigos, com outra fronteira de medição, devem permanecer separados.
 
-Compilação (NVIDIA/CUDA):
-
-```bash
-nvcc -O3 -std=c++17 benchmark/gpu_transfer_benchmark.cu \
-  -o benchmark/gpu_transfer_benchmark
-```
-
-Compilação (AMD/ROCm):
-
-```bash
-hipcc -O3 -std=c++17 benchmark/gpu_transfer_benchmark_hip.cpp \
-  -o benchmark/gpu_transfer_benchmark_hip
-```
-
-### Parâmetros da campanha de validação
-
-Aquecimentos (**5**), seed (**22301**) e os 10 tamanhos (1 KiB a 256 MiB) são fixos para todas as
-máquinas. O número de repetições **não é mais um valor único**: é decidido por máquina/arquitetura a
-partir de um piloto curto e depois verificado contra a precisão real atingida — ver `docs/metricas.md`,
-seção "Número de repetições". Valores decididos até o momento: **N=30** (5 máquinas NVIDIA "consumer" já
-medidas), **N=50** (campanha de validação AMD em `lunaris` e Tesla em `hype5`), **N=60** (campanha de validação Tesla
-em `draco1`). Exemplo de execução local (NVIDIA, N=30;
-para AMD, trocar `--benchmark`/`--benchmark-source` pelos equivalentes `_hip` e `--repetitions` para 50):
-
-```bash
-python3 scripts/coletar_campanha.py \
-  --project-root "$PWD" \
-  --benchmark ./benchmark/gpu_transfer_benchmark \
-  --benchmark-source ./benchmark/gpu_transfer_benchmark.cu \
-  --label local \
-  --repetitions 30 \
-  --warmup 5 \
-  --seed 22301 \
-  --sizes 1024 4096 16384 65536 262144 1048576 4194304 16777216 67108864 268435456
-```
-
-## PCAD
-
-A execução no PCAD é feita por Slurm (`jobs/pcad_transfer_formal.slurm`, gerado por
-`pcad/executar_campanha_pcad.py submit --partition <partição> ...`). O job compila e executa no nó
-alocado, usando `$SCRATCH` para arquivos temporários e copiando os artefatos da campanha para
-`campaigns/` no diretório do projeto ao final — mesmo em caso de falha parcial.
-
-O job detecta automaticamente, sem intervenção manual, se o nó tem `nvcc` (NVIDIA/CUDA) ou `hipcc`
-(AMD/ROCm) no `PATH`, e compila/executa a variante de benchmark correspondente — o mesmo comando de
-submissão serve para qualquer partição do PCAD, independente do fabricante do acelerador.
-
-O usuário não precisa de acesso root para executar o benchmark. Informações de topologia física não
-observáveis pelo sistema operacional do nó (ex.: root port completo do PCIe, atividade de outras VMs)
-devem ser registradas como limitações, nunca inferidas.
+As medições são submetidas pelo Slurm em alocações autorizadas. Não rode o benchmark no frontend do PCAD. O ambiente Guix de análise não fixa kernel, driver nem estado físico da GPU; snapshots de antes/depois não provam que clock, temperatura ou link permaneceram constantes durante a bateria.
 
 ## Reprodutibilidade
 
-Cada campanha deve preservar:
+A coleta preserva plano, fonte efetivamente executada, diferenças do Git, identificação do nó e da GPU, comandos, retornos, logs, dados brutos e hashes. O job Slurm 833139 reexecutou a análise R/RMarkdown de uma campanha Tupi4. Isso mostra reexecução analítica parcial; não repetiu a coleta e não reconstruiu o estudo inteiro num só fluxo. A reprodução física independente e a reconstrução completa das saídas finais continuam pendentes.
 
-- CSV bruto;
-- stderr do benchmark;
-- código-fonte compilado (`.cu` ou `.cpp`, conforme o acelerador);
-- comando completo;
-- commit Git, quando disponível;
-- identidade da GPU;
-- driver e CUDA/ROCm;
-- PCIe exposto;
-- CPU/NUMA visíveis;
-- memória e swap;
-- ambiente Slurm, quando aplicável;
-- manifesto JSON;
-- checksums;
-- arquivo `.tar.gz`.
+Leia [o estado da reprodutibilidade](docs/REPRODUTIBILIDADE-ETAPA2.md) e [o cruzamento com as aulas de Lucas](docs/ADERENCIA-AULAS-LUCAS.md) antes de interpretar os resultados como finais.
 
-## Orquestração (Snakemake)
+## Arquivos principais
 
-O `Snakefile` na raiz orquestra o pipeline (preflight → piloto → dimensionar
-N → campanha de validação → validar → relatório) chamando os scripts acima
-— ver `docs/workflow-snakemake.md` para o escopo exato e
-`reproducibility/guix-manifest.scm` para a dependência. Reconstruir a
-análise a partir do que já foi coletado, sem tocar no cluster:
+- [Índice de continuidade da Etapa 2](docs/INDICE-ETAPA2.md): estado, evidências e arquivos de trabalho.
+- [Manuscrito parcial](manuscript/etapa2-parcial.md): promessas da Etapa 1, método, resultados e limites.
+- [Caderno computacional](analysis/etapa2.Rmd): transforma uma campanha identificada e registra parâmetros, saídas e proveniência.
+- [Apresentação](presentation/etapa2/CMP223-Etapa2-Parcial.pptx): nove slides ativos para cerca de 12 minutos.
+- [Validação científica e plano da Etapa 3](docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md).
+- `manuscript/evidence/` e `docs/scientific-validation-20261025/`: recibos, auditorias e registros de execução.
 
-```bash
-guix shell -m reproducibility/guix-manifest.scm
-snakemake --cores 1
-```
+O projeto não tem um PDF de relatório da Etapa 2. O `Projeto.pdf` exige o diretório de trabalho em `.tgz`, sem pedir um PDF separado para a entrega parcial. A atividade no Moodle ainda não foi submetida.

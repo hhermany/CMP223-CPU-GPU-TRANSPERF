@@ -1,6 +1,6 @@
 # Análise experimental de transferências RAM–GPU: progresso e validação dos métodos
 
-> Base científica revisada em 24/10/2026: 89.600 medidas em 20 jobs de 8 nós físicos; inventário das 11 famílias concluído. Distribuições, dependência, precisão e modelos estão em `docs/REVISAO-CIENTIFICA-2026-10-24.md`. Nenhum nó replicado atende à meta de semi-amplitude de 5% nas 160 condições; a campanha formal não está aprovada. Dez pares do primeiro bloco de calibração foram auditados como evidência exploratória em 25/10/2026, totalizando 48.000 medidas. Permanecem separados da base principal e da campanha formal; a revisão técnica e descritiva está documentada, e o grupo deve explicar os limites na apresentação.
+Esta parcial retoma a proposta da Etapa 1 e mostra o que foi executado, o que mudou depois dos pilotos e o que ainda precisa ser validado. A base principal revisada reúne 20 jobs e 89.600 medidas em oito nós. Nenhum dos seis nós com replicação entre jobs atinge a meta de semi-amplitude relativa de 5% em todas as 160 condições. Os dez jobs coletados em 25/10 pertencem a uma calibração separada: têm um job por nó e não são resultados finais.
 
 
 **CMP223 — Grupo H — Etapa 2 (versão de trabalho).** Prazo confirmado: 08/11/2026, 23:59. Este texto descreve resultados preliminares e distingue validação técnica de conclusão científica. Não representa campanha formal concluída nem material já entregue.
@@ -10,6 +10,17 @@
 O foco principal é H2D; D2H permanece como comparação complementar, conforme a proposta entregue. O estudo investiga como o volume transferido, a modalidade de memória do host, a direção e o fracionamento em chamadas influenciam a latência e a banda efetiva de transferências RAM–GPU em plataformas reais do PCAD. O objeto é um microbenchmark de cópias bloqueantes implementado em CUDA e HIP. Não são executados kernels de aplicação na região estudada. A escolha permite observar o serviço de transferência e suas interações sem acrescentar um algoritmo de aplicação como fator adicional.
 
 A pergunta central é: **como B, M, D e K se associam ao tempo observado pelo host até a conclusão das cópias?** As hipóteses de trabalho são que a modalidade de memória influencia o custo da transferência, que o fracionamento pode afetar esse custo mesmo com volume total constante, e que esses efeitos dependem do volume e da direção. Estas hipóteses ainda requerem confirmação prospectiva; resultados de pilotos são usados para revisar métodos e identificar interações a investigar.
+
+### Continuidade da proposta da Etapa 1
+
+| Promessa | Estado nesta parcial |
+|---|---|
+| Medir transferências RAM–GPU em microbenchmark CUDA/HIP, com H2D como foco e D2H complementar | Executada nos pilotos revisados; o escopo continua limitado a cópias, sem kernel de aplicação. |
+| Variar volume B, memória host M, direção D e número de chamadas K | Executada no fatorial de 160 condições. K divide o mesmo total B. |
+| Reportar tempo e banda efetiva, com ordem aleatória, seed e aquecimento | Implementado e registrado. Banda deriva do mesmo tempo medido e não é uma segunda evidência independente. |
+| Dimensionar as repetições para IC95% com semi-amplitude relativa de 5% | Ainda não atingido. J=3 foi insuficiente em parte das condições; J=1 não estima variabilidade entre jobs. |
+| Controlar o ambiente e preservar proveniência | Implementado parcialmente: Slurm, exclusividade solicitada, snapshots e hashes ajudam a auditar; temperatura, frequência e link não são monitorados continuamente. |
+| Reexecutar a análise e ligar dados a figuras e interpretação | Demonstrado para uma campanha Tupi4; a reconstrução de ponta a ponta e a repetição física independente continuam pendentes. |
 
 ## 2. Ambiente de teste e limites da comparação
 
@@ -54,9 +65,9 @@ Um piloto selecionado por nó para descrição do ambiente; esta tabela não det
 | D: direção | host→GPU (H2D); GPU→host (D2H) |
 | K: chamadas | 1; 4; 16; 64 |
 
-O fatorial completo contém 160 condições por repetição. K divide o mesmo total B em K chamadas de B/K bytes; não representa transferir K×B. As quatro dimensões são randomizadas conjuntamente a cada repetição; seed, repetição e ordem efetiva ficam no CSV. Existem cinco aquecimentos por condição, com cópias nas duas direções, conforme as fontes preservadas.
+O fatorial completo contém 160 condições por repetição. K divide o mesmo total B em K chamadas de B/K bytes; não representa transferir K×B. As quatro dimensões são randomizadas conjuntamente a cada repetição; seed, repetição e ordem efetiva ficam no CSV. Antes de cada condição, o programa faz cinco aquecimentos com o volume total B nas duas direções. Esses aquecimentos não entram no CSV e não repetem a divisão K da janela medida; esse detalhe precisa ser mantido explícito ao comparar versões do protocolo.
 
-No protocolo `completion-sync-v2`, uma sincronização anterior ocorre fora da janela. O relógio `std::chrono::steady_clock` cobre as K cópias e a espera final pela conclusão da GPU. Alocação, inicialização, aquecimento e validação ficam fora dessa janela. A latência inclui chamadas, possíveis etapas de staging e a espera final; não corresponde exclusivamente ao tempo de transmissão elétrica no link. Falhas de sincronização ou integridade impedem aceitar o resultado como válido.
+No protocolo `completion-sync-v2`, uma sincronização anterior ocorre fora da janela. O relógio `std::chrono::steady_clock` cobre as K cópias e a espera final pela conclusão da GPU. Alocação, inicialização, aquecimento e validação ficam fora dessa janela. A proposta inicial descrevia a parada do relógio no retorno da última chamada; o protocolo implementado espera a conclusão explícita da GPU. A auditoria das fontes e dos registros dos seis jobs mais antigos da base principal confirma que eles também cronometraram K cópias mais a sincronização final, com a pré-sincronização fora da janela. Portanto, esses seis podem permanecer na mesma base quanto à janela medida. Experimentos históricos anteriores ao protocolo de sincronização explícita devem continuar separados. Para os seis jobs, porém, não há snapshots pareados nem metadados do binário: a equivalência da janela está demonstrada pela fonte arquivada, mas não se afirma identidade completa do executável com as versões recentes. A latência inclui chamadas, possíveis etapas de staging e a espera final; não corresponde exclusivamente ao tempo de transmissão elétrica no link. Falhas de sincronização ou integridade impedem aceitar o resultado como válido.
 
 Para tempo T em milissegundos, a banda efetiva observada pelo host é:
 
@@ -76,7 +87,7 @@ A análise examina histogramas com mais de uma definição de classes, ECDF, seq
 
 ## 4. Resultados preliminares e interpretação
 
-O conjunto principal revisado tem 20 jobs e 89.600 medições em oito nós físicos. Para comparar memória host em uma condição legível, os gráficos usam B=256 MiB e K=1 nos seis nós com J=3/N=30. Nessa condição selecionada, a média com peso igual entre jobs de ΣB/ΣT é maior para pinned que pageable em ambas as direções nos seis nós observados. Isso descreve somente essa condição e essa amostra; não implica ganho universal, efeito causal de fabricante ou independência entre as duas métricas. Os gráficos não exibem intervalos de confiança.
+O conjunto principal revisado tem 20 jobs e 89.600 medições em oito nós físicos. Para comparar memória host numa condição fácil de ler, o primeiro gráfico fixa B=256 MiB e K=1 nos seis nós com J=3/N=30. Nessa condição, a média com peso igual entre jobs de ΣB/ΣT é maior para pinned que para pageable, nas duas direções e nos seis nós. O gráfico mostra esse contraste; como não apresenta intervalos de confiança e cobre apenas uma das 160 condições, não demonstra ganho geral nem efeito causal de uma peça de hardware.
 
 ### Resultado suplementar: calibração prospectiva do primeiro bloco
 
@@ -169,13 +180,11 @@ O auxílio incidiu parcialmente nas seções 1–7 deste manuscrito, nas tabelas
 - Data Science in a Box: exploração de dados e comunicação visual; materiais efetivamente acessados registrados no contexto. Não se afirma conclusão da atividade de presença.
 - Evidências primárias deste estudo: fontes do microbenchmark, manifestos, CSVs, logs, pacotes e revisões identificados no índice do pacote. Referências conferidas em `references/referencias-verificadas.bib`, com hashes e capas em `references/fontes-verificadas.json`. Créditos de duas apresentações divergem entre capa e metadados; a divergência está explicitada e não foi resolvida por suposição. Dados editoriais pendentes devem ser completados antes da versão final.
 
-## 7. Revisão científica e estado da calibração
+## 7. O que a evidência permite concluir e o que falta
 
-### Base revisada e precisão
+### Precisão da base principal
 
-A revisão de 24/10/2026 cobre 20 jobs completos e 89.600 medições em oito nós físicos. O inventário complementar identifica 11 de 11 famílias de nós; cobertura técnica não equivale a replicação. Os resultados abaixo descrevem a base revisada, não a campanha formal. A definição, os diagnósticos, as tabelas e os hashes estão em `docs/REVISAO-CIENTIFICA-2026-10-24.md`.
-
-Para cada condição, a precisão foi calculada sobre médias de latência por job, com pesos iguais entre jobs, por intervalo t de 95%. A coluna informa quantas das 160 condições têm semi-amplitude relativa de até 5%; não é uma taxa de acerto global nem um teste de hipótese.
+Para cada condição, calculamos a média de latência de cada job e construímos um intervalo t de 95% entre jobs, com pesos iguais. A tabela mostra quantas condições, entre as 160, têm semi-amplitude relativa de até 5%. Ela não é uma taxa de acerto nem um teste de hipótese.
 
 | Nó | Condições dentro da meta de 5% | Condições avaliadas |
 |---|---:|---:|
@@ -188,44 +197,25 @@ Para cada condição, a precisão foi calculada sobre médias de latência por j
 | Beagle | Não estimável | 160; J=1, N=10 |
 | Blaise | Não estimável | 160; J=1, N=10 |
 
-Nenhum nó replicado atende à meta em todas as 160 condições. Beagle e Blaise têm apenas um job cada e não permitem estimar variabilidade entre jobs. Portanto, a base sustenta descrição e revisão de método, mas ainda não precisão uniforme para a meta definida.
+Nenhum dos seis nós com J=3 atinge a meta nas 160 condições. Beagle e Blaise têm J=1 e não permitem estimar variação entre jobs. A meta documentada é individual por condição; ela não garante cobertura simultânea de 95% para as 160 condições. A Etapa 3 precisa manter esse alcance explícito ou decidir outra regra antes de coletar.
 
-Os nove jobs novos de calibração, com N=30 e J=1 por nó, permanecem separados da base revisada; a revisão técnica e descritiva por IA está feita, e a confirmação humana e decisão de incorporação seguem pendentes. Eles não alteram a tabela de precisão acima.
+### O que os testes de 25/10 representam
 
-### Verificações e limites de interpretação
+Os dez jobs concluídos da calibração v2 cobrem dez nós, com N=30 por condição e J=1 por nó: 48.000 tempos e 800 contrastes descritivos de memória. Cinco aquecimentos por condição foram descartados. O plano previa onze nós; Draco3 não foi executado por bloqueio de acesso à partição. Portanto, o primeiro bloco está incompleto e a calibração planejada de dez jobs por nó não foi concluída.
 
-A reprodução independente em Python/NumPy conferiu 3.200 médias e 8.640 previsões holdout; a maior diferença na escala log foi 7,46×10⁻¹⁴. O job Guix 832988 reproduziu 17 tabelas e 1.656 hashes, com diferença absoluta máxima de 1,04×10⁻¹³. Isso valida a reconstrução numérica dos artefatos examinados, não as premissas de amostragem nem uma campanha formal.
+No volume B=256 MiB e K=1, a banda ΣB/ΣT com memória pinned foi maior nos dez jobs, em H2D e D2H. Ao considerar os volumes, a mediana da razão pinned/pageable em H2D fica abaixo de 1 até 64 KiB e acima de 1 desde 256 KiB; em D2H fica acima de 1 nos dez volumes. Essa é uma pista de que o contraste varia com volume e direção. Os 40 contrastes de cada ponto compartilham os mesmos jobs; J=1 não permite estimar incerteza entre jobs nem sustenta uma conclusão geral ou causal.
 
-A análise exploratória examina distribuição, dependência e previsões entre jobs completos. Picos e diferenças observadas não identificam causas; os fatores de plataforma variam em conjunto, e snapshots não comprovam estabilidade durante cada cópia. Não são usados p-valores como critério de parada, não há exclusão de extremos e não se afirma efeito causal.
+A validação de integridade também tem níveis diferentes: D2H registra `PASS` por linha; H2D registra `NOT_DIRECTLY_CHECKED` no CSV porque a linha é escrita antes da checagem, mas os dez processos passaram no pós-check no nível do job. Esse resultado não deve ser reescrito como se o CSV tivesse uma validação linha a linha. Os snapshots e hashes das árvores de trabalho identificam os fontes usados, inclusive nos jobs com Git sujo.
 
-### Calibração prospectiva
+### Decisões antes da campanha final
 
-O plano em avaliação prevê dez blocos completos por nó, com N=30 por condição e ordem de plataforma aleatorizada dentro de cada bloco. A regra de parada não usa significância. A calibração permanece distinta da campanha formal e depende de decisão metodológica documentada.
+| Decisão | Estado e próximo passo |
+|---|---|
+| Unidade e precisão | A meta atual é a média de latência por condição, com peso igual entre jobs e intervalo individual de 95% com semi-amplitude de 5%. Confirmar se esse critério responde à pergunta final e como será relatado para 160 condições. |
+| N e J por nó | J=3 ainda deixa muitas condições fora da meta; J=1 não estima variação entre jobs. Os dez jobs de 25/10 são calibração, não um dimensionamento final. Calcular e registrar o tamanho antes da coleta formal. |
+| Protocolo | Manter `completion-sync-v2` ou avaliar uma mudança em piloto separado. Os cinco aquecimentos usam B inteiro nas duas direções, não K chamadas; qualquer alteração deve ser testada e receber uma nova identificação de protocolo. |
+| Validade e controles | Definir previamente falhas que invalidam uma observação e os limites de controle/telemetria disponíveis. Snapshots pré/pós não demonstram temperatura, clock ou link estáveis durante cada transferência. |
+| Reexecução | Reproduzir, a partir de dados identificados, todas as tabelas, gráficos e interpretações do conjunto final em ambiente limpo. O job 833139 mostrou essa etapa apenas para uma campanha Tupi4. |
+| Cobertura | Resolver o acesso ao Draco3 ou delimitar a população final sem fingir que esse nó foi medido. Comparações entre máquinas continuam sendo entre configurações completas. |
 
-Na consulta somente leitura ao Slurm em 24/10/2026 às 19:29 UTC, `sacct` confirmou como `COMPLETED`, código `0:0`, os pares de coleta/análise Cidia 833002/833003, Sirius 833004/833005 e Lunaris 833013/833014. O controlador 833011 estava `RUNNING` em draco4, com 2:53:10 de execução. As coletas 833006 (Beagle), 833016 (Blaise) e 833023 (Poti2) continuavam `PENDING (Resources)`; análises 833007, 833017 e 833024 e revisão 833015 estavam `PENDING (Dependency)`. Esses seis jobs concluídos ainda não integram a base revisada: precisam passar por verificação científica antes de serem incorporados. A fotografia da fila e os comandos estão em `docs/scientific-validation-20261024/calibration-state-20261024T192940Z.json`; o estado é temporal.
-
-Na consulta somente leitura em 25/10/2026 às 00:38 UTC, o índice v2 marcava sete pares completos no primeiro bloco: Cidia, Sirius, Beagle, Lunaris, Blaise, Saude e Hype5. Beagle 833006/833007 e Blaise 833016/833017 passaram na validação automática de 4.800 linhas, 160 condições e N=30, e os checksums dos pacotes conferem. O estado dos dois permanece `ANALYSIS_COMPLETE_REVIEW_PENDING`; não foram incorporados aos 20 jobs revisados. Poti2, Draco3 e Grace2 permaneciam pendentes, o controlador 833011 seguia `RUNNING` e Tupi4 ainda não constava no índice operacional. Detalhes e estados individuais estão em `docs/scientific-validation-20261025/calibration-state-20261025T003845Z.json`.
-
-Na consulta somente leitura em 25/10/2026 às 01:21 UTC, `sacct` confirmou sete pares tecnicamente concluídos com códigos `0:0`: Cidia 833002/833003, Sirius 833004/833005, Beagle 833006/833007, Lunaris 833013/833014, Blaise 833016/833017, Saude 833018/833019 e Hype5 833048/833049. Todos permanecem fora da base de 20 jobs e aguardam revisão científica. O controlador 833011 estava `RUNNING` em draco4; a revisão 833015 dependia dele. Poti2 833023/833024, Draco3 833051/833052 e Grace2 833061/833062 permaneciam pendentes por recursos ou dependências; Tupi4 não apareceu na fila/índice operacional consultados. Esta atualização é fotografia da fila, não evidência de integridade nem aprovação de coleta. Comandos, estado e limites: `docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json` e `docs/CADERNO-CIENTIFICO-2026-10-24.md`.
-
-Na leitura somente de estado em 25/10/2026 às 03:26:20 UTC, o controlador 833011 ainda estava `RUNNING`; as análises 833015/833024/833052/833062 aguardavam dependências; as coletas Poti2 833023 e Grace2 833061 aguardavam recursos. A coleta Draco3 833051 aparecia como `PENDING` em `sacct`, mas não em `squeue -u`; Tupi4 continuava sem entrada operacional. A discrepância de Slurm não é tratada como resolvida e não permite uma previsão confiável. Os sete pares completos continuam `0:0`, fora da base principal e sob revisão científica. Snapshot e comandos: `docs/scientific-validation-20261025/calibration-state-20261025T032620Z.json`.
-
-Nova consulta somente leitura em 25/10/2026 às 04:00:09 UTC confirmou os mesmos sete pares completos e o controlador 833011 `RUNNING` após 11h23. Poti2 833023 e Grace2 833061 aguardavam recursos; as análises 833015/833024/833052/833062, dependências. A consulta dirigida de Draco3 833051 confirmou `PENDING` e explicitou a restrição: uid 2293 não pertence aos grupos autorizados para a partição `draco`. Tupi4 segue sem entrada operacional. Não há ETA confiável; nenhum job foi alterado nem novo benchmark lançado. Evidência: `docs/scientific-validation-20261025/calibration-state-20261025T040009Z.json`.
-
-Na atualização de 25/10/2026 às 14:13 UTC, Grace2 (coleta/análise 833061/833062) concluiu com código 0:0 e foi incorporada à auditoria reproduzível do primeiro bloco. O total passa a oito de onze nós planejados (38.400 medições; 640 contrastes pareados exploratórios), mantendo J=1 por nó e status fora da base principal. Poti2 833023, Draco3 833051 e Tupi4 833110 continuavam sem completar o par: Poti2/Tupi4 aguardavam recursos; Draco3 tinha restrição explícita de associação à partição `draco`; análises aguardavam dependências. O controlador 833011 permanecia RUNNING (21h53m) e a revisão 833015 aguardava dependência. Não há ETA confiável; nenhuma submissão, alteração ou cancelamento de job foi feito nesta atualização. Fonte da auditoria: `manuscript/evidence/calibration-20261024/analysis/calibration-block1-audit.json`; fila: `docs/scientific-validation-20261025/calibration-state-20261025T141300Z.json`.
-
-Na consulta somente leitura às 14:57:32 UTC, os oito pares completos permaneciam com retorno 0:0 e fora da base principal. O controlador 833011 estava `RUNNING` em draco4 havia 22:21:07, com limite de um dia. Poti2 833023 e Tupi4 833110 aguardavam recursos; análises 833024 e 833111 e revisão 833015 aguardavam dependências. Draco3 833051 continuava `PENDING` por restrição de associação à partição `draco`, confirmada por `scontrol`. Não há ETA confiável, nenhum job foi alterado e nenhuma medição foi incorporada à base revisada. Esta fotografia substitui a de 14:13 como estado operacional mais recente; o snapshot anterior foi preservado como histórico. Evidência: `docs/scientific-validation-20261025/calibration-state-20261025T145732Z.json`.
-
-Na atualização somente leitura de 25/10/2026 às 16:46 UTC, Poti2 833023/833024 concluiu a coleta e análise com `0:0/0:0`; o pacote local passou na auditoria de integridade e proveniência (4.800 linhas, 160 condições × N=30). O primeiro bloco agora tem nove de onze pares (43.200 medições e 720 contrastes descritivos), sempre J=1 por nó e fora da base revisada. Em B=256 MiB/K=1, pinned apresentou ΣB/ΣT maior que pageable em H2D e D2H nos nove nós; no conjunto de B, D e K, as medianas H2D são menores que 1 até 64 KiB e maiores a partir de 256 KiB, enquanto D2H fica acima de 1 em cada faixa de B. São padrões descritivos de jobs únicos, sem inferência entre jobs ou efeito causal. Os pós-checks H2D passaram por job em 9/9 comandos (`benchmark_status=PASS`, sem `verification=FAIL`; a fonte aborta se `memcmp` falha), embora a coluna por linha do CSV continue `NOT_DIRECTLY_CHECKED`, por ter sido gravada antes da checagem. O D2H mantém `PASS` por linha.
-
-O controlador 833011 expirou após 24 h e 11 s; a revisão 833015 falhou com `AssertionError` porque exige todos os registros do índice em `COMPLETE`, incluindo Draco3 e Tupi4 ainda pendentes. Draco3 833051 está bloqueado por associação de grupo na partição `draco`; Tupi4 833110 aguarda recursos. O commit Poti2 `e5454849d49a424953a6e0ee870c046eb57b4d56` tinha árvore suja e 141 caminhos não rastreados; por isso o commit sozinho não é proveniência suficiente. O arquivo integral e os hashes da execução foram preservados em `campaigns/pcad-poti2-job833023_20261025T155942Z/` e `manuscript/evidence/calibration-20261025/`. Esse registro não fecha o bloco planejado nem altera a base principal de 20 jobs/89.600 medições. Estado detalhado: `docs/scientific-validation-20261025/calibration-state-20261025T164600Z.json`; análise: `scripts/auditar_calibracao_poti2_833023.py`.
-
-### Pendências para a entrega
-
-1. Resolver o bloqueio de partição do Draco3 e a espera de recursos do Tupi4; depois auditar cada par e a coorte, sem duplicar jobs. A revisão em lote 833015 precisa de correção segura para aceitar registros pendentes ou ser substituída por auditoria por par; não reexecutar a revisão com a asserção atual.
-2. Fixar por escrito o estimando, unidade de replicação e cálculo de J/N antes de aprovar campanha formal; a meta 5%/IC95% continua não atendida.
-3. Renderizar o RMarkdown no ambiente fixado e revisar as saídas geradas.
-4. Revisar como autor a interpretação/notas dos 14 slides já reconstruídos e inspecionados visualmente; ensaiar.
-5. Gerar a preparação atualizada com dados Poti2, testar a cópia extraída e conferir manifesto/sha256. A atividade Etapa 2 no Moodle ainda registra “Nada foi enviado”; não houve submissão nesta revisão.
-
-A Etapa 2 segue como relatório parcial revisável. A campanha formal não está aprovada, a apresentação atualizada ainda precisa de conferência humana final, e interpretação/revisão pelo autor permanecem pendentes.
+A Etapa 2 documenta o avanço da proposta e os ajustes motivados pelos experimentos. Ela ainda não é o resultado final: a campanha formal não foi aprovada, a meta de precisão não foi atingida e os testes de 25/10 permanecem suplementares. O estado operacional detalhado e as evidências por job estão em `docs/scientific-validation-20261025/` e `manuscript/evidence/calibration-20261025/`.
