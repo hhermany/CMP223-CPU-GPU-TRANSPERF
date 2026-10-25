@@ -17,6 +17,8 @@ Para continuar em outro chat ou com outro agente: ler primeiro `docs/RETOMADA-PA
 - `presentation/etapa2/dados-graficos.json`: valores descritivos dos gráficos e hash da fonte; regenerar por `scripts/preparar_dados_slides.py`.
 - `scripts/auditar_calibracao_bloco1.py` e `manuscript/evidence/calibration-20261024/`: auditoria reproduzível de sete pares, arquivos brutos, hashes remotos, 33.600 medições e tabela derivada. Status técnico aprovado para revisão, análise científica pendente; esses dados não compõem a base principal.
 
+Rechecagem em 25/10/2026 às 09:01:28 UTC confirmou que os pós-checks H2D passaram nos sete jobs (código 0, marcador terminal `benchmark_status=PASS`, nenhum `verification=FAIL`, fonte arquivada com hash fixado). O campo CSV por linha continua `NOT_DIRECTLY_CHECKED`, pois é emitido antes do `memcmp`; ver `calibration-block1-audit.json`. Na mesma consulta somente leitura, o controlador 833011 seguia `RUNNING` após 16h25; Poti2/Grace2 esperavam recursos e Draco3 833051 seguia impedido por associação de grupo na partição. Não houve submissões, alterações de jobs ou novas medições.
+
 Não executar benchmark no frontend. Usar alocação Slurm e planos apropriados ao nó. Preservar os snapshots dos jobs em andamento; ajustes na árvore de trabalho valem para novas execuções, sem reescrever baterias arquivadas. Não usar projeções intrajob antigas como aprovação de N/J para a média de latência entre jobs. O ambiente Guix de análise não fixa kernel, driver ou hardware.
 
 O repositório contém fontes e evidências selecionadas. Os arquivos integrais de baterias, runtime externo e índices operacionais continuam identificados separadamente; não presumir que todo arquivo não rastreado deva entrar no Git.

@@ -61,6 +61,32 @@ def verify_checksums(archive: tarfile.TarFile, root: str, checksum_path: str) ->
     return len(lines)
 
 
+def verify_h2d_postcheck(manifest: dict, stderr_bytes: bytes, node: str) -> dict:
+    """Use the recorded completion of the benchmark's post-H2D memcmp guard."""
+    commands = [command for command in manifest.get("commands", [])
+                if command.get("stdout_file") == "transfer.csv"]
+    if len(commands) != 1:
+        raise ValueError(f"Esperado um único comando de medição em {node}")
+    command = commands[0]
+    if command.get("returncode") != 0:
+        raise ValueError(f"Comando de medição não terminou com código zero em {node}")
+    stderr_file = command.get("stderr_file")
+    if not isinstance(stderr_file, str) or not stderr_file:
+        raise ValueError(f"Log stderr do benchmark ausente no manifesto de {node}")
+    log_lines = stderr_bytes.decode("utf-8", errors="replace").splitlines()
+    pass_markers = [line for line in log_lines if line.strip() == "benchmark_status=PASS"]
+    fail_markers = [line for line in log_lines if line.strip().startswith("verification=FAIL")]
+    if len(pass_markers) != 1 or fail_markers:
+        raise ValueError(f"Log não confirma conclusão íntegra do benchmark em {node}")
+    return {
+        "status": "PASS_JOB_LEVEL_POSTCHECK",
+        "benchmark_returncode": 0,
+        "benchmark_status_markers": len(pass_markers),
+        "verification_fail_markers": len(fail_markers),
+        "stderr_file": stderr_file,
+    }
+
+
 def quantile(values: list[float], probability: float) -> float:
     return statistics.quantiles(values, n=100, method="inclusive")[round(probability * 100) - 1]
 
@@ -170,6 +196,35 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
                 if manifest["git"]["commit"] != git["head"].strip():
                     raise ValueError(f"HEAD registrado não corresponde ao manifesto em {node}")
 
+                benchmark_sources = {
+                    "gpu_transfer_benchmark": "benchmark/gpu_transfer_benchmark.cu",
+                    "gpu_transfer_benchmark_hip": "benchmark/gpu_transfer_benchmark_hip.cpp",
+                }
+                source_path = benchmark_sources.get(manifest.get("benchmark"))
+                if source_path is None:
+                    raise ValueError(f"Implementação CUDA/HIP desconhecida em {node}")
+                source_name = Path(source_path).name
+                if Path(manifest.get("benchmark_source", "")).name != source_name:
+                    raise ValueError(f"Fonte declarada não corresponde ao benchmark em {node}")
+                source_sha = pinned_sources[source_path]
+                archived_source = outer.extractfile(safe_member(outer, root, "source/" + source_path)).read()
+                campaign_source_name = "benchmark_source.cpp" if source_name.endswith(".cpp") else "benchmark_source.cu"
+                campaign_source = inner_bytes(campaign_source_name)
+                source_metadata = manifest.get("files", {}).get(campaign_source_name, {})
+                if (sha256(archived_source) != source_sha or sha256(campaign_source) != source_sha
+                        or source_metadata.get("sha256") != source_sha):
+                    raise ValueError(f"Snapshot da fonte executada não corresponde ao hash fixado em {node}")
+
+                measurement_commands = [command for command in manifest.get("commands", [])
+                                        if command.get("stdout_file") == "transfer.csv"]
+                if len(measurement_commands) != 1:
+                    raise ValueError(f"Esperado um único comando de medição em {node}")
+                h2d_postcheck = verify_h2d_postcheck(
+                    manifest,
+                    inner_bytes(measurement_commands[0]["stderr_file"]),
+                    node,
+                )
+
                 rows = list(csv.DictReader(io.StringIO(inner_bytes("transfer.csv").decode("utf-8"))))
                 expected_conditions = {
                     (size, memory, direction, k)
@@ -197,6 +252,10 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
 
                 if len(rows) != 4800 or set(by_condition) != expected_conditions:
                     raise ValueError(f"Cobertura esperada 4800×160 não confere em {node}")
+                direction_counts = {direction: sum(row["direction"] == direction for row in rows)
+                                    for direction in DIRECTIONS}
+                if direction_counts != {"H2D": 2400, "D2H": 2400}:
+                    raise ValueError(f"Contagem por direção não confere em {node}: {direction_counts}")
                 if set(by_repetition) != set(range(1, 31)) or any(len(items) != 160 for items in by_repetition.values()):
                     raise ValueError(f"Repetições incompletas em {node}")
                 if any(len(items) != 30 for items in by_condition.values()):
@@ -263,7 +322,14 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
                 "conditions": len(expected_conditions),
                 "repetitions_per_condition": 30,
                 "warmups_per_condition_excluded_from_csv": 5,
-                "h2d_integrity_status": "NOT_DIRECTLY_CHECKED",
+                "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
+                "h2d_postcheck_status": h2d_postcheck["status"],
+                "h2d_postcheck_rows_covered": direction_counts["H2D"],
+                "benchmark_returncode": h2d_postcheck["benchmark_returncode"],
+                "benchmark_status_markers": h2d_postcheck["benchmark_status_markers"],
+                "verification_fail_markers": h2d_postcheck["verification_fail_markers"],
+                "benchmark_source": source_path,
+                "benchmark_source_sha256": source_sha,
                 "d2h_integrity_status": "PASS",
                 "analysis_status": status["status"],
                 "scientific_review": "PENDING",
@@ -292,7 +358,9 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
             "pinned_d2h_gbs": pin_d2h,
             "pinned_higher_h2d": pin_h2d > page_h2d,
             "pinned_higher_d2h": pin_d2h > page_d2h,
-            "h2d_integrity_status": "NOT_DIRECTLY_CHECKED",
+            "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
+            "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
+            "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
             "d2h_integrity_status": "PASS",
             "j_jobs": 1,
             "n_repetitions": 30,
@@ -301,7 +369,7 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
         json.dump({
             "condition": {"bytes": 268435456, "bytes_label": "256 MiB", "k": 1, "repetitions": 30},
             "summary_measure": "sum(bytes) / (sum(elapsed_ms) * 1e6), decimal GB/s",
-            "interpretation_limit": "one job per node; within-job repetitions do not estimate between-job uncertainty; H2D data integrity was not directly checked",
+            "interpretation_limit": "one job per node; within-job repetitions do not estimate between-job uncertainty; the H2D CSV row label remains NOT_DIRECTLY_CHECKED, while complete job logs establish successful post-transfer checks",
             "rows": presentation_rows,
         }, stream, ensure_ascii=False, indent=2)
         stream.write("\n")
@@ -320,9 +388,13 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
         "included_in_primary_reviewed_base": False,
         "source_hash_mismatches": 0,
         "outer_archive_hashes": archive_hashes,
-        "h2d_integrity_status": "NOT_DIRECTLY_CHECKED",
+        "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
+        "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
+        "h2d_postcheck_verified_jobs": sum(
+            row["h2d_postcheck_status"] == "PASS_JOB_LEVEL_POSTCHECK" for row in provenance_rows
+        ),
         "d2h_integrity_status": "PASS",
-        "interpretation": "Recorded pilot/calibration measurements, not warm-up-only. Technical package checks pass. The data remain outside the reviewed 20-job base and cannot estimate between-job precision because J=1 per node.",
+        "interpretation": "Recorded pilot/calibration measurements, not warm-up-only. Seven complete benchmark jobs pass their post-H2D byte checks at job level; the CSV's H2D row field remains NOT_DIRECTLY_CHECKED because it is written before the post-check. The data remain outside the reviewed 20-job base and cannot estimate between-job precision because J=1 per node.",
         "all_checks_passed": all_checks_passed,
     }
     (output_dir / "calibration-block1-audit.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

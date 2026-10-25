@@ -6,7 +6,7 @@
     "repetitions": 30
   },
   "summary_measure": "sum(bytes) / (sum(elapsed_ms) * 1e6), decimal GB/s",
-  "interpretation_limit": "one job per node; within-job repetitions do not estimate between-job uncertainty; H2D data integrity was not directly checked",
+  "interpretation_limit": "one job per node; within-job repetitions do not estimate between-job uncertainty; the H2D CSV row label remains NOT_DIRECTLY_CHECKED, while complete job logs establish successful post-transfer checks",
   "rows": [
     {
       "node": "beagle",
@@ -16,7 +16,9 @@
       "pinned_d2h_gbs": 3.4088636023581014,
       "pinned_higher_h2d": true,
       "pinned_higher_d2h": true,
-      "h2d_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
+      "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
       "n_repetitions": 30
@@ -29,7 +31,9 @@
       "pinned_d2h_gbs": 11.15476102635772,
       "pinned_higher_h2d": true,
       "pinned_higher_d2h": true,
-      "h2d_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
+      "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
       "n_repetitions": 30
@@ -42,7 +46,9 @@
       "pinned_d2h_gbs": 7.92805847777901,
       "pinned_higher_h2d": true,
       "pinned_higher_d2h": true,
-      "h2d_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
+      "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
       "n_repetitions": 30
@@ -55,7 +61,9 @@
       "pinned_d2h_gbs": 10.737178700701307,
       "pinned_higher_h2d": true,
       "pinned_higher_d2h": true,
-      "h2d_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
+      "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
       "n_repetitions": 30
@@ -68,7 +76,9 @@
       "pinned_d2h_gbs": 27.56099052150362,
       "pinned_higher_h2d": true,
       "pinned_higher_d2h": true,
-      "h2d_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
+      "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
       "n_repetitions": 30
@@ -81,7 +91,9 @@
       "pinned_d2h_gbs": 13.164500222773851,
       "pinned_higher_h2d": true,
       "pinned_higher_d2h": true,
-      "h2d_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
+      "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
       "n_repetitions": 30
@@ -94,7 +106,9 @@
       "pinned_d2h_gbs": 25.23598034079717,
       "pinned_higher_h2d": true,
       "pinned_higher_d2h": true,
-      "h2d_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
+      "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
       "n_repetitions": 30

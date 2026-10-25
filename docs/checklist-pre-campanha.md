@@ -10,7 +10,7 @@ Antes de submeter qualquer campanha (piloto ou formal), verificar:
       Tabela de $N$ por plataforma) e registrado no manifesto.
 - [ ] Warm-up definido (5) e registrado.
 - [ ] Seed de randomização definida e registrada.
-- [ ] Regra de integridade explícita (OK + PASS/NOT_DIRECTLY_CHECKED com verificação posterior — ver nota em `docs/metricas.md` sobre como o H2D é de fato verificado).
+- [ ] Regra de integridade explícita: `PASS` por linha D2H; H2D conserva `NOT_DIRECTLY_CHECKED` por linha e requer verificação posterior documentada no log/retorno do job — ver `docs/metricas.md`.
 
 ## Ambiente e controles
 

@@ -28,8 +28,10 @@
     "20261024T164259Z-86c57c16.tar.gz": "1ed0a885e4132e3f0bbe80821c39e34710d6a99081183282e06b36945974f55b",
     "20261024T194454Z-b0e12ebb.tar.gz": "5d392b8c8d9b1959b93db690937228a9d0df8f9c5925f2d94bbc1a667b607051"
   },
-  "h2d_integrity_status": "NOT_DIRECTLY_CHECKED",
+  "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
+  "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
+  "h2d_postcheck_verified_jobs": 7,
   "d2h_integrity_status": "PASS",
-  "interpretation": "Recorded pilot/calibration measurements, not warm-up-only. Technical package checks pass. The data remain outside the reviewed 20-job base and cannot estimate between-job precision because J=1 per node.",
+  "interpretation": "Recorded pilot/calibration measurements, not warm-up-only. Seven complete benchmark jobs pass their post-H2D byte checks at job level; the CSV's H2D row field remains NOT_DIRECTLY_CHECKED because it is written before the post-check. The data remain outside the reviewed 20-job base and cannot estimate between-job precision because J=1 per node.",
   "all_checks_passed": true
 }

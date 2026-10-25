@@ -1,0 +1,130 @@
+{
+  "observed_utc": "2026-10-25T09:01:28Z",
+  "host": "gppd-hpc.inf.ufrgs.br",
+  "remote_repository": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF",
+  "query_method": "Read-only commands in the existing authenticated SecureCRT SSH session",
+  "securecrt_session_log": "/Users/hhermany/Documents/SecureCRT Logs/PCAD/session.log",
+  "commands": [
+    "date -u",
+    "squeue -u hhermany -o '%.18i|%.12T|%.34j|%.24R|%M|%N'",
+    "scontrol show job 833011",
+    "scontrol show job 833051",
+    "scontrol show job 833023"
+  ],
+  "complete_pairs": [
+    {
+      "node": "cidia",
+      "collection_job": "833002",
+      "analysis_job": "833003",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "sirius",
+      "collection_job": "833004",
+      "analysis_job": "833005",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "beagle",
+      "collection_job": "833006",
+      "analysis_job": "833007",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "lunaris",
+      "collection_job": "833013",
+      "analysis_job": "833014",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "blaise",
+      "collection_job": "833016",
+      "analysis_job": "833017",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "saude",
+      "collection_job": "833018",
+      "analysis_job": "833019",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "hype5",
+      "collection_job": "833048",
+      "analysis_job": "833049",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    }
+  ],
+  "active_queue": [
+    {
+      "job_id": "833061",
+      "state": "PENDING",
+      "reason": "Resources"
+    },
+    {
+      "job_id": "833023",
+      "state": "PENDING",
+      "reason": "Resources"
+    },
+    {
+      "job_id": "833015",
+      "state": "PENDING",
+      "node": "draco2",
+      "reason": "Dependency"
+    },
+    {
+      "job_id": "833024",
+      "state": "PENDING",
+      "reason": "Dependency"
+    },
+    {
+      "job_id": "833052",
+      "state": "PENDING",
+      "reason": "Dependency"
+    },
+    {
+      "job_id": "833062",
+      "state": "PENDING",
+      "reason": "Dependency"
+    },
+    {
+      "job_id": "833011",
+      "state": "RUNNING",
+      "node": "draco4",
+      "elapsed": "16:25:02",
+      "time_limit": "1-00:00:00"
+    }
+  ],
+  "draco3_collection_job": {
+    "job_id": "833051",
+    "sacct_state": "PENDING",
+    "sacct_exit_code": "0:0",
+    "squeue_user_listing": "not present in squeue -u output; present in scontrol show job at query time",
+    "reason": "uid 2293 not in group permitted to use partition draco; groups allowed draco,all,parque,ww-data",
+    "previously_observed_partition_permission_issue": "same explicit association restriction observed in current scontrol output",
+    "interpretation": "Job remains PENDING with an explicit partition group restriction; the prior queue estimate did not override this restriction. No reliable start estimate follows from this snapshot."
+  },
+  "scientific_status_of_complete_pairs": "ANALYSIS_COMPLETE_REVIEW_PENDING; outside the reviewed 20-job dataset",
+  "controller": {
+    "job_id": "833011",
+    "state": "RUNNING",
+    "node": "draco4",
+    "elapsed_at_query": "16:25:02",
+    "time_limit": "1-00:00:00"
+  },
+  "review_job": {
+    "job_id": "833015",
+    "state": "PENDING",
+    "reason": "Dependency"
+  },
+  "tupi4": "No operational entry in the queue/index inspected.",
+  "interpretation": "At 09:01:28 UTC, the same seven first-block pairs remained technically complete. Controller 833011 was RUNNING after 16:25:02. Poti2 and Grace2 waited for resources; Draco3 833051 remained PENDING with an explicit partition group restriction; its analysis and dependent analyses remained pending. Tupi4 had no operational entry. No reliable completion ETA follows from this snapshot.",
+  "actions_taken": "Read-only Slurm status inspection only in the existing authenticated SecureCRT session. No benchmark launched; no Slurm job submitted, cancelled, resumed, or modified. No measurements added to the reviewed dataset."
+}
