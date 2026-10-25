@@ -54,3 +54,5 @@ O pacote `../entregas/CMP223-Etapa2-preparacao-20261025T021300Z.tar.gz` foi gera
 ### Estado PCAD atualizado — 25/10/2026, 02:41 UTC
 
 Sete de 110 coletas planejadas estão tecnicamente completas e permanecem fora da base revisada até revisão científica. O controlador 833011 segue ativo; Poti2 e Grace2 aguardam recursos. Draco3 833051 tem bloqueio explícito por associação de grupo à partição `draco`; a estimativa de início do Slurm conflita com esse motivo e não serve como ETA. Tupi4 ainda não consta no índice/fila operacional. A campanha não tem data de conclusão confiável. Evidência e comandos: `docs/scientific-validation-20261025/calibration-state-20261025T024109Z.json`; registro interpretativo em `docs/CADERNO-CIENTIFICO-2026-10-24.md`.
+
+O pacote revisado foi regenerado do commit `51a0d0b9352b89a92181094c8ab8f789d3b5df2a` em `../entregas/CMP223-Etapa2-preparacao-20261025T0241Z.tar.gz` (SHA-256 `4d48de38aa676607a12703eac26ccc0d013d3cefcc5a6e4b9734e92da86aea4a`). A extração limpa passou nos 1.989 hashes do manifesto; PPTX final tem 13 slides e o suplemento permanece exploratório, `formal=false`. A validação está registrada no caderno após a geração.

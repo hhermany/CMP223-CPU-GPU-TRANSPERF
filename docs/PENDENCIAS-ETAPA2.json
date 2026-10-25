@@ -76,8 +76,8 @@
       "id": "final-bundle",
       "category": "delivery",
       "status": "PREPARED_PACKAGE_VALIDATED",
-      "acceptance": "Tar.gz SHA-256 bbed6652876851fa92db431367912681f4c70bcf3a424377595152091de20690; 1.987 hashes conferidos após extração limpa; origem commit 7614c4be1497bf031d4964aafee3de14438b1f83; ainda não enviado ao Moodle",
-      "evidence": "../entregas/CMP223-Etapa2-preparacao-20261025T021300Z/bundle-source.json"
+      "acceptance": "Tar.gz SHA-256 4d48de38aa676607a12703eac26ccc0d013d3cefcc5a6e4b9734e92da86aea4a; 1.989 hashes conferidos após extração limpa; origem commit 51a0d0b9352b89a92181094c8ab8f789d3b5df2a; ainda não enviado ao Moodle",
+      "evidence": "../entregas/CMP223-Etapa2-preparacao-20261025T0241Z/bundle-source.json"
     },
     {
       "id": "moodle-submit",
