@@ -48,3 +48,22 @@ ArquivoBibTeX preparado em manuscript/references/referencias-verificadas.bib e p
 ## Atualização 23/10 — precedência sobre os estados históricos acima
 
 DESC: nove famílias validadas; beagle/blaise na fila. REPRO: complemento validado no Guix, dez tabelas e nove ambientes PASS (job832806); pacote040650Z tem prova companheira com343hashes internos. DOE: estimando de planejamento explícito (média de latência por job); recálculo exploratório Jmáximo28/21, não aprovado; pilotos replicadoscidia/saude/sirius em execução via832811. DIFF/BOAS:24baterias revisadas, sem atribuição causal indevida ou exclusões. LITERAL: texto consolidado e cadernos por bateria existentes; integração final da interpretação ao relatório literário permanece pendente. PRES adiado. Nada enviado.
+
+## Atualização 25/10 — precedência para o pacote parcial atual
+
+Esta leitura considera a base de 20 jobs/89.600 medidas revisada em 24/10, o mapa de aderência às aulas consultadas e a apresentação atualizada no branch de trabalho. Não prevê nota e não substitui a avaliação docente.
+
+| Critério | Peso | Evidência atual | Situação e limite |
+|---|---:|---|---|
+| DESC | 1 | Manuscrito seções 2–3, inventário de plataformas e protocolo | Ambiente descrito a partir dos manifestos; lacunas ambientais não são preenchidas por suposição |
+| RESULTS | 2 | Resultados e precisão dos 20 jobs; gráficos H2D/D2H na condição B=256 MiB, K=1 | Seleção descritiva para seis nós J=3/N=30; barras sem IC e comparação entre nós confundida por plataforma |
+| DIFF | 1 | Falhas preservadas, correção do transporte da fonte de relógio e sincronização final incluída | Explicações causais para anomalias permanecem abertas quando não demonstradas |
+| REPRO | 2 | Código versionado, proveniência/hashes, reexecução Guix/R e conferência independente Python/NumPy | Reprodutibilidade numérica não prova repetição física; render do caderno local ainda depende de R/RMarkdown |
+| DOE | 2 | Fatorial B×M×D×K, randomização, fatores, parâmetros, N/J, meta de precisão e calibração prospectiva | Nenhum nó J=3 alcança 5% em todas as 160 condições; campanha formal não aprovada |
+| LITERAL | 2 | RMarkdown por bateria, fluxo tidy e interpretação integrada no manuscrito | O render final do caderno ainda precisa ser executado no runtime R documentado |
+| BOAS | 2 | Caderno científico, logs, snapshots, hashes, falhas, ambiente e limites por execução | Estado da fila é apenas fotografia temporal; revisar cientificamente novos pares |
+| DSBOX | 2 | Exploração tabular, transformações, fatores, distribuições, ECDF e comunicação visual por código | Aplicação metodológica mapeada; não se declara conclusão de todos os módulos/atividades |
+| PRES | 2 | Deck atualizado com 13 slides; inspeção visual completa no Keynote; gráficos H2D/D2H legíveis e declaração de IA sem cortes | Revisão do autor sobre interpretação/notas e ensaio pendentes |
+| OPIN | 4 | Progresso, evidências, limites e pendências tornam-se auditáveis | Avaliação geral e nota pertencem ao professor; não são estimadas aqui |
+
+O mapa em `docs/ADERENCIA-AULAS-LUCAS.md` relaciona somente os tópicos efetivamente consultados no Moodle a artefatos verificáveis. O pacote e a apresentação continuam parciais; nenhuma submissão ao Moodle foi realizada.

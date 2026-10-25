@@ -28,3 +28,25 @@ Correção `92416c31fd486ddd93d6ae5939562c6365639f32` publicada e hash remoto co
 ### Fotografia posterior da fila — 24/10/2026, 19:29 UTC
 
 `docs/scientific-validation-20261024/calibration-state-20261024T192940Z.json` registra `sacct` confirmando como concluídos, com retorno 0:0, os pares Cidia 833002/833003, Sirius 833004/833005 e Lunaris 833013/833014. Esses seis jobs ainda aguardam revisão científica e não integram a base revisada de 20 jobs. O controlador 833011 estava em execução; Beagle 833006, Blaise 833016 e Poti2 833023 aguardavam recursos, e análises/revisão aguardavam dependências. A fila é temporal e precisa ser consultada novamente antes da entrega.
+
+## Consulta operacional somente leitura — 25/10/2026, 01:21 UTC
+
+**Pergunta.** A fila mudou desde a fotografia anterior? Os jobs de calibração concluíram? Isso altera a base ou autoriza campanha formal?
+
+**Procedimento registrado.** Na sessão SSH autenticada já aberta no SecureCRT, consultei `squeue -u hhermany -o '%.18i %.12T %.34j %.24R'` e `sacct -j 833002,833003,833004,833005,833006,833007,833011,833013,833014,833015,833016,833017,833018,833019,833023,833024,833048,833049,833051,833052,833061,833062 --format=JobID,State,ExitCode -P`. O log da sessão está em `/Users/hhermany/Documents/SecureCRT Logs/PCAD/session.log`; a consulta retornou ao prompt, mas o código de saída dos comandos não foi capturado separadamente. Resumo reproduzido em `docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json`.
+
+**Evidência observada.** Sete pares de coleta/análise aparecem `COMPLETED` com `0:0`: Cidia 833002/833003, Sirius 833004/833005, Beagle 833006/833007, Lunaris 833013/833014, Blaise 833016/833017, Saude 833018/833019 e Hype5 833048/833049. O controlador 833011 continua `RUNNING` em draco4; a revisão 833015 e três pares (Poti2, Draco3 e Grace2) permanecem pendentes por recursos/dependências. Tupi4 não aparece na fila apresentada e continua sem registro no índice operacional consultado anteriormente.
+
+**Interpretação.** `COMPLETED` com código zero é somente estado de processo. Não confirma integridade, compatibilidade de fonte/ambiente ou aceitabilidade científica. Os sete pares permanecem fora dos 20 jobs revisados até que diffs, hashes, manifestos, medições, diagnósticos e inventários sejam confrontados. A calibração tem um job por nó nesses pares (`J=1`); não estima precisão entre jobs e não muda os resultados da tabela de 5%.
+
+**Decisão e próximos passos.** Não submeti, cancelei ou alterei jobs. Não dupliquei coletas nem acrescentei dados à análise. Preservar o orçamento fixo e os índices; quando houver nova observação, revisar cada par contra o código exato submetido e só então decidir se entra como evidência de calibração. Resolver a ausência operacional de Tupi4 antes de declarar cobertura de execução 11/11. A campanha formal continua não aprovada; nenhuma submissão ao Moodle foi realizada.
+
+## Validação da apresentação e caderno — 25/10/2026, 02:06 UTC
+
+**Pergunta.** Os gráficos, a declaração de IA e o deck completo são legíveis no Keynote, e quais testes foram efetivamente executados?
+
+**Evidência e correção.** A primeira inspeção encontrou os gráficos H2D/D2H invisíveis no Keynote e texto do slide de IA fora da caixa. A atualização agora preserva os caches numéricos OOXML, incorpora figuras PNG renderizadas dos dados hashados, reduz o texto da declaração e normaliza fontes de tema para Arial. Os 13 slides foram inspecionados no Keynote; gráficos 6–7 e declaração 13 foram conferidos em detalhe. O alerta de fonte ausente não apareceu no arquivo final. SHA-256 da apresentação: `d351da7ef3cf26b42624ff5c6e712f441c5562fad0ca501dd3c972a36fa6f4ad`.
+
+**Testes executados.** `python3 -m unittest discover -s scripts -p 'test_*.py' -v`: 16 testes PASS em 0,316 s. A suíte reconstrói a apresentação revisada a partir da fonte editável de 12 slides e verifica o deck final de 13 slides com PNGs legíveis. `compile()` em memória validou os três scripts Python novos/alterados; o JSON de pendências foi parseado; ambos PPTX passaram integridade ZIP e contagem/XML. A versão final foi aberta no Keynote e inspecionada visualmente. O primeiro passe automatizado tinha aprovado dados/cache, mas não detectou o problema de renderização; a inspeção humana levou à correção.
+
+**Limite da programação literária.** `Rscript` e `quarto` não estão disponíveis como comandos neste Mac. Não instalei runtime nem alego que o RMarkdown foi renderizado nesta revisão. `analysis/etapa2.Rmd` continua associado aos dados/código, mostra fatores B/M/D/K e N observados por bateria e explicita os limites; o render do caderno permanece pendente no runtime R descrito. O pacote final ainda aguarda geração, extração e conferência de todos os hashes. A revisão de interpretação/notas pelo autor e o ensaio também permanecem pendentes.

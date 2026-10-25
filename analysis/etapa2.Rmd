@@ -6,6 +6,12 @@ params:
   output: ""
 ---
 
+```{r setup, include=FALSE}
+stopifnot(nzchar(params$campaign), nzchar(params$output))
+campaign <- normalizePath(params$campaign, mustWork = TRUE)
+output <- normalizePath(params$output, mustWork = TRUE)
+```
+
 ## Pergunta e protocolo
 
 Como B, M, D e K se associam ao tempo e à banda de transferência bloqueante
@@ -23,10 +29,50 @@ estatísticas têm estimandos diferentes. Latência e banda derivam das mesmas
 observações. IC intrajob/projeções nesta tabela são exploratórios e condicionais;
 não substituem replicação entre jobs nem decisão de N formal.
 
+## Fatores e parâmetros observados
+
+O caderno lê o CSV bruto da bateria identificada em `params$campaign` e
+reconstrói os níveis que foram realmente executados. Isso permite conferir o
+plano contra as linhas observadas sem preencher parâmetros ausentes por
+suposição.
+
+```{r design, echo=TRUE}
+measurements <- readr::read_csv(
+  file.path(campaign, "transfer.csv"), show_col_types = FALSE
+)
+cell_counts <- measurements |>
+  dplyr::count(bytes, host_memory, direction, k, name = "N")
+factor_table <- tibble::tibble(
+  fator = c("B (bytes totais)", "M (memória host)", "D (direção)",
+            "K (chamadas)", "N (repetições por condição/job)"),
+  níveis_observados = c(
+    paste(sort(unique(measurements$bytes)), collapse = ", "),
+    paste(sort(unique(measurements$host_memory)), collapse = ", "),
+    paste(sort(unique(measurements$direction)), collapse = ", "),
+    paste(sort(unique(measurements$k)), collapse = ", "),
+    paste(range(cell_counts$N), collapse = "–")
+  ),
+  quantidade = c(
+    dplyr::n_distinct(measurements$bytes),
+    dplyr::n_distinct(measurements$host_memory),
+    dplyr::n_distinct(measurements$direction),
+    dplyr::n_distinct(measurements$k),
+    dplyr::n_distinct(cell_counts$N)
+  )
+)
+knitr::kable(factor_table, caption = paste(
+  nrow(cell_counts), "combinações B×M×D×K observadas nesta bateria;",
+  nrow(measurements), "linhas no CSV bruto."
+))
+```
+
+O fatorial planejado tem até 160 condições (10×2×2×4). Uma bateria parcial
+ou uma coleta de diagnóstico pode conter menos níveis; este caderno reporta a
+cobertura real do CSV. A ordem efetiva e a seed pertencem ao manifesto da
+bateria e à sua proveniência, não são inferidas a partir da ordem das linhas.
+
 ```{r analyse, echo=TRUE}
 stopifnot(nzchar(params$campaign), nzchar(params$output))
-campaign <- normalizePath(params$campaign, mustWork = TRUE)
-output <- normalizePath(params$output, mustWork = TRUE)
 summary <- readr::read_csv(file.path(output, "summary.csv"), show_col_types = FALSE)
 knitr::kable(summary)
 ```
@@ -44,13 +90,22 @@ Escalas livres nesses diagnósticos ajudam a observar forma e deriva, mas não
 permitem comparar diretamente alturas entre painéis. Examinar mais de uma
 configuração de classes antes de descrever uma distribuição como multimodal.
 
-## Interpretação a preencher após a inspeção
+## Interpretação e limites
 
-- Registrar tendências, interações e condições com maior variabilidade.
-- Investigar multimodalidade: mistura de condições, resolução do relógio,
-  arredondamento, estado térmico, afinidade e concorrência são hipóteses a testar.
-- Conferir dependência temporal antes de interpretar IC, projetar N ou ajustar modelos.
-- Registrar hipóteses corroboradas ou refutadas, dificuldades, falhas e limitações.
+Este caderno é o registro computacional de uma bateria. A interpretação
+integrada entre jobs, os resultados preliminares, as decisões de desenho e as
+limitações estão no manuscrito `manuscript/etapa2-parcial.md` e na revisão
+`docs/REVISAO-CIENTIFICA-2026-10-24.md`. A inspeção desta bateria considera as
+curvas, as sequências e a ECDF em conjunto; histogramas são examinados sob mais
+de uma regra de classes. Nenhuma dessas visualizações, isoladamente, identifica
+causa de picos ou justifica excluir extremos.
+
+As linhas são repetições dentro de um job. Elas não estimam, por si só, a
+variabilidade entre jobs. A semi-amplitude e qualquer projeção intrajob que
+apareçam em `summary.csv` são condicionais e exploratórias; não definem N/J,
+regra de parada ou aprovação de campanha formal. Falhas, anomalias e campos
+ambientais ausentes permanecem associados à bateria e não são preenchidos por
+suposição.
 
 ## Proveniência
 

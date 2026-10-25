@@ -1,0 +1,32 @@
+{
+  "observed_utc": "2026-10-25T01:21:42Z",
+  "host": "gppd-hpc.inf.ufrgs.br",
+  "remote_repository": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF",
+  "query_method": "Read-only commands in the existing authenticated SecureCRT SSH session",
+  "securecrt_session_log": "/Users/hhermany/Documents/SecureCRT Logs/PCAD/session.log",
+  "commands": [
+    "squeue -u hhermany -o '%.18i %.12T %.34j %.24R'",
+    "sacct -j 833002,833003,833004,833005,833006,833007,833011,833013,833014,833015,833016,833017,833018,833019,833023,833024,833048,833049,833051,833052,833061,833062 --format=JobID,State,ExitCode -P"
+  ],
+  "command_process_exit_codes": "Not captured separately; both commands returned to the shell prompt and their output is in the SecureCRT session log.",
+  "complete_pairs": [
+    {"node": "cidia", "collection_job": "833002", "analysis_job": "833003", "slurm_exit_codes": "0:0/0:0"},
+    {"node": "sirius", "collection_job": "833004", "analysis_job": "833005", "slurm_exit_codes": "0:0/0:0"},
+    {"node": "beagle", "collection_job": "833006", "analysis_job": "833007", "slurm_exit_codes": "0:0/0:0"},
+    {"node": "lunaris", "collection_job": "833013", "analysis_job": "833014", "slurm_exit_codes": "0:0/0:0"},
+    {"node": "blaise", "collection_job": "833016", "analysis_job": "833017", "slurm_exit_codes": "0:0/0:0"},
+    {"node": "saude", "collection_job": "833018", "analysis_job": "833019", "slurm_exit_codes": "0:0/0:0"},
+    {"node": "hype5", "collection_job": "833048", "analysis_job": "833049", "slurm_exit_codes": "0:0/0:0"}
+  ],
+  "scientific_status_of_complete_pairs": "REVIEW_PENDING; not in the reviewed 20-job dataset; do not interpret or add to figures/precision until source diffs, source hashes, manifests, data, diagnostics, and environments are reviewed.",
+  "pending_pairs": [
+    {"node": "poti2", "collection_job": "833023", "analysis_job": "833024", "reason": "Resources/Dependency"},
+    {"node": "draco3", "collection_job": "833051", "analysis_job": "833052", "reason": "Collection remains PENDING in sacct; squeue showed analysis wrapper 833052 waiting on a dependency; collection reason not captured."},
+    {"node": "grace2", "collection_job": "833061", "analysis_job": "833062", "reason": "Resources/Dependency"}
+  ],
+  "controller_job": {"job_id": "833011", "state": "RUNNING", "node": "draco4"},
+  "scientific_review_job": {"job_id": "833015", "state": "PENDING", "reason": "Dependency on controller"},
+  "tupi4": "Present in the 11-node protocol but not found in the operational index/queue shown by this query; scheduling/registration remains unresolved.",
+  "interpretation": "Seven collection/analysis pairs are technically complete with Slurm exit code 0:0. This confirms process completion only; it does not establish data integrity or scientific acceptability.",
+  "actions_taken": "No jobs submitted, cancelled, resumed, or modified. No measurements were incorporated into the reviewed analysis."
+}

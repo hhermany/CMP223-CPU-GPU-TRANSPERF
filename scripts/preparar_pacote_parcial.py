@@ -12,13 +12,24 @@ if source_changes:
 source_commit=git('rev-parse','HEAD')
 source_branch=git('branch','--show-current')
 out=(a.out or root.parent/'entregas'/('CMP223-Etapa2-preparacao-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))).resolve();out.mkdir(parents=True,exist_ok=False)
-state=json.loads((a.analysis/'status.json').read_text());assert state['status']=='EXPLORATORY_BETWEEN_JOBS_COMPLETE_REVIEW_PENDING'
-selected = {'benchmark','pcad','scripts','analysis','reproducibility','workflow','docs','manuscript','presentation'}
+analysis_root=a.analysis.resolve()
+state=json.loads((analysis_root/'status.json').read_text())
+if state.get('status')!='EXPLORATORY_BETWEEN_JOBS_COMPLETE_REVIEW_PENDING' or state.get('formal') is not False:
+ raise SystemExit('A análise suplementar precisa estar explicitamente exploratória e sem aprovação formal.')
+provenance_path=analysis_root/'provenance.json'
+if not provenance_path.is_file(): raise SystemExit('A análise suplementar precisa de provenance.json.')
+analysis_provenance=json.loads(provenance_path.read_text())
+inputs=analysis_provenance.get('inputs',[])
+if len(inputs)!=state.get('jobs') or not inputs: raise SystemExit('Contagem de jobs não confere com a proveniência da análise suplementar.')
+for item in inputs:
+ campaign=analysis_root/item['campaign']
+ if not campaign.is_dir(): raise SystemExit(f"Campanha suplementar ausente: {item['campaign']}")
+ if sha(campaign/'transfer.csv')!=item['transfer_sha256'] or sha(campaign/'manifest.json')!=item['manifest_sha256']:
+  raise SystemExit(f"Hash de entrada não confere: {item['campaign']}")
 tracked = subprocess.run(['git','-C',str(root),'ls-files','-z'],check=True,capture_output=True).stdout.split(bytes([0]))
 for entry in tracked:
  if not entry: continue
  relative = Path(entry.decode('utf-8'))
- if not relative.parts or relative.parts[0] not in selected: continue
  source = root/relative
  if source.is_file() and not source.is_symlink():
   target = out/relative
@@ -26,44 +37,64 @@ for entry in tracked:
   shutil.copy2(source,target)
  
 shutil.copytree(a.analysis,out/'pilot-analysis',ignore=shutil.ignore_patterns('__pycache__','*.pyc','package-checksums.sha256'))
-(out/'bundle-source.json').write_text(json.dumps({'source_branch':source_branch,'source_commit':source_commit,'source_tree_clean':True,'analysis_status':state['status'],'analysis_jobs':state['jobs'],'analysis_provenance_sha256':sha(a.analysis/'provenance.json')},indent=2)+'\n')
-(out/'README.md').write_text('''# CMP223 — preparação da Etapa 2
+(out/'bundle-source.json').write_text(json.dumps({
+ 'source_branch':source_branch,'source_commit':source_commit,'source_tree_clean':True,
+ 'tracked_project_files':len([x for x in tracked if x]),'analysis_status':state['status'],
+ 'analysis_jobs':state['jobs'],'analysis_provenance_sha256':sha(provenance_path),
+ 'presentation_sha256':sha(root/'presentation/etapa2/CMP223-Etapa2-Parcial.pptx'),
+ 'calibration_observed_utc':json.loads((root/'docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json').read_text())['observed_utc']
+},indent=2)+'\n')
+queue_evidence=json.loads((root/'docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json').read_text())
+complete_nodes=', '.join(item['node'] for item in queue_evidence['complete_pairs'])
+pending_nodes=', '.join(item['node'] for item in queue_evidence['pending_pairs'])
+(out/'README.md').write_text(f'''# CMP223 — preparação da Etapa 2
 
-Versão revisável e incompleta, não entrega final. No Moodle, o prazo de “Etapa 2: Parcial” foi confirmado em 24/10/2026 para 08/11/2026 às 23h59; a atividade ainda constava sem envio. O relatório incorpora a revisão científica de 20 jobs, 89.600 medições em oito nós e inventário de 11/11 famílias. Na fotografia somente leitura de 25/10/2026 às 00:38 UTC, sete pares do primeiro bloco de calibração estavam completos tecnicamente, mas ainda aguardavam revisão científica. Beagle e Blaise passaram na validação automática (4.800 linhas, 160 condições, N=30) e nos checksums; esses novos resultados continuam fora da base revisada de 20 jobs. Poti2, Draco3 e Grace2 permaneciam pendentes, o controlador ainda rodava e Tupi4 não constava no índice operacional. Ver `docs/scientific-validation-20261025/calibration-state-20261025T003845Z.json`. A apresentação em presentation/etapa2/ continua desatualizada, com gráficos antigos de dois nós. Arquivos do repositório são copiados apenas se rastreados pelo Git; artefatos operacionais entram somente pelo caminho explícito --analysis. Não libera campanha formal, não envia nada ao Moodle e exige revisão humana.
+**Estado:** pacote de preparação revisável; não é entrega final. Prazo da atividade “Etapa 2: Parcial” confirmado no Moodle para 08/11/2026 às 23h59. Nenhum arquivo foi enviado ao Moodle nesta preparação.
+
+A base científica revisada contém 20 jobs e 89.600 medições em oito nós físicos; o inventário técnico cobre 11/11 famílias. Nenhum dos seis nós com J=3 atinge semi-amplitude relativa de 5% em todas as 160 condições. A campanha formal continua não aprovada.
+
+Na consulta somente leitura ao Slurm em {queue_evidence['observed_utc']}, sete pares ({complete_nodes}) estavam tecnicamente completos com código 0:0, ainda pendentes de revisão científica e fora da base revisada. Permaneciam pendentes: {pending_nodes}. O controlador 833011 seguia em execução e a revisão 833015 aguardava dependência. {queue_evidence['tupi4']} Consulte `docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json`; estado de fila é uma fotografia temporal, e `COMPLETED` não valida dados ou inferências.
+
+O deck atualizado tem 13 slides; H2D/D2H mostram a mesma condição B=256 MiB, K=1 nos seis nós J=3/N=30, sem intervalos de confiança. Todos os 13 slides foram inspecionados no Keynote; gráficos 6–7 e declaração 13 foram conferidos em detalhe. O autor ainda precisa revisar interpretação/notas e ensaiar. As notas e `docs/uso-de-ia.md` detalham agente, autonomia, dados, método, critérios, validação pendente e partes assistidas.
+
+Todos os arquivos rastreados pelo commit Git de origem estão incluídos, junto com a análise suplementar de seis jobs. Essa análise foi incluída somente após conferir os hashes de transfer.csv e manifest.json contra sua proveniência; é um recorte exploratório separado da base de 20 jobs. Arquivos ignorados/não rastreados, resíduos e o runtime Guix externo de aproximadamente 479 MiB não são incluídos. O descriptor e os hashes do ambiente permanecem no projeto. Isso é uma preparação completa do conteúdo versionado, não um arquivo integral de todo o estado operacional externo.
 
 ## Ler
 
-- manuscript/etapa2-parcial.md: texto metodológico e discussão preliminar.
-- pilot-analysis/analysis/RESULTADOS-GERADOS.md: tabelas do recorte exploratório suplementar de seis jobs fornecido em --analysis; não é a base revisada de 20 jobs.
-- pilot-analysis/analysis/*between-jobs.png: figuras desse mesmo recorte (K=1; todos os K nos CSVs/modelos).
-- docs/CONTROLES-E-LIMITES-PCAD.md e FECHAMENTO-PREFORMAL-2026-10-17.md: controles/pendências.
-- docs/REVISAO-CIENTIFICA-2026-10-24.md: revisão independente, cobertura e precisão da base de 20 jobs.
-- docs/scientific-validation-20261024/calibration-state-20261024T192940Z.json: fotografia da fila e retornos consultados em 24/10.
-- presentation/etapa2/roteiro-etapa2-20261024.md: conteúdo revisado para atualizar os slides e declaração de IA, ainda não aplicado ao PPTX.
-- presentation/etapa2/dados-graficos.json: barras descritivas atualizadas a partir da base de 20 jobs; o PPTX ainda contém valores antigos.
-- pilot-analysis/provenance.json e campaign-index.csv: jobs/campanhas/arquivos de origem.
-- bundle-source.json: branch/commit de origem e hashes do insumo suplementar incluído.
+- `manuscript/etapa2-parcial.md`: método, resultados preliminares, limitações e interpretação integrada.
+- `docs/ADERENCIA-AULAS-LUCAS.md`: mapa de tópicos consultados no Moodle para evidências do projeto, sem declarar todas as atividades concluídas.
+- `docs/REVISAO-CIENTIFICA-2026-10-24.md`: revisão de precisão, distribuição, modelos e controles da base de 20 jobs.
+- `docs/CADERNO-CIENTIFICO-2026-10-24.md`: pergunta, evidência, decisões e registros operacionais.
+- `analysis/etapa2.Rmd`: caderno computacional por bateria; exige R/RMarkdown no ambiente descrito para renderização.
+- `pilot-analysis/analysis/RESULTADOS-GERADOS.md`: tabelas do recorte exploratório suplementar de seis jobs; não é a base revisada de 20 jobs.
+- `pilot-analysis/analysis/*between-jobs.png`: figuras desse mesmo recorte (K=1; todos os K nos CSVs/modelos).
+- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx`: apresentação de 13 slides, toda inspecionada no Keynote; interpretação/notas ainda requerem revisão humana.
+- `presentation/etapa2/CMP223-Etapa2-fonte.pptx`: fonte editável de 12 slides usada para reconstrução; comando reproduzível em `presentation/etapa2/README.md`.
+- `presentation/etapa2/dados-graficos.json`: dados e hash da fonte dos gráficos; atualizar com `scripts/preparar_dados_slides.py`.
+- `scripts/atualizar_apresentacao_etapa2.py`: atualiza textos/caches OOXML, renderiza os gráficos em PNG e acrescenta a declaração de IA; dependência fixada em `presentation/etapa2/requirements-deck.txt`.
+- `pilot-analysis/provenance.json` e `campaign-index.csv`: jobs/campanhas suplementares e arquivos de origem.
+- `bundle-source.json`: branch/commit, número de arquivos rastreados e hashes da apresentação/análise incluídas.
 
 ## Rubrica da Etapa 2 (Projeto.pdf, seções 3 e 3.1)
 
 | Critério | Peso | Evidência no pacote | Situação |
 |---|---:|---|---|
-| Ambiente de teste/simulação | 1 | Seção 2 do manuscrito e inventários identificados | Coberto |
-| Resultados preliminares com gráficos/tabelas | 2 | Seções 4 e 7, revisão científica e tabelas vinculadas | Coberto por tabelas; gráficos do deck precisam atualização |
-| Dificuldades e soluções | 1 | Seção 5 do manuscrito | Coberto |
-| Reprodutibilidade | 2 | Seção 6, proveniência, checksums e roteiros de reconstrução | Coberto nos limites descritos |
-| Desenho experimental | 2 | Seção 3 e protocolos em workflow/ | Coberto; calibração continua exploratória |
-| Programação literal | 2 | Caderno RMarkdown, scripts e interpretação associada | Evidência no repositório |
-| Boas práticas de controle experimental | 2 | Seções 2–3 e docs/CONTROLES-E-LIMITES-PCAD.md | Coberto com limites explícitos |
-| Ferramentas de ciência de dados | 2 | Seção 6 e scripts de análise | Coberto |
-| Qualidade da apresentação | 2 | presentation/etapa2/CMP223-Etapa2-Parcial.pptx | Revisar: gráficos atuais estão desatualizados |
-| Opinião geral sobre progresso/validação | 4 | Evidências e pendências deste pacote | Depende de revisão humana e avaliação docente |
+| Ambiente de teste/simulação | 1 | Seção 2 do manuscrito e inventários por execução | Descrito com limites |
+| Resultados preliminares com gráficos/tabelas | 2 | Base revisada, precisão por nó, gráficos dos seis nós J=3 | Dados exploratórios; sem IC nas barras |
+| Dificuldades e soluções | 1 | Seção 5, falhas preservadas e correções testadas | Causas não demonstradas ficam como limites |
+| Reprodutibilidade | 2 | Código, dados rastreados, cadernos, proveniência e hashes | Runtime externo e repetição física permanecem dependências |
+| Desenho experimental | 2 | Fatorial B×M×D×K, randomização, N/J, blocos e guardas formais | Calibração separada; campanha formal não aprovada |
+| Programação literal | 2 | RMarkdown, análise por código e interpretação no manuscrito | Renderização do caderno exige runtime R descrito |
+| Boas práticas de controle experimental | 2 | Duas fases, logs, snapshots, falhas e limites | Observação não equivale a controle total |
+| Ferramentas de ciência de dados | 2 | R, tidy data, dplyr/readr e ggplot2 | Aplicação registrada; conclusões seguem exploratórias |
+| Qualidade da apresentação | 2 | PPTX de 13 slides, verificado visualmente em Keynote, gráficos consistentes e declaração de IA | Interpretação/notas pelo autor e ensaio pendentes |
+| Opinião geral sobre progresso/validação | 4 | Evidências, decisões, incertezas e pendências explícitas | Depende do autor e da avaliação docente |
 
-O Projeto.pdf também exige declaração transparente do uso de IA no relatório e na apresentação. A seção 6 do manuscrito registra agente, modo de uso, dados fornecidos, método de verificação e partes assistidas; a declaração equivalente ainda precisa ser incorporada aos slides atualizados.
+O Projeto.pdf exige declaração transparente de uso de IA no relatório e na apresentação. A declaração está em `docs/uso-de-ia.md`, no manuscrito e no slide 13 com notas. A revisão humana final é explicitamente pendente.
 
 ## Reconstruir somente a análise incluída
 
-Requisitos externos: Python3 e Rscript com R base. Nenhuma GPU, acesso PCAD, pacote R adicional ou instalação automática é necessária para esta análise complementar. A versão usada consta de pilot-analysis/analysis/R-session.txt. Na raiz extraída:
+Requisitos externos para reproduzir a análise complementar: Python3 e Rscript com R base. Nenhuma GPU, acesso PCAD, pacote R adicional ou instalação automática é necessária para essa reprodução. A versão usada consta de pilot-analysis/analysis/R-session.txt. Para regenerar o PPTX e seus gráficos, use adicionalmente Matplotlib 3.9.4, conforme `presentation/etapa2/requirements-deck.txt`. Na raiz extraída:
 
     python3 scripts/reproduzir_analise_parcial.py --rscript /caminho/para/Rscript
 

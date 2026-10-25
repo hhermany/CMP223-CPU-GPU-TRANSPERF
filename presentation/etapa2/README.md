@@ -1,19 +1,34 @@
-# Apresentação da Etapa 2 — versão inicial
+# Apresentação da Etapa 2
 
-Criada em 23/10/2026. Doze slides editáveis, com notas de fala e fontes nas notas.
+O arquivo `CMP223-Etapa2-Parcial.pptx` tem 13 slides e preserva a identidade visual do deck da Etapa 1. A versão revisada corrige afirmações de cobertura e N/J, substitui os gráficos antigos, registra o estado da calibração e adiciona a declaração de uso de IA exigida pelo `Projeto.pdf` (slide 13 e notas).
 
-Atualização: modelo adaptado aos layouts, elementos e logo do PowerPoint efetivamente entregue na Etapa 1, confirmado pelo pacote baixado do Moodle com hash idêntico ao arquivo fornecido. Fundo cinza, identidade vermelha/preta, título e rodapés preservados. Todos os slides adaptados renderizados e inspecionados. `adaptar-modelo-etapa1.js` registra a adaptação no editor; requer `refText` contendo `references/template-etapa1.json`. `criacao-slides.js` é a versão inicial anterior ao ajuste de modelo, não o visual atual.
+## Dados e estimandos dos gráficos
 
-`dados-graficos.json` foi regenerado de `manuscript/scientific-review-20261024/entre-jobs/between-job-summary.csv`, com hash da fonte, seis plataformas com J=3, N=30, B=256 MiB e K=1. As barras são descritivas, sem intervalos de confiança; diferenças entre plataformas também refletem CPU, GPU, PCIe, driver e sistema operacional. Beagle e Blaise ficam fora desse gráfico porque J=1 não estima variabilidade entre jobs.
+`dados-graficos.json` é gerado por `scripts/preparar_dados_slides.py` a partir de `manuscript/scientific-review-20261024/entre-jobs/between-job-summary.csv`. O hash da fonte está no próprio JSON. Os slides 6 e 7 mostram H2D e D2H para Cidia, Hype5, Lunaris, Poti2, Saude e Sirius, na condição B=256 MiB e K=1. Para exibição consistente no Keynote e PowerPoint, as figuras são PNGs; os caches numéricos dos gráficos OOXML também são atualizados, e `dados-graficos.json` permanece a fonte legível dos valores.
 
-Artefato no chat: `artifact_rOmW3krwel6MCRq4vfSfk0geuA66FstH`.
+Cada valor é a média, com peso igual entre jobs, de ΣB/ΣT por job. Cada plataforma tem J=3 jobs e N=30 por condição. As barras são descritivas e não têm intervalos de confiança. As diferenças entre nós incluem CPU, GPU, PCIe, driver, sistema e topologia; não isolam efeito causal de um componente. Beagle e Blaise não entram nesses gráficos porque J=1 na base revisada e não estima variabilidade entre jobs. A calibração iniciada depois permanece separada.
 
-O arquivo PowerPoint ainda contém os gráficos antigos de Poti2 e Lunaris; ele não reflete os dados atuais de seis plataformas e não deve ser usado como apresentação atualizada. A revisão do deck precisa substituir os gráficos, atualizar o estado da calibração e incluir a declaração de IA exigida pelo Projeto.pdf.
+## Conteúdo metodológico
 
-Os 12 slides foram inspecionados visualmente na versão inicial. Gráficos são editáveis; valores devem continuar ligados aos CSVs e à definição do estimador. Esta é uma versão preliminar para revisão do autor, não uma entrega final aprovada.
+- Slides 2–4: pergunta, fatores B/M/D/K, fatorial de 160 condições, janela de medição e definição de banda efetiva observada pelo host.
+- Slides 5–7: cobertura técnica versus base revisada e comparação descritiva H2D/D2H.
+- Slides 8–11: diagnóstico de distribuição, N/J, reprodutibilidade, dificuldades e limites dos controles.
+- Slide 12: precisão observada e próximos passos da calibração.
+- Slide 13: agente, autonomia, dados, método/critério de uso, conferência computacional, artefatos assistidos e revisão humana pendente.
 
-O conteúdo planejado para a revisão do deck está em `roteiro-etapa2-20261024.md`: cobertura, medição, gráficos H2D/D2H de seis plataformas, precisão, modelos, dificuldades, reprodutibilidade, calibração e declaração de IA. O roteiro não substitui a edição e inspeção visual do PPTX.
+## Construção e verificação
 
-Antes de entregar: atualizar o estado das plataformas e dos pilotos, inserir resultados revisados, ajustar a duração ao tempo oficial e ensaiar a apresentação. Revisão humana e interpretação pelo autor permanecem necessárias.
+O deck-fonte editável de 12 slides está preservado em `CMP223-Etapa2-fonte.pptx`. Para recalcular os dados dos gráficos, executar `python3 scripts/preparar_dados_slides.py <CSV> <JSON>`. Para reconstruir a apresentação revisada a partir da fonte e do JSON, executar:
 
-O arquivo `criacao-slides.js` preserva o código inicial usado no editor. Não o executar sobre uma apresentação não vazia. As notas detalhadas estão no artefato editável.
+```sh
+python3 scripts/atualizar_apresentacao_etapa2.py \
+  presentation/etapa2/CMP223-Etapa2-fonte.pptx \
+  /tmp/CMP223-Etapa2-Parcial-reconstruida.pptx \
+  --data presentation/etapa2/dados-graficos.json
+```
+
+O script preserva layouts, cores e imagens; atualiza textos e caches numéricos, renderiza os gráficos PNG com Matplotlib 3.9.4, duplica o layout/notas do último slide e insere a declaração completa como slide 13. Os temas usam Arial para evitar substituição de fontes no Keynote. Os testes verificam a reconstrução a partir da fonte, os dados/cache numéricos, as imagens PNG no deck entregue e o conteúdo da declaração. Os 13 slides foram inspecionados visualmente no Keynote; os gráficos 6–7 e o texto 13 foram conferidos em detalhe. O autor ainda deve revisar a interpretação, a ênfase e as notas e ensaiar.
+
+Para reconstruir os gráficos, instalar as versões listadas em `requirements-deck.txt` e executar o script de atualização acima. A figura é uma imagem; para editar os dados, alterar a fonte tabular e regenerar `dados-graficos.json` e o deck.
+
+Esta apresentação continua parcial. A revisão humana do autor, a aprovação científica da campanha formal e o envio ao Moodle permanecem pendentes.
