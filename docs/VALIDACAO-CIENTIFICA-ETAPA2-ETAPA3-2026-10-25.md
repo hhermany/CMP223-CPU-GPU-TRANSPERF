@@ -6,7 +6,7 @@
 
 A Etapa 2 está **cientificamente consistente como parcial exploratória**, com método, ambiente, resultados preliminares, reprodutibilidade, dificuldades, DOE e limites identificáveis. Ela não é a análise final prometida: a meta de precisão de 5% ainda não foi atingida, a campanha formal não foi autorizada, e conclusões de efeito entre plataformas ou sobre causa não são sustentadas. A calibração nova de oito nós oferece evidência descritiva útil, mas `J=1` por nó não mede variação entre jobs.
 
-A revisão por IA cruzou métricas, código, logs, hashes, resultados derivados, rubrica, limites do desenho e materiais acessíveis no Moodle. Em 25/10, a sessão autenticada permitiu rever a página do curso, os requisitos e a atividade final, além do material complementar da Aula 13 (19 páginas). A revisão direta não cobre integralmente todos os slides, atividades e leituras do semestre. Ela não substitui a confirmação humana expressamente exigida no `Projeto.pdf` §5.3.
+A revisão por IA cruzou métricas, código, logs, hashes, resultados derivados, rubrica, limites do desenho e materiais acessíveis no Moodle. Em 25/10, a sessão autenticada permitiu rever a página do curso, os requisitos e a atividade final, além do material complementar da Aula 13 (19 páginas). A revisão direta não cobre integralmente todos os slides, atividades e leituras do semestre. Ela não substitui a confirmação humana expressamente exigida no `Projeto.pdf` §5.3. O pacote de preparação foi gerado de árvore limpa e verificado por extração: 2.015 entradas do manifesto conferidas, SHA-256 externo validado e 25 testes aprovados na cópia extraída. Isso valida integridade técnica do pacote, não a interpretação do autor nem a renderização pendente do RMarkdown.
 
 ## O que foi prometido na Etapa 1
 
