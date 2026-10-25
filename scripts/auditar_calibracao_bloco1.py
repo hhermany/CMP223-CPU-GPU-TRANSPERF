@@ -1,0 +1,343 @@
+#!/usr/bin/env python3
+"""Audita e resume, sem misturar à base primária, o primeiro bloco de calibração PCAD."""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import math
+import statistics
+import tarfile
+from pathlib import Path, PurePosixPath
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_EVIDENCE = ROOT / "manuscript/evidence/calibration-20261024"
+DEFAULT_PROTOCOL = ROOT / "workflow/calibracao-prospectiva-2026-10-24-v2.json"
+EXPECTED_STATUS = {
+    "cidia": ("833002", "833003"),
+    "sirius": ("833004", "833005"),
+    "beagle": ("833006", "833007"),
+    "lunaris": ("833013", "833014"),
+    "blaise": ("833016", "833017"),
+    "saude": ("833018", "833019"),
+    "hype5": ("833048", "833049"),
+}
+SIZES = [1024, 4096, 16384, 65536, 262144, 1048576, 4194304, 16777216, 67108864, 268435456]
+MEMORIES = ["pageable", "pinned"]
+DIRECTIONS = ["H2D", "D2H"]
+K_LEVELS = [1, 4, 16, 64]
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def safe_member(archive: tarfile.TarFile, root: str, relative: str) -> tarfile.TarInfo:
+    path = PurePosixPath(relative)
+    if path.is_absolute() or ".." in path.parts:
+        raise ValueError(f"Caminho inseguro no manifesto de hashes: {relative}")
+    full = root + relative
+    try:
+        member = archive.getmember(full)
+    except KeyError as exc:
+        raise ValueError(f"Arquivo listado não está no pacote: {relative}") from exc
+    if not member.isfile():
+        raise ValueError(f"Membro não é arquivo regular: {relative}")
+    return member
+
+
+def verify_checksums(archive: tarfile.TarFile, root: str, checksum_path: str) -> int:
+    member = safe_member(archive, root, checksum_path)
+    lines = archive.extractfile(member).read().decode("utf-8").splitlines()
+    for line in lines:
+        expected, name = line.split(maxsplit=1)
+        name = name.lstrip("*")
+        item = safe_member(archive, root, name)
+        if sha256(archive.extractfile(item).read()) != expected:
+            raise ValueError(f"Hash interno divergente: {name}")
+    return len(lines)
+
+
+def quantile(values: list[float], probability: float) -> float:
+    return statistics.quantiles(values, n=100, method="inclusive")[round(probability * 100) - 1]
+
+
+def write_csv(path: Path, rows: list[dict]) -> None:
+    if not rows:
+        raise ValueError(f"Sem linhas para gravar em {path}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
+    remote_index_path = evidence_dir / "remote-archive-index.json"
+    remote_index = json.loads(remote_index_path.read_text(encoding="utf-8"))
+    remote_by_node = {item["node"]: item for item in remote_index["items"]}
+    protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
+    protocol_sha = sha256(protocol_path.read_bytes())
+    pinned_sources = {**protocol["source_hashes"], **protocol["analysis_source_hashes"]}
+    archives = sorted((evidence_dir / "raw-run-archives").glob("*.tar.gz"))
+    if len(archives) != len(EXPECTED_STATUS):
+        raise ValueError(f"Esperados 7 pacotes de execução; encontrados {len(archives)}")
+
+    accepted_nodes: set[str] = set()
+    provenance_rows: list[dict] = []
+    condition_rows: list[dict] = []
+    selected_rows: list[dict] = []
+    archive_hashes: dict[str, str] = {}
+    all_checks_passed = True
+
+    for outer_path in archives:
+        outer_bytes = outer_path.read_bytes()
+        outer_sha = sha256(outer_bytes)
+        archive_hashes[outer_path.name] = outer_sha
+        with tarfile.open(fileobj=io.BytesIO(outer_bytes), mode="r:gz") as outer:
+            names = set(outer.getnames())
+            roots = [name.split("/", 1)[0] + "/" for name in names if name.endswith("/status.json")]
+            if len(roots) != 1:
+                raise ValueError(f"Não foi possível identificar a raiz de {outer_path.name}")
+            root = roots[0]
+
+            def outer_json(name: str) -> dict:
+                return json.loads(outer.extractfile(safe_member(outer, root, name)).read())
+
+            status = outer_json("status.json")
+            plan = outer_json("plan.json")
+            source_hashes = outer_json("source-hashes.json")
+            git = outer_json("git-at-submission.json")
+            node = plan["collection"]["nodelist"]
+            expected_outer = remote_by_node.get(node)
+            if not expected_outer or expected_outer["sha256"] != outer_sha:
+                raise ValueError(f"Hash local não coincide com a transferência SFTP: {outer_path.name}")
+            if outer_path.name != f"{expected_outer['run']}.tar.gz":
+                raise ValueError(f"Arquivo não corresponde ao run registrado: {outer_path.name}")
+            if status["status"] != "ANALYSIS_COMPLETE_REVIEW_PENDING":
+                raise ValueError(f"Estado de análise inesperado para {node}: {status['status']}")
+            if (status["collection_job"], status["analysis_job"]) != EXPECTED_STATUS[node]:
+                raise ValueError(f"IDs de job divergentes para {node}")
+            if plan["phase"] != "pilot" or plan["purpose"] != "prospective-fixed-budget-calibration-not-formal":
+                raise ValueError(f"Fase/purpose inesperado para {node}")
+            if plan["formal_sizing_eligible"] is not False or plan["n_decision"] is not None:
+                raise ValueError(f"Plano de {node} aparece elegível para dimensionamento formal")
+            if plan["calibration_protocol_sha256"] != protocol_sha:
+                raise ValueError(f"Hash do protocolo divergente para {node}")
+
+            source_mismatches = [
+                key for key, expected in pinned_sources.items()
+                if source_hashes.get(key) != expected
+            ]
+            if source_mismatches:
+                raise ValueError(f"Fontes fixadas pelo protocolo divergentes em {node}: {source_mismatches}")
+            source_diff = outer.extractfile(safe_member(outer, root, "source.diff")).read()
+            if source_diff:
+                raise ValueError(f"Patch de fonte não vazio em {node}; revisão necessária")
+            outer_checksum_count = verify_checksums(outer, root, "package-checksums.sha256")
+
+            campaigns = [
+                name for name in names
+                if name.startswith(root + "source/campaigns/pcad-") and name.endswith(".tar.gz")
+            ]
+            if len(campaigns) != 1:
+                raise ValueError(f"Esperada uma campanha bruta em {node}; encontradas {len(campaigns)}")
+            campaign_member = outer.getmember(campaigns[0])
+            campaign_bytes = outer.extractfile(campaign_member).read()
+            campaign_sha = sha256(campaign_bytes)
+            inner_checksum_count = 0
+            with tarfile.open(fileobj=io.BytesIO(campaign_bytes), mode="r:gz") as inner:
+                inner_names = set(inner.getnames())
+                campaign_root = campaigns[0].rsplit("/", 1)[1][:-7] + "/"
+
+                def inner_bytes(name: str) -> bytes:
+                    return inner.extractfile(safe_member(inner, campaign_root, name)).read()
+
+                manifest = json.loads(inner_bytes("manifest.json"))
+                if manifest["hostname"] != node:
+                    raise ValueError(f"Host do manifesto divergente em {node}")
+                if manifest["parameters"]["repetitions"] != 30 or manifest["parameters"]["warmup"] != 5:
+                    raise ValueError(f"N/warmup divergente em {node}")
+                if manifest["condition_completeness_validation"]["result"] != "PASS":
+                    raise ValueError(f"Cobertura de condições reprovada em {node}")
+                if manifest["gpu_identity_validation"]["result"] != "PASS":
+                    raise ValueError(f"Identidade de GPU reprovada em {node}")
+                if manifest["clock_preflight"]["returncode"] != 0:
+                    raise ValueError(f"Preflight do relógio falhou em {node}")
+                if manifest["git"]["commit"] != git["head"].strip():
+                    raise ValueError(f"HEAD registrado não corresponde ao manifesto em {node}")
+
+                rows = list(csv.DictReader(io.StringIO(inner_bytes("transfer.csv").decode("utf-8"))))
+                expected_conditions = {
+                    (size, memory, direction, k)
+                    for size in SIZES for memory in MEMORIES for direction in DIRECTIONS for k in K_LEVELS
+                }
+                by_condition: dict[tuple[int, str, str, int], list[dict]] = {}
+                by_repetition: dict[int, list[dict]] = {}
+                for row in rows:
+                    condition = (int(row["bytes"]), row["host_memory"], row["direction"], int(row["k"]))
+                    repetition = int(row["repetition"])
+                    by_condition.setdefault(condition, []).append(row)
+                    by_repetition.setdefault(repetition, []).append(row)
+                    if row["operation_status"] != "OK":
+                        raise ValueError(f"Operação com status não OK em {node}")
+                    elapsed = float(row["elapsed_ms"])
+                    measured_gbps = float(row["GBps"])
+                    expected_gbps = int(row["bytes"]) / (elapsed * 1_000_000)
+                    if not math.isfinite(elapsed) or elapsed <= 0 or not math.isfinite(measured_gbps):
+                        raise ValueError(f"Medição não finita/positiva em {node}")
+                    if abs(measured_gbps - expected_gbps) > 0.00000051:
+                        raise ValueError(f"Banda gravada não corresponde a B/T em {node}")
+                    expected_integrity = "PASS" if row["direction"] == "D2H" else "NOT_DIRECTLY_CHECKED"
+                    if row["integrity_status"] != expected_integrity:
+                        raise ValueError(f"Estado de integridade inesperado em {node}/{row['direction']}")
+
+                if len(rows) != 4800 or set(by_condition) != expected_conditions:
+                    raise ValueError(f"Cobertura esperada 4800×160 não confere em {node}")
+                if set(by_repetition) != set(range(1, 31)) or any(len(items) != 160 for items in by_repetition.values()):
+                    raise ValueError(f"Repetições incompletas em {node}")
+                if any(len(items) != 30 for items in by_condition.values()):
+                    raise ValueError(f"Condição sem 30 medições em {node}")
+
+                for condition in sorted(by_condition):
+                    group = by_condition[condition]
+                    times = [float(row["elapsed_ms"]) for row in group]
+                    bws = [float(row["GBps"]) for row in group]
+                    condition_summary = {
+                        "node": node,
+                        "collection_job": status["collection_job"],
+                        "bytes": condition[0],
+                        "host_memory": condition[1],
+                        "direction": condition[2],
+                        "k": condition[3],
+                        "n_within_job": len(group),
+                        "mean_latency_ms": statistics.mean(times),
+                        "median_latency_ms": statistics.median(times),
+                        "q25_latency_ms": quantile(times, 0.25),
+                        "q75_latency_ms": quantile(times, 0.75),
+                        "sd_latency_ms": statistics.stdev(times),
+                        "min_latency_ms": min(times),
+                        "max_latency_ms": max(times),
+                        "mean_row_bandwidth_gbs": statistics.mean(bws),
+                        "sum_bytes_over_sum_time_gbs": sum(condition[0] for _ in group) / (sum(times) * 1_000_000),
+                        "integrity_status": group[0]["integrity_status"],
+                    }
+                    condition_rows.append(condition_summary)
+                    if condition[0] == 268435456 and condition[3] == 1:
+                        selected_rows.append(condition_summary)
+
+                identity = manifest["gpu_identity_validation"]
+                recorded_gpus = sorted(set(row["gpu_name"] for row in rows))
+                recorded_bus = sorted(set(row["pci_bus_id"] for row in rows))
+                if recorded_gpus != identity["gpu_names"] or recorded_bus != identity["pci_bus_ids"]:
+                    raise ValueError(f"GPU/BusID não coincide entre linhas e manifesto: {node}")
+                if identity["single_gpu_identity"] is not True:
+                    raise ValueError(f"Manifesto não prova uma GPU única em {node}")
+                inner_checksum_count = verify_checksums(inner, campaign_root, "checksums.sha256")
+
+            accepted_nodes.add(node)
+            status_entries = len(git.get("status", "").splitlines())
+            provenance_rows.append({
+                "node": node,
+                "collection_job": status["collection_job"],
+                "analysis_job": status["analysis_job"],
+                "campaign_id": manifest["campaign_id"],
+                "gpu": recorded_gpus[0],
+                "bus_id": recorded_bus[0],
+                "git_head": git["head"].strip(),
+                "branch": git["branch"].strip(),
+                "submission_status_entries": status_entries,
+                "source_diff_bytes": len(source_diff),
+                "protocol_sha256_match": True,
+                "fixed_source_hashes_match": len(pinned_sources),
+                "outer_archive": outer_path.name,
+                "outer_archive_sha256": outer_sha,
+                "campaign_archive": campaigns[0].rsplit("/", 1)[-1],
+                "campaign_archive_sha256": campaign_sha,
+                "outer_package_checksum_entries": outer_checksum_count,
+                "campaign_checksum_entries": inner_checksum_count,
+                "recorded_rows": len(rows),
+                "conditions": len(expected_conditions),
+                "repetitions_per_condition": 30,
+                "warmups_per_condition_excluded_from_csv": 5,
+                "h2d_integrity_status": "NOT_DIRECTLY_CHECKED",
+                "d2h_integrity_status": "PASS",
+                "analysis_status": status["status"],
+                "scientific_review": "PENDING",
+                "formal_approved": False,
+            })
+
+    if accepted_nodes != set(EXPECTED_STATUS):
+        raise ValueError(f"Nós esperados não foram auditados: {sorted(set(EXPECTED_STATUS)-accepted_nodes)}")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    write_csv(output_dir / "calibration-block1-provenance.csv", sorted(provenance_rows, key=lambda r: r["node"]))
+    write_csv(output_dir / "calibration-block1-all-conditions.csv", sorted(condition_rows, key=lambda r: (r["node"], r["bytes"], r["host_memory"], r["direction"], r["k"])))
+    write_csv(output_dir / "calibration-block1-selected-condition.csv", sorted(selected_rows, key=lambda r: (r["node"], r["host_memory"], r["direction"])))
+
+    grouped = {(row["node"], row["host_memory"], row["direction"]): row for row in selected_rows}
+    presentation_rows = []
+    for node in sorted(accepted_nodes):
+        page_h2d = grouped[(node, "pageable", "H2D")]["sum_bytes_over_sum_time_gbs"]
+        pin_h2d = grouped[(node, "pinned", "H2D")]["sum_bytes_over_sum_time_gbs"]
+        page_d2h = grouped[(node, "pageable", "D2H")]["sum_bytes_over_sum_time_gbs"]
+        pin_d2h = grouped[(node, "pinned", "D2H")]["sum_bytes_over_sum_time_gbs"]
+        presentation_rows.append({
+            "node": node,
+            "pageable_h2d_gbs": page_h2d,
+            "pinned_h2d_gbs": pin_h2d,
+            "pageable_d2h_gbs": page_d2h,
+            "pinned_d2h_gbs": pin_d2h,
+            "pinned_higher_h2d": pin_h2d > page_h2d,
+            "pinned_higher_d2h": pin_d2h > page_d2h,
+            "h2d_integrity_status": "NOT_DIRECTLY_CHECKED",
+            "d2h_integrity_status": "PASS",
+            "j_jobs": 1,
+            "n_repetitions": 30,
+        })
+    with (output_dir / "calibration-block1-presentation.json").open("w", encoding="utf-8") as stream:
+        json.dump({
+            "condition": {"bytes": 268435456, "bytes_label": "256 MiB", "k": 1, "repetitions": 30},
+            "summary_measure": "sum(bytes) / (sum(elapsed_ms) * 1e6), decimal GB/s",
+            "interpretation_limit": "one job per node; within-job repetitions do not estimate between-job uncertainty; H2D data integrity was not directly checked",
+            "rows": presentation_rows,
+        }, stream, ensure_ascii=False, indent=2)
+        stream.write("\n")
+
+    result = {
+        "status": "PASS_TECHNICAL_REVIEW_PENDING",
+        "protocol_sha256": protocol_sha,
+        "remote_retrieved_utc": remote_index["retrieved_utc"],
+        "raw_archives": len(provenance_rows),
+        "total_recorded_timed_rows": sum(row["recorded_rows"] for row in provenance_rows),
+        "conditions_per_node": 160,
+        "repetitions_per_condition": 30,
+        "warmups_per_condition_excluded_from_csv": 5,
+        "completed_nodes": sorted(accepted_nodes),
+        "campaign_formal_approved": False,
+        "included_in_primary_reviewed_base": False,
+        "source_hash_mismatches": 0,
+        "outer_archive_hashes": archive_hashes,
+        "h2d_integrity_status": "NOT_DIRECTLY_CHECKED",
+        "d2h_integrity_status": "PASS",
+        "interpretation": "Recorded pilot/calibration measurements, not warm-up-only. Technical package checks pass. The data remain outside the reviewed 20-job base and cannot estimate between-job precision because J=1 per node.",
+        "all_checks_passed": all_checks_passed,
+    }
+    (output_dir / "calibration-block1-audit.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return result
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--evidence", type=Path, default=DEFAULT_EVIDENCE)
+    parser.add_argument("--protocol", type=Path, default=DEFAULT_PROTOCOL)
+    parser.add_argument("--output", type=Path, default=DEFAULT_EVIDENCE / "analysis")
+    args = parser.parse_args()
+    result = audit(args.evidence.resolve(), args.protocol.resolve(), args.output.resolve())
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -21,10 +21,27 @@ C = "http://schemas.openxmlformats.org/drawingml/2006/chart"
 
 
 class PresentationTests(unittest.TestCase):
-    def test_current_deck_has_thirteen_slides_and_visible_chart_images(self):
+    def test_current_deck_has_fourteen_slides_calibration_after_results_and_visible_charts(self):
         with zipfile.ZipFile(FINAL) as archive:
             presentation = ET.fromstring(archive.read("ppt/presentation.xml"))
-            self.assertEqual(len(presentation.findall(f".//{{{P}}}sldId")), 13)
+            slide_ids = presentation.findall(f".//{{{P}}}sldId")
+            self.assertEqual(len(slide_ids), 14)
+            rels = ET.fromstring(archive.read("ppt/_rels/presentation.xml.rels"))
+            targets = {r.get("Id"): r.get("Target") for r in rels}
+            eighth = targets[slide_ids[7].get(f"{{{update.R}}}id")]
+            self.assertEqual(eighth, "/ppt/slides/slide14.xml")
+            calibration = ET.fromstring(archive.read("ppt/slides/slide14.xml"))
+            text = "\n".join(update.shape_text(shape) for shape in calibration.findall(f".//{{{P}}}sp"))
+            self.assertIn("Calibração exploratória: sete nós, J=1", text)
+            self.assertIn("Cinco warm-ups por condição foram descartados", text)
+            self.assertIn("H2D NOT_DIRECTLY_CHECKED", text)
+            self.assertIn("10.08", text)
+            diagnostic = ET.fromstring(archive.read("ppt/slides/slide8.xml"))
+            diagnostic_text = "\n".join(update.shape_text(shape) for shape in diagnostic.findall(f".//{{{P}}}sp"))
+            self.assertIn("Previsão melhora em Poti2; causa permanece aberta", diagnostic_text)
+            self.assertIn("2,29–4,04%", diagnostic_text)
+            self.assertIn("14,37–15,64%", diagnostic_text)
+            self.assertIn("Lunaris não repetiu a melhora", diagnostic_text)
             for slide_no in (6, 7):
                 slide = ET.fromstring(archive.read(f"ppt/slides/slide{slide_no}.xml"))
                 image = next(pic for pic in slide.findall(f".//{{{P}}}pic")
@@ -41,7 +58,7 @@ class PresentationTests(unittest.TestCase):
             update.build(SOURCE, output, DATA)
             with zipfile.ZipFile(output) as archive:
                 presentation = ET.fromstring(archive.read("ppt/presentation.xml"))
-                self.assertEqual(len(presentation.findall(f".//{{{P}}}sldId")), 13)
+                self.assertEqual(len(presentation.findall(f".//{{{P}}}sldId")), 14)
                 themes = [ET.fromstring(archive.read(name)) for name in archive.namelist()
                           if name.startswith("ppt/") and "/theme/" in name and name.endswith(".xml")]
                 self.assertTrue(themes)
@@ -57,6 +74,14 @@ class PresentationTests(unittest.TestCase):
                 self.assertIn("Nenhuma medição gerada por IA", text)
                 self.assertIn("Revisão final do autor pendente", text)
                 self.assertIn("ppt/notesSlides/notesSlide13.xml", archive.namelist())
+                slide14 = ET.fromstring(archive.read("ppt/slides/slide14.xml"))
+                table_text = "\n".join(update.shape_text(shape) for shape in slide14.findall(f".//{{{P}}}sp"))
+                self.assertIn("B = 256 MiB · K = 1", table_text)
+                self.assertIn("33.600 medições", table_text)
+                self.assertIn("Cinco warm-ups por condição foram descartados", table_text)
+                self.assertIn("J=1", table_text)
+                self.assertIn("27.97", table_text)
+                self.assertIn("ppt/notesSlides/notesSlide14.xml", archive.namelist())
                 for slide_no, direction in ((6, "h2d"), (7, "d2h")):
                     slide = ET.fromstring(archive.read(f"ppt/slides/slide{slide_no}.xml"))
                     image = next(pic for pic in slide.findall(f".//{{{P}}}pic")

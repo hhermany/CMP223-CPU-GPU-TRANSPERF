@@ -2,9 +2,11 @@
 import argparse,datetime,json,shutil,tarfile,hashlib,subprocess
 from pathlib import Path
 from fluxo_etapa2 import sha
-p=argparse.ArgumentParser();p.add_argument('--analysis',type=Path,required=True);p.add_argument('--out',type=Path);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--analysis',type=Path,required=True);p.add_argument('--out',type=Path);p.add_argument('--queue-state',type=Path);a=p.parse_args()
 root=Path(__file__).resolve().parents[1]
-queue_state_path=root/'docs/scientific-validation-20261025/calibration-state-20261025T024109Z.json'
+queue_state_path=a.queue_state or max((root/'docs/scientific-validation-20261025').glob('calibration-state-*.json'))
+if not queue_state_path.is_absolute(): queue_state_path=root/queue_state_path
+if not queue_state_path.is_file(): raise SystemExit(f'Fotografia de fila ausente: {queue_state_path}')
 def git(*args):
  return subprocess.run(['git','-C',str(root),*args],check=True,capture_output=True,text=True).stdout.strip()
 source_changes=git('status','--porcelain','--untracked-files=all')
@@ -38,6 +40,14 @@ for entry in tracked:
   shutil.copy2(source,target)
  
 shutil.copytree(a.analysis,out/'pilot-analysis',ignore=shutil.ignore_patterns('__pycache__','*.pyc','package-checksums.sha256'))
+(out/'docs/PENDENCIAS-ETAPA2.json').write_text(json.dumps({**json.loads((out/'docs/PENDENCIAS-ETAPA2.json').read_text()),'items':[
+ {**item,'status':'PREPARATION_GENERATED_VALIDATION_PENDING','acceptance':'Pacote criado deste commit limpo; validação independente de extração e hashes ainda será registrada.'} if item['id']=='final-bundle' else item
+ for item in json.loads((out/'docs/PENDENCIAS-ETAPA2.json').read_text())['items']
+]},indent=2,ensure_ascii=False)+'\n')
+index_path=out/'docs/INDICE-ETAPA2.md'
+index_lines=index_path.read_text().splitlines()
+index_lines[2]=f"Estado: esta preparação reproduz o commit `{source_commit}` da branch `{source_branch}` e inclui a calibração exploratória auditada. É uma preparação revisável, não uma entrega final; veja `README.md` e `bundle-source.json`. A campanha formal ainda depende de precisão e controles. Nenhum arquivo foi enviado ao Moodle."
+index_path.write_text('\n'.join(index_lines)+'\n')
 (out/'bundle-source.json').write_text(json.dumps({
  'source_branch':source_branch,'source_commit':source_commit,'source_tree_clean':True,
  'tracked_project_files':len([x for x in tracked if x]),'analysis_status':state['status'],
@@ -47,16 +57,25 @@ shutil.copytree(a.analysis,out/'pilot-analysis',ignore=shutil.ignore_patterns('_
 },indent=2)+'\n')
 queue_evidence=json.loads(queue_state_path.read_text())
 complete_nodes=', '.join(item['node'] for item in queue_evidence['complete_pairs'])
-pending_nodes='; '.join(f"{item['node']} ({item['collection_state']}; {item['analysis_state']})" for item in queue_evidence['pending_pairs'])
+pending_nodes='; '.join(f"{item['job_id']} {item['state']} ({item.get('node', 'nó não informado')}; {item.get('reason', 'motivo não informado')})" for item in queue_evidence.get('active_queue',[]) if item.get('state')=='PENDING') or 'nenhum job PENDING no snapshot'
+controller=queue_evidence.get('controller',{})
+review=queue_evidence.get('review_job',{})
+draco3=queue_evidence.get('draco3_collection_job',{})
+controller_summary=f"controlador {controller.get('job_id', 'não identificado')} {controller.get('state', 'sem estado')}"
+review_summary=f"revisão {review.get('job_id', 'não identificada')} {review.get('state', 'sem estado')}"
+draco3_summary=f"Draco3 {draco3.get('job_id', 'sem job')} — {draco3.get('interpretation', 'sem informação adicional')}" if draco3 else 'Draco3 sem entrada específica neste snapshot'
+tupi4=queue_evidence.get('tupi4', 'Tupi4 não consta no índice operacional consultado.')
 (out/'README.md').write_text(f'''# CMP223 — preparação da Etapa 2
 
 **Estado:** pacote de preparação revisável; não é entrega final. Prazo da atividade “Etapa 2: Parcial” confirmado no Moodle para 08/11/2026 às 23h59. Nenhum arquivo foi enviado ao Moodle nesta preparação.
 
 A base científica revisada contém 20 jobs e 89.600 medições em oito nós físicos; o inventário técnico cobre 11/11 famílias. Nenhum dos seis nós com J=3 atinge semi-amplitude relativa de 5% em todas as 160 condições. A campanha formal continua não aprovada.
 
-Na consulta somente leitura ao Slurm em {queue_evidence['observed_utc']}, sete pares ({complete_nodes}) estavam tecnicamente completos com código 0:0, ainda pendentes de revisão científica e fora da base revisada. Permaneciam pendentes: {pending_nodes}. O controlador 833011 seguia em execução e a revisão 833015 aguardava dependência. Bloqueio observado: {queue_evidence['pending_pairs'][1]['reason']}. {queue_evidence['tupi4']} Consulte `docs/scientific-validation-20261025/calibration-state-20261025T024109Z.json`; estado de fila é uma fotografia temporal, e `COMPLETED` não valida dados ou inferências.
+Na consulta somente leitura ao Slurm em {queue_evidence['observed_utc']}, sete pares ({complete_nodes}) estavam tecnicamente completos com código 0:0, ainda pendentes de revisão científica e fora da base revisada. Jobs que aguardavam: {pending_nodes}. O {controller_summary}; a {review_summary}. {draco3_summary} {tupi4} Consulte `{queue_state_path.relative_to(root)}`; estado de fila é uma fotografia temporal, e `COMPLETED` não valida dados ou inferências.
 
-O deck atualizado tem 13 slides; H2D/D2H mostram a mesma condição B=256 MiB, K=1 nos seis nós J=3/N=30, sem intervalos de confiança. Todos os 13 slides foram inspecionados no Keynote; gráficos 6–7 e declaração 13 foram conferidos em detalhe. O autor ainda precisa revisar interpretação/notas e ensaiar. As notas e `docs/uso-de-ia.md` detalham agente, autonomia, dados, método, critérios, validação pendente e partes assistidas.
+O deck atualizado tem 14 slides; H2D/D2H mostram a mesma condição B=256 MiB, K=1 nos seis nós J=3/N=30, sem intervalos de confiança. A tabela dos sete nós, o diagnóstico de Poti2, a distinção N/J e a declaração de IA foram conferidos visualmente no Keynote; os slides 8–10 e 14 passaram por inspeção da versão atual. O autor ainda precisa conferir interpretação/notas e ensaiar. As notas e `docs/uso-de-ia.md` detalham agente, autonomia, dados, método, critérios, validação pendente e partes assistidas.
+
+Os sete pacotes de calibração também estão incluídos em `manuscript/evidence/calibration-20261024/`: 33.600 tentativas medidas em 160 condições × N=30 por nó, após excluir cinco warm-ups por condição. O resultado é exploratório e separado da base principal; J=1 por nó, H2D não foi diretamente verificado e a revisão científica segue pendente. O auditor reproduzível é `scripts/auditar_calibracao_bloco1.py`.
 
 Todos os arquivos rastreados pelo commit Git de origem estão incluídos, junto com a análise suplementar de seis jobs. Essa análise foi incluída somente após conferir os hashes de transfer.csv e manifest.json contra sua proveniência; é um recorte exploratório separado da base de 20 jobs. Arquivos ignorados/não rastreados, resíduos e o runtime Guix externo de aproximadamente 479 MiB não são incluídos. O descriptor e os hashes do ambiente permanecem no projeto. Isso é uma preparação completa do conteúdo versionado, não um arquivo integral de todo o estado operacional externo.
 
@@ -69,7 +88,8 @@ Todos os arquivos rastreados pelo commit Git de origem estão incluídos, junto 
 - `analysis/etapa2.Rmd`: caderno computacional por bateria; exige R/RMarkdown no ambiente descrito para renderização.
 - `pilot-analysis/analysis/RESULTADOS-GERADOS.md`: tabelas do recorte exploratório suplementar de seis jobs; não é a base revisada de 20 jobs.
 - `pilot-analysis/analysis/*between-jobs.png`: figuras desse mesmo recorte (K=1; todos os K nos CSVs/modelos).
-- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx`: apresentação de 13 slides, toda inspecionada no Keynote; interpretação/notas ainda requerem revisão humana.
+- `manuscript/evidence/calibration-20261024/`: auditoria, proveniência, tabela derivada e sete arquivos brutos da calibração v2; não misturar aos seis jobs suplementares nem à base revisada.
+- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx`: apresentação de 14 slides; os slides atuais 8–10 e 14 foram inspecionados no Keynote; interpretação/notas ainda requerem revisão humana.
 - `presentation/etapa2/CMP223-Etapa2-fonte.pptx`: fonte editável de 12 slides usada para reconstrução; comando reproduzível em `presentation/etapa2/README.md`.
 - `presentation/etapa2/dados-graficos.json`: dados e hash da fonte dos gráficos; atualizar com `scripts/preparar_dados_slides.py`.
 - `scripts/atualizar_apresentacao_etapa2.py`: atualiza textos/caches OOXML, renderiza os gráficos em PNG e acrescenta a declaração de IA; dependência fixada em `presentation/etapa2/requirements-deck.txt`.
@@ -88,10 +108,10 @@ Todos os arquivos rastreados pelo commit Git de origem estão incluídos, junto 
 | Programação literal | 2 | RMarkdown, análise por código e interpretação no manuscrito | Renderização do caderno exige runtime R descrito |
 | Boas práticas de controle experimental | 2 | Duas fases, logs, snapshots, falhas e limites | Observação não equivale a controle total |
 | Ferramentas de ciência de dados | 2 | R, tidy data, dplyr/readr e ggplot2 | Aplicação registrada; conclusões seguem exploratórias |
-| Qualidade da apresentação | 2 | PPTX de 13 slides, verificado visualmente em Keynote, gráficos consistentes e declaração de IA | Interpretação/notas pelo autor e ensaio pendentes |
+| Qualidade da apresentação | 2 | PPTX de 14 slides; gráficos consistentes, diagnóstico com validação retida, calibração separada e declaração de IA | Interpretação/notas pelo autor e ensaio pendentes |
 | Opinião geral sobre progresso/validação | 4 | Evidências, decisões, incertezas e pendências explícitas | Depende do autor e da avaliação docente |
 
-O Projeto.pdf exige declaração transparente de uso de IA no relatório e na apresentação. A declaração está em `docs/uso-de-ia.md`, no manuscrito e no slide 13 com notas. A revisão humana final é explicitamente pendente.
+O Projeto.pdf exige declaração transparente de uso de IA no relatório e na apresentação. A declaração está em `docs/uso-de-ia.md`, no manuscrito e no slide 14 com notas. A revisão humana final é explicitamente pendente.
 
 ## Reconstruir somente a análise incluída
 
