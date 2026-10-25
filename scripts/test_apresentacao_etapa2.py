@@ -1,4 +1,4 @@
-"""Testa a atualização OOXML do deck, os caches dos gráficos e a declaração de IA."""
+"""Verifica o deck condensado, seus dados, figuras e transparência."""
 from __future__ import annotations
 
 import json
@@ -18,100 +18,97 @@ DATA = ROOT / "presentation/etapa2/dados-graficos.json"
 P = "http://schemas.openxmlformats.org/presentationml/2006/main"
 A = "http://schemas.openxmlformats.org/drawingml/2006/main"
 C = "http://schemas.openxmlformats.org/drawingml/2006/chart"
+PKG = "http://schemas.openxmlformats.org/package/2006/relationships"
+
+
+def deck_slides(archive: zipfile.ZipFile) -> list[str]:
+    presentation = ET.fromstring(archive.read("ppt/presentation.xml"))
+    rels = ET.fromstring(archive.read("ppt/_rels/presentation.xml.rels"))
+    targets = {rel.get("Id"): rel.get("Target") for rel in rels}
+    return [targets[item.get(f"{{{update.R}}}id")]
+            for item in presentation.findall(f".//{{{P}}}sldId")]
+
+
+def shape_texts(archive: zipfile.ZipFile, target: str) -> list[str]:
+    slide = ET.fromstring(archive.read(target.lstrip("/")))
+    return [update.shape_text(shape) for shape in slide.findall(f".//{{{P}}}sp")]
 
 
 class PresentationTests(unittest.TestCase):
-    def test_current_deck_has_fourteen_slides_calibration_after_results_and_visible_charts(self):
+    def test_final_deck_has_nine_slides_in_presentation_order(self):
+        expected = [
+            "/ppt/slides/slide1.xml", "/ppt/slides/slide2.xml", "/ppt/slides/slide3.xml",
+            "/ppt/slides/slide5.xml", "/ppt/slides/slide6.xml", "/ppt/slides/slide14.xml",
+            "/ppt/slides/slide11.xml", "/ppt/slides/slide12.xml", "/ppt/slides/slide13.xml",
+        ]
         with zipfile.ZipFile(FINAL) as archive:
-            content_types = archive.read("[Content_Types].xml")
-            self.assertIn(b"<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"", content_types)
-            presentation = ET.fromstring(archive.read("ppt/presentation.xml"))
-            slide_ids = presentation.findall(f".//{{{P}}}sldId")
-            self.assertEqual(len(slide_ids), 14)
-            rels = ET.fromstring(archive.read("ppt/_rels/presentation.xml.rels"))
-            targets = {r.get("Id"): r.get("Target") for r in rels}
-            eighth = targets[slide_ids[7].get(f"{{{update.R}}}id")]
-            self.assertEqual(eighth, "/ppt/slides/slide14.xml")
-            calibration = ET.fromstring(archive.read("ppt/slides/slide14.xml"))
-            text = "\n".join(update.shape_text(shape) for shape in calibration.findall(f".//{{{P}}}sp"))
-            self.assertIn("Calibração exploratória: nove nós, J=1", text)
-            self.assertIn("43.200 medições", text)
-            self.assertIn("Cinco warm-ups/condição descartados", text)
-            self.assertIn("9/9 jobs PASS", text)
-            self.assertIn("720 contrastes", text)
-            self.assertIn("pinned > pageable nos nove", text)
-            self.assertIn("CSV NOT_DIRECTLY_CHECKED por linha", text)
-            self.assertIn("10.08", text)
-            diagnostic = ET.fromstring(archive.read("ppt/slides/slide8.xml"))
-            diagnostic_text = "\n".join(update.shape_text(shape) for shape in diagnostic.findall(f".//{{{P}}}sp"))
-            self.assertIn("Previsão melhora em Poti2; causa permanece aberta", diagnostic_text)
-            self.assertIn("2,29–4,04%", diagnostic_text)
-            self.assertIn("14,37–15,64%", diagnostic_text)
-            self.assertIn("Lunaris não repetiu a melhora", diagnostic_text)
-            for slide_no in (6, 7):
-                slide = ET.fromstring(archive.read(f"ppt/slides/slide{slide_no}.xml"))
-                image = next(pic for pic in slide.findall(f".//{{{P}}}pic")
-                             if pic.find(f".//{{{P}}}cNvPr").get("name", "").startswith("Gráfico"))
-                rel_id = image.find(f".//{{{A}}}blip").get(f"{{{update.R}}}embed")
-                rels = ET.fromstring(archive.read(f"ppt/slides/_rels/slide{slide_no}.xml.rels"))
-                target = next(r.get("Target") for r in rels if r.get("Id") == rel_id)
-                self.assertTrue(archive.read(target.lstrip("/")).startswith(b"\x89PNG\r\n\x1a\n"))
+            self.assertEqual(deck_slides(archive), expected)
+            self.assertIn(b"<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"",
+                          archive.read("[Content_Types].xml"))
+            method = " ".join(shape_texts(archive, expected[2]))
+            for phrase in ("160 condições", "seed registrada", "cinco warm-ups excluídos",
+                           "sincronização final", "conclusão no host", "GB/s decimais"):
+                self.assertIn(phrase, method)
+            provenance = " ".join(shape_texts(archive, expected[3]))
+            self.assertIn("Slurm 833139", provenance)
+            self.assertIn("uma campanha Tupi4", provenance)
+            self.assertIn("não reexecuta a coleta nem o estudo inteiro", provenance)
+            opening = " ".join(shape_texts(archive, expected[0]))
+            self.assertIn("Transferência RAM → GPU", opening)
+            self.assertIn("reexecução analítica parcial", opening)
+            self.assertNotIn("GPURAM", opening)
 
-    def test_deck_has_updated_values_and_complete_ai_declaration(self):
+    def test_calibration_table_contains_ten_nodes_and_limits(self):
+        with zipfile.ZipFile(FINAL) as archive:
+            slide = ET.fromstring(archive.read("ppt/slides/slide14.xml"))
+            text = "\n".join(update.shape_text(shape) for shape in slide.findall(f".//{{{P}}}sp"))
+            for phrase in ("Calibração suplementar: 10 nós, J=1", "48.000 medições",
+                           "800 contrastes", "10/10 jobs PASS", "NOT_DIRECTLY_CHECKED",
+                           "fora da base principal", "tupi4", "10.08"):
+                self.assertIn(phrase, text)
+            self.assertEqual(len([line for line in text.splitlines()
+                                  if line.strip() in {"beagle", "blaise", "cidia", "grace2", "hype5",
+                                                      "lunaris", "poti2", "saude", "sirius", "tupi4"}]), 10)
+
+    def test_combined_main_chart_is_linked_and_claim_is_qualified(self):
+        with zipfile.ZipFile(FINAL) as archive:
+            slide = ET.fromstring(archive.read("ppt/slides/slide6.xml"))
+            images = [pic for pic in slide.findall(f".//{{{P}}}pic")
+                      if pic.find(f".//{{{P}}}cNvPr").get("name") == "Gráficos H2D e D2H combinados"]
+            self.assertEqual(len(images), 1)
+            image = images[0]
+            metadata = image.find(f".//{{{P}}}cNvPr")
+            self.assertEqual(metadata.get("name"), "Gráficos H2D e D2H combinados")
+            self.assertIn("sem intervalos de confiança", metadata.get("descr"))
+            rel_id = image.find(f".//{{{A}}}blip").get(f"{{{update.R}}}embed")
+            rels = ET.fromstring(archive.read("ppt/slides/_rels/slide6.xml.rels"))
+            target = next(rel.get("Target") for rel in rels if rel.get("Id") == rel_id)
+            self.assertTrue(archive.read(target.lstrip("/")).startswith(b"\x89PNG\r\n\x1a\n"))
+            calibration = ET.fromstring(archive.read("ppt/slides/slide14.xml"))
+            self.assertEqual(len(calibration.findall(f".//{{{P}}}pic")), 1)  # logo do template
+
+    def test_build_preserves_ai_disclosure_notes_and_stage3_limits(self):
         data = json.loads(DATA.read_text())
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "presentation.pptx"
             update.build(SOURCE, output, DATA)
             with zipfile.ZipFile(output) as archive:
-                presentation = ET.fromstring(archive.read("ppt/presentation.xml"))
-                self.assertEqual(len(presentation.findall(f".//{{{P}}}sldId")), 14)
-                themes = [ET.fromstring(archive.read(name)) for name in archive.namelist()
-                          if name.startswith("ppt/") and "/theme/" in name and name.endswith(".xml")]
-                self.assertTrue(themes)
-                self.assertTrue(all(font.get("typeface") == "Arial"
-                                    for theme in themes
-                                    for font in theme.findall(".//{http://schemas.openxmlformats.org/drawingml/2006/main}latin")))
-                slide13 = ET.fromstring(archive.read("ppt/slides/slide13.xml"))
-                text = "\n".join(update.shape_text(shape) for shape in slide13.findall(f".//{{{P}}}sp"))
-                self.assertIn("ChatGPT/Codex (OpenAI)", text)
-                self.assertIn("Claude Code/Cowork", text)
-                self.assertIn("Perplexity", text)
-                self.assertIn("Projeto.pdf", text)
-                self.assertIn("Nenhuma medição gerada por IA", text)
-                self.assertIn("Revisão final do autor pendente", text)
-                self.assertIn("ppt/notesSlides/notesSlide13.xml", archive.namelist())
-                progress = ET.fromstring(archive.read("ppt/slides/slide12.xml"))
-                progress_text = "\n".join(update.shape_text(shape) for shape in progress.findall(f".//{{{P}}}sp"))
-                self.assertIn("calibração: 9/11 nós, J=1, 43.200 medições", progress_text)
-                self.assertIn("semi-amplitude relativa ≤5%", progress_text)
-                self.assertIn("Resolver timeout/revisão", progress_text)
-                self.assertNotIn("11/11 famílias", progress_text)
-                slide14 = ET.fromstring(archive.read("ppt/slides/slide14.xml"))
-                table_text = "\n".join(update.shape_text(shape) for shape in slide14.findall(f".//{{{P}}}sp"))
-                self.assertIn("B = 256 MiB · K = 1", table_text)
-                self.assertIn("43.200 medições", table_text)
-                self.assertIn("720 contrastes", table_text)
-                self.assertIn("Cinco warm-ups/condição descartados", table_text)
-                self.assertIn("J=1", table_text)
-                self.assertIn("27.97", table_text)
-                self.assertIn("ppt/notesSlides/notesSlide14.xml", archive.namelist())
-                notes = ET.fromstring(archive.read("ppt/notesSlides/notesSlide14.xml"))
-                notes_text = " ".join(node.text or "" for node in notes.findall(f".//{{{A}}}t"))
-                self.assertIn("Seed do plano", notes_text)
-                self.assertIn("0,023%", notes_text)
-                self.assertIn("0,881 a 1,170", notes_text)
-                for slide_no, direction in ((6, "h2d"), (7, "d2h")):
-                    slide = ET.fromstring(archive.read(f"ppt/slides/slide{slide_no}.xml"))
-                    image = next(pic for pic in slide.findall(f".//{{{P}}}pic")
-                                 if pic.find(f".//{{{P}}}cNvPr").get("name", "").startswith("Gráfico"))
-                    self.assertIsNotNone(image)
-                    description = image.find(f".//{{{P}}}cNvPr").get("descr")
-                    self.assertIn("sem intervalos de confiança", description)
-                    rels = ET.fromstring(archive.read(f"ppt/slides/_rels/slide{slide_no}.xml.rels"))
-                    target = next(r.get("Target") for r in rels
-                                  if r.get("Id") == image.find(f".//{{{A}}}blip").get(f"{{{update.R}}}embed"))
-                    image_part = target.lstrip("/")
-                    self.assertTrue(archive.read(image_part).startswith(b"\x89PNG\r\n\x1a\n"))
+                slides = deck_slides(archive)
+                self.assertEqual(len(slides), 9)
+                ai_text = " ".join(shape_texts(archive, slides[8]))
+                for phrase in ("ChatGPT/Codex", "Claude Code/Cowork", "Perplexity",
+                               "Projeto.pdf", "nenhuma medição foi gerada por IA"):
+                    self.assertIn(phrase, ai_text)
+                stage3 = " ".join(shape_texts(archive, slides[7]))
+                self.assertIn("semi-amplitude relativa ≤5%", stage3)
+                self.assertIn("Campanha formal ainda não aprovada", stage3)
+                limits = " ".join(shape_texts(archive, slides[6]))
+                self.assertIn("não a coleta nem todo o estudo", limits)
+                notes = ET.fromstring(archive.read("ppt/notesSlides/notesSlide5.xml"))
+                note_text = " ".join(node.text or "" for node in notes.findall(f".//{{{A}}}t"))
+                self.assertIn("não repete o estudo independentemente", note_text)
+                chart_text = " ".join(shape_texts(archive, slides[4]))
+                self.assertIn("sem intervalos de confiança", chart_text)
                 for number, direction in ((1, "H2D"), (2, "D2H")):
                     chart = ET.fromstring(archive.read(f"ppt/slides/charts/chart{number}.xml"))
                     series = chart.findall(f".//{{{C}}}ser")

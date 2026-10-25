@@ -1,0 +1,289 @@
+{
+  "schema": "cmp223-analysis-reexecution-receipt.v1",
+  "scope": "single_campaign_analysis_render",
+  "interpretation": "Re-executes the R analysis and RMarkdown rendering for one archived Tupi4 campaign. It does not repeat physical data collection, independently replicate the experiment, or rerun every project analysis and manuscript step end to end.",
+  "execution": {
+    "slurm_job_id": "833139",
+    "partition": "shared",
+    "compute_node": "draco4",
+    "resource_scope": "CPU-only R analysis/render; no GPU benchmark was launched",
+    "job_start_local": "2026-10-25 15:04:07 America/Sao_Paulo",
+    "job_end_local": "2026-10-25 15:07:37 America/Sao_Paulo",
+    "render_start_utc": "2026-10-25T18:07:33.930840+00:00",
+    "render_end_utc": "2026-10-25T18:07:37.572359+00:00",
+    "render_returncode": 0,
+    "analysis_returncode": 0
+  },
+  "campaign": {
+    "id": "pcad-tupi4-job833110_20261025T171018Z",
+    "node": "tupi4",
+    "gpu": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "commit": "2f3ca52cb9484043fc06d0700a108fc8d759d3e4",
+    "source_tree_dirty_before_run": true,
+    "repetitions_per_condition": 30,
+    "warmups_per_condition_excluded": 5,
+    "seed": 242520,
+    "rows": 4800,
+    "files": [
+      {
+        "path": "campaigns/pcad-tupi4-job833110_20261025T171018Z/transfer.csv",
+        "bytes": 495505,
+        "sha256": "6840f4732ff69b0cefd3ed1effab6b80d8bb46b7501c4eb932327815a92242ab"
+      },
+      {
+        "path": "campaigns/pcad-tupi4-job833110_20261025T171018Z/manifest.json",
+        "bytes": 21398,
+        "sha256": "554a208c0ad92bd56bf66dc3411db257cb147af6e0d22527279fa8e18cebe167"
+      },
+      {
+        "path": "campaigns/pcad-tupi4-job833110_20261025T171018Z/benchmark_source.cu",
+        "bytes": 26760,
+        "sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3"
+      },
+      {
+        "path": "campaigns/pcad-tupi4-job833110_20261025T171018Z/checksums.sha256",
+        "bytes": 4821,
+        "sha256": "caef436e17cd87d10392027768aebe48cc71b707619baa32b7ee4e6654c1027d"
+      }
+    ],
+    "archived_campaign_tar_gz": {
+      "path": "manuscript/evidence/calibration-20261025/remote-runs/tupi4-job833110-20261025T171018Z/pcad-tupi4-job833110_20261025T171018Z.tar.gz",
+      "bytes": 110299,
+      "sha256": "0b5a9a6c95c080b831c5616adf87a4af3b84ef81ca04883a8b0647d1aec6e206"
+    }
+  },
+  "inputs": [
+    {
+      "path": "analysis/etapa2.Rmd",
+      "bytes": 6342,
+      "sha256": "72b54e19cb9b109c9fcbaebdc286d3c74030b28073cfca92c641fdb1823e52de"
+    },
+    {
+      "path": "analysis/etapa2.R",
+      "bytes": 6281,
+      "sha256": "68821d4b7f844ae62288335738c6030398cf5d30f0a3c8ed7b383595580a42e2"
+    },
+    {
+      "path": "scripts/renderizar_Rmd_projeto.R",
+      "bytes": 185,
+      "sha256": "6be33f1064ef6264667ff54bf806dd0894261ac4fb8b9d50e5ced19c0819939c"
+    },
+    {
+      "path": "workflow/render-etapa2-rmd-pcad.sbatch",
+      "bytes": 2055,
+      "sha256": "6aa967c556a76ae652f9ab1556169465df7a8fcb130489bd4a6e4160724d1608"
+    },
+    {
+      "path": "campaigns/pcad-tupi4-job833110_20261025T171018Z/transfer.csv",
+      "bytes": 495505,
+      "sha256": "6840f4732ff69b0cefd3ed1effab6b80d8bb46b7501c4eb932327815a92242ab"
+    },
+    {
+      "path": "campaigns/pcad-tupi4-job833110_20261025T171018Z/manifest.json",
+      "bytes": 21398,
+      "sha256": "554a208c0ad92bd56bf66dc3411db257cb147af6e0d22527279fa8e18cebe167"
+    },
+    {
+      "path": "campaigns/pcad-tupi4-job833110_20261025T171018Z/benchmark_source.cu",
+      "bytes": 26760,
+      "sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3"
+    },
+    {
+      "path": "campaigns/pcad-tupi4-job833110_20261025T171018Z/checksums.sha256",
+      "bytes": 4821,
+      "sha256": "caef436e17cd87d10392027768aebe48cc71b707619baa32b7ee4e6654c1027d"
+    },
+    {
+      "path": "manuscript/evidence/rmarkdown-render-20261025-job833139/environment-descriptor.json",
+      "bytes": 750,
+      "sha256": "95737f7ce1e3bc952f9b037db1bc0a4c8228e1981e63cf93a29361b6dce3928f"
+    },
+    {
+      "path": "manuscript/evidence/rmarkdown-render-20261025-job833139/runtime-inventory.json",
+      "bytes": 9599090,
+      "sha256": "5639223509dac313d43f26a36ac55f526f6a2b9aa1b533ee4acd5ab1467f0b30"
+    },
+    {
+      "path": "manuscript/evidence/rmarkdown-render-20261025-job833139/environment-reference.json",
+      "bytes": 902,
+      "sha256": "c647ae68e608af4c6d12d9c1a158c368321bfd6772f7d4130595388f06c11f71"
+    }
+  ],
+  "analysis_source": {
+    "rmarkdown_sha256": "72b54e19cb9b109c9fcbaebdc286d3c74030b28073cfca92c641fdb1823e52de",
+    "analysis_R_sha256": "68821d4b7f844ae62288335738c6030398cf5d30f0a3c8ed7b383595580a42e2",
+    "render_script_sha256": "6be33f1064ef6264667ff54bf806dd0894261ac4fb8b9d50e5ced19c0819939c",
+    "slurm_wrapper_sha256": "6aa967c556a76ae652f9ab1556169465df7a8fcb130489bd4a6e4160724d1608",
+    "environment_descriptor_sha256": "95737f7ce1e3bc952f9b037db1bc0a4c8228e1981e63cf93a29361b6dce3928f",
+    "environment_archive_sha256": "80c1f349a932599d2fc5ece190ffece6e3935a2b6201b048ab027cb174027c46",
+    "runtime_inventory_sha256": "5639223509dac313d43f26a36ac55f526f6a2b9aa1b533ee4acd5ab1467f0b30",
+    "validation_reference": "runs/guix-pack-validation-20261017T211834Z"
+  },
+  "runtime": {
+    "engine": "guix-pack",
+    "R": "4.5.2",
+    "OS": "Debian GNU/Linux 12 (bookworm)",
+    "architecture": "x86_64",
+    "timezone": "America/Sao_Paulo",
+    "packages": {
+      "readr": "2.1.6",
+      "dplyr": "1.1.4",
+      "ggplot2": "4.0.1",
+      "rmarkdown": "2.30",
+      "knitr": "1.50"
+    },
+    "kernel_and_GPU_driver": "outside the Guix analysis runtime"
+  },
+  "outputs": [
+    {
+      "path": "R-session.txt",
+      "bytes": 1432,
+      "sha256": "311a8985f7267fc36cb5d251db31bad1d771dae6cd04147d099ffa7a3221bd95"
+    },
+    {
+      "path": "bandwidth.pdf",
+      "bytes": 16532,
+      "sha256": "e36e5055d9ad2c54b4dbb31e4232d93cb70d2a59e97c7d0aa8b9271e05a556ee"
+    },
+    {
+      "path": "bandwidth.png",
+      "bytes": 161621,
+      "sha256": "8d4ecdeff574a86a86c0eb5c28625fafad8ee8b4b5f121350060334e7fe66310"
+    },
+    {
+      "path": "caderno.html",
+      "bytes": 1121306,
+      "sha256": "2a7464af24e4d69187fbb86b79ac6739d67fd1505633191708b652aff4d034a7"
+    },
+    {
+      "path": "ecdf.pdf",
+      "bytes": 68290,
+      "sha256": "711dc178875bc9677edbbf671fd77ead349995ce5641e291906bf2806529f393"
+    },
+    {
+      "path": "engine-logs/analysis.command.json",
+      "bytes": 1077,
+      "sha256": "50ae6a791f04c1868ed57b0a63ff4dd735d08adb7d64d916bbb4678dbf97840f"
+    },
+    {
+      "path": "engine-logs/analysis.stderr",
+      "bytes": 750,
+      "sha256": "b167530ab5af8f1fa933741a3a7fe2d4328e826145df3aee3d62714a5ac3df0b"
+    },
+    {
+      "path": "engine-logs/analysis.stdout",
+      "bytes": 78,
+      "sha256": "6ac461d613b107b3e6d82fae6d6b11908fcb0fe781f9973a5d2fcc42c37eeaf2"
+    },
+    {
+      "path": "engine-logs/journal.jsonl",
+      "bytes": 6563,
+      "sha256": "2a1ffb37081885c27b2b383986446ec6084e830b725e897809c2c08ea5078881"
+    },
+    {
+      "path": "engine-logs/load.command.json",
+      "bytes": 966,
+      "sha256": "4ed430236e8a7588e51b359361e707d8efd4342346d915a653e8e884a9a04152"
+    },
+    {
+      "path": "engine-logs/load.stderr",
+      "bytes": 450,
+      "sha256": "7d64c4cec72fcb7834868730bacbdc27c2fbebd0aabd6378127b3bcceedc44e3"
+    },
+    {
+      "path": "engine-logs/load.stdout",
+      "bytes": 1460,
+      "sha256": "3ea09520f3947c8b517924d97dd3bcd07e571d3221e762f317d895912025b8e9"
+    },
+    {
+      "path": "engine-logs/render.command.json",
+      "bytes": 1174,
+      "sha256": "3d13d849456776154206c591e7729ff4cdb5f4e59a1464cb6f2db816bbc39fd3"
+    },
+    {
+      "path": "engine-logs/render.stderr",
+      "bytes": 630,
+      "sha256": "04d764405375a6a261009c81626cdcc727f44eae61d16169cac577f5e5928fc4"
+    },
+    {
+      "path": "engine-logs/render.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "engine-validation.json",
+      "bytes": 245,
+      "sha256": "a074272cae82ddaaa8da8cd6823d4cf081c850f8767eb0dba4402c19739b643f"
+    },
+    {
+      "path": "environment-descriptor.json",
+      "bytes": 750,
+      "sha256": "95737f7ce1e3bc952f9b037db1bc0a4c8228e1981e63cf93a29361b6dce3928f"
+    },
+    {
+      "path": "environment-reference.json",
+      "bytes": 902,
+      "sha256": "c647ae68e608af4c6d12d9c1a158c368321bfd6772f7d4130595388f06c11f71"
+    },
+    {
+      "path": "figure-data.csv",
+      "bytes": 221102,
+      "sha256": "07ec181dc340ecfd95928d4d449ffa725c2937617b091ad8559e984e672b2c2f"
+    },
+    {
+      "path": "histograms.pdf",
+      "bytes": 76057,
+      "sha256": "7265741bb78a12856d4bbbddee956e1c67f9516be5a1c22ab9ca13ce43513714"
+    },
+    {
+      "path": "latency.pdf",
+      "bytes": 12114,
+      "sha256": "ec51adab489d814b122aa1244ab4895ae2902ed2cbc094e9829a61d0e9431404"
+    },
+    {
+      "path": "latency.png",
+      "bytes": 145032,
+      "sha256": "619f47939472ccf47856464011b44bd6c9a3dec2346641318aa1a549bcba4b72"
+    },
+    {
+      "path": "provenance.txt",
+      "bytes": 292,
+      "sha256": "eca0b8bd9400e93e3c21ceb220074e5514abefcbbb7c065d0956907809cff00d"
+    },
+    {
+      "path": "render-etapa2-rmd-833139.out",
+      "bytes": 2498,
+      "sha256": "96f61537840b2d0e292cafdb185af24022d10a7e92281e6ccc48b4fdafc739d6"
+    },
+    {
+      "path": "runtime-inventory.json",
+      "bytes": 9599090,
+      "sha256": "5639223509dac313d43f26a36ac55f526f6a2b9aa1b533ee4acd5ab1467f0b30"
+    },
+    {
+      "path": "sequence.pdf",
+      "bytes": 330856,
+      "sha256": "526e646cd053d5f062b7cb471b36804cd77aa865c8f8575ab88d8eb5e6f6afeb"
+    },
+    {
+      "path": "summary.csv",
+      "bytes": 29837,
+      "sha256": "d78a5b3d52ec418588d2cdd25a26f974b3567330c35de4d3e43af4c97672e568"
+    }
+  ],
+  "result": {
+    "status": "PASS",
+    "html_sha256": "2a7464af24e4d69187fbb86b79ac6739d67fd1505633191708b652aff4d034a7",
+    "html_bytes": 1121306,
+    "embedded_pngs": 2,
+    "csv_sha256": "6840f4732ff69b0cefd3ed1effab6b80d8bb46b7501c4eb932327815a92242ab"
+  },
+  "warnings_and_limits": [
+    "Guix shell startup emitted LC_ALL=C.UTF-8 locale warnings; the process exited zero, R reported UTF-8, and the render completed.",
+    "A successful render checks software execution for this campaign; it is not new physical evidence or proof of scientific assumptions.",
+    "The source checkout for the campaign was dirty; a commit alone does not identify its executed source. Campaign snapshots and hashes are retained.",
+    "Representative output was inspected visually; the receipt does not claim every page of every diagnostic PDF was visually reviewed."
+  ]
+}

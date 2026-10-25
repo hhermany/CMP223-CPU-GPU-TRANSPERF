@@ -14,14 +14,14 @@
       "pinned_h2d_gbs": 3.1581472041596443,
       "pageable_d2h_gbs": 2.506087486704717,
       "pinned_d2h_gbs": 3.4088636023581014,
-      "pinned_higher_h2d": true,
-      "pinned_higher_d2h": true,
       "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
       "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
       "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
-      "n_repetitions": 30
+      "n_repetitions": 30,
+      "pinned_higher_h2d": true,
+      "pinned_higher_d2h": true
     },
     {
       "node": "blaise",
@@ -29,14 +29,14 @@
       "pinned_h2d_gbs": 10.083461918577084,
       "pageable_d2h_gbs": 10.293661616965737,
       "pinned_d2h_gbs": 11.15476102635772,
-      "pinned_higher_h2d": true,
-      "pinned_higher_d2h": true,
       "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
       "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
       "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
-      "n_repetitions": 30
+      "n_repetitions": 30,
+      "pinned_higher_h2d": true,
+      "pinned_higher_d2h": true
     },
     {
       "node": "cidia",
@@ -44,14 +44,14 @@
       "pinned_h2d_gbs": 7.304253157335512,
       "pageable_d2h_gbs": 4.378885190626144,
       "pinned_d2h_gbs": 7.92805847777901,
-      "pinned_higher_h2d": true,
-      "pinned_higher_d2h": true,
       "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
       "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
       "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
-      "n_repetitions": 30
+      "n_repetitions": 30,
+      "pinned_higher_h2d": true,
+      "pinned_higher_d2h": true
     },
     {
       "node": "grace2",
@@ -59,14 +59,14 @@
       "pinned_h2d_gbs": 26.659653265762003,
       "pageable_d2h_gbs": 23.796333270824498,
       "pinned_d2h_gbs": 26.314480599736417,
-      "pinned_higher_h2d": true,
-      "pinned_higher_d2h": true,
       "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
       "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
       "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
-      "n_repetitions": 30
+      "n_repetitions": 30,
+      "pinned_higher_h2d": true,
+      "pinned_higher_d2h": true
     },
     {
       "node": "hype5",
@@ -74,14 +74,14 @@
       "pinned_h2d_gbs": 9.476718433491742,
       "pageable_d2h_gbs": 9.679517845212946,
       "pinned_d2h_gbs": 10.737178700701307,
-      "pinned_higher_h2d": true,
-      "pinned_higher_d2h": true,
       "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
       "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
       "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
-      "n_repetitions": 30
+      "n_repetitions": 30,
+      "pinned_higher_h2d": true,
+      "pinned_higher_d2h": true
     },
     {
       "node": "lunaris",
@@ -89,14 +89,14 @@
       "pinned_h2d_gbs": 27.5680235173339,
       "pageable_d2h_gbs": 17.342785516744083,
       "pinned_d2h_gbs": 27.56099052150362,
-      "pinned_higher_h2d": true,
-      "pinned_higher_d2h": true,
       "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
       "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
       "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
-      "n_repetitions": 30
+      "n_repetitions": 30,
+      "pinned_higher_h2d": true,
+      "pinned_higher_d2h": true
     },
     {
       "node": "poti2",
@@ -104,14 +104,14 @@
       "pinned_h2d_gbs": 23.899316043367953,
       "pageable_d2h_gbs": 14.473119263711574,
       "pinned_d2h_gbs": 26.299013480304627,
-      "pinned_higher_h2d": true,
-      "pinned_higher_d2h": true,
       "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
       "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
       "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
-      "n_repetitions": 30
+      "n_repetitions": 30,
+      "pinned_higher_h2d": true,
+      "pinned_higher_d2h": true
     },
     {
       "node": "saude",
@@ -119,14 +119,14 @@
       "pinned_h2d_gbs": 11.99740943817489,
       "pageable_d2h_gbs": 10.951530800975572,
       "pinned_d2h_gbs": 13.164500222773851,
-      "pinned_higher_h2d": true,
-      "pinned_higher_d2h": true,
       "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
       "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
       "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
-      "n_repetitions": 30
+      "n_repetitions": 30,
+      "pinned_higher_h2d": true,
+      "pinned_higher_d2h": true
     },
     {
       "node": "sirius",
@@ -134,16 +134,31 @@
       "pinned_h2d_gbs": 27.967023830021855,
       "pageable_d2h_gbs": 17.047988346508173,
       "pinned_d2h_gbs": 25.23598034079717,
-      "pinned_higher_h2d": true,
-      "pinned_higher_d2h": true,
       "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
       "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
       "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
       "d2h_integrity_status": "PASS",
       "j_jobs": 1,
-      "n_repetitions": 30
+      "n_repetitions": 30,
+      "pinned_higher_h2d": true,
+      "pinned_higher_d2h": true
+    },
+    {
+      "node": "tupi4",
+      "pageable_h2d_gbs": 7.582732660517406,
+      "pinned_h2d_gbs": 23.859250296553935,
+      "pageable_d2h_gbs": 7.245123513984334,
+      "pinned_d2h_gbs": 26.28122875028684,
+      "h2d_integrity_status": "PASS_JOB_LEVEL_POSTCHECK",
+      "h2d_csv_integrity_status": "NOT_DIRECTLY_CHECKED",
+      "h2d_postcheck_status": "PASS_JOB_LEVEL_POSTCHECK",
+      "d2h_integrity_status": "PASS",
+      "j_jobs": 1,
+      "n_repetitions": 30,
+      "pinned_higher_h2d": true,
+      "pinned_higher_d2h": true
     }
   ],
-  "run_archive_sha256": "81602d3f2c1464de3e8f77beec357eab9174b48fa94ca7cd3c0707818c03cd35",
-  "review": "AI technical/descriptive review; author confirmation pending"
+  "run_archive_sha256": "0b5a9a6c95c080b831c5616adf87a4af3b84ef81ca04883a8b0647d1aec6e206",
+  "review": "Revisão técnica e descritiva por IA concluída; responsabilidade oral do grupo conforme Projeto.pdf §5.3."
 }

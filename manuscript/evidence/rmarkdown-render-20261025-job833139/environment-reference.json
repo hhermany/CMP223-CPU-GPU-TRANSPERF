@@ -1,0 +1,12 @@
+{
+  "archive": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-isolated-830422/analysis-runtime.tar.gz",
+  "archive_sha256": "80c1f349a932599d2fc5ece190ffece6e3935a2b6201b048ab027cb174027c46",
+  "runtime": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008",
+  "inventory": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-analysis-descriptor-832024/runtime-inventory.json",
+  "inventory_sha256": "5639223509dac313d43f26a36ac55f526f6a2b9aa1b533ee4acd5ab1467f0b30",
+  "architecture": "x86_64",
+  "validation_reference": "runs/guix-pack-validation-20261017T211834Z",
+  "files_and_links": 42405,
+  "descriptor_sha256": "95737f7ce1e3bc952f9b037db1bc0a4c8228e1981e63cf93a29361b6dce3928f",
+  "scope": "analysis only; kernel and GPU drivers external"
+}

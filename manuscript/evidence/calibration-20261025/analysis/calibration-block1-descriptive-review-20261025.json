@@ -1,6 +1,6 @@
 {
-  "status": "DESCRIPTIVE_REVIEW_COMPLETE_AUTHOR_CONFIRMATION_PENDING",
-  "scope": "Nine exploratory first-block jobs, one per node, analyzed separately from the 20-job primary dataset.",
+  "status": "TECHNICAL_AND_DESCRIPTIVE_REVIEW_COMPLETE",
+  "scope": "Dez jobs exploratórios do primeiro bloco, um por nó; separados da base primária de 20 jobs.",
   "nodes": [
     "beagle",
     "blaise",
@@ -10,61 +10,62 @@
     "lunaris",
     "poti2",
     "saude",
-    "sirius"
+    "sirius",
+    "tupi4"
   ],
-  "timed_rows": 43200,
+  "timed_rows": 48000,
   "unit_of_replication": "one separately scheduled job per node (J=1)",
   "within_job_repetitions": 30,
-  "validity": "All 4,800 Poti2 rows are operation_status=OK; D2H rows PASS; H2D rows remain NOT_DIRECTLY_CHECKED while the job-level post-check PASS is supported by source and logs.",
+  "validity": "Tupi4: 4.800 operation_status=OK; D2H PASS por linha; H2D CSV NOT_DIRECTLY_CHECKED e pós-check PASS no nível do job.",
   "selected_condition": {
     "bytes": 268435456,
     "k": 1,
-    "pinned_higher_H2D_nodes": 9,
-    "pinned_higher_D2H_nodes": 9,
-    "nodes": 9
+    "pinned_higher_H2D_nodes": 10,
+    "pinned_higher_D2H_nodes": 10,
+    "nodes": 10
   },
   "factorial_memory_contrasts": [
     {
       "direction": "H2D",
       "bytes": 1024,
-      "pairs": 36,
+      "pairs": 40,
       "pinned_higher_count": 6,
-      "median_pinned_to_pageable_ratio": 0.8732011809220568,
+      "median_pinned_to_pageable_ratio": 0.8529758539439862,
       "minimum_ratio": 0.7634778841525017,
       "maximum_ratio": 1.0493929457855202
     },
     {
       "direction": "H2D",
       "bytes": 4096,
-      "pairs": 36,
+      "pairs": 40,
       "pinned_higher_count": 8,
-      "median_pinned_to_pageable_ratio": 0.8674622119311397,
+      "median_pinned_to_pageable_ratio": 0.8597923790458268,
       "minimum_ratio": 0.7521656097148243,
       "maximum_ratio": 1.078848643093019
     },
     {
       "direction": "H2D",
       "bytes": 16384,
-      "pairs": 36,
+      "pairs": 40,
       "pinned_higher_count": 7,
-      "median_pinned_to_pageable_ratio": 0.887595593996038,
+      "median_pinned_to_pageable_ratio": 0.8861211972678442,
       "minimum_ratio": 0.7665358358505384,
       "maximum_ratio": 1.0496885695038525
     },
     {
       "direction": "H2D",
       "bytes": 65536,
-      "pairs": 36,
-      "pinned_higher_count": 15,
-      "median_pinned_to_pageable_ratio": 0.8786592331013189,
+      "pairs": 40,
+      "pinned_higher_count": 16,
+      "median_pinned_to_pageable_ratio": 0.8758952149029191,
       "minimum_ratio": 0.7460816041824431,
       "maximum_ratio": 2.236452999784521
     },
     {
       "direction": "H2D",
       "bytes": 262144,
-      "pairs": 36,
-      "pinned_higher_count": 22,
+      "pairs": 40,
+      "pinned_higher_count": 24,
       "median_pinned_to_pageable_ratio": 1.136086919649107,
       "minimum_ratio": 0.7812937150562589,
       "maximum_ratio": 2.1445438333462046
@@ -72,8 +73,8 @@
     {
       "direction": "H2D",
       "bytes": 1048576,
-      "pairs": 36,
-      "pinned_higher_count": 29,
+      "pairs": 40,
+      "pinned_higher_count": 32,
       "median_pinned_to_pageable_ratio": 1.4045458863099927,
       "minimum_ratio": 0.8336422848223025,
       "maximum_ratio": 2.3831436492938427
@@ -81,8 +82,8 @@
     {
       "direction": "H2D",
       "bytes": 4194304,
-      "pairs": 36,
-      "pinned_higher_count": 36,
+      "pairs": 40,
+      "pinned_higher_count": 40,
       "median_pinned_to_pageable_ratio": 1.71961696562895,
       "minimum_ratio": 1.200351777939302,
       "maximum_ratio": 4.514003078021094
@@ -90,8 +91,8 @@
     {
       "direction": "H2D",
       "bytes": 16777216,
-      "pairs": 36,
-      "pinned_higher_count": 36,
+      "pairs": 40,
+      "pinned_higher_count": 40,
       "median_pinned_to_pageable_ratio": 1.6585953029379426,
       "minimum_ratio": 1.070949597351471,
       "maximum_ratio": 4.634234454550922
@@ -99,114 +100,114 @@
     {
       "direction": "H2D",
       "bytes": 67108864,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 1.5650153426218547,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 1.6198450203770576,
       "minimum_ratio": 1.0581744365344572,
       "maximum_ratio": 5.695654300658318
     },
     {
       "direction": "H2D",
       "bytes": 268435456,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 1.5489257617226446,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 1.5770670139778118,
       "minimum_ratio": 1.09980813037868,
       "maximum_ratio": 5.62541300191584
     },
     {
       "direction": "D2H",
       "bytes": 1024,
-      "pairs": 36,
-      "pinned_higher_count": 35,
-      "median_pinned_to_pageable_ratio": 1.1447235405782934,
+      "pairs": 40,
+      "pinned_higher_count": 39,
+      "median_pinned_to_pageable_ratio": 1.1508378867072495,
       "minimum_ratio": 0.9985398523557767,
       "maximum_ratio": 1.2661514457067633
     },
     {
       "direction": "D2H",
       "bytes": 4096,
-      "pairs": 36,
-      "pinned_higher_count": 35,
-      "median_pinned_to_pageable_ratio": 1.1283599682635592,
+      "pairs": 40,
+      "pinned_higher_count": 39,
+      "median_pinned_to_pageable_ratio": 1.144675589545468,
       "minimum_ratio": 0.9815649609930839,
-      "maximum_ratio": 1.318486756193112
+      "maximum_ratio": 1.3379766931261619
     },
     {
       "direction": "D2H",
       "bytes": 16384,
-      "pairs": 36,
-      "pinned_higher_count": 35,
-      "median_pinned_to_pageable_ratio": 1.1546533496882718,
+      "pairs": 40,
+      "pinned_higher_count": 39,
+      "median_pinned_to_pageable_ratio": 1.1632706076301245,
       "minimum_ratio": 0.9861830815517907,
       "maximum_ratio": 1.7412995785199952
     },
     {
       "direction": "D2H",
       "bytes": 65536,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 1.2399978184002372,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 1.2523261938452004,
       "minimum_ratio": 1.001181984565369,
-      "maximum_ratio": 2.1691765104006944
+      "maximum_ratio": 2.500253285807706
     },
     {
       "direction": "D2H",
       "bytes": 262144,
-      "pairs": 36,
-      "pinned_higher_count": 35,
-      "median_pinned_to_pageable_ratio": 1.470424640032053,
+      "pairs": 40,
+      "pinned_higher_count": 39,
+      "median_pinned_to_pageable_ratio": 1.4846364874307494,
       "minimum_ratio": 0.9619173448028988,
-      "maximum_ratio": 2.5882037804882567
+      "maximum_ratio": 3.596193783936427
     },
     {
       "direction": "D2H",
       "bytes": 1048576,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 1.8857669869977411,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 1.9287980892696996,
       "minimum_ratio": 1.0503675364236786,
-      "maximum_ratio": 2.8366954715111348
+      "maximum_ratio": 4.476262797548085
     },
     {
       "direction": "D2H",
       "bytes": 4194304,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 2.0577519583449755,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 2.1551973249434035,
       "minimum_ratio": 1.2628067441159172,
       "maximum_ratio": 6.8784917944120885
     },
     {
       "direction": "D2H",
       "bytes": 16777216,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 1.9914288311433517,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 2.0849940173668706,
       "minimum_ratio": 1.108564431770333,
       "maximum_ratio": 5.197951759010145
     },
     {
       "direction": "D2H",
       "bytes": 67108864,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 1.6906877901691888,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 1.829583706643204,
       "minimum_ratio": 1.0840820949947338,
       "maximum_ratio": 5.472402912957115
     },
     {
       "direction": "D2H",
       "bytes": 268435456,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 1.4278525319898212,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 1.481169178999207,
       "minimum_ratio": 1.083653362761871,
       "maximum_ratio": 5.741508368548144
     }
   ],
   "temporal_diagnostics": {
-    "normalization": "each latency divided by its node × condition median over 30 within-job repetitions",
+    "normalization": "cada latência dividida pela mediana da respectiva condição dentro do job",
     "nodes": [
       {
         "node": "beagle",
@@ -999,25 +1000,117 @@
             "last_10_over_first_10_median_latency": 1.0000583822860813
           }
         ]
+      },
+      {
+        "node": "tupi4",
+        "scope": "within-job descriptive diagnostics; not between-job uncertainty",
+        "normalization": "each elapsed_ms divided by its node × condition median over 30 repetitions",
+        "condition_order_quartiles": [
+          {
+            "quartile": 1,
+            "median_normalized_latency": 1.0001888852024932
+          },
+          {
+            "quartile": 2,
+            "median_normalized_latency": 0.9998125154923622
+          },
+          {
+            "quartile": 3,
+            "median_normalized_latency": 1.0001337826447774
+          },
+          {
+            "quartile": 4,
+            "median_normalized_latency": 0.9998784953244202
+          }
+        ],
+        "condition_order_q4_over_q1_change_percent": -0.031033126108992448,
+        "repetition_terciles": [
+          {
+            "repetitions": "1-10",
+            "median_normalized_latency": 1.0013009820804784
+          },
+          {
+            "repetitions": "11-20",
+            "median_normalized_latency": 0.9996513541810671
+          },
+          {
+            "repetitions": "21-30",
+            "median_normalized_latency": 0.9996678539802416
+          }
+        ],
+        "condition_last_10_over_first_10_ratio": {
+          "conditions": 160,
+          "median": 0.998610420748889,
+          "q05": 0.9796128068241178,
+          "q95": 1.0061665592128577,
+          "min_condition": {
+            "bytes": 16777216,
+            "host_memory": "pageable",
+            "direction": "D2H",
+            "k": 4,
+            "last_10_over_first_10_median_latency": 0.9736495886301546
+          },
+          "max_condition": {
+            "bytes": 16384,
+            "host_memory": "pinned",
+            "direction": "H2D",
+            "k": 4,
+            "last_10_over_first_10_median_latency": 1.0232719880162635
+          }
+        },
+        "selected_256_mib_k1_last_10_over_first_10": [
+          {
+            "bytes": 268435456,
+            "host_memory": "pageable",
+            "direction": "D2H",
+            "k": 1,
+            "last_10_over_first_10_median_latency": 1.0000668534234567
+          },
+          {
+            "bytes": 268435456,
+            "host_memory": "pinned",
+            "direction": "H2D",
+            "k": 1,
+            "last_10_over_first_10_median_latency": 0.9995760287292426
+          },
+          {
+            "bytes": 268435456,
+            "host_memory": "pinned",
+            "direction": "D2H",
+            "k": 1,
+            "last_10_over_first_10_median_latency": 1.0007992161968733
+          },
+          {
+            "bytes": 268435456,
+            "host_memory": "pageable",
+            "direction": "H2D",
+            "k": 1,
+            "last_10_over_first_10_median_latency": 0.999286100460915
+          }
+        ]
       }
     ],
     "condition_order_q4_over_q1_change_percent_range": [
-      -0.02281345741675933,
+      -0.031033126108992448,
       0.01971779288298947
     ],
     "last_10_over_first_10_condition_ratio_range": [
       0.8813488124181414,
       1.1699459551784486
     ],
-    "interpretation": "These within-job diagnostics describe order and temporal variation. They are not hypothesis tests, do not establish independence, and do not estimate between-job uncertainty."
+    "interpretation": "Diagnósticos intrajob descritivos; não demonstram independência, estabilidade ou ausência de deriva."
   },
-  "inference": "Descriptive only. No hypothesis test or interval across nodes/jobs is warranted with J=1.",
+  "inference": "Descritivo. J=1 por nó não permite inferência entre jobs nem teste confirmatório.",
   "confounding": "Node-level GPU, CPU, PCIe, driver, OS, and topology differ together; cross-node contrasts do not isolate their causal effects.",
   "source_provenance": {
-    "commit": "e5454849d49a424953a6e0ee870c046eb57b4d56",
+    "commit": "2f3ca52cb9484043fc06d0700a108fc8d759d3e4",
     "dirty_before": true,
-    "full_snapshot_archive": "manuscript/evidence/calibration-20261025/remote-runs/20261024T165235Z-f1208d83.tar.gz",
-    "archive_sha256": "81602d3f2c1464de3e8f77beec357eab9174b48fa94ca7cd3c0707818c03cd35"
+    "untracked_path_count": 145,
+    "source_diff_bytes": 0,
+    "benchmark_source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "campaign_archive": "manuscript/evidence/calibration-20261025/remote-runs/tupi4-job833110-20261025T171018Z/pcad-tupi4-job833110_20261025T171018Z.tar.gz",
+    "archive_sha256": "0b5a9a6c95c080b831c5616adf87a4af3b84ef81ca04883a8b0647d1aec6e206"
   },
-  "author_confirmation_pending": true
+  "author_confirmation_pending": false,
+  "paired_contrasts": 800
 }

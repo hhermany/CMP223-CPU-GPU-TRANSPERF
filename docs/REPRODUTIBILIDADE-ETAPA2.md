@@ -1,0 +1,21 @@
+# Reprodutibilidade demonstrada na Etapa 2
+
+## O que o conteúdo do curso pede aqui
+
+Aula 13 apresenta o experimento em duas fases: automatizar desenho e coleta registrando plataforma, software, dados e tentativas; depois tornar a análise reexecutável e ligar dados brutos, transformações, tabelas/figuras e interpretação. Para este projeto, “reprodutibilidade” precisa ser descrita por esse caminho verificável. Um commit ou um arquivo que abre não prova, sozinho, que a medição física ou a conclusão científica se repetem.
+
+## Evidências disponíveis
+
+- **Rastreabilidade da coleta:** planos, fatores/parâmetros, seed e ordem, fontes e diffs, snapshots de árvores sujas, identificação do nó/GPU/software, comandos, retornos, logs, CSVs e hashes são preservados por campanha. O snapshot inteiro e os hashes são necessários quando a árvore estava suja; o commit identificado na campanha não descreve sozinho o fonte executado.
+- **Reexecução analítica:** job Slurm **833139**, na partição `shared`, nó computacional `draco4`, reexecutou `analysis/etapa2.R` e renderizou `analysis/etapa2.Rmd` no runtime Guix/R fixado, usando **uma campanha Tupi4** (job de coleta 833110, campanha `pcad-tupi4-job833110_20261025T171018Z`). O processo foi CPU-only, retornou zero e gerou o HTML e duas figuras incorporadas. R, pacotes, inputs, outputs, logs e hashes constam em `manuscript/evidence/rmarkdown-render-20261025-job833139/reproducibility-receipt.json` e `SHA256SUMS`.
+- **Conferência numérica anterior:** o caminho Guix/R reconstruiu 17 tabelas e conferiu 1.656 hashes; Python/NumPy verificou independentemente 3.200 médias e 8.640 predições retidas. São verificações sobre as análises identificadas nesses registros, não uma nova coleta física.
+
+## Limite da afirmação
+
+O job 833139 demonstra reexecução computacional de uma análise por campanha. Não repete a coleta RAM–GPU; não é uma repetição independente em nova alocação; não roda todas as campanhas, análises entre jobs, texto final e slides de ponta a ponta; e não valida premissas, ausência de confundimento, estabilidade térmica/PCIe nem generalização. A etapa pode ser chamada de **parcialmente reprodutível computacionalmente, com rastreabilidade forte e reexecução demonstrada em um recorte**. A reprodução integral e a repetibilidade física ainda não estão demonstradas.
+
+A limitação estatística reforça a distinção: a calibração suplementar tem J=1 por nó. N=30 observações dentro daquele job não estima variabilidade entre jobs. Na base revisada principal, seis nós têm J=3; nenhum atinge semilargura relativa de IC95% ≤5% em todas as 160 condições. Logo, reexecutar código não equivale a atingir a precisão nem a validar cientificamente todo resultado.
+
+## O que falta para a Etapa 3
+
+Fechar e pré-especificar o estimando, unidade de replicação, dependência, N/J, critério de validade e precisão; obter os recursos que faltam; executar uma campanha aprovada com replicação suficiente; refazer a análise final do conjunto inteiro; reconstruir pacote e artefatos desde os dados identificados; e revisar criticamente os resultados e interpretações. Fixar Guix ajuda a repetir a análise, mas kernel, driver, GPU e estado físico permanecem fora desse ambiente.

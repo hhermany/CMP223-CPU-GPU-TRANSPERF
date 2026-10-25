@@ -82,7 +82,7 @@ TEXT = {
         "J: execuções separadas no mesmo nó e protocolo.":
             "Base revisada: seis nós J=3/N=30; Beagle e Blaise J=1/N=10.",
         "Novos pilotos N=30/J=3 ampliam a evidência entre execuções.":
-            "Calibração v2: nove nós J=1/N=30; mais N não substitui replicação entre jobs.",
+            "Calibração v2: dez nós J=1/N=30; mais N não substitui replicação entre jobs.",
     },
     10: {
         "Coleta: plano, fontes, inventário, comandos, stdout e stderr.":
@@ -103,75 +103,72 @@ TEXT = {
     12: {
         "Progresso e próximos passos": "Progresso, precisão e próximos passos",
         "Pipeline verificado; precisão e controles ainda em avaliação.":
-            "Base revisada: 20 jobs/89.600 medições; calibração: 9/11 nós, J=1, 43.200 medições.",
+            "Base revisada: 20 jobs/89.600 medições; calibração: 10/11 nós, J=1, 48.000 medições.",
         "Concluir pilotos replicados, precisão e cobertura; integrar novos resultados.":
             "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.",
         "Apoio de IA documentado; revisão e interpretação pelo autor antes da entrega.":
-            "Resolver timeout/revisão, avaliar 2 nós pendentes, renderizar o caderno e revisar.",
+            "Draco3 permanece pendente; campanha formal não aprovada.",
     },
 }
 
 AI_TEXT = {
     "ETAPA 2": "TRANSPARÊNCIA",
     "Progresso, precisão e próximos passos": "Uso de IA e responsabilidade",
-    "Base revisada: 20 jobs/89.600 medições; calibração: 9/11 nós, J=1, 43.200 medições.":
+    "Base revisada: 20 jobs/89.600 medições; calibração: 10/11 nós, J=1, 48.000 medições.":
         "Agentes: ChatGPT/Codex (OpenAI) nesta revisão; Claude Code/Cowork e Perplexity em etapas anteriores, como declarado no histórico.",
     "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.":
         "Dados: repositório, PCAD, Moodle, Projeto.pdf e Etapa 1. Método: cruzar código, hashes, logs e rubrica; qualificar o que não tem suporte.",
-    "Resolver timeout/revisão, avaliar 2 nós pendentes, renderizar o caderno e revisar.":
-        "Auxílio em texto, scripts, tabelas, análises e slides. Nenhuma medição gerada por IA; cálculos conferidos com Python/NumPy e Guix/R. Revisão final do autor pendente.",
+    "Draco3 permanece pendente; campanha formal não aprovada.":
+        "Auxílio em texto, scripts, tabelas, análises e slides. Nenhuma medição gerada por IA; cálculos conferidos com Python/NumPy e Guix/R. Grupo deve defender método e limites na apresentação.",
 }
 
 AI_BODY_TEXT = {
     AI_TEXT[key]
     for key in (
-        "Base revisada: 20 jobs/89.600 medições; calibração: 9/11 nós, J=1, 43.200 medições.",
+        "Base revisada: 20 jobs/89.600 medições; calibração: 10/11 nós, J=1, 48.000 medições.",
         "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.",
-        "Resolver timeout/revisão, avaliar 2 nós pendentes, renderizar o caderno e revisar.",
+        "Draco3 permanece pendente; campanha formal não aprovada.",
     )
 }
 
 PROGRESS_NOTE = (
     "Síntese: base revisada de 20 jobs/89.600 medidas e inventário 11/11; resultados ainda preliminares. "
     "Nenhum nó J=3 alcança a meta individual de 5% em todas as 160 condições. A calibração de N=30 segue separada; "
-    "nove pares foram auditados tecnicamente e descritivamente; Draco3 e Tupi4 continuam pendentes. O controlador "
+    "dez jobs em dez nós foram auditados tecnicamente e descritivamente; Draco3 continua pendente. O controlador "
     "833011 expirou no limite de 24 h e a revisão 833015 falhou porque exige todos os registros do índice como COMPLETE. "
-    "A campanha formal não foi aprovada. Fonte: fotografia Slurm somente leitura de 25/10/2026 16:46 UTC e logs arquivados. "
-    "RMarkdown ainda precisa ser renderizado; revisão humana e ensaio continuam pendentes."
+    "A campanha formal não foi aprovada. A auditoria por par verifica Tupi4 apesar da pré-condição da revisão de coorte. "
+    "A revisão científica está documentada; o grupo deve defender método e limites na apresentação."
 )
 
 CALIBRATION_NOTE = (
-    "Resultado exploratório da calibração v2, fora da base principal. O CSV inclui 30 repetições medidas por condição; "
+    "Resultado exploratório da calibração v2, fora da base principal. Dez jobs em dez nós, J=1/N=30, geraram 48.000 tempos. O CSV inclui 30 repetições medidas por condição; "
     "cinco aquecimentos por condição foram descartados antes da gravação. Para B=256 MiB/K=1, pinned apresentou "
-    "ΣB/ΣT maior que pageable em H2D e D2H nos nove nós observados nessa condição. Em todos os volumes, a mediana pinned/pageable depende de B e D: em H2D é menor que 1 até 64 KiB e maior que 1 de 256 KiB em diante; em D2H pinned é maior em 35–36 dos 36 pares por volume. Há um job por nó (J=1), portanto essas repetições "
-    "não estimam variabilidade entre jobs e não autorizam inferência geral/causal. Os nove pacotes passaram verificações "
-    "técnicas de integridade/proveniência. A revisão descritiva por IA está feita; a confirmação humana do autor segue pendente. Os nove comandos terminaram com código 0, "
+    "ΣB/ΣT maior que pageable em H2D e D2H nos dez nós observados nessa condição. Em todos os volumes, a mediana pinned/pageable depende de B e D: em H2D é menor que 1 até 64 KiB e maior que 1 de 256 KiB em diante; em D2H é maior que 1 em todas as faixas. Há um job por nó (J=1), portanto essas repetições "
+    "não estimam variabilidade entre jobs e não autorizam inferência geral/causal. Os dez pacotes passaram verificações "
+    "técnicas de integridade/proveniência. A revisão científica descritiva por IA está feita; o grupo deve explicar e defender método e limites. Os dez comandos terminaram com código 0, "
     "benchmark_status=PASS e sem verification=FAIL; o fonte fixado aborta se o memcmp pós-H2D falha. Assim, os "
-    "pós-checks H2D passam no nível de cada job (9/9), enquanto o campo CSV por linha continua NOT_DIRECTLY_CHECKED, "
+    "pós-checks H2D passam no nível de cada job (10/10), enquanto o campo CSV por linha continua NOT_DIRECTLY_CHECKED, "
     "pois é gravado antes da checagem. Seed do plano, manifesto e log coincide; cada uma das 30 repetições cobre "
-    "as 160 posições uma vez. Após normalizar pela mediana da condição, Q4/Q1 de ordem varia de −0,023% a +0,020%; "
+    "as 160 posições uma vez. Após normalizar pela mediana da condição, Q4/Q1 de ordem varia de −0,031% a +0,020%; "
     "as razões últimas/primeiras dez variam de 0,881 a 1,170 entre condições. Não interpretar como prova de ausência "
-    "de deriva ou independência. D2H mantém PASS por linha. O job Poti2 registra HEAD e545484 com árvore suja e 141 "
-    "caminhos não rastreados; o archive completo e os hashes foram preservados, mas o commit isolado não identifica "
+    "de deriva ou independência. D2H mantém PASS por linha. Poti2 registra HEAD e545484 com árvore suja e 141 caminhos não rastreados; Tupi4 registra HEAD 2f3ca52 com árvore suja e 145 caminhos não rastreados. Os fontes e hashes do benchmark foram preservados; o commit isolado não identifica "
     "a fonte executada. Evidência: manuscript/evidence/calibration-20261025/analysis/ e "
-    "docs/scientific-validation-20261025/calibration-state-20261025T164600Z.json."
+    "manuscript/evidence/calibration-20261025/remote-runs/tupi4-job833110-20261025T171018Z/."
 )
 
 SPEAKER_NOTES = {
     5: (
-        "Separar o inventário das plataformas da base estatística. O inventário técnico identifica 11/11 famílias; "
-        "a base revisada contém 20 jobs em oito nós. Seis nós têm J=3/N=30 e Beagle/Blaise têm J=1/N=10. "
-        "Cobertura técnica não equivale a replicação nem a evidência de precisão. As oito coletas novas estão em outra "
-        "coorte e não alteram esses números. Nove jobs suplementares foram auditados, todos com J=1, mas não alteram a "
-        "base revisada. Diferenças entre nós comparam sistemas completos; não atribuir o contraste "
-        "a CPU, GPU ou PCIe isoladamente. Fonte: docs/REVISAO-CIENTIFICA-2026-10-24.md."
+        "O inventário técnico cobre 11/11 famílias; a base revisada tem 20 jobs em oito nós. Seis nós têm J=3/N=30; "
+        "Beagle e Blaise têm J=1/N=10. A calibração separada chegou a dez nós, também com J=1/N=30. "
+        "Rastreabilidade preserva plano, fontes/diffs, dados, logs e hashes, inclusive quando uma árvore estava suja. "
+        "Isso identifica de onde veio a análise, mas não torna o commit sozinho uma descrição suficiente da fonte. "
+        "Diferenças entre nós comparam sistemas completos; não atribuir o contraste a CPU, GPU ou PCIe isoladamente."
     ),
     6: (
-        "H2D é a direção principal. O gráfico fixa B=256 MiB e K=1 em seis nós com J=3/N=30. Cada ponto primeiro "
-        "resume ΣB/ΣT por job e depois recebe o mesmo peso na média entre três jobs. Não é média de B/T e não é "
-        "incerteza entre jobs. Pinned é maior nesta condição em todos os seis nós mostrados; isso não responde a todas "
-        "as 160 condições. Dados reproduzíveis: presentation/etapa2/dados-graficos.json e "
-        "manuscript/scientific-review-20261024/entre-jobs/between-job-summary.csv."
+        "H2D é a direção principal; D2H é complementar. B=256 MiB e K=1 nos seis nós da base que têm J=3/N=30. "
+        "Cada barra é a média com peso igual dos três valores ΣB/ΣT por job; não é média de B/T nem uma estimativa "
+        "de precisão. Pinned supera pageable nesta condição nos seis nós, mas o gráfico não representa as 160 condições. "
+        "Fonte: presentation/etapa2/dados-graficos.json e manuscript/scientific-review-20261024/entre-jobs/."
     ),
     7: (
         "D2H é comparação complementar, com a mesma condição e agregação do gráfico H2D. A simetria observada neste "
@@ -190,25 +187,273 @@ SPEAKER_NOTES = {
     ),
     9: (
         "N é repetição dentro do job; J são jobs separados no mesmo nó e protocolo. Na base revisada, seis nós têm "
-        "J=3/N=30 e Beagle/Blaise têm J=1/N=10. A tabela de calibração (slide anterior) mostra nove nós com J=1/N=30: "
+        "J=3/N=30 e Beagle/Blaise têm J=1/N=10. A tabela de calibração (slide anterior) mostra dez nós com J=1/N=30: "
         "30 repetições não criam replicação entre jobs. Nenhum nó J=3 alcançou a meta de 5% em todas as 160 condições. "
-        "Não converter esses nove jobs em nova linha de precisão."
+        "Não converter esses dez jobs em nova linha de precisão."
     ),
     10: (
         "A execução nativa e a análise são etapas separadas. Planos, hashes, versões, comandos, logs, dados e falhas "
         "são preservados por bateria. A reprodução Guix/R conferiu 17 tabelas e 1.656 hashes; Python/NumPy conferiu "
         "3.200 médias e 8.640 previsões retendo jobs. Isso verifica a reconstrução numérica examinada, não os "
-        "pressupostos do desenho nem a repetição física. O RMarkdown da entrega ainda requer a conferência do render "
-        "final no ambiente configurado."
+        "pressupostos do desenho nem a repetição física. O RMarkdown foi renderizado em Slurm/Guix, com hash da fonte "
+        "conferido e saída HTML/figuras preservadas; a leitura cruzada com o manuscrito está registrada no recibo."
     ),
     11: (
-        "Relatar a dificuldade, a correção e o limite. A primeira tentativa da calibração parou antes do benchmark "
-        "porque clock_resolution.cpp não chegou ao scratch. O estágio foi corrigido e o script Slurm gerado foi "
-        "exercitado em teste isolado; tentativa e logs originais foram preservados. Isso não prova que todos os caminhos "
-        "do PCAD funcionaram. Para GPUs múltiplas, a identificação passou a usar BusID. Fonte: "
-        "docs/CALIBRACAO-OPERACAO-2026-10-24.md e docs/REVISAO-CIENTIFICA-2026-10-24.md."
+        "A primeira tentativa falhou antes da medição porque clock_resolution.cpp não chegou ao scratch; a correção v2 "
+        "foi testada e a falha preservada. Na análise exploratória de Poti2, o modelo com tamanho anterior teve erro "
+        "mediano de 2,29–4,04% em três blocos retidos, ante 14,37–15,64% da referência constante. O caso foi escolhido "
+        "após os pilotos e não se repetiu em Lunaris: não demonstra causa nem generaliza. O job 833139 reexecutou uma "
+        "análise RMarkdown, não a coleta física nem o pipeline inteiro. Snapshots pré/pós não provam estabilidade."
     ),
 }
+
+
+def replace_text_and_font(root: ET.Element, replacements: dict[str, str], size: int) -> None:
+    replace_shape_text(root, replacements)
+    for sp in root.findall(f".//{{{P}}}sp"):
+        if shape_text(sp) not in replacements.values():
+            continue
+        for run_props in sp.iter():
+            if run_props.tag in {f"{{{A}}}rPr", f"{{{A}}}defRPr", f"{{{A}}}endParaRPr"}:
+                run_props.set("sz", str(size))
+
+
+def render_combined_chart_png(categories: list[str], data: dict[str, dict[str, list[float]]]) -> bytes:
+    """Renderiza H2D e D2H lado a lado, com a mesma escala para leitura comparável."""
+    fig, axes = plt.subplots(1, 2, figsize=(12.0, 4.0), dpi=220, sharey=True)
+    fig.patch.set_facecolor("#f7f7f7")
+    x = list(range(len(categories)))
+    width = 0.34
+    for ax, direction in zip(axes, ("H2D", "D2H")):
+        series = data[direction]
+        pageable = series.get("pageable", series.get("Pageable"))
+        pinned = series.get("pinned", series.get("Pinned"))
+        if pageable is None or pinned is None:
+            raise ValueError(f"Séries pageable/pinned ausentes em {direction}")
+        ax.set_facecolor("#f7f7f7")
+        bars_a = ax.bar([v - width / 2 for v in x], pageable, width,
+                        label="Pageable", color="#777777", zorder=3)
+        bars_b = ax.bar([v + width / 2 for v in x], pinned, width,
+                        label="Pinned", color="#c60000", zorder=3)
+        ax.set_title(direction, fontsize=11, fontweight="bold", color="#333333", pad=5)
+        ax.set_xticks(x, categories)
+        ax.set_ylim(0, 34)
+        ax.set_yticks(range(0, 35, 5))
+        ax.tick_params(axis="both", labelsize=8, length=0, colors="#444444")
+        ax.grid(axis="y", color="#d7d7d7", linewidth=0.65, zorder=0)
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.spines["left"].set_color("#999999")
+        ax.spines["bottom"].set_color("#999999")
+        ax.bar_label(bars_a, fmt="%.1f", padding=2, fontsize=6.5, color="#555555")
+        ax.bar_label(bars_b, fmt="%.1f", padding=2, fontsize=6.5, color="#8d0000")
+        ax.legend(frameon=False, ncols=2, loc="upper left", fontsize=7.5)
+    axes[0].set_ylabel("Banda observada pelo host (GB/s)", fontsize=8)
+    fig.subplots_adjust(left=0.07, right=0.99, top=0.90, bottom=0.14, wspace=0.09)
+    output = io.BytesIO()
+    fig.savefig(output, format="png", dpi=220, facecolor=fig.get_facecolor())
+    plt.close(fig)
+    return output.getvalue()
+
+
+def compact_to_nine_slides(parts: dict[str, bytes], data: dict) -> None:
+    """Combina conteúdos relacionados e reduz a exposição para nove slides."""
+    plans = {
+        1: {
+            "Transferência RAM → GPURAM": "Transferência RAM → GPU",
+            "Pilotos · resultados preliminares · dificuldades · reprodutibilidade":
+                "Resultados · limites · reexecução analítica parcial",
+        },
+        3: {
+            "Desenho experimental": "Desenho experimental e medição",
+            "B: 10 volumes, de 1 KiB a 256 MiB · M: pageable ou pinned":
+                "B: 10 volumes (1 KiB–256 MiB) · M: pageable ou pinned",
+            "D: H2D ou D2H · K: 1, 4, 16 ou 64 chamadas":
+                "D: H2D ou D2H · K: 1, 4, 16 ou 64 chamadas",
+            "160 condições; ordem conjunta randomizada e seed registrada":
+                "160 condições; ordem conjunta randomizada e seed registrada; cinco warm-ups excluídos.",
+        },
+        5: {
+            "Ambientes observados no PCAD": "Ambiente, proveniência e reexecução",
+            "Inventário técnico: 11/11 famílias; base revisada: 20 jobs em 8 nós.":
+                "PCAD: 11/11 famílias inventariadas; CUDA/HIP em x86_64 e ARM. CPU, GPU, BusID, link e software ficam registrados.",
+            "Três outras famílias têm apenas pilotos de cobertura; não estimam precisão entre jobs.":
+                "Base principal: 20 jobs/89.600 medidas em oito nós; seis nós J=3/N=30, Beagle e Blaise J=1/N=10.",
+            "Coleta CUDA/HIP nativa em x86_64 e ARM; CPU, GPU, BusID, link e software registrados.":
+                "Guix/R: 17 tabelas e 1.656 hashes; Python: 3.200 médias e 8.640 previsões. Separadamente, Slurm 833139 renderizou o RMarkdown de uma campanha Tupi4 em Guix, com HTML/figuras hashados. Isso não reexecuta a coleta nem o estudo inteiro.",
+        },
+        6: {
+            "RESULTADOS · H2D": "RESULTADOS · H2D + D2H",
+            "H2D · banda efetiva observada pelo host": "Banda efetiva por direção e memória host",
+            "B = 256 MiB · K = 1 · GB/s decimais · média com peso igual entre jobs":
+                "B = 256 MiB · K = 1 · seis nós da base principal com J=3/N=30",
+            "J = 3 · N = 30 por job · seleção descritiva, sem intervalos de confiança":
+                "GB/s decimais · média igual de ΣB/ΣT por job · sem intervalos de confiança",
+        },
+        11: {
+            "Dificuldades e limites atuais": "Dificuldades, diagnóstico e limites",
+            "Sincronização final incluída na janela; protocolo antigo permanece separado.":
+                "Falha operacional preservada: clock_resolution.cpp não chegou ao scratch; correção v2 testada antes da coleta.",
+            "Falha inicial: clock_resolution.cpp não chegou ao scratch; correção v2 testada, tentativa preservada.":
+                "Poti2 (pós-piloto): erro mediano 2,29–4,04% em 3 blocos retidos, contra 14,37–15,64% da referência constante; Lunaris não repetiu a melhora.",
+            "Snapshots pré/pós não provam estabilidade; calibração não aprova campanha formal.":
+                "Seleção pós-piloto não demonstra causa. O job 833139 reexecutou uma análise de uma campanha, não a coleta nem todo o estudo; snapshots pré/pós não provam estabilidade.",
+        },
+        12: {
+            "Progresso, precisão e próximos passos": "O que está pronto e o que falta para a Etapa 3",
+            "Base revisada: 20 jobs/89.600 medições; calibração: 10/11 nós, J=1, 48.000 medições.":
+                "Base principal: 20 jobs/89.600 medidas. Calibração separada: 10 nós, J=1/N=30, 48.000 medidas; fora da base.",
+            "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.":
+                "Precisão: nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições; J=1 não estima variação entre jobs.",
+            "Draco3 permanece pendente; campanha formal não aprovada.":
+                "Etapa 3: fechar N/J e controles antes da coleta; resolver acesso ao Draco3; executar campanha aprovada, análise final e relatório. Campanha formal ainda não aprovada.",
+        },
+        13: {
+            "Agentes: ChatGPT/Codex (OpenAI) nesta revisão; Claude Code/Cowork e Perplexity em etapas anteriores, como declarado no histórico.":
+                "Ferramentas: ChatGPT/Codex nesta revisão; Claude Code/Cowork e Perplexity em etapas anteriores. Fontes: Git, PCAD, Moodle, Projeto.pdf e Etapa 1.",
+            "Dados: repositório, PCAD, Moodle, Projeto.pdf e Etapa 1. Método: cruzar código, hashes, logs e rubrica; qualificar o que não tem suporte.":
+                "IA auxiliou análise, scripts, tabelas, documentação e slides; nenhuma medição foi gerada por IA. Cálculos foram comparados com Python/NumPy e Guix/R.",
+            "Auxílio em texto, scripts, tabelas, análises e slides. Nenhuma medição gerada por IA; cálculos conferidos com Python/NumPy e Guix/R. Grupo deve defender método e limites na apresentação.":
+                "A crítica separa evidência reproduzida, coleta física e limites. Os integrantes devem explicar o método, os resultados e as incertezas na apresentação.",
+        },
+    }
+    for slide_no, replacements in plans.items():
+        root = ET.fromstring(parts[f"ppt/slides/slide{slide_no}.xml"])
+        size = 1600 if slide_no in {3, 11, 12, 13} else 1450
+        replace_text_and_font(root, replacements, size)
+        if slide_no == 3:
+            add_text_shape(root.find(f".//{{{P}}}spTree"), 200, "Janela e estimando",
+                (
+                "Janela: alocação, inicialização e aquecimento fora; dentro, K cópias + sincronização final. "
+                "T até conclusão no host; banda = B/(T ms × 10⁶), em GB/s decimais."
+                ),
+                723900, 5300000, 10572750, 900000,
+                fill="F7F7F7", color="222222", size=1450, align="l", border="F7F7F7",
+            )
+        parts[f"ppt/slides/slide{slide_no}.xml"] = xml_bytes(root)
+
+    # Slide 14 is the supplemental table; update its factual labels after Tupi4.
+    table = ET.fromstring(parts["ppt/slides/slide14.xml"])
+    replace_text_and_font(table, {
+        "Calibração exploratória: dez nós, J=1": "Calibração suplementar: 10 nós, J=1",
+        "B = 256 MiB · K = 1 · ΣB/ΣT em GB/s decimais · 48.000 medições":
+            "B = 256 MiB · K = 1 · ΣB/ΣT em GB/s decimais · 48.000 medições",
+        "Cinco warm-ups/condição descartados; pinned > pageable nos dez em 256 MiB/K=1; 800 contrastes variam com B e D.":
+            "Cinco warm-ups/condição descartados; pinned > pageable nos dez em 256 MiB/K=1; 800 contrastes variam com B e D.",
+        "H2D pós-check: 10/10 jobs PASS; CSV NOT_DIRECTLY_CHECKED por linha. J=1; piloto exploratório, fora da base.":
+            "H2D pós-check: 10/10 jobs PASS; CSV NOT_DIRECTLY_CHECKED por linha. J=1; exploratório, fora da base principal.",
+    }, 1100)
+    parts["ppt/slides/slide14.xml"] = xml_bytes(table)
+
+    # Put the two primary directions in one figure on the existing H2D slide.
+    image = render_combined_chart_png(data["categories"], data["data"])
+    slide = ET.fromstring(parts["ppt/slides/slide6.xml"])
+    pic = next((node for node in slide.findall(f".//{{{P}}}pic")
+                if (node.find(f".//{{{P}}}cNvPr") is not None
+                    and node.find(f".//{{{P}}}cNvPr").get("name") == "Gráfico H2D renderizado")), None)
+    if pic is None:
+        raise ValueError("Figura da base principal ausente ao combinar H2D/D2H")
+    blip = pic.find(f".//{{{A}}}blip")
+    blip.set(f"{{{R}}}embed", "RStage2RenderedChartCombined")
+    xfrm = pic.find(f".//{{{A}}}xfrm")
+    off, ext = xfrm.find(f"{{{A}}}off"), xfrm.find(f"{{{A}}}ext")
+    off.attrib.update({"x": "650000", "y": "1690000"})
+    ext.attrib.update({"cx": "11000000", "cy": "3600000"})
+    nv = pic.find(f".//{{{P}}}cNvPr")
+    nv.set("name", "Gráficos H2D e D2H combinados")
+    nv.set("descr", "Duas direções, B=256 MiB, K=1; seis nós com J=3/N=30; média descritiva sem intervalos de confiança.")
+    parts["ppt/slides/slide6.xml"] = xml_bytes(slide)
+    rels = ET.fromstring(parts["ppt/slides/_rels/slide6.xml.rels"])
+    ET.SubElement(rels, f"{{{PKG}}}Relationship", {
+        "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image",
+        "Target": "/ppt/media/stage2-chart-combined.png", "Id": "RStage2RenderedChartCombined",
+    })
+    parts["ppt/slides/_rels/slide6.xml.rels"] = xml_bytes(rels)
+    parts["ppt/media/stage2-chart-combined.png"] = image
+
+    notes = {
+        3: (
+            "O desenho tem 160 combinações B×M×D×K. B é o volume total; K divide esse volume em chamadas, "
+            "sem mudar a quantidade transferida. A ordem foi randomizada com seed registrada; cinco warm-ups por "
+            "condição ficam fora da amostra. A janela inclui as cópias e a sincronização final: é o custo até a "
+            "conclusão observada pelo host, não utilização isolada do link."
+        ),
+        5: (
+            "A Aula 13 chama atenção para automatizar e registrar a coleta e depois tornar a análise reexecutável, "
+            "ligando protocolo, fonte, dados, ambiente, código, tabelas e interpretação. Já há forte rastreabilidade, "
+            "e a execução 833139 repetiu o RMarkdown de uma campanha Tupi4 em runtime Guix fixado, com HTML/figuras "
+            "hashados. Isso valida uma etapa analítica concreta. Não refaz a coleta física, não repete o estudo "
+            "independentemente e não executa todo o projeto de ponta a ponta."
+        ),
+        6: (
+            "As duas direções compartilham a escala. Fixamos B=256 MiB/K=1 e mostramos os seis nós J=3/N=30 da "
+            "base principal. Em cada nó, primeiro calculamos ΣB/ΣT por job; depois damos peso igual aos três jobs. "
+            "Pinned fica acima de pageable na condição exibida, mas a figura é descritiva, sem IC, e não representa "
+            "todas as 160 condições."
+        ),
+        14: CALIBRATION_NOTE,
+        11: (
+            "Relatar a falha operacional e sua correção sem esconder a tentativa. O resultado de Poti2 usa três "
+            "blocos retidos integralmente; foi selecionado depois dos pilotos e não se repetiu em Lunaris. Portanto, "
+            "a diferença de erro não identifica causa e não deve virar uma conclusão geral. Quanto à reprodutibilidade, "
+            "uma renderização RMarkdown não equivale a reproduzir fisicamente a coleta. Snapshots antes/depois não "
+            "medem estabilidade contínua."
+        ),
+        12: (
+            "A Etapa 2 mostra progresso e validação dos métodos, não o estudo final. A base principal continua com "
+            "20 jobs; a calibração de dez nós é suplementar e J=1. Nenhum nó J=3 alcança a margem de 5% em todas as "
+            "condições. Para a Etapa 3, primeiro definir a unidade de replicação, N/J e precisão por condição, "
+            "pré-especificar validade e controles disponíveis, resolver acesso ao Draco3, só então executar uma "
+            "campanha aprovada e refazer a análise final."
+        ),
+        13: (
+            "Declarar as ferramentas e a contribuição. A assistência incluiu auditoria de métodos, resultados, "
+            "scripts, tabelas, documentação e slides. Nenhum dado físico foi gerado por IA. Os integrantes devem "
+            "conseguir explicar as escolhas, os resultados e as incertezas; a transparência não substitui a defesa "
+            "do método na apresentação."
+        ),
+    }
+    for slide_no, note in notes.items():
+        note_part = f"ppt/notesSlides/notesSlide{slide_no}.xml"
+        presenter_note = ET.fromstring(parts[note_part])
+        replace_note_content(presenter_note, note)
+        parts[note_part] = xml_bytes(presenter_note)
+
+    # The nine-slide sequence keeps scope, design, environment, main results,
+    # calibration, limits, next steps, and the required AI disclosure.
+    desired = [
+        "/ppt/slides/slide1.xml", "/ppt/slides/slide2.xml", "/ppt/slides/slide3.xml",
+        "/ppt/slides/slide5.xml", "/ppt/slides/slide6.xml", "/ppt/slides/slide14.xml",
+        "/ppt/slides/slide11.xml", "/ppt/slides/slide12.xml", "/ppt/slides/slide13.xml",
+    ]
+    presentation = ET.fromstring(parts["ppt/presentation.xml"])
+    slide_ids = presentation.find(f"{{{P}}}sldIdLst")
+    rels = ET.fromstring(parts["ppt/_rels/presentation.xml.rels"])
+    target_to_id = {item.get("Target"): item.get("Id") for item in rels.findall(f"{{{PKG}}}Relationship")
+                    if item.get("Type", "").endswith("/slide")}
+    id_to_slide = {item.get(f"{{{R}}}id"): item for item in list(slide_ids)}
+    new_slide_ids = []
+    for target in desired:
+        rid = target_to_id.get(target)
+        if rid not in id_to_slide:
+            raise ValueError(f"Slide requerido não encontrado: {target}")
+        new_slide_ids.append(id_to_slide[rid])
+    for item in list(slide_ids):
+        slide_ids.remove(item)
+    for item in new_slide_ids:
+        slide_ids.append(item)
+    retained_rids = {item.get(f"{{{R}}}id") for item in new_slide_ids}
+    for rel in list(rels.findall(f"{{{PKG}}}Relationship")):
+        if rel.get("Type", "").endswith("/slide") and rel.get("Id") not in retained_rids:
+            rels.remove(rel)
+    parts["ppt/presentation.xml"] = xml_bytes(presentation)
+    parts["ppt/_rels/presentation.xml.rels"] = xml_bytes(rels)
+    app = ET.fromstring(parts["docProps/app.xml"])
+    for key in ("Slides", "Notes"):
+        node = app.find(f"{{{EP}}}{key}")
+        if node is not None:
+            node.text = "9"
+    parts["docProps/app.xml"] = xml_bytes(app)
 
 
 def xml_bytes(root: ET.Element) -> bytes:
@@ -383,7 +628,7 @@ def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
     if calibration.get("condition") != {"bytes": 268435456, "bytes_label": "256 MiB", "k": 1, "repetitions": 30}:
         raise ValueError("Condição de calibração inesperada")
     rows = calibration.get("rows", [])
-    if len(rows) != 9 or any(
+    if len(rows) != 10 or len({row.get("node") for row in rows}) != 10 or any(
         row.get("j_jobs") != 1 or row.get("n_repetitions") != 30
         or not row.get("pinned_higher_h2d") or not row.get("pinned_higher_d2h")
         or row.get("h2d_integrity_status") != "PASS_JOB_LEVEL_POSTCHECK"
@@ -391,30 +636,30 @@ def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
         or row.get("d2h_integrity_status") != "PASS"
         for row in rows
     ):
-        raise ValueError("Esperados nove jobs de calibração com J=1/N=30")
+        raise ValueError("Esperados dez jobs de calibração com J=1/N=30")
 
     slide = ET.fromstring(parts["ppt/slides/slide12.xml"])
     replace_shape_text(slide, {
         "ETAPA 2": "CALIBRAÇÃO EXPLORATÓRIA",
-        "Progresso, precisão e próximos passos": "Calibração exploratória: nove nós, J=1",
+        "Progresso, precisão e próximos passos": "Calibração exploratória: dez nós, J=1",
     })
     tree = slide.find(f".//{{{P}}}spTree")
     for shape in list(tree.findall(f"{{{P}}}sp")):
         if shape_text(shape) in {
-            "Base revisada: 20 jobs/89.600 medições; calibração: 9/11 nós, J=1, 43.200 medições.",
+            "Base revisada: 20 jobs/89.600 medições; calibração: 10/11 nós, J=1, 48.000 medições.",
             "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.",
-            "Resolver timeout/revisão, avaliar 2 nós pendentes, renderizar o caderno e revisar.",
+            "Draco3 permanece pendente; campanha formal não aprovada.",
         }:
             tree.remove(shape)
 
     # Add concise context above an editable five-column table.
     add_text_shape(tree, 100, "Condição e métrica",
-                   "B = 256 MiB · K = 1 · ΣB/ΣT em GB/s decimais · 43.200 medições",
-                   760000, 1330000, 10640000, 330000, fill="F7F7F7", color="333333",
+                   "B = 256 MiB · K = 1 · ΣB/ΣT em GB/s decimais · 48.000 medições",
+                   760000, 1180000, 10640000, 300000, fill="F7F7F7", color="333333",
                    size=1450, bold=True, border="F7F7F7")
-    x0, y0 = 760000, 1800000
+    x0, y0 = 760000, 1570000
     widths = [1550000, 2250000, 2250000, 2250000, 2250000]
-    row_h = 260000
+    row_h = 235000
     headers = ["Nó", "H2D pageable", "H2D pinned", "D2H pageable", "D2H pinned"]
     x = x0
     for col, (header, width) in enumerate(zip(headers, widths)):
@@ -437,12 +682,12 @@ def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
             x += width
 
     add_text_shape(tree, 160, "Warm-ups e recorte",
-                   "Cinco warm-ups/condição descartados; pinned > pageable nos nove; 720 contrastes variam com B e D.",
-                   760000, 4460000, 10640000, 340000, fill="F7F7F7", color="333333",
+                   "Cinco warm-ups/condição descartados; pinned > pageable nos dez em 256 MiB/K=1; 800 contrastes variam com B e D.",
+                   760000, 4290000, 10640000, 340000, fill="F7F7F7", color="333333",
                    size=1130, border="F7F7F7")
     add_text_shape(tree, 161, "Limites da calibração",
-                   "H2D pós-check: 9/9 jobs PASS; CSV NOT_DIRECTLY_CHECKED por linha. J=1; piloto exploratório, fora da base.",
-                   760000, 4910000, 10640000, 420000, fill="F7F7F7", color="7A0B0B",
+                   "H2D pós-check: 10/10 jobs PASS; CSV NOT_DIRECTLY_CHECKED por linha. J=1; piloto exploratório, fora da base.",
+                   760000, 4740000, 10640000, 420000, fill="F7F7F7", color="7A0B0B",
                    size=1130, bold=True, border="F7F7F7")
     parts["ppt/slides/slide14.xml"] = xml_bytes(slide)
 
@@ -738,6 +983,7 @@ def build(source: Path, output: Path, data_path: Path) -> None:
     add_slide_13(parts)
     calibration_data = Path(__file__).resolve().parents[1] / "manuscript/evidence/calibration-20261025/analysis/calibration-block1-presentation-20261025.json"
     add_slide_14(parts, calibration_data)
+    compact_to_nine_slides(parts, data)
     output.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=output.parent, suffix=".pptx", delete=False) as tmp:
         temporary = Path(tmp.name)

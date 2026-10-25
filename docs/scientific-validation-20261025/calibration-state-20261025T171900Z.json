@@ -1,0 +1,204 @@
+{
+  "observed_utc": "2026-10-25T17:19:00Z",
+  "host": "gppd-hpc.inf.ufrgs.br",
+  "remote_repository": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF",
+  "query_method": "Consolidação documental: snapshot de fila 16:46 UTC mais status final do worker/auditoria Tupi4 baixados às 17:19 UTC; não é uma nova consulta da fila.",
+  "commands": [
+    "date -u --iso-8601=seconds",
+    "squeue -u hhermany -o '%i %j %T %M %l %R'",
+    "sacct -j 833023,833024,833011,833015,833051,833052,833110,833111 -X -o JobID,State,ExitCode,Start,End,Elapsed,NodeList",
+    "scontrol show job 833051 -o",
+    "scontrol show job 833110 -o"
+  ],
+  "complete_pairs": [
+    {
+      "node": "cidia",
+      "collection_job": "833002",
+      "analysis_job": "833003",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "sirius",
+      "collection_job": "833004",
+      "analysis_job": "833005",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "beagle",
+      "collection_job": "833006",
+      "analysis_job": "833007",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "lunaris",
+      "collection_job": "833013",
+      "analysis_job": "833014",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "blaise",
+      "collection_job": "833016",
+      "analysis_job": "833017",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "saude",
+      "collection_job": "833018",
+      "analysis_job": "833019",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "hype5",
+      "collection_job": "833048",
+      "analysis_job": "833049",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "grace2",
+      "collection_job": "833061",
+      "analysis_job": "833062",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "poti2",
+      "collection_job": "833023",
+      "analysis_job": "833024",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0",
+      "collection_utc": "2026-10-25T15:59:43.131708Z",
+      "analysis_completed_utc": "2026-10-25T16:05:46.470827+00:00",
+      "scientific_review": "PENDING_AUTHOR_CONFIRMATION"
+    },
+    {
+      "node": "tupi4",
+      "collection_job": "833110",
+      "analysis_job": "833111",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    }
+  ],
+  "jobs": {
+    "833011": {
+      "role": "calibration_controller",
+      "state": "TIMEOUT",
+      "exit_code": "0:0",
+      "node": "draco4",
+      "elapsed": "1-00:00:11",
+      "limit": "1-00:00:00",
+      "end_utc": "2026-10-25T16:36:37Z",
+      "stderr_file": "docs/scientific-validation-20261025/calibration-resume-833011.err",
+      "stderr": "slurmstepd: error: *** JOB 833011 ON draco4 CANCELLED AT 2026-10-25T13:36:37 DUE TO TIME LIMIT ***"
+    },
+    "833015": {
+      "role": "scientific_cohort_review",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "node": "draco2",
+      "elapsed": "00:01:06",
+      "start_utc": "2026-10-25T16:36:39Z",
+      "end_utc": "2026-10-25T16:37:45Z",
+      "cause": "AssertionError in revisar_coorte_em_guix.py: the review asserts that every cohort-index record is COMPLETE; pending Draco3/Tupi4 entries violate that precondition.",
+      "stderr_file": "docs/scientific-validation-20261025/calibration-review-resumed-833015.err"
+    },
+    "833023": {
+      "role": "poti2_collection",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "node": "poti2",
+      "elapsed": "00:03:24"
+    },
+    "833024": {
+      "role": "poti2_analysis",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "node": "draco2",
+      "elapsed": "00:02:46"
+    },
+    "833051": {
+      "role": "draco3_collection",
+      "state": "PENDING",
+      "reason": "uid 2293 is not in a group permitted to use partition draco",
+      "partition": "draco",
+      "node": "draco3"
+    },
+    "833052": {
+      "role": "draco3_analysis",
+      "state": "PENDING",
+      "reason": "Dependency"
+    },
+    "833110": {
+      "role": "tupi4_collection",
+      "state": "COMPLETED",
+      "reason": null,
+      "partition": "tupi",
+      "node": "tupi4",
+      "exit_code": "0:0",
+      "evidence": "campaign audit calibration-block1-audit-tupi4-833110-20261025.json"
+    },
+    "833111": {
+      "role": "tupi4_analysis",
+      "state": "COMPLETED",
+      "reason": null,
+      "partition": "shared",
+      "node": "draco2",
+      "exit_code": "0:0",
+      "evidence": "remote-runs/tupi4-job833110-20261025T171018Z/status.json"
+    }
+  },
+  "summary": {
+    "complete_pairs": 10,
+    "planned_nodes": 11,
+    "measured_rows": 48000,
+    "conditions_per_job": 160,
+    "repetitions_per_condition": 30,
+    "warmups_per_condition_excluded": 5,
+    "calibration_contrasts": 800,
+    "scientific_status": "EXPLORATORY_REVIEW_PENDING",
+    "formal_campaign_approved": false,
+    "main_reviewed_base_jobs": 20,
+    "main_reviewed_base_rows": 89600
+  },
+  "interpretation": "Ten of eleven first-block node targets have completed collection and analysis (48,000 measured rows). Tupi4 833110/833111 completed with exit code zero and technical audit passed at 17:18:55 UTC. Draco3 remains blocked according to the last queue query at 16:46 UTC. The queue was not re-queried for this consolidated record. Calibration remains exploratory, J=1 per node, and outside the main reviewed base; no formal campaign is approved.",
+  "actions_taken": "Read-only Slurm queries and SFTP download of the two small stderr logs and the empty review stdout. No jobs were submitted, cancelled, resumed, or modified; no new measurements were added to the reviewed primary dataset. This record adds the downloaded Tupi4 worker/audit status; no new Slurm command or job submission was performed for this update.",
+  "queue_observed_utc": "2026-10-25T16:46:00Z",
+  "status_method_description": "status documentado do job Tupi4 833110/833111 até 17:18:55 UTC, combinado com a última consulta Slurm da fila às 16:46 UTC",
+  "active_queue": [
+    {
+      "job_id": "833051",
+      "role": "draco3_collection",
+      "state": "PENDING",
+      "reason": "uid 2293 is not in a group permitted to use partition draco",
+      "partition": "draco",
+      "node": "draco3"
+    },
+    {
+      "job_id": "833052",
+      "role": "draco3_analysis",
+      "state": "PENDING",
+      "reason": "Dependency"
+    }
+  ],
+  "tupi4": "Collection job 833110 and analysis job 833111 completed with exit code 0:0; technical checks passed and scientific review is pending.",
+  "tupi4_collection_job": {
+    "job_id": "833110",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "partition": "tupi",
+    "node": "tupi4"
+  },
+  "tupi4_analysis_job": {
+    "job_id": "833111",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "partition": "shared",
+    "node": "draco2"
+  }
+}
