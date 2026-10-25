@@ -35,7 +35,7 @@ A Etapa 2 põe em prática as perguntas e fatores prometidos na Etapa 1, registr
 
 ## Pacote e execução
 
-O pacote revisável `.tgz`, seu hash SHA-256 e commit de origem ficam registrados em `../entregas/ultima-preparacao.json`. Essa preparação não é submissão final nem comprovante de envio ao Moodle. Revalidar o arquivo específico depois de qualquer alteração.
+O pacote revisável `.tgz`, seu hash SHA-256 e commit de origem ficam registrados em `../entregas/ultima-preparacao.json`. O relatório exato de extração, hashes e testes está em `docs/scientific-validation-20261025/final-package-validation-20261025T215822Z.json`. A preparação não é submissão final nem comprovante de envio ao Moodle. Revalidar o arquivo específico depois de qualquer alteração.
 
 Coletas físicas pertencem aos nós alocados pelas partições Slurm autorizadas. Não executar benchmark no frontend/login do PCAD. Falhas e dados brutos devem permanecer preservados; correções de código valem para execuções futuras, sem reescrever medições arquivadas.
 
