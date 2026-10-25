@@ -166,8 +166,8 @@ o resultado não é gravado na linha daquela observação específica. Na
 prática, o benchmark executa uma cópia de verificação adicional
 (device→host) logo após cada observação H2D, **fora da janela cronometrada**,
 e compara byte a byte (`memcmp`) o conteúdo copiado contra o buffer original
-(ver `verify_h2d_post()` em `benchmark/gpu_transfer_benchmark.cu` e
-`benchmark/gpu_transfer_benchmark_hip.cpp`); se essa verificação falhar, o
+(ver o bloco `h2d_integrity_ok` após `measure_copy_chunked(...)` em
+`benchmark/gpu_transfer_benchmark.cu` e `benchmark/gpu_transfer_benchmark_hip.cpp`); se essa verificação falhar, o
 próprio benchmark aborta a execução (`stderr: verification=FAIL ...
 stage=H2D_post_check`) em vez de silenciosamente gravar um dado incorreto.
 Ou seja: H2D e D2H são igualmente verificados byte a byte — a diferença é

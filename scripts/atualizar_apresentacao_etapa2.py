@@ -144,8 +144,10 @@ CALIBRATION_NOTE = (
     "cinco aquecimentos por condição foram descartados antes da gravação. Para B=256 MiB/K=1, pinned apresentou "
     "ΣB/ΣT maior que pageable em H2D e D2H nos sete nós observados. Há um job por nó (J=1), portanto essas repetições "
     "não estimam variabilidade entre jobs e não autorizam inferência geral/causal. Os sete pacotes passaram verificações "
-    "técnicas de integridade/proveniência e aguardam revisão científica. D2H tem integridade PASS; H2D consta "
-    "NOT_DIRECTLY_CHECKED. Evidência: manuscript/evidence/calibration-20261024/analysis/calibration-block1-presentation.json "
+    "técnicas de integridade/proveniência e aguardam revisão científica. Os sete comandos terminaram com código 0, "
+    "benchmark_status=PASS e sem verification=FAIL; o fonte fixado aborta se o memcmp pós-H2D falha. Assim, os "
+    "pós-checks H2D passam no nível de cada job, enquanto o campo CSV por linha continua NOT_DIRECTLY_CHECKED, "
+    "pois é gravado antes da checagem. D2H mantém PASS por linha. Evidência: manuscript/evidence/calibration-20261024/analysis/ "
     "e calibration-block1-audit.json."
 )
 
@@ -371,7 +373,8 @@ def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
     if len(rows) != 7 or any(
         row.get("j_jobs") != 1 or row.get("n_repetitions") != 30
         or not row.get("pinned_higher_h2d") or not row.get("pinned_higher_d2h")
-        or row.get("h2d_integrity_status") != "NOT_DIRECTLY_CHECKED"
+        or row.get("h2d_integrity_status") != "PASS_JOB_LEVEL_POSTCHECK"
+        or row.get("h2d_csv_integrity_status") != "NOT_DIRECTLY_CHECKED"
         or row.get("d2h_integrity_status") != "PASS"
         for row in rows
     ):
@@ -425,7 +428,7 @@ def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
                    760000, 4680000, 10640000, 380000, fill="F7F7F7", color="333333",
                    size=1230, border="F7F7F7")
     add_text_shape(tree, 161, "Limites da calibração",
-                   "Pinned > pageable nos sete nós neste recorte. J=1; H2D NOT_DIRECTLY_CHECKED; revisão científica pendente.",
+                   "H2D pós-check byte a byte: 7/7 jobs PASS; CSV mantém NOT_DIRECTLY_CHECKED. J=1; revisão pendente.",
                    760000, 5100000, 10640000, 470000, fill="F7F7F7", color="7A0B0B",
                    size=1230, bold=True, border="F7F7F7")
     parts["ppt/slides/slide14.xml"] = xml_bytes(slide)
