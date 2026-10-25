@@ -1,5 +1,5 @@
 {
-  "retrieved_utc": "2026-10-25T03:20:53Z",
+  "retrieved_utc": "2026-10-25T14:10:35Z",
   "retrieval_method": "SecureCRT SFTP session, inbound read-only downloads",
   "remote_repository": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF",
   "items": [
@@ -9,6 +9,7 @@
     {"node": "lunaris", "run": "20261024T163628Z-0a733971", "archive": "runs/20261024T163628Z-0a733971.tar.gz", "bytes": 4576566, "sha256": "19773d4fa71b267082eef353b7410b5fde1fd5196f522ea919dfd9c515d6b713"},
     {"node": "blaise", "run": "20261024T163840Z-8342d7d5", "archive": "runs/20261024T163840Z-8342d7d5.tar.gz", "bytes": 5230976, "sha256": "c30f2f930eb8d60e738386843938ea270a22025ba69eb59751be1c0f55f4b495"},
     {"node": "saude", "run": "20261024T164259Z-86c57c16", "archive": "runs/20261024T164259Z-86c57c16.tar.gz", "bytes": 5151444, "sha256": "1ed0a885e4132e3f0bbe80821c39e34710d6a99081183282e06b36945974f55b"},
-    {"node": "hype5", "run": "20261024T194454Z-b0e12ebb", "archive": "runs/20261024T194454Z-b0e12ebb.tar.gz", "bytes": 5014069, "sha256": "5d392b8c8d9b1959b93db690937228a9d0df8f9c5925f2d94bbc1a667b607051"}
+    {"node": "hype5", "run": "20261024T194454Z-b0e12ebb", "archive": "runs/20261024T194454Z-b0e12ebb.tar.gz", "bytes": 5014069, "sha256": "5d392b8c8d9b1959b93db690937228a9d0df8f9c5925f2d94bbc1a667b607051"},
+    {"node": "grace2", "run": "20261024T233014Z-75feb070", "archive": "runs/20261024T233014Z-75feb070.tar.gz", "bytes": 5136973, "sha256": "da07afbbd0c738b7b8b9d360d4c791e2d16e5e13e302893fea1befb9cc9a6313"}
   ]
 }

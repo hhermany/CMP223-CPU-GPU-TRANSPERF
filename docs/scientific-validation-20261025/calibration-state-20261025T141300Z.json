@@ -1,0 +1,139 @@
+{
+  "observed_utc": "2026-10-25T14:13:00Z",
+  "host": "gppd-hpc.inf.ufrgs.br",
+  "remote_repository": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF",
+  "query_method": "Read-only commands in the existing authenticated SecureCRT SSH session",
+  "commands": [
+    "date -u",
+    "squeue -u hhermany -o '%.18i|%.12T|%.34j|%.24R|%M|%N'",
+    "sacct -j 833002,833003,833004,833005,833006,833007,833013,833014,833016,833017,833018,833019,833023,833024,833048,833049,833051,833052,833061,833062,833110,833111,833011,833015 --format=JobID,JobName%30,State,ExitCode,Elapsed -n -P",
+    "scontrol show job -o 833051",
+    "scontrol show job -o 833110"
+  ],
+  "complete_pairs": [
+    {
+      "node": "cidia",
+      "collection_job": "833002",
+      "analysis_job": "833003",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "sirius",
+      "collection_job": "833004",
+      "analysis_job": "833005",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "beagle",
+      "collection_job": "833006",
+      "analysis_job": "833007",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "lunaris",
+      "collection_job": "833013",
+      "analysis_job": "833014",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "blaise",
+      "collection_job": "833016",
+      "analysis_job": "833017",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "saude",
+      "collection_job": "833018",
+      "analysis_job": "833019",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "hype5",
+      "collection_job": "833048",
+      "analysis_job": "833049",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    },
+    {
+      "node": "grace2",
+      "collection_job": "833061",
+      "analysis_job": "833062",
+      "state": "COMPLETED",
+      "exit_codes": "0:0/0:0"
+    }
+  ],
+  "active_queue": [
+    {
+      "job_id": "833023",
+      "state": "PENDING",
+      "node": "poti2",
+      "reason": "Resources"
+    },
+    {
+      "job_id": "833015",
+      "state": "PENDING",
+      "node": "review",
+      "reason": "Dependency"
+    },
+    {
+      "job_id": "833024",
+      "state": "PENDING",
+      "node": "poti2 analysis",
+      "reason": "Dependency"
+    },
+    {
+      "job_id": "833052",
+      "state": "PENDING",
+      "node": "draco3 analysis",
+      "reason": "Dependency"
+    },
+    {
+      "job_id": "833111",
+      "state": "PENDING",
+      "node": "tupi4 analysis",
+      "reason": "Dependency"
+    },
+    {
+      "job_id": "833011",
+      "state": "RUNNING",
+      "node": "draco4",
+      "elapsed": "21:53:47",
+      "time_limit": "1-00:00:00"
+    },
+    {
+      "job_id": "833110",
+      "state": "PENDING",
+      "node": "tupi4",
+      "reason": "Resources"
+    }
+  ],
+  "draco3_collection_job": {
+    "job_id": "833051",
+    "sacct_state": "PENDING",
+    "sacct_exit_code": "0:0",
+    "reason": "uid 2293 not in group permitted to use this partition (draco); groups allowed: draco,all,parque,www-data",
+    "interpretation": "Pending with an explicit partition association restriction; no reliable start estimate."
+  },
+  "scientific_status_of_complete_pairs": "AI technical and descriptive review completed; human author review pending; all eight remain outside the reviewed 20-job dataset and formal campaign.",
+  "controller": {
+    "job_id": "833011",
+    "state": "RUNNING",
+    "node": "draco4",
+    "elapsed_at_query": "21:53:47",
+    "time_limit": "1-00:00:00"
+  },
+  "review_job": {
+    "job_id": "833015",
+    "state": "PENDING",
+    "reason": "Dependency"
+  },
+  "tupi4": "Collection job 833110 pending for resources; analysis job 833111 pending dependency.",
+  "interpretation": "Eight of eleven first-block node targets have collection/analysis pairs complete (38,400 measured rows across 160 conditions × N=30 per node). Poti2 and Tupi4 collections wait for resources. Draco3 remains pending with a partition group restriction. No reliable ETA.",
+  "actions_taken": "Read-only Slurm status inspection. No benchmark submitted, cancelled, resumed, or modified. No measurements added to the reviewed 20-job dataset."
+}

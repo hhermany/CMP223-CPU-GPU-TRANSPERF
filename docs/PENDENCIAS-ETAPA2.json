@@ -47,22 +47,22 @@
     {
       "id": "course-alignment",
       "category": "methodological_alignment",
-      "status": "MAPPED_FROM_MOODLE_TOPICS",
-      "acceptance": "Aulas consultadas relacionadas a evidências do projeto, mantendo lacunas explícitas",
+      "status": "AULA13_DIRECT_REVIEW_COMPLETE_PARTIAL_COURSE_REVIEW",
+      "acceptance": "Moodle autenticado; capítulo de 19 páginas e PDF de slides de 79 páginas/builds da Aula 13 revistos diretamente. Não afirma revisão integral de todo o curso.",
       "evidence": "docs/ADERENCIA-AULAS-LUCAS.md"
     },
     {
       "id": "calibration-current-state",
       "category": "operational",
-      "status": "READ_ONLY_OBSERVATION_2026-10-25T090128Z",
-      "acceptance": "Sete pares completos e tecnicamente auditados, ainda sob revisão científica; Poti2 e Grace2 aguardam recursos; Draco3 segue PENDING com restrição explícita de grupo da partição; controlador ativo há 16h25; Tupi4 sem entrada operacional; conclusão sem ETA confiável",
-      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T090128Z.json"
+      "status": "READ_ONLY_OBSERVATION_2026-10-25T145732Z",
+      "acceptance": "8/11 pares completos; controlador 833011 ativo 22:21:07; Poti2 e Tupi4 aguardam recursos; Draco3 tem restrição de associação à partição; sem ETA confiável.",
+      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T145732Z.json"
     },
     {
       "id": "calibration-block1-scientific-review",
       "category": "scientific",
-      "status": "TECHNICAL_AUDIT_AND_DESCRIPTIVE_SWEEP_COMPLETE_AUTHOR_REVIEW_PENDING",
-      "acceptance": "7 pacotes íntegros e 33.600 tempos; cinco warm-ups/condição descartados; seed plano/manifesto/log confere e 160 posições únicas em cada uma das 30 repetições; pós-check H2D byte a byte PASS por job em 7/7 logs; diagnóstico de ordem/estabilidade e 560 contrastes pinned/pageable por nó/volume/direção/K reproduzíveis; CSV conserva NOT_DIRECTLY_CHECKED por linha; J=1, revisão do autor pendente e dados fora dos 20 jobs revisados",
+      "status": "AI_TECHNICAL_AND_DESCRIPTIVE_REVIEW_COMPLETE_AUTHOR_CONFIRMATION_PENDING",
+      "acceptance": "8 pacotes íntegros e 38.400 tempos; cinco warm-ups/condição descartados; seed e ordem verificados; pós-check H2D PASS por job 8/8; 640 contrastes descritivos reproduzíveis; J=1 por nó; CSV H2D conserva NOT_DIRECTLY_CHECKED por linha; fora da base principal",
       "evidence": "manuscript/evidence/calibration-20261024/analysis/calibration-block1-audit.json"
     },
     {
@@ -75,16 +75,23 @@
     {
       "id": "report-slides",
       "category": "delivery",
-      "status": "VISUAL_QA_PASS_PENDING_AUTHOR_REVIEW",
-      "acceptance": "Deck de 14 slides; tabela dos sete nós, diagnóstico Poti2, distinção N/J e declaração de IA conferidos no Keynote; autor ainda deve revisar interpretação/notas e ensaiar",
-      "evidence": "manuscript/etapa2-parcial.md"
+      "status": "SUITE_PASSED_DECK_VISUALLY_VERIFIED_BUNDLE_PENDING",
+      "acceptance": "25 testes locais PASS; deck reconstruído e 14 slides inspecionados no Keynote. Ainda faltam render RMarkdown no runtime fixado, revisão humana/ensaio e pacote atualizado por extração limpa.",
+      "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "PREPARATION_GENERATED_VALIDATION_PASSED",
-      "acceptance": "CMP223-Etapa2-preparacao-20261025T1340Z.tar.gz; gerado do commit 723147b5ae2ed9f65518b207663d96924c30aec0; 2.011 hashes conferidos após extração limpa; SHA-256 db257c2f3cd510595be2d91158fdb7f87b2aac0c1fa67c0b9936b6a5ec8c0299; 14 slides, sete pacotes de calibração, triagem temporal, 560 contrastes pinned/pageable e snapshot PCAD 09:01:28Z; não enviado ao Moodle",
+      "status": "REBUILD_PENDING",
+      "acceptance": "Preparação precisa ser refeita após suíte completa, registro das alterações e validação por extração limpa.",
       "evidence": "scripts/preparar_pacote_parcial.py"
+    },
+    {
+      "id": "scientific-validation-2026-10-25",
+      "category": "scientific",
+      "status": "AI_REVIEW_COMPLETE_HUMAN_CONFIRMATION_PENDING",
+      "acceptance": "Promessas da proposta, rubricas das Etapas 2/3, Aula 13 consultada diretamente, evidências e limites revisados. Raj Jain consultado pelo sumário oficial e slides sobre métricas; livro integral e curso inteiro não foram lidos.",
+      "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
       "id": "moodle-submit",
@@ -92,9 +99,16 @@
       "status": "NOT_EXECUTED",
       "acceptance": "Conferir horário/rubrica e obter autorização específica de envio; prazo informado08/11/2026",
       "evidence": "docs/RETOMADA-PARA-CONTINUACAO.md"
+    },
+    {
+      "id": "rmarkdown-render",
+      "category": "delivery",
+      "status": "PENDING_FIXED_RUNTIME",
+      "acceptance": "analysis/etapa2.Rmd ainda precisa render no R 4.2.2/Guix descrito, com figuras/tabelas revistas; Rscript e Quarto não estão disponíveis localmente, não foi feita escrita/execução remota no PCAD nesta revisão.",
+      "evidence": "analysis/etapa2.Rmd; reproducibility/guix-analysis-manifest.scm; docs/REPRODUCAO-FLUXO-GUIX.md"
     }
   ],
-  "evidence_observed_utc": "2026-10-25T09:01:28Z",
+  "evidence_observed_utc": "2026-10-25T14:57:32Z",
   "scientific_review_commit": "58335464daf36e9b0c2b568dd5646211440b7b74",
   "reproduction_job": 832988,
   "calibration_protocol": "workflow/calibracao-prospectiva-2026-10-24-v2.json",
@@ -103,6 +117,6 @@
   "calibration_review_job": 833015,
   "calibration_index": "runs/calibration-calibracao-20261024-v2.json",
   "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json",
-  "calibration_observed_utc": "2026-10-25T09:01:28Z",
-  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T090128Z.json"
+  "calibration_observed_utc": "2026-10-25T14:57:32Z",
+  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T145732Z.json"
 }

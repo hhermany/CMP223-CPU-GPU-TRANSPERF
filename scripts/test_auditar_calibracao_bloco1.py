@@ -92,10 +92,12 @@ class PairedMemoryContrastTests(unittest.TestCase):
 
     def test_all_cells_are_paired_with_descriptive_ratio(self):
         contrasts, summary = MODULE.paired_memory_contrasts(self.rows)
-        self.assertEqual(len(contrasts), 560)
-        self.assertEqual(summary["pairs_total"], 560)
+        expected_pairs = len(MODULE.EXPECTED_STATUS) * len(MODULE.SIZES) * len(MODULE.DIRECTIONS) * len(MODULE.K_LEVELS)
+        self.assertEqual(len(contrasts), expected_pairs)
+        self.assertEqual(summary["pairs_total"], expected_pairs)
         self.assertTrue(all(row["pinned_to_pageable_ratio"] == 2.0 for row in contrasts))
-        self.assertTrue(all(row["pairs"] == 28 and row["pinned_higher_count"] == 28
+        pairs_per_size = len(MODULE.EXPECTED_STATUS) * len(MODULE.K_LEVELS)
+        self.assertTrue(all(row["pairs"] == pairs_per_size and row["pinned_higher_count"] == pairs_per_size
                             for row in summary["summary_by_direction_and_size"]))
 
     def test_unpaired_cell_is_rejected(self):

@@ -6,13 +6,13 @@ O arquivo histórico consultado foi `hhermany-corrigida.tar.gz` (SHA-256 `d65122
 
 ## Continuidade visual
 
-O PPTX da Etapa 1 e o deck atual usam a mesma proporção 16:9 e preservam o fundo cinza em gradiente, os rótulos de seção em vermelho, a faixa vermelha no rodapé, o logo e a hierarquia de títulos/rodapés. A Etapa 1 tem 10 slides; a apresentação parcial atual tem 13 e acrescenta resultados, diagnóstico, limites da replicação, estado da calibração e declaração de IA. O Keynote apontou fonte ausente ao abrir o deck antigo. O deck da Etapa 2 normaliza as fontes do tema para Arial e não mostrou esse alerta na inspeção final.
+O PPTX da Etapa 1 e o deck atual usam a mesma proporção 16:9 e preservam o fundo cinza em gradiente, os rótulos de seção em vermelho, a faixa vermelha no rodapé, o logo e a hierarquia de títulos/rodapés. A Etapa 1 tem 10 slides; a apresentação parcial atual tem 14 e acrescenta resultados, diagnóstico, limites da replicação, estado da calibração e declaração de IA. O Keynote apontou fonte ausente ao abrir o deck antigo. O deck da Etapa 2 normaliza as fontes do tema para Arial e não mostrou esse alerta na inspeção final.
 
 ## Continuidade metodológica
 
 A proposta original define como objeto principal a transferência H2D, mede D2H como direção complementar e usa o mesmo volume total `B` repartido em `K` chamadas. Mantém `B` (10 níveis), `M` (pageable/pinned), `D` (H2D/D2H) e `K` (1/4/16/64), com 160 condições, cinco aquecimentos, ordem randomizada e seed registrada. Métricas, janela de medição, critérios de validade, parâmetros ambientais e cadeia de proveniência permanecem identificados no manuscrito e nos códigos da Etapa 2.
 
-A Etapa 2 acrescenta as medições observadas e corrige o estado das alegações: a base revisada contém 20 jobs e 89.600 medições; seis nós têm `J=3` e `N=30`, e Beagle/Blaise têm `J=1`, sem estimativa de variabilidade entre jobs. Nenhum dos seis nós com `J=3` atinge semi-amplitude relativa de 5% em todas as 160 condições. A cobertura técnica 11/11 permanece distinta da base replicada. O resultado é apresentado como parcial/exploratório; a calibração prospectiva continua separada e não aprova a campanha formal.
+A Etapa 2 acrescenta as medições observadas e corrige o estado das alegações: a base revisada contém 20 jobs e 89.600 medições; seis nós têm `J=3` e `N=30`, e Beagle/Blaise têm `J=1`, sem estimativa de variabilidade entre jobs. Nenhum dos seis nós com `J=3` atinge semi-amplitude relativa de 5% em todas as 160 condições. A cobertura técnica 11/11 permanece distinta da base replicada. O resultado é apresentado como parcial/exploratório; a calibração prospectiva tem oito de onze alvos do primeiro bloco auditados, continua separada e não aprova a campanha formal.
 
 ## Declaração acumulada de IA
 
