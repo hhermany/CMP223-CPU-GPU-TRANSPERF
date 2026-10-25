@@ -184,3 +184,11 @@ O pacote revisável atual é `../entregas/CMP223-Etapa2-preparacao-20261025T0916
 **Validação do arquivo.** Os quatro testes específicos da apresentação passaram; a suíte completa passou em 27 testes. Ela verifica a ordem/contagem dos slides, os dados e os limites afirmados, a tabela exploratória, os gráficos, as notas e a declaração de IA. O RMarkdown já foi reexecutado em Slurm/Guix no job 833139 para uma campanha Tupi4, conforme recibo/hash registrado anteriormente; isso segue sendo reexecução analítica parcial, não repetição da coleta GPU nem reprodução completa do estudo.
 
 **Pendências deste registro.** A nova preparação `.tgz` ainda não foi gerada. Requer commit limpo, construção local, extração em diretório vazio e conferência dos hashes. Nenhuma transferência está aguardando, nenhum novo benchmark GPU foi iniciado neste turno e nenhum arquivo foi enviado ao Moodle. Não fiz nova consulta à fila do PCAD; os estados de Draco3 e Tupi4 continuam limitados aos horários/fontes descritos no registro consolidado.
+
+## Preparação Etapa 2 extraída e validada — 25/10/2026, 20:07 UTC
+
+**Pacote.** `../entregas/CMP223-Etapa2-preparacao-20261025T195914Z.tar.gz` foi produzido a partir da árvore limpa do commit `9b0bef0a989d399e9620fbafb824ea2306c04675` na branch `etapa2-metodologia-2026-10-11`. SHA-256 externo: `ee6ea44202adca0972518436ae184f3b793cce5f1d2eb0407c8d2a6fcdbc3efa`. A extração final ocorreu em diretório vazio: 2.196 hashes passaram; são 2.197 arquivos incluindo o manifesto. A versão extraída contém o deck de 9 slides.
+
+**Testes.** A suíte completa foi executada dentro da extração final e passou em 27 testes. O pacote registra status `PREPARATION_GENERATED_VALIDATION_PASSED_NOT_SUBMITTED`. A validação detalhada está em `docs/scientific-validation-20261025/final-package-validation-20261025T195914Z.json`.
+
+**Estado da entrega.** É uma preparação local revisável, não a entrega final da Etapa 3. Nenhuma transferência está aguardando e nenhum arquivo foi enviado ao Moodle. A revisão das notas e o ensaio/apresentação oral pelo grupo continuam pendentes. Não fiz nova consulta à fila nem iniciei benchmark GPU; o estado remoto continua limitado à última observação registrada.
