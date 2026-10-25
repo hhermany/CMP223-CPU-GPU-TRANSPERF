@@ -47,8 +47,8 @@
     {
       "id": "course-alignment",
       "category": "methodological_alignment",
-      "status": "AULA13_DIRECT_REVIEW_COMPLETE_PARTIAL_COURSE_REVIEW",
-      "acceptance": "Moodle autenticado; capítulo de 19 páginas e PDF de slides de 79 páginas/builds da Aula 13 revistos diretamente. Não afirma revisão integral de todo o curso.",
+      "status": "CORE_METHOD_MATERIAL_REVIEWED_COURSE_CROSSWALK_COMPLETE",
+      "acceptance": "Moodle autenticado; materiais centrais das Aulas 01–04 e 09–14, epistemologia/pesquisa reprodutível/SMPE e DSBox Aulas 15–16 consultados. Decks de confundimento, Simpson e visualização conferidos diretamente. Exercícios, vídeos e notebooks não são declarados concluídos.",
       "evidence": "docs/ADERENCIA-AULAS-LUCAS.md"
     },
     {
@@ -89,8 +89,8 @@
     {
       "id": "scientific-validation-2026-10-25",
       "category": "scientific",
-      "status": "AI_REVIEW_COMPLETE_HUMAN_CONFIRMATION_PENDING",
-      "acceptance": "Promessas da proposta, rubricas das Etapas 2/3, Aula 13 consultada diretamente, evidências e limites revisados. Raj Jain consultado pelo sumário oficial e slides sobre métricas; livro integral e curso inteiro não foram lidos.",
+      "status": "AI_REVIEW_COMPLETE_PACKAGE_REBUILD_AND_HUMAN_CONFIRMATION_PENDING",
+      "acceptance": "Promessas da proposta, rubricas das Etapas 2/3 e material central do curso cruzados com evidências. Raj Jain consultado pelo sumário oficial e materiais de métricas/DOE; livro integral e exercícios/notebooks do curso não foram revisados integralmente. Documentos científicos atualizados; pacote da nova versão ainda precisa ser reconstruído e testado.",
       "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
