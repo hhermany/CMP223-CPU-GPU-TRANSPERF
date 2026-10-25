@@ -192,3 +192,12 @@ O pacote revisável atual é `../entregas/CMP223-Etapa2-preparacao-20261025T0916
 **Testes.** A suíte completa foi executada dentro da extração final e passou em 27 testes. O pacote registra status `PREPARATION_GENERATED_VALIDATION_PASSED_NOT_SUBMITTED`. A validação detalhada está em `docs/scientific-validation-20261025/final-package-validation-20261025T195914Z.json`.
 
 **Estado da entrega.** É uma preparação local revisável, não a entrega final da Etapa 3. Nenhuma transferência está aguardando e nenhum arquivo foi enviado ao Moodle. A revisão das notas e o ensaio/apresentação oral pelo grupo continuam pendentes. Não fiz nova consulta à fila nem iniciei benchmark GPU; o estado remoto continua limitado à última observação registrada.
+
+
+## Nova preparação revisada e validada — 25/10/2026, 21:58 UTC
+
+**Pacote.** `CMP223-Etapa2-preparacao-20261025T215822Z.tar.gz` foi gerado da árvore limpa, commit `b7751bab1d4a70e7857e83f3e1604345d1a05a01`, branch `etapa2-metodologia-2026-10-11`. SHA-256 externo: `15d5e64174804c0a17cc67b2cccab7884faec24012585c50d9af2949e617bae6`. A extração limpa passou nos 2.198 hashes internos.
+
+**Validação.** A cópia extraída contém a auditoria da janela dos seis jobs de 11/10 e o guia de apresentação. Os 4 testes específicos do deck e os 27 testes da suíte passaram dentro da extração. Registro: `docs/scientific-validation-20261025/final-package-validation-20261025T215822Z.json`. A apresentação e o PDF de histogramas já haviam sido inspecionados visualmente no Keynote e no Preview, respectivamente.
+
+**Limites.** O arquivo é uma preparação revisável, não uma submissão. Moodle não foi acessado para enviar o pacote, e nenhum benchmark novo foi iniciado.

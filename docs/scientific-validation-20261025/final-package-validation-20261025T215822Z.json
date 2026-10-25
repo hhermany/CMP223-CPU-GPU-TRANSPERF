@@ -1,0 +1,27 @@
+{
+  "schema": "cmp223-preparation-package-validation.v1",
+  "recorded_utc": "2026-10-25T21:58:22Z",
+  "archive": "/Users/hhermany/Documents/VS Code/pessoal/entregas/CMP223-Etapa2-preparacao-20261025T215822Z.tar.gz",
+  "archive_name": "CMP223-Etapa2-preparacao-20261025T215822Z.tar.gz",
+  "archive_sha256": "15d5e64174804c0a17cc67b2cccab7884faec24012585c50d9af2949e617bae6",
+  "archive_size_bytes": 68491361,
+  "source_branch": "etapa2-metodologia-2026-10-11",
+  "source_commit": "b7751bab1d4a70e7857e83f3e1604345d1a05a01",
+  "tar_members": 2297,
+  "clean_extraction": true,
+  "internal_hashes_passed": 2198,
+  "extracted_files_including_manifest": 2199,
+  "presentation_slides": 9,
+  "targeted_presentation_tests_passed": 4,
+  "test_suite": "python3 -m unittest discover -s scripts -p test_*.py",
+  "tests_passed": 27,
+  "checks": [
+    "external SHA-256 matches sidecar",
+    "all 2,198 internal SHA-256 entries pass after clean extraction",
+    "new audit and guide are present",
+    "4 presentation tests pass in extracted package",
+    "27-test suite passes in extracted package"
+  ],
+  "status": "PREPARATION_GENERATED_VALIDATION_PASSED_NOT_SUBMITTED",
+  "moodle_submission": "NOT_SUBMITTED"
+}
