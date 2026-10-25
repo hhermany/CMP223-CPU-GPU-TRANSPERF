@@ -2,11 +2,25 @@
 
 ## ChatGPT
 
-O ChatGPT foi utilizado como apoio ao planejamento metodológico, à organização da documentação e à elaboração ou revisão de scripts auxiliares.
+### Identificação e autonomia
 
-O uso ocorreu passo a passo. Sugestões foram avaliadas pelo autor antes de serem incorporadas ou executadas. Materiais da disciplina, referências, configurações e saídas de comandos foram fornecidos para contextualizar as discussões.
+Foi utilizado ChatGPT/Codex (OpenAI), um agente de linguagem e código, em modo semiautônomo. O autor definiu o objetivo, autorizou a leitura/edição do projeto e pediu a continuação da Etapa 2; o agente iterou sobre os arquivos, executou verificações locais e consultou estados do PCAD por uma sessão SSH já autenticada. Não houve aprovação humana passo a passo de cada alteração. O envio ao Moodle não foi autorizado nem realizado.
 
-A seleção final do conteúdo, as decisões metodológicas, a execução dos comandos, a interpretação dos dados e a validação permanecem sob responsabilidade do autor.
+### Dados e materiais fornecidos
+
+O agente consultou a branch Git `etapa2-metodologia-2026-10-11`, fontes e documentação rastreadas, dados/manifestos/logs de campanhas, evidências operacionais do PCAD, `Projeto.pdf`, materiais e índice de aulas do Moodle e artefatos da Etapa 1 fornecidos pelo autor. Também utilizou saídas de `squeue`/`sacct` e códigos/estados de jobs que ficaram registrados no SecureCRT. Nenhuma credencial foi incluída em arquivos do projeto.
+
+### Método e critérios de aceitação/rejeição
+
+Para afirmações sobre métricas, desenho, ambiente, fila e resultados, o agente cruzou o texto com código, CSVs, manifestos, hashes, registros operacionais e requisitos da disciplina. Conteúdo sem evidência direta foi removido ou qualificado como histórico, exploratório, pendente ou não estimável. Integridade do pipeline foi mantida separada de validade científica; jobs com `COMPLETED` não foram automaticamente aceitos; resultados com `J=1` não foram usados para afirmar precisão entre jobs; comparações entre plataformas não foram apresentadas como efeito causal. Sugestões de texto e código só são elegíveis quando preservam esses limites e podem ser reproduzidas a partir de fontes identificadas.
+
+### Verificação e responsabilidade humana
+
+Há verificações automatizadas e cruzamentos computacionais identificados nos respectivos relatórios, incluindo testes Python, hashes, conferência Python/NumPy e reprodução R/Guix documentadas. Esses controles não substituem a validação por um membro humano do grupo. A leitura final das interpretações, dos slides e do pacote pelo autor ainda está pendente; não se afirma que essa revisão humana já ocorreu. O autor deve verificar resultados e argumentos, editar ou rejeitar o texto e assumir a interpretação acadêmica antes de entregar.
+
+### Artefatos com auxílio de IA
+
+O auxílio foi parcial nas seções 1–7 de `manuscript/etapa2-parcial.md`, em revisões e tabelas de `docs/REVISAO-CIENTIFICA-2026-10-24.md`, nos cadernos e mapeamentos metodológicos, em scripts auxiliares de análise/atualização de apresentação, nos slides da Etapa 2 e na documentação do pacote. Os resultados numéricos vêm dos dados e scripts identificados; a IA não gerou medições nem substituiu o benchmark. A declaração resumida também aparece no slide 13 do deck.
 
 ## Claude (Anthropic) — extensão AMD/ROCm e auditoria do repositório (2026-09-07)
 

@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-10-24",
+  "updated_date": "2026-10-25",
   "scope": "Continuity state; scientific completion is separate from synchronization",
   "items": [
     {
@@ -45,6 +45,20 @@
       "evidence": "docs/REVISAO-CIENTIFICA-2026-10-24.md"
     },
     {
+      "id": "course-alignment",
+      "category": "methodological_alignment",
+      "status": "MAPPED_FROM_MOODLE_TOPICS",
+      "acceptance": "Aulas consultadas relacionadas a evidências do projeto, mantendo lacunas explícitas",
+      "evidence": "docs/ADERENCIA-AULAS-LUCAS.md"
+    },
+    {
+      "id": "calibration-current-state",
+      "category": "operational",
+      "status": "READ_ONLY_OBSERVATION_2026-10-25T012142Z",
+      "acceptance": "Sete pares completos em Slurm permanecem sob revisão científica; três pares pendentes; controlador ativo; Tupi4 não aparece no índice",
+      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json"
+    },
+    {
       "id": "formal-release",
       "category": "scientific",
       "status": "BLOCKED_BY_EVIDENCE",
@@ -54,15 +68,15 @@
     {
       "id": "report-slides",
       "category": "delivery",
-      "status": "OPEN",
-      "acceptance": "Integrar dados revisados, proveniência e incerteza; revisão humana e ensaio",
+      "status": "UPDATED_PENDING_AUTHOR_REVIEW",
+      "acceptance": "Gráficos de seis nós J=3, calibração separada e declaração de IA; 13 slides inspecionados no Keynote; autor deve revisar interpretação/notas e ensaiar",
       "evidence": "manuscript/etapa2-parcial.md"
     },
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "OPEN",
-      "acceptance": "Gerar versão coerente e validar em extração limpa; identificar runtime externo e todas as baterias utilizadas",
+      "status": "PACKAGE_GENERATION_PENDING",
+      "acceptance": "Incluir todos os arquivos rastreados, análise suplementar identificada, hashes e validação após extração limpa",
       "evidence": "scripts/preparar_pacote_parcial.py"
     },
     {
@@ -73,7 +87,7 @@
       "evidence": "docs/RETOMADA-PARA-CONTINUACAO.md"
     }
   ],
-  "evidence_observed_utc": "2026-10-24T15:09:54.515799+00:00",
+  "evidence_observed_utc": "2026-10-25T01:21:42Z",
   "scientific_review_commit": "58335464daf36e9b0c2b568dd5646211440b7b74",
   "reproduction_job": 832988,
   "calibration_protocol": "workflow/calibracao-prospectiva-2026-10-24-v2.json",
@@ -81,5 +95,7 @@
   "calibration_controller_job": 833011,
   "calibration_review_job": 833015,
   "calibration_index": "runs/calibration-calibracao-20261024-v2.json",
-  "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json"
+  "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json",
+  "calibration_observed_utc": "2026-10-25T01:21:42Z",
+  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json"
 }

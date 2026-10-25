@@ -1,6 +1,6 @@
 # Etapa 2 — pontos de entrada
 
-Estado: preparação e pilotos; campanha formal ainda depende de decisão sobre precisão e controles. Prazo confirmado na atividade “Etapa 2: Parcial” do Moodle em 24/10/2026: 08/11/2026 às 23h59. A atividade ainda constava sem envio registrado nessa consulta. Este índice não transforma resultados exploratórios em resultados formais.
+Estado: pacote parcial em atualização; campanha formal ainda depende de decisão sobre precisão e controles. Prazo confirmado na atividade “Etapa 2: Parcial” do Moodle em 24/10/2026: 08/11/2026 às 23h59. Nenhum arquivo foi enviado ao Moodle nesta revisão. Este índice não transforma resultados exploratórios em resultados formais.
 
 Para continuar em outro chat ou com outro agente: ler primeiro `docs/RETOMADA-PARA-CONTINUACAO.md`, `docs/PENDENCIAS-ETAPA2.json` e o catálogo `docs/retomada/evidence-index.json`. O catálogo tem data da observação, localização das baterias externas e hashes; os estados históricos abaixo devem ser confrontados com ele.
 
@@ -12,7 +12,8 @@ Para continuar em outro chat ou com outro agente: ler primeiro `docs/RETOMADA-PA
 - `scripts/reproduzir_analise_parcial.py`: reconstrução da análise arquivada, sem GPU.
 - `scripts/preparar_pacote_parcial.py`: pacote revisável, agora incluindo apresentação.
 - `manuscript/etapa2-parcial.md`: redação de trabalho; `manuscript/rendered/relatorio-parcial.html`: relatório de origem identificada.
-- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx`: slides preliminares no modelo da Etapa 1.
+- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx`: apresentação parcial de 13 slides no modelo da Etapa 1.
+- `presentation/etapa2/CMP223-Etapa2-fonte.pptx`: deck editável de 12 slides usado na reconstrução reprodutível.
 - `presentation/etapa2/dados-graficos.json`: valores descritivos dos gráficos e hash da fonte; regenerar por `scripts/preparar_dados_slides.py`.
 
 Não executar benchmark no frontend. Usar alocação Slurm e planos apropriados ao nó. Preservar os snapshots dos jobs em andamento; ajustes na árvore de trabalho valem para novas execuções, sem reescrever baterias arquivadas. Não usar projeções intrajob antigas como aprovação de N/J para a média de latência entre jobs. O ambiente Guix de análise não fixa kernel, driver ou hardware.
@@ -41,3 +42,9 @@ Correção `92416c31fd486ddd93d6ae5939562c6365639f32` publicada e hash remoto co
 Beagle e Blaise têm 4.800 linhas, 160 condições e N=30 cada; os validadores automatizados passaram e os checksums dos dois pacotes conferem. Isso não aprova a calibração nem altera a análise de precisão, pois ainda é J=1 por nó. Poti2 833023/833024, Draco3 833051/833052 e Grace2 833061/833062 permanecem submetidos/pendentes; o controlador 833011 continua em execução. Tupi4 está no plano de 11 nós, mas ainda não aparece no índice operacional.
 
 A proveniência dos sete pares registra árvores de trabalho não limpas. Os arquivos `git-at-submission.json`, `source.diff` e `source-hashes.json` devem ser usados para revisão exata. Blaise e Saude usam HEAD `e545484`; os outros pares registram `6572782`, `92416c3` ou `2f3ca52`. O checkout do PCAD está em `2f3ca52`, um commit próprio após `e545484`; o branch local atual tem seis commits próprios desde esse ponto comum. O diff de `2f3ca52` foi inspecionado e não foi integrado automaticamente: ele reduz os gráficos a duas plataformas e remove o roteiro e a fotografia operacional que permanecem no branch local.
+
+## Atualização da entrega e fila — 25/10/2026, 01:21 UTC
+
+A consulta somente leitura mais recente confirmou sete pares de coleta/análise completos com `0:0`, mas ainda aguardando revisão científica e fora da base de 20 jobs. O controlador 833011 segue em execução; a revisão 833015 e pares de Poti2, Draco3 e Grace2 estão pendentes. Tupi4 ainda não aparece no índice operacional. Detalhes: `docs/scientific-validation-20261025/calibration-state-20261025T012142Z.json` e caderno científico.
+
+O deck contém agora 13 slides: gráficos H2D/D2H dos seis nós J=3/N=30, separação de N/J, precisão, situação da calibração e declaração de IA no slide 13. Todos os slides foram conferidos no Keynote; a declaração e os dois gráficos foram inspecionados em detalhe. Isso não substitui revisão do autor/ensaio. A aderência entre tópicos consultados no Moodle e artefatos do projeto está em `docs/ADERENCIA-AULAS-LUCAS.md`; o mapa não declara conclusão de todo o conteúdo/atividades. O caderno RMarkdown por bateria recebeu tabela dos fatores e limites interpretativos, mas ainda depende de renderização no runtime R descrito, indisponível neste Mac.
