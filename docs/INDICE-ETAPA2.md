@@ -1,6 +1,6 @@
 # Etapa 2 — pontos de entrada
 
-Estado: preparação e pilotos; campanha formal ainda depende de decisão sobre precisão e controles. Prazo indicado no planejamento: 08/11/2026; confirmar a data na atividade do Moodle. Este índice não transforma resultados exploratórios em resultados formais.
+Estado: preparação e pilotos; campanha formal ainda depende de decisão sobre precisão e controles. Prazo confirmado na atividade “Etapa 2: Parcial” do Moodle em 24/10/2026: 08/11/2026 às 23h59. A atividade ainda constava sem envio registrado nessa consulta. Este índice não transforma resultados exploratórios em resultados formais.
 
 Para continuar em outro chat ou com outro agente: ler primeiro `docs/RETOMADA-PARA-CONTINUACAO.md`, `docs/PENDENCIAS-ETAPA2.json` e o catálogo `docs/retomada/evidence-index.json`. O catálogo tem data da observação, localização das baterias externas e hashes; os estados históricos abaixo devem ser confrontados com ele.
 
