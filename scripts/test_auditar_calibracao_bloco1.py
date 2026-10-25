@@ -73,5 +73,35 @@ class H2DPostcheckTests(unittest.TestCase):
             MODULE.verify_randomized_order(rows, "fixture")
 
 
+class PairedMemoryContrastTests(unittest.TestCase):
+    def setUp(self):
+        self.rows = []
+        for node in MODULE.EXPECTED_STATUS:
+            for size in MODULE.SIZES:
+                for direction in MODULE.DIRECTIONS:
+                    for k in MODULE.K_LEVELS:
+                        for memory, value in (("pageable", 1.0), ("pinned", 2.0)):
+                            self.rows.append({
+                                "node": node,
+                                "bytes": size,
+                                "direction": direction,
+                                "k": k,
+                                "host_memory": memory,
+                                "sum_bytes_over_sum_time_gbs": value,
+                            })
+
+    def test_all_cells_are_paired_with_descriptive_ratio(self):
+        contrasts, summary = MODULE.paired_memory_contrasts(self.rows)
+        self.assertEqual(len(contrasts), 560)
+        self.assertEqual(summary["pairs_total"], 560)
+        self.assertTrue(all(row["pinned_to_pageable_ratio"] == 2.0 for row in contrasts))
+        self.assertTrue(all(row["pairs"] == 28 and row["pinned_higher_count"] == 28
+                            for row in summary["summary_by_direction_and_size"]))
+
+    def test_unpaired_cell_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "incompleto"):
+            MODULE.paired_memory_contrasts(self.rows[:-1])
+
+
 if __name__ == "__main__":
     unittest.main()

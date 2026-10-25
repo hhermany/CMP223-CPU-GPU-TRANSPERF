@@ -92,9 +92,26 @@ Na condição escolhida para exibição (B=256 MiB, K=1), cada número é ΣB/Σ
 | Saude | 8,84 | 12,00 | 10,95 | 13,16 |
 | Sirius | 18,03 | 27,97 | 17,05 | 25,24 |
 
+Para verificar se a conclusão acima se estende a outros volumes, comparei pinned/pageable em todos os 80 pares de B×D×K de cada job. A medida é a razão entre os respectivos ΣB/ΣT dentro do mesmo nó, volume, direção e K. A tabela resume as 28 combinações nó×K por volume e direção; cada razão continua sendo descritiva do único job daquele nó.
+
+| B | H2D: mediana da razão (pares com pinned maior) | D2H: mediana da razão (pares com pinned maior) |
+|---|---:|---:|
+| 1 KiB | 0,85 (6/28) | 1,15 (27/28) |
+| 4 KiB | 0,83 (8/28) | 1,16 (27/28) |
+| 16 KiB | 0,87 (7/28) | 1,18 (27/28) |
+| 64 KiB | 0,90 (13/28) | 1,24 (28/28) |
+| 256 KiB | 1,18 (18/28) | 1,48 (28/28) |
+| 1 MiB | 1,42 (23/28) | 1,89 (28/28) |
+| 4 MiB | 1,77 (28/28) | 2,10 (28/28) |
+| 16 MiB | 1,72 (28/28) | 2,06 (28/28) |
+| 64 MiB | 1,58 (28/28) | 1,57 (28/28) |
+| 256 MiB | 1,39 (28/28) | 1,43 (28/28) |
+
+O padrão descritivo varia com B e direção: em H2D, pageable teve maior mediana nos menores volumes, enquanto pinned foi maior nos 28 pares a partir de 4 MiB; em D2H, pinned foi maior em quase todos os pares desde 1 KiB e em todos a partir de 64 KiB. As combinações compartilham jobs e não são ensaios independentes. J=1 por nó impede estimar a variação entre jobs, e esta tabela não estabelece causa nem efeito universal. As 560 razões, o resumo legível por máquina e o método estão em `calibration-block1-memory-contrasts.csv` e `calibration-block1-memory-contrasts.json`.
+
 Também verifiquei a aleatorização registrada: a seed do plano coincide com manifesto/log e cada uma das 30 repetições contém exatamente uma ocorrência das 160 posições de execução. Como diagnóstico intra-job, dividi cada `elapsed_ms` pela mediana da própria condição. Entre quartis de `condition_order`, a variação do Q4 para Q1 ficou entre −0,023% e +0,020% nos sete nós; na condição mostrada (256 MiB/K=1), a diferença entre as medianas das primeiras e últimas dez repetições ficou dentro de ±0,61%. No conjunto das 160 condições, porém, as razões de medianas últimas/de primeiras dez variaram de 0,90 a 1,17. Isso não demonstra ausência de efeitos temporais nem independência; identifica variação local que permanece visível nos dados. O diagnóstico está em `calibration-block1-descriptive-review.json`.
 
-Neste recorte, pinned teve banda observada maior que pageable nos sete nós e nas duas direções. Essa regularidade descreve somente os jobs observados e a condição selecionada: há J=1 por nó, então N=30 não fornece variabilidade entre jobs e não sustenta intervalo de confiança para o efeito. As plataformas diferem simultaneamente em hardware, driver, sistema e topologia; portanto, a tabela não estima efeito causal nem autoriza generalização. O CSV conserva `NOT_DIRECTLY_CHECKED` no campo H2D por linha, que o benchmark grava antes da checagem. A auditoria dos sete manifestos e logs confirmou retorno zero do comando, `benchmark_status=PASS` e nenhum `verification=FAIL` em cada job; as fontes fixadas abortam a execução se o `memcmp` posterior a qualquer cópia H2D falha. Portanto, há evidência de pós-check H2D aprovado no nível de cada job, sem alterar o campo histórico por linha. D2H continua `PASS` por linha. Os sete pares mantêm status `ANALYSIS_COMPLETE_REVIEW_PENDING`, permanecem fora dos 20 jobs da base revisada e não mudam o dimensionamento formal. Os detalhes auditáveis estão em `calibration-block1-audit.json` e `calibration-block1-provenance.csv` dentro de `manuscript/evidence/calibration-20261024/analysis/`.
+Na condição selecionada de 256 MiB/K=1, pinned teve banda observada maior que pageable nos sete nós e nas duas direções. Essa regularidade se aplica à condição e aos jobs observados; o panorama por todos os volumes mostra que ela não se estende a todos os pares H2D pequenos. N=30 não fornece variabilidade entre jobs nem sustenta intervalo de confiança para o efeito. As plataformas diferem simultaneamente em hardware, driver, sistema e topologia; portanto, as tabelas não estimam efeito causal nem autorizam generalização. O CSV conserva `NOT_DIRECTLY_CHECKED` no campo H2D por linha, que o benchmark grava antes da checagem. A auditoria dos sete manifestos e logs confirmou retorno zero do comando, `benchmark_status=PASS` e nenhum `verification=FAIL` em cada job; as fontes fixadas abortam a execução se o `memcmp` posterior a qualquer cópia H2D falha. Portanto, há evidência de pós-check H2D aprovado no nível de cada job, sem alterar o campo histórico por linha. D2H continua `PASS` por linha. Os sete pares mantêm status `ANALYSIS_COMPLETE_REVIEW_PENDING`, permanecem fora dos 20 jobs da base revisada e não mudam o dimensionamento formal. Os detalhes auditáveis estão em `calibration-block1-audit.json` e `calibration-block1-provenance.csv` dentro de `manuscript/evidence/calibration-20261024/analysis/`.
 
 Há ainda uma limitação de proveniência a explicitar: os hashes de todas as fontes fixadas no protocolo coincidem, mas os HEAD registrados variam entre os jobs e as árvores tinham arquivos não rastreados. Os arquivos de submissão, manifesto, hashes e `source.diff` ficam preservados por pacote; não se afirma identidade byte a byte da árvore Git inteira. O índice de hashes remotos, a auditoria executável e as tabelas derivadas estão em `manuscript/evidence/calibration-20261024/`.
 

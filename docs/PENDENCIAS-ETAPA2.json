@@ -61,8 +61,8 @@
     {
       "id": "calibration-block1-scientific-review",
       "category": "scientific",
-      "status": "TECHNICAL_AUDIT_PASS_SCIENTIFIC_REVIEW_PENDING",
-      "acceptance": "7 pacotes íntegros e 33.600 tempos; cinco warm-ups/condição descartados; seed plano/manifesto/log confere e 160 posições únicas em cada uma das 30 repetições; pós-check H2D byte a byte PASS por job em 7/7 logs; diagnóstico de ordem/estabilidade descritivo concluído; CSV conserva NOT_DIRECTLY_CHECKED por linha; J=1, revisão científica humana pendente e dados fora dos 20 jobs revisados",
+      "status": "TECHNICAL_AUDIT_AND_DESCRIPTIVE_SWEEP_COMPLETE_AUTHOR_REVIEW_PENDING",
+      "acceptance": "7 pacotes íntegros e 33.600 tempos; cinco warm-ups/condição descartados; seed plano/manifesto/log confere e 160 posições únicas em cada uma das 30 repetições; pós-check H2D byte a byte PASS por job em 7/7 logs; diagnóstico de ordem/estabilidade e 560 contrastes pinned/pageable por nó/volume/direção/K reproduzíveis; CSV conserva NOT_DIRECTLY_CHECKED por linha; J=1, revisão do autor pendente e dados fora dos 20 jobs revisados",
       "evidence": "manuscript/evidence/calibration-20261024/analysis/calibration-block1-audit.json"
     },
     {

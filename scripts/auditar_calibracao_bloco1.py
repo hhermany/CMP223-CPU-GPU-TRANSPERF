@@ -172,6 +172,75 @@ def descriptive_diagnostics(node: str, rows: list[dict],
     }
 
 
+def paired_memory_contrasts(condition_rows: list[dict]) -> tuple[list[dict], dict]:
+    """Compare pinned/pageable within the same node, payload, direction, and K."""
+    by_cell = {}
+    for row in condition_rows:
+        key = (row["node"], int(row["bytes"]), row["direction"], int(row["k"]))
+        memory = row["host_memory"]
+        if memory in by_cell.setdefault(key, {}):
+            raise ValueError(f"Condição duplicada para contraste de memória: {key}/{memory}")
+        by_cell[key][memory] = row
+
+    contrasts = []
+    for key, memories in sorted(by_cell.items()):
+        if set(memories) != set(MEMORIES):
+            raise ValueError(f"Par pinned/pageable incompleto: {key}")
+        node, size, direction, k = key
+        pageable = memories["pageable"]["sum_bytes_over_sum_time_gbs"]
+        pinned = memories["pinned"]["sum_bytes_over_sum_time_gbs"]
+        ratio = pinned / pageable
+        contrasts.append({
+            "node": node,
+            "bytes": size,
+            "direction": direction,
+            "k": k,
+            "pageable_sum_bytes_over_sum_time_gbs": pageable,
+            "pinned_sum_bytes_over_sum_time_gbs": pinned,
+            "pinned_to_pageable_ratio": ratio,
+            "pinned_relative_change_percent": (ratio - 1) * 100,
+            "repetitions_per_memory_mode": 30,
+            "jobs_per_node": 1,
+        })
+
+    expected = len(EXPECTED_STATUS) * len(SIZES) * len(DIRECTIONS) * len(K_LEVELS)
+    if len(contrasts) != expected:
+        raise ValueError(f"Esperados {expected} pares pinned/pageable, encontrados {len(contrasts)}")
+
+    summary = []
+    for direction in DIRECTIONS:
+        for size in SIZES:
+            values = [row["pinned_to_pageable_ratio"] for row in contrasts
+                      if row["direction"] == direction and row["bytes"] == size]
+            expected_per_size = len(EXPECTED_STATUS) * len(K_LEVELS)
+            if len(values) != expected_per_size:
+                raise ValueError(f"Contagem incompleta para {direction}/{size}: {len(values)}")
+            summary.append({
+                "direction": direction,
+                "bytes": size,
+                "pairs": len(values),
+                "pinned_higher_count": sum(value > 1 for value in values),
+                "median_pinned_to_pageable_ratio": statistics.median(values),
+                "minimum_ratio": min(values),
+                "maximum_ratio": max(values),
+            })
+
+    return contrasts, {
+        "status": "DESCRIPTIVE_ONLY",
+        "scope": "Paired within-job throughput ratios for the seven first-block calibration jobs; no between-job inference.",
+        "measure": "pinned ΣB/ΣT divided by pageable ΣB/ΣT, within node × bytes × direction × K",
+        "pairs_total": len(contrasts),
+        "pairs_per_direction_and_size": len(EXPECTED_STATUS) * len(K_LEVELS),
+        "jobs_per_node": 1,
+        "summary_by_direction_and_size": summary,
+        "limits": [
+            "The 30 within-job repetitions are not independent jobs and do not estimate between-job uncertainty.",
+            "Ratios sharing a node and job are correlated; counts across K and nodes are descriptive, not independent trials.",
+            "The comparison does not establish a causal mechanism or a universal pinned-memory effect.",
+        ],
+    }
+
+
 def quantile(values: list[float], probability: float) -> float:
     return statistics.quantiles(values, n=100, method="inclusive")[round(probability * 100) - 1]
 
@@ -440,14 +509,20 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
     if accepted_nodes != set(EXPECTED_STATUS):
         raise ValueError(f"Nós esperados não foram auditados: {sorted(set(EXPECTED_STATUS)-accepted_nodes)}")
     output_dir.mkdir(parents=True, exist_ok=True)
+    memory_contrast_rows, memory_contrast_summary = paired_memory_contrasts(condition_rows)
     write_csv(output_dir / "calibration-block1-provenance.csv", sorted(provenance_rows, key=lambda r: r["node"]))
     write_csv(output_dir / "calibration-block1-all-conditions.csv", sorted(condition_rows, key=lambda r: (r["node"], r["bytes"], r["host_memory"], r["direction"], r["k"])))
     write_csv(output_dir / "calibration-block1-selected-condition.csv", sorted(selected_rows, key=lambda r: (r["node"], r["host_memory"], r["direction"])))
+    write_csv(output_dir / "calibration-block1-memory-contrasts.csv", memory_contrast_rows)
+    (output_dir / "calibration-block1-memory-contrasts.json").write_text(
+        json.dumps(memory_contrast_summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
     descriptive_review = {
         "status": "DESCRIPTIVE_SCREEN_COMPLETE_HUMAN_REVIEW_PENDING",
         "scope": "Exploratory within-job checks of randomized execution order and temporal stability; not a test of between-job precision or formal inference.",
         "protocol_sha256": protocol_sha,
         "nodes": sorted(descriptive_rows, key=lambda row: row["node"]),
+        "pinned_vs_pageable_all_conditions": memory_contrast_summary,
         "interpretation": "No material monotonic pattern appears in the pooled robust medians by condition-order quartile or repetition tercile. Condition-specific first-10 versus last-10 medians still vary, and these diagnostics do not prove independence or absence of unobserved temporal effects. The selected 256 MiB/K=1 condition is summarized separately.",
         "limits": [
             "J=1 per node; the 30 repetitions are within-job observations and do not estimate between-job uncertainty.",
@@ -513,6 +588,8 @@ def audit(evidence_dir: Path, protocol_path: Path, output_dir: Path) -> dict:
             row["randomized_order_status"] == "PASS" for row in provenance_rows
         ),
         "d2h_integrity_status": "PASS",
+        "memory_contrast_pairs": memory_contrast_summary["pairs_total"],
+        "memory_contrast_summary": memory_contrast_summary["summary_by_direction_and_size"],
         "interpretation": "Recorded pilot/calibration measurements, not warm-up-only. Seven complete benchmark jobs pass their post-H2D byte checks at job level; the CSV's H2D row field remains NOT_DIRECTLY_CHECKED because it is written before the post-check. The data remain outside the reviewed 20-job base and cannot estimate between-job precision because J=1 per node.",
         "all_checks_passed": all_checks_passed,
     }
