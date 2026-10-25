@@ -82,7 +82,7 @@ TEXT = {
         "J: execuções separadas no mesmo nó e protocolo.":
             "Base revisada: seis nós J=3/N=30; Beagle e Blaise J=1/N=10.",
         "Novos pilotos N=30/J=3 ampliam a evidência entre execuções.":
-            "Calibração v2: oito nós J=1/N=30; mais N não substitui replicação entre jobs.",
+            "Calibração v2: nove nós J=1/N=30; mais N não substitui replicação entre jobs.",
     },
     10: {
         "Coleta: plano, fontes, inventário, comandos, stdout e stderr.":
@@ -103,56 +103,58 @@ TEXT = {
     12: {
         "Progresso e próximos passos": "Progresso, precisão e próximos passos",
         "Pipeline verificado; precisão e controles ainda em avaliação.":
-            "Base revisada: 20 jobs/89.600 medições; calibração exploratória: 8/11 nós (J=1).",
+            "Base revisada: 20 jobs/89.600 medições; calibração: 9/11 nós, J=1, 43.200 medições.",
         "Concluir pilotos replicados, precisão e cobertura; integrar novos resultados.":
             "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.",
         "Apoio de IA documentado; revisão e interpretação pelo autor antes da entrega.":
-            "Fechar três coletas, aprovar N/J, renderizar o caderno e revisar/ensaiar.",
+            "Resolver timeout/revisão, avaliar 2 nós pendentes, renderizar o caderno e revisar.",
     },
 }
 
 AI_TEXT = {
     "ETAPA 2": "TRANSPARÊNCIA",
     "Progresso, precisão e próximos passos": "Uso de IA e responsabilidade",
-    "Base revisada: 20 jobs/89.600 medições; calibração exploratória: 8/11 nós (J=1).":
+    "Base revisada: 20 jobs/89.600 medições; calibração: 9/11 nós, J=1, 43.200 medições.":
         "Agentes: ChatGPT/Codex (OpenAI) nesta revisão; Claude Code/Cowork e Perplexity em etapas anteriores, como declarado no histórico.",
     "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.":
         "Dados: repositório, PCAD, Moodle, Projeto.pdf e Etapa 1. Método: cruzar código, hashes, logs e rubrica; qualificar o que não tem suporte.",
-    "Fechar três coletas, aprovar N/J, renderizar o caderno e revisar/ensaiar.":
+    "Resolver timeout/revisão, avaliar 2 nós pendentes, renderizar o caderno e revisar.":
         "Auxílio em texto, scripts, tabelas, análises e slides. Nenhuma medição gerada por IA; cálculos conferidos com Python/NumPy e Guix/R. Revisão final do autor pendente.",
 }
 
 AI_BODY_TEXT = {
     AI_TEXT[key]
     for key in (
-        "Base revisada: 20 jobs/89.600 medições; calibração exploratória: 8/11 nós (J=1).",
+        "Base revisada: 20 jobs/89.600 medições; calibração: 9/11 nós, J=1, 43.200 medições.",
         "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.",
-        "Fechar três coletas, aprovar N/J, renderizar o caderno e revisar/ensaiar.",
+        "Resolver timeout/revisão, avaliar 2 nós pendentes, renderizar o caderno e revisar.",
     )
 }
 
 PROGRESS_NOTE = (
     "Síntese: base revisada de 20 jobs/89.600 medidas e inventário 11/11; resultados ainda preliminares. "
     "Nenhum nó J=3 alcança a meta individual de 5% em todas as 160 condições. A calibração de N=30 segue separada; "
-    "oito pares foram auditados tecnicamente e descritivamente; três coletas do bloco ainda estão pendentes e "
-    "a campanha formal não foi aprovada. Fontes: manuscrito, auditoria de calibração e fotografia Slurm de 25/10/2026 "
-    "14:13 UTC. Revisão humana e ensaio ainda pendentes."
+    "nove pares foram auditados tecnicamente e descritivamente; Draco3 e Tupi4 continuam pendentes. O controlador "
+    "833011 expirou no limite de 24 h e a revisão 833015 falhou porque exige todos os registros do índice como COMPLETE. "
+    "A campanha formal não foi aprovada. Fonte: fotografia Slurm somente leitura de 25/10/2026 16:46 UTC e logs arquivados. "
+    "RMarkdown ainda precisa ser renderizado; revisão humana e ensaio continuam pendentes."
 )
 
 CALIBRATION_NOTE = (
     "Resultado exploratório da calibração v2, fora da base principal. O CSV inclui 30 repetições medidas por condição; "
     "cinco aquecimentos por condição foram descartados antes da gravação. Para B=256 MiB/K=1, pinned apresentou "
-    "ΣB/ΣT maior que pageable em H2D e D2H nos oito nós observados nessa condição. Em todos os volumes, a mediana pinned/pageable depende de B e D: em H2D é menor que 1 até 64 KiB e maior que 1 de 256 KiB em diante; em D2H é maior que 1 na mediana em todos os volumes. Há um job por nó (J=1), portanto essas repetições "
-    "não estimam variabilidade entre jobs e não autorizam inferência geral/causal. Os oito pacotes passaram verificações "
-    "técnicas de integridade/proveniência. A revisão descritiva por IA está feita; a confirmação humana do autor segue pendente. Os oito comandos terminaram com código 0, "
+    "ΣB/ΣT maior que pageable em H2D e D2H nos nove nós observados nessa condição. Em todos os volumes, a mediana pinned/pageable depende de B e D: em H2D é menor que 1 até 64 KiB e maior que 1 de 256 KiB em diante; em D2H pinned é maior em 35–36 dos 36 pares por volume. Há um job por nó (J=1), portanto essas repetições "
+    "não estimam variabilidade entre jobs e não autorizam inferência geral/causal. Os nove pacotes passaram verificações "
+    "técnicas de integridade/proveniência. A revisão descritiva por IA está feita; a confirmação humana do autor segue pendente. Os nove comandos terminaram com código 0, "
     "benchmark_status=PASS e sem verification=FAIL; o fonte fixado aborta se o memcmp pós-H2D falha. Assim, os "
-    "pós-checks H2D passam no nível de cada job, enquanto o campo CSV por linha continua NOT_DIRECTLY_CHECKED, "
+    "pós-checks H2D passam no nível de cada job (9/9), enquanto o campo CSV por linha continua NOT_DIRECTLY_CHECKED, "
     "pois é gravado antes da checagem. Seed do plano, manifesto e log coincide; cada uma das 30 repetições cobre "
-    "as 160 posições uma vez. Após normalizar pela mediana da condição, Q4/Q1 de ordem muda no máximo 0,023% em "
-    "módulo; na condição exibida, primeiras/últimas dez repetições variam no máximo 0,69%. Em outras condições, "
-    "razões chegam a 0,90–1,17; não interpretar o diagnóstico como prova de ausência de deriva ou independência. "
-    "D2H mantém PASS por linha. Evidência: manuscript/evidence/calibration-20261024/analysis/calibration-block1-descriptive-review.json "
-    "e calibration-block1-audit.json."
+    "as 160 posições uma vez. Após normalizar pela mediana da condição, Q4/Q1 de ordem varia de −0,023% a +0,020%; "
+    "as razões últimas/primeiras dez variam de 0,881 a 1,170 entre condições. Não interpretar como prova de ausência "
+    "de deriva ou independência. D2H mantém PASS por linha. O job Poti2 registra HEAD e545484 com árvore suja e 141 "
+    "caminhos não rastreados; o archive completo e os hashes foram preservados, mas o commit isolado não identifica "
+    "a fonte executada. Evidência: manuscript/evidence/calibration-20261025/analysis/ e "
+    "docs/scientific-validation-20261025/calibration-state-20261025T164600Z.json."
 )
 
 SPEAKER_NOTES = {
@@ -160,7 +162,8 @@ SPEAKER_NOTES = {
         "Separar o inventário das plataformas da base estatística. O inventário técnico identifica 11/11 famílias; "
         "a base revisada contém 20 jobs em oito nós. Seis nós têm J=3/N=30 e Beagle/Blaise têm J=1/N=10. "
         "Cobertura técnica não equivale a replicação nem a evidência de precisão. As oito coletas novas estão em outra "
-        "coorte e não alteram esses números. Diferenças entre nós comparam sistemas completos; não atribuir o contraste "
+        "coorte e não alteram esses números. Nove jobs suplementares foram auditados, todos com J=1, mas não alteram a "
+        "base revisada. Diferenças entre nós comparam sistemas completos; não atribuir o contraste "
         "a CPU, GPU ou PCIe isoladamente. Fonte: docs/REVISAO-CIENTIFICA-2026-10-24.md."
     ),
     6: (
@@ -187,9 +190,9 @@ SPEAKER_NOTES = {
     ),
     9: (
         "N é repetição dentro do job; J são jobs separados no mesmo nó e protocolo. Na base revisada, seis nós têm "
-        "J=3/N=30 e Beagle/Blaise têm J=1/N=10. A tabela de calibração (slide anterior) mostra oito nós com J=1/N=30: "
+        "J=3/N=30 e Beagle/Blaise têm J=1/N=10. A tabela de calibração (slide anterior) mostra nove nós com J=1/N=30: "
         "30 repetições não criam replicação entre jobs. Nenhum nó J=3 alcançou a meta de 5% em todas as 160 condições. "
-        "Não converter esses oito jobs em nova linha de precisão até fechar revisão e replicação."
+        "Não converter esses nove jobs em nova linha de precisão."
     ),
     10: (
         "A execução nativa e a análise são etapas separadas. Planos, hashes, versões, comandos, logs, dados e falhas "
@@ -209,6 +212,12 @@ SPEAKER_NOTES = {
 
 
 def xml_bytes(root: ET.Element) -> bytes:
+    # ECMA-376 requires [Content_Types].xml to use the content-types namespace
+    # as the default namespace; packaging readers reject an ns0:Types root.
+    if root.tag == f"{{{CT}}}Types":
+        ET.register_namespace("", CT)
+    else:
+        ET.register_namespace("", PKG)
     return ET.tostring(root, encoding="utf-8", xml_declaration=True)
 
 
@@ -374,7 +383,7 @@ def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
     if calibration.get("condition") != {"bytes": 268435456, "bytes_label": "256 MiB", "k": 1, "repetitions": 30}:
         raise ValueError("Condição de calibração inesperada")
     rows = calibration.get("rows", [])
-    if len(rows) != 8 or any(
+    if len(rows) != 9 or any(
         row.get("j_jobs") != 1 or row.get("n_repetitions") != 30
         or not row.get("pinned_higher_h2d") or not row.get("pinned_higher_d2h")
         or row.get("h2d_integrity_status") != "PASS_JOB_LEVEL_POSTCHECK"
@@ -382,30 +391,30 @@ def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
         or row.get("d2h_integrity_status") != "PASS"
         for row in rows
     ):
-        raise ValueError("Esperados oito jobs de calibração com J=1/N=30")
+        raise ValueError("Esperados nove jobs de calibração com J=1/N=30")
 
     slide = ET.fromstring(parts["ppt/slides/slide12.xml"])
     replace_shape_text(slide, {
         "ETAPA 2": "CALIBRAÇÃO EXPLORATÓRIA",
-        "Progresso, precisão e próximos passos": "Calibração exploratória: oito nós, J=1",
+        "Progresso, precisão e próximos passos": "Calibração exploratória: nove nós, J=1",
     })
     tree = slide.find(f".//{{{P}}}spTree")
     for shape in list(tree.findall(f"{{{P}}}sp")):
         if shape_text(shape) in {
-            "Base revisada: 20 jobs/89.600 medições; calibração exploratória: 8/11 nós (J=1).",
+            "Base revisada: 20 jobs/89.600 medições; calibração: 9/11 nós, J=1, 43.200 medições.",
             "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.",
-            "Fechar três coletas, aprovar N/J, renderizar o caderno e revisar/ensaiar.",
+            "Resolver timeout/revisão, avaliar 2 nós pendentes, renderizar o caderno e revisar.",
         }:
             tree.remove(shape)
 
     # Add concise context above an editable five-column table.
     add_text_shape(tree, 100, "Condição e métrica",
-                   "B = 256 MiB · K = 1 · ΣB/ΣT em GB/s decimais · 38.400 medições",
+                   "B = 256 MiB · K = 1 · ΣB/ΣT em GB/s decimais · 43.200 medições",
                    760000, 1330000, 10640000, 330000, fill="F7F7F7", color="333333",
                    size=1450, bold=True, border="F7F7F7")
     x0, y0 = 760000, 1800000
     widths = [1550000, 2250000, 2250000, 2250000, 2250000]
-    row_h = 300000
+    row_h = 260000
     headers = ["Nó", "H2D pageable", "H2D pinned", "D2H pageable", "D2H pinned"]
     x = x0
     for col, (header, width) in enumerate(zip(headers, widths)):
@@ -428,12 +437,12 @@ def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
             x += width
 
     add_text_shape(tree, 160, "Warm-ups e recorte",
-                   "Cinco warm-ups/condição descartados; 30 repetições são medições. 640 contrastes mostram padrão dependente de B e D.",
-                   760000, 4580000, 10640000, 360000, fill="F7F7F7", color="333333",
+                   "Cinco warm-ups/condição descartados; pinned > pageable nos nove; 720 contrastes variam com B e D.",
+                   760000, 4460000, 10640000, 340000, fill="F7F7F7", color="333333",
                    size=1130, border="F7F7F7")
     add_text_shape(tree, 161, "Limites da calibração",
-                   "H2D pós-check byte a byte: 8/8 jobs PASS; CSV NOT_DIRECTLY_CHECKED por linha. J=1; exploratório, fora da base.",
-                   760000, 5020000, 10640000, 430000, fill="F7F7F7", color="7A0B0B",
+                   "H2D pós-check: 9/9 jobs PASS; CSV NOT_DIRECTLY_CHECKED por linha. J=1; piloto exploratório, fora da base.",
+                   760000, 4910000, 10640000, 420000, fill="F7F7F7", color="7A0B0B",
                    size=1130, bold=True, border="F7F7F7")
     parts["ppt/slides/slide14.xml"] = xml_bytes(slide)
 
@@ -727,7 +736,7 @@ def build(source: Path, output: Path, data_path: Path) -> None:
         replace_note_content(presenter_note, note)
         parts[note_part] = xml_bytes(presenter_note)
     add_slide_13(parts)
-    calibration_data = Path(__file__).resolve().parents[1] / "manuscript/evidence/calibration-20261024/analysis/calibration-block1-presentation.json"
+    calibration_data = Path(__file__).resolve().parents[1] / "manuscript/evidence/calibration-20261025/analysis/calibration-block1-presentation-20261025.json"
     add_slide_14(parts, calibration_data)
     output.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=output.parent, suffix=".pptx", delete=False) as tmp:

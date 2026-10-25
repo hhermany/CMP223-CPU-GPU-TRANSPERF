@@ -61,21 +61,38 @@ index_path.write_text('\n'.join(index_lines)+'\n')
 queue_evidence=json.loads(queue_state_path.read_text())
 complete_nodes=', '.join(item['node'] for item in queue_evidence['complete_pairs'])
 node_by_job={'833023':'Poti2','833024':'Poti2 análise','833051':'Draco3','833052':'Draco3 análise','833110':'Tupi4','833111':'Tupi4 análise','833015':'revisão científica'}
-pending= [item for item in queue_evidence.get('active_queue',[]) if item.get('state')=='PENDING']
-running= [item for item in queue_evidence.get('active_queue',[]) if item.get('state')=='RUNNING']
+if 'active_queue' in queue_evidence:
+ active_queue=queue_evidence.get('active_queue',[])
+else:
+ active_queue=[]
+ for job_id, details in queue_evidence.get('jobs',{}).items():
+  if details.get('state') in {'PENDING','RUNNING'}:
+   active_queue.append({'job_id':job_id,**details})
+pending= [item for item in active_queue if item.get('state')=='PENDING']
+running= [item for item in active_queue if item.get('state')=='RUNNING']
 resource_jobs=', '.join(f"{item['job_id']} ({item.get('node') or node_by_job.get(item['job_id'], 'nó não informado')})" for item in pending if item.get('reason')=='Resources') or 'nenhum'
 dependency_jobs=', '.join(f"{item['job_id']} ({item.get('node') or node_by_job.get(item['job_id'], 'nó não informado')})" for item in pending if item.get('reason')=='Dependency') or 'nenhum'
 pending_nodes=f"aguardavam recursos: {resource_jobs}; aguardavam dependências: {dependency_jobs}"
 running_jobs=', '.join(f"{item['job_id']} ({item.get('node') or 'nó não informado'}, {item.get('elapsed', 'tempo não informado')})" for item in running) or 'nenhum'
-controller=queue_evidence.get('controller',{})
-review=queue_evidence.get('review_job',{})
-draco3=queue_evidence.get('draco3_collection_job',{})
-controller_summary=f"controlador {controller.get('job_id', 'não identificado')} segue {controller.get('state', 'sem estado')} em {controller.get('node', 'nó não informado')} há {controller.get('elapsed_at_query', 'tempo não informado')}"
-review_summary=f"revisão {review.get('job_id', 'não identificada')} segue {review.get('state', 'sem estado')} por dependência"
-draco3_summary=f"Draco3 {draco3.get('job_id', 'sem job')} segue PENDING: uid 2293 não pertence aos grupos autorizados para a partição `draco`." if draco3 else 'Draco3 sem entrada específica neste snapshot.'
-tupi4_state=queue_evidence.get('tupi4')
+jobs=queue_evidence.get('jobs',{})
+controller=queue_evidence.get('controller') or {'job_id':'833011',**jobs.get('833011',{})}
+review=queue_evidence.get('review_job') or {'job_id':'833015',**jobs.get('833015',{})}
+draco3=queue_evidence.get('draco3_collection_job') or {'job_id':'833051',**jobs.get('833051',{})}
+if controller.get('state')=='RUNNING':
+ controller_summary=f"controlador {controller.get('job_id', '833011')} continua RUNNING em {controller.get('node', 'nó não informado')} há {controller.get('elapsed_at_query', controller.get('elapsed', 'tempo não informado'))}"
+else:
+ controller_summary=f"controlador {controller.get('job_id', '833011')} encerrou como {controller.get('state', 'sem estado')} após {controller.get('elapsed_at_query', controller.get('elapsed', 'tempo não informado'))}"
+review_summary=f"revisão {review.get('job_id', '833015')} está {review.get('state', 'sem estado')}; causa: {review.get('cause', review.get('reason', 'dependência pendente'))}"
+if draco3 and draco3.get('reason'):
+ draco3_summary=f"Draco3 {draco3.get('job_id', '833051')} está PENDING por restrição de associação de grupo à partição `draco` ({draco3['reason']})."
+else:
+ draco3_summary='Draco3 sem entrada específica neste snapshot.'
+tupi4_state=queue_evidence.get('tupi4') or jobs.get('833110')
 if tupi4_state:
- tupi4=f"Estado de Tupi4: {tupi4_state}"
+ if isinstance(tupi4_state,dict):
+  tupi4=f"Tupi4 {tupi4_state.get('job_id','833110')} está {tupi4_state.get('state','sem estado')} ({tupi4_state.get('reason','motivo não informado')})."
+ else:
+  tupi4=f"Estado de Tupi4: {tupi4_state}"
 else:
  tupi4='Tupi4 não consta na fila/índice operacional consultados.'
 (out/'README.md').write_text(f'''# CMP223 — preparação da Etapa 2
@@ -84,11 +101,11 @@ else:
 
 A base científica revisada contém 20 jobs e 89.600 medições em oito nós físicos; o inventário técnico cobre 11/11 famílias. Nenhum dos seis nós com J=3 atinge semi-amplitude relativa de 5% em todas as 160 condições. A campanha formal continua não aprovada.
 
-Na consulta somente leitura ao Slurm em {queue_evidence['observed_utc']}, {len(queue_evidence["complete_pairs"])} pares ({complete_nodes}) estavam tecnicamente completos com código 0:0, ainda pendentes de revisão científica e fora da base revisada. Situação: em execução: {running_jobs}; {pending_nodes}. O {controller_summary}; a {review_summary}. {draco3_summary} {tupi4} Consulte `{queue_state_path.relative_to(root)}`; estado de fila é uma fotografia temporal, e `COMPLETED` não valida dados ou inferências.
+Na consulta somente leitura ao Slurm em {queue_evidence['observed_utc']}, {len(queue_evidence["complete_pairs"])} pares ({complete_nodes}) estavam tecnicamente completos com código 0:0 e fora da base revisada. Situação: em execução: {running_jobs}; {pending_nodes}. O {controller_summary}; a {review_summary}. {draco3_summary} {tupi4} Consulte `{queue_state_path.relative_to(root)}`; estado de fila é uma fotografia temporal, e `COMPLETED` não valida dados ou inferências.
 
-O deck atualizado tem 14 slides; H2D/D2H mostram a mesma condição B=256 MiB, K=1 nos seis nós J=3/N=30, sem intervalos de confiança. A tabela dos oito nós, o diagnóstico de Poti2, a distinção N/J, o progresso e a declaração de IA foram conferidos visualmente no Keynote; todos os 14 slides passaram por inspeção. A suíte local tem 25 testes e passou em 25/10/2026. O autor ainda precisa conferir interpretação/notas e ensaiar. As notas e `docs/uso-de-ia.md` detalham agente, autonomia, dados, método, critérios, validação pendente e partes assistidas.
+O deck atualizado tem 14 slides; H2D/D2H mostram B=256 MiB, K=1 nos seis nós da base revisada com J=3/N=30, sem intervalos de confiança. A tabela exploratória separada agora tem nove nós. A versão incluída passou por importação e inspeção integral de cada slide no Artifact Tool e pela suíte local (25 testes). O grupo ainda deve aprovar a redação final e ensaiar. As notas e `docs/uso-de-ia.md` detalham dados, método, critérios e uso assistido.
 
-Os oito pacotes de calibração também estão incluídos em `manuscript/evidence/calibration-20261024/`: 38.400 tentativas medidas em 160 condições × N=30 por nó, após excluir cinco warm-ups por condição. O resultado é exploratório e separado da base principal; J=1 por nó. A revisão técnica/descritiva automatizada foi concluída e a confirmação do autor ainda está pendente. Os logs e códigos de retorno sustentam PASS job-level dos pós-checks H2D em 8/8 jobs; o CSV conserva `NOT_DIRECTLY_CHECKED` no campo por linha, gravado antes da comparação. Seeds coincidem entre plano, manifesto e log, e as 160 posições ocorrem uma vez em cada repetição. O diagnóstico temporal é descritivo e está em `calibration-block1-descriptive-review.json`; não prova ausência de deriva ou independência. O auditor reproduzível é `scripts/auditar_calibracao_bloco1.py`.
+Os nove pares de calibração auditados ficam em `campaigns/pcad-poti2-job833023_20261025T155942Z/` e `manuscript/evidence/calibration-20261025/`: 43.200 tempos em 160 condições × N=30 por nó, após excluir cinco warm-ups por condição. O resultado é exploratório e separado da base principal; J=1 por nó. Os pós-checks H2D passaram no nível de job em 9/9, enquanto o CSV conserva `NOT_DIRECTLY_CHECKED` por linha, gravado antes do `memcmp`; D2H tem `PASS` por linha. O diagnóstico temporal é descritivo e não prova ausência de deriva ou independência. O Poti2 executou HEAD `e545484` com árvore suja e 141 caminhos não rastreados; o snapshot integral e hashes estão preservados e o commit isolado não basta como proveniência. A revisão da IA está concluída; a confirmação do autor continua pendente. O auditor é `scripts/auditar_calibracao_poti2_833023.py`; a análise histórica dos oito anteriores permanece em `manuscript/evidence/calibration-20261024/`.
 
 Todos os arquivos rastreados pelo commit Git de origem estão incluídos, junto com a análise suplementar de seis jobs. Essa análise foi incluída somente após conferir os hashes de transfer.csv e manifest.json contra sua proveniência; é um recorte exploratório separado da base de 20 jobs. Arquivos ignorados/não rastreados, resíduos e o runtime Guix externo de aproximadamente 479 MiB não são incluídos. O descriptor e os hashes do ambiente permanecem no projeto. Isso é uma preparação completa do conteúdo versionado, não um arquivo integral de todo o estado operacional externo.
 
@@ -101,8 +118,8 @@ Todos os arquivos rastreados pelo commit Git de origem estão incluídos, junto 
 - `analysis/etapa2.Rmd`: caderno computacional por bateria; exige R/RMarkdown no ambiente descrito para renderização.
 - `pilot-analysis/analysis/RESULTADOS-GERADOS.md`: tabelas do recorte exploratório suplementar de seis jobs; não é a base revisada de 20 jobs.
 - `pilot-analysis/analysis/*between-jobs.png`: figuras desse mesmo recorte (K=1; todos os K nos CSVs/modelos).
-- `manuscript/evidence/calibration-20261024/`: auditoria, proveniência, tabelas derivadas e oito arquivos brutos da calibração v2; não misturar aos seis jobs suplementares nem à base revisada.
-- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx`: apresentação de 14 slides; os slides atuais 8–10 e 14 foram inspecionados no Keynote; interpretação/notas ainda requerem revisão humana.
+- `campaigns/pcad-poti2-job833023_20261025T155942Z/` e `manuscript/evidence/calibration-20261025/`: bruto, auditoria, proveniência, tabelas derivadas e hashes dos nove pares; não misturar aos seis jobs suplementares nem à base revisada.
+- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx`: apresentação de 14 slides; estrutura e geometria passaram, e todos os slides foram renderizados e inspecionados individualmente no Artifact Tool.
 - `presentation/etapa2/CMP223-Etapa2-fonte.pptx`: fonte editável de 12 slides usada para reconstrução; comando reproduzível em `presentation/etapa2/README.md`.
 - `presentation/etapa2/dados-graficos.json`: dados e hash da fonte dos gráficos; atualizar com `scripts/preparar_dados_slides.py`.
 - `scripts/atualizar_apresentacao_etapa2.py`: atualiza textos/caches OOXML, renderiza os gráficos em PNG e acrescenta a declaração de IA; dependência fixada em `presentation/etapa2/requirements-deck.txt`.

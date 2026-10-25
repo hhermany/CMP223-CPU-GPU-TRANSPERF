@@ -1,0 +1,677 @@
+{
+  "campaign_id": "pcad-poti2-job833023_20261025T155942Z",
+  "timestamp_utc": "2026-10-25T15:59:42.876456+00:00",
+  "hostname": "poti2",
+  "user": "hhermany",
+  "benchmark": "gpu_transfer_benchmark",
+  "benchmark_path": "/scratch/hhermany/cmp223-transfer-833023/project/gpu_transfer_benchmark",
+  "benchmark_source": "/scratch/hhermany/cmp223-transfer-833023/project/gpu_transfer_benchmark.cu",
+  "parameters": {
+    "repetitions": 30,
+    "warmup": 5,
+    "seed": 242517,
+    "sizes_bytes": [
+      1024,
+      4096,
+      16384,
+      65536,
+      262144,
+      1048576,
+      4194304,
+      16777216,
+      67108864,
+      268435456
+    ],
+    "memory_modes": [
+      "pageable",
+      "pinned"
+    ],
+    "k_levels": [
+      1,
+      4,
+      16,
+      64
+    ]
+  },
+  "factors": {
+    "B_transfer_size": "manipulated; levels = parameters.sizes_bytes (bytes)",
+    "M_host_memory": "manipulated; levels = parameters.memory_modes (pageable, pinned)",
+    "D_direction": "manipulated; levels = H2D, D2H (both; randomized jointly with B/M/K since 2026-09-10, see condition_randomization below -- before, it alternated by repetition parity, not a real randomization of this factor)",
+    "K_granularity": "manipulated; levels = parameters.k_levels (number of chunked copy calls per condition; BW_eff = bytes/T, never k*bytes/T)"
+  },
+  "fixed_condition": {
+    "timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "bandwidth_estimand": "effective host-observed completion bandwidth B/(elapsed_ms*1e6) in decimal GB/s; includes API/staging/final wait, not isolated PCIe capacity; K divides B",
+    "timer": "std::chrono::steady_clock",
+    "condition_randomization": "the full cross of (bytes, memory_mode, k, direction) is rebuilt and shuffled together for each repetition, using one deterministic generator seeded by the recorded seed -- see the per-row 'condition_order' CSV column (1..C) for the resulting order actually used in a given run",
+    "directions_measured": [
+      "H2D",
+      "D2H"
+    ]
+  },
+  "git": {
+    "commit": "e5454849d49a424953a6e0ee870c046eb57b4d56",
+    "branch": "etapa2-metodologia-2026-10-11",
+    "dirty_before": true
+  },
+  "platform_visible": {
+    "os": "Linux-6.1.0-45-amd64-x86_64-with-glibc2.36",
+    "kernel": "6.1.0-45-amd64",
+    "architecture": "x86_64",
+    "python": "3.11.2"
+  },
+  "commands": [
+    {
+      "command": [
+        "/scratch/hhermany/cmp223-transfer-833023/project/gpu_transfer_benchmark",
+        "30",
+        "5",
+        "242517",
+        "--memory-modes",
+        "pageable",
+        "pinned",
+        "--k-levels",
+        "1",
+        "4",
+        "16",
+        "64",
+        "--sizes",
+        "1024",
+        "4096",
+        "16384",
+        "65536",
+        "262144",
+        "1048576",
+        "4194304",
+        "16777216",
+        "67108864",
+        "268435456"
+      ],
+      "command_shell": "/scratch/hhermany/cmp223-transfer-833023/project/gpu_transfer_benchmark 30 5 242517 --memory-modes pageable pinned --k-levels 1 4 16 64 --sizes 1024 4096 16384 65536 262144 1048576 4194304 16777216 67108864 268435456",
+      "returncode": 0,
+      "started_utc": "2026-10-25T15:59:43.131708+00:00",
+      "finished_utc": "2026-10-25T16:03:02.164718+00:00",
+      "stdout_file": "transfer.csv",
+      "stderr_file": "benchmark.stderr"
+    },
+    {
+      "command": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "/scratch/hhermany/cmp223-transfer-833023/project/benchmark/clock_resolution.cpp",
+        "-o",
+        "/scratch/hhermany/cmp223-transfer-833023/project/campaigns/pcad-poti2-job833023_20261025T155942Z/clock_resolution"
+      ],
+      "command_shell": "g++ -O2 -std=c++17 /scratch/hhermany/cmp223-transfer-833023/project/benchmark/clock_resolution.cpp -o /scratch/hhermany/cmp223-transfer-833023/project/campaigns/pcad-poti2-job833023_20261025T155942Z/clock_resolution",
+      "returncode": 0,
+      "started_utc": "2026-10-25T15:59:42.894344+00:00",
+      "finished_utc": "2026-10-25T15:59:43.108578+00:00",
+      "stdout_file": "clock-compile.stdout",
+      "stderr_file": "clock-compile.stderr.stdout"
+    },
+    {
+      "command": [
+        "/scratch/hhermany/cmp223-transfer-833023/project/campaigns/pcad-poti2-job833023_20261025T155942Z/clock_resolution"
+      ],
+      "command_shell": "/scratch/hhermany/cmp223-transfer-833023/project/campaigns/pcad-poti2-job833023_20261025T155942Z/clock_resolution",
+      "returncode": 0,
+      "started_utc": "2026-10-25T15:59:43.108655+00:00",
+      "finished_utc": "2026-10-25T15:59:43.114610+00:00",
+      "stdout_file": "clock-probe.stdout",
+      "stderr_file": "clock-probe.stderr"
+    },
+    {
+      "command": [
+        "ldd",
+        "/scratch/hhermany/cmp223-transfer-833023/project/gpu_transfer_benchmark"
+      ],
+      "command_shell": "ldd /scratch/hhermany/cmp223-transfer-833023/project/gpu_transfer_benchmark",
+      "returncode": 0,
+      "started_utc": "2026-10-25T15:59:43.126428+00:00",
+      "finished_utc": "2026-10-25T15:59:43.131686+00:00",
+      "stdout_file": "native-linked-libraries.txt",
+      "stderr_file": "native-linked-libraries.stderr"
+    },
+    {
+      "command": [
+        "guix",
+        "--version"
+      ],
+      "command_shell": "guix --version",
+      "returncode": 0,
+      "started_utc": "2026-10-25T16:03:02.179664+00:00",
+      "finished_utc": "2026-10-25T16:03:02.304458+00:00",
+      "stdout_file": "guix_version.txt",
+      "stderr_file": "guix_version.stderr.txt"
+    },
+    {
+      "command": [
+        "guix",
+        "describe"
+      ],
+      "command_shell": "guix describe",
+      "returncode": 0,
+      "started_utc": "2026-10-25T16:03:02.304533+00:00",
+      "finished_utc": "2026-10-25T16:03:02.337085+00:00",
+      "stdout_file": "guix_describe.txt",
+      "stderr_file": "guix_describe.stderr.txt"
+    },
+    {
+      "command": [
+        "guix",
+        "describe",
+        "-f",
+        "channels"
+      ],
+      "command_shell": "guix describe -f channels",
+      "returncode": 0,
+      "started_utc": "2026-10-25T16:03:02.337164+00:00",
+      "finished_utc": "2026-10-25T16:03:02.376403+00:00",
+      "stdout_file": "guix_channels_observed.scm",
+      "stderr_file": "guix_channels_observed.stderr.scm"
+    },
+    {
+      "command": [
+        "nvidia-smi",
+        "--query-gpu=name,uuid,pci.bus_id,driver_version,pstate,persistence_mode,temperature.gpu,clocks.current.graphics,power.draw,power.limit",
+        "--format=csv,noheader"
+      ],
+      "command_shell": "nvidia-smi --query-gpu=name,uuid,pci.bus_id,driver_version,pstate,persistence_mode,temperature.gpu,clocks.current.graphics,power.draw,power.limit --format=csv,noheader",
+      "returncode": 0,
+      "started_utc": "2026-10-25T16:03:02.376473+00:00",
+      "finished_utc": "2026-10-25T16:03:02.390226+00:00",
+      "stdout_file": "gpu_identity.txt",
+      "stderr_file": "gpu_identity.stderr.txt"
+    },
+    {
+      "command": [
+        "nvidia-smi",
+        "--query-gpu=name,uuid,pci.bus_id,pcie.link.gen.current,pcie.link.gen.max,pcie.link.width.current,pcie.link.width.max",
+        "--format=csv,noheader"
+      ],
+      "command_shell": "nvidia-smi --query-gpu=name,uuid,pci.bus_id,pcie.link.gen.current,pcie.link.gen.max,pcie.link.width.current,pcie.link.width.max --format=csv,noheader",
+      "returncode": 0,
+      "started_utc": "2026-10-25T16:03:02.390260+00:00",
+      "finished_utc": "2026-10-25T16:03:02.401833+00:00",
+      "stdout_file": "pcie_query.txt",
+      "stderr_file": "pcie_query.stderr.txt"
+    },
+    {
+      "command": [
+        "nvidia-smi",
+        "topo",
+        "-m"
+      ],
+      "command_shell": "nvidia-smi topo -m",
+      "returncode": 0,
+      "started_utc": "2026-10-25T16:03:02.401870+00:00",
+      "finished_utc": "2026-10-25T16:03:02.427945+00:00",
+      "stdout_file": "gpu_topology.txt",
+      "stderr_file": "gpu_topology.stderr.txt"
+    },
+    {
+      "command": [
+        "nvidia-smi",
+        "--version"
+      ],
+      "command_shell": "nvidia-smi --version",
+      "returncode": 0,
+      "started_utc": "2026-10-25T16:03:02.427982+00:00",
+      "finished_utc": "2026-10-25T16:03:02.437475+00:00",
+      "stdout_file": "nvidia_smi_version.txt",
+      "stderr_file": "nvidia_smi_version.stderr.txt"
+    },
+    {
+      "command": [
+        "nvcc",
+        "--version"
+      ],
+      "command_shell": "nvcc --version",
+      "returncode": 0,
+      "started_utc": "2026-10-25T16:03:02.437497+00:00",
+      "finished_utc": "2026-10-25T16:03:02.449027+00:00",
+      "stdout_file": "nvcc_version.txt",
+      "stderr_file": "nvcc_version.stderr.txt"
+    },
+    {
+      "command": [
+        "lspci",
+        "-nn"
+      ],
+      "command_shell": "lspci -nn",
+      "returncode": 0,
+      "started_utc": "2026-10-25T16:03:02.449308+00:00",
+      "finished_utc": "2026-10-25T16:03:02.455357+00:00",
+      "stdout_file": "pci_devices.txt",
+      "stderr_file": "pci_devices.stderr.txt"
+    },
+    {
+      "command": [
+        "uname",
+        "-a"
+      ],
+      "command_shell": "uname -a",
+      "returncode": 0,
+      "started_utc": "2026-10-25T16:03:02.455383+00:00",
+      "finished_utc": "2026-10-25T16:03:02.455748+00:00",
+      "stdout_file": "uname.txt",
+      "stderr_file": "uname.stderr.txt"
+    },
+    {
+      "command": [
+        "lscpu"
+      ],
+      "command_shell": "lscpu",
+      "returncode": 0,
+      "started_utc": "2026-10-25T16:03:02.455768+00:00",
+      "finished_utc": "2026-10-25T16:03:02.459450+00:00",
+      "stdout_file": "cpu_topology.txt",
+      "stderr_file": "cpu_topology.stderr.txt"
+    },
+    {
+      "command": [
+        "free",
+        "-h"
+      ],
+      "command_shell": "free -h",
+      "returncode": 0,
+      "started_utc": "2026-10-25T16:03:02.459472+00:00",
+      "finished_utc": "2026-10-25T16:03:02.460130+00:00",
+      "stdout_file": "memory.txt",
+      "stderr_file": "memory.stderr.txt"
+    },
+    {
+      "command": [
+        "systemd-detect-virt"
+      ],
+      "command_shell": "systemd-detect-virt",
+      "returncode": 1,
+      "started_utc": "2026-10-25T16:03:02.460210+00:00",
+      "finished_utc": "2026-10-25T16:03:02.462051+00:00",
+      "stdout_file": "virtualization.txt",
+      "stderr_file": "virtualization.stderr.txt"
+    }
+  ],
+  "limitations": {
+    "physical_host_pcie_topology": "may_be_unavailable_from_guest",
+    "hypervisor_cpu_placement": "not_assumed_from_guest",
+    "other_guest_load": "not_observed_unless_reported"
+  },
+  "clock_preflight": {
+    "scope": "empty timer pairs before benchmark; not correction/subtraction or proof of timing error",
+    "source_sha256": "963e035f55957346cc258be4d2e057dd2bf7588a2f198153f370caca0be2dfa2",
+    "returncode": 0
+  },
+  "native_binary": {
+    "sha256": "2c42128c9368e4a443f2e2c0fdf9d7e89146525a4a876e25316c90923b0ec83a",
+    "scope": "native CUDA/HIP toolchain and GPU driver remain platform dependencies; ldd covers linked libraries, not every dlopen library"
+  },
+  "cuda_environment": {
+    "cuda_home": "unavailable",
+    "ld_library_path_present": false
+  },
+  "rocm_environment": {
+    "rocm_path": "unavailable",
+    "hip_visible_devices": "unavailable",
+    "rocr_visible_devices": "0"
+  },
+  "csv_summary": {
+    "exists": true,
+    "rows": 4800,
+    "rows_by_direction": {
+      "D2H": 2400,
+      "H2D": 2400
+    },
+    "rows_by_memory_mode": {
+      "pageable": 2400,
+      "pinned": 2400
+    },
+    "rows_by_k": {
+      "64": 1200,
+      "1": 1200,
+      "4": 1200,
+      "16": 1200
+    },
+    "distinct_conditions_bytes_memory_k": 80,
+    "distinct_conditions_bmdk": 160,
+    "expected_conditions_per_repetition": 160,
+    "repetitions_seen": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "2",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "3",
+      "30",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "repetitions_with_incomplete_or_duplicate_conditions": [],
+    "operation_status": {
+      "OK": 4800
+    },
+    "gpu_names": [
+      "NVIDIA GeForce RTX 4070"
+    ],
+    "pci_bus_ids": [
+      "0000:01:00.0"
+    ],
+    "single_gpu_identity": true,
+    "header": [
+      "gpu_name",
+      "pci_bus_id",
+      "host_memory",
+      "bytes",
+      "k",
+      "direction",
+      "repetition",
+      "condition_order",
+      "elapsed_ms",
+      "GBps",
+      "operation_status",
+      "integrity_status"
+    ]
+  },
+  "gpu_identity_validation": {
+    "single_gpu_identity": true,
+    "gpu_names": [
+      "NVIDIA GeForce RTX 4070"
+    ],
+    "pci_bus_ids": [
+      "0000:01:00.0"
+    ],
+    "result": "PASS"
+  },
+  "condition_completeness_validation": {
+    "expected_conditions_per_repetition": 160,
+    "repetitions_seen": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "2",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "3",
+      "30",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "repetitions_with_incomplete_or_duplicate_conditions": [],
+    "result": "PASS"
+  },
+  "pcie_confirmed": [
+    {
+      "bus_id": "0000:01:00.0",
+      "sysfs_path": "/sys/devices/pci0000:00/0000:00:01.0/0000:01:00.0",
+      "numa_node": "-1",
+      "current_link_speed": "16.0 GT/s PCIe",
+      "current_link_width": "16",
+      "max_link_speed": "16.0 GT/s PCIe",
+      "max_link_width": "16"
+    }
+  ],
+  "files": {
+    "amd_smi_version.txt": {
+      "bytes": 28,
+      "sha256": "953a5db1c0953e9bf31d765747f610a258ddd3c23ade6aeebca3d676a274e384"
+    },
+    "amd_visible_devices.txt": {
+      "bytes": 55,
+      "sha256": "fbd42aa865a980ee54da2d192bbcc368381e4ed2214ccd78d453157dc6c85412"
+    },
+    "benchmark.stderr": {
+      "bytes": 765,
+      "sha256": "5106f7b704411a25c78760edb37e3a00fc1dda86a00b3269d2c5d789017afae0"
+    },
+    "benchmark_source.cu": {
+      "bytes": 26760,
+      "sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3"
+    },
+    "clock-compile.stderr.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clock-compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clock-probe.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "clock-probe.stdout": {
+      "bytes": 128,
+      "sha256": "c36408ef95f510137a240feab0dba90a5040d08b63b8725e74f135c0c252cfa8"
+    },
+    "clock_resolution": {
+      "bytes": 18104,
+      "sha256": "effe20a0725dd907eb4e0de5624be5d428d6dbfaa728c764b9ac61aefaa0d2ad"
+    },
+    "clock_resolution.cpp": {
+      "bytes": 1176,
+      "sha256": "963e035f55957346cc258be4d2e057dd2bf7588a2f198153f370caca0be2dfa2"
+    },
+    "command.txt": {
+      "bytes": 217,
+      "sha256": "d2382a65b76d733bae0a111939d6eff897ff877ec567136963f65d183b8f47e6"
+    },
+    "cpu_topology.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cpu_topology.txt": {
+      "bytes": 3467,
+      "sha256": "911ea160887327d838150f8b8fabef2f890980920266dfc34af1be8883ac38ba"
+    },
+    "cuda_visible_devices.txt": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "git_revision.txt": {
+      "bytes": 41,
+      "sha256": "b3dfa6b527413c952af59fba973c66922ac5f664372523eb9a81168f2b6adc33"
+    },
+    "gpu_identity.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "gpu_identity.txt": {
+      "bytes": 141,
+      "sha256": "44d588dc7d9c937fb3eca63d5f5e29d7f95b9445b989d440844bbb8697440a3f"
+    },
+    "gpu_identity_amdsmi.txt": {
+      "bytes": 28,
+      "sha256": "953a5db1c0953e9bf31d765747f610a258ddd3c23ade6aeebca3d676a274e384"
+    },
+    "gpu_identity_rocm.txt": {
+      "bytes": 29,
+      "sha256": "2fa1ae8ce09bb8c0ae5286007b31baa6dbeab157aa45b6428431cf83ab26e407"
+    },
+    "gpu_topology.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "gpu_topology.txt": {
+      "bytes": 608,
+      "sha256": "a70c030f4af96d40746aa5220013c02bee98c99c5a0106339c550fcf32428d90"
+    },
+    "gpu_topology_rocm.txt": {
+      "bytes": 29,
+      "sha256": "2fa1ae8ce09bb8c0ae5286007b31baa6dbeab157aa45b6428431cf83ab26e407"
+    },
+    "guix_channels_observed.scm": {
+      "bytes": 409,
+      "sha256": "15f1b1e5cb43de55450a7b87890fec6c955c6a8daa89cf2926c99003e466c029"
+    },
+    "guix_channels_observed.stderr.scm": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guix_describe.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guix_describe.txt": {
+      "bytes": 149,
+      "sha256": "56e1ed270f10e28ba0a59a6b9154851e973b03c9fe6cf52db4e40919c28c80e6"
+    },
+    "guix_version.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "guix_version.txt": {
+      "bytes": 292,
+      "sha256": "625dc319650aeb9be3338357c4d39a692fcbffd3de0bb24de9b97b3f10e7de9d"
+    },
+    "hipcc_version.txt": {
+      "bytes": 26,
+      "sha256": "7cf1c8ead61cf77e9af2693020cc244fd72e0ff24e2664866ed25b14f4cfe444"
+    },
+    "memory.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "memory.txt": {
+      "bytes": 207,
+      "sha256": "6b5941661ea4ab65436c6d8881d58fbacc924c48fc05d175b35680d06b865b5b"
+    },
+    "native-linked-libraries.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-linked-libraries.txt": {
+      "bytes": 374,
+      "sha256": "c568b432420b0fad9ddd0698911ff54f801b90707f65e453b94f48d638acd00b"
+    },
+    "nix_version.txt": {
+      "bytes": 24,
+      "sha256": "c4eaf00d6caa04500351bab6f4abc81440967d321d53bda5775b06cad3c27984"
+    },
+    "numa.txt": {
+      "bytes": 28,
+      "sha256": "f224e4554dd598b12c26a44cf894d082e90ecfe6c2c32260fb874715929560d6"
+    },
+    "nvcc_version.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "nvcc_version.txt": {
+      "bytes": 211,
+      "sha256": "253e71ac127eda861ab854400b5d1a121c923c0250fc211e9ba98774ef6b8bbd"
+    },
+    "nvidia_smi_version.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "nvidia_smi_version.txt": {
+      "bytes": 120,
+      "sha256": "1a0a3d4cc1d939376352013fbf6e128f7270576e1d2a0ed4b358cc1c48962ed4"
+    },
+    "pci_devices.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pci_devices.txt": {
+      "bytes": 2794,
+      "sha256": "172cad4d39fd5433d2b4dfdce12e88368954cfde5f780e6057ce8bf3bd55c27a"
+    },
+    "pcie_query.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pcie_query.txt": {
+      "bytes": 98,
+      "sha256": "580d94be10846f47e8531a1c64e4a1ebd2c4f4c93baa4bd068c122e02df5ac07"
+    },
+    "pcie_query_amdsmi.txt": {
+      "bytes": 28,
+      "sha256": "953a5db1c0953e9bf31d765747f610a258ddd3c23ade6aeebca3d676a274e384"
+    },
+    "pcie_query_rocm.txt": {
+      "bytes": 29,
+      "sha256": "2fa1ae8ce09bb8c0ae5286007b31baa6dbeab157aa45b6428431cf83ab26e407"
+    },
+    "rocm_smi_version.txt": {
+      "bytes": 29,
+      "sha256": "2fa1ae8ce09bb8c0ae5286007b31baa6dbeab157aa45b6428431cf83ab26e407"
+    },
+    "slurm_environment.txt": {
+      "bytes": 1099,
+      "sha256": "49fa92e3b2a57f41cbd92283b93bc28365358c3213e8eb47a240e7522a218c69"
+    },
+    "state-after.json": {
+      "bytes": 33453,
+      "sha256": "a36421d4d58372b33a7bb653fbb6b9bd779acb2f9f800a842d4129ecbfbf85c7"
+    },
+    "state-before.json": {
+      "bytes": 33454,
+      "sha256": "f62c23e2ec72fb281d6f561bd53581f4e111f69f646b775c59eda548ed4f942a"
+    },
+    "swap.txt": {
+      "bytes": 27,
+      "sha256": "c45339f7229c9c626ef36a015121a1eb8d7541242b13cf06720f97d26c8c1d49"
+    },
+    "transfer.csv": {
+      "bytes": 496194,
+      "sha256": "10817404e50fd83a55f159ace1c5e73f50ce74f83ab589e30f7842521b0c46ab"
+    },
+    "uname.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "uname.txt": {
+      "bytes": 97,
+      "sha256": "76ac16cc84f5eb0a148c755d6bb60e30bfbee0e487d4a24e852c464fba016484"
+    },
+    "virtualization.stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "virtualization.txt": {
+      "bytes": 5,
+      "sha256": "fcf33dfbe13c2354bf0e1b063f9fb422747a46cee00b7420bceff2b81457b345"
+    }
+  }
+}

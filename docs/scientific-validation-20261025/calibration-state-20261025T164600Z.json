@@ -1,0 +1,47 @@
+{
+  "observed_utc": "2026-10-25T16:46:00Z",
+  "host": "gppd-hpc.inf.ufrgs.br",
+  "remote_repository": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF",
+  "query_method": "Read-only commands in the existing authenticated SecureCRT SSH session",
+  "commands": [
+    "date -u --iso-8601=seconds",
+    "squeue -u hhermany -o '%i %j %T %M %l %R'",
+    "sacct -j 833023,833024,833011,833015,833051,833052,833110,833111 -X -o JobID,State,ExitCode,Start,End,Elapsed,NodeList",
+    "scontrol show job 833051 -o",
+    "scontrol show job 833110 -o"
+  ],
+  "complete_pairs": [
+    {"node": "cidia", "collection_job": "833002", "analysis_job": "833003", "state": "COMPLETED", "exit_codes": "0:0/0:0"},
+    {"node": "sirius", "collection_job": "833004", "analysis_job": "833005", "state": "COMPLETED", "exit_codes": "0:0/0:0"},
+    {"node": "beagle", "collection_job": "833006", "analysis_job": "833007", "state": "COMPLETED", "exit_codes": "0:0/0:0"},
+    {"node": "lunaris", "collection_job": "833013", "analysis_job": "833014", "state": "COMPLETED", "exit_codes": "0:0/0:0"},
+    {"node": "blaise", "collection_job": "833016", "analysis_job": "833017", "state": "COMPLETED", "exit_codes": "0:0/0:0"},
+    {"node": "saude", "collection_job": "833018", "analysis_job": "833019", "state": "COMPLETED", "exit_codes": "0:0/0:0"},
+    {"node": "hype5", "collection_job": "833048", "analysis_job": "833049", "state": "COMPLETED", "exit_codes": "0:0/0:0"},
+    {"node": "grace2", "collection_job": "833061", "analysis_job": "833062", "state": "COMPLETED", "exit_codes": "0:0/0:0"},
+    {"node": "poti2", "collection_job": "833023", "analysis_job": "833024", "state": "COMPLETED", "exit_codes": "0:0/0:0", "collection_utc": "2026-10-25T15:59:43.131708Z", "analysis_completed_utc": "2026-10-25T16:05:46.470827+00:00", "scientific_review": "PENDING_AUTHOR_CONFIRMATION"}
+  ],
+  "jobs": {
+    "833011": {"role": "calibration_controller", "state": "TIMEOUT", "exit_code": "0:0", "node": "draco4", "elapsed": "1-00:00:11", "limit": "1-00:00:00", "end_utc": "2026-10-25T16:36:37Z", "stderr_file": "docs/scientific-validation-20261025/calibration-resume-833011.err", "stderr": "slurmstepd: error: *** JOB 833011 ON draco4 CANCELLED AT 2026-10-25T13:36:37 DUE TO TIME LIMIT ***"},
+    "833015": {"role": "scientific_cohort_review", "state": "FAILED", "exit_code": "1:0", "node": "draco2", "elapsed": "00:01:06", "start_utc": "2026-10-25T16:36:39Z", "end_utc": "2026-10-25T16:37:45Z", "cause": "AssertionError in revisar_coorte_em_guix.py: the review asserts that every cohort-index record is COMPLETE; pending Draco3/Tupi4 entries violate that precondition.", "stderr_file": "docs/scientific-validation-20261025/calibration-review-resumed-833015.err"},
+    "833023": {"role": "poti2_collection", "state": "COMPLETED", "exit_code": "0:0", "node": "poti2", "elapsed": "00:03:24"},
+    "833024": {"role": "poti2_analysis", "state": "COMPLETED", "exit_code": "0:0", "node": "draco2", "elapsed": "00:02:46"},
+    "833051": {"role": "draco3_collection", "state": "PENDING", "reason": "uid 2293 is not in a group permitted to use partition draco", "partition": "draco", "node": "draco3"},
+    "833052": {"role": "draco3_analysis", "state": "PENDING", "reason": "Dependency"},
+    "833110": {"role": "tupi4_collection", "state": "PENDING", "reason": "Resources", "partition": "tupi", "node": "tupi4"},
+    "833111": {"role": "tupi4_analysis", "state": "PENDING", "reason": "Dependency"}
+  },
+  "summary": {
+    "first_block_pairs_complete": 9,
+    "planned_nodes": 11,
+    "timed_measurements": 43200,
+    "within_job_repetitions": 30,
+    "jobs_per_node": 1,
+    "pending_nodes": ["draco3", "tupi4"],
+    "primary_dataset_jobs": 20,
+    "primary_dataset_rows": 89600,
+    "formal_campaign_approved": false
+  },
+  "interpretation": "Poti2's collection and analysis completed and passed the local integrity audit. The long-running controller timed out and the dependent whole-cohort review failed on an assertion that requires every planned cohort record to be complete. Neither operational result changes the valid exploratory status of Poti2 or makes the 9/11 block a completed cohort. The pending targets have distinct causes: a partition-group restriction for Draco3 and resource wait for Tupi4.",
+  "actions_taken": "Read-only Slurm queries and SFTP download of the two small stderr logs and the empty review stdout. No jobs were submitted, cancelled, resumed, or modified; no new measurements were added to the reviewed primary dataset."
+}

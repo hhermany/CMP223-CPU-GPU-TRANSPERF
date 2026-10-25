@@ -1,10 +1,10 @@
 {
-  "observed_utc": "2026-10-24T15:09:54.515799+00:00",
+  "observed_utc": "2026-10-25T16:46:00Z",
   "validation_job": "832986",
   "host": "gppd-hpc.inf.ufrgs.br",
   "remote_root": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF",
   "git_head": "8dfa1eb28f35bc106793650e652b050f734a3db9",
-  "scope": "Known 23 October pilots only; integrity and completion do not approve scientific inference or formal collection",
+  "scope": "Historical pilots plus the first block of calibration v2; technical pass does not approve inference or formal collection.",
   "records": [
     {
       "node": "cidia",
@@ -425,8 +425,45 @@
       ],
       "plan_sha256": "cad5cadafc7ba4d3c2567298255a244c460afa585255603632befd98e27744d7",
       "source_hashes_path": "runs/20261023T040829Z-11f76256/source-hashes.json"
+    },
+    {
+      "node": "poti2",
+      "block": 1,
+      "run": "manuscript/evidence/calibration-20261025/remote-runs/20261024T165235Z-f1208d83.tar.gz",
+      "collection_job": "833023",
+      "analysis_job": "833024",
+      "validation": "PASS_INDEPENDENT_TECHNICAL_AUDIT",
+      "scientific_review": "EXPLORATORY_DESCRIPTIVE_REVIEW_COMPLETE_AUTHOR_CONFIRMATION_PENDING",
+      "formal_approved": false,
+      "archive": "manuscript/evidence/calibration-20261025/remote-runs/20261024T165235Z-f1208d83.tar.gz",
+      "archive_sha256": "81602d3f2c1464de3e8f77beec357eab9174b48fa94ca7cd3c0707818c03cd35",
+      "archive_bytes": 5192056,
+      "internal_hashes": 56,
+      "campaigns": [
+        {
+          "result": "PASS_INDEPENDENT_TECHNICAL_AUDIT",
+          "campaign": "campaigns/pcad-poti2-job833023_20261025T155942Z",
+          "rows": 4800,
+          "conditions": 160,
+          "repetitions": 30,
+          "path": "campaigns/pcad-poti2-job833023_20261025T155942Z",
+          "hostname": "poti2",
+          "gpu": "NVIDIA GeForce RTX 4070",
+          "source_commit": "e5454849d49a424953a6e0ee870c046eb57b4d56",
+          "source_tree_dirty": true,
+          "untracked_paths": 141
+        }
+      ],
+      "audit": "manuscript/evidence/calibration-20261025/analysis/calibration-block1-audit-20261025T162800Z.json",
+      "contrasts": 720,
+      "postcheck_h2d_job_level": "9/9 including this pair"
     }
   ],
   "failures": [],
-  "operational_indices_reconciled": true
+  "operational_indices_reconciled": true,
+  "latest_local_audit": {
+    "observed_utc": "2026-10-25T16:28:00Z",
+    "script": "scripts/auditar_calibracao_poti2_833023.py",
+    "result": "9 nodes, 43,200 rows, 720 descriptive contrasts; exploratory only"
+  }
 }
