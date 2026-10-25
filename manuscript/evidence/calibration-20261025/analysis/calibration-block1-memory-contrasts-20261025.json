@@ -9,54 +9,55 @@
     "lunaris",
     "poti2",
     "saude",
-    "sirius"
+    "sirius",
+    "tupi4"
   ],
   "jobs_per_node": 1,
   "repetitions_per_condition": 30,
-  "paired_condition_contrasts": 720,
+  "paired_condition_contrasts": 800,
   "estimand": "within-job ratio of sum(bytes)/sum(elapsed_ms) for pinned/pageable",
   "summary": [
     {
       "direction": "H2D",
       "bytes": 1024,
-      "pairs": 36,
+      "pairs": 40,
       "pinned_higher_count": 6,
-      "median_pinned_to_pageable_ratio": 0.8732011809220568,
+      "median_pinned_to_pageable_ratio": 0.8529758539439862,
       "minimum_ratio": 0.7634778841525017,
       "maximum_ratio": 1.0493929457855202
     },
     {
       "direction": "H2D",
       "bytes": 4096,
-      "pairs": 36,
+      "pairs": 40,
       "pinned_higher_count": 8,
-      "median_pinned_to_pageable_ratio": 0.8674622119311397,
+      "median_pinned_to_pageable_ratio": 0.8597923790458268,
       "minimum_ratio": 0.7521656097148243,
       "maximum_ratio": 1.078848643093019
     },
     {
       "direction": "H2D",
       "bytes": 16384,
-      "pairs": 36,
+      "pairs": 40,
       "pinned_higher_count": 7,
-      "median_pinned_to_pageable_ratio": 0.887595593996038,
+      "median_pinned_to_pageable_ratio": 0.8861211972678442,
       "minimum_ratio": 0.7665358358505384,
       "maximum_ratio": 1.0496885695038525
     },
     {
       "direction": "H2D",
       "bytes": 65536,
-      "pairs": 36,
-      "pinned_higher_count": 15,
-      "median_pinned_to_pageable_ratio": 0.8786592331013189,
+      "pairs": 40,
+      "pinned_higher_count": 16,
+      "median_pinned_to_pageable_ratio": 0.8758952149029191,
       "minimum_ratio": 0.7460816041824431,
       "maximum_ratio": 2.236452999784521
     },
     {
       "direction": "H2D",
       "bytes": 262144,
-      "pairs": 36,
-      "pinned_higher_count": 22,
+      "pairs": 40,
+      "pinned_higher_count": 24,
       "median_pinned_to_pageable_ratio": 1.136086919649107,
       "minimum_ratio": 0.7812937150562589,
       "maximum_ratio": 2.1445438333462046
@@ -64,8 +65,8 @@
     {
       "direction": "H2D",
       "bytes": 1048576,
-      "pairs": 36,
-      "pinned_higher_count": 29,
+      "pairs": 40,
+      "pinned_higher_count": 32,
       "median_pinned_to_pageable_ratio": 1.4045458863099927,
       "minimum_ratio": 0.8336422848223025,
       "maximum_ratio": 2.3831436492938427
@@ -73,8 +74,8 @@
     {
       "direction": "H2D",
       "bytes": 4194304,
-      "pairs": 36,
-      "pinned_higher_count": 36,
+      "pairs": 40,
+      "pinned_higher_count": 40,
       "median_pinned_to_pageable_ratio": 1.71961696562895,
       "minimum_ratio": 1.200351777939302,
       "maximum_ratio": 4.514003078021094
@@ -82,8 +83,8 @@
     {
       "direction": "H2D",
       "bytes": 16777216,
-      "pairs": 36,
-      "pinned_higher_count": 36,
+      "pairs": 40,
+      "pinned_higher_count": 40,
       "median_pinned_to_pageable_ratio": 1.6585953029379426,
       "minimum_ratio": 1.070949597351471,
       "maximum_ratio": 4.634234454550922
@@ -91,111 +92,111 @@
     {
       "direction": "H2D",
       "bytes": 67108864,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 1.5650153426218547,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 1.6198450203770576,
       "minimum_ratio": 1.0581744365344572,
       "maximum_ratio": 5.695654300658318
     },
     {
       "direction": "H2D",
       "bytes": 268435456,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 1.5489257617226446,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 1.5770670139778118,
       "minimum_ratio": 1.09980813037868,
       "maximum_ratio": 5.62541300191584
     },
     {
       "direction": "D2H",
       "bytes": 1024,
-      "pairs": 36,
-      "pinned_higher_count": 35,
-      "median_pinned_to_pageable_ratio": 1.1447235405782934,
+      "pairs": 40,
+      "pinned_higher_count": 39,
+      "median_pinned_to_pageable_ratio": 1.1508378867072495,
       "minimum_ratio": 0.9985398523557767,
       "maximum_ratio": 1.2661514457067633
     },
     {
       "direction": "D2H",
       "bytes": 4096,
-      "pairs": 36,
-      "pinned_higher_count": 35,
-      "median_pinned_to_pageable_ratio": 1.1283599682635592,
+      "pairs": 40,
+      "pinned_higher_count": 39,
+      "median_pinned_to_pageable_ratio": 1.144675589545468,
       "minimum_ratio": 0.9815649609930839,
-      "maximum_ratio": 1.318486756193112
+      "maximum_ratio": 1.3379766931261619
     },
     {
       "direction": "D2H",
       "bytes": 16384,
-      "pairs": 36,
-      "pinned_higher_count": 35,
-      "median_pinned_to_pageable_ratio": 1.1546533496882718,
+      "pairs": 40,
+      "pinned_higher_count": 39,
+      "median_pinned_to_pageable_ratio": 1.1632706076301245,
       "minimum_ratio": 0.9861830815517907,
       "maximum_ratio": 1.7412995785199952
     },
     {
       "direction": "D2H",
       "bytes": 65536,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 1.2399978184002372,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 1.2523261938452004,
       "minimum_ratio": 1.001181984565369,
-      "maximum_ratio": 2.1691765104006944
+      "maximum_ratio": 2.500253285807706
     },
     {
       "direction": "D2H",
       "bytes": 262144,
-      "pairs": 36,
-      "pinned_higher_count": 35,
-      "median_pinned_to_pageable_ratio": 1.470424640032053,
+      "pairs": 40,
+      "pinned_higher_count": 39,
+      "median_pinned_to_pageable_ratio": 1.4846364874307494,
       "minimum_ratio": 0.9619173448028988,
-      "maximum_ratio": 2.5882037804882567
+      "maximum_ratio": 3.596193783936427
     },
     {
       "direction": "D2H",
       "bytes": 1048576,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 1.8857669869977411,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 1.9287980892696996,
       "minimum_ratio": 1.0503675364236786,
-      "maximum_ratio": 2.8366954715111348
+      "maximum_ratio": 4.476262797548085
     },
     {
       "direction": "D2H",
       "bytes": 4194304,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 2.0577519583449755,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 2.1551973249434035,
       "minimum_ratio": 1.2628067441159172,
       "maximum_ratio": 6.8784917944120885
     },
     {
       "direction": "D2H",
       "bytes": 16777216,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 1.9914288311433517,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 2.0849940173668706,
       "minimum_ratio": 1.108564431770333,
       "maximum_ratio": 5.197951759010145
     },
     {
       "direction": "D2H",
       "bytes": 67108864,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 1.6906877901691888,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 1.829583706643204,
       "minimum_ratio": 1.0840820949947338,
       "maximum_ratio": 5.472402912957115
     },
     {
       "direction": "D2H",
       "bytes": 268435456,
-      "pairs": 36,
-      "pinned_higher_count": 36,
-      "median_pinned_to_pageable_ratio": 1.4278525319898212,
+      "pairs": 40,
+      "pinned_higher_count": 40,
+      "median_pinned_to_pageable_ratio": 1.481169178999207,
       "minimum_ratio": 1.083653362761871,
       "maximum_ratio": 5.741508368548144
     }
   ],
-  "inference_limit": "Contrasts are descriptive; J=1 does not estimate between-job uncertainty."
+  "inference_limit": "J=1 por nó não estima incerteza entre jobs; contrastes são descritivos."
 }

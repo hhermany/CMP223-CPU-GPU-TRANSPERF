@@ -1,0 +1,23 @@
+{
+  "command": [
+    "unshare",
+    "--user",
+    "--map-root-user",
+    "--mount",
+    "sh",
+    "-c",
+    "mount --make-rprivate / && mount --bind \"$1/gnu/store\" /gnu/store && shift && exec \"$@\"",
+    "cmp223-analysis",
+    "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008",
+    "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008/bin/Rscript",
+    "--vanilla",
+    "-e",
+    "for(p in c(\"readr\",\"dplyr\",\"tidyr\",\"ggplot2\",\"knitr\",\"rmarkdown\")) stopifnot(requireNamespace(p,quietly=TRUE)); stopifnot(l10n_info()[[\"UTF-8\"]]); print(sessionInfo())"
+  ],
+  "cwd": "/home/users/hhermany/cmp223-stage2-rmd-20261025",
+  "start_utc": "2026-10-25T18:06:18.670036+00:00",
+  "start_monotonic_ns": 15258097940621047,
+  "returncode": 0,
+  "end_utc": "2026-10-25T18:06:21.494704+00:00",
+  "end_monotonic_ns": 15258100765254273
+}

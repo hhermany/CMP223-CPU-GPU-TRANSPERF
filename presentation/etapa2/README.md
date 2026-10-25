@@ -1,29 +1,28 @@
 # Apresentação da Etapa 2
 
-O arquivo `CMP223-Etapa2-Parcial.pptx` tem 14 slides e preserva a identidade visual do deck da Etapa 1. A versão revisada corrige afirmações de cobertura e N/J, atualiza os gráficos da base principal, apresenta a calibração de nove nós em uma tabela própria depois desses gráficos e inclui a declaração de uso de IA exigida pelo `Projeto.pdf` (slide 14 e notas).
+`CMP223-Etapa2-Parcial.pptx` contém **9 slides**, organizados para uma exposição de aproximadamente 12 minutos. A apresentação cobre objeto, desenho e métrica, proveniência e escopo de reprodutibilidade, resultados principais, calibração suplementar, limites, estado da Etapa 3 e transparência de IA. Os slides 3 e 4 condensam vários parâmetros e evidências; as notas guardam qualificações e detalhes que não cabem na fala curta.
 
-A comparação com a entrega original está documentada em `docs/CONTINUIDADE-ETAPA1-ETAPA2.md`. O deck mantém formato 16:9, fundo cinza em gradiente, títulos de seção vermelhos, rodapé vermelho e logo. O conteúdo acrescenta resultados observados, limites de `N/J`, diagnóstico e calibração. A fonte de trabalho é o deck versionado no Git atual; o `.tgz` da Etapa 1 serve como referência histórica.
+## Conteúdo e dados
 
-## Dados e estimandos dos gráficos
+- Slides 2–3: pergunta; fatores B/M/D/K, 160 condições, ordem e seed, cinco warm-ups excluídos; janela de tempo e banda efetiva decimal observada pelo host.
+- Slide 4: inventário PCAD, base principal e proveniência; diferencia verificações numéricas anteriores de uma reexecução analítica feita em uma única campanha Tupi4.
+- Slide 5: H2D e D2H em uma figura comum, B=256 MiB/K=1, seis nós J=3/N=30; médias descritivas com peso igual por job e sem intervalos de confiança.
+- Slide 6: tabela da calibração suplementar de dez nós (J=1/N=30, 48.000 tempos e 800 contrastes pareados ao longo de B/D/K), fora da base principal e sem inferência entre jobs. H2D pós-check passou no nível dos dez jobs; o CSV preserva `NOT_DIRECTLY_CHECKED` por linha.
+- Slide 7: falha operacional preservada e diagnóstico exploratório selecionado em Poti2, sem interpretação causal.
+- Slide 8: o que está pronto e o que falta para a Etapa 3.
+- Slide 9: declaração de uso de IA e responsabilidade dos integrantes.
 
-`dados-graficos.json` é gerado por `scripts/preparar_dados_slides.py` a partir de `manuscript/scientific-review-20261024/entre-jobs/between-job-summary.csv`. O hash da fonte está no próprio JSON. Os slides 6 e 7 mostram H2D e D2H para Cidia, Hype5, Lunaris, Poti2, Saude e Sirius, na condição B=256 MiB e K=1. Para exibição consistente no Keynote e PowerPoint, as figuras são PNGs; os caches numéricos dos gráficos OOXML também são atualizados, e `dados-graficos.json` permanece a fonte legível dos valores.
+## Significado e limite de reprodutibilidade
 
-Cada valor é a média, com peso igual entre jobs, de ΣB/ΣT por job. Cada plataforma tem J=3 jobs e N=30 por condição. As barras são descritivas e não têm intervalos de confiança. As diferenças entre nós incluem CPU, GPU, PCIe, driver, sistema e topologia; não isolam efeito causal de um componente. Beagle e Blaise não entram nesses gráficos porque J=1 na base revisada e não estima variabilidade entre jobs.
+A Aula 13 orienta documentar automaticamente desenho/coleta e tornar a análise posterior reexecutável, ligando dados, transformações, tabelas/figuras e interpretação. O projeto tem rastreabilidade forte e verificações numéricas independentes. Slurm 833139 também reexecutou `analysis/etapa2.R` e renderizou `analysis/etapa2.Rmd` no Guix/R fixado para **uma campanha Tupi4**, gerando HTML e duas figuras. Isso é reprodutibilidade computacional parcial: não repete as medições físicas, não faz uma nova réplica independente e não executa todo o estudo de ponta a ponta. O job/escopo, ambientes, inputs, outputs, avisos e hashes estão em `manuscript/evidence/rmarkdown-render-20261025-job833139/` e `docs/REPRODUTIBILIDADE-ETAPA2.md`.
 
-O slide 8 mostra a condição de calibração B=256 MiB/K=1 nos nove nós auditados, com pageable/pinned para H2D e D2H. Cada número é ΣB/ΣT em um job, sem média entre jobs. Os nove pacotes têm 43.200 linhas no total, N=30 em 160 condições por nó; cinco warm-ups por condição foram descartados antes da gravação dos CSVs. São tentativas medidas reais, ainda exploratórias: J=1, revisão técnica/descritiva por IA concluída, confirmação humana pendente e exclusão explícita da base revisada de 20 jobs/89.600 medidas. Os nove comandos terminaram com retorno 0 e `benchmark_status=PASS`, sem `verification=FAIL`; o código fixado aborta se o `memcmp` pós-H2D detecta divergência. A auditoria classifica H2D como PASS por job em 9/9, mantendo `NOT_DIRECTLY_CHECKED` no campo CSV por linha, gravado antes da checagem; D2H conserva `PASS` por linha. Para B=256 MiB/K=1, pinned > pageable nos nove jobs. No conjunto de 720 contrastes, a mediana depende de B e D: H2D é <1 até 64 KiB e >1 a partir de 256 KiB; D2H é >1 em todas as faixas. Tudo é descritivo; J=1 não estima variação entre jobs e não sustenta efeito causal ou conclusão geral. Os dados novos, proveniência e análise estão em `campaigns/pcad-poti2-job833023_20261025T155942Z/`, `manuscript/evidence/calibration-20261025/` e `docs/scientific-validation-20261025/`; os oito pares anteriores continuam documentados em `manuscript/evidence/calibration-20261024/`.
+## Roteiro de 12 minutos
 
-## Conteúdo metodológico
+`roteiro-etapa2-20261024.md` contém a distribuição de tempo por slide e o foco de cada fala. A média é cerca de 1 min 20 s por slide, com mais tempo para desenho, resultados e calibração. Não é necessário ler cada número da tabela: destacar a condição, dizer que é exploratória/J=1 e encaminhar as demais células ao manuscrito.
 
-- Slides 2–4: pergunta, fatores B/M/D/K, fatorial de 160 condições, janela de medição e definição de banda efetiva observada pelo host.
-- Slides 5–7: cobertura técnica versus base revisada e comparação descritiva H2D/D2H.
-- Slide 8: dados suplementares da calibração, com warm-ups separados, J/N e status de revisão explícitos.
-- Slide 9: caso de Poti2 com erro de validação por bloco para os modelos com/sem volume anterior; caso pós-piloto sem conclusão causal.
-- Slides 10–13: N/J e precisão, proveniência/reprodução, dificuldades e próximos passos da Etapa 2.
-- Slide 14: ferramentas atuais e históricas, autonomia, dados, método/critério de uso, conferência computacional, artefatos assistidos e revisão humana pendente.
+## Reconstrução
 
-## Construção e verificação
-
-O deck-fonte editável de 12 slides está preservado em `CMP223-Etapa2-fonte.pptx`. Para recalcular os dados dos gráficos, executar `python3 scripts/preparar_dados_slides.py <CSV> <JSON>`. Para reconstruir a apresentação revisada a partir da fonte e do JSON, executar:
+`CMP223-Etapa2-fonte.pptx` é o deck editável de origem. Para atualizar os dados, gere `dados-graficos.json` a partir da tabela entre jobs e depois execute:
 
 ```sh
 python3 scripts/atualizar_apresentacao_etapa2.py \
@@ -32,8 +31,8 @@ python3 scripts/atualizar_apresentacao_etapa2.py \
   --data presentation/etapa2/dados-graficos.json
 ```
 
-O script preserva layouts, cores e imagens; atualiza textos e caches numéricos, renderiza os gráficos PNG com Matplotlib 3.9.4, insere a declaração de IA e adiciona a tabela da calibração após os gráficos principais. Os temas usam Arial. A suíte completa tem 25 testes e passou após a reconstrução. O PPTX passou no verificador de pacote, na importação pelo Artifact Tool e na geometria do layout (14 slides, 16:9, zero achados); todos os slides foram renderizados e inspecionados individualmente em tamanho integral pelo Artifact Tool. A tabela de calibração (slide 8), diagnóstico de Poti2 (slide 9), estado operacional (slide 13) e declaração de IA (slide 14) estão legíveis e sem cortes. A revisão crítica de resultados e limites está registrada em `docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md`; ainda cabe ao grupo aprovar a redação final e ensaiar a exposição.
+O script preserva a identidade visual e a fonte numérica, atualiza caches OOXML, gera a figura combinada H2D/D2H, insere a tabela da calibração e reorganiza os nove slides. As figuras exportadas são PNG para compatibilidade com Keynote e PowerPoint; a tabela é formada por caixas editáveis.
 
-Para reconstruir os gráficos, instalar as versões listadas em `requirements-deck.txt` e executar o script de atualização acima. Os gráficos da base principal são imagens para compatibilidade de renderização no Keynote; para editá-los, alterar a fonte tabular e regenerar `dados-graficos.json` e o deck. A tabela de calibração é composta de formas nativas editáveis.
+## Verificação registrada
 
-Esta apresentação continua parcial. A revisão humana do autor, a aprovação científica da campanha formal e o envio ao Moodle permanecem pendentes.
+A suíte em `scripts/test_apresentacao_etapa2.py` valida a ordem e contagem de slides, dados e texto científico, relação/hash das figuras, tabela de dez nós, notas e declaração de IA. A versão final foi aberta e os nove slides foram inspecionados individualmente no Keynote. Gráfico, tabela, texto do protocolo, proveniência, abertura, limites, próximos passos e transparência de IA cabem sem cortes. A palavra “reprodutibilidade” foi qualificada como “reexecução analítica parcial”, e “GPURAM” foi corrigido para “GPU”. O grupo ainda precisa revisar as notas e ensaiar. Esta apresentação é parcial; a campanha formal e o envio ao Moodle permanecem pendentes.

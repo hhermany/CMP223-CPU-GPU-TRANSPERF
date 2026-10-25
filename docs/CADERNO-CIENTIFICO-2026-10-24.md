@@ -174,3 +174,13 @@ O pacote revisável atual é `../entregas/CMP223-Etapa2-preparacao-20261025T0916
 **Testes.** `python3 -m unittest discover -s scripts -p 'test_*.py' -v` passou dentro da cópia extraída: 25 testes, zero falhas. A validação detalhada está em `docs/scientific-validation-20261025/final-package-validation-20261025T172805Z.json`.
 
 **Estado.** A revisão científica está registrada em `docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md`. Não houve submissão no Moodle. A renderização final do RMarkdown continua pendente porque o runtime fixado não está disponível; na exposição, o grupo precisa compreender e explicar os resultados e limites, com o uso de IA declarado. O `.tgz` não deve ser confundido com a versão final da Etapa 3.
+
+## Apresentação condensada e conferência de reexecução — 25/10/2026, 19:53 UTC
+
+**Ajuste e tempo.** A apresentação final ficou com 9 slides para 12 minutos, conforme roteiro que soma 12:00. Corrigi “GPURAM” para “GPU” e alterei a abertura para dizer “reexecução analítica parcial”, alinhada à evidência disponível. A distribuição reserva mais tempo ao desenho experimental, aos resultados e à calibração.
+
+**Inspeção visual.** Abri o PPTX final no Keynote e percorri individualmente os nove slides. A abertura, os fatores e a janela do estimando, o registro da proveniência, o gráfico combinado H2D/D2H, a tabela dos dez nós, o diagnóstico de Poti2, o plano da Etapa 3 e a declaração de IA aparecem sem clipping ou sobreposição perceptível. Gráfico e tabela permanecem legíveis no canvas. Não fiz alterações no Keynote após essa conferência.
+
+**Validação do arquivo.** Os quatro testes específicos da apresentação passaram; a suíte completa passou em 27 testes. Ela verifica a ordem/contagem dos slides, os dados e os limites afirmados, a tabela exploratória, os gráficos, as notas e a declaração de IA. O RMarkdown já foi reexecutado em Slurm/Guix no job 833139 para uma campanha Tupi4, conforme recibo/hash registrado anteriormente; isso segue sendo reexecução analítica parcial, não repetição da coleta GPU nem reprodução completa do estudo.
+
+**Pendências deste registro.** A nova preparação `.tgz` ainda não foi gerada. Requer commit limpo, construção local, extração em diretório vazio e conferência dos hashes. Nenhuma transferência está aguardando, nenhum novo benchmark GPU foi iniciado neste turno e nenhum arquivo foi enviado ao Moodle. Não fiz nova consulta à fila do PCAD; os estados de Draco3 e Tupi4 continuam limitados aos horários/fontes descritos no registro consolidado.

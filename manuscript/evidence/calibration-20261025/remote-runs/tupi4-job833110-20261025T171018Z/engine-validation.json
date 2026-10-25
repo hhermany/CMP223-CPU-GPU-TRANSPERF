@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "engine": "guix-pack",
+  "descriptor_sha256": "95737f7ce1e3bc952f9b037db1bc0a4c8228e1981e63cf93a29361b6dce3928f",
+  "embedded_pngs": 2,
+  "csv_sha256": "6840f4732ff69b0cefd3ed1effab6b80d8bb46b7501c4eb932327815a92242ab"
+}

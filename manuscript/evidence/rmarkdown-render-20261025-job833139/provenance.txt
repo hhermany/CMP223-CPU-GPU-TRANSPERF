@@ -1,0 +1,3 @@
+campaign /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/runs/20261025T114824Z-0c0dc933/source/campaigns/pcad-tupi4-job833110_20261025T171018Z
+csv_md5 247fac5053ef258f7d64fa8e0e8b601c
+Não decidir N automaticamente: conferir sequência, histogramas e dependência.

@@ -1,0 +1,9 @@
+{
+  "status": "ANALYSIS_COMPLETE_REVIEW_PENDING",
+  "analysis_job": "833111",
+  "collection_job": "833110",
+  "campaigns": [
+    "source/campaigns/pcad-tupi4-job833110_20261025T171018Z"
+  ],
+  "completed_utc": "2026-10-25T17:18:55.485202+00:00"
+}

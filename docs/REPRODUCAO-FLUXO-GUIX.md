@@ -16,4 +16,10 @@ O descriptor atual referencia caminhos locais doPCAD; transportar para outra ins
 
 Avisos de locale dos shells auxiliares são preservados emstderr. UTF-8noR e incorporação de duas figuras são verificações obrigatórias. Falha em qualquer etapa impedePASSdoengine. Anotações interpretativas devem citar oRUN/campanha/hash; campos de interpretação humana não são preenchidos com conclusões inventadas.
 
-Validação de coleta nova concluída: controlador832059, CUDA832060/832061 e HIP832062/832063;1600linhas/160condições cada, dois pacotes com399arquivos internos conferidos noMac. Status FRESH_CUDA_HIP_COLLECTION_ANALYSIS_PACK_PASS. Isso comprova o caminho de execução noPCAD, sem resolver dimensionamentoN/J ou diagnóstico estatístico.
+Validação de coleta nova concluída: controlador832059, CUDA832060/832061 e HIP832062/832063;1600linhas/160condições cada, dois pacotes com399arquivos internos conferidos noMac. Status FRESH_CUDA_HIP_COLLECTION_ANALYSIS_PACK_PASS. Isso comprova o caminho de execução em jobs Slurm, sem resolver dimensionamentoN/J ou diagnóstico estatístico.
+
+### Render RMarkdown da Etapa 2 — job 833139
+
+O render mais recente foi executado em job Slurm CPU-only na partição `shared`, nó computacional `draco4`; não requer `guix`, `pandoc` ou `Rscript` no login PCAD ou no Mac. Usou o runtime empacotado e validado por descriptor/hash e uma campanha Tupi4 identificada. O job gerou `caderno.html` e duas figuras incorporadas, com status `PASS` e código de retorno zero. O recibo `manuscript/evidence/rmarkdown-render-20261025-job833139/reproducibility-receipt.json` registra fonte, inputs, ambiente, outputs, logs e limites; `SHA256SUMS` permite verificar todos os artefatos do render.
+
+O escopo é uma reexecução de análise por campanha. Não é uma coleta GPU, não repete o experimento de forma independente e não renderiza de ponta a ponta o relatório final, todas as análises entre jobs, apresentação e pacote da Etapa 3. Portanto, demonstra reprodutibilidade computacional parcial e não o fechamento da reprodutibilidade integral do estudo.

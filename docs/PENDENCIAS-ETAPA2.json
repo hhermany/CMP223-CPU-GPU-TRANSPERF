@@ -54,16 +54,16 @@
     {
       "id": "calibration-current-state",
       "category": "operational",
-      "status": "READ_ONLY_OBSERVATION_2026-10-25T164600Z",
-      "acceptance": "9/11 pares completos; Poti2 833023/833024 concluídos; controlador 833011 TIMEOUT após 24h11s; revisão 833015 FAILED por asserção que exige coorte integral; Draco3 833051 bloqueado por grupo da partição; Tupi4 833110 aguarda recursos; sem ETA confiável.",
-      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T164600Z.json"
+      "status": "READ_ONLY_EVIDENCE_CONSOLIDATED_2026-10-25T171900Z",
+      "acceptance": "10/11 pares completos. Tupi4 833110/833111 completou com 0:0 segundo status/auditoria do worker às 17:18:55 UTC; a última fila live é 16:46 UTC, Draco3 bloqueado por associação à partição. Controlador 833011 TIMEOUT; revisão 833015 FAILED por pré-condição de coorte integral. Esta consolidação não é uma nova consulta de fila.",
+      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T171900Z.json"
     },
     {
       "id": "calibration-block1-scientific-review",
       "category": "scientific",
       "status": "AI_TECHNICAL_AND_DESCRIPTIVE_REVIEW_COMPLETE_AUTHOR_CONFIRMATION_PENDING",
-      "acceptance": "9 pacotes íntegros e 43.200 tempos; cinco warm-ups/condição descartados; seed e ordem verificados; pós-check H2D PASS por job 9/9; 720 contrastes descritivos reproduzíveis; J=1 por nó; CSV H2D conserva NOT_DIRECTLY_CHECKED por linha; Poti2 executou com árvore suja e snapshot completo preservado; fora da base principal",
-      "evidence": "manuscript/evidence/calibration-20261025/analysis/calibration-block1-audit-20261025T162800Z.json"
+      "acceptance": "10 pacotes íntegros e 48.000 tempos; cinco warm-ups/condição excluídos; seed e ordem verificados; H2D pós-check PASS por job 10/10; 800 contrastes descritivos; J=1 por nó; CSV H2D preserva NOT_DIRECTLY_CHECKED por linha gravado antes do pós-check; árvores Poti2/Tupi4 sujas têm snapshots e hashes; fora da base principal.",
+      "evidence": "manuscript/evidence/calibration-20261025/analysis/calibration-block1-audit-tupi4-833110-20261025.json"
     },
     {
       "id": "formal-release",
@@ -75,23 +75,23 @@
     {
       "id": "report-slides",
       "category": "delivery",
-      "status": "DECK_FINALIZED_AND_VISUALLY_VERIFIED_RMARKDOWN_AND_GROUP_ORAL_RESPONSIBILITY_PENDING",
-      "acceptance": "14 slides renderizados/inspecionados individualmente; importação Artifact Tool e integridade/layout PASS, zero achados; 25 testes PASS. Preparação atual extraída em diretório limpo, 2.088 hashes e 25 testes no conteúdo extraído. RMarkdown ainda precisa render no runtime fixado; integrantes devem explicar conclusões/limites na exposição.",
+      "status": "DECK_9_SLIDES_TESTED_AND_VISUALLY_VERIFIED_GROUP_ORAL_RESPONSIBILITY_PENDING",
+      "acceptance": "Deck final de 9 slides para 12 minutos; 4 testes específicos e 27 testes da suíte passaram; os nove slides foram inspecionados individualmente no Keynote. RMarkdown teve reexecução analítica parcial no Slurm 833139 para uma campanha Tupi4. O grupo ainda precisa revisar notas e defender método, resultados e limites.",
       "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "PREPARATION_GENERATED_VALIDATION_PASSED_NOT_SUBMITTED",
-      "acceptance": "Arquivo CMP223-Etapa2-preparacao-20261025T172805Z.tar.gz; SHA-256 dc1dcdcfe7d1ee56ee8f296894c465635cb75f0c31c5db42bf4c8b8a90102f3d; origem commit e28a89e45e7a423a3c7711306c0aece637c18e58; extração limpa, 2.088 hashes internos, PPTX 14 slides e 25 testes no conteúdo extraído aprovados. Moodle não submetido. RMarkdown e responsabilidade oral do grupo pendentes.",
-      "evidence": "../entregas/CMP223-Etapa2-preparacao-20261025T172805Z.tar.gz; docs/scientific-validation-20261025/final-package-validation-20261025T172805Z.json"
+      "status": "REBUILD_REQUIRED_AFTER_DECK_AND_EVIDENCE_UPDATE",
+      "acceptance": "O pacote 20261025T172805Z foi validado para o commit antigo, mas não contém o deck de 9 slides nem a reexecução RMarkdown 833139. Gerar um pacote atualizado do commit limpo, extrair em diretório vazio e conferir manifesto, PPTX, calibração e recibo antes de marcar como validado. Nenhum pacote será enviado ao Moodle sem autorização específica.",
+      "evidence": "docs/CADERNO-CIENTIFICO-2026-10-24.md; presentation/etapa2/CMP223-Etapa2-Parcial.pptx; manuscript/evidence/rmarkdown-render-20261025-job833139/reproducibility-receipt.json"
     },
     {
       "id": "scientific-validation-2026-10-25",
       "category": "scientific",
-      "status": "AI_SCIENTIFIC_CRITIQUE_COMPLETE_RMARKDOWN_RENDER_AND_GROUP_ORAL_RESPONSIBILITY_PENDING",
-      "acceptance": "Promessas da proposta, rubricas, material central do curso e evidências cruzados. Crítica científica documentada; calibração 9/11 auditada fora da base de 20 jobs. PPTX e pacote validados. Raj Jain consultado por fontes oficiais, sem leitura integral do livro. Render RMarkdown e responsabilidade de explicar/defender a análise na exposição continuam pendentes.",
-      "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md; docs/scientific-validation-20261025/calibration-state-20261025T164600Z.json; docs/scientific-validation-20261025/presentation-validation-20261025.json"
+      "status": "AI_CRITIQUE_COMPLETE_PARTIAL_COMPUTATIONAL_REEXECUTION_GROUP_ORAL_RESPONSIBILITY_PENDING",
+      "acceptance": "Promessas, rubricas, conteúdo central do curso e evidências cruzados. 10/11 pares técnicos auditados fora da base principal. Aula 13 aplicada como coleta rastreável + reexecução analítica limitada a uma campanha; sem alegação de reprodutibilidade integral ou física. Raj Jain consultado em fontes oficiais, sem leitura integral. Grupo ainda precisa explicar e defender a análise.",
+      "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md; docs/REPRODUTIBILIDADE-ETAPA2.md; docs/scientific-validation-20261025/calibration-state-20261025T171900Z.json"
     },
     {
       "id": "moodle-submit",
@@ -103,22 +103,23 @@
     {
       "id": "rmarkdown-render",
       "category": "delivery",
-      "status": "PENDING_FIXED_RUNTIME",
-      "acceptance": "analysis/etapa2.Rmd ainda precisa render no R/Guix fixado e ter figuras/tabelas revistas; R, Rscript, Guix e Pandoc não foram encontrados no Mac nem no shell/login PCAD observado. Nenhum render R foi executado nesta revisão.",
-      "evidence": "analysis/etapa2.Rmd; reproducibility/guix-analysis-manifest.scm; docs/REPRODUCAO-FLUXO-GUIX.md"
+      "status": "COMPLETED_SINGLE_CAMPAIGN_SCOPE_LIMITED",
+      "acceptance": "Slurm 833139 em shared/draco4, CPU-only, reexecutou analysis/etapa2.R e renderizou analysis/etapa2.Rmd para uma campanha Tupi4; retorno zero, HTML e duas figuras hashados. Não repetiu coleta física nem executou o estudo integral.",
+      "evidence": "manuscript/evidence/rmarkdown-render-20261025-job833139/reproducibility-receipt.json"
     }
   ],
-  "evidence_observed_utc": "2026-10-25T17:29:20Z",
+  "evidence_observed_utc": "2026-10-25T17:19:00Z",
   "scientific_review_commit": "58335464daf36e9b0c2b568dd5646211440b7b74",
-  "reproduction_job": 832988,
+  "reproduction_job": 833139,
   "calibration_protocol": "workflow/calibracao-prospectiva-2026-10-24-v2.json",
   "first_attempt": "FAILED_BEFORE_MEASUREMENT_PRESERVED",
   "calibration_controller_job": 833011,
   "calibration_review_job": 833015,
   "calibration_index": "runs/calibration-calibracao-20261024-v2.json",
   "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json",
-  "calibration_observed_utc": "2026-10-25T16:46:00Z",
-  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T164600Z.json",
+  "calibration_observed_utc": "2026-10-25T17:18:55Z",
+  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T171900Z.json",
   "final_bundle_path": "../entregas/CMP223-Etapa2-preparacao-20261025T172805Z.tar.gz",
-  "final_bundle_sha256": "dc1dcdcfe7d1ee56ee8f296894c465635cb75f0c31c5db42bf4c8b8a90102f3d"
+  "final_bundle_sha256": "dc1dcdcfe7d1ee56ee8f296894c465635cb75f0c31c5db42bf4c8b8a90102f3d",
+  "rmarkdown_scope": "single_campaign_analysis_render"
 }

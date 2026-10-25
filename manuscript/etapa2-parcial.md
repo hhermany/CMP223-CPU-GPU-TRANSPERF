@@ -1,6 +1,6 @@
 # Análise experimental de transferências RAM–GPU: progresso e validação dos métodos
 
-> Base científica revisada em 24/10/2026: 89.600 medidas em 20 jobs de 8 nós físicos; inventário das 11 famílias concluído. Distribuições, dependência, precisão e modelos estão em `docs/REVISAO-CIENTIFICA-2026-10-24.md`. Nenhum nó replicado atende à meta de semi-amplitude de 5% nas 160 condições; a campanha formal não está aprovada. Nove pares do primeiro bloco de calibração foram auditados como evidência exploratória em 25/10/2026, totalizando 43.200 medidas. Permanecem separados da base principal; a confirmação do autor e a decisão metodológica estão pendentes.
+> Base científica revisada em 24/10/2026: 89.600 medidas em 20 jobs de 8 nós físicos; inventário das 11 famílias concluído. Distribuições, dependência, precisão e modelos estão em `docs/REVISAO-CIENTIFICA-2026-10-24.md`. Nenhum nó replicado atende à meta de semi-amplitude de 5% nas 160 condições; a campanha formal não está aprovada. Dez pares do primeiro bloco de calibração foram auditados como evidência exploratória em 25/10/2026, totalizando 48.000 medidas. Permanecem separados da base principal e da campanha formal; a revisão técnica e descritiva está documentada, e o grupo deve explicar os limites na apresentação.
 
 
 **CMP223 — Grupo H — Etapa 2 (versão de trabalho).** Prazo confirmado: 08/11/2026, 23:59. Este texto descreve resultados preliminares e distingue validação técnica de conclusão científica. Não representa campanha formal concluída nem material já entregue.
@@ -80,7 +80,7 @@ O conjunto principal revisado tem 20 jobs e 89.600 medições em oito nós físi
 
 ### Resultado suplementar: calibração prospectiva do primeiro bloco
 
-Além da base principal de 20 jobs/89.600 medidas, nove pares de coleta/análise do primeiro bloco da calibração v2 foram auditados tecnicamente e descritos separadamente. Cada job cobriu 160 condições (10 tamanhos B × 2 modalidades M × 2 direções D × 4 valores K), com N=30 medições e cinco warm-ups descartados por condição. São 43.200 medições temporizadas no total. A coleta Poti2 foi recebida via SFTP; o SHA-256 do arquivo remoto confere (`81602d3f2c1464de3e8f77beec357eab9174b48fa94ca7cd3c0707818c03cd35`) e 56 checksums internos foram verificados.
+Além da base principal de 20 jobs/89.600 medidas, dez pares de coleta/análise do primeiro bloco da calibração v2 foram auditados tecnicamente e descritos separadamente. O plano previa onze nós; Draco3 permanece pendente por restrição de acesso à partição. Cada job concluído cobriu 160 condições (10 tamanhos B × 2 modalidades M × 2 direções D × 4 valores K), com N=30 medições e cinco warm-ups excluídos por condição. São 48.000 medições temporizadas, 800 contrastes pageable/pinned pareados por nó, volume, direção e K. Cada nó tem J=1; os dados não atualizam a base principal nem estimam variabilidade entre jobs.
 
 Na condição escolhida para exibição (B=256 MiB, K=1), cada número é ΣB/ΣT calculado dentro do único job do nó, em GB/s decimais. A tabela apresenta pageable e pinned para H2D e D2H; os valores são descritivos e não têm intervalos de confiança entre jobs.
 
@@ -95,31 +95,30 @@ Na condição escolhida para exibição (B=256 MiB, K=1), cada número é ΣB/Σ
 | Poti2 | 15,08 | 23,90 | 14,47 | 26,30 |
 | Saude | 8,84 | 12,00 | 10,95 | 13,16 |
 | Sirius | 18,03 | 27,97 | 17,05 | 25,24 |
+| Tupi4 | 7,58 | 23,86 | 7,25 | 26,28 |
 
-Para verificar como o contraste muda com B e D, comparei pinned/pageable no mesmo nó, volume, direção e K. A tabela resume 36 pares por volume/direção (nove nós × quatro valores de K). Cada razão é descritiva de um job por nó.
+Para verificar como o contraste muda com B e D, comparei pinned/pageable no mesmo nó, volume, direção e K. Cada célula resume 40 pares (dez nós × quatro valores de K). As linhas compartilham jobs e as razões são descritivas, não observações independentes.
 
 | B | H2D: mediana da razão (pares com pinned maior) | D2H: mediana da razão (pares com pinned maior) |
 |---|---:|---:|
-| 1 KiB | 0,87 (6/36) | 1,14 (35/36) |
-| 4 KiB | 0,87 (8/36) | 1,13 (35/36) |
-| 16 KiB | 0,89 (7/36) | 1,15 (35/36) |
-| 64 KiB | 0,88 (15/36) | 1,24 (36/36) |
-| 256 KiB | 1,14 (22/36) | 1,47 (35/36) |
-| 1 MiB | 1,40 (29/36) | 1,89 (36/36) |
-| 4 MiB | 1,72 (36/36) | 2,06 (36/36) |
-| 16 MiB | 1,66 (36/36) | 1,99 (36/36) |
-| 64 MiB | 1,57 (36/36) | 1,69 (36/36) |
-| 256 MiB | 1,55 (36/36) | 1,43 (36/36) |
+| 1 KiB | 0,85 (6/40) | 1,15 (39/40) |
+| 4 KiB | 0,86 (8/40) | 1,14 (39/40) |
+| 16 KiB | 0,89 (7/40) | 1,16 (39/40) |
+| 64 KiB | 0,88 (16/40) | 1,25 (40/40) |
+| 256 KiB | 1,14 (24/40) | 1,48 (39/40) |
+| 1 MiB | 1,40 (32/40) | 1,93 (40/40) |
+| 4 MiB | 1,72 (40/40) | 2,16 (40/40) |
+| 16 MiB | 1,66 (40/40) | 2,08 (40/40) |
+| 64 MiB | 1,62 (40/40) | 1,83 (40/40) |
+| 256 MiB | 1,58 (40/40) | 1,48 (40/40) |
 
-O padrão descritivo depende de B e D: a mediana H2D é menor que 1 até 64 KiB e maior que 1 de 256 KiB em diante; em D2H é maior que 1 em todos os volumes. Isso não é um efeito médio geral: os pares compartilham jobs, há heterogeneidade entre estratos e J=1 impede estimar variação entre jobs. Não há teste de hipótese nem intervalo entre plataformas.
+O padrão descritivo depende de B e D: a mediana H2D é menor que 1 até 64 KiB e maior que 1 a partir de 256 KiB; em D2H é maior que 1 em todos os volumes. Em B=256 MiB/K=1, pinned tem ΣB/ΣT maior nos dez jobs em ambas as direções, mas essa condição não representa o fatorial inteiro. J=1 não estima incerteza entre jobs; as máquinas diferem conjuntamente em CPU, GPU, PCIe, driver, sistema e topologia. Não há teste confirmatório, intervalo entre nós ou interpretação causal.
 
-A seed e a ordem registrada foram conferidas contra plano, manifesto e log; cada repetição contém uma vez as posições 1–160. No diagnóstico temporal intrajob, a razão de medianas normalizadas Q4/Q1 de ordem varia de −0,023% a +0,020% entre nós. As razões de mediana das repetições 21–30 sobre 1–10 variam de 0,881 a 1,170 entre condições; na condição exibida, de 0,994 a 1,007. São diagnósticos descritivos, não provas de independência, estabilidade ou ausência de deriva. Os dados por condição, contrastes (720 pares), auditoria e diagnóstico estão em `manuscript/evidence/calibration-20261025/analysis/`; o script é `scripts/auditar_calibracao_poti2_833023.py`.
+A seed e a ordem registrada foram conferidas contra plano, manifesto e log; cada uma das 30 repetições contém uma vez as 160 posições randomizadas. No diagnóstico temporal intrajob, a razão entre medianas normalizadas dos quartis de ordem Q4/Q1 varia de −0,031% a +0,020% entre os dez nós. As razões entre medianas das repetições 21–30 e 1–10 variam de 0,881 a 1,170 entre condições. Esses resumos não demonstram independência, estabilidade ou ausência de deriva.
 
-Nos nove jobs, D2H aparece como `PASS` por linha. O campo H2D por linha continua `NOT_DIRECTLY_CHECKED`, pois o CSV é gravado antes do pós-check. Para os nove jobs, o retorno 0, o marcador terminal `benchmark_status=PASS`, a ausência de `verification=FAIL` e o código fonte com `memcmp` que aborta em divergência sustentam PASS no nível do job; isso não reescreve o status histórico das linhas. A execução Poti2 foi concluída com coleta e análise `0:0/0:0`.
+Os dez pacotes passaram a verificação externa do archive e 56 hashes internos por pacote; os CSVs têm 4.800 linhas cada, 160 condições e N=30. D2H conserva `PASS` por linha. H2D continua `NOT_DIRECTLY_CHECKED` por linha, porque o CSV é gravado antes da validação; por job, os dez comandos retornaram zero, registraram `benchmark_status=PASS`, não registraram `verification=FAIL`, e o fonte arquivado aborta caso o `memcmp` pós-transferência falhe. Esse PASS por job não reescreve o campo histórico do CSV. Tupi4 usou RTX 4090, seed 242520, job de coleta/análise 833110/833111 e archive SHA-256 `0b5a9a6c95c080b831c5616adf87a4af3b84ef81ca04883a8b0647d1aec6e206`. A coleta Poti2 e Tupi4 preservam a fonte e o archive completos; seus manifestos registram, respectivamente, HEAD `e545484` com árvore suja e 141 caminhos não rastreados, e HEAD `2f3ca52` com árvore suja e 145 caminhos não rastreados. Assim, o commit isolado não basta como proveniência; os hashes da fonte arquivada identificam o código executado.
 
-Há uma ressalva material de proveniência em Poti2: o manifesto registra HEAD `e545484`, `dirty_before=true` e 141 caminhos não rastreados no estado de submissão. O archive remoto conserva snapshot integral, hashes e diff; portanto, o commit isolado não identifica a fonte executada. A afinidade observada abrangia múltiplas CPUs e não foi solicitada uma vinculação específica do benchmark. O snapshot PCIe é contexto, não medição de utilização. Esses limites afetam a reprodutibilidade exata, especialmente nas transferências curtas, e impedem atribuição causal.
-
-Na condição B=256 MiB/K=1, pinned teve ΣB/ΣT maior em H2D e D2H nos nove jobs observados. Essa regularidade é específica da condição e da coorte: em H2D, pinned teve mediana menor nos menores volumes. As diferenças entre nós misturam GPU, CPU, PCIe, driver, sistema e topologia. J=1 não estima incerteza entre jobs; estes resultados são exploratórios, não atualizam os 20 jobs/89.600 medidas da base revisada e não autorizam dimensionamento formal. A confirmação do autor ainda está pendente.
+Auditorias, tabelas e logs estão em `manuscript/evidence/calibration-20261025/analysis/`, `manuscript/evidence/calibration-20261025/remote-runs/` e `campaigns/pcad-tupi4-job833110_20261025T171018Z/`; os oito primeiros pares permanecem documentados em `manuscript/evidence/calibration-20261024/`. O auditor agregado é `scripts/auditar_calibracao_tupi4_833110.py`. O resultado continua suplementar: não altera os 20 jobs/89.600 medidas da base revisada, não fecha os onze alvos e não aprova a campanha formal.
 
 A tabela dos sete pilotos de 17/10, em `docs/TABELA-PILOTOS-2026-10-17.md`, e a análise complementar de Poti2/Lunaris continuam como evidência histórica/exploratória, com seu estimando e coorte identificados. Não são misturadas à base principal sem rastreabilidade. A revisão ampliada gera médias de latência por execução, contrastes por job, diagnósticos temporais, precisão por condição e validação de modelos retendo jobs inteiros. Os gráficos e tabelas são descritivos; decisões sobre distribuição, N/J e controles dependem de evidência separada.
 
@@ -148,6 +147,8 @@ A análise principal usa R, readr/dplyr, ggplot2 e RMarkdown. O caderno associa 
 
 A rota Guix validou descriptor, inventário e bytes/links do runtime antes da análise; relatórios com figuras incorporadas foram reconstruídos em CUDA e HIP. A coleta GPU permanece nativa, fora do namespace da análise. Reprodução da análise a partir de dados arquivados é distinta de repetir o experimento físico em hardware equivalente. O roteiro do pacote identifica dependências externas e não promete identidade física ou byte a byte entre versões distintas.
 
+**Escopo demonstrado nesta parcial.** O job Slurm 833139, alocado na partição `shared` e executado no nó computacional `draco4`, reexecutou `analysis/etapa2.R` e renderizou `analysis/etapa2.Rmd` no ambiente Guix/R fixado para uma única campanha Tupi4 (job de coleta 833110). O job CPU-only terminou com código zero e gerou o caderno HTML e duas figuras incorporadas, com versões, entradas, saídas, logs e hashes registrados no recibo `manuscript/evidence/rmarkdown-render-20261025-job833139/reproducibility-receipt.json`. Isso demonstra reexecução computacional desse recorte analítico; não repete a coleta física, não é uma repetição independente, não reexecuta todas as análises do projeto e não prova as hipóteses ou a estabilidade do hardware. A classificação honesta é **reprodutibilidade computacional parcial**, apoiada por rastreabilidade forte. O fluxo integral, a repetibilidade física entre jobs e a precisão-alvo continuam pendentes para a Etapa 3. A árvore da campanha Tupi4 estava suja; snapshot, diff e hashes identificam a fonte efetivamente usada, porque o commit isolado não é suficiente.
+
 O diário registra também tentativas que falharam, hipóteses e aprendizados. Por exemplo, a validação numérica de banda precisa considerar o arredondamento do CSV a seis casas: uma comparação só relativa pode rejeitar taxas pequenas corretas. A tolerância absoluta usada na conferência é registrada, sem alterar medições.
 
 ### Uso de IA e responsabilidade
@@ -156,7 +157,7 @@ Foi usado ChatGPT/Codex, um agente de linguagem e código, em modo semiautônomo
 
 O fluxo de uso foi: localizar a afirmação no texto, confrontá-la com código, dados, hashes, logs e documentos da disciplina; revisar a interpretação metodológica; e aceitar a redação somente quando a evidência identificável a sustentava. Afirmações sem confirmação foram retiradas ou qualificadas como pendentes. A revisão numérica independente reproduziu resumos por job em Python/NumPy e no Guix/R, avaliou intervalos t de 95% por condição com médias de job igualmente ponderadas e reteve jobs completos em validação holdout. Nenhuma medição foi criada pelo agente, nenhum extremo foi removido e nenhuma causa foi inferida sem evidência. Resultados fora das tolerâncias ou sem proveniência não foram aceitos como validação técnica; precisão insuficiente, dependência temporal e cobertura parcial não foram convertidas em aprovação científica.
 
-O auxílio incidiu parcialmente nas seções 1–7 deste manuscrito, nas tabelas e sínteses textuais, na revisão de `docs/REVISAO-CIENTIFICA-2026-10-24.md`, nesta declaração, no script de atualização dos slides e na organização do pacote. Também foram preparados com auxílio de IA a atualização documental do estado da fila e o texto do README gerado por `scripts/preparar_pacote_parcial.py`; as medições e os resultados numéricos vieram dos scripts e evidências identificados, com conferência computacional independente descrita acima. A apresentação contém uma declaração resumida no slide 14, com detalhes nas notas. A revisão humana final e a interpretação pelo autor ainda estão pendentes; não se afirma validação humana concluída. A consulta ao Slurm foi somente leitura: nenhum job foi submetido, cancelado ou alterado e nenhum arquivo foi enviado ao Moodle nesta revisão.
+O auxílio incidiu parcialmente nas seções 1–7 deste manuscrito, nas tabelas e sínteses textuais, na revisão de `docs/REVISAO-CIENTIFICA-2026-10-24.md`, nesta declaração, no script de atualização dos slides e na organização do pacote. Também foram preparados com auxílio de IA a atualização documental do estado da fila e o texto do README gerado por `scripts/preparar_pacote_parcial.py`; as medições e os resultados numéricos vieram dos scripts e evidências identificados, com conferência computacional independente descrita acima. A apresentação condensada contém uma declaração resumida no slide 9, com detalhes nas notas. A revisão humana final e a interpretação pelo autor ainda estão pendentes; não se afirma validação humana concluída. O job 833139 foi submetido à partição Slurm `shared` para executar análise R CPU-only, sem benchmark GPU. Nenhum arquivo foi enviado ao Moodle nesta revisão.
 
 ## Referências e materiais de apoio
 

@@ -95,17 +95,23 @@ if tupi4_state:
   tupi4=f"Estado de Tupi4: {tupi4_state}"
 else:
  tupi4='Tupi4 não consta na fila/índice operacional consultados.'
+status_time=queue_evidence.get('observed_utc', 'horário não informado')
+queue_time=queue_evidence.get('queue_observed_utc', status_time)
+status_method=queue_evidence.get('status_method_description',
+ f"fotografia Slurm somente leitura de {queue_time}")
 (out/'README.md').write_text(f'''# CMP223 — preparação da Etapa 2
 
 **Estado:** pacote de preparação revisável; não é entrega final. Prazo da atividade “Etapa 2: Parcial” confirmado no Moodle para 08/11/2026 às 23h59. Nenhum arquivo foi enviado ao Moodle nesta preparação.
 
 A base científica revisada contém 20 jobs e 89.600 medições em oito nós físicos; o inventário técnico cobre 11/11 famílias. Nenhum dos seis nós com J=3 atinge semi-amplitude relativa de 5% em todas as 160 condições. A campanha formal continua não aprovada.
 
-Na consulta somente leitura ao Slurm em {queue_evidence['observed_utc']}, {len(queue_evidence["complete_pairs"])} pares ({complete_nodes}) estavam tecnicamente completos com código 0:0 e fora da base revisada. Situação: em execução: {running_jobs}; {pending_nodes}. O {controller_summary}; a {review_summary}. {draco3_summary} {tupi4} Consulte `{queue_state_path.relative_to(root)}`; estado de fila é uma fotografia temporal, e `COMPLETED` não valida dados ou inferências.
+No estado mais recente consultado por {status_method}, {len(queue_evidence["complete_pairs"])} pares ({complete_nodes}) estão tecnicamente completos com código 0:0 e fora da base revisada. Último estado da fila: em execução: {running_jobs}; {pending_nodes}. O {controller_summary}; a {review_summary}. {draco3_summary} {tupi4} Evidência: `{queue_state_path.relative_to(root)}`. O estado de fila é temporal, e `COMPLETED` não valida dados ou inferências.
 
-O deck atualizado tem 14 slides; H2D/D2H mostram B=256 MiB, K=1 nos seis nós da base revisada com J=3/N=30, sem intervalos de confiança. A tabela exploratória separada agora tem nove nós. A versão incluída passou por importação e inspeção integral de cada slide no Artifact Tool e pela suíte local (25 testes). O grupo ainda deve aprovar a redação final e ensaiar. As notas e `docs/uso-de-ia.md` detalham dados, método, critérios e uso assistido.
+O deck tem 9 slides para fala de 12 minutos. H2D/D2H mostram B=256 MiB, K=1 nos seis nós da base revisada com J=3/N=30, sem intervalos de confiança. A tabela exploratória separada tem dez nós e J=1. O slide de proveniência classifica explicitamente o job Slurm 833139 como reexecução de uma análise para uma campanha Tupi4, sem afirmar reprodução física ou do estudo inteiro. A versão incluída é verificada pela suíte local; o caderno registra quais slides foram inspecionados visualmente. O grupo ainda deve revisar a redação e ensaiar. As notas e `docs/uso-de-ia.md` detalham dados, método, critérios e uso assistido.
 
-Os nove pares de calibração auditados ficam em `campaigns/pcad-poti2-job833023_20261025T155942Z/` e `manuscript/evidence/calibration-20261025/`: 43.200 tempos em 160 condições × N=30 por nó, após excluir cinco warm-ups por condição. O resultado é exploratório e separado da base principal; J=1 por nó. Os pós-checks H2D passaram no nível de job em 9/9, enquanto o CSV conserva `NOT_DIRECTLY_CHECKED` por linha, gravado antes do `memcmp`; D2H tem `PASS` por linha. O diagnóstico temporal é descritivo e não prova ausência de deriva ou independência. O Poti2 executou HEAD `e545484` com árvore suja e 141 caminhos não rastreados; o snapshot integral e hashes estão preservados e o commit isolado não basta como proveniência. A revisão da IA está concluída; a confirmação do autor continua pendente. O auditor é `scripts/auditar_calibracao_poti2_833023.py`; a análise histórica dos oito anteriores permanece em `manuscript/evidence/calibration-20261024/`.
+Os dez pares de calibração auditados ficam em `campaigns/pcad-tupi4-job833110_20261025T171018Z/`, `campaigns/pcad-poti2-job833023_20261025T155942Z/` e `manuscript/evidence/calibration-20261025/`: 48.000 tempos em 160 condições × N=30 por nó, após excluir cinco warm-ups por condição. O resultado é exploratório e separado da base principal; J=1 por nó. Os pós-checks H2D passaram no nível de job em 10/10, enquanto o CSV conserva `NOT_DIRECTLY_CHECKED` por linha quando gravado antes do `memcmp`; D2H tem `PASS` por linha. O diagnóstico temporal é descritivo e não prova ausência de deriva ou independência. Poti2 executou HEAD `e545484` com árvore suja e 141 caminhos não rastreados; Tupi4 executou HEAD `2f3ca52` com árvore suja e 145 caminhos não rastreados. Snapshots integrais e hashes estão preservados; o commit isolado não basta como proveniência. A confirmação do autor e o ensaio continuam pendentes. A calibração suplementar agora tem dez nós/J=1, mas permanece fora da base revisada de 20 jobs.
+
+O job Slurm 833139 rodou na partição `shared`, nó computacional `draco4`, com CPU e sem benchmark GPU. Reexecutou `analysis/etapa2.R` e `analysis/etapa2.Rmd` para uma campanha Tupi4 no runtime Guix/R e produziu HTML/figuras hashados. É evidência de reexecução analítica parcial, não reprodução integral do estudo nem repetição física. O recibo e `SHA256SUMS` ficam em `manuscript/evidence/rmarkdown-render-20261025-job833139/`.
 
 Todos os arquivos rastreados pelo commit Git de origem estão incluídos, junto com a análise suplementar de seis jobs. Essa análise foi incluída somente após conferir os hashes de transfer.csv e manifest.json contra sua proveniência; é um recorte exploratório separado da base de 20 jobs. Arquivos ignorados/não rastreados, resíduos e o runtime Guix externo de aproximadamente 479 MiB não são incluídos. O descriptor e os hashes do ambiente permanecem no projeto. Isso é uma preparação completa do conteúdo versionado, não um arquivo integral de todo o estado operacional externo.
 
@@ -115,11 +121,12 @@ Todos os arquivos rastreados pelo commit Git de origem estão incluídos, junto 
 - `docs/ADERENCIA-AULAS-LUCAS.md`: mapa de tópicos consultados no Moodle para evidências do projeto, sem declarar todas as atividades concluídas.
 - `docs/REVISAO-CIENTIFICA-2026-10-24.md`: revisão de precisão, distribuição, modelos e controles da base de 20 jobs.
 - `docs/CADERNO-CIENTIFICO-2026-10-24.md`: pergunta, evidência, decisões e registros operacionais.
-- `analysis/etapa2.Rmd`: caderno computacional por bateria; exige R/RMarkdown no ambiente descrito para renderização.
+- `analysis/etapa2.Rmd`: caderno computacional por bateria; uma renderização Tupi4 já foi feita em Slurm/Guix e tem recibo. A reprodução local continua exigindo o runtime externo descrito.
+- `docs/REPRODUTIBILIDADE-ETAPA2.md`: interpretação segundo a Aula 13, evidência alcançada e fronteiras da afirmação.
 - `pilot-analysis/analysis/RESULTADOS-GERADOS.md`: tabelas do recorte exploratório suplementar de seis jobs; não é a base revisada de 20 jobs.
 - `pilot-analysis/analysis/*between-jobs.png`: figuras desse mesmo recorte (K=1; todos os K nos CSVs/modelos).
-- `campaigns/pcad-poti2-job833023_20261025T155942Z/` e `manuscript/evidence/calibration-20261025/`: bruto, auditoria, proveniência, tabelas derivadas e hashes dos nove pares; não misturar aos seis jobs suplementares nem à base revisada.
-- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx`: apresentação de 14 slides; estrutura e geometria passaram, e todos os slides foram renderizados e inspecionados individualmente no Artifact Tool.
+- `campaigns/pcad-poti2-job833023_20261025T155942Z/`, `campaigns/pcad-tupi4-job833110_20261025T171018Z/` e `manuscript/evidence/calibration-20261025/`: bruto, auditoria, proveniência, tabelas derivadas e hashes dos dez pares; não misturar aos seis jobs suplementares nem à base revisada.
+- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx`: apresentação de 9 slides; a sequência e os pontos que receberam inspeção visual estão registrados.
 - `presentation/etapa2/CMP223-Etapa2-fonte.pptx`: fonte editável de 12 slides usada para reconstrução; comando reproduzível em `presentation/etapa2/README.md`.
 - `presentation/etapa2/dados-graficos.json`: dados e hash da fonte dos gráficos; atualizar com `scripts/preparar_dados_slides.py`.
 - `scripts/atualizar_apresentacao_etapa2.py`: atualiza textos/caches OOXML, renderiza os gráficos em PNG e acrescenta a declaração de IA; dependência fixada em `presentation/etapa2/requirements-deck.txt`.
@@ -138,10 +145,10 @@ Todos os arquivos rastreados pelo commit Git de origem estão incluídos, junto 
 | Programação literal | 2 | RMarkdown, análise por código e interpretação no manuscrito | Renderização do caderno exige runtime R descrito |
 | Boas práticas de controle experimental | 2 | Duas fases, logs, snapshots, falhas e limites | Observação não equivale a controle total |
 | Ferramentas de ciência de dados | 2 | R, tidy data, dplyr/readr e ggplot2 | Aplicação registrada; conclusões seguem exploratórias |
-| Qualidade da apresentação | 2 | PPTX de 14 slides; gráficos consistentes, diagnóstico com validação retida, calibração separada e declaração de IA | Interpretação/notas pelo autor e ensaio pendentes |
+| Qualidade da apresentação | 2 | PPTX de 9 slides para 12 minutos; gráficos H2D/D2H, calibração separada e declaração de IA | Revisão do autor, ensaio e exposição pendentes |
 | Opinião geral sobre progresso/validação | 4 | Evidências, decisões, incertezas e pendências explícitas | Depende do autor e da avaliação docente |
 
-O Projeto.pdf exige declaração transparente de uso de IA no relatório e na apresentação. A declaração está em `docs/uso-de-ia.md`, no manuscrito e no slide 14 com notas. A revisão humana final é explicitamente pendente.
+O Projeto.pdf exige declaração transparente de uso de IA no relatório e na apresentação. A declaração está em `docs/uso-de-ia.md`, no manuscrito e no slide 9 com notas. A revisão humana final é explicitamente pendente.
 
 ## Reconstruir somente a análise incluída
 
