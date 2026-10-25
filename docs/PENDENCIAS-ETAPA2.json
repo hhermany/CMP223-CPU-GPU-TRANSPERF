@@ -75,22 +75,22 @@
     {
       "id": "report-slides",
       "category": "delivery",
-      "status": "DECK_FINALIZED_AND_VISUALLY_VERIFIED_RMARKDOWN_AND_AUTHOR_REVIEW_PENDING",
-      "acceptance": "14 slides renderizados/inspecionados individualmente; importação Artifact Tool e integridade/layout PASS, 0 achados; 25 testes PASS. Restam render RMarkdown no runtime fixado, validação da preparação extraída e revisão/ensaio pelo autor.",
+      "status": "DECK_FINALIZED_AND_VISUALLY_VERIFIED_RMARKDOWN_AND_GROUP_ORAL_RESPONSIBILITY_PENDING",
+      "acceptance": "14 slides renderizados/inspecionados individualmente; importação Artifact Tool e integridade/layout PASS, zero achados; 25 testes PASS. Preparação atual extraída em diretório limpo, 2.088 hashes e 25 testes no conteúdo extraído. RMarkdown ainda precisa render no runtime fixado; integrantes devem explicar conclusões/limites na exposição.",
       "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "PREPARATION_GENERATED_VALIDATION_PENDING_AUTHOR_REVIEW_PENDING",
-      "acceptance": "A preparação com Poti2 ainda será gerada após commit limpo; validar SHA externo, manifesto, extração limpa e testes. Não submetida; revisão do autor e render RMarkdown continuam pendentes.",
-      "evidence": "../entregas/validacao-CMP223-Etapa2-preparacao-20261025T160821Z.json; docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
+      "status": "PREPARATION_GENERATED_VALIDATION_PASSED_NOT_SUBMITTED",
+      "acceptance": "Arquivo CMP223-Etapa2-preparacao-20261025T172805Z.tar.gz; SHA-256 dc1dcdcfe7d1ee56ee8f296894c465635cb75f0c31c5db42bf4c8b8a90102f3d; origem commit e28a89e45e7a423a3c7711306c0aece637c18e58; extração limpa, 2.088 hashes internos, PPTX 14 slides e 25 testes no conteúdo extraído aprovados. Moodle não submetido. RMarkdown e responsabilidade oral do grupo pendentes.",
+      "evidence": "../entregas/CMP223-Etapa2-preparacao-20261025T172805Z.tar.gz; docs/scientific-validation-20261025/final-package-validation-20261025T172805Z.json"
     },
     {
       "id": "scientific-validation-2026-10-25",
       "category": "scientific",
-      "status": "AI_REVIEW_COMPLETE_HUMAN_CONFIRMATION_AND_RMARK_RENDER_PENDING",
-      "acceptance": "Promessas da proposta, rubricas, material central do curso e novas evidências cruzados. Calibração 9/11 pares auditada, fora da base de 20 jobs. PPTX validado e 25 testes passam. Raj Jain consultado por fontes oficiais públicas, sem leitura integral do livro. Restam render RMarkdown, validar pacote extraído e revisão humana.",
+      "status": "AI_SCIENTIFIC_CRITIQUE_COMPLETE_RMARKDOWN_RENDER_AND_GROUP_ORAL_RESPONSIBILITY_PENDING",
+      "acceptance": "Promessas da proposta, rubricas, material central do curso e evidências cruzados. Crítica científica documentada; calibração 9/11 auditada fora da base de 20 jobs. PPTX e pacote validados. Raj Jain consultado por fontes oficiais, sem leitura integral do livro. Render RMarkdown e responsabilidade de explicar/defender a análise na exposição continuam pendentes.",
       "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md; docs/scientific-validation-20261025/calibration-state-20261025T164600Z.json; docs/scientific-validation-20261025/presentation-validation-20261025.json"
     },
     {
@@ -108,7 +108,7 @@
       "evidence": "analysis/etapa2.Rmd; reproducibility/guix-analysis-manifest.scm; docs/REPRODUCAO-FLUXO-GUIX.md"
     }
   ],
-  "evidence_observed_utc": "2026-10-25T16:46:00Z",
+  "evidence_observed_utc": "2026-10-25T17:29:20Z",
   "scientific_review_commit": "58335464daf36e9b0c2b568dd5646211440b7b74",
   "reproduction_job": 832988,
   "calibration_protocol": "workflow/calibracao-prospectiva-2026-10-24-v2.json",
@@ -118,5 +118,7 @@
   "calibration_index": "runs/calibration-calibracao-20261024-v2.json",
   "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json",
   "calibration_observed_utc": "2026-10-25T16:46:00Z",
-  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T164600Z.json"
+  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T164600Z.json",
+  "final_bundle_path": "../entregas/CMP223-Etapa2-preparacao-20261025T172805Z.tar.gz",
+  "final_bundle_sha256": "dc1dcdcfe7d1ee56ee8f296894c465635cb75f0c31c5db42bf4c8b8a90102f3d"
 }

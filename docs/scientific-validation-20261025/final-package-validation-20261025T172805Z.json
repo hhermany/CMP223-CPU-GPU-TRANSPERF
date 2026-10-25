@@ -1,0 +1,36 @@
+{
+  "validated_utc": "2026-10-25T17:29:20Z",
+  "archive": "../entregas/CMP223-Etapa2-preparacao-20261025T172805Z.tar.gz",
+  "archive_sha256": "dc1dcdcfe7d1ee56ee8f296894c465635cb75f0c31c5db42bf4c8b8a90102f3d",
+  "sidecar_sha256_verified": true,
+  "source_branch": "etapa2-metodologia-2026-10-11",
+  "source_commit": "e28a89e45e7a423a3c7711306c0aece637c18e58",
+  "extraction": {
+    "clean_destination": "/private/tmp/cmp223-etapa2-extract-final-e28a89e/CMP223-Etapa2-preparacao-20261025T172805Z",
+    "archive_members": 2183,
+    "listed_hashes_verified": 2088,
+    "extracted_files_including_checksum_manifest": 2089,
+    "status": "PASS"
+  },
+  "presentation": {
+    "slides": 14,
+    "pptx_sha256": "38ae17bdefabe0f3205c7af32355d913f8a130a8361a54dd0efdac165861d20c",
+    "zip_integrity": "PASS"
+  },
+  "poti2": {
+    "collection_job": "833023",
+    "analysis_job": "833024",
+    "rows": 4800,
+    "archive_sha256": "81602d3f2c1464de3e8f77beec357eab9174b48fa94ca7cd3c0707818c03cd35",
+    "internal_checksums_verified": 56
+  },
+  "tests": {
+    "command": "python3 -m unittest discover -s scripts -p 'test_*.py' -v",
+    "passed": 25,
+    "failed": 0,
+    "run_inside_extracted_archive": true
+  },
+  "moodle_submitted": false,
+  "rmarkdown_rendered": false,
+  "status": "PREPARATION_GENERATED_VALIDATION_PASSED_NOT_SUBMITTED"
+}
