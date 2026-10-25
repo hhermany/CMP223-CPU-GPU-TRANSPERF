@@ -33,3 +33,11 @@ Correção `92416c31fd486ddd93d6ae5939562c6365639f32` publicada e hash remoto co
 ### Fotografia posterior da fila — 24/10/2026, 19:29 UTC
 
 `docs/scientific-validation-20261024/calibration-state-20261024T192940Z.json` registra `sacct` confirmando como concluídos, com retorno 0:0, os pares Cidia 833002/833003, Sirius 833004/833005 e Lunaris 833013/833014. Esses seis jobs ainda aguardam revisão científica e não integram a base revisada de 20 jobs. O controlador 833011 estava em execução; Beagle 833006, Blaise 833016 e Poti2 833023 aguardavam recursos, e análises/revisão aguardavam dependências. A fila é temporal e precisa ser consultada novamente antes da entrega.
+
+### Fotografia atualizada da calibração — 25/10/2026, 00:38 UTC
+
+`docs/scientific-validation-20261025/calibration-state-20261025T003845Z.json` registra consulta somente leitura ao Slurm, ao índice v2 e à proveniência dos jobs. Sete pares do primeiro bloco estão marcados como tecnicamente completos: Cidia 833002/833003, Sirius 833004/833005, Beagle 833006/833007, Lunaris 833013/833014, Blaise 833016/833017, Saude 833018/833019 e Hype5 833048/833049. Todos aguardam revisão científica e continuam fora dos 20 jobs da base revisada.
+
+Beagle e Blaise têm 4.800 linhas, 160 condições e N=30 cada; os validadores automatizados passaram e os checksums dos dois pacotes conferem. Isso não aprova a calibração nem altera a análise de precisão, pois ainda é J=1 por nó. Poti2 833023/833024, Draco3 833051/833052 e Grace2 833061/833062 permanecem submetidos/pendentes; o controlador 833011 continua em execução. Tupi4 está no plano de 11 nós, mas ainda não aparece no índice operacional.
+
+A proveniência dos sete pares registra árvores de trabalho não limpas. Os arquivos `git-at-submission.json`, `source.diff` e `source-hashes.json` devem ser usados para revisão exata. Blaise e Saude usam HEAD `e545484`; os outros pares registram `6572782`, `92416c3` ou `2f3ca52`. O checkout do PCAD está em `2f3ca52`, um commit próprio após `e545484`; o branch local atual tem seis commits próprios desde esse ponto comum. O diff de `2f3ca52` foi inspecionado e não foi integrado automaticamente: ele reduz os gráficos a duas plataformas e remove o roteiro e a fotografia operacional que permanecem no branch local.

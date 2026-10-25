@@ -1,0 +1,141 @@
+{
+  "observed_utc": "2026-10-25T00:38:45Z",
+  "host": "gppd-hpc.inf.ufrgs.br",
+  "repository_path": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF",
+  "access_mode": "read-only",
+  "formal_approved": false,
+  "repository_state": {
+    "branch": "etapa2-metodologia-2026-10-11",
+    "pcad_head": "2f3ca52cb9484043fc06d0700a108fc8d759d3e4",
+    "pcad_parent": "e5454849d49a424953a6e0ee870c046eb57b4d56",
+    "pcad_origin_tracking_head": "e5454849d49a424953a6e0ee870c046eb57b4d56",
+    "local_head": "a71942c584dd837ad416239919b425590370ae35",
+    "local_origin_tracking_head": "48d71f6d79f294aafb8d10052db579da63806182",
+    "common_base": "e5454849d49a424953a6e0ee870c046eb57b4d56",
+    "local_only_commits": [
+      "915fdc3",
+      "48d71f6",
+      "4688fc3",
+      "c36d25d",
+      "1666eaa",
+      "a71942c"
+    ],
+    "pcad_only_commits": ["2f3ca52"],
+    "merge_performed": false,
+    "note": "The PCAD change removes the earlier calibration snapshot and presentation roteiro and reduces the graphics data to Poti2/Lunaris. The local branch retains the later scientific review, six-platform graphics data, rubric mapping and presentation roteiro. The PCAD commit was inspected and left separate."
+  },
+  "protocol": {
+    "path": "workflow/calibracao-prospectiva-2026-10-24-v2.json",
+    "purpose": "prospective-fixed-budget-calibration-not-formal",
+    "planned_nodes": 11,
+    "jobs_per_node": 10,
+    "repetitions_per_condition": 30,
+    "formal_approved": false,
+    "protocol_sha256": "4d3b6bcb48d7e49e0cc7af71701d806345726c93e68424176fe2cd1b2690ebde"
+  },
+  "queries": [
+    {
+      "command": "squeue -u hhermany --noheader --format=%i|%P|%T|%M|%R",
+      "returncode": 0,
+      "jobs": [
+        {"job_id": "833061", "partition": "grace", "state": "PENDING", "reason": "Resources"},
+        {"job_id": "833023", "partition": "poti", "state": "PENDING", "reason": "Resources"},
+        {"job_id": "833015", "partition": "shared", "state": "PENDING", "reason": "Dependency"},
+        {"job_id": "833024", "partition": "shared", "state": "PENDING", "reason": "Dependency"},
+        {"job_id": "833052", "partition": "shared", "state": "PENDING", "reason": "Dependency"},
+        {"job_id": "833062", "partition": "shared", "state": "PENDING", "reason": "Dependency"},
+        {"job_id": "833011", "partition": "shared", "state": "RUNNING", "elapsed": "8:02:18", "node": "draco4"}
+      ]
+    },
+    {
+      "command": "sacct -X -j 833002,833003,833004,833005,833006,833007,833011,833013,833014,833015,833016,833017,833018,833019,833023,833024,833048,833049,833051,833052,833061,833062 --parsable2 --format=JobID,JobName,State,ExitCode,End,NodeList,Elapsed,Reason",
+      "returncode": 0,
+      "jobs": [
+        {"job_id": "833002", "node": "cidia", "state": "COMPLETED", "exit_code": "0:0"},
+        {"job_id": "833003", "node": "draco2", "state": "COMPLETED", "exit_code": "0:0"},
+        {"job_id": "833004", "node": "sirius", "state": "COMPLETED", "exit_code": "0:0"},
+        {"job_id": "833005", "node": "draco2", "state": "COMPLETED", "exit_code": "0:0"},
+        {"job_id": "833006", "node": "beagle", "state": "COMPLETED", "exit_code": "0:0"},
+        {"job_id": "833007", "node": "draco2", "state": "COMPLETED", "exit_code": "0:0"},
+        {"job_id": "833011", "node": "draco4", "state": "RUNNING", "elapsed": "8:02:14"},
+        {"job_id": "833013", "node": "lunaris", "state": "COMPLETED", "exit_code": "0:0"},
+        {"job_id": "833014", "node": "draco2", "state": "COMPLETED", "exit_code": "0:0"},
+        {"job_id": "833015", "state": "PENDING", "reason": "Dependency"},
+        {"job_id": "833016", "node": "blaise", "state": "COMPLETED", "exit_code": "0:0"},
+        {"job_id": "833017", "node": "draco2", "state": "COMPLETED", "exit_code": "0:0"},
+        {"job_id": "833018", "node": "saude", "state": "COMPLETED", "exit_code": "0:0"},
+        {"job_id": "833019", "node": "draco2", "state": "COMPLETED", "exit_code": "0:0"},
+        {"job_id": "833023", "state": "PENDING"},
+        {"job_id": "833024", "state": "PENDING", "reason": "Dependency"},
+        {"job_id": "833048", "node": "hype5", "state": "COMPLETED", "exit_code": "0:0"},
+        {"job_id": "833049", "node": "draco2", "state": "COMPLETED", "exit_code": "0:0"},
+        {"job_id": "833051", "state": "PENDING"},
+        {"job_id": "833052", "state": "PENDING", "reason": "Dependency"},
+        {"job_id": "833061", "state": "PENDING", "reason": "Resources"},
+        {"job_id": "833062", "state": "PENDING", "reason": "Dependency"}
+      ]
+    }
+  ],
+  "calibration_index": {
+    "path": "runs/calibration-calibracao-20261024-v2.json",
+    "complete_pairs": [
+      {"node": "cidia", "collection_job": "833002", "analysis_job": "833003", "status": "ANALYSIS_COMPLETE_REVIEW_PENDING"},
+      {"node": "sirius", "collection_job": "833004", "analysis_job": "833005", "status": "ANALYSIS_COMPLETE_REVIEW_PENDING"},
+      {"node": "beagle", "collection_job": "833006", "analysis_job": "833007", "status": "ANALYSIS_COMPLETE_REVIEW_PENDING"},
+      {"node": "lunaris", "collection_job": "833013", "analysis_job": "833014", "status": "ANALYSIS_COMPLETE_REVIEW_PENDING"},
+      {"node": "blaise", "collection_job": "833016", "analysis_job": "833017", "status": "ANALYSIS_COMPLETE_REVIEW_PENDING"},
+      {"node": "saude", "collection_job": "833018", "analysis_job": "833019", "status": "ANALYSIS_COMPLETE_REVIEW_PENDING"},
+      {"node": "hype5", "collection_job": "833048", "analysis_job": "833049", "status": "ANALYSIS_COMPLETE_REVIEW_PENDING"}
+    ],
+    "submitted_pairs": [
+      {"node": "poti2", "collection_job": "833023", "analysis_job": "833024"},
+      {"node": "draco3", "collection_job": "833051", "analysis_job": "833052"},
+      {"node": "grace2", "collection_job": "833061", "analysis_job": "833062"}
+    ],
+    "planned_node_not_yet_in_index": ["tupi4"]
+  },
+  "newly_reconciled_artifacts": [
+    {
+      "node": "beagle",
+      "run": "runs/20261024T162532Z-78fd2256",
+      "campaign": "pcad-beagle-job833006_20261024T230911Z",
+      "collection_job": "833006",
+      "analysis_job": "833007",
+      "completed_utc": "2026-10-24T23:29:56.973899+00:00",
+      "status": "ANALYSIS_COMPLETE_REVIEW_PENDING",
+      "rows": 4800,
+      "conditions": 160,
+      "repetitions": 30,
+      "technical_validation": "PASS",
+      "package_checksums": "PASS",
+      "source_head_at_submission": "65727829b6dda03797de61531a20ffe79d31bccf",
+      "source_worktree_clean_at_submission": false
+    },
+    {
+      "node": "blaise",
+      "run": "runs/20261024T163840Z-8342d7d5",
+      "campaign": "pcad-blaise-job833016_20261024T193405Z",
+      "collection_job": "833016",
+      "analysis_job": "833017",
+      "completed_utc": "2026-10-24T19:44:17.744479+00:00",
+      "status": "ANALYSIS_COMPLETE_REVIEW_PENDING",
+      "rows": 4800,
+      "conditions": 160,
+      "repetitions": 30,
+      "technical_validation": "PASS",
+      "package_checksums": "PASS",
+      "source_head_at_submission": "e5454849d49a424953a6e0ee870c046eb57b4d56",
+      "source_worktree_clean_at_submission": false
+    }
+  ],
+  "source_heads_by_completed_node": [
+    {"node": "cidia", "head": "65727829b6dda03797de61531a20ffe79d31bccf", "worktree_clean": false},
+    {"node": "sirius", "head": "65727829b6dda03797de61531a20ffe79d31bccf", "worktree_clean": false},
+    {"node": "beagle", "head": "65727829b6dda03797de61531a20ffe79d31bccf", "worktree_clean": false},
+    {"node": "lunaris", "head": "92416c31fd486ddd93d6ae5939562c6365639f32", "worktree_clean": false},
+    {"node": "blaise", "head": "e5454849d49a424953a6e0ee870c046eb57b4d56", "worktree_clean": false},
+    {"node": "saude", "head": "e5454849d49a424953a6e0ee870c046eb57b4d56", "worktree_clean": false},
+    {"node": "hype5", "head": "2f3ca52cb9484043fc06d0700a108fc8d759d3e4", "worktree_clean": false}
+  ],
+  "interpretation": "Seven indexed block-1 pairs have completed technical execution and their automated analyses remain pending scientific review. Beagle and Blaise each pass 4,800-row, 160-condition, N=30 validation and package checksum checks, but neither is incorporated into the reviewed 20-job base. The current index does not yet include planned Tupi4."
+}
