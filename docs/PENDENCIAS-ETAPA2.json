@@ -82,15 +82,15 @@
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "PREPARATION_REBUILD_PENDING_AFTER_QUEUE_UPDATE",
-      "acceptance": "A preparação CMP223-Etapa2-preparacao-20261025T155357Z.tar.gz foi validada (2.015 hashes e 25 testes após extração), mas antecede a nova fotografia Slurm de 16:02 UTC; reconstruir o pacote com o estado operacional atual e validar novamente. Sem submissão; revisão do autor e render RMarkdown continuam pendentes.",
-      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T160215Z.json; ../entregas/validacao-CMP223-Etapa2-preparacao-20261025T155357Z.json"
+      "status": "PREPARATION_EXTRACTED_VALIDATION_COMPLETE_AUTHOR_REVIEW_PENDING",
+      "acceptance": "CMP223-Etapa2-preparacao-20261025T160821Z.tar.gz, do commit 333c9ced20afbee98cfed04102bc7d2ab042bd62; SHA-256 externo conferido, 2.016 entradas verificadas após extração e 25 testes aprovados na cópia extraída. Inclui o snapshot Slurm das 16:02:15 UTC. Não submetido; revisão do autor e render RMarkdown continuam pendentes.",
+      "evidence": "../entregas/validacao-CMP223-Etapa2-preparacao-20261025T160821Z.json; docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
       "id": "scientific-validation-2026-10-25",
       "category": "scientific",
-      "status": "AI_REVIEW_COMPLETE_PACKAGE_REFRESH_HUMAN_CONFIRMATION_AND_RMARK_RENDER_PENDING",
-      "acceptance": "Promessas da proposta, rubricas das Etapas 2/3 e material central do curso cruzados com evidências. A atualização do snapshot de PCAD posterior à última preparação requer reconstruir o pacote. Raj Jain consultado pelo sumário oficial e materiais de métricas/DOE; livro integral e exercícios/notebooks do curso não foram revisados integralmente. Restam render RMarkdown no runtime e revisão humana.",
+      "status": "AI_REVIEW_COMPLETE_HUMAN_CONFIRMATION_AND_RMARK_RENDER_PENDING",
+      "acceptance": "Promessas da proposta, rubricas das Etapas 2/3 e material central do curso cruzados com evidências; snapshot Slurm atualizado, pacote reconstruído e validado após extração. Raj Jain consultado pelo sumário oficial e materiais de métricas/DOE; livro integral e exercícios/notebooks do curso não foram revisados integralmente. Restam render RMarkdown no runtime e revisão humana.",
       "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
