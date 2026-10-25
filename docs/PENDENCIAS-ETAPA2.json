@@ -83,7 +83,7 @@
       "id": "final-bundle",
       "category": "delivery",
       "status": "PREPARATION_GENERATED_VALIDATION_PASSED",
-      "acceptance": "CMP223-Etapa2-preparacao-20261025T090347Z.tar.gz; 2.008 hashes conferidos após extração limpa; SHA-256 7a36778b5e0a6c9a40dd0c32814b6eba7525d8590f7eb4109f589178ce2c1f57; 14 slides, sete pacotes de calibração e snapshot PCAD 09:01:28Z; não enviado ao Moodle",
+      "acceptance": "CMP223-Etapa2-preparacao-20261025T091617Z.tar.gz; 2.009 hashes conferidos após extração limpa; SHA-256 28743cf9499d9df63305ecca2ce92a48e06eaa83836301de008e1797b02bee5a; 14 slides, sete pacotes de calibração, triagem temporal descritiva e snapshot PCAD 09:01:28Z; não enviado ao Moodle",
       "evidence": "scripts/preparar_pacote_parcial.py"
     },
     {
