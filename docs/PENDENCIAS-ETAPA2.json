@@ -82,8 +82,8 @@
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "READY_TO_GENERATE_FROM_CLEAN_COMMIT",
-      "acceptance": "Incluir auditoria e arquivos brutos da calibração, deck de 14 slides e fila atual; gerar de commit limpo, conferir hashes após extração e não enviar ao Moodle",
+      "status": "PREPARATION_GENERATED_VALIDATION_PASSED",
+      "acceptance": "CMP223-Etapa2-preparacao-20261025T040505Z.tar.gz; 2.006 hashes conferidos após extração limpa; SHA-256 d98d171aa0ca381b516423fa498c8b70ebe9a13189bf9b2d4f7c5469d74e2a7f; não enviado ao Moodle",
       "evidence": "scripts/preparar_pacote_parcial.py"
     },
     {
