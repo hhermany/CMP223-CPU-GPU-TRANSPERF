@@ -1,4 +1,4 @@
-> Candidata atual: `PROJETO.json`, deck de29 slides(17 principais), comparação e fundamentação N/J, instrumento v3 validado e lote inicial por host. `docs/evolucao-20261026/` registra evidências/validação. As tabelas abaixo preservam o histórico de aderência, sem atribuir nota ou aprovação humana.
+> Candidata atual: `PROJETO.json`, deck de 10 slides totais, sem apêndices, para 10min, comparação e fundamentação N/J, instrumento v3 validado e lote inicial por host. `docs/apresentacao-10min-20261026/` registra a revisão atual; recibos anteriores são históricos. As tabelas abaixo preservam o histórico de aderência, sem atribuir nota ou aprovação humana.
 
 # Critérios da entrega parcial e evidências
 
@@ -35,13 +35,13 @@ Total: 20. Os pesos e os critérios vêm do PDF; os critérios operacionais de t
 
 | Critério | Integração atual |
 |---|---|
-| DESC / DIFF / OPIN | `COMPARATIVO-ETAPAS-1-2-3.md`, manuscrito §9 e slides 1–3/8–9/13 cruzam proposta, execução, dificuldades, correções e alcance. |
-| RESULTS | 33 figuras, 880 pares de memória, distribuição e extremos preservados; precisão em seis plataformas J3 e modelos quantitativos com avaliação por jobs. Slides 4–7 e apêndice 11. |
-| DOE | Onze configurações e fatorial 160 preservados; N/J e projeções condicionais explícitos. Código/planos e apêndice 12; amostra formal não aprovada. |
+| DESC / DIFF / OPIN | `COMPARATIVO-ETAPAS-1-2-3.md`, manuscrito §9 e slides 1–3/6/8–10 cruzam proposta, execução, dificuldades, correções e alcance. |
+| RESULTS | 33 figuras, 880 pares de memória, distribuição e extremos preservados; precisão em seis plataformas J3 e modelos quantitativos com avaliação por jobs. Slides 4–7; figuras suplementares nos cadernos. |
+| DOE | Onze configurações e fatorial 160 preservados; N/J e projeções condicionais explícitos. Código/planos e slides 1/8–9; amostra formal não aprovada. |
 | REPRO | Brutos das 38 campanhas versionados, 3.200 médias reconstruídas, reexecução Python de figuras/tabelas, comparação do deck e extração nova do pacote. Alcance R/físico declarado. |
 | LITERAL / DSBOX | RMarkdown histórico, caderno visual com código/interpretação, duas análises Python por API, CSVs/proveniência e balanço interpretado no manuscrito/comparativo. |
 | BOAS | Janela/warm-up reais; coortes avaliadas; controles PCAD documentados; casos negativos em CUDA/HIP confirmam o limite do H2D e testam um protótipo forte, sem misturar tempos diagnósticos. |
-| PRES | Deck atual de29 slides,17 principais, com contagens, exemplo de J, piloto fundamentado, tempo Slurm e média/IC; nativos editáveis, notas e revisão visual. `GUIA-DEFESA-ETAPA2.md` apoia o ensaio ainda pendente. |
+| PRES | Deck atual de 10 slides totais e PDF de10 páginas, sem apêndices; modelo original do VSCode. Comparativo, resultados, contagens, piloto fundamentado e tempo Slurm; detalhes nas notas, nativos editáveis e revisão visual. `GUIA-DEFESA-ETAPA2.md` apoia o ensaio ainda pendente. |
 
 Recibos atuais: `entrega-revisada-20261026/`. Essa integração é uma verificação técnica de aderência, não nota atribuída, revisão humana concluída ou conclusão da campanha formal.
 

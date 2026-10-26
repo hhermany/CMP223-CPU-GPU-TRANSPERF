@@ -2,6 +2,7 @@
 """Verifica e reexecuta o recorte analítico entregue, sem GPU, Slurm ou Git."""
 import argparse
 import csv
+from collections import Counter
 import hashlib
 import json
 import math
@@ -99,17 +100,21 @@ def main():
         for f in reference.glob('*.csv'):
             comparisons[f.name]=compare_csv(f,new/f.name)
     # Compare native PowerPoint chart caches with source values, independently of the authoring SDK.
-    data=json.loads((out/'balanco/deck-data.json').read_text());expected_series=[]
+    data=json.loads((out/'balanco/deck-data.json').read_text());series_by_key={}
+    project=json.loads((root/'PROJETO.json').read_text()) if (root/'PROJETO.json').exists() else None
+    raw_series=[]
     for direction,memory in [('H2D','pageable'),('H2D','pinned'),('D2H','pageable'),('D2H','pinned')]:
         values=sorted([r for r in data['raw_draco_256MiB_K1'] if r['direction']==direction and r['host_memory']==memory],key=lambda r:int(r['repetition']))
-        expected_series.append([float(r['elapsed_ms']) for r in values])
-    expected_series.append([float(r['probability']) for r in data['draco_sturges']])
-    expected_series.append([int(r['conditional_halfwidth_le_5pct']) for r in sorted(data['precision'],key=lambda r:r['node']) if int(r['jobs'])==3])
+        raw_series.append([float(r['elapsed_ms']) for r in values])
+    series_by_key['draco_sequence']=raw_series
+    series_by_key['draco_sturges']=[[float(r['probability']) for r in data['draco_sturges']]]
+    series_by_key['precision']=[[int(r['conditional_halfwidth_le_5pct']) for r in sorted(data['precision'],key=lambda r:r['node']) if int(r['jobs'])==3]]
     ci_reference=root/'manuscript/fundamentacao-20261026/media-ic-1KiB.csv'
     ci_rows=sorted(rows(ci_reference),key=lambda r:r['node']) if ci_reference.exists() else []
-    expected_series.extend([[float(r['mean_us'])-float(r['halfwidth_us']),float(r['mean_us']),float(r['mean_us'])+float(r['halfwidth_us'])] for r in ci_rows])
+    series_by_key['mean_ci']=[[float(r['mean_us'])-float(r['halfwidth_us']),float(r['mean_us']),float(r['mean_us'])+float(r['halfwidth_us'])] for r in ci_rows]
+    keys=project['presentation'].get('chart_data_keys',list(series_by_key)) if project else list(series_by_key)
+    expected_series=[series for key in keys for series in series_by_key[key]]
     ns={'c':'http://schemas.openxmlformats.org/drawingml/2006/chart'};native=[]
-    project=json.loads((root/'PROJETO.json').read_text()) if (root/'PROJETO.json').exists() else None
     ppt=root/(project['presentation']['path'] if project else 'presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx')
     with ZipFile(ppt) as z:
         slide_files=[n for n in z.namelist() if n.startswith('ppt/slides/slide') and n.endswith('.xml')]
@@ -178,7 +183,7 @@ def main():
         compared={f.name:compare_csv(f,dest/f.name) for f in (root/'manuscript/fundamentacao-20261026').glob('*.csv')}
         basis=json.loads((dest/'fundamentacao.json').read_text())
         method_validation=dict(jobs=basis['raw_jobs'],rows=basis['raw_observations'],numeric_tables_compared=compared,
-                               CI_error_bars_compared=len(ci_rows),workload=basis['workload'],formal_authorized=False)
+                               CI_table_rows_compared=len(ci_rows),workload=basis['workload'],formal_authorized=False)
     runtime_validation=None
     runtime_archive=root/'reproducibility/evidence-archives/v3-progress-20261026.tar.gz'
     if runtime_archive.exists():
@@ -199,10 +204,43 @@ def main():
         if got!=reference:raise ValueError('Full-job time budgets did not reproduce')
         runtime_validation=dict(completed_jobs=got['completed_jobs'],completed_rows=got['completed_rows'],
                                 requested_seconds={v['node']:v['requested_seconds'] for v in got['nodes']})
+    presentation_progress=None
+    if project and project['presentation'].get('duration_minutes')==10:
+        snapshot=json.loads((root/project['presentation']['frozen_campaign_snapshot']).read_text())
+        archive=root/snapshot['source_archive']
+        if sha(archive)!=snapshot['source_archive_sha256']:
+            raise ValueError('Presentation progress archive differs')
+        dest=out/'v3-presentation';dest.mkdir()
+        with tarfile.open(archive) as t:
+            for m in t.getmembers():
+                rel=Path(m.name)
+                if rel.is_absolute() or '..' in rel.parts or not m.isfile():
+                    raise ValueError('Unsafe presentation evidence member')
+                f=dest/rel;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(t.extractfile(m).read())
+        counts=Counter();observations=0;identities=set()
+        for f in dest.glob('results/*/job-*/result.json'):
+            d=json.loads(f.read_text());csv_path=dest/d['csv'];data_rows=rows(csv_path)
+            if d['status']!='CALIBRATION_COMPLETE_REVIEW_PENDING' or d['N']!=30 or d['protocol']!='completion-sync-v3-integrity':
+                raise ValueError('Ineligible job in presentation snapshot')
+            if sha(csv_path)!=d['csv_sha256'] or len(data_rows)!=4800:
+                raise ValueError('Presentation raw CSV differs')
+            if d['job_id'] in identities:raise ValueError('Duplicate presentation job')
+            identities.add(d['job_id'])
+            groups=Counter((r['bytes'],r['host_memory'],r['direction'],r['k']) for r in data_rows)
+            if len(groups)!=160 or set(groups.values())!={30}:
+                raise ValueError('Presentation job grid incomplete')
+            if any(r['operation_status']!='OK' or r['integrity_status']!='PASS' for r in data_rows):
+                raise ValueError('Presentation job integrity failed')
+            counts[d['node']]+=1;observations+=len(data_rows)
+        if dict(counts)!={p['node']:p['completed'] for p in snapshot['platforms']} or observations!=snapshot['completed_rows']:
+            raise ValueError('Presentation progress count does not reconstruct')
+        presentation_progress=dict(completed_jobs=sum(counts.values()),observations=observations,
+                                   by_node=dict(counts),csv_hashes_and_grid_verified=True,
+                                   timestamp=snapshot['observed_utc'],new_submissions=False)
     result=dict(status='PASS_ANALYTICAL_SUBSET',package_files_verified=checked,frozen_campaigns=38,
         frozen_rows=153600,primary_means_reconstructed=len(differences),max_primary_mean_difference_ms=max(differences),
         supplementary_rows=52800,regenerated_figures=33,numeric_tables_compared=comparisons,
-        native_chart_series_verified=len(expected_series),scope_guard=json.loads(guard.stdout),commands=commands,v3_evidence=v3_validation,method_review=method_validation,runtime_budget=runtime_validation,
+        native_chart_series_verified=len(expected_series),scope_guard=json.loads(guard.stdout),commands=commands,v3_evidence=v3_validation,method_review=method_validation,runtime_budget=runtime_validation,presentation_progress=presentation_progress,
         new_physical_collection=False,formal_authorized=False,human_review='PENDING',
         limitations=['Historical R analyses and conditional planning are preserved with source/runtime evidence; this entry point does not rerun every historical R script.',
             'Figure pixels can vary across fonts/library/platform versions; numerical tables checked with tolerances.',

@@ -1,0 +1,37 @@
+{
+  "observed_utc": "2026-10-26T22:05:23.491142+00:00",
+  "observed_local": "26/10/2026 · 19:05 BRT",
+  "source_archive": "reproducibility/evidence-archives/v3-presentation-20261026T2206Z.tar.gz",
+  "source_archive_sha256": "60643bf9558f33d69223cafea8a8b1acb163002a1fbaf1038cf56fe11a94dab4",
+  "platforms": [
+    {
+      "node": "cidia",
+      "completed": 8,
+      "revised_pilot": 20
+    },
+    {
+      "node": "saude",
+      "completed": 2,
+      "revised_pilot": 20
+    },
+    {
+      "node": "sirius",
+      "completed": 3,
+      "revised_pilot": 20
+    },
+    {
+      "node": "draco3",
+      "completed": 2,
+      "revised_pilot": 20
+    }
+  ],
+  "completed_jobs": 15,
+  "completed_rows": 72000,
+  "already_submitted_incomplete": 0,
+  "queue": "",
+  "pilot_total_all_platforms": 220,
+  "pilot_remaining": 205,
+  "new_jobs_required_for_stage2_partial": 0,
+  "final_campaign_J": null,
+  "submission_hold": true
+}

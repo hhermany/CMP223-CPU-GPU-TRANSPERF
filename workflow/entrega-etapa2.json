@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-10-26T21:33:42.031179+00:00",
+  "updated_utc": "2026-10-26T22:18:13.750213+00:00",
   "authority": "Pedido direto de Henrique em 26/10/2026: assumir continuidade, analisar Git, registrar e fazer commits necessários",
   "normative_source": {
     "path": "manuscript/references/Projeto-requisitos.pdf",
@@ -15,7 +15,7 @@
   },
   "branch": "codex/etapa2-auditoria-2026-10-26",
   "takeover_status": "CONSOLIDATED_AND_PARTIAL_CONTENT_INTEGRATED",
-  "delivery_status": "VALIDATED_PARTIAL_READY_FOR_AUTHOR_REVIEW",
+  "delivery_status": "TEN_SLIDE_PPTX_PDF_VALIDATED_PACKAGE_RECEIPT_PENDING",
   "formal_campaign_status": "NOT_APPROVED",
   "formal_approval_is_a_prerequisite_for_partial_delivery": false,
   "human_final_review": "PENDING",
@@ -89,7 +89,7 @@
     "v3_start": "docs/evolucao-20261026/evidencia-v3.json",
     "sampling_basis": "docs/FUNDAMENTACAO-AMOSTRAGEM.md",
     "runtime_budget": "workflow/janelas-v3-20261026.json",
-    "v3_progress": "workflow/estado-campanhas-v3.json"
+    "v3_progress": "presentation/etapa2/estado-campanhas-v3-10min.json"
   },
   "next_task": {
     "id": "implement-fixed-P20-pilot-and-final-NJ-cost-decision",
@@ -103,8 +103,9 @@
       "inputs": [
         "docs/COMPARATIVO-ETAPAS-1-2-3.md",
         "docs/GUIA-DEFESA-ETAPA2.md",
-        "presentation/etapa2/CMP223-Etapa2-Entrega-final.pptx",
-        "docs/revisao-metodo-20261026/pacote.json"
+        "presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pptx",
+        "presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pdf",
+        "docs/apresentacao-10min-20261026/apresentacao.json"
       ],
       "done_when": "Author reviews interpretation, AI declaration and identified package, rehearses presentation and decides submission."
     },
@@ -129,9 +130,9 @@
     "scope_guard_does_not_authorize_formal": true,
     "artifact_validation": "docs/retomada-20261026/takeover-validation.json",
     "course_figures": "docs/aulas-20261026/validacao-figuras.json",
-    "source_replay": "docs/revisao-metodo-20261026/reexecucao.json",
-    "presentation": "docs/revisao-metodo-20261026/apresentacao.json",
-    "archived_bytes_replay": "docs/revisao-metodo-20261026/pacote.json"
+    "source_replay": "docs/apresentacao-10min-20261026/reexecucao.json",
+    "presentation": "docs/apresentacao-10min-20261026/apresentacao.json",
+    "previous_archived_bytes_replay": "docs/revisao-metodo-20261026/pacote.json"
   },
   "course_alignment": {
     "status": "PROVIDED_PDFS_AND_AULA19_READ_TECHNIQUES_APPLIED",
@@ -174,11 +175,11 @@
     {
       "id": "presentation",
       "status": "RENDERED_AND_CHECKED_AUTHOR_REVIEW_AND_REHEARSAL_PENDING",
-      "evidence": "docs/entrega-revisada-20261026/apresentacao.json"
+      "evidence": "docs/apresentacao-10min-20261026/apresentacao.json"
     },
     {
       "id": "reproducible-bundle",
-      "status": "VALIDATED_CANDIDATE_READY_FOR_AUTHOR_REVIEW",
+      "status": "PREVIOUS_BUNDLE_VALIDATED_TEN_SLIDE_REFRESH_PENDING",
       "evidence": "docs/entrega-revisada-20261026/pacote.json"
     }
   ],
@@ -192,27 +193,41 @@
     "archived_files": 2363
   },
   "active_project_contract": "PROJETO.json",
-  "active_presentation": "presentation/etapa2/CMP223-Etapa2-Entrega-final.pptx",
+  "active_presentation": "presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pptx",
   "sampling_basis": "docs/FUNDAMENTACAO-AMOSTRAGEM.md",
   "prospective_campaign": {
     "protocol": "completion-sync-v3-integrity",
-    "status": "VALIDATED_INSTRUMENT_FINITE_CALIBRATION_RUNNING",
-    "plan": "workflow/calibracao-v3-por-host-20261026.json",
-    "snapshot": "workflow/estado-campanhas-v3.json",
+    "status": "FIFTEEN_PILOT_JOBS_COMPLETE_REVISED_P20_IMPLEMENTATION_PENDING",
+    "plan": "workflow/plano-amostragem-v3-revisado-20261026.json",
+    "snapshot": "presentation/etapa2/estado-campanhas-v3-10min.json",
     "formal_authorized": false,
-    "pilot_J": 8,
-    "N": 30
+    "pilot_J": 20,
+    "N": 30,
+    "original_submitted_plan": "workflow/calibracao-v3-por-host-20261026.json",
+    "pilot_total": 220,
+    "pilot_completed": 15,
+    "pilot_remaining": 205,
+    "submitted_incomplete": 0,
+    "final_sample_size": null
   },
   "scientific_sampling_plan": "workflow/plano-amostragem-v3-revisado-20261026.json",
   "submission_hold": "workflow/revisao-metodo-v3.json",
-  "package": {
+  "package_does_not_include_this_later_receipt_commit": true,
+  "active_presentation_pdf": "presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pdf",
+  "presentation_constraints": {
+    "total_slides": 10,
+    "appendices": 0,
+    "minutes": 10,
+    "script_seconds": 560,
+    "reference_receipt": "docs/apresentacao-10min-20261026/modelo.json"
+  },
+  "new_gpu_jobs_required_for_partial_delivery": 0,
+  "previous_validated_package": {
     "archive": "/Users/hhermany/Documents/ChatGPT/CMP223/entregas/CMP223-Etapa2-revisada-20261026T212944Z.tgz",
     "sha256": "e056b1d544d87f68c6051c5755f6382fa424f671d9ceab0a59a44d2522cf769d",
     "bytes": 83977491,
     "source_commit": "d3ce02da6c635f529e504e702eb10df84ccf2b1f",
     "archived_files": 2422,
     "validation_receipt": "docs/revisao-metodo-20261026/pacote.json"
-  },
-  "verified_source_commit": "d3ce02da6c635f529e504e702eb10df84ccf2b1f",
-  "package_does_not_include_this_later_receipt_commit": true
+  }
 }

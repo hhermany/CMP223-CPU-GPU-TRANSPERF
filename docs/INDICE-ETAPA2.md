@@ -5,7 +5,7 @@ A entrada normativa da cópia atual é `../PROJETO.json`. Documentos datados/dec
 ## Entender e apresentar
 
 - [Comparativo integral Etapas1/2/3](COMPARATIVO-ETAPAS-1-2-3.md).
-- [Apresentação atual](../presentation/etapa2/CMP223-Etapa2-Entrega-final.pptx):17 principais +12 apêndices.
+- [PowerPoint atual](../presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pptx) e [PDF](../presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pdf):10 slides totais, sem apêndices; roteiro de 9min20s para apresentação de10min.
 - [Guia de defesa](GUIA-DEFESA-ETAPA2.md) e [fundamentação de N/J](FUNDAMENTACAO-AMOSTRAGEM.md).
 - [Manuscrito](../manuscript/etapa2-parcial.md), [rubrica](MATRIZ-REQUISITOS-ETAPA2.md), [aulas](SINCRONIZACAO-AULAS-2026-10-26.md) e [IA](uso-de-ia.md).
 
@@ -22,3 +22,5 @@ A entrada normativa da cópia atual é `../PROJETO.json`. Documentos datados/dec
 `python3 scripts/verificar_estado_projeto.py --require-clean` confere contrato e fontes atuais. `python3 scripts/reproduzir_candidata_etapa2.py --out DESTINO_NOVO` reconstrói o recorte entregue, incluindo dados iniciais v3, sem Slurm/GPU. Após commit, o empacotador cria o `.tgz` e valida uma extração nova; o recibo identifica exatamente a fonte e o arquivo. Reexecução física, todos os scripts R e SDK privado de autoria do PPTX não são prometidos por esse comando.
 
 O próximo passo científico é terminar o lote finito por host e fixar N/J da campanha separada. A próxima ação acadêmica da parcial é revisão/ensaio do autor. Nenhum host está declarado cientificamente concluído apenas por terminar jobs; Moodle não submetido.
+
+Revisão de duração/modelo e recorte final15 jobs: `apresentacao-10min-20261026/`. Os detalhes metodológicos estão nas notas e nos cadernos, não em slides adicionais.

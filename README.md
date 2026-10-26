@@ -15,7 +15,7 @@ A configuração corrente deriva do escopo das onze plataformas. O Snakefile/con
 ## Etapa 2: evolução da proposta
 
 - [Comparativo completo Etapas 1, 2 e 3](docs/COMPARATIVO-ETAPAS-1-2-3.md).
-- [Apresentação atual](presentation/etapa2/CMP223-Etapa2-Entrega-final.pptx): 17 slides principais e doze apêndices, tabelas/gráficos editáveis e fontes nas notas.
+- [PowerPoint atual](presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pptx) e [PDF](presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pdf): **10 slides totais, sem apêndices**, para 10 minutos; modelo mais recente do VS Code, tabelas/gráficos editáveis e fontes nas notas.
 - [Guia de defesa](docs/GUIA-DEFESA-ETAPA2.md), [manuscrito](manuscript/etapa2-parcial.md) e [rubrica](docs/MATRIZ-REQUISITOS-ETAPA2.md).
 - [Fundamentação de N/J](docs/FUNDAMENTACAO-AMOSTRAGEM.md), com Jain e Kalibera/Jones, hipóteses e fórmulas.
 - [Caderno visual](manuscript/apresentacao-dados-20261026/CADERNO.md): 33 figuras dos onze jobs suplementares v2, preservando extremos e coortes.
@@ -38,8 +38,12 @@ O novo recorte `v3-review-20261026.tar.gz` preserva oito jobs completos/38.400 o
 python3 scripts/reproduzir_candidata_etapa2.py --out /tmp/cmp223-reexecucao-nova
 ```
 
-Usar destino novo. Dependências diretas: `reproducibility/requirements-apresentacao-dados.txt` (Python observado: 3.9.6, NumPy 2.0.2, Matplotlib 3.9.4). O comando extrai os arquivos versionados, reconstrói 3.200 médias principais, regenera figuras/balanço, confere tabelas numéricas e nove séries do PPTX, incluindo barras de IC e evidências/planejamento v3, fundamentação e custos. Não exige Git, GPU, Slurm ou SDK privado dos slides. Não reexecuta todo script R histórico nem repete medições físicas; fontes/ambientes/recibos R são preservados.
+Usar destino novo. Dependências diretas: `reproducibility/requirements-apresentacao-dados.txt` (Python observado: 3.9.6, NumPy 2.0.2, Matplotlib 3.9.4). O comando extrai os arquivos versionados, reconstrói 3.200 médias principais, regenera figuras/balanço, confere tabelas numéricas e as duas séries do PPTX ativo (histograma e precisão), tabelas de IC suplementares e evidências/planejamento v3, fundamentação e custos. Não exige Git, GPU, Slurm ou SDK privado dos slides. Não reexecuta todo script R histórico nem repete medições físicas; fontes/ambientes/recibos R são preservados.
 
 Após commit e árvore limpa, `python3 scripts/preparar_candidata_revisada.py` cria `.tgz` com todos os arquivos rastreados e valida os bytes extraídos. O recibo `../entregas/ultima-candidata-revisada.json` identifica hash e commit; o estado aponta à versão correspondente. Runtime e banco Git não são incluídos. Autoria do PPTX usa SDK privado declarado no README da apresentação; os dados podem ser conferidos sem ele.
 
 Uso de IA em [docs/uso-de-ia.md](docs/uso-de-ia.md). Revisão e ensaio do autor pendentes; Moodle não submetido. A entrega parcial e a aprovação da campanha formal são estados distintos.
+
+## Jobs e duração da apresentação
+
+Nenhum novo job é pré-requisito da parcial da Etapa 2 (§3 do Projeto). O piloto prospectivo é J20/N30 por configuração:220 jobs nas onze. Recorte final:15 completos/72.000 observações, fila vazia;205 pilotos por concluir. O J da campanha final ainda depende de variância/custo. Não confundir projeções históricas v2 com orçamento v3. [Roteiro cronometrado e respostas](docs/GUIA-DEFESA-ETAPA2.md).

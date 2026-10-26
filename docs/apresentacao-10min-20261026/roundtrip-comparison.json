@@ -1,0 +1,42 @@
+[
+  {
+    "slide": 1,
+    "mean_absolute_rgb_difference": 1.1350300202546297
+  },
+  {
+    "slide": 2,
+    "mean_absolute_rgb_difference": 1.1263415075231482
+  },
+  {
+    "slide": 3,
+    "mean_absolute_rgb_difference": 1.7130179398148149
+  },
+  {
+    "slide": 4,
+    "mean_absolute_rgb_difference": 1.361441333912037
+  },
+  {
+    "slide": 5,
+    "mean_absolute_rgb_difference": 0.8918091724537037
+  },
+  {
+    "slide": 6,
+    "mean_absolute_rgb_difference": 1.548452690972222
+  },
+  {
+    "slide": 7,
+    "mean_absolute_rgb_difference": 0.8339977575231482
+  },
+  {
+    "slide": 8,
+    "mean_absolute_rgb_difference": 1.0404886429398148
+  },
+  {
+    "slide": 9,
+    "mean_absolute_rgb_difference": 0.9889514612268518
+  },
+  {
+    "slide": 10,
+    "mean_absolute_rgb_difference": 1.6699359809027776
+  }
+]

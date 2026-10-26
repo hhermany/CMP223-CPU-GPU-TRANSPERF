@@ -1,0 +1,120 @@
+{
+  "observed_utc": "2026-10-26T22:05:23.491142+00:00",
+  "observed_local": "26/10/2026 · 19:05 BRT",
+  "source_root": "/home/users/hhermany/cmp223-v3-campanhas-20261026T200145Z",
+  "archive": "v3-presentation-20261026T2206Z.tar.gz",
+  "sha256": "60643bf9558f33d69223cafea8a8b1acb163002a1fbaf1038cf56fe11a94dab4",
+  "bytes": 3041287,
+  "completed": 15,
+  "observations": 72000,
+  "jobs": [
+    {
+      "node": "cidia",
+      "job_id": "833263",
+      "index": 8,
+      "csv": "results/cidia/job-833263/campaigns/v3-cidia-833263_20261026T214959Z/transfer.csv",
+      "csv_sha256": "1b6da116e635a41d890586395fa8b9df19e3a61439988259208a9351eb4928e4"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833264",
+      "index": 1,
+      "csv": "results/cidia/job-833264/campaigns/v3-cidia-833264_20261026T200151Z/transfer.csv",
+      "csv_sha256": "343b4d6657c8dabac44498d7b909e0a04bb67d600b1b712f863e569696926458"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833269",
+      "index": 2,
+      "csv": "results/cidia/job-833269/campaigns/v3-cidia-833269_20261026T201710Z/transfer.csv",
+      "csv_sha256": "276396fdcb658fc8be61d7c07108ba741de94105cd473b4ccdca303653ad1ef6"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833274",
+      "index": 3,
+      "csv": "results/cidia/job-833274/campaigns/v3-cidia-833274_20261026T203245Z/transfer.csv",
+      "csv_sha256": "72eec04eb59905dc9b928c8c9230a02f048fb4cf4fa70d0505a974b62dcb6e19"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833280",
+      "index": 4,
+      "csv": "results/cidia/job-833280/campaigns/v3-cidia-833280_20261026T204821Z/transfer.csv",
+      "csv_sha256": "a527496458322a3f5700643d6749b137c0e107ab4f1cc1650d6d4e3746f2f73a"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833283",
+      "index": 5,
+      "csv": "results/cidia/job-833283/campaigns/v3-cidia-833283_20261026T210358Z/transfer.csv",
+      "csv_sha256": "4ed93598e11e95b82b68dfd8f64785adec56aa185b5ca5f37b7547b4ab63f8e5"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833290",
+      "index": 6,
+      "csv": "results/cidia/job-833290/campaigns/v3-cidia-833290_20261026T211919Z/transfer.csv",
+      "csv_sha256": "4b3bb1072b96457a9f21f58492128ec4e16af3bae1825df77747626541846b00"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833300",
+      "index": 7,
+      "csv": "results/cidia/job-833300/campaigns/v3-cidia-833300_20261026T213439Z/transfer.csv",
+      "csv_sha256": "df27d264692a02180b8c0ebfb2478839285566d93d5ddf0d4bfd121395cc5939"
+    },
+    {
+      "node": "draco3",
+      "job_id": "833275",
+      "index": 1,
+      "csv": "results/draco3/job-833275/campaigns/v3-draco3-833275_20261026T203552Z/transfer.csv",
+      "csv_sha256": "b260eaff311535c0f522c0303f28199f3a857816aacf868d19b4ff5656d0be88"
+    },
+    {
+      "node": "draco3",
+      "job_id": "833277",
+      "index": 2,
+      "csv": "results/draco3/job-833277/campaigns/v3-draco3-833277_20261026T205849Z/transfer.csv",
+      "csv_sha256": "9cd7f96b17416b2ff25b7142a72a5bdaa55aa9d2173daf27175e9ecff61f9dfc"
+    },
+    {
+      "node": "saude",
+      "job_id": "833267",
+      "index": 1,
+      "csv": "results/saude/job-833267/campaigns/v3-saude-833267_20261026T201304Z/transfer.csv",
+      "csv_sha256": "ae13a0b644beacaa16ff3e3deb1d39fc8ef19ff2c224b0693f3bb03effce2817"
+    },
+    {
+      "node": "saude",
+      "job_id": "833270",
+      "index": 2,
+      "csv": "results/saude/job-833270/campaigns/v3-saude-833270_20261026T202738Z/transfer.csv",
+      "csv_sha256": "f59c0042318c6b17a311dc1976813bbb3df3f2af8635a9ec1cd70d0f63bbcb8f"
+    },
+    {
+      "node": "sirius",
+      "job_id": "833265",
+      "index": 2,
+      "csv": "results/sirius/job-833265/campaigns/v3-sirius-833265_20261026T200715Z/transfer.csv",
+      "csv_sha256": "bc0fa6b008f4aab046438c6a46cd7a48f3b3bc99eb7bfba006d067b65b48c58f"
+    },
+    {
+      "node": "sirius",
+      "job_id": "833266",
+      "index": 1,
+      "csv": "results/sirius/job-833266/campaigns/v3-sirius-833266_20261026T200320Z/transfer.csv",
+      "csv_sha256": "35005834ff5dddc2fc5a8673a6eb9349ea8344effa4cae19d23e76a7aa8eff1e"
+    },
+    {
+      "node": "sirius",
+      "job_id": "833276",
+      "index": 3,
+      "csv": "results/sirius/job-833276/campaigns/v3-sirius-833276_20261026T203715Z/transfer.csv",
+      "csv_sha256": "0e6765b74a7cb5be2780081f4940aba72dd03719cc914a98accba1da5a5f8f71"
+    }
+  ],
+  "queue": "",
+  "accounting": "833264|COMPLETED|918|20|0:0|cidia|2026-10-26T17:01:46|2026-10-26T17:17:04\n833269|COMPLETED|919|20|0:0|cidia|2026-10-26T17:17:05|2026-10-26T17:32:24\n833274|COMPLETED|919|20|0:0|cidia|2026-10-26T17:32:41|2026-10-26T17:48:00\n833280|COMPLETED|921|20|0:0|cidia|2026-10-26T17:48:16|2026-10-26T18:03:37\n833283|COMPLETED|920|20|0:0|cidia|2026-10-26T18:03:53|2026-10-26T18:19:13\n833290|COMPLETED|918|20|0:0|cidia|2026-10-26T18:19:14|2026-10-26T18:34:32\n833300|COMPLETED|919|20|0:0|cidia|2026-10-26T18:34:34|2026-10-26T18:49:53\n833263|COMPLETED|919|20|0:0|cidia|2026-10-26T18:49:54|2026-10-26T19:05:13\n833266|COMPLETED|235|20|0:0|sirius|2026-10-26T17:03:17|2026-10-26T17:07:12\n833265|COMPLETED|236|20|0:0|sirius|2026-10-26T17:07:12|2026-10-26T17:11:08\n833267|COMPLETED|858|20|0:0|saude|2026-10-26T17:12:58|2026-10-26T17:27:16\n833270|COMPLETED|856|20|0:0|saude|2026-10-26T17:27:32|2026-10-26T17:41:48\n833275|COMPLETED|1362|60|0:0|draco3|2026-10-26T17:35:44|2026-10-26T17:58:26\n833276|COMPLETED|235|20|0:0|sirius|2026-10-26T17:37:12|2026-10-26T17:41:07\n833277|COMPLETED|1361|60|0:0|draco3|2026-10-26T17:58:41|2026-10-26T18:21:22\n",
+  "new_submissions": false
+}

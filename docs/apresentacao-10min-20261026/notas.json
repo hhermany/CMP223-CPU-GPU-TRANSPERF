@@ -1,0 +1,62 @@
+[
+  {
+    "slide": 1,
+    "seconds": 30,
+    "speech": "O estudo mede o custo de transferir dados entre RAM e GPU. A pergunta é como volume, memória do host, direção e número de chamadas se associam ao tempo até conclusão. Vou mostrar o que avançou desde a proposta, os limites encontrados e como planejamos a coleta final.",
+    "method": "Etapa 1: PDF/PPTX da tag etapa1-2026-09-10; hashes em workflow/escopo-etapa2.json. B: 1 KiB a 256 MiB, razão 4; M: pageable/pinned; D: H2D/D2H; K: 1/4/16/64 chamadas, dividindo o mesmo B. H2D é principal. O serviço é transferência RAM/VRAM, sem leitura de arquivos nem aplicação. São onze configurações e nove modelos, preservando Draco e Sirius; não há redução para um host por modelo."
+  },
+  {
+    "slide": 2,
+    "seconds": 60,
+    "speech": "A proposta não foi substituída. Executamos as onze configurações, incluindo Draco e Sirius, usando CUDA nas NVIDIA e HIP nas AMD. O cruzamento dos quatro fatores gera 160 condições por configuração. Também conferimos tempo e banda: a banda é calculada a partir do mesmo tempo, portanto não é uma segunda evidência independente.",
+    "method": "Fontes: docs/COMPARATIVO-ETAPAS-1-2-3.md; workflow/escopo-etapa2.json; matriz de coortes em docs/retomada-20261026/. Brutos históricos v2: 38 campanhas e 153.600 observações em coortes distintas; 20 jobs na base principal (89.600 linhas), 7 pilotos técnicos adicionais (11.200) e 11 suplementares N30 (52.800). Executar a grade não demonstra precisão, causalidade nem comparabilidade completa entre arquiteturas. Banda decimal GB/s = B/(T_ms × 10^6)."
+  },
+  {
+    "slide": 3,
+    "seconds": 55,
+    "speech": "Os resultados obrigaram a rever a suficiência da amostra e a força do teste de integridade. Os modelos quantitativos também foram testados fora dos jobs usados no ajuste. Houve um problema de continuidade: o PDF e os slides entregues coincidiam com a tag, mas partes do Git do tar descreviam desenhos antigos. Corrigimos a entrada atual e arquivamos o histórico para evitar que uma retomada escolha o plano errado.",
+    "method": "PDF/PPTX entregues imutáveis por hash; o Git inteiro do tar não coincide com a tag. workflow/config.yaml deriva do escopo; versões antigas estão em workflow/historico/. PROJETO.json aponta ao protocolo, plano e apresentação correntes. scripts/verificar_estado_projeto.py e scripts/reproduzir_candidata_etapa2.py conferem artefatos, onze plataformas, brutos, tabelas e séries dos gráficos. Reexecução analítica não repete fisicamente os experimentos nem aprova pressupostos."
+  },
+  {
+    "slide": 4,
+    "seconds": 50,
+    "speech": "Nas onze campanhas suplementares, pinned apresentou menor média em 61 a 80 dos 80 pares por plataforma. Para o mesmo volume, mais chamadas foram mais lentas em 114 a 120 dos 120 contrastes. Isso sustenta duas tendências descritivas, com exceções. Não permite afirmar que pinned sempre ajuda nem que identificamos isoladamente um efeito causal da GPU.",
+    "method": "Fonte: manuscript/balanco-etapas-20261026/platform-findings.csv e deck-data.json, gerados de CSVs reais. Cada plataforma tem J1/N30 nessa coorte. 80 pares: B10 × D2 × K4; 120 contrastes K: B10 × M2 × D2 × 3 níveis acima de K1. Mesmos B/M/D/K conforme o contraste. Extremos e exceções não foram removidos. Os intervalos 61–80 e 114–120 são mínimos/máximos entre plataformas, não ICs ou contagens agregadas de réplicas."
+  },
+  {
+    "slide": 5,
+    "seconds": 55,
+    "speech": "Este histograma vem de trinta tempos reais no Draco. Vinte e nove ficam na primeira classe e um chega a aproximadamente 0,601 milissegundo. A média sobe para 0,0826, enquanto a mediana fica em 0,0654. O extremo foi mantido. Ele mostra por que um número arbitrário de repetições pode gerar um planejamento instável; não identificamos a causa desse pico.",
+    "method": "Fonte: manuscript/balanco-etapas-20261026/deck-data.json, chaves draco_selected e draco_sturges, reconstruídas por analysis/balanco_etapas.py do CSV transfer.csv do job 833207 no arquivo congelado de 38 campanhas. Seis classes pela regra de Sturges; massas somam 1, larguras iguais. Mediana e média calculadas dos trinta tempos, sem filtro. Histograma é de uma condição/job, não distribuição entre alocações nem inferência populacional. Companion preserva ECDF, sequência, dispersão e sensibilidade Freedman–Diaconis (449 classes); não escolher classe para ocultar extremo. v2: NOT_DIRECTLY_CHECKED por linha; pós-check legado e sua limitação preservados."
+  },
+  {
+    "slide": 6,
+    "seconds": 55,
+    "speech": "No teste adversarial, o verificador antigo aceitou 22 falhas injetadas por backend; o protótipo forte detectou as mesmas 22. Os controles passaram. Isso identifica uma fraqueza do teste, sem provar que as cópias antigas estavam erradas. A versão limpa foi depois validada com uma matriz maior. Também registramos a janela real e o aquecimento real, mantendo os resultados históricos separados da nova preparação.",
+    "method": "Jobs 833252/Cidia/CUDA e 833253/Sirius/HIP: comparação legado/protótipo. 22 casos adversariais por variante/backend; controles sem falha passaram. V3 limpa: jobs833261/833262, 264 casos negativos e512 observações positivas/backend. Negativos:2warmups×3B×2M×2D×11combinaçõesK/falha. Controles:4invocações×128linhas. Diagnósticos excluídos da base de tempos. Janela começa após pre-sync e inclui K cópias bloqueantes mais sync final observado pelo host. Cinco aquecimentos usam B inteiro nas duas direções, K1. V3 altera padrões/sentinela fora da janela; sem pooling v2/v3 automático. Fontes benchmark/v3 e arquivos v3-start."
+  },
+  {
+    "slide": 7,
+    "seconds": 65,
+    "speech": "A meta de precisão foi verificada entre médias de jobs. Nenhuma das seis plataformas com três jobs cumpriu as 160 condições; o melhor caso teve 139. N30 significa trinta observações por condição dentro de cada job. J mede alocações. Um job sozinho não estima a variação entre alocações. Os modelos globais também falharam: o linear previu tempos não positivos e o logarítmico teve erros medianos de aproximadamente 54 a 64 por cento.",
+    "method": "Fonte: manuscript/balanco-etapas-20261026/deck-data.json, chave precision, e quantitative-model-summary.csv no mesmo diretório. Cidia30,Hype36,Lunaris131,Poti139,Saude119,Sirius95 de160. ICt95 entre médias de J3, pesos iguais, condicional a estabilidade/independência/adequação distributiva; cobertura individual, não simultânea para160. Modelo linear B/K e logB/logK com interação, separados por M/D; retenção de jobs inteiros,5760previsões/144ajustes. Erro relativo mediano global log53,5–63,6%; arredondamento54–64%. Sem seleção de casos favoráveis. Próxima análise por regimes/interações/resíduos, sem declarar modelo validado."
+  },
+  {
+    "slide": 8,
+    "seconds": 80,
+    "speech": "Aqui estão as projeções históricas para as onze configurações. Elas variam de vinte a sessenta e três jobs onde há três alocações comparáveis; nas demais não temos projeção segura. Não são jobs que faltam nem uma garantia. A conta relaciona a dispersão entre médias de jobs, a confiança e o erro de cinco por cento. Usamos a pior condição e uma sensibilidade de variância de vinte por cento. Como o instrumento mudou, esses números precisam ser recalibrados para v3.",
+    "method": "Fonte: conditional-planning.csv, scopeJSON e docs/FUNDAMENTACAO-AMOSTRAGEM.md. Saude63,Cidia20,Poti28,Lunaris21,Sirius22,Hype48. Beagle/Tupi/Grace/Draco/Blaise sem projeção elegível. Resolver menorJ inteiro≥3 com t(.975,J−1)*CV_piloto*sqrt(1.2)/sqrt(J)≤.05, máximo nas160. Variância×1,2 é sensibilidade escolhida, não correção comprovada nem regra de Jain. Fórmula sem inflação para estimativa pontual; fator aparece no cenário tabelado. Cada média de job recebe mesmo peso; independência não decorre de IDs diferentes. Partição é rota de alocação, não nova réplica. Jain cap13 slides9/34–35: https://www.cse.wustl.edu/~jain/cse567-17/ftp/k_13cs.pdf . Kalibera/Jones2013§9: https://kar.kent.ac.uk/33611/45/p63-kaliber.pdf . Exemplo v3 Cidia1KiB/pageable/D2H/K1: média0,007399544ms,s0,000650954ms,CV8,7972%;J3h21,85%;mantidoCV,J15h4,872%. Incerteza deσ comJ3 pode elevar sensibilidade para323, que não é orçamento recomendado."
+  },
+  {
+    "slide": 9,
+    "seconds": 65,
+    "speech": "O piloto foi revisto para vinte jobs por configuração, totalizando 220. Esse é o orçamento inicial para estimar variância e custo, não a amostra final suficiente. No recorte há 15 completos, sem jobs restantes na fila. O critério declarado limita o limite superior do desvio a 1,4 vezes o desvio observado, sob normalidade; com vinte jobs ele fica em 1,37. O tempo Slurm considera o job inteiro. Draco completou duas execuções em cerca de 22 minutos e 42 segundos; o próximo limite calculado é 30 minutos. Isso não impede a entrega parcial da Etapa 2.",
+    "method": "Recorte operacional 26/10/2026 · 19:05 BRT, fonte reproducibility/evidence-archives/v3-presentation-20261026T2206Z.tar.gz,SHA256 60643bf9558f33d69223cafea8a8b1acb163002a1fbaf1038cf56fe11a94dab4. 15jobs×4800observações. J20/N30 em workflow/plano-amostragem-v3-revisado-20261026.json; os primeiros jobs compatíveis contam no piloto, não na futura média formal. P20: Kalibera/Jones§9.1 orienta20 inicialmente,30sepossível, sem regra universal. Critério próprio upperσ95/s≤1.4 exigeP19,arredondado20; fatorP20=1.3704,P8=1.797,P3=4.415, normalidade individual, não simultâneo160. NIST https://www.itl.nist.gov/div898/handbook/prc/section2/prc231.htm . EscolherN/J por custo J(N)*(início+N*grade), fixarantes da campanha; piloto excluído daestimativa final. 205não completos no plano todo, 205ainda não submetidos. Semnovojobpara§3doProjeto(parcial), não representa dispensa daEtapa3. Tempo:U99individual normal+120sreserva, arredondado5min,mín10; fila não entra em--time. Draco833268timeout20m12s preservado;833275/833277completaram22m42/41comtetoprovisório60min;30minépróximolimite,nãoaindaexecuçãoa30. Cidia/Saude20min,Sirius10. Seteoutrosambientesainda precisamcalibrar duração; nãoextrapolarlimitesdosquatro. Semsubmissõesnovasnestarevisãodeapresentação."
+  },
+  {
+    "slide": 10,
+    "seconds": 45,
+    "speech": "A Etapa2 entrega resultados preliminares rastreáveis e validação do método, incluindo o que não funcionou. Para a final, falta concluir o piloto, fixar a amostragem antes da campanha, medir por host e avaliar precisão e modelos por regimes. Os dados, fontes e cálculos estão preservados para retomada e reprodução. A IA auxiliou o trabalho; a interpretação e a defesa continuam sendo responsabilidade do autor.",
+    "method": "Rubrica: Projeto.pdf§3(parcial), docs/MATRIZ-REQUISITOS-ETAPA2.md. Reprodutibilidade histórica Guix/R job833139 tem escopo de uma campanha Tupi4; não confundir comrecoleta física ouestudo completo. ReplayPython atualreconstrói3200médias/38campanhas,33figuras,tabelas,sériesnativasPPTX,evidênciafuncionalv3ecustos. IA: ChatGPT/Codex nesta revisão; ClaudeCode/Cowork e Perplexity em etapas anteriores conforme declaração preservada. Nenhuma medição foi sintetizada por IA. Média de banda não é inverso da média de latência automaticamente. Formal: piloto separado, pressupostos econtexto, precisão individualreal, sempararsignificância/remoçãoextremos. Não declara aprovaçãocientífica,humanareview ouenvioMoodle."
+  }
+]
