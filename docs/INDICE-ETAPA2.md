@@ -34,7 +34,7 @@ A Etapa 2 pratica a proposta entregue e registra alterações de protocolo justi
 2. Confirmar a GPU de Sirius antes de congelar a contagem da matriz. Preservar comparações entre hosts de mesmo modelo como suplemento, se necessárias.
 3. Definir unidade de replicação, dependência temporal/entre jobs, estimando e dimensão amostral que cumpra (ou reporte honestamente não cumprir) a precisão-alvo.
 4. Selecionar, depois do inventário, um representante por GPU física distinta. A proposta nomeia nove modelos; Sirius pode acrescentar outro. Lunaris cobre a RX 7900 XT explicitamente.
-5. O PPTX foi reconstruído e substituído; os slides 3, 4, 6 e 8 foram inspecionados no Keynote. A suíte de 27 testes passou localmente e no pacote extraído. O pacote desta revisão foi gerado e seus 2.203 hashes verificados; registro em `docs/scientific-validation-20261026/final-package-validation-20261026T040808Z.json`.
+5. O PPTX foi reconstruído e os nove slides ativos foram inspecionados no Keynote. A suíte de 27 testes passou no checkout e no pacote extraído. O pacote candidato desta revisão teve 2.204 hashes internos conferidos e SHA-256 externo validado; registro em `docs/scientific-validation-20261026/stage2-candidate-validation-20261026T043350Z.json`.
 
 Não há justificativa documental para o plano de 10 blocos × 11 hosts. `workflow/calibracao-prospectiva-2026-10-25-uniforme-v3.json` e `docs/COBERTURA-UNIFORME-2026-10-25.md` são registros de uma interpretação superada, não instrução vigente; ver auditoria cruzada. Nenhum benchmark foi enviado. A suíte local de software passou (27 testes); não houve consulta ao vivo ao PCAD nesta rodada.
 
@@ -51,6 +51,6 @@ Não há justificativa documental para o plano de 10 blocos × 11 hosts. `workfl
 
 ## Git e entrega
 
-Esta revisão está registrada localmente na branch `etapa2-metodologia-2026-10-11`, commit `4daf32be465d69a65999064579d9319a36280020`. O pacote validado deriva desse commit. Não houve `fetch`, `push` ou consulta atual ao remoto; o estado do GitHub continua desconhecido. Não houve consulta ao vivo ao PCAD nesta revisão.
+Esta revisão está registrada localmente na branch `etapa2-metodologia-2026-10-11`, commit `8666513824685aa61daf32bab8ff86ea49f022f1`. O pacote candidato validado deriva desse commit. Não houve `fetch`, `push` ou consulta atual ao remoto; o estado do GitHub continua desconhecido. Não houve consulta ao vivo ao PCAD nesta revisão.
 
-Preparação atual: `../entregas/CMP223-Etapa2-preparacao-20261026T040808Z.tar.gz`, SHA-256 `1161c3807801a68cb9097d20a075f9cdddc0d4db07293402d78d0c6b3044033d`. É uma cópia revisável, não a entrega final; nenhuma submissão ao Moodle foi realizada. A validação aplica-se somente ao commit e arquivo registrados acima.
+Pacote candidato da Etapa 2: `../entregas/CMP223-Etapa2-candidata-20261026T043350Z.tar.gz`, SHA-256 `8c1d5755de770e7d6c1ac683a9045a1b45f363ee26767fd93e810ed3ca90e96c`. Foi extraído em diretório temporário; os 2.204 hashes listados conferem e a suíte de 27 testes passou. É candidato para revisão do grupo, não foi submetido ao Moodle. A validação aplica-se somente ao commit e arquivo registrados acima.

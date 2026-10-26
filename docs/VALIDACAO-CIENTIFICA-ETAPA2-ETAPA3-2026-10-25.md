@@ -2,7 +2,7 @@
 
 **Revisão iniciada:** 25/10/2026; **atualização:** 26/10/2026. **Escopo:** arquivos versionados do projeto, `Projeto-requisitos.pdf`, proposta entregue da Etapa 1, cadernos/análises rastreados, pacotes de calibração disponíveis e apresentação condensada de 9 slides. Este parecer registra evidência e limites; não prevê nota.
 
-**Validação atualizada em 26/10:** o PPTX foi reconstruído e os nove slides ativos foram inspecionados no Keynote. A apresentação mostra resultados parciais e limites; o texto revisto, inclusive N/J, cabe sem cortes. A suíte de 27 testes passou após a reconstrução. A validação do novo `.tgz` candidato será registrada após extração limpa e verificação dos hashes.
+**Validação atualizada em 26/10:** o PPTX foi reconstruído e os nove slides ativos foram inspecionados no Keynote. A apresentação mostra resultados parciais e limites; o texto revisto, inclusive N/J, cabe sem cortes. A suíte de 27 testes passou no checkout e na cópia extraída. O pacote candidato `../entregas/CMP223-Etapa2-candidata-20261026T043350Z.tar.gz`, derivado do commit `8666513824685aa61daf32bab8ff86ea49f022f1`, foi extraído em diretório temporário e teve 2.204 hashes internos conferidos; SHA-256 externo `8c1d5755de770e7d6c1ac683a9045a1b45f363ee26767fd93e810ed3ca90e96c`. Registro: `docs/scientific-validation-20261026/stage2-candidate-validation-20261026T043350Z.json`. É candidato para revisão do grupo; não foi submetido ao Moodle.
 
 ## Parecer
 
@@ -122,7 +122,7 @@ Antes de qualquer campanha confirmatória, fixar estimando, host representante p
 
 1. **Conteúdo acadêmico:** ambiente, resultados preliminares, dificuldades/soluções e andamento do projeto estão documentados; o deck de 9 slides foi inspecionado visualmente por inteiro e os 27 testes passaram. N=30 significa 30 medições cronometradas por condição dentro de um job (4.800 por job); J conta jobs separados. O plano antigo de 10×11 jobs foi interpretação posterior, não promessa da Etapa 1, e está registrado como supersedido.
 2. **Reprodutibilidade:** dados, código, versões, manifests, hashes e comandos são rastreáveis; há uma reexecução RMarkdown de uma campanha via Slurm/Guix. A reprodução computacional completa de todas as campanhas e novas medições independentes não foi realizada. Este limite fica explícito e é trabalho futuro da Etapa 3, sem alegação de que a campanha final foi concluída.
-3. **Pacote:** gerar o `.tgz` de todo o diretório de trabalho a partir de commit limpo, extrair em diretório temporário, verificar hashes e rodar a suíte. A Etapa 2 será registrada como pacote candidato validado, pronto para o grupo revisar e enviar; não há submissão feita.
+3. **Pacote:** o `.tgz` foi gerado a partir de commit limpo, extraído em diretório temporário, conferido por 2.204 hashes e validado com a suíte de 27 testes. Está pronto para revisão do grupo e eventual envio; nenhuma submissão foi feita.
 4. **Responsabilidade oral:** o enunciado atribui ao grupo a interpretação/validação apresentada. Os integrantes ainda precisam revisar as notas, compreender e ensaiar a explicação dos resultados e limites.
 
 O Moodle confirmou a atividade Etapa 3 para **13/12/2026 às 23h59**, Grupo H, sem envio registrado na consulta. O prazo da Etapa 2 permanece **08/11/2026 às 23h59**. Não houve submissão.
