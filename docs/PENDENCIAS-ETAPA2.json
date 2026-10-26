@@ -82,9 +82,9 @@
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "SUPERSEDED_BY_REQUESTED_EVOLUTION_NEW_VALIDATION_PENDING",
-      "acceptance": "2363 archived files; 2362 manifest entries checked after fresh extraction; 3200 means reconstructed; 33 figures, 11 numeric CSVs and 6 PPTX series verified. Does not imply human review or formal approval.",
-      "evidence": "scripts/preparar_candidata_revisada.py"
+      "status": "VALIDATED_PARTIAL_READY_FOR_AUTHOR_REVIEW",
+      "acceptance": "2422 arquivos;2421 hashes conferidos após extração;3200 médias,33 figuras,9 sériesPPTX,IC e janelas por host reproduzidos. Fonte d3ce02d; revisão/ensaio do autor pendentes.",
+      "evidence": "docs/revisao-metodo-20261026/pacote.json"
     },
     {
       "id": "scientific-validation-2026-10-25",
