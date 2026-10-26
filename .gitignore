@@ -53,3 +53,6 @@ campaigns/.campanha_*.done
 # continua rastreado normalmente.
 jobs/pcad_transfer_*.slurm
 !jobs/pcad_transfer_formal.slurm
+
+# Inputs congelados locais: origem/hash em docs/auditoria-continuidade-20261026/.
+/runs/continuity-audit-20261026/

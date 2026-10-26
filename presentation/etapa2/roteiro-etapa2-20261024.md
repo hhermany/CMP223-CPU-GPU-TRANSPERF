@@ -1,3 +1,5 @@
+> **Atualização de escopo de 26/10:** o pedido direto atual preserva as 11 plataformas prometidas, incluindo Draco e Sirius. A interpretação de escolher somente um host por modelo está superada. Ler `docs/RETOMADA-VERIFICADA-2026-10-26.md` e `workflow/escopo-etapa2.json`; esses arquivos registram a nova auditoria, seus limites e a próxima ação.
+
 # Roteiro da apresentação da Etapa 2
 
 **Versão:** 9 slides, planejados para 12 minutos. A sequência prioriza a pergunta, o método, a evidência principal e os limites; não lê as tabelas em voz alta. Ajustar os tempos em ensaio sem remover ressalvas metodológicas.
@@ -21,7 +23,7 @@
 - No slide 4: Aula 13 orienta duas fases, coleta automatizada/documentada e análise posterior reexecutável. Job 833139 reexecuta o relatório para uma campanha Tupi4; não refaz a medição da GPU nem todas as análises.
 - Do slide 5 ao 6: o primeiro gráfico resume uma condição da base principal (J=3 em seis nós); o segundo mostra o padrão por volume/direção na calibração suplementar (J=1 por nó). Não tratar os dois recortes como a mesma amostra.
 - No slide 7: a associação em Poti2 é pós-piloto e exploratória. Não atribuir a cache, frequência, NUMA ou outra causa sem dado que a identifique.
-- No slide 8: a cobertura primária da Etapa 3 é um host por GPU física distinta. São nove modelos; o PDF, o slide 4 da Etapa 1 e o inventário identificam Lunaris e Sirius como RX 7900 XT. O plano antigo de 110 jobs (10 blocos × 11 configurações) foi supersedido e não é requisito da proposta nem plano ativo.
+- No slide 8: o escopo mantém as onze configurações da Etapa 1, incluindo Draco e Sirius. São nove modelos; o PDF, o slide 4 da Etapa 1 e o inventário identificam Lunaris e Sirius como RX 7900 XT. O plano antigo de 110 jobs (10 blocos × 11 configurações) foi supersedido e não é requisito da proposta nem plano ativo.
 
 ## Preparação do grupo
 

@@ -1,0 +1,1218 @@
+[
+  {
+    "campaign": "pcad-beagle-job832807_20261023T135700Z",
+    "node": "beagle",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-beagle-job832807_20261023T135700Z/transfer.csv"
+    ],
+    "csv_sha256": "801ba4be5b8c497c02a84956e1a07448c3c423364d245a5ca282cb9114d6c142",
+    "rows": 1600,
+    "conditions": 160,
+    "N": 10,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 23001,
+    "gpu_labels": [
+      "NVIDIA GeForce GTX 1080 Ti"
+    ],
+    "integrity_status": {
+      "PASS": 800,
+      "NOT_DIRECTLY_CHECKED": 800
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 7,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-beagle-job833006_20261024T230911Z",
+    "node": "beagle",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-beagle-job833006_20261024T230911Z/transfer.csv"
+    ],
+    "csv_sha256": "13f4304a47459e789c34500ecbaeea1a007af8f167ea6200afafa2ebc4e7e63d",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 242510,
+    "gpu_labels": [
+      "NVIDIA GeForce GTX 1080 Ti"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 2,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-blaise-job832809_20261023T065756Z",
+    "node": "blaise",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-blaise-job832809_20261023T065756Z/transfer.csv"
+    ],
+    "csv_sha256": "f62f015ba662f0b39d4267a541cf831962fed8ab4464f947e0f0e9ddcaac64ca",
+    "rows": 1600,
+    "conditions": 160,
+    "N": 10,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 23001,
+    "gpu_labels": [
+      "Tesla P100-SXM2-16GB"
+    ],
+    "integrity_status": {
+      "PASS": 800,
+      "NOT_DIRECTLY_CHECKED": 800
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 14,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-blaise-job833016_20261024T193405Z",
+    "node": "blaise",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-blaise-job833016_20261024T193405Z/transfer.csv"
+    ],
+    "csv_sha256": "27ec34c873c1423ec8af910d84ba62312652565a3cc55b23d59c51347ea6a938",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 242511,
+    "gpu_labels": [
+      "Tesla P100-SXM2-16GB"
+    ],
+    "integrity_status": {
+      "NOT_DIRECTLY_CHECKED": 2400,
+      "PASS": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 11,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-cidia-job831980_20261017T203558Z",
+    "node": "cidia",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-cidia-job831980_20261017T203558Z/transfer.csv"
+    ],
+    "csv_sha256": "1323e550ef6be6970032221e436c12610f020748d39629cbe909ce6d1ead2ced",
+    "rows": 1600,
+    "conditions": 160,
+    "N": 10,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 22501,
+    "gpu_labels": [
+      "NVIDIA GeForce RTX 2080 Ti"
+    ],
+    "integrity_status": {
+      "NOT_DIRECTLY_CHECKED": 800,
+      "PASS": 800
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 19,
+      "early_late_over_10pct": 1
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-cidia-job832813_20261023T041444Z",
+    "node": "cidia",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-cidia-job832813_20261023T041444Z/transfer.csv"
+    ],
+    "csv_sha256": "3b0a99a9099a1437c0962692a4540f6e67b941815ef8812f4321280a808f269c",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 23101,
+    "gpu_labels": [
+      "NVIDIA GeForce RTX 2080 Ti"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 2,
+      "early_late_over_10pct": 1
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-cidia-job832817_20261023T042738Z",
+    "node": "cidia",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-cidia-job832817_20261023T042738Z/transfer.csv"
+    ],
+    "csv_sha256": "62ec4e1f253ee851293ebec515bb0158cfc1549c79477387a1770ff6a0aa8ec3",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 23102,
+    "gpu_labels": [
+      "NVIDIA GeForce RTX 2080 Ti"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 1,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-cidia-job832821_20261023T044006Z",
+    "node": "cidia",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-cidia-job832821_20261023T044006Z/transfer.csv"
+    ],
+    "csv_sha256": "66bd195d3890d55abdef2a8d442c4335783caef9b8a817b219fc107861304a72",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 23103,
+    "gpu_labels": [
+      "NVIDIA GeForce RTX 2080 Ti"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 2,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-cidia-job833002_20261024T162536Z",
+    "node": "cidia",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-cidia-job833002_20261024T162536Z/transfer.csv"
+    ],
+    "csv_sha256": "bd0992b83ea09f59a67b25d7ada901f58138c45d8fa296e1c781f5244ee31f48",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 242512,
+    "gpu_labels": [
+      "NVIDIA GeForce RTX 2080 Ti"
+    ],
+    "integrity_status": {
+      "NOT_DIRECTLY_CHECKED": 2400,
+      "PASS": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 3,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-draco3-job832013_20261017T212230Z",
+    "node": "draco3",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-draco3-job832013_20261017T212230Z/transfer.csv"
+    ],
+    "csv_sha256": "a27bc0a39ca241cf0edc4a96a42ff895799437346c4010ea961cccfd374831d5",
+    "rows": 1600,
+    "conditions": 160,
+    "N": 10,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 22501,
+    "gpu_labels": [
+      "Tesla K20m"
+    ],
+    "integrity_status": {
+      "NOT_DIRECTLY_CHECKED": 800,
+      "PASS": 800
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 25,
+      "early_late_over_10pct": 5
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-draco3-job833207_20261026T124832Z",
+    "node": "draco3",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-draco3-job833207_20261026T124832Z/transfer.csv"
+    ],
+    "csv_sha256": "5b8f452d2e366b5207dd5e9518cf1ca5b04aeac35b2385264496aa0a4b15ada7",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 242513,
+    "gpu_labels": [
+      "Tesla K20m"
+    ],
+    "integrity_status": {
+      "NOT_DIRECTLY_CHECKED": 2400,
+      "PASS": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 10,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-grace2-job832072_20261018T031937Z",
+    "node": "grace2",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-grace2-job832072_20261018T031937Z/transfer.csv"
+    ],
+    "csv_sha256": "5bdb0012102d26b4132fef210a1b4c752cecca99c8ef3b535b2df7ba49a093d8",
+    "rows": 1600,
+    "conditions": 160,
+    "N": 10,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 22802,
+    "gpu_labels": [
+      "NVIDIA L40S"
+    ],
+    "integrity_status": {
+      "NOT_DIRECTLY_CHECKED": 800,
+      "PASS": 800
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 19,
+      "early_late_over_10pct": 5
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-grace2-job833061_20261025T114148Z",
+    "node": "grace2",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-grace2-job833061_20261025T114148Z/transfer.csv"
+    ],
+    "csv_sha256": "0b220d7993b2434d01ca592d59888a11c16496ac889d2819ea4c841849621b0d",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 242514,
+    "gpu_labels": [
+      "NVIDIA L40S"
+    ],
+    "integrity_status": {
+      "NOT_DIRECTLY_CHECKED": 2400,
+      "PASS": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 1,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-hype5-job831992_20261017T204955Z",
+    "node": "hype5",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-hype5-job831992_20261017T204955Z/transfer.csv"
+    ],
+    "csv_sha256": "e385faa8b774cf480c5df3a12deb2646ef0034f440e33031e095bf007d022f68",
+    "rows": 1600,
+    "conditions": 160,
+    "N": 10,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 22501,
+    "gpu_labels": [
+      "Tesla K80"
+    ],
+    "integrity_status": {
+      "NOT_DIRECTLY_CHECKED": 800,
+      "PASS": 800
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 19,
+      "early_late_over_10pct": 8
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-hype5-job832835_20261023T054022Z",
+    "node": "hype5",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-hype5-job832835_20261023T054022Z/transfer.csv"
+    ],
+    "csv_sha256": "b2430aa5135a0f2fde3f2e9608e206457a694651961a510051576bc7d3ef250d",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 23101,
+    "gpu_labels": [
+      "Tesla K80"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 0,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-hype5-job832837_20261023T055220Z",
+    "node": "hype5",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-hype5-job832837_20261023T055220Z/transfer.csv"
+    ],
+    "csv_sha256": "ee369bd7f66f1c18a3babf8a7627dc65001823cd010617562cdf08252cd214f7",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 23102,
+    "gpu_labels": [
+      "Tesla K80"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 0,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-hype5-job832843_20261023T133124Z",
+    "node": "hype5",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-hype5-job832843_20261023T133124Z/transfer.csv"
+    ],
+    "csv_sha256": "67319864de449378ce11ea1d9aff3d04a7697cee6f58125972e79869b22ae165",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 23103,
+    "gpu_labels": [
+      "Tesla K80"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 0,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-hype5-job833048_20261024T203354Z",
+    "node": "hype5",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-hype5-job833048_20261024T203354Z/transfer.csv"
+    ],
+    "csv_sha256": "be5bd3ded8f0ba4a70527321fc596e1730b2008b5197173d6ae4a4645984dabd",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 242515,
+    "gpu_labels": [
+      "Tesla K80"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 6,
+      "early_late_over_10pct": 1
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-lunaris-job830183_20261011T051814Z",
+    "node": "lunaris",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-lunaris-job830183_20261011T051814Z/transfer.csv"
+    ],
+    "csv_sha256": "6702d4c4ae691aed59f78322a5b57719319a0e935f6cd04cfcad163059bc3ce0",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 22321,
+    "gpu_labels": [
+      "Radeon RX 7900 XT"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "f22cb0b2cf25e6c4fc79af935baa522d7d185bf0fdbb495b65a714b7590c6a0c",
+    "source_final_sync": true,
+    "manifest_timed_operation": "blocking cudaMemcpy/hipMemcpy only (a single timer spans all k sub-calls of a condition)",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 1,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-lunaris-job830187_20261011T052144Z",
+    "node": "lunaris",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-lunaris-job830187_20261011T052144Z/transfer.csv"
+    ],
+    "csv_sha256": "06a7e31fb836ef07ef1697cec69ab4572ee02b8b9d1aeaf798c9cdf609654b78",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 22322,
+    "gpu_labels": [
+      "Radeon RX 7900 XT"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "f22cb0b2cf25e6c4fc79af935baa522d7d185bf0fdbb495b65a714b7590c6a0c",
+    "source_final_sync": true,
+    "manifest_timed_operation": "blocking cudaMemcpy/hipMemcpy only (a single timer spans all k sub-calls of a condition)",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 5,
+      "early_late_over_10pct": 1
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-lunaris-job830191_20261011T052516Z",
+    "node": "lunaris",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-lunaris-job830191_20261011T052516Z/transfer.csv"
+    ],
+    "csv_sha256": "6990e033ccd2fe650def732c9b7ae60b243488314e34a7cef8706a48fafd3d89",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 22323,
+    "gpu_labels": [
+      "Radeon RX 7900 XT"
+    ],
+    "integrity_status": {
+      "NOT_DIRECTLY_CHECKED": 2400,
+      "PASS": 2400
+    },
+    "source_sha256": "f22cb0b2cf25e6c4fc79af935baa522d7d185bf0fdbb495b65a714b7590c6a0c",
+    "source_final_sync": true,
+    "manifest_timed_operation": "blocking cudaMemcpy/hipMemcpy only (a single timer spans all k sub-calls of a condition)",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 3,
+      "early_late_over_10pct": 5
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-lunaris-job833013_20261024T163643Z",
+    "node": "lunaris",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-lunaris-job833013_20261024T163643Z/transfer.csv"
+    ],
+    "csv_sha256": "588850dcf71ff71f051cfd4ee6f16e9f124d6cfaae53129ef4a1808d33f11bd8",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 242516,
+    "gpu_labels": [
+      "Radeon RX 7900 XT"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 2,
+      "early_late_over_10pct": 1
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-poti2-job830181_20261011T051812Z",
+    "node": "poti2",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-poti2-job830181_20261011T051812Z/transfer.csv"
+    ],
+    "csv_sha256": "078aecb6362da10badcf192a8df6905249553f6dc9ef84c3b88e8e365b5964a3",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 22321,
+    "gpu_labels": [
+      "NVIDIA GeForce RTX 4070"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "d831ae07d506847d729b2887c67b36cc9d2cf15a42e5c98d32eb3ab6cd1379ad",
+    "source_final_sync": true,
+    "manifest_timed_operation": "blocking cudaMemcpy/hipMemcpy only (a single timer spans all k sub-calls of a condition)",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 2,
+      "early_late_over_10pct": 1
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-poti2-job830185_20261011T052142Z",
+    "node": "poti2",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-poti2-job830185_20261011T052142Z/transfer.csv"
+    ],
+    "csv_sha256": "fc3a524e4f408cd2521cdc43a6e1067e9bcc95c89ba40bc93c718f5b8b04b72a",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 22322,
+    "gpu_labels": [
+      "NVIDIA GeForce RTX 4070"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "d831ae07d506847d729b2887c67b36cc9d2cf15a42e5c98d32eb3ab6cd1379ad",
+    "source_final_sync": true,
+    "manifest_timed_operation": "blocking cudaMemcpy/hipMemcpy only (a single timer spans all k sub-calls of a condition)",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 1,
+      "early_late_over_10pct": 1
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-poti2-job830189_20261011T052515Z",
+    "node": "poti2",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-poti2-job830189_20261011T052515Z/transfer.csv"
+    ],
+    "csv_sha256": "81052529d2198107ab7b3536149d4990f7bd1a8e184dbcbe1086196da2f010c3",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 22323,
+    "gpu_labels": [
+      "NVIDIA GeForce RTX 4070"
+    ],
+    "integrity_status": {
+      "NOT_DIRECTLY_CHECKED": 2400,
+      "PASS": 2400
+    },
+    "source_sha256": "d831ae07d506847d729b2887c67b36cc9d2cf15a42e5c98d32eb3ab6cd1379ad",
+    "source_final_sync": true,
+    "manifest_timed_operation": "blocking cudaMemcpy/hipMemcpy only (a single timer spans all k sub-calls of a condition)",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 0,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-poti2-job833023_20261025T155942Z",
+    "node": "poti2",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-poti2-job833023_20261025T155942Z/transfer.csv"
+    ],
+    "csv_sha256": "10817404e50fd83a55f159ace1c5e73f50ce74f83ab589e30f7842521b0c46ab",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 242517,
+    "gpu_labels": [
+      "NVIDIA GeForce RTX 4070"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 11,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-saude-job831983_20261017T204138Z",
+    "node": "saude",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-saude-job831983_20261017T204138Z/transfer.csv"
+    ],
+    "csv_sha256": "a768c76a4692ad8b3f36b7fd6904cd905545e54e0194cc2b9898f6599189ea32",
+    "rows": 1600,
+    "conditions": 160,
+    "N": 10,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 22501,
+    "gpu_labels": [
+      "NVIDIA GeForce GTX 1080 Ti"
+    ],
+    "integrity_status": {
+      "NOT_DIRECTLY_CHECKED": 800,
+      "PASS": 800
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 17,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-saude-job832823_20261023T045259Z",
+    "node": "saude",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-saude-job832823_20261023T045259Z/transfer.csv"
+    ],
+    "csv_sha256": "7739bdc1168c35f4556ed6389dd4971f104c5886ee988ec32b7afca069c957be",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 23101,
+    "gpu_labels": [
+      "NVIDIA GeForce GTX 1080 Ti"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 10,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-saude-job832825_20261023T050229Z",
+    "node": "saude",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-saude-job832825_20261023T050229Z/transfer.csv"
+    ],
+    "csv_sha256": "0509d14c9d45afbda66c0fd8a0f87f6f781f68e322da305232ead689466fb89d",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 23102,
+    "gpu_labels": [
+      "NVIDIA GeForce GTX 1080 Ti"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 17,
+      "early_late_over_10pct": 10
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-saude-job832827_20261023T051208Z",
+    "node": "saude",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-saude-job832827_20261023T051208Z/transfer.csv"
+    ],
+    "csv_sha256": "36a3dc9236d9230a153bdc91d6ed559ce9a0ff92c41a5fbe38783e0074fda1da",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 23103,
+    "gpu_labels": [
+      "NVIDIA GeForce GTX 1080 Ti"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 14,
+      "early_late_over_10pct": 6
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-saude-job833018_20261024T164310Z",
+    "node": "saude",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-saude-job833018_20261024T164310Z/transfer.csv"
+    ],
+    "csv_sha256": "864744a6755f6a4a3a9f2fa794d6bd9c1b1aed7fc65abd99fc22cabc0d511714",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 242518,
+    "gpu_labels": [
+      "NVIDIA GeForce GTX 1080 Ti"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 19,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-sirius-job831990_20261017T204607Z",
+    "node": "sirius",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-sirius-job831990_20261017T204607Z/transfer.csv"
+    ],
+    "csv_sha256": "d14db26d3ccb1007ec2a5cdcf0edf0bd8a96496fdccbeb5129448c82252ca883",
+    "rows": 1600,
+    "conditions": 160,
+    "N": 10,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 22501,
+    "gpu_labels": [
+      "AMD Radeon Graphics"
+    ],
+    "integrity_status": {
+      "NOT_DIRECTLY_CHECKED": 800,
+      "PASS": 800
+    },
+    "source_sha256": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 12,
+      "early_late_over_10pct": 8
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-sirius-job832829_20261023T052209Z",
+    "node": "sirius",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-sirius-job832829_20261023T052209Z/transfer.csv"
+    ],
+    "csv_sha256": "23d06073c44e2389084d8a67ecb28d2fa9401239d368e323f0bfd498592523cd",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 23101,
+    "gpu_labels": [
+      "AMD Radeon Graphics"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 0,
+      "early_late_over_10pct": 2
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-sirius-job832831_20261023T052802Z",
+    "node": "sirius",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-sirius-job832831_20261023T052802Z/transfer.csv"
+    ],
+    "csv_sha256": "6ec237cb4e95616cdcf163c3be9ba5dd19175bb46f9f89bb099fe77727b7ab1a",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 23102,
+    "gpu_labels": [
+      "AMD Radeon Graphics"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 0,
+      "early_late_over_10pct": 1
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-sirius-job832833_20261023T053350Z",
+    "node": "sirius",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-sirius-job832833_20261023T053350Z/transfer.csv"
+    ],
+    "csv_sha256": "23fee5f8e2afdffcfff5b399a543032d609bed1564e7a290633c99de5bf898ca",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 23103,
+    "gpu_labels": [
+      "AMD Radeon Graphics"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 0,
+      "early_late_over_10pct": 1
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-sirius-job833004_20261024T162537Z",
+    "node": "sirius",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-sirius-job833004_20261024T162537Z/transfer.csv"
+    ],
+    "csv_sha256": "40b2c1f9a1276815cc25c61fb6f976bfff9f22207597b4284256aeb513b64a84",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 242519,
+    "gpu_labels": [
+      "AMD Radeon Graphics"
+    ],
+    "integrity_status": {
+      "NOT_DIRECTLY_CHECKED": 2400,
+      "PASS": 2400
+    },
+    "source_sha256": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 1,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-tupi4-job832078_20261018T063429Z",
+    "node": "tupi4",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-tupi4-job832078_20261018T063429Z/transfer.csv"
+    ],
+    "csv_sha256": "25a777f1527b5a8ff81957d7a0bd81d26ed04108eebc3bbfd6478d0ce4b81bbc",
+    "rows": 1600,
+    "conditions": 160,
+    "N": 10,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 22801,
+    "gpu_labels": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "integrity_status": {
+      "NOT_DIRECTLY_CHECKED": 800,
+      "PASS": 800
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 32,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  },
+  {
+    "campaign": "pcad-tupi4-job833110_20261025T171018Z",
+    "node": "tupi4",
+    "locations": [
+      "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns/pcad-tupi4-job833110_20261025T171018Z/transfer.csv"
+    ],
+    "csv_sha256": "6840f4732ff69b0cefd3ed1effab6b80d8bb46b7501c4eb932327815a92242ab",
+    "rows": 4800,
+    "conditions": 160,
+    "N": 30,
+    "J_in_this_campaign": 1,
+    "warmup": 5,
+    "seed": 242520,
+    "gpu_labels": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "integrity_status": {
+      "PASS": 2400,
+      "NOT_DIRECTLY_CHECKED": 2400
+    },
+    "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "source_final_sync": true,
+    "manifest_timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+    "process_completed": true,
+    "technical_errors": [],
+    "formal_authorized": false,
+    "dependence_flags": {
+      "abs_lag1_over_half": 2,
+      "early_late_over_10pct": 0
+    },
+    "diagnostic_thresholds_are_descriptive_not_tests": true
+  }
+]

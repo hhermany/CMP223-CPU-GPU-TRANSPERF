@@ -1,0 +1,33 @@
+{
+  "test_returncode": 0,
+  "tests": 14,
+  "replay_command": [
+    "python3",
+    "auditoria-20261026/auditar_continuidade.py",
+    "--repo",
+    "/Users/hhermany/Documents/VS Code/pessoal/CMP223-CPU-GPU-TRANSPERF",
+    "--frozen-inputs",
+    "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns",
+    "--out",
+    "/var/folders/8t/g0v9qxls6vb44hnbqc49ryp00000gp/T/cmp223-replay-uuxnq5yt/result"
+  ],
+  "replay_returncode": 0,
+  "comparisons": [
+    {
+      "file": "condition-diagnostics.csv",
+      "sha256": "f680b248626d2ab85cb6b48d78f83a434bd4b54f5e01e4406bb56ec9511df30f",
+      "byte_identical": true
+    },
+    {
+      "file": "between-job-recheck.csv",
+      "sha256": "272c8a6d7e9e2fe2448d6e92fe2f6d5c30a9ac3c864b11ddb51442251872c3a6",
+      "byte_identical": true
+    },
+    {
+      "file": "platform-matrix.csv",
+      "sha256": "2d6e453dff39c3cd32db4cc5c3ed747c6272972eb7711095ce3816acebe4c3f0",
+      "byte_identical": true
+    }
+  ],
+  "scope": "Software validation and reproducible local analysis of frozen archived inputs; not physical GPU repetition or scientific approval."
+}

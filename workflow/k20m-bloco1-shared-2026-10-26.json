@@ -1,0 +1,63 @@
+{
+  "phase": "pilot",
+  "usage_authorized": true,
+  "analysis_engine": "guix-pack",
+  "analysis_partition": "shared",
+  "analysis_node": "draco2",
+  "n_decision": null,
+  "collection": {
+    "partition": "shared",
+    "nodelist": "draco3",
+    "time": "00:40:00",
+    "repetitions": 30,
+    "warmup": 5,
+    "seed": 242513,
+    "sizes_bytes": [
+      1024,
+      4096,
+      16384,
+      65536,
+      262144,
+      1048576,
+      4194304,
+      16777216,
+      67108864,
+      268435456
+    ],
+    "memory_modes": [
+      "pageable",
+      "pinned"
+    ],
+    "k_levels": [
+      1,
+      4,
+      16,
+      64
+    ]
+  },
+  "analysis_environment": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-analysis-descriptor-832024/environment.json",
+  "analysis_environment_sha256": "95737f7ce1e3bc952f9b037db1bc0a4c8228e1981e63cf93a29361b6dce3928f",
+  "purpose": "complete-missing-k20m-block1-calibration-not-formal",
+  "clock_preflight": true,
+  "snapshot_scope": "execution-only",
+  "formal_sizing_eligible": false,
+  "formal_approved": false,
+  "block": 1,
+  "calibration_protocol_sha256": "4d3b6bcb48d7e49e0cc7af71701d806345726c93e68424176fe2cd1b2690ebde",
+  "operational_amendment": {
+    "date": "2026-10-26",
+    "replaces_cancelled_collection_job": 833051,
+    "original_plan": "workflow/calibracao-20261024-v2-draco3-b1.json",
+    "change": "collection.partition: draco -> shared; same node, workload, seed, N, warmup and timing",
+    "jobs_requested": 1,
+    "scope": "K20m is a required Stage 1 target. Complete the missing calibration battery only; do not restart the superseded multi-host controller.",
+    "sample_size_rationale": "N=30 reproduces the parameters of the existing first calibration block; it is not the final sample size n_p and does not establish between-job precision.",
+    "user_authorization": "User explicitly requested executing the job if the host is free, while preserving the Stage 1 scope."
+  },
+  "expected_execution_hashes": {
+    "benchmark/gpu_transfer_benchmark.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "benchmark/clock_resolution.cpp": "963e035f55957346cc258be4d2e057dd2bf7588a2f198153f370caca0be2dfa2",
+    "scripts/fluxo_etapa2.py": "1d163c5911b45cfc1231e0dbd13ce653cf616bb0b445794edff1efcc37009d83",
+    "pcad/executar_campanha_pcad.py": "6a3ec2b2a35d4284c009ebf4778812f89997262b457553a19859f1d8e8e42422"
+  }
+}

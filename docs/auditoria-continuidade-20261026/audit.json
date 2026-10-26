@@ -1,0 +1,330 @@
+{
+  "observed_utc": "2026-10-26T13:16:59.231967+00:00",
+  "repo": "/Users/hhermany/Documents/VS Code/pessoal/CMP223-CPU-GPU-TRANSPERF",
+  "head_start": "3b744cd14214c6b38b83bbe71c7472f2275e76cc",
+  "head_end": "3b744cd14214c6b38b83bbe71c7472f2275e76cc",
+  "status_start": "M AGENTS.md\n M docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md\n M docs/CADERNO-CIENTIFICO-2026-10-24.md\n M docs/COBERTURA-UNIFORME-2026-10-25.md\n M docs/ERRATA-CONTEXTO-2026-10-26.md\n M docs/GUIA-ETAPA2-PARA-APRESENTAR.md\n M docs/INDICE-ETAPA2.md\n M docs/PENDENCIAS-ETAPA2.json\n M docs/RETOMADA-PARA-CONTINUACAO.md\n M docs/retomada/evidence-index.json\n M manuscript/etapa2-parcial.md\n M scripts/atualizar_apresentacao_etapa2.py\n?? campaigns/pcad-draco3-job833207_20261026T124832Z/\n?? docs/K20M-ETAPA2-2026-10-26.md\n?? docs/scientific-validation-20261026/k20m-833207/\n?? manuscript/evidence/k20m-832013-review-20261026/\n?? manuscript/evidence/k20m-calibration-20261026/\n?? scripts/auditar_calibracao_k20m_833207.py\n?? scripts/auditar_piloto_k20m_832013.py\n?? scripts/submeter_k20m_bloco1_20261026.py\n?? workflow/k20m-bloco1-shared-2026-10-26.json",
+  "status_end": "M AGENTS.md\n M docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md\n M docs/CADERNO-CIENTIFICO-2026-10-24.md\n M docs/COBERTURA-UNIFORME-2026-10-25.md\n M docs/ERRATA-CONTEXTO-2026-10-26.md\n M docs/GUIA-ETAPA2-PARA-APRESENTAR.md\n M docs/INDICE-ETAPA2.md\n M docs/PENDENCIAS-ETAPA2.json\n M docs/RETOMADA-PARA-CONTINUACAO.md\n M docs/retomada/evidence-index.json\n M manuscript/etapa2-parcial.md\n M scripts/atualizar_apresentacao_etapa2.py\n?? campaigns/pcad-draco3-job833207_20261026T124832Z/\n?? docs/K20M-ETAPA2-2026-10-26.md\n?? docs/scientific-validation-20261026/k20m-833207/\n?? manuscript/evidence/k20m-832013-review-20261026/\n?? manuscript/evidence/k20m-calibration-20261026/\n?? scripts/auditar_calibracao_k20m_833207.py\n?? scripts/auditar_piloto_k20m_832013.py\n?? scripts/submeter_k20m_bloco1_20261026.py\n?? workflow/k20m-bloco1-shared-2026-10-26.json",
+  "source_hashes": {
+    "AGENTS.md": "b1a02e6042253daeb466a469d9f8514d51efc4c3e1c028e9114bc211c49ca92a",
+    "docs/ERRATA-CONTEXTO-2026-10-26.md": "8b790df9aa13447c1de1b15bb454279e326d06a40948dc7fcc955c6c2c397845",
+    "docs/RETOMADA-PARA-CONTINUACAO.md": "2596629a3e1c09cd9bfb383e16673a65f1cd9b968b2e04ceaa30abd7e131287e",
+    "docs/INDICE-ETAPA2.md": "84a0573cd5129dd928164d01337c123eace71f379358e4612b37818e3adebf58",
+    "docs/PENDENCIAS-ETAPA2.json": "7922f274b0965ed4b1bc15ef6e2fde32165f93fdea9906089c6b6df0644eabce",
+    "docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md": "2a449f9ff267dbb0318e300880a824f07649c0b0484e4d1e70786cd2c169f445",
+    "docs/inventario-maquinas.md": "2cedc00c7da49c13cd9b14fb060714d46c21029068778b6cdd21941f6045b2d5",
+    "workflow/config.yaml": "e57115dd70f61da64493284173c7f54b57ab60d4687afbf3234186105aeb01d4",
+    "scripts/dimensionar_n.py": "508acbe454b372395500b0bd88f41c4b29f5dbc79b4a2e5bf85d0d847f4207d7",
+    "analysis/entre-jobs.R": "4c33cad3e9c031e6e7627cbeffe05d540cf40dc7c70f7eb547d8e959f6fa12fa",
+    "analysis/planejamento-latencia.R": "9cefd2894fa8ef63a81c3b40a6efc5cf39aacace02ea9fd8803ea8db7e86374c",
+    "benchmark/gpu_transfer_benchmark.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "benchmark/gpu_transfer_benchmark_hip.cpp": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+    "manuscript/scientific-review-20261024/campaign-index.csv": "6ad4a100bb515b916e30b5833789e4af7defb096f08fd7597dd97c0be01922f6",
+    "manuscript/scientific-review-20261024/entre-jobs/job-condition-summary.csv": "4bce74e1174f9a5c80f4c106b22491a137d64c908ece168437d0491d27850f5e",
+    "manuscript/scientific-review-20261024/RAW-INPUTS.json": "00037d4bdbdcc7eca2daf76ed5ed886d78d4987d4cbc5f5b5be47d4933608d4c"
+  },
+  "sources_changed_during_read": [],
+  "canonical_stage1": [
+    {
+      "path": "proposal/etapa1/CMP223-Etapa1-Proposta-ACM2_14.pdf",
+      "sha256": "462cef6e877b976c36835c7ae508c0c907dfa31593502507481c1be2828e5e95",
+      "tag_sha256": "462cef6e877b976c36835c7ae508c0c907dfa31593502507481c1be2828e5e95",
+      "identical": true
+    },
+    {
+      "path": "presentation/etapa1/CMP223-Etapa1-PPT.pptx",
+      "sha256": "a06ea8312cec38f00db7328252598d6ba51774c910a6afe35786bd49932a6c11",
+      "tag_sha256": "a06ea8312cec38f00db7328252598d6ba51774c910a6afe35786bd49932a6c11",
+      "identical": true
+    }
+  ],
+  "extra_input_roots": [],
+  "frozen_input_root": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/frozen-campaigns",
+  "required_platforms": [
+    {
+      "node": "beagle",
+      "gpu_model": "GTX 1080 Ti",
+      "backend": "CUDA",
+      "required_by_stage1": true,
+      "primary_index_jobs": 1,
+      "local_raw_campaigns": 2,
+      "local_raw_rows": 6400,
+      "local_raw_jobs": [
+        "832807",
+        "833006"
+      ],
+      "calibration_campaigns": 1,
+      "calibration_N": [
+        30
+      ],
+      "technical_errors": [],
+      "formal_sample_size_approved": false
+    },
+    {
+      "node": "saude",
+      "gpu_model": "GTX 1080 Ti",
+      "backend": "CUDA",
+      "required_by_stage1": true,
+      "primary_index_jobs": 3,
+      "local_raw_campaigns": 5,
+      "local_raw_rows": 20800,
+      "local_raw_jobs": [
+        "831983",
+        "832823",
+        "832825",
+        "832827",
+        "833018"
+      ],
+      "calibration_campaigns": 1,
+      "calibration_N": [
+        30
+      ],
+      "technical_errors": [],
+      "formal_sample_size_approved": false
+    },
+    {
+      "node": "cidia",
+      "gpu_model": "RTX 2080 Ti",
+      "backend": "CUDA",
+      "required_by_stage1": true,
+      "primary_index_jobs": 3,
+      "local_raw_campaigns": 5,
+      "local_raw_rows": 20800,
+      "local_raw_jobs": [
+        "831980",
+        "832813",
+        "832817",
+        "832821",
+        "833002"
+      ],
+      "calibration_campaigns": 1,
+      "calibration_N": [
+        30
+      ],
+      "technical_errors": [],
+      "formal_sample_size_approved": false
+    },
+    {
+      "node": "poti2",
+      "gpu_model": "RTX 4070",
+      "backend": "CUDA",
+      "required_by_stage1": true,
+      "primary_index_jobs": 3,
+      "local_raw_campaigns": 4,
+      "local_raw_rows": 19200,
+      "local_raw_jobs": [
+        "830181",
+        "830185",
+        "830189",
+        "833023"
+      ],
+      "calibration_campaigns": 1,
+      "calibration_N": [
+        30
+      ],
+      "technical_errors": [],
+      "formal_sample_size_approved": false
+    },
+    {
+      "node": "tupi4",
+      "gpu_model": "RTX 4090",
+      "backend": "CUDA",
+      "required_by_stage1": true,
+      "primary_index_jobs": 0,
+      "local_raw_campaigns": 2,
+      "local_raw_rows": 6400,
+      "local_raw_jobs": [
+        "832078",
+        "833110"
+      ],
+      "calibration_campaigns": 1,
+      "calibration_N": [
+        30
+      ],
+      "technical_errors": [],
+      "formal_sample_size_approved": false
+    },
+    {
+      "node": "grace2",
+      "gpu_model": "L40S",
+      "backend": "CUDA",
+      "required_by_stage1": true,
+      "primary_index_jobs": 0,
+      "local_raw_campaigns": 2,
+      "local_raw_rows": 6400,
+      "local_raw_jobs": [
+        "832072",
+        "833061"
+      ],
+      "calibration_campaigns": 1,
+      "calibration_N": [
+        30
+      ],
+      "technical_errors": [],
+      "formal_sample_size_approved": false
+    },
+    {
+      "node": "lunaris",
+      "gpu_model": "RX 7900 XT",
+      "backend": "HIP",
+      "required_by_stage1": true,
+      "primary_index_jobs": 3,
+      "local_raw_campaigns": 4,
+      "local_raw_rows": 19200,
+      "local_raw_jobs": [
+        "830183",
+        "830187",
+        "830191",
+        "833013"
+      ],
+      "calibration_campaigns": 1,
+      "calibration_N": [
+        30
+      ],
+      "technical_errors": [],
+      "formal_sample_size_approved": false
+    },
+    {
+      "node": "sirius",
+      "gpu_model": "RX 7900 XT",
+      "backend": "HIP",
+      "required_by_stage1": true,
+      "primary_index_jobs": 3,
+      "local_raw_campaigns": 5,
+      "local_raw_rows": 20800,
+      "local_raw_jobs": [
+        "831990",
+        "832829",
+        "832831",
+        "832833",
+        "833004"
+      ],
+      "calibration_campaigns": 1,
+      "calibration_N": [
+        30
+      ],
+      "technical_errors": [],
+      "formal_sample_size_approved": false
+    },
+    {
+      "node": "hype5",
+      "gpu_model": "Tesla K80",
+      "backend": "CUDA",
+      "required_by_stage1": true,
+      "primary_index_jobs": 3,
+      "local_raw_campaigns": 5,
+      "local_raw_rows": 20800,
+      "local_raw_jobs": [
+        "831992",
+        "832835",
+        "832837",
+        "832843",
+        "833048"
+      ],
+      "calibration_campaigns": 1,
+      "calibration_N": [
+        30
+      ],
+      "technical_errors": [],
+      "formal_sample_size_approved": false
+    },
+    {
+      "node": "draco3",
+      "gpu_model": "Tesla K20m",
+      "backend": "CUDA",
+      "required_by_stage1": true,
+      "primary_index_jobs": 0,
+      "local_raw_campaigns": 2,
+      "local_raw_rows": 6400,
+      "local_raw_jobs": [
+        "832013",
+        "833207"
+      ],
+      "calibration_campaigns": 1,
+      "calibration_N": [
+        30
+      ],
+      "technical_errors": [],
+      "formal_sample_size_approved": false
+    },
+    {
+      "node": "blaise",
+      "gpu_model": "Tesla P100-SXM2",
+      "backend": "CUDA",
+      "required_by_stage1": true,
+      "primary_index_jobs": 1,
+      "local_raw_campaigns": 2,
+      "local_raw_rows": 6400,
+      "local_raw_jobs": [
+        "832809",
+        "833016"
+      ],
+      "calibration_campaigns": 1,
+      "calibration_N": [
+        30
+      ],
+      "technical_errors": [],
+      "formal_sample_size_approved": false
+    }
+  ],
+  "distinct_gpu_models": 9,
+  "local_raw_campaigns": 38,
+  "local_raw_rows": 153600,
+  "raw_collisions": [],
+  "raw_technical_errors": 0,
+  "primary_index_jobs": 20,
+  "primary_raw_campaigns_missing_locally": [],
+  "primary_derived_cells": 3200,
+  "primary_raw_cells_independently_recomputed": 3200,
+  "primary_raw_mean_max_absolute_difference_ms": 4.263256414560601e-14,
+  "legacy_workflow_machine_keys": [
+    "beagle",
+    "cidia",
+    "grace1",
+    "poti2",
+    "tupi3",
+    "lunaris",
+    "hype5",
+    "draco1",
+    "blaise"
+  ],
+  "legacy_workflow_missing_named_platforms": [
+    "saude",
+    "sirius"
+  ],
+  "scope_conflict_candidates": [
+    {
+      "file": "docs/INDICE-ETAPA2.md",
+      "line": 10,
+      "text": "- A cobertura primária definida pelo usuário é um host por modelo físico distinto, com o mesmo B/M/D/K, CUDA em NVIDIA e HIP em AMD. Sirius repete Lunaris; não acrescenta modelo. O coletor ter gravado `AMD Radeon Graphics` em uma campanha específica é uma limitação daquele campo, não incerteza sobre o inventário. Ver `docs/ERRATA-CONTEXTO-2026-10-26.md`."
+    },
+    {
+      "file": "docs/INDICE-ETAPA2.md",
+      "line": 34,
+      "text": "2. Tratar a matriz como nove modelos físicos, conforme Etapa 1 e inventário. Escolher previamente um representante por modelo; Lunaris representa RX 7900 XT para a cobertura primária. Sirius é o mesmo modelo e seus dados existentes permanecem caracterização adicional de host."
+    },
+    {
+      "file": "docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md",
+      "line": 82,
+      "text": "- **Para a Etapa 3**, manter B/M/D/K e protocolo de sincronização único em um representante de cada um dos nove modelos identificados na Etapa 1 e no inventário do PCAD. Lunaris representa a RX 7900 XT para cobertura primária; Sirius é o mesmo modelo e não precisa de nova bateria de cobertura. Derivar `n_p` dos dados de piloto elegíveis e depois mapear observações a jobs sem confundir `N` e `J`; não presumir que N=30 seja suficiente."
+    },
+    {
+      "file": "docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md",
+      "line": 84,
+      "text": "- Escolher, antes da campanha, um representante por cada um dos nove modelos já identificados. Sirius fica como configuração adicional do modelo RX 7900 XT, não como modelo desconhecido."
+    },
+    {
+      "file": "docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md",
+      "line": 90,
+      "text": "2. Escolher previamente um host representante para cada um dos nove modelos identificados, sem seleção baseada nos resultados."
+    }
+  ],
+  "formal_authorized": false,
+  "limitations": [
+    "Diagnostics and t projections do not establish independence or normality.",
+    "Separate existing cohorts; no automatic pooling or dropping duplicate GPU models.",
+    "No live PCAD/GitHub state was queried. Archived jobs are historical.",
+    "H2D validation uses prefilled identical data: success does not detect every skipped/offset-wrong copy.",
+    "No formal job count follows from the number of GPU models or n0=10."
+  ]
+}

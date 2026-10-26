@@ -203,3 +203,15 @@ O pacote revisável atual é `../entregas/CMP223-Etapa2-preparacao-20261025T0916
 **Validação.** A cópia extraída contém a auditoria da janela dos seis jobs de 11/10 e o guia de apresentação. Os 4 testes específicos do deck e os 27 testes da suíte passaram dentro da extração. Registro: `docs/scientific-validation-20261025/final-package-validation-20261025T215822Z.json`. A apresentação e o PDF de histogramas já haviam sido inspecionados visualmente no Keynote e no Preview, respectivamente.
 
 **Limites.** O arquivo é uma preparação revisável, não uma submissão. Moodle não foi acessado para enviar o pacote, e nenhum benchmark novo foi iniciado.
+
+## K20m preservada no escopo e coleta retomada — 26/10/2026
+
+**Pergunta.** Por que a Tesla K20m, prometida na Etapa 1, não aparece no primeiro bloco de calibração N=30? Isso impede usar a GPU no estudo?
+
+**Evidência.** A consulta SSH/Slurm de 26/10 confirmou o piloto 832013 e a análise 832014 como `COMPLETED/0:0`. A tentativa posterior 833051, na partição dedicada `draco`, estava `CANCELLED` sem nó nem início; o registro anterior identifica a recusa de associação de grupo. Draco3 apareceu livre em `shared`. A auditoria local do piloto conferiu hashes e 160 condições × N=10, com a mesma fonte CUDA do bloco posterior. Os resultados descritivos foram acrescentados ao manuscrito. Fontes e valores sem arredondamento: `manuscript/evidence/k20m-832013-review-20261026/`.
+
+**Decisão.** A K20m é obrigatória no escopo; a restrição de uma partição não sustenta removê-la ou tratá-la como opcional. O usuário autorizou executar a bateria se o nó estivesse livre. Em 26/10 às 12:48:18 UTC, a verificação encontrou Draco3 `idle`, sem outro job no nó, e submeteu uma única reposição do bloco: coleta 833207 e análise 833208. Permanecem B/M/D/K, N=30, warmup=5 e seed=242513 da tentativa cancelada; a rota muda para `shared`. Os hashes do benchmark, relógio, fluxo e gerador Slurm e o descriptor Guix foram conferidos antes da submissão.
+
+**Estado observado.** Às 12:52:25 UTC, coleta `RUNNING` em Draco3 e análise `PENDING (Dependency)`. Recibo, plano e consulta arquivados em `docs/scientific-validation-20261026/k20m-833207/` e `workflow/k20m-bloco1-shared-2026-10-26.json`. O estado mais recente e a interpretação ficam centralizados em `docs/K20M-ETAPA2-2026-10-26.md`.
+
+**Limite.** A reposição calibra o mesmo workload e prevê 4.800 tempos; não fixa a amostra formal, não demonstra independência e não reativa o plano antigo de 10×11. O pacote candidato anterior ficou desatualizado após as correções de contexto e a inclusão da K20m; testes e hashes daquele build não validam esta redação.

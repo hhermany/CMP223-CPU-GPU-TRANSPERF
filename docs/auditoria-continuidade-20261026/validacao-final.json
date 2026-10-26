@@ -1,0 +1,28 @@
+{
+  "tests": 43,
+  "new_tests": 16,
+  "unit_test_returncode": 0,
+  "scope_verifier": "PASS",
+  "frozen_raw_campaigns": 38,
+  "frozen_raw_rows": 153600,
+  "primary_means_reconstructed": 3200,
+  "comparisons": [
+    {
+      "file": "condition-diagnostics.csv",
+      "sha256": "f680b248626d2ab85cb6b48d78f83a434bd4b54f5e01e4406bb56ec9511df30f",
+      "byte_identical": true
+    },
+    {
+      "file": "between-job-recheck.csv",
+      "sha256": "272c8a6d7e9e2fe2448d6e92fe2f6d5c30a9ac3c864b11ddb51442251872c3a6",
+      "byte_identical": true
+    },
+    {
+      "file": "platform-matrix.csv",
+      "sha256": "2d6e453dff39c3cd32db4cc5c3ed747c6272972eb7711095ce3816acebe4c3f0",
+      "byte_identical": true
+    }
+  ],
+  "formal_authorized": false,
+  "physical_benchmarks_submitted_by_this_review": 0
+}

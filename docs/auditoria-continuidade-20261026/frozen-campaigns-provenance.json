@@ -1,0 +1,382 @@
+[
+  {
+    "campaign": "pcad-beagle-job832807_20261023T135700Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-beagle-job832807_20261023T135700Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "801ba4be5b8c497c02a84956e1a07448c3c423364d245a5ca282cb9114d6c142",
+      "manifest.json": "73e2f63e62850306cb1824125ec9a81f0b0a1419131bc1b3809014ff4ca7a6ab",
+      "benchmark.stderr": "7f363ee534d5d8fdea69232bdc3f20783925f4e71e7b4b8be353c603859721a6"
+    }
+  },
+  {
+    "campaign": "pcad-beagle-job833006_20261024T230911Z",
+    "origin": "manuscript/evidence/calibration-20261024/raw-run-archives/20261024T162532Z-78fd2256.tar.gz::20261024T162532Z-78fd2256/source/campaigns/battery-833006-20261024T230859Z/campaigns/pcad-beagle-job833006_20261024T230911Z/transfer.csv",
+    "files": {
+      "benchmark.stderr": "f16b4ce2cefe6eec55b91aca931d5934914c23694c1c223da5bc3de02ff31a0f",
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "manifest.json": "08d3bdd3bb9cee129e060286551ae707b11e8bf9a036f57bca8d39f788045838",
+      "transfer.csv": "13f4304a47459e789c34500ecbaeea1a007af8f167ea6200afafa2ebc4e7e63d"
+    }
+  },
+  {
+    "campaign": "pcad-blaise-job832809_20261023T065756Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-blaise-job832809_20261023T065756Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "f62f015ba662f0b39d4267a541cf831962fed8ab4464f947e0f0e9ddcaac64ca",
+      "manifest.json": "8cca6339c5702163ac1d8b4816b73844865c7a509fb6ec60b307321bb2359f98",
+      "benchmark.stderr": "a04ca4ec4955d48314cb2a4863866c04fc305c4f594fd92eed3f0153bcac3cec"
+    }
+  },
+  {
+    "campaign": "pcad-blaise-job833016_20261024T193405Z",
+    "origin": "manuscript/evidence/calibration-20261024/raw-run-archives/20261024T163840Z-8342d7d5.tar.gz::20261024T163840Z-8342d7d5/source/campaigns/battery-833016-20261024T193400Z/campaigns/pcad-blaise-job833016_20261024T193405Z/transfer.csv",
+    "files": {
+      "benchmark.stderr": "1694496ee6d02e0454faade70b7f5c7a943063803f2a9afe3a3c929055ca4d3e",
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "manifest.json": "420dcb0a5e571682deb477a4649fe12911149f3626b47602411742d788b079d7",
+      "transfer.csv": "27ec34c873c1423ec8af910d84ba62312652565a3cc55b23d59c51347ea6a938"
+    }
+  },
+  {
+    "campaign": "pcad-cidia-job831980_20261017T203558Z",
+    "origin": "manuscript/evidence/inputs/pcad-cidia-job831980_20261017T203558Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "1323e550ef6be6970032221e436c12610f020748d39629cbe909ce6d1ead2ced",
+      "manifest.json": "c898d1f66634d21f934e92880feea4d194a980fc363b4439e2ffea712d6f2364",
+      "benchmark.stderr": "b627083d3d4a4f78ec834415f805f703e8b5bc557a8c767a87839fa62cf3bfa5"
+    }
+  },
+  {
+    "campaign": "pcad-cidia-job832813_20261023T041444Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-cidia-job832813_20261023T041444Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "3b0a99a9099a1437c0962692a4540f6e67b941815ef8812f4321280a808f269c",
+      "manifest.json": "4a08d0113bd2c65f691b739a7e901e23c2ba71e32eac8bd72e73122919ab1847",
+      "benchmark.stderr": "2b61030ff2bc7b62c8765167356cb9670b5f5be736a994e5949653cfce23d905"
+    }
+  },
+  {
+    "campaign": "pcad-cidia-job832817_20261023T042738Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-cidia-job832817_20261023T042738Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "62ec4e1f253ee851293ebec515bb0158cfc1549c79477387a1770ff6a0aa8ec3",
+      "manifest.json": "2f88e5e7cd02f264cf75d31dfab9d940915772d1cb66e87327dcb3e119f8bd72",
+      "benchmark.stderr": "216b8bb281cf992958392882f89bd2ae44209a7a411800fa7c382ad599742da7"
+    }
+  },
+  {
+    "campaign": "pcad-cidia-job832821_20261023T044006Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-cidia-job832821_20261023T044006Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "66bd195d3890d55abdef2a8d442c4335783caef9b8a817b219fc107861304a72",
+      "manifest.json": "f1bd6d24a1a49d55abc0fb838e2a7c4b25497bed7b4d0402cc8ef30983503fd3",
+      "benchmark.stderr": "3cb2196acc0efc85784bb95e199e5dfd46f661d7123f4e127de5fec7ee16f979"
+    }
+  },
+  {
+    "campaign": "pcad-cidia-job833002_20261024T162536Z",
+    "origin": "manuscript/evidence/calibration-20261024/raw-run-archives/20261024T162528Z-ccc41441.tar.gz::20261024T162528Z-ccc41441/source/campaigns/battery-833002-20261024T162531Z/campaigns/pcad-cidia-job833002_20261024T162536Z/transfer.csv",
+    "files": {
+      "benchmark.stderr": "4799b7d389acdd968ef586dc49bcc5d86a6c569fda96e73496895dad32dacf3a",
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "manifest.json": "7bd710bd515a8886460d9fddec38ab0bfeb043515b805856316c11e682110fa2",
+      "transfer.csv": "bd0992b83ea09f59a67b25d7ada901f58138c45d8fa296e1c781f5244ee31f48"
+    }
+  },
+  {
+    "campaign": "pcad-draco3-job832013_20261017T212230Z",
+    "origin": "manuscript/evidence/inputs/pcad-draco3-job832013_20261017T212230Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "a27bc0a39ca241cf0edc4a96a42ff895799437346c4010ea961cccfd374831d5",
+      "manifest.json": "f6521ce71de99561bd69da355fff3b830c9a3f59d0b180ce3255f6d3db8fe930",
+      "benchmark.stderr": "557b95cde7b35536475947c53423317e268d0356085ff27e3db15b1797263f28"
+    }
+  },
+  {
+    "campaign": "pcad-draco3-job833207_20261026T124832Z",
+    "origin": "campaigns/pcad-draco3-job833207_20261026T124832Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "5b8f452d2e366b5207dd5e9518cf1ca5b04aeac35b2385264496aa0a4b15ada7",
+      "manifest.json": "230e3bff283408c3ab83ed0599474cf46119a68112a0b6b45a915fc175ff7492",
+      "benchmark.stderr": "52d2ac6c628dec93b4d70aa6fefd5d2adc76bca3abe14cf0142c62ca290bcdc5"
+    }
+  },
+  {
+    "campaign": "pcad-grace2-job832072_20261018T031937Z",
+    "origin": "manuscript/evidence/inputs/pcad-grace2-job832072_20261018T031937Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "5bdb0012102d26b4132fef210a1b4c752cecca99c8ef3b535b2df7ba49a093d8",
+      "manifest.json": "0006a5ae71fa8f30cc612b46f32198f39022bc46b02ccc95c0fc48cdedb9630b",
+      "benchmark.stderr": "d96ca97b4565636ec89613500dff8751eaf1bb7d96fa7a2340032bed5e2ccdaa"
+    }
+  },
+  {
+    "campaign": "pcad-grace2-job833061_20261025T114148Z",
+    "origin": "manuscript/evidence/calibration-20261024/raw-run-archives/20261024T233014Z-75feb070.tar.gz::20261024T233014Z-75feb070/source/campaigns/battery-833061-20261025T114145Z/campaigns/pcad-grace2-job833061_20261025T114148Z/transfer.csv",
+    "files": {
+      "benchmark.stderr": "060bae049c2a29dab84ca1dbfb30d7d174160fd4648d5b7a716309c5b23b4c4f",
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "manifest.json": "55ea97a3bb0247fc1143da5fc9528b3752a08cdc77b20659e8044df0fdeff449",
+      "transfer.csv": "0b220d7993b2434d01ca592d59888a11c16496ac889d2819ea4c841849621b0d"
+    }
+  },
+  {
+    "campaign": "pcad-hype5-job831992_20261017T204955Z",
+    "origin": "manuscript/evidence/inputs/pcad-hype5-job831992_20261017T204955Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "e385faa8b774cf480c5df3a12deb2646ef0034f440e33031e095bf007d022f68",
+      "manifest.json": "b4196f57a2b323c46d3068c03b73f7db4229dffb815fc499777ddbfbb110a89f",
+      "benchmark.stderr": "fdcc6529686706f5c77a20bcd5ff39a90541d7e4fd096720011b62824e7c8bdc"
+    }
+  },
+  {
+    "campaign": "pcad-hype5-job832835_20261023T054022Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-hype5-job832835_20261023T054022Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "b2430aa5135a0f2fde3f2e9608e206457a694651961a510051576bc7d3ef250d",
+      "manifest.json": "124d429795d0a461c64e0387e975bdd25d69b921074b6ec49aa0a0fc68ee2380",
+      "benchmark.stderr": "5bfb677a187270a72929a69950ca5e42827c8910a88eee6b4f0a324534f6c4c6"
+    }
+  },
+  {
+    "campaign": "pcad-hype5-job832837_20261023T055220Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-hype5-job832837_20261023T055220Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "ee369bd7f66f1c18a3babf8a7627dc65001823cd010617562cdf08252cd214f7",
+      "manifest.json": "2323de3a75333c5e9af780ff01af68202c61bce6ff54285a9983bcd51c3f00a3",
+      "benchmark.stderr": "34fecb7762960a8fc1a3c489481fb02af70f1e66c2035488aeec5c0dfb35d6d9"
+    }
+  },
+  {
+    "campaign": "pcad-hype5-job832843_20261023T133124Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-hype5-job832843_20261023T133124Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "67319864de449378ce11ea1d9aff3d04a7697cee6f58125972e79869b22ae165",
+      "manifest.json": "4d572e49a7e7b9a7b560a7d50ee622d4bd4cf5373fc7707f36663ee86c72abee",
+      "benchmark.stderr": "0d743505f7ab1721b38819d918cc0174427b61089f7facca45c97c77b85e9ca4"
+    }
+  },
+  {
+    "campaign": "pcad-hype5-job833048_20261024T203354Z",
+    "origin": "manuscript/evidence/calibration-20261024/raw-run-archives/20261024T194454Z-b0e12ebb.tar.gz::20261024T194454Z-b0e12ebb/source/campaigns/battery-833048-20261024T203348Z/campaigns/pcad-hype5-job833048_20261024T203354Z/transfer.csv",
+    "files": {
+      "benchmark.stderr": "cd9dcbbc56f40b25f20b6d3c50f9ffffd2aba69072c9c096418f0d23f61b6fdf",
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "manifest.json": "86ccddb0b26920a07344aacabaf05b12596b52e7c02d5661123b091a46791f14",
+      "transfer.csv": "be5bd3ded8f0ba4a70527321fc596e1730b2008b5197173d6ae4a4645984dabd"
+    }
+  },
+  {
+    "campaign": "pcad-lunaris-job830183_20261011T051814Z",
+    "origin": "manuscript/evidence/inputs/0-pcad-lunaris-job830183_20261011T051814Z/transfer.csv",
+    "files": {
+      "transfer.csv": "6702d4c4ae691aed59f78322a5b57719319a0e935f6cd04cfcad163059bc3ce0",
+      "manifest.json": "0945f4d3d6755c923814e9ca91b1c2dfe24582ed87988eaaaba10d303a0c633e",
+      "benchmark_source.cpp": "f22cb0b2cf25e6c4fc79af935baa522d7d185bf0fdbb495b65a714b7590c6a0c",
+      "benchmark.stderr": "be0eec34bd5d7fef0c366f1ba37626c1b0eeb370eaf80ec54db4b26d7423701c"
+    }
+  },
+  {
+    "campaign": "pcad-lunaris-job830187_20261011T052144Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-lunaris-job830187_20261011T052144Z/transfer.csv",
+    "files": {
+      "transfer.csv": "06a7e31fb836ef07ef1697cec69ab4572ee02b8b9d1aeaf798c9cdf609654b78",
+      "manifest.json": "6915bdf27197826c9d26d735da856a5aece8b2ca65a45605e05f2c727dc81051",
+      "benchmark_source.cpp": "f22cb0b2cf25e6c4fc79af935baa522d7d185bf0fdbb495b65a714b7590c6a0c",
+      "benchmark.stderr": "4a5111beab22acc85e4b51a25a1a4dc1ff6d5595f504feb8cfeafa2246221c51"
+    }
+  },
+  {
+    "campaign": "pcad-lunaris-job830191_20261011T052516Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-lunaris-job830191_20261011T052516Z/transfer.csv",
+    "files": {
+      "transfer.csv": "6990e033ccd2fe650def732c9b7ae60b243488314e34a7cef8706a48fafd3d89",
+      "manifest.json": "6ef1d23389c87a3aaa7a88dee32fe64db75dfea79e71a64bd69538002885148e",
+      "benchmark_source.cpp": "f22cb0b2cf25e6c4fc79af935baa522d7d185bf0fdbb495b65a714b7590c6a0c",
+      "benchmark.stderr": "94f28247cd94df442639c73b94492fcdf71c528ec6fd70ef3c9b15eb9b3ac86c"
+    }
+  },
+  {
+    "campaign": "pcad-lunaris-job833013_20261024T163643Z",
+    "origin": "manuscript/evidence/calibration-20261024/raw-run-archives/20261024T163628Z-0a733971.tar.gz::20261024T163628Z-0a733971/source/campaigns/battery-833013-20261024T163639Z/campaigns/pcad-lunaris-job833013_20261024T163643Z/transfer.csv",
+    "files": {
+      "benchmark.stderr": "44fbb083a45c35d5e741771ec141547d0a917c944cc67376119c332fcb985bee",
+      "benchmark_source.cpp": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+      "manifest.json": "db9aad3e45cc80e68ecdccff1ebcec6e70eeff9e088164a0f14e840b9265cb2b",
+      "transfer.csv": "588850dcf71ff71f051cfd4ee6f16e9f124d6cfaae53129ef4a1808d33f11bd8"
+    }
+  },
+  {
+    "campaign": "pcad-poti2-job830181_20261011T051812Z",
+    "origin": "manuscript/evidence/inputs/0-pcad-poti2-job830181_20261011T051812Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "d831ae07d506847d729b2887c67b36cc9d2cf15a42e5c98d32eb3ab6cd1379ad",
+      "transfer.csv": "078aecb6362da10badcf192a8df6905249553f6dc9ef84c3b88e8e365b5964a3",
+      "manifest.json": "07748b96903dc44bc45c20170396f60091911eb57366bca3cc67e732ea45f60c",
+      "benchmark.stderr": "a7dc61caad9a72bf717e5535cd236f1562ead60f1eef5c9f6a5460c9f2c663ee"
+    }
+  },
+  {
+    "campaign": "pcad-poti2-job830185_20261011T052142Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-poti2-job830185_20261011T052142Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "d831ae07d506847d729b2887c67b36cc9d2cf15a42e5c98d32eb3ab6cd1379ad",
+      "transfer.csv": "fc3a524e4f408cd2521cdc43a6e1067e9bcc95c89ba40bc93c718f5b8b04b72a",
+      "manifest.json": "6e8451e44a46f5931e72a5856643f565dd5d63abea590838cc26379962c4bb46",
+      "benchmark.stderr": "c763684db1e599c8d4c49fe89fa9c4b079ee2c157cf188280d3b573d86181737"
+    }
+  },
+  {
+    "campaign": "pcad-poti2-job830189_20261011T052515Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-poti2-job830189_20261011T052515Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "d831ae07d506847d729b2887c67b36cc9d2cf15a42e5c98d32eb3ab6cd1379ad",
+      "transfer.csv": "81052529d2198107ab7b3536149d4990f7bd1a8e184dbcbe1086196da2f010c3",
+      "manifest.json": "2e985ec34af2ad9dbd9933e5dbfd6bd40868ccb4d1170678ec65aeb94a181b95",
+      "benchmark.stderr": "7d8a2f89f31b6b61ede264ee287e47c31a198be2d49e8e2e63dfa81958384f51"
+    }
+  },
+  {
+    "campaign": "pcad-poti2-job833023_20261025T155942Z",
+    "origin": "campaigns/pcad-poti2-job833023_20261025T155942Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "10817404e50fd83a55f159ace1c5e73f50ce74f83ab589e30f7842521b0c46ab",
+      "manifest.json": "084f6708130fe248e9d646a6cf74cb48a9cf72be82cec66e5479f597358b1230",
+      "benchmark.stderr": "5106f7b704411a25c78760edb37e3a00fc1dda86a00b3269d2c5d789017afae0"
+    }
+  },
+  {
+    "campaign": "pcad-saude-job831983_20261017T204138Z",
+    "origin": "manuscript/evidence/inputs/pcad-saude-job831983_20261017T204138Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "a768c76a4692ad8b3f36b7fd6904cd905545e54e0194cc2b9898f6599189ea32",
+      "manifest.json": "e6ebf12e932add597715cc5bf4b1f1ce819555b7c83bf1eda22c8b362f30605d",
+      "benchmark.stderr": "3d06f2535945d3b33eee867d135fcbddc306f32ac4dececfd23d1c0c473e3b20"
+    }
+  },
+  {
+    "campaign": "pcad-saude-job832823_20261023T045259Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-saude-job832823_20261023T045259Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "7739bdc1168c35f4556ed6389dd4971f104c5886ee988ec32b7afca069c957be",
+      "manifest.json": "df5353b15717ee3ef66c93cd8251b5c17b7665ff2a9417fa1a3d38f762a9659a",
+      "benchmark.stderr": "d1797b1682bff3c4ab6f654b1f0536c51d8894623ee31b8c8cc4e7b8a0eefdb2"
+    }
+  },
+  {
+    "campaign": "pcad-saude-job832825_20261023T050229Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-saude-job832825_20261023T050229Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "0509d14c9d45afbda66c0fd8a0f87f6f781f68e322da305232ead689466fb89d",
+      "manifest.json": "07841ecc7979d59240875be8ebf5a1591fbd9528d162b951384625a48e4bc241",
+      "benchmark.stderr": "b0ceecf7e0a9bb90660f2e60fa009e3d2c49a0a055e5ce96e4c7a9c9411da725"
+    }
+  },
+  {
+    "campaign": "pcad-saude-job832827_20261023T051208Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-saude-job832827_20261023T051208Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "36a3dc9236d9230a153bdc91d6ed559ce9a0ff92c41a5fbe38783e0074fda1da",
+      "manifest.json": "d711c9b6c049a187b37940c6f6b8149d2047ca691b666deb9e0aa5cebca3b70d",
+      "benchmark.stderr": "f17c9d1fe8c1e6834129c8f65518fe2b70a56cecb16dab52473bab00a6d52b86"
+    }
+  },
+  {
+    "campaign": "pcad-saude-job833018_20261024T164310Z",
+    "origin": "manuscript/evidence/calibration-20261024/raw-run-archives/20261024T164259Z-86c57c16.tar.gz::20261024T164259Z-86c57c16/source/campaigns/battery-833018-20261024T164304Z/campaigns/pcad-saude-job833018_20261024T164310Z/transfer.csv",
+    "files": {
+      "benchmark.stderr": "e12a06856ce9fbe7799f7529308ee29960256963587541522ce4f4c210b803af",
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "manifest.json": "ddb7a95237ace210e2b43749e6988250d0fee515cf359a4b84932c06e5c30060",
+      "transfer.csv": "864744a6755f6a4a3a9f2fa794d6bd9c1b1aed7fc65abd99fc22cabc0d511714"
+    }
+  },
+  {
+    "campaign": "pcad-sirius-job831990_20261017T204607Z",
+    "origin": "manuscript/evidence/inputs/pcad-sirius-job831990_20261017T204607Z/transfer.csv",
+    "files": {
+      "transfer.csv": "d14db26d3ccb1007ec2a5cdcf0edf0bd8a96496fdccbeb5129448c82252ca883",
+      "manifest.json": "4c9281722b3263c4644919a8deb162e77997b18b9126658cbff825e2fcd52490",
+      "benchmark_source.cpp": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+      "benchmark.stderr": "6f33205247127d81274adbb1b00f635482b961d657162595abc8ca3395916ec4"
+    }
+  },
+  {
+    "campaign": "pcad-sirius-job832829_20261023T052209Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-sirius-job832829_20261023T052209Z/transfer.csv",
+    "files": {
+      "transfer.csv": "23d06073c44e2389084d8a67ecb28d2fa9401239d368e323f0bfd498592523cd",
+      "manifest.json": "a586f678751f0d2317d779a4c357a2314ee749837e8b5da7e5b839716a3389fa",
+      "benchmark_source.cpp": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+      "benchmark.stderr": "94f176778ff761756d595d1531e86ebbb49399e6d0c98b0764c53ffe61b9ab85"
+    }
+  },
+  {
+    "campaign": "pcad-sirius-job832831_20261023T052802Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-sirius-job832831_20261023T052802Z/transfer.csv",
+    "files": {
+      "transfer.csv": "6ec237cb4e95616cdcf163c3be9ba5dd19175bb46f9f89bb099fe77727b7ab1a",
+      "manifest.json": "1ff7dbb6242d7e63617f1f906081ba9bfeec51644b199a1385ab5d6e9f235031",
+      "benchmark_source.cpp": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+      "benchmark.stderr": "714fb331e0e4e127017cc44d87c2cac4ce156cb53d178f2324012dfc4fad3d1b"
+    }
+  },
+  {
+    "campaign": "pcad-sirius-job832833_20261023T053350Z",
+    "origin": "/Users/hhermany/Documents/ChatGPT/CMP223/auditoria-20261026/primary-raw/scientific-inputs-20261024/inputs/pcad-sirius-job832833_20261023T053350Z/transfer.csv",
+    "files": {
+      "transfer.csv": "23fee5f8e2afdffcfff5b399a543032d609bed1564e7a290633c99de5bf898ca",
+      "manifest.json": "2d213c84fedc0f55ef0def3a0be98379a131eb8a75dec462a085485229c9b8a2",
+      "benchmark_source.cpp": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+      "benchmark.stderr": "7645ca86526abf5f4dd622ece7e6c2aaf9eebea556675f82040825bab93894fe"
+    }
+  },
+  {
+    "campaign": "pcad-sirius-job833004_20261024T162537Z",
+    "origin": "manuscript/evidence/calibration-20261024/raw-run-archives/20261024T162530Z-56cd6c4e.tar.gz::20261024T162530Z-56cd6c4e/source/campaigns/battery-833004-20261024T162534Z/campaigns/pcad-sirius-job833004_20261024T162537Z/transfer.csv",
+    "files": {
+      "benchmark.stderr": "7c241daa76d920ceb7a5b3ecbe1d462540a83433d47f7209c9de364d59482148",
+      "benchmark_source.cpp": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+      "manifest.json": "ca8adc884cc211e03a94d49e3f977ac4660f9d9ec0cfe2b4200bf5c20cc3aecd",
+      "transfer.csv": "40b2c1f9a1276815cc25c61fb6f976bfff9f22207597b4284256aeb513b64a84"
+    }
+  },
+  {
+    "campaign": "pcad-tupi4-job832078_20261018T063429Z",
+    "origin": "manuscript/evidence/inputs/pcad-tupi4-job832078_20261018T063429Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "25a777f1527b5a8ff81957d7a0bd81d26ed04108eebc3bbfd6478d0ce4b81bbc",
+      "manifest.json": "51b62d83a6a8f0d7c33fe5a5743d324e2098f6e7a3da8cacb0afffc2f32af7ee",
+      "benchmark.stderr": "4bf7fb30e52f6961283757abc194037d9d44ba6e126173234b05ad5e65ef0073"
+    }
+  },
+  {
+    "campaign": "pcad-tupi4-job833110_20261025T171018Z",
+    "origin": "campaigns/pcad-tupi4-job833110_20261025T171018Z/transfer.csv",
+    "files": {
+      "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "transfer.csv": "6840f4732ff69b0cefd3ed1effab6b80d8bb46b7501c4eb932327815a92242ab",
+      "manifest.json": "554a208c0ad92bd56bf66dc3411db257cb147af6e0d22527279fa8e18cebe167",
+      "benchmark.stderr": "87b401d7ed41d3dd793b52e85254c1e6e808349947c43245edbd397bcbf111df"
+    }
+  }
+]

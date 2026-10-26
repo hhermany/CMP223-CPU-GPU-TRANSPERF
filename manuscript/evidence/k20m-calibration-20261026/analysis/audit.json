@@ -1,0 +1,93 @@
+{
+  "result": "PASS_TECHNICAL_AND_ARITHMETIC",
+  "collection_job": 833207,
+  "analysis_job": 833208,
+  "analysis_script": "scripts/auditar_calibracao_k20m_833207.py",
+  "analysis_script_sha256": "7afa0d7a017c6e4f45653d413ee5059c1fc1b798b36d24dbefbcc9c263300685",
+  "campaign": "campaigns/pcad-draco3-job833207_20261026T124832Z",
+  "campaign_timestamp_utc": "2026-10-26T12:48:32.023209+00:00",
+  "completed_utc": "2026-10-26T13:05:34.723710+00:00",
+  "archive_sha256": "177839a67194575be15617b151217a57f081dac389818974eee8eaa578be0149",
+  "package_hashes_verified": 525,
+  "source_snapshot_hashes_verified": 326,
+  "csv_sha256": "5b8f452d2e366b5207dd5e9518cf1ca5b04aeac35b2385264496aa0a4b15ada7",
+  "benchmark_source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+  "plan_sha256": "42d294ee9dd930e41fddf6e967dd286c383d53ba10e1e8da16c032546e7c5966",
+  "validation": {
+    "result": "PASS",
+    "campaign": "campaigns/pcad-draco3-job833207_20261026T124832Z",
+    "rows": 4800,
+    "conditions": 160,
+    "repetitions": 30
+  },
+  "clock_preflight_returncode": 0,
+  "engine_validation": {
+    "status": "PASS",
+    "engine": "guix-pack",
+    "descriptor_sha256": "95737f7ce1e3bc952f9b037db1bc0a4c8228e1981e63cf93a29361b6dce3928f",
+    "embedded_pngs": 2,
+    "csv_sha256": "5b8f452d2e366b5207dd5e9518cf1ca5b04aeac35b2385264496aa0a4b15ada7"
+  },
+  "independent_R_summary_values_verified": 480,
+  "between_job_descriptive_comparison": {
+    "reference_job": 832013,
+    "comparison_job": 833207,
+    "conditions": 160,
+    "median_absolute_change_percent": 1.0577428445634696,
+    "max_absolute_change_percent": 8.905593074780317,
+    "scope": "Two unequal-N allocations on different dates; descriptive differences, without pooling, causal attribution or equivalence inference."
+  },
+  "selected_256MiB_K1": [
+    {
+      "bytes": 268435456,
+      "host_memory": "pageable",
+      "direction": "D2H",
+      "k": 1,
+      "N": 30,
+      "J": 1,
+      "mean_elapsed_ms": 93.51156176666667,
+      "mean_GBps": 2.8713344333333333,
+      "measured_window_GBps": 2.8706124775224007
+    },
+    {
+      "bytes": 268435456,
+      "host_memory": "pinned",
+      "direction": "D2H",
+      "k": 1,
+      "N": 30,
+      "J": 1,
+      "mean_elapsed_ms": 40.192819166666666,
+      "mean_GBps": 6.678878533333333,
+      "measured_window_GBps": 6.6786919048122675
+    },
+    {
+      "bytes": 268435456,
+      "host_memory": "pageable",
+      "direction": "H2D",
+      "k": 1,
+      "N": 30,
+      "J": 1,
+      "mean_elapsed_ms": 91.50146233333334,
+      "mean_GBps": 2.9337468666666666,
+      "measured_window_GBps": 2.9336739452546525
+    },
+    {
+      "bytes": 268435456,
+      "host_memory": "pinned",
+      "direction": "H2D",
+      "k": 1,
+      "N": 30,
+      "J": 1,
+      "mean_elapsed_ms": 43.194044833333336,
+      "mean_GBps": 6.214779533333333,
+      "measured_window_GBps": 6.214640398595996
+    }
+  ],
+  "limits": [
+    "One new allocation, N=30 per condition; not thirty independent jobs.",
+    "Acquired on 26 October, separately from the 24-25 October cohort; do not infer a common randomized temporal block.",
+    "Together with the older N=10 pilot there are two identified K20m collection jobs; do not pool all forty observations as independent.",
+    "Technical validity and arithmetic agreement do not establish independence, causal isolation or final sample-size adequacy.",
+    "Formal sampling remains unapproved; retain all Stage 1 target models."
+  ]
+}

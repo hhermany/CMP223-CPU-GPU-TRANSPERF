@@ -1,0 +1,14 @@
+{
+  "deck": "presentation/etapa2/CMP223-Etapa2-Parcial.pptx",
+  "deck_sha256": "bf366a8a9024f7d1b1132eba2a0c210df17b86fb7e1db33b1d187f23ed14684a",
+  "baseline_commit": "3b744cd",
+  "changed_package_parts": [
+    "ppt/notesSlides/notesSlide12.xml",
+    "ppt/slides/slide12.xml"
+  ],
+  "active_slides": 9,
+  "tests": "4 specific presentation tests PASS",
+  "test_log": "docs/scientific-validation-20261026/k20m-833207/presentation-tests.stdout.txt",
+  "visual_review": "Slide 8 opened and visually inspected in Keynote on 26 October after regeneration; no clipping. Other active slides retain the prior version content.",
+  "full_stage2_package": "STALE_REBUILD_REQUIRED"
+}

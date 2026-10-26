@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-10-26T13:15:46.833001+00:00",
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "-o",
+    "ServerAliveInterval=10",
+    "-o",
+    "ServerAliveCountMax=2",
+    "hhermany@gppd-hpc.inf.ufrgs.br",
+    "date -u +%FT%TZ; sacct -X -j 832013,832014,833051,833207,833208 --format=JobIDRaw,Partition,NodeList,State,ExitCode,Elapsed -P; sinfo -N -n draco3 -o \"%N %P %t %G\""
+  ],
+  "returncode": 0,
+  "stdout": "2026-10-26T13:15:46Z\nJobIDRaw|Partition|NodeList|State|ExitCode|Elapsed\n832013|shared|draco3|COMPLETED|0:0|00:05:03\n832014|shared|draco7|COMPLETED|0:0|00:01:25\n833051|draco|None assigned|CANCELLED by 2293|0:0|00:00:00\n833207|shared|draco3|COMPLETED|0:0|00:14:36\n833208|shared|draco2|COMPLETED|0:0|00:02:37\nNODELIST PARTITION STATE GRES\ndraco3 shared* idle gpu:k20m:1(S:1)\n",
+  "stderr": ""
+}
