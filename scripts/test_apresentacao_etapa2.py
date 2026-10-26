@@ -101,7 +101,7 @@ class PresentationTests(unittest.TestCase):
             calibration = ET.fromstring(archive.read("ppt/slides/slide14.xml"))
             self.assertEqual(len(calibration.findall(f".//{{{P}}}pic")), 2)  # logo e gráfico
 
-    def test_build_preserves_ai_disclosure_notes_and_stage3_limits(self):
+    def test_build_preserves_ai_disclosure_and_explains_stage2_n_and_j(self):
         data = json.loads(DATA.read_text())
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "presentation.pptx"
@@ -113,10 +113,18 @@ class PresentationTests(unittest.TestCase):
                 for phrase in ("ChatGPT/Codex", "Claude Code/Cowork", "Perplexity",
                                "Projeto.pdf", "nenhuma medição foi gerada por IA"):
                     self.assertIn(phrase, ai_text)
-                stage3 = " ".join(shape_texts(archive, slides[7]))
-                self.assertIn("semi-amplitude relativa ≤5%", stage3)
-                self.assertIn("Campanha formal não aprovada", stage3)
-                self.assertIn("Sirius sem SKU", stage3)
+                status = " ".join(shape_texts(archive, slides[7]))
+                self.assertIn("Resultados parciais e limites da Etapa 2", status)
+                self.assertIn("N=30 repetições por condição", status)
+                self.assertIn("4.800 medidas/job", status)
+                self.assertIn("semi-amplitude relativa ≤5%", status)
+                self.assertIn("não 30 jobs", status)
+                self.assertIn("Plano 10×11 supersedido", status)
+                self.assertIn("campanha formal não aprovada", status)
+                note = ET.fromstring(archive.read("ppt/notesSlides/notesSlide12.xml"))
+                note_text = " ".join(node.text or "" for node in note.findall(f".//{{{A}}}t"))
+                self.assertIn("N=30 são 30 repetições de cada condição dentro de um job", note_text)
+                self.assertIn("110 jobs", note_text)
                 limits = " ".join(shape_texts(archive, slides[6]))
                 self.assertIn("não a coleta nem todo o estudo", limits)
                 notes = ET.fromstring(archive.read("ppt/notesSlides/notesSlide5.xml"))

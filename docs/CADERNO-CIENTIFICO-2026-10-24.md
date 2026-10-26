@@ -1,6 +1,6 @@
 # Caderno de revisão — 24/10/2026
 
-> **Registro histórico, não plano vigente:** a decisão abaixo de dez jobs por onze nós foi uma proposta de calibração feita em 24/10. A auditoria de 25/10 cruzou-a com a Etapa 1 (onze configurações, nove modelos) e com a orientação posterior do usuário (um host por modelo); concluiu que 10×11 não deriva da proposta, repete modelos e está supersedida. Não submeter esse plano. Ver `docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md`.
+> **Registro histórico, não plano vigente:** a proposta antiga de dez jobs por onze nós, cada um com N=30, foi feita em 24/10 e projetava 110 jobs. N=30 significa 30 medições por condição dentro de cada job (4.800 tempos para 160 condições); J conta jobs separados. A auditoria de 25/10 concluiu que 10×11 não deriva da Etapa 1, repete modelos e está supersedida. Não submeter esse plano como requisito da Etapa 2. Ver `docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md`.
 
 Pergunta: os pilotos replicados sustentam a precisão anunciada e modelos adequados?
 

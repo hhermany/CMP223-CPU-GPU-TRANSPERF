@@ -101,49 +101,48 @@ TEXT = {
             "Snapshots pré/pós não provam estabilidade; calibração não aprova campanha formal.",
     },
     12: {
-        "Progresso e próximos passos": "Progresso, precisão e próximos passos",
+        "Progresso e próximos passos": "Resultados parciais e limites da Etapa 2",
         "Pipeline verificado; precisão e controles ainda em avaliação.":
-            "Base: 20 jobs/89.600 medidas. Calibração: 10 hosts, J=1/N=30; modelos repetidos.",
+            "Calibração: 10 hosts; J=1 job/host; N=30 repetições por condição (4.800 medidas/job).",
         "Concluir pilotos replicados, precisão e cobertura; integrar novos resultados.":
             "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.",
         "Apoio de IA documentado; revisão e interpretação pelo autor antes da entrega.":
-            "Etapa 3: um host por modelo; fechar estimando, N/J e controles antes da campanha formal.",
+            "N=30 são repetições por condição, não 30 jobs. Plano 10×11 supersedido; campanha formal não aprovada.",
     },
 }
 
 AI_TEXT = {
     "ETAPA 2": "TRANSPARÊNCIA",
-    "Progresso, precisão e próximos passos": "Uso de IA e responsabilidade",
-    "Base: 20 jobs/89.600 medidas. Calibração: 10 hosts, J=1/N=30; modelos repetidos.":
+    "Resultados parciais e limites da Etapa 2": "Uso de IA e responsabilidade",
+    "Calibração: 10 hosts; J=1 job/host; N=30 repetições por condição (4.800 medidas/job).":
         "Agentes: ChatGPT/Codex (OpenAI) nesta revisão; Claude Code/Cowork e Perplexity em etapas anteriores, como declarado no histórico.",
     "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.":
         "Dados: repositório, PCAD, Moodle, Projeto.pdf e Etapa 1. Método: cruzar código, hashes, logs e rubrica; qualificar o que não tem suporte.",
-    "Etapa 3: um host por modelo; fechar estimando, N/J e controles antes da campanha formal.":
+    "N=30 são repetições por condição, não 30 jobs. Plano 10×11 supersedido; campanha formal não aprovada.":
         "Auxílio em texto, scripts, tabelas, análises e slides. Nenhuma medição gerada por IA; cálculos conferidos com Python/NumPy e Guix/R. Grupo deve defender método e limites na apresentação.",
 }
 
 AI_BODY_TEXT = {
     AI_TEXT[key]
     for key in (
-        "Base: 20 jobs/89.600 medidas. Calibração: 10 hosts, J=1/N=30; modelos repetidos.",
+        "Calibração: 10 hosts; J=1 job/host; N=30 repetições por condição (4.800 medidas/job).",
         "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.",
-        "Etapa 3: um host por modelo; fechar estimando, N/J e controles antes da campanha formal.",
+        "N=30 são repetições por condição, não 30 jobs. Plano 10×11 supersedido; campanha formal não aprovada.",
     )
 }
 
 PROGRESS_NOTE = (
-    "Síntese: base revisada de 20 jobs/89.600 medidas; Etapa 1 lista 11 configurações host e nove modelos nomeados. "
+    "Síntese da entrega parcial da Etapa 2: base revisada de 20 jobs/89.600 medidas; Etapa 1 lista 11 configurações host e nove modelos nomeados. "
     "Nenhum nó J=3 alcança a meta individual de 5% em todas as 160 condições. A calibração de N=30 segue separada; "
-    "dez jobs em dez configurações host foram auditados tecnicamente e descritivamente; há modelos repetidos e Sirius "
+    "N=30 significa 30 repetições por condição dentro de cada job (4.800 tempos/job); J conta jobs separados. "
+    "Os dez jobs da calibração têm J=1 por host, foram auditados tecnicamente e descritivamente, e incluem modelos repetidos; Sirius "
     "não tem SKU reportado. O K20m/Draco3 não entrou nesse bloco N=30, mas existe bateria técnica N=10 em shared. "
-    "O plano de dez blocos por onze hosts está supersedido: a cobertura primária futura é um host por GPU distinta. "
-    "A Etapa 1 nomeia nove; se Sirius tiver modelo diferente de Lunaris, deve ser incluído. Estimando, unidade e N/J "
-    "devem ser fixados antes da campanha, que não foi aprovada. "
-    "A revisão científica está documentada; o grupo deve defender método e limites na apresentação."
+    "O plano antigo de dez jobs em onze hosts (110 jobs) está supersedido; não é requisito da entrega parcial. "
+    "A campanha formal e a suficiência de N/J seguem pendentes para o trabalho futuro; a revisão e os limites estão documentados."
 )
 
 CALIBRATION_NOTE = (
-    "Resultado exploratório da calibração v2, separado da base principal. Dez jobs em dez configurações host, J=1/N=30, geraram 48.000 tempos; cinco aquecimentos por condição foram descartados. Há modelos repetidos; Sirius é reportado genericamente e o K20m não está nesse bloco. "
+    "Resultado exploratório da calibração v2, separado da base principal. N=30 significa 30 repetições por condição dentro de cada job; 160 condições geram 4.800 tempos/job. J=1 significa um job por host, portanto não são 30 jobs independentes nem prova de suficiência. Dez jobs em dez configurações host geraram 48.000 tempos; cinco aquecimentos por condição foram descartados. Há modelos repetidos; Sirius é reportado genericamente e o K20m não está nesse bloco. "
     "A figura resume a razão entre a banda ΣB/ΣT com memória pinned e pageable em cada volume e direção. Em H2D, a mediana é menor que 1 até 64 KiB e maior que 1 a partir de 256 KiB; em D2H, é maior que 1 em todas as faixas. Cada ponto resume 40 contrastes no nível de host (dez configurações × quatro valores de K), que compartilham jobs. "
     "J=1 não estima variabilidade entre jobs; a figura sugere que a associação depende de B e D, mas não confirma um efeito geral ou causal. Na condição B=256 MiB/K=1, pinned apresentou ΣB/ΣT maior nos dez nós em ambas as direções. Os dez pacotes passaram verificações "
     "técnicas de integridade/proveniência. A revisão científica descritiva por IA está feita; o grupo deve explicar e defender método e limites. Os dez comandos terminaram com código 0, "
@@ -302,13 +301,13 @@ def compact_to_nine_slides(parts: dict[str, bytes], data: dict) -> None:
                 "Seleção pós-piloto não demonstra causa. O job 833139 reexecutou uma análise de uma campanha, não a coleta nem todo o estudo; snapshots pré/pós não provam estabilidade.",
         },
         12: {
-            "Progresso, precisão e próximos passos": "O que está pronto e o que falta para a Etapa 3",
-            "Base: 20 jobs/89.600 medidas. Calibração: 10 hosts, J=1/N=30; modelos repetidos.":
-                "Calibração: 10 hosts, J=1/N=30 e 48.000 tempos; modelos repetidos. K20m tem piloto N=10 em shared.",
+            "Resultados parciais e limites da Etapa 2": "Resultados parciais e limites da Etapa 2",
+            "Calibração: 10 hosts; J=1 job/host; N=30 repetições por condição (4.800 medidas/job).":
+                "Calibração: 10 hosts; J=1 job/host; N=30 repetições por condição (4.800 medidas/job).",
             "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.":
                 "Precisão: nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições; J=1 não estima variação entre jobs.",
-            "Etapa 3: um host por modelo; fechar estimando, N/J e controles antes da campanha formal.":
-                "Campanha formal não aprovada; mesma B/M/D/K por GPU distinta. Sirius sem SKU; N/J e controles pendentes.",
+            "N=30 são repetições por condição, não 30 jobs. Plano 10×11 supersedido; campanha formal não aprovada.":
+                "N=30 são repetições por condição, não 30 jobs. Plano 10×11 supersedido; campanha formal não aprovada.",
         },
         13: {
             "Agentes: ChatGPT/Codex (OpenAI) nesta revisão; Claude Code/Cowork e Perplexity em etapas anteriores, como declarado no histórico.":
@@ -389,11 +388,11 @@ def compact_to_nine_slides(parts: dict[str, bytes], data: dict) -> None:
             "medem estabilidade contínua."
         ),
         12: (
-            "A Etapa 1 lista onze configurações host/GPU e nove modelos nomeados. A Etapa 3 deve usar um representante "
-            "por modelo confirmado; se Sirius tiver GPU distinta da RX 7900 XT, incluir esse modelo. O plano antigo de dez blocos em onze hosts está supersedido. A base principal continua com "
-            "20 jobs; a calibração de dez hosts é suplementar e J=1. O K20m tem bateria técnica N=10 em Draco3/shared. "
-            "Nenhum nó J=3 alcança a margem de 5% em todas as condições. Antes da campanha formal, definir estimando, "
-            "unidade de replicação, N/J, validade e controles disponíveis."
+            "Esta é a entrega parcial da Etapa 2: apresentar avanço, resultados e limites, sem fingir que a campanha final está concluída. "
+            "N=30 são 30 repetições de cada condição dentro de um job; com 160 condições, são 4.800 tempos por job. "
+            "J conta jobs separados: na calibração houve J=1 por host, então não se estima variação entre jobs. "
+            "A proposta antiga de 10 jobs por 11 hosts (110 jobs) não foi prometida na Etapa 1, repetia modelos e está supersedida; "
+            "não é exigência para esta entrega. A campanha formal e a suficiência de N/J são questões para o trabalho final."
         ),
         13: (
             "Declarar as ferramentas e a contribuição. A assistência incluiu auditoria de métodos, resultados, "
@@ -630,14 +629,14 @@ def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
     slide = ET.fromstring(parts["ppt/slides/slide12.xml"])
     replace_shape_text(slide, {
         "ETAPA 2": "CALIBRAÇÃO EXPLORATÓRIA",
-        "Progresso, precisão e próximos passos": "Calibração exploratória: dez hosts, J=1",
+        "Resultados parciais e limites da Etapa 2": "Calibração exploratória: dez hosts, J=1",
     })
     tree = slide.find(f".//{{{P}}}spTree")
     for shape in list(tree.findall(f"{{{P}}}sp")):
         if shape_text(shape) in {
-            "Base: 20 jobs/89.600 medidas. Calibração: 10 hosts, J=1/N=30; modelos repetidos.",
+            "Calibração: 10 hosts; J=1 job/host; N=30 repetições por condição (4.800 medidas/job).",
             "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.",
-            "Etapa 3: um host por modelo; fechar estimando, N/J e controles antes da campanha formal.",
+            "N=30 são repetições por condição, não 30 jobs. Plano 10×11 supersedido; campanha formal não aprovada.",
         }:
             tree.remove(shape)
 
