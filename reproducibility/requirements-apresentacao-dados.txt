@@ -1,0 +1,4 @@
+# Versões usadas nas figuras suplementares; Python observado: 3.9.6.
+# Pins diretos, não um lock de toda a pilha gráfica/SO/fontes.
+numpy==2.0.2
+matplotlib==3.9.4

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-10-26T14:54:36.273506+00:00",
+  "updated_utc": "2026-10-26T16:02:18.891230+00:00",
   "authority": "Pedido direto de Henrique em 26/10/2026: assumir continuidade, analisar Git, registrar e fazer commits necessários",
   "normative_source": {
     "path": "manuscript/references/Projeto-requisitos.pdf",
@@ -89,7 +89,8 @@
       "docs/retomada-20261026/platform-eligibility.csv",
       "docs/auditoria-continuidade-20261026/condition-diagnostics.csv"
     ],
-    "done_when": "Classificação por coorte/plataforma com comparação semântica das fontes, pressupostos de agregação/planejamento e lacunas específicas; não aprovar por contagem N/J"
+    "done_when": "Classificação por coorte/plataforma com comparação semântica das fontes, pressupostos de agregação/planejamento e lacunas específicas; não aprovar por contagem N/J",
+    "preliminary_source_review": "docs/retomada-20261026/source-diffs-course-review/assessment.json"
   },
   "remaining_delivery_tasks": [
     {
@@ -110,9 +111,10 @@
     }
   ],
   "deadline": {
-    "historical_value": "2026-11-08T23:59:00-03:00",
-    "source": "registro autenticado anterior do Moodle, não nova consulta",
-    "current_confirmation": false
+    "value": "2026-11-08T23:59:00-03:00",
+    "source": "authenticated Moodle assignment 6197052 read on 2026-10-26",
+    "current_confirmation": true,
+    "evidence": "docs/aulas-20261026/leitura-complementar.json"
   },
   "moodle_submission": "NOT_EXECUTED",
   "verification": {
@@ -121,6 +123,28 @@
     "unit_test_evidence": "docs/retomada-20261026/unit-tests.json",
     "scope_guard": "PASS",
     "scope_guard_does_not_authorize_formal": true,
-    "artifact_validation": "docs/retomada-20261026/takeover-validation.json"
+    "artifact_validation": "docs/retomada-20261026/takeover-validation.json",
+    "course_figures": "docs/aulas-20261026/validacao-figuras.json"
+  },
+  "course_alignment": {
+    "status": "PROVIDED_PDFS_AND_AULA19_READ_TECHNIQUES_APPLIED",
+    "crosswalk": "docs/SINCRONIZACAO-AULAS-2026-10-26.md",
+    "source_inventory": "docs/aulas-20261026/fontes-locais.json",
+    "additional_reading_scope": "docs/aulas-20261026/leitura-complementar.json",
+    "course_local_PDFs": 19,
+    "course_local_physical_pages": 590,
+    "aula19_physical_pages": 26,
+    "new_figure_notebook": "manuscript/apresentacao-dados-20261026/CADERNO.md",
+    "new_figure_provenance": "manuscript/apresentacao-dados-20261026/provenance.json",
+    "new_figure_validation": "docs/aulas-20261026/validacao-figuras.json",
+    "cohort": "supplementary_N30",
+    "new_raw_observations": 0,
+    "existing_observations_analysed": 52800,
+    "platforms": 11,
+    "N_per_condition_job": 30,
+    "J_per_platform_in_this_cohort": 1,
+    "new_figures": 33,
+    "new_inference_approval": false,
+    "external_videos_exercises_completed": false
   }
 }

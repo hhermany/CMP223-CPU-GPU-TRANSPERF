@@ -1,0 +1,219 @@
+{
+  "observed_utc": "2026-10-26T15:24:29.805326+00:00",
+  "items": [
+    {
+      "name": "2020_ERAD_RS_Controle.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/2020_ERAD_RS_Controle.pdf",
+      "bytes": 223759,
+      "sha256": "ade07a51b6203ee108d20a46c8de9de028ccf1cd6dc084af1923630adf31c31b",
+      "pages": 19,
+      "text_chars": 46418,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "2020_ERAD_RS_Controle_slides.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/2020_ERAD_RS_Controle_slides.pdf",
+      "bytes": 2476997,
+      "sha256": "e1473f04f8fa4db9c2a0593fe25576cac0047c34e7cd30b71622c36e0db685ce",
+      "pages": 79,
+      "text_chars": 40942,
+      "pages_fewer_than_40_text_chars": [
+        2,
+        11,
+        16,
+        27,
+        57,
+        72,
+        74
+      ],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "5_design_of_experiments.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/5_design_of_experiments.pdf",
+      "bytes": 292846,
+      "sha256": "29ab133df06a3258d46c794e386c9eec4c1defa4522a2f19d698f7e943e84940",
+      "pages": 27,
+      "text_chars": 16614,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "CMP223-Plano.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/CMP223-Plano.pdf",
+      "bytes": 103736,
+      "sha256": "369a381c15a4ebf09b8823570514c5c076302f7bddeb523577a37bedf5cccb60",
+      "pages": 2,
+      "text_chars": 1975,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "Check-list-good-graphics-tableau-en.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/Check-list-good-graphics-tableau-en.pdf",
+      "bytes": 53908,
+      "sha256": "0ecde2a1347514e60b8249b141bc6034b58a0759305c2307148ab72c30adaa2e",
+      "pages": 1,
+      "text_chars": 2283,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "aula01-apresentacao.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/aula01-apresentacao.pdf",
+      "bytes": 117079,
+      "sha256": "41cc91375e10f70e63afe056d79dfa70c926861472715a136f4f6c4de2f6e209",
+      "pages": 13,
+      "text_chars": 5195,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "aula01-visao-geral.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/aula01-visao-geral.pdf",
+      "bytes": 105731,
+      "sha256": "d5fa1b96df8f5cdaa27a9f2c11617fbd9850c5fc9e84e886452e5674400b59b7",
+      "pages": 16,
+      "text_chars": 5377,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "aula02-erros-comuns.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/aula02-erros-comuns.pdf",
+      "bytes": 292116,
+      "sha256": "6b91fdf2186344c2470ab8288e4bc72b50432c7f75ee5ae5b60ffd25ca2ececa",
+      "pages": 43,
+      "text_chars": 28069,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "aula03-selecao.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/aula03-selecao.pdf",
+      "bytes": 127824,
+      "sha256": "45bf456bd4bb57b04a6055462e6cf09b1682a78002c3575d643eb21758bdbb95",
+      "pages": 19,
+      "text_chars": 10315,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "aula04-selecao-metricas.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/aula04-selecao-metricas.pdf",
+      "bytes": 633075,
+      "sha256": "3859aed0571f6ef0558b9b762e55b7b9a755da4897d4144ef584a130bb5861b9",
+      "pages": 44,
+      "text_chars": 22334,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "aula09-exp-design.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/aula09-exp-design.pdf",
+      "bytes": 314021,
+      "sha256": "6fb85280032f418afe9fe2715b077ea679c8b1f272b72ae06adb80c55a930789",
+      "pages": 24,
+      "text_chars": 10080,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "aula10-workload-pt-br.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/aula10-workload-pt-br.pdf",
+      "bytes": 763715,
+      "sha256": "04cc6f54390d3af729ce78e32da8727840b5f701a93599ab8e3a3a1865d841ec",
+      "pages": 48,
+      "text_chars": 30054,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "aula11-medicao-pt-br.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/aula11-medicao-pt-br.pdf",
+      "bytes": 344472,
+      "sha256": "617b2609be6801f43a2a81772921b9248226c393b4900a5edd1bf8d56ba0e230",
+      "pages": 44,
+      "text_chars": 32556,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "aula11-medicao.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/aula11-medicao.pdf",
+      "bytes": 346327,
+      "sha256": "1a31405a2a8b376091a968715c2326629f6ee08f1a18b860054a0e03dd08508d",
+      "pages": 44,
+      "text_chars": 28160,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "aula12-instrumenta.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/aula12-instrumenta.pdf",
+      "bytes": 299359,
+      "sha256": "a9bccd963a88d9d3c6595ecad9ed0f7ee43f0dec76186ef9aec7921f381dc4ed",
+      "pages": 21,
+      "text_chars": 10520,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "lecture_SMPE_overview.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/lecture_SMPE_overview.pdf",
+      "bytes": 3751526,
+      "sha256": "af7dbcb0ac1471870bf09b86b11d1672016b6b06d3899b35e73de31c45e2ddee",
+      "pages": 27,
+      "text_chars": 15364,
+      "pages_fewer_than_40_text_chars": [
+        2,
+        6,
+        7,
+        8
+      ],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "lecture_epistemology.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/lecture_epistemology.pdf",
+      "bytes": 2491269,
+      "sha256": "cdb192af1c8c0dcbc7322912a2ddc56556099283513249dcc3455afbfed7bb1e",
+      "pages": 30,
+      "text_chars": 20381,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "lecture_literate_programming.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/lecture_literate_programming.pdf",
+      "bytes": 75216,
+      "sha256": "74e7fbdc08ad6fcb60ed46c3d82bcc5cf73e18965184360acda06769731bc576",
+      "pages": 12,
+      "text_chars": 6569,
+      "pages_fewer_than_40_text_chars": [],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    },
+    {
+      "name": "lecture_reproducible_research.pdf",
+      "path": "/Users/hhermany/Downloads/CMP223 - Aulas/lecture_reproducible_research.pdf",
+      "bytes": 10495692,
+      "sha256": "ae3a929db4a4ca780ac96a2ac48ad7db52b4c9ddc8e47c929c26719488905a0e",
+      "pages": 77,
+      "text_chars": 34403,
+      "pages_fewer_than_40_text_chars": [
+        3
+      ],
+      "reading": "all extracted text; adjacent identical pages coalesced; selected figures inspected"
+    }
+  ],
+  "total_pages": 590,
+  "schedule": {
+    "name": "Cronograma_2026-2.pdf",
+    "path": "/Users/hhermany/Downloads/Cronograma_2026-2.pdf",
+    "sha256": "ef83e6f28e7e40015ad80c45184b162cd57187ecf6566e213b239cb36423f4e4",
+    "pages": 1,
+    "reading": "complete"
+  },
+  "total_course_pdf_pages": 590
+}

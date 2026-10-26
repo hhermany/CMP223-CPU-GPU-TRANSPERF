@@ -1,0 +1,39 @@
+{
+  "status": "SOURCE_DIFF_READ_ENVIRONMENT_AND_COMPARABILITY_REVIEW_OPEN",
+  "records": [
+    {
+      "node": "poti2",
+      "sources": [
+        {
+          "sha256": "d831ae07d506847d729b2887c67b36cc9d2cf15a42e5c98d32eb3ab6cd1379ad",
+          "campaign": "pcad-poti2-job830189_20261011T052515Z"
+        },
+        {
+          "sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+          "campaign": "pcad-poti2-job833023_20261025T155942Z"
+        }
+      ],
+      "diff": "diffs.json#poti2",
+      "preliminary_reading": "Differences add buffered aggregate tracing and distinguish CMP223_TRACE=chunks from other set values. Copy loop and final synchronization remain; trace-enabled branch changes and compiler layout can affect comparison.",
+      "not_yet_established": "Trace/environment settings per campaign and applicability of pooling or variance estimates. No approval based solely on source diff.",
+      "pooling_authorized": false
+    },
+    {
+      "node": "lunaris",
+      "sources": [
+        {
+          "sha256": "f22cb0b2cf25e6c4fc79af935baa522d7d185bf0fdbb495b65a714b7590c6a0c",
+          "campaign": "pcad-lunaris-job830191_20261011T052516Z"
+        },
+        {
+          "sha256": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+          "campaign": "pcad-lunaris-job833013_20261024T163643Z"
+        }
+      ],
+      "diff": "diffs.json#lunaris",
+      "preliminary_reading": "Differences add buffered aggregate tracing and distinguish CMP223_TRACE=chunks from other set values. Copy loop and final synchronization remain; trace-enabled branch changes and compiler layout can affect comparison.",
+      "not_yet_established": "Trace/environment settings per campaign and applicability of pooling or variance estimates. No approval based solely on source diff.",
+      "pooling_authorized": false
+    }
+  ]
+}

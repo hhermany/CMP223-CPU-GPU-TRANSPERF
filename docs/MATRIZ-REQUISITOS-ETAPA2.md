@@ -33,4 +33,8 @@ A Etapa 2 exige progresso real e validação dos métodos. A meta IC95%/5% e a a
 
 Uma entrega parcial revisada pode ficar tecnicamente pronta enquanto a campanha formal permanece não aprovada. Isso exige que resultados, slides e caderno se identifiquem como preliminares e descrevam suas limitações. Cumprimento da meta futura, independência e validação humana não serão simulados por estados JSON.
 
-O prazo 08/11/2026 às 23:59 consta de registros históricos autenticados no Moodle. Esta retomada não reconsultou a atividade; o PDF anexado não contém data de entrega ou duração da apresentação.
+O prazo 08/11/2026 às 23:59 foi confirmado na atividade autenticada em 26/10; status “Nada foi enviado”. Registro: `docs/aulas-20261026/leitura-complementar.json`. O PDF anexado não contém data de entrega ou duração da apresentação.
+
+## Aplicação direta do material recebido em 26/10
+
+`docs/SINCRONIZACAO-AULAS-2026-10-26.md` cruza os 19 PDFs locais, o cronograma, a Aula 19 e os conteúdos pertinentes do DSBox com as decisões do benchmark. O comando `analysis/apresentacao_dados.py` gera 33 figuras de 52.800 medições suplementares reais, com caderno, dados das figuras e hashes em `manuscript/apresentacao-dados-20261026/`. Essa evidência amplia RESULTS/REPRO/LITERAL/DSBOX e a discussão de BOAS. Não fecha automaticamente a integração ao deck/pacote nem aprova DOE formal ou inferência entre jobs.

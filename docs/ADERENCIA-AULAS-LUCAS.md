@@ -1,5 +1,7 @@
 # Validação da Etapa 2 à luz do material do curso
 
+**Atualização por leitura direta em 26/10:** [sincronização com os PDFs fornecidos, Aula 19 e cronograma](SINCRONIZACAO-AULAS-2026-10-26.md). Esse registro identifica arquivos/hash, conteúdo aplicado, figuras novas a partir dos brutos e limites da leitura. A matriz abaixo conserva a revisão histórica de 25/10; seus números de aula refletem a organização então utilizada, não a sequência de encontros do cronograma atual. Para o estado vigente, usar o registro de 26/10.
+
 **Conferência direta:** sessão autenticada no Moodle em 25/10/2026. Foram consultados o `Projeto.pdf`, os 17 PDFs centrais disponíveis nas seções de método e reprodutibilidade (extração de texto de todas as páginas), e os recursos DSBox vinculados às Aulas 15 e 16. Nos decks DSBox sobre estudos/confundimento, paradoxo de Simpson e visualização, os textos dos slides foram conferidos diretamente no navegador. O escopo é a aplicação dos conteúdos pertinentes ao experimento; não significa que todos os exercícios, vídeos, notebooks e materiais opcionais do curso tenham sido feitos ou lidos integralmente.
 
 ## Matriz de aplicação e crítica

@@ -9,6 +9,7 @@ Cópia de continuidade: `etapa2-revisada`, branch `codex/etapa2-auditoria-2026-1
 3. `docs/MATRIZ-REQUISITOS-ETAPA2.md`: critérios do Projeto.pdf ligados às evidências.
 4. `docs/BASE-TECNICA-ETAPA2.md`: instrumento, estatística, literatura e limites de aplicação.
 5. `docs/RETOMADA-VERIFICADA-2026-10-26.md` e `workflow/escopo-etapa2.json`: auditoria anterior e onze plataformas preservadas, incluindo Draco e Sirius.
+6. `docs/SINCRONIZACAO-AULAS-2026-10-26.md`: leitura direta dos PDFs e Aula 19, técnicas aplicadas e correção da documentação de controles PCAD. `manuscript/apresentacao-dados-20261026/CADERNO.md` acrescenta 33 figuras rastreáveis dos onze jobs suplementares N30; não mistura coortes nem aprova inferência formal.
 
 ## Estado comprovado
 

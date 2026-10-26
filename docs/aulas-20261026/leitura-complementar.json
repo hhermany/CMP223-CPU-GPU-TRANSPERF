@@ -1,0 +1,31 @@
+{
+  "observed_utc": "2026-10-26T15:58:35.864184+00:00",
+  "aula19": {
+    "url": "https://moodle.ufrgs.br/pluginfile.php/8719759/mod_resource/content/2/aula19-viz.pdf",
+    "title": "Comp. Syst. Perf. Analysis - The art of data presentation",
+    "physical_pages": 26,
+    "logical_slides": 13,
+    "method": "direct visual reading of authenticated Chrome PDF reader; physical page counter used to inspect incremental slides",
+    "local_pdf_sha256": null,
+    "coverage": "all logical slide contents read; not an extraction of the Moodle view.php HTML"
+  },
+  "pcad": {
+    "url": "https://pcad.inf.ufrgs.br/",
+    "method": "full manual body read",
+    "historical_protocol_changed": false,
+    "changes_applied_to_cluster": false
+  },
+  "moodle_assignment": {
+    "url": "https://moodle.ufrgs.br/mod/assign/view.php?id=6197052",
+    "observed_status": "Nada foi enviado",
+    "deadline": "2026-11-08T23:59:00-03:00",
+    "method": "authenticated page body read",
+    "submission_executed": false
+  },
+  "knuth_video": {
+    "url": "https://www.youtube.com/watch?v=bTkXg2LZIMQ",
+    "transcript_api_result": "No transcript is available for this YouTube video",
+    "watched_in_full": false
+  },
+  "scope_note": "Local PDFs, logical slide contents of Aula19, and relevant external DSBox sections consulted. Not all external exercises, videos or the complete DSBox course."
+}
