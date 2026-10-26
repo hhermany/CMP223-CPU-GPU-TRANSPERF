@@ -82,9 +82,9 @@
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "CONTENT_FROZEN_NEW_ARCHIVE_VALIDATION_PENDING",
-      "acceptance": "New packager snapshots all tracked files and validates fresh extraction; old packages remain historical.",
-      "evidence": "scripts/preparar_candidata_revisada.py"
+      "status": "VALIDATED_CANDIDATE_READY_FOR_AUTHOR_REVIEW",
+      "acceptance": "2363 archived files; 2362 manifest entries checked after fresh extraction; 3200 means reconstructed; 33 figures, 11 numeric CSVs and 6 PPTX series verified. Does not imply human review or formal approval.",
+      "evidence": "docs/entrega-revisada-20261026/pacote.json"
     },
     {
       "id": "scientific-validation-2026-10-25",
@@ -138,9 +138,9 @@
     {
       "id": "git-publication",
       "category": "continuity",
-      "status": "DONE_PUBLISHED_AND_VERIFIED_VIA_PCAD",
-      "acceptance": "Chave dedicada do PCAD autorizada pelo usuário e cadastrada no GitHub com Read/write apenas neste repositório. Autenticação, fetch, push real e ls-remote passaram: branch publicado em 90316d7 às 11h25 de 26/10 (14:25 UTC). O checkout experimental 2f3ca52 foi preservado. As falhas anteriores são históricas e não descrevem o acesso atual pelo PCAD.",
-      "evidence": "docs/scientific-validation-20261026/k20m-833207/pcad-publication-receipt-90316d7.json; docs/scientific-validation-20261026/k20m-833207/git-publication-status.json"
+      "status": "WRITE_ACCESS_VERIFIED_PUBLICATION_RECEIPT_EXTERNAL",
+      "acceptance": "Dedicated PCAD write key configured for this repository. Baseline 6a789c9 published; candidate commits use the same own branch. Latest immutable publication receipt is outside checkout; compare ls-remote with local HEAD.",
+      "evidence": "../auditoria-20261026/assuncao/publication-etapa2-revisada.json"
     },
     {
       "id": "takeover-2026-10-26",
@@ -168,10 +168,10 @@
   "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json",
   "calibration_observed_utc": "2026-10-25T23:52:10Z",
   "calibration_current_evidence": "docs/scientific-validation-20261026/k20m-833207/scheduler-final-20261026T131546Z.json",
-  "final_bundle_path": "../entregas/CMP223-Etapa2-candidata-20261026T043350Z.tar.gz",
-  "final_bundle_sha256": "8c1d5755de770e7d6c1ac683a9045a1b45f363ee26767fd93e810ed3ca90e96c",
-  "final_bundle_source_commit": "8666513824685aa61daf32bab8ff86ea49f022f1",
-  "final_bundle_status": "HISTORICAL_PACKAGE_SUPERSEDED_NEW_VALIDATION_PENDING",
+  "final_bundle_path": "/Users/hhermany/Documents/ChatGPT/CMP223/entregas/CMP223-Etapa2-revisada-20261026T192553Z.tgz",
+  "final_bundle_sha256": "a35d3b73871546851d3358c0901429e9f477e8bd5019cc32287c0182fc8dcdd4",
+  "final_bundle_source_commit": "673dc80db2d4084ef5d5a7146917fa60db40c663",
+  "final_bundle_status": "VALIDATED_CANDIDATE_READY_FOR_AUTHOR_REVIEW",
   "rmarkdown_scope": "single_campaign_analysis_render",
   "latest_operational_observed_utc": "2026-10-26T19:24:34.742424+00:00",
   "calibration_controller_status": "HISTORICAL_TIMEOUT_DO_NOT_RESTART_SUPERSEDED_CONTROLLER",
@@ -185,10 +185,12 @@
   "delivery_state": "workflow/entrega-etapa2.json",
   "takeover_date": "2026-10-26",
   "partial_delivery_requires_formal_campaign_approval": false,
-  "updated_utc": "2026-10-26T19:24:34.742424+00:00",
+  "updated_utc": "2026-10-26T19:28:04.581050+00:00",
   "h2d_diagnostic_jobs": [
     833252,
     833253
   ],
-  "h2d_diagnostic_status": "COMPLETED_0:0_BOTH_BACKENDS"
+  "h2d_diagnostic_status": "COMPLETED_0:0_BOTH_BACKENDS",
+  "human_review": "PENDING",
+  "presentation_rehearsal": "PENDING"
 }

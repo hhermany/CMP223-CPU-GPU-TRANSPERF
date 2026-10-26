@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-10-26T19:24:34.742424+00:00",
+  "updated_utc": "2026-10-26T19:28:04.581050+00:00",
   "authority": "Pedido direto de Henrique em 26/10/2026: assumir continuidade, analisar Git, registrar e fazer commits necessários",
   "normative_source": {
     "path": "manuscript/references/Projeto-requisitos.pdf",
@@ -15,7 +15,7 @@
   },
   "branch": "codex/etapa2-auditoria-2026-10-26",
   "takeover_status": "CONSOLIDATED_AND_PARTIAL_CONTENT_INTEGRATED",
-  "delivery_status": "CONTENT_FROZEN_BUNDLE_EXTRACTION_VALIDATION_PENDING",
+  "delivery_status": "VALIDATED_CANDIDATE_READY_FOR_AUTHOR_REVIEW",
   "formal_campaign_status": "NOT_APPROVED",
   "formal_approval_is_a_prerequisite_for_partial_delivery": false,
   "human_final_review": "PENDING",
@@ -88,33 +88,32 @@
     "source_replay": "docs/entrega-revisada-20261026/reexecucao-fontes.json"
   },
   "next_task": {
-    "id": "reproducible-bundle",
-    "status": "OPEN",
+    "id": "author-review-and-rehearsal",
+    "status": "PENDING",
     "inputs": [
-      "scripts/preparar_candidata_revisada.py",
-      "scripts/reproduzir_candidata_etapa2.py"
+      "docs/COMPARATIVO-ETAPAS-1-2-3.md",
+      "docs/GUIA-DEFESA-ETAPA2.md",
+      "presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx",
+      "docs/entrega-revisada-20261026/pacote.json"
     ],
-    "done_when": "Snapshot committed tracked project files, create tgz, extract archived bytes, verify checksums and rerun the declared analytical subset; record immutable package hash."
+    "done_when": "Author reviews interpretation, AI declaration and identified package, rehearses presentation and decides submission."
   },
   "remaining_delivery_tasks": [
     {
-      "id": "reproducible-bundle",
-      "status": "OPEN",
-      "inputs": [
-        "scripts/preparar_candidata_revisada.py",
-        "scripts/reproduzir_candidata_etapa2.py"
-      ],
-      "done_when": "Snapshot committed tracked project files, create tgz, extract archived bytes, verify checksums and rerun the declared analytical subset; record immutable package hash."
-    },
-    {
       "id": "author-review-and-rehearsal",
       "status": "PENDING",
-      "done_when": "Author reads and owns interpretation, reviews AI declaration and rehearses presentation."
+      "inputs": [
+        "docs/COMPARATIVO-ETAPAS-1-2-3.md",
+        "docs/GUIA-DEFESA-ETAPA2.md",
+        "presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx",
+        "docs/entrega-revisada-20261026/pacote.json"
+      ],
+      "done_when": "Author reviews interpretation, AI declaration and identified package, rehearses presentation and decides submission."
     },
     {
       "id": "moodle-submit",
       "status": "NOT_EXECUTED",
-      "done_when": "User specifically authorizes submission of an identified package."
+      "done_when": "User specifically authorizes submission of identified package."
     }
   ],
   "deadline": {
@@ -133,7 +132,8 @@
     "artifact_validation": "docs/retomada-20261026/takeover-validation.json",
     "course_figures": "docs/aulas-20261026/validacao-figuras.json",
     "source_replay": "docs/entrega-revisada-20261026/reexecucao-fontes.json",
-    "presentation": "docs/entrega-revisada-20261026/apresentacao.json"
+    "presentation": "docs/entrega-revisada-20261026/apresentacao.json",
+    "archived_bytes_replay": "docs/entrega-revisada-20261026/pacote.json"
   },
   "course_alignment": {
     "status": "PROVIDED_PDFS_AND_AULA19_READ_TECHNIQUES_APPLIED",
@@ -177,8 +177,20 @@
       "id": "presentation",
       "status": "RENDERED_AND_CHECKED_AUTHOR_REVIEW_AND_REHEARSAL_PENDING",
       "evidence": "docs/entrega-revisada-20261026/apresentacao.json"
+    },
+    {
+      "id": "reproducible-bundle",
+      "status": "VALIDATED_CANDIDATE_READY_FOR_AUTHOR_REVIEW",
+      "evidence": "docs/entrega-revisada-20261026/pacote.json"
     }
   ],
   "formal_sample_size_approved": false,
-  "presentation_rehearsal": "PENDING"
+  "presentation_rehearsal": "PENDING",
+  "package": {
+    "archive": "/Users/hhermany/Documents/ChatGPT/CMP223/entregas/CMP223-Etapa2-revisada-20261026T192553Z.tgz",
+    "sha256": "a35d3b73871546851d3358c0901429e9f477e8bd5019cc32287c0182fc8dcdd4",
+    "bytes": 80799226,
+    "source_commit": "673dc80db2d4084ef5d5a7146917fa60db40c663",
+    "archived_files": 2363
+  }
 }
