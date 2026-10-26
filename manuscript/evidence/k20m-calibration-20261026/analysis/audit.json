@@ -3,7 +3,7 @@
   "collection_job": 833207,
   "analysis_job": 833208,
   "analysis_script": "scripts/auditar_calibracao_k20m_833207.py",
-  "analysis_script_sha256": "7afa0d7a017c6e4f45653d413ee5059c1fc1b798b36d24dbefbcc9c263300685",
+  "analysis_script_sha256": "d09f632a1aa1086c76495a512ae9fcad864d5ec519f0fbf498374dff2dfcc1b7",
   "campaign": "campaigns/pcad-draco3-job833207_20261026T124832Z",
   "campaign_timestamp_utc": "2026-10-26T12:48:32.023209+00:00",
   "completed_utc": "2026-10-26T13:05:34.723710+00:00",
