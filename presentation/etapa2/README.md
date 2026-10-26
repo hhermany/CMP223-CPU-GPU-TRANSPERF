@@ -1,5 +1,29 @@
 # Apresentação da Etapa 2
 
+## Arquivo vigente: CMP223-Etapa2-Parcial-revisada.pptx
+
+Revisão de 26/10: **13 slides**, sendo 1–10 para exposição e 11–13 para consulta. Os arquivos sem `revisada` e seu gerador Python são históricos. A nova apresentação preserva as onze configurações, incluindo Draco e Sirius; não adota um host por modelo.
+
+| Slides | Conteúdo |
+|---|---|
+| 1–3 | Pergunta, janela de medição e desenho B/M/D/K já prometido na Etapa 1. |
+| 4 | 120 observações brutas Draco3/833207, B256MiB/K1, quatro combinações M/D, N30/J1; linhas ligam observações, sem ajuste. |
+| 5 | Histograma de probabilidades Sturges do maior CV desse job; seleção pós-coleta explícita, extremo mantido, sensibilidade a FD. |
+| 6–7 | Contrastes descritivos dos onze jobs suplementares e precisão condicional dos seis nós J3 da base principal. |
+| 8 | Diagnóstico H2D CUDA/Cidia e HIP/Sirius, jobs 833252/833253. Tempos excluídos da análise de desempenho. |
+| 9–10 | Modelos quantitativos, Etapa 3, reprodutibilidade e uso de IA. |
+| 11–13 | Inventário das onze configurações, projeções condicionais e comparação das três etapas. |
+
+Fontes numéricas: `manuscript/balanco-etapas-20261026/deck-data.json`, gerado por `analysis/balanco_etapas.py`, com CSVs e proveniência. Não há medições escritas à mão nos gráficos. Probabilidades do histograma foram serializadas com 15 dígitos significativos para compatibilidade do workbook, sem alterar contagens ou tempos brutos.
+
+Três gráficos e seis tabelas são objetos nativos editáveis. Os workbooks incorporados passaram na conferência estrutural; as seis séries dos gráficos são comparadas ao resultado regenerado por `scripts/reproduzir_candidata_etapa2.py`. Os treze slides foram inspecionados individualmente nas imagens renderizadas. Um aviso heurístico de altura estimada da tabela do slide 11 permanece registrado; a renderização inspecionada cabe na página. Não se afirma conferência no PowerPoint nativo, revisão humana ou ensaio. Recibo: `docs/entrega-revisada-20261026/apresentacao.json`.
+
+Autoria: `scripts/construir_deck_etapa2.mjs`, JavaScript/`@oai/artifact-tool` 2.8.99 e auxiliares da skill de apresentações do runtime Codex. Os caminhos locais estão explícitos; esse SDK não é distribuído como dependência pública. O PPTX é editável e seus dados podem ser verificados sem o SDK. As figuras científicas externas usam Matplotlib/NumPy e têm reconstrução independente.
+
+O [guia de defesa](../../docs/GUIA-DEFESA-ETAPA2.md) sugere cerca de 12 minutos, sem atribuir esse tempo ao enunciado. Notas dos slides complementam a fala. Revisão e apresentação pelo autor são as próximas ações.
+
+## Histórico do deck anterior de nove slides
+
 `CMP223-Etapa2-Parcial.pptx` contém **9 slides**, organizados para uma exposição de aproximadamente 12 minutos. A apresentação cobre objeto, desenho e métrica, proveniência e escopo de reprodutibilidade, resultados principais, calibração suplementar, limites, estado da Etapa 3 e transparência de IA. Os slides 3 e 4 condensam vários parâmetros e evidências; as notas guardam qualificações e detalhes que não cabem na fala curta.
 
 ## Conteúdo e dados

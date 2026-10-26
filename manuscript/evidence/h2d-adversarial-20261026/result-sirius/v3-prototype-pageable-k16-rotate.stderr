@@ -1,0 +1,17 @@
+benchmark=cmp223_gpu_transfer
+accelerator=AMD/ROCm(HIP)
+gpu_name=AMD Radeon Graphics
+pci_bus_id=0000:0b:00.0
+compute_capability=11.0
+host_memory_modes=pageable
+k_levels=16
+sizes_bytes=4096
+repetitions=1
+warmup=1
+seed=26001
+conditions_per_repetition=2
+timer=std::chrono::steady_clock
+timed_operation=K hipMemcpy plus final hipDeviceSynchronize; pre-sync excluded (a single timer spans all k sub-calls of a condition)
+condition_order=randomized_for_each_repetition_by_seed (bytes x memory_mode x k x direction, jointly -- direction included in the shuffle since 2026-09-10; before, it alternated by repetition parity, not randomized)
+pcie_metadata=collect_with_external_preflight
+verification=FAIL bytes=4096 stage=H2D_post_check

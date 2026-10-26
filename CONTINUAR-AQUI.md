@@ -17,6 +17,12 @@ PDF/PPTX da Etapa 1 conferem com o tar entregue e a tag. O enunciado anexado con
 
 Os brutos congelados para a auditoria estão no arquivo versionado `reproducibility/evidence-archives/continuity-inputs-38-campaigns-20261026.tar.gz`. Ele contém o diretório `inputs/`; extrair em destino novo e fornecer esse caminho a `scripts/auditar_continuidade.py --frozen-inputs`. O hash acompanha o arquivo. A auditoria pode ser repetida a partir desses insumos preservados.
 
-Próxima tarefa: concluir comparabilidade/dependência por coorte/plataforma, usando as versões de fonte identificadas, e verificar a força do H2D por caso negativo antes de alterar o instrumento. Em seguida consolidar resultados/caderno, congelar conteúdo, reconstruir/revisar slides e validar um pacote novo. Nenhum orçamento fixo de 90/110 jobs está vigente.
+O balanço completo está em `docs/COMPARATIVO-ETAPAS-1-2-3.md`. O PDF/PPTX coincide com a tag, mas o restante do Git do tar não é idêntico. A revisão de fontes/coortes está encerrada para descrição da parcial em `docs/comparativo-etapas/cohort-assessment.json`; agrupamento formal e independência não foram aprovados.
 
-A Etapa 2 é uma entrega parcial com progresso e validação de métodos. A coleta formal permanece não aprovada, com seus motivos relatáveis. Slides e pacote prévios precisam refletir a revisão atual; não usar seus hashes/testes antigos como validação do novo conteúdo. Revisão humana final e apresentação continuam pendentes.
+Casos adversariais H2D rodaram em GPU nos jobs 833252/Cidia/CUDA e 833253/Sirius/HIP, ambos COMPLETED/0:0. Cada backend teve 60 casos: o legado aceitou as 22 falhas injetadas e o protótipo detectou as 22; controles sem falha passaram. Fontes/logs em `manuscript/evidence/h2d-adversarial-20261026/`. Não repetir sem alteração do instrumento ou nova pergunta. Versão limpa e comparabilidade são tarefas da Etapa 3.
+
+Resultados quantitativos B/K, contrastes e projeções estão em `manuscript/balanco-etapas-20261026/`. Dois modelos globais simples falharam na avaliação por jobs retidos. Nenhum orçamento fixo de 90/110 jobs está vigente.
+
+A Etapa 2 é uma entrega parcial com progresso e validação de métodos. O conteúdo foi integrado ao manuscrito, comparativo, guia de defesa e `presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx` (13 slides, dez principais). Todos foram inspecionados nas renderizações e os gráficos conferidos contra dados. A reexecução analítica do recorte declarado passou. `scripts/preparar_candidata_revisada.py` cria e valida o `.tgz` após commit; conferir `docs/entrega-revisada-20261026/` e `../entregas/ultima-candidata-revisada.json`.
+
+**Próxima ação:** se o recibo do pacote está PASS, revisar e ensaiar com o autor. Se ainda não existe, executar apenas geração/conferência do conteúdo congelado. Não reconstruir por mudança de contexto. Coleta formal não aprovada; revisão humana, apresentação e Moodle não executados pelo agente.

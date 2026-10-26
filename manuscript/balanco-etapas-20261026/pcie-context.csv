@@ -1,0 +1,45 @@
+node,job_id,direction,host_memory,bytes,K,N,J,observed_speed,observed_width,reference_GBps,measured_window_GBps,contextual_percent,limitation
+beagle,833006,D2H,pageable,268435456,1,30,1,5.0 GT/s PCIe,8,4.0,2.506087486704717,62.652187167617925,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+beagle,833006,H2D,pageable,268435456,1,30,1,5.0 GT/s PCIe,8,4.0,2.8070218548225,70.1755463705625,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+beagle,833006,D2H,pinned,268435456,1,30,1,5.0 GT/s PCIe,8,4.0,3.4088636023581014,85.22159005895253,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+beagle,833006,H2D,pinned,268435456,1,30,1,5.0 GT/s PCIe,8,4.0,3.1581472041596443,78.9536801039911,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+blaise,833016,D2H,pageable,268435456,1,30,1,8.0 GT/s PCIe,16,15.753846153846155,10.293661616965737,65.34062549831766,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+blaise,833016,H2D,pageable,268435456,1,30,1,8.0 GT/s PCIe,16,15.753846153846155,9.168382775189343,58.197742225322976,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+blaise,833016,D2H,pinned,268435456,1,30,1,8.0 GT/s PCIe,16,15.753846153846155,11.15476102635772,70.806588546216,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+blaise,833016,H2D,pinned,268435456,1,30,1,8.0 GT/s PCIe,16,15.753846153846155,10.083461918577084,64.00635006909282,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+cidia,833002,D2H,pageable,268435456,1,30,1,unavailable,unavailable,,4.378885190626144,,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+cidia,833002,H2D,pageable,268435456,1,30,1,unavailable,unavailable,,4.578994398724146,,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+cidia,833002,D2H,pinned,268435456,1,30,1,unavailable,unavailable,,7.92805847777901,,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+cidia,833002,H2D,pinned,268435456,1,30,1,unavailable,unavailable,,7.304253157335512,,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+draco3,833207,D2H,pageable,268435456,1,30,1,5.0 GT/s PCIe,16,8.0,2.8706124775224007,35.88265596903001,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+draco3,833207,H2D,pageable,268435456,1,30,1,5.0 GT/s PCIe,16,8.0,2.9336739452546543,36.67092431568318,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+draco3,833207,D2H,pinned,268435456,1,30,1,5.0 GT/s PCIe,16,8.0,6.6786919048122675,83.48364881015334,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+draco3,833207,H2D,pinned,268435456,1,30,1,5.0 GT/s PCIe,16,8.0,6.2146403985959955,77.68300498244994,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+grace2,833061,D2H,pageable,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,23.796333270824498,75.52547180681603,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+grace2,833061,H2D,pageable,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,15.66834142848826,49.72862269783871,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+grace2,833061,D2H,pinned,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,26.314480599736417,83.5176386222103,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+grace2,833061,H2D,pinned,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,26.659653265762003,84.61315733762355,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+hype5,833048,D2H,pageable,268435456,1,30,1,8.0 GT/s PCIe,16,15.753846153846155,9.679517845212946,61.442251947152485,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+hype5,833048,H2D,pageable,268435456,1,30,1,8.0 GT/s PCIe,16,15.753846153846155,7.541784225979461,47.872653778189935,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+hype5,833048,D2H,pinned,268435456,1,30,1,8.0 GT/s PCIe,16,15.753846153846155,10.737178700701307,68.15591948687353,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+hype5,833048,H2D,pinned,268435456,1,30,1,8.0 GT/s PCIe,16,15.753846153846155,9.476718433491742,60.15495099384406,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+lunaris,833013,D2H,pageable,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,17.342785516744083,55.04302043888503,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+lunaris,833013,H2D,pageable,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,20.789521598089788,65.98236835331231,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+lunaris,833013,D2H,pinned,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,27.56099052150362,87.4738468700066,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+lunaris,833013,H2D,pinned,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,27.5680235173339,87.49616838997575,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+poti2,833023,D2H,pageable,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,14.473119263711574,45.935192975647084,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+poti2,833023,H2D,pageable,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,15.082314088889113,47.86867264540002,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+poti2,833023,D2H,pinned,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,26.299013480304627,83.46854864354495,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+poti2,833023,H2D,pinned,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,23.899316043367953,75.85232142670492,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+saude,833018,D2H,pageable,268435456,1,30,1,8.0 GT/s PCIe,16,15.753846153846155,10.951530800975572,69.5165529358801,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+saude,833018,H2D,pageable,268435456,1,30,1,8.0 GT/s PCIe,16,15.753846153846155,8.835289759275893,56.08338226102861,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+saude,833018,D2H,pinned,268435456,1,30,1,8.0 GT/s PCIe,16,15.753846153846155,13.164500222773851,83.56372211721683,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+saude,833018,H2D,pinned,268435456,1,30,1,8.0 GT/s PCIe,16,15.753846153846155,11.99740943817489,76.15543100403981,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+sirius,833004,D2H,pageable,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,17.047988346508173,54.10738488881988,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+sirius,833004,H2D,pageable,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,18.025450024084027,57.20968025221981,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+sirius,833004,D2H,pinned,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,25.23598034079717,80.09466416756914,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+sirius,833004,H2D,pinned,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,27.967023830021855,88.76252680426857,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+tupi4,833110,D2H,pageable,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,7.245123513984334,22.994776777782306,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+tupi4,833110,H2D,pageable,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,7.582732660517406,24.06629018230622,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+tupi4,833110,D2H,pinned,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,26.28122875028684,83.41210296721897,Post-run link snapshot; not link utilization or guaranteed sustainable capacity
+tupi4,833110,H2D,pinned,268435456,1,30,1,16.0 GT/s PCIe,16,31.50769230769231,23.859250296553935,75.72515963261746,Post-run link snapshot; not link utilization or guaranteed sustainable capacity

@@ -39,7 +39,7 @@ O fluxo usa benchmark CUDA/HIP nativo, Slurm para medições e análise CPU iden
 
 O RMarkdown existente é por bateria; o manuscrito integra coortes. O job 833139 documenta a renderização de uma campanha, não a reexecução integral de todas as análises. Neste Mac, `Rscript` não está no PATH. A próxima reexecução R precisa usar o runtime identificado, sem reiniciar instalação de ambiente já disponível no PCAD.
 
-O empacotador atual seleciona arquivos rastreados e um recorte suplementar. Sua lógica ainda pode reintroduzir estados antigos de fila/Draco. A entrega deve incluir os dados e mecanismos necessários para reconstruir o que apresenta; um pacote com hashes corretos pode continuar incompleto ou desatualizado. O inventário do pacote será decidido após o congelamento do conteúdo.
+O empacotador revisado `scripts/preparar_candidata_revisada.py` copia todos os arquivos rastreados após commit/árvore limpa, registra inventário/checksums e reexecuta o recorte declarado numa extração nova. `scripts/preparar_pacote_parcial.py` encaminha para ele; a lógica antiga que reintroduzia estados de fila/Draco permanece apenas no histórico Git. Runtime, banco de objetos Git e SDK privado de autoria dos slides não são incluídos; dependências e alcance estão declarados.
 
 ## 5. Onde o aprendizado vira execução
 
@@ -48,4 +48,4 @@ O empacotador atual seleciona arquivos rastreados e um recorte suplementar. Sua 
 3. `scripts/mapear_coortes_etapa2.py`: classificação reproduzível dos metadados auditados, com fonte e hash.
 4. `docs/retomada-20261026/platform-eligibility.csv`: inventário por plataforma; agrupamento inferencial segue pendente.
 
-Os materiais de aula são mapeados em `docs/ADERENCIA-AULAS-LUCAS.md`. O histórico relata sua consulta em outra sessão. Esta retomada leu esse mapeamento, os handovers, o enunciado e o código citado; não reivindica ter reaberto o Moodle ou lido todas as aulas originais.
+Os materiais recebidos foram lidos diretamente na continuação e cruzados em `docs/SINCRONIZACAO-AULAS-2026-10-26.md`; o inventário delimita PDFs, Aula19, conteúdos externos e vídeo sem transcrição. `docs/COMPARATIVO-ETAPAS-1-2-3.md` integra o conhecimento aos achados, novos modelos quantitativos e diagnóstico H2D real em CUDA/HIP. O protocolo forte continua protótipo, sem aprovação formal.

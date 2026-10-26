@@ -1,6 +1,35 @@
 > **Atualização de escopo de 26/10:** o pedido direto atual preserva as 11 plataformas prometidas, incluindo Draco e Sirius. A interpretação de escolher somente um host por modelo está superada. Ler `docs/RETOMADA-VERIFICADA-2026-10-26.md` e `workflow/escopo-etapa2.json`; esses arquivos registram a nova auditoria, seus limites e a próxima ação.
 
-# Etapa 2 — ponto de entrada
+# Etapa 2 — ponto de entrada vigente
+
+## Candidata revisada de 26/10/2026
+
+Branch: `codex/etapa2-auditoria-2026-10-26`. Os registros abaixo desta seção são históricos; os slides de nove páginas e os pacotes antigos não são a candidata atual.
+
+1. [Comparativo Etapas 1, 2 e 3](COMPARATIVO-ETAPAS-1-2-3.md): compromissos completos do PDF/PPTX/Git entregue, resultados, mudanças, amostragem e prognóstico.
+2. [Manuscrito parcial](../manuscript/etapa2-parcial.md): ambiente, desenho e discussão; seção 9 integra os testes H2D e os modelos quantitativos.
+3. [Guia de defesa](GUIA-DEFESA-ETAPA2.md): fala sugerida, gráficos e perguntas metodológicas.
+4. [Apresentação revisada](../presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx): dez slides de exposição e três apêndices, gráficos e tabelas nativos, notas e declaração de IA.
+5. [Caderno visual](../manuscript/apresentacao-dados-20261026/CADERNO.md): 33 figuras dos onze jobs suplementares N30.
+6. [Balanço numérico](../manuscript/balanco-etapas-20261026/): contrastes, planejamento condicional, PCIe, modelos e dados do deck.
+7. [Evidência H2D](../manuscript/evidence/h2d-adversarial-20261026/): jobs Cidia/CUDA e Sirius/HIP, 120 casos funcionais fora da base de desempenho.
+8. [Inventário da proposta e coortes](comparativo-etapas/), [rubrica](MATRIZ-REQUISITOS-ETAPA2.md), [aulas](SINCRONIZACAO-AULAS-2026-10-26.md) e [uso de IA](uso-de-ia.md).
+
+### Reconstruir e conferir
+
+```sh
+python3 scripts/reproduzir_candidata_etapa2.py --out /tmp/cmp223-reexecucao-nova
+```
+
+Usar destino novo. Requer Python, NumPy e Matplotlib nas versões de `reproducibility/requirements-apresentacao-dados.txt`. Extrai os brutos versionados, reconstrói 3.200 médias, reexecuta as duas análises Python, compara onze CSVs numéricos e seis séries dos gráficos do deck. Não requer Git, GPU, Slurm ou o SDK privado de autoria dos slides. Não reexecuta todos os scripts R históricos nem repete medições físicas. Ambientes e recibos R acompanham o projeto.
+
+Após commit e árvore limpa, `python3 scripts/preparar_candidata_revisada.py` cria um `.tgz` com todos os arquivos rastreados, inventário e SHA256, extrai os bytes arquivados e executa a conferência acima. `../entregas/ultima-candidata-revisada.json` identifica pacote e commit exatos. O estado consolidado está em `workflow/entrega-etapa2.json` e os recibos em `docs/entrega-revisada-20261026/`.
+
+### Próximas ações
+
+A revisão de coortes terminou para descrição da parcial, sem autorização de agrupamento formal. O protótipo H2D passou nos casos definidos em CUDA/HIP; a versão limpa e o efeito da preparação sobre estado/cache permanecem para a Etapa 3. Revisão e ensaio pelo autor continuam pendentes. Não reiniciar o controlador histórico de 110 jobs nem auditorias encerradas sem nova falha, entrada ou pergunta.
+
+## Histórico anterior à candidata revisada
 
 **Tomada de contexto e consolidação de 26/10:** ler primeiro `../CONTINUAR-AQUI.md`, `ASSUNCAO-ETAPA2-2026-10-26.md` e `../workflow/entrega-etapa2.json`. Os registros abaixo preservam suas datas. A rubrica vigente está cruzada em `MATRIZ-REQUISITOS-ETAPA2.md`; a classificação das 38 campanhas está em `retomada-20261026/`. Aprovação formal não é condição automática para concluir a parcial.
 

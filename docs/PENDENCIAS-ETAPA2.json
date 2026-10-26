@@ -19,9 +19,9 @@
     {
       "id": "precision",
       "category": "scientific",
-      "status": "EXISTING_DATA_ELIGIBILITY_AND_DEPENDENCE_REVIEW_REQUIRED",
-      "acceptance": "Preservar 11 plataformas; definir estimando/unidade de replicação, auditar pilotos elegíveis e dimensionar N/J por plataforma. n0=10 não é dez jobs; nenhum orçamento fixo de jobs aprovado.",
-      "evidence": "docs/RETOMADA-VERIFICADA-2026-10-26.md"
+      "status": "CONDITIONAL_PROJECTIONS_REPORTED_FINAL_DESIGN_OPEN",
+      "acceptance": "Scenario J totals exist for six platforms using historical J3/N30; five lack defensible final projections. Independence, controls and final protocol/N/J remain Stage3 tasks.",
+      "evidence": "docs/COMPARATIVO-ETAPAS-1-2-3.md"
     },
     {
       "id": "new-pilots-review",
@@ -40,9 +40,9 @@
     {
       "id": "models",
       "category": "scientific",
-      "status": "EXPLORATORY_MODELS_REVIEW_COMPLETE",
-      "acceptance": "8.640predições conferidas independentemente; interações melhoram sobre aditivo, referência por condição expõe estrutura não capturada; pressupostos não aceitos automaticamente",
-      "evidence": "docs/REVISAO-CIENTIFICA-2026-10-24.md"
+      "status": "CATEGORICAL_AND_QUANTITATIVE_EXPLORATORY_REVIEW_COMPLETE",
+      "acceptance": "Prior categorical diagnostics preserved. New quantitative forms: 5760 held-out predictions, 144 fits, inadequacy of both global forms reported.",
+      "evidence": "manuscript/balanco-etapas-20261026/quantitative-model-summary.csv"
     },
     {
       "id": "course-alignment",
@@ -75,23 +75,23 @@
     {
       "id": "report-slides",
       "category": "delivery",
-      "status": "SOURCE_SCOPE_CORRECTED_DECK_REBUILD_AND_REVIEW_PENDING",
-      "acceptance": "Fontes e roteiro da revisão separada preservam as 11 plataformas. PPTX/HTML antigos não foram regenerados ou visualmente validados por esta auditoria.",
-      "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
+      "status": "REVISED_CONTENT_AND_13_RENDERED_SLIDES_CHECKED_AUTHOR_PENDING",
+      "acceptance": "Manuscript section9, complete comparison, defense guide and 13-slide deck integrated; human review/rehearsal pending.",
+      "evidence": "docs/entrega-revisada-20261026/apresentacao.json"
     },
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "HISTORICAL_VALIDATION_REBUILD_AFTER_CONTENT_FREEZE",
-      "acceptance": "A validação antiga permanece vinculada ao hash daquele pacote. Mudanças de escopo, texto ou gerador exigem novo candidato depois de congelar conteúdo; entrega e revisão humana não realizadas por esta revisão.",
-      "evidence": "../entregas/CMP223-Etapa2-candidata-20261026T043350Z.tar.gz; ../entregas/CMP223-Etapa2-candidata-20261026T043350Z.tar.gz.sha256; docs/scientific-validation-20261026/stage2-candidate-validation-20261026T043350Z.json"
+      "status": "CONTENT_FROZEN_NEW_ARCHIVE_VALIDATION_PENDING",
+      "acceptance": "New packager snapshots all tracked files and validates fresh extraction; old packages remain historical.",
+      "evidence": "scripts/preparar_candidata_revisada.py"
     },
     {
       "id": "scientific-validation-2026-10-25",
       "category": "scientific",
-      "status": "AI_CRITIQUE_COMPLETE_PARTIAL_COMPUTATIONAL_REEXECUTION_GROUP_ORAL_RESPONSIBILITY_PENDING",
-      "acceptance": "Promessas, rubricas, conteúdo central do curso e evidências cruzados. 10/11 pares técnicos auditados fora da base principal. Aula 13 aplicada como coleta rastreável + reexecução analítica limitada a uma campanha; sem alegação de reprodutibilidade integral ou física. Raj Jain consultado em fontes oficiais, sem leitura integral. Grupo ainda precisa explicar e defender a análise.",
-      "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md; docs/REPRODUTIBILIDADE-ETAPA2.md; docs/scientific-validation-20261025/calibration-state-20261025T171900Z.json"
+      "status": "PARTIAL_METHOD_REVIEW_AND_ANALYTICAL_REPLAY_COMPLETE_HUMAN_PENDING",
+      "acceptance": "Historical review extended with direct course reading, declared Python replay, quantitative held-out models and physical GPU functional diagnostics; not formal scientific approval.",
+      "evidence": "docs/COMPARATIVO-ETAPAS-1-2-3.md"
     },
     {
       "id": "moodle-submit",
@@ -131,9 +131,9 @@
     {
       "id": "h2d-integrity-strength",
       "category": "instrument",
-      "status": "NEGATIVE_FAULT_TEST_AND_VERSIONED_CORRECTION_REQUIRED",
-      "acceptance": "Pré-preenchimento H2D usa os mesmos bytes e pode ocultar cópia omitida; confirmar com injeção de falha e preparar sentinela/padrão distinguível fora da janela. Preservar dados históricos com limitação, sem alegar erro físico observado.",
-      "evidence": "benchmark/gpu_transfer_benchmark.cu; benchmark/gpu_transfer_benchmark_hip.cpp; docs/RETOMADA-VERIFICADA-2026-10-26.md"
+      "status": "GPU_NEGATIVE_TESTS_AND_STRONG_PROTOTYPE_PASSED_PRODUCTION_INTEGRATION_STAGE3",
+      "acceptance": "CUDA/Cidia833252 and HIP/Sirius833253:60cases each; legacy accepted22faults/backend, strong prototype detected22; all positive controls passed. Does not establish historical physical copy failure.",
+      "evidence": "manuscript/evidence/h2d-adversarial-20261026/"
     },
     {
       "id": "git-publication",
@@ -152,9 +152,9 @@
     {
       "id": "cohort-eligibility",
       "category": "scientific",
-      "status": "METADATA_CLASSIFIED_COMPARABILITY_AND_DEPENDENCE_OPEN",
-      "acceptance": "38 campanhas: base principal 20/89.600, sete pilotos técnicos/11.200 e onze suplementares N30/52.800; versões por plataforma identificadas; agrupamento formal não autorizado.",
-      "evidence": "docs/retomada-20261026/cohort-summary.json; docs/retomada-20261026/campaign-eligibility.csv"
+      "status": "REVIEW_COMPLETE_FOR_PARTIAL_DESCRIPTION",
+      "acceptance": "Source semantics/provenance/trace reviewed for38 campaigns. Keep primary preliminary; supplementaryJ1 remains separate; no formal pooling/independence approval.",
+      "evidence": "docs/comparativo-etapas/cohort-assessment.json"
     }
   ],
   "evidence_observed_utc": "2026-10-25T17:19:00Z",
@@ -171,9 +171,9 @@
   "final_bundle_path": "../entregas/CMP223-Etapa2-candidata-20261026T043350Z.tar.gz",
   "final_bundle_sha256": "8c1d5755de770e7d6c1ac683a9045a1b45f363ee26767fd93e810ed3ca90e96c",
   "final_bundle_source_commit": "8666513824685aa61daf32bab8ff86ea49f022f1",
-  "final_bundle_status": "STALE_AFTER_CONTEXT_ERRATA_AND_K20M_UPDATE_REBUILD_REQUIRED",
+  "final_bundle_status": "HISTORICAL_PACKAGE_SUPERSEDED_NEW_VALIDATION_PENDING",
   "rmarkdown_scope": "single_campaign_analysis_render",
-  "latest_operational_observed_utc": "2026-10-26T13:15:46Z",
+  "latest_operational_observed_utc": "2026-10-26T19:24:34.742424+00:00",
   "calibration_controller_status": "HISTORICAL_TIMEOUT_DO_NOT_RESTART_SUPERSEDED_CONTROLLER",
   "k20m_collection_job": 833207,
   "k20m_analysis_job": 833208,
@@ -184,5 +184,11 @@
   "k20m_status": "COLLECTION_AND_ANALYSIS_COMPLETE_LOCALLY_AUDITED",
   "delivery_state": "workflow/entrega-etapa2.json",
   "takeover_date": "2026-10-26",
-  "partial_delivery_requires_formal_campaign_approval": false
+  "partial_delivery_requires_formal_campaign_approval": false,
+  "updated_utc": "2026-10-26T19:24:34.742424+00:00",
+  "h2d_diagnostic_jobs": [
+    833252,
+    833253
+  ],
+  "h2d_diagnostic_status": "COMPLETED_0:0_BOTH_BACKENDS"
 }

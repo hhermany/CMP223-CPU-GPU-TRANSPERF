@@ -1,0 +1,7 @@
+node,pilot_J,N_fixed,conditions,projected_J_all_conditions,projected_additional_J,projected_measurements,median_condition_J,variance_inflation_sensitivity,formal_approved,status
+cidia,3,30,160,20,17,96000,6,1.2,False,conditional historical plug-in projection; not a budget or guarantee
+hype5,3,30,160,48,45,230400,5,1.2,False,conditional historical plug-in projection; not a budget or guarantee
+lunaris,3,30,160,21,18,100800,3,1.2,False,conditional historical plug-in projection; not a budget or guarantee
+poti2,3,30,160,28,25,134400,3,1.2,False,conditional historical plug-in projection; not a budget or guarantee
+saude,3,30,160,63,60,302400,3,1.2,False,conditional historical plug-in projection; not a budget or guarantee
+sirius,3,30,160,22,19,105600,3,1.2,False,conditional historical plug-in projection; not a budget or guarantee

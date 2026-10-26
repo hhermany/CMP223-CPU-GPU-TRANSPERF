@@ -1,3 +1,5 @@
+> Roteiro histórico. Para o deck revisado de 13 slides e a defesa atual, usar `GUIA-DEFESA-ETAPA2.md` e `COMPARATIVO-ETAPAS-1-2-3.md`.
+
 # Guia para entender e apresentar a Etapa 2
 
 Este guia acompanha `manuscript/etapa2-parcial.md` e a apresentação de nove slides. Ele resume a história do trabalho e explica o que os resultados permitem dizer.

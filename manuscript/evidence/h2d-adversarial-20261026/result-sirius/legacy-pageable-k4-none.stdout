@@ -1,0 +1,3 @@
+gpu_name,pci_bus_id,host_memory,bytes,k,direction,repetition,condition_order,elapsed_ms,GBps,operation_status,integrity_status
+"AMD Radeon Graphics","0000:0b:00.0",pageable,4096,4,D2H,1,1,0.105681,0.038758,OK,PASS
+"AMD Radeon Graphics","0000:0b:00.0",pageable,4096,4,H2D,1,2,0.107955,0.037942,OK,NOT_DIRECTLY_CHECKED

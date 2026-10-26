@@ -1,0 +1,3 @@
+gpu_name,pci_bus_id,host_memory,bytes,k,direction,repetition,condition_order,elapsed_ms,GBps,operation_status,integrity_status
+"NVIDIA GeForce RTX 2080 Ti","0000:AF:00.0",pageable,4096,1,D2H,1,1,0.009463,0.432844,OK,PASS
+"NVIDIA GeForce RTX 2080 Ti","0000:AF:00.0",pageable,4096,1,H2D,1,2,0.002178,1.880624,OK,NOT_DIRECTLY_CHECKED

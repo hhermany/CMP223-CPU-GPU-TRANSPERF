@@ -22,7 +22,7 @@ A pergunta central é: **como B, M, D e K se associam ao tempo observado pelo ho
 | Reportar tempo e banda efetiva, com ordem aleatória, seed e aquecimento | Implementado e registrado. Banda deriva do mesmo tempo medido e não é uma segunda evidência independente. |
 | Dimensionar as repetições para IC95% com semi-amplitude relativa de 5% | Ainda não atingido. J=3 foi insuficiente em parte das condições; J=1 não estima variabilidade entre jobs. |
 | Controlar o ambiente e preservar proveniência | Implementado parcialmente: Slurm, exclusividade solicitada, snapshots e hashes ajudam a auditar; temperatura, frequência e link não são monitorados continuamente. |
-| Reexecutar a análise e ligar dados a figuras e interpretação | Demonstrado para uma campanha Tupi4; a reconstrução de ponta a ponta e a repetição física independente continuam pendentes. |
+| Reexecutar a análise e ligar dados a figuras e interpretação | R/Guix demonstrado para uma campanha Tupi4; o fluxo Python reconstrói médias principais e figuras/tabelas do recorte declarado. Repetição física e reexecução de todo script histórico permanecem distintas. |
 
 ## 2. Ambiente de teste e limites da comparação
 
@@ -170,7 +170,7 @@ Foi usado ChatGPT/Codex, um agente de linguagem e código, em modo semiautônomo
 
 O fluxo de uso foi: localizar a afirmação no texto, confrontá-la com código, dados, hashes, logs e documentos da disciplina; revisar a interpretação metodológica; e aceitar a redação somente quando a evidência identificável a sustentava. Afirmações sem confirmação foram retiradas ou qualificadas como pendentes. A revisão numérica independente reproduziu resumos por job em Python/NumPy e no Guix/R, avaliou intervalos t de 95% por condição com médias de job igualmente ponderadas e reteve jobs completos em validação holdout. Nenhuma medição foi criada pelo agente, nenhum extremo foi removido e nenhuma causa foi inferida sem evidência. Resultados fora das tolerâncias ou sem proveniência não foram aceitos como validação técnica; precisão insuficiente, dependência temporal e cobertura parcial não foram convertidas em aprovação científica.
 
-O auxílio incidiu parcialmente nas seções 1–7 deste manuscrito, nas tabelas e sínteses textuais, na revisão de `docs/REVISAO-CIENTIFICA-2026-10-24.md`, nesta declaração, no script de atualização dos slides e na organização do pacote. Também foram preparados com auxílio de IA a atualização documental do estado da fila e o texto do README gerado por `scripts/preparar_pacote_parcial.py`; as medições e os resultados numéricos vieram dos scripts e evidências identificados, com conferência computacional independente descrita acima. A apresentação condensada contém uma declaração resumida no slide 9, com detalhes nas notas. A revisão humana final e a interpretação pelo autor ainda estão pendentes; não se afirma validação humana concluída. O job 833139 foi submetido à partição Slurm `shared` para executar análise R CPU-only, sem benchmark GPU. Nenhum arquivo foi enviado ao Moodle nesta revisão.
+O auxílio incidiu parcialmente nas seções 1–7 deste manuscrito, nas tabelas e sínteses textuais, na revisão de `docs/REVISAO-CIENTIFICA-2026-10-24.md`, nesta declaração, no script de atualização dos slides e na organização do pacote. Também foram preparados com auxílio de IA a atualização documental do estado da fila e o texto do README gerado por `scripts/preparar_pacote_parcial.py`; as medições e os resultados numéricos vieram dos scripts e evidências identificados, com conferência computacional independente descrita acima. A apresentação revisada contém uma declaração resumida no slide 10, com detalhes nas notas. A revisão humana final e a interpretação pelo autor ainda estão pendentes; não se afirma validação humana concluída. O job 833139 foi submetido à partição Slurm `shared` para executar análise R CPU-only, sem benchmark GPU. Nenhum arquivo foi enviado ao Moodle nesta revisão.
 
 ## Referências e materiais de apoio
 
@@ -251,4 +251,38 @@ Os aquecimentos reais são cinco pares H2D/D2H de B inteiro, fora do CSV e da ja
 
 O manual PCAD atual documenta controles de frequência/potência por usuário em alocações, incluindo wrappers de GPU com restauração ao fim do job. Disponibilidade não demonstra aplicação nos dados históricos: eles continuam observados, não fixados. A escolha de controles para uma nova campanha deve ser registrada e verificada no nó, sem alterar silenciosamente o protocolo. O mapa atualizado está em `docs/CONTROLES-E-LIMITES-PCAD.md`.
 
-Esta revisão amplia a reexecução analítica para a transformação visual declarada das onze campanhas suplementares; não repete fisicamente as GPUs nem reexecuta todo o projeto. A próxima tarefa é concluir comparabilidade entre fontes/coortes e a unidade de repetição, integrando então o relato e as figuras selecionadas ao deck/pacote da parcial. Aprovação da campanha formal e validação humana permanecem separadas dessa execução computacional.
+Esta revisão amplia a reexecução analítica para a transformação visual declarada das onze campanhas suplementares; não repete fisicamente as GPUs nem reexecuta todo o projeto. A continuação abaixo encerra a revisão de coortes para a parcial e integra os novos testes ao conteúdo e ao deck. Aprovação da campanha formal e validação humana permanecem separadas dessa execução computacional.
+
+## 9. Balanço consolidado: proposta, achados e entrega final
+
+O confronto completo está em [COMPARATIVO-ETAPAS-1-2-3.md](../docs/COMPARATIVO-ETAPAS-1-2-3.md): transcrição do PDF/PPTX entregue, inventário Git do tar, compromissos localizados por seção/slide, resultados e critérios de término da final. PDF e PPTX coincidem com a tag; o Git completo do tar não coincide. Entre 157 caminhos da tag, 114 são iguais, 20 diferem e 23 não estão no mesmo caminho, incluindo fontes reorganizadas. Portanto, o README antigo pinned/oito máquinas não substitui o desenho B/M/D/K/onze configurações apresentado.
+
+### Comparabilidade e limites encerrados para esta parcial
+
+`docs/comparativo-etapas/cohort-use-decisions.csv` identifica as 38 campanhas, versões e limites. A comparação das duas fontes em Poti2/Lunaris encontrou diferenças no mecanismo de trace/buffering, preservando loop de cópias, sincronização final e aquecimento quando trace está desligado; os stderr preservados não contêm registros TRACE. A fonte sustenta manter a base histórica como preliminar. Os seis manifests antigos não têm todos os metadados/binários para certificar executável idêntico. A análise de distribuições, ordem e lag tampouco prova independência. O parecer está encerrado para descrição, sem aprovar agrupamento formal ou N/J final. Suplementares continuam J1 por plataforma e fora da base principal.
+
+### Integridade H2D: da limitação lógica ao teste em GPU
+
+Em 26/10, os jobs **833252/Cidia/CUDA** e **833253/Sirius/HIP** concluíram com retorno zero. Cada backend executou 60 casos: duas variantes do verificador, cada uma com oito controles sem falha e 22 casos adversariais. Os casos usam B4096, N1, um warm-up, pageable/pinned e K1/4/16/64; omitem todas as cópias H2D, omitem o primeiro chunk ou deslocam o chunk de origem. O deslocamento K1, que seria identidade, não é contado como falha.
+
+O verificador legado aceitou **22/22 falhas por backend**. O protótipo com bytes esperados dependentes de posição/geração e pré-preenchimento complementar detectou **22/22**, mantendo todos os controles sem falha aprovados. Código gerado, fontes originais, compiladores, comandos, stdout/stderr e resultados estão em `evidence/h2d-adversarial-20261026/`. O script `scripts/validar_h2d_adversarial.py` exige alocação Slurm; os benchmarks de produção foram preservados.
+
+Isso demonstra uma fraqueza real do verificador antigo nos casos definidos; **não demonstra cópia física incorreta nas medições históricas**. Os tempos diagnósticos não entram nas 153.600 observações de desempenho. A solução ainda precisa de integração limpa, mais tamanhos/gerações e avaliação do efeito da preparação sobre estado/cache antes da campanha formal.
+
+### Efeitos e modelos quantitativos
+
+Os onze jobs suplementares N30 fornecem 880 pares de memória. Por plataforma, pinned tem menor latência média em 61 a 80 dos 80 pares; K>1 tem latência maior que K1 em 114 a 120 dos 120 contrastes. São descrições da grade finita, com jobs compartilhados, não p-valores ou demonstrações causais. A proposta não prometia pinned sempre superior nem uma GPU universalmente melhor.
+
+Para avançar o compromisso de tratar B/K quantitativamente, `analysis/balanco_etapas.py` avalia, separadamente por M/D, duas formas fixadas: `T=a+b·B(MiB)+c·K` e `log(média T)=a+b·log B+c·log K+d·log B·log K`. Em cada uma das seis plataformas J3, um job inteiro é retido para teste e os outros dois servem ao ajuste, alternando os três. Há 5.760 previsões, 144 ajustes e coeficientes preservados. Não houve busca de significância ou alteração dos dados.
+
+O linear produziu previsões não positivas em todas as seis plataformas; seu erro relativo mediano variou de 8,0% a 58,7%, com caudas muito maiores. O logarítmico teve erro mediano de 53,5% a 63,6%. Essas formas globais não descrevem adequadamente a faixa completa. Exponenciar a resposta logarítmica não fornece automaticamente uma média aritmética sem viés. A final deve investigar regimes de tamanho, interações e resíduos, com avaliação fora do ajuste e recomendações restritas ao domínio validado.
+
+### Planejamento condicional e percurso para a final
+
+O cenário R preservado usa médias de três jobs, N30 fixo, meta individual IC95%/5%, pior das 160 condições e variância ×1,2 como sensibilidade: J total projetado Cidia20, Hype48, Lunaris21, Poti28, Saude63 e Sirius22. O fator 1,2 não é exigência de Jain. Beagle, Blaise, Tupi4, Grace2 e Draco3 não têm estimativa final defensável nesta análise. Esses números não são orçamento aprovado, garantia futura ou ordem de submissão. As fontes e sensibilidades estão em `balanco-etapas-20261026/conditional-planning.csv` e na análise R preservada.
+
+A Etapa 3 exige versão limpa de integridade, escolha/readback de controles permitidos, variância/dependência por plataforma, N/J e plano fixados antes da coleta, onze configurações comparáveis, estatística/modelos com limites e relatório ACM 2.14. O comparativo detalha critérios de término, sem remover plataformas ou condições inconvenientes.
+
+### Material para avaliação da parcial
+
+O deck atual é `presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx`, dez slides principais e três apêndices. O slide 10 declara IA; todos têm notas. O guia `docs/GUIA-DEFESA-ETAPA2.md` explica a apresentação. A reexecução `scripts/reproduzir_candidata_etapa2.py` extrai os brutos congelados, reconstrói 3.200 médias, reexecuta as 33 figuras e o balanço, compara onze CSVs e seis séries nativas do PPTX. Ela não executa todos os scripts R históricos nem repete a coleta física. O empacotador revisado usa todos os arquivos rastreados e valida uma extração nova do `.tgz`; recibos identificam exatamente commit, hash e escopo. Revisão humana e ensaio permanecem pendentes; Moodle não foi submetido.

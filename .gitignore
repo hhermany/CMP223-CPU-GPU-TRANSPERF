@@ -38,6 +38,7 @@ audit_report.md
 *.bak
 
 .work/
+.chart-data-*/
 *.before-*
 
 # Snakemake: arquivos-sentinela que só marcam "esta coleta já rodou" (o dado
