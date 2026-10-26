@@ -1,15 +1,21 @@
-# Continuar o CMP223 nesta cópia
+# Continuar a Etapa 2 do CMP223
 
-Esta é a cópia Git separada preparada para Henrique em 26/10/2026. Branch: `codex/etapa2-auditoria-2026-10-26`. O checkout que está em execução no VS Code não foi alterado por esta revisão.
+Cópia de continuidade: `etapa2-revisada`, branch `codex/etapa2-auditoria-2026-10-26`. Henrique autorizou a tomada do projeto, edições e commits em 26/10/2026. O histórico publicado do VS Code e o ramo divergente do PCAD foram reconciliados aqui.
 
-Leia `AGENTS.md`, `docs/RETOMADA-VERIFICADA-2026-10-26.md` e `workflow/escopo-etapa2.json`. Eles preservam as 11 plataformas prometidas, incluindo Draco e Sirius, e ligam as decisões aos dados. Os insumos das 38 campanhas estão congelados em `runs/continuity-audit-20261026/inputs/`, com origem e hashes registrados.
+## Ler e executar
 
-Já concluído: confronto com PDF/PPTX entregues e tag Git; 153.600 linhas auditadas; 3.200 médias da base principal reconstruídas; correção do dimensionador e de instruções que retiravam hosts; verificador de escopo; suíte completa de 43 testes passou. Três tabelas foram reproduzidas byte a byte.
+1. `workflow/entrega-etapa2.json`: estado da parcial, tarefas e critérios de término.
+2. `docs/ASSUNCAO-ETAPA2-2026-10-26.md`: fontes, commits, tomada de contexto e operação.
+3. `docs/MATRIZ-REQUISITOS-ETAPA2.md`: critérios do Projeto.pdf ligados às evidências.
+4. `docs/BASE-TECNICA-ETAPA2.md`: instrumento, estatística, literatura e limites de aplicação.
+5. `docs/RETOMADA-VERIFICADA-2026-10-26.md` e `workflow/escopo-etapa2.json`: auditoria anterior e onze plataformas preservadas, incluindo Draco e Sirius.
 
-Próximo trabalho: avaliar a elegibilidade e dependência entre coortes por plataforma e testar a força da validação H2D antes de qualquer alteração versionada do instrumento. Usar isso para justificar N/J e apenas as medições faltantes. A Etapa 2 registra progresso, emendas e limitações; a campanha formal ainda não foi aprovada. O PPTX existente veio da outra execução; suas fontes de escopo foram corrigidas aqui e sua regeneração/revisão continua pendente.
+## Estado comprovado
 
-Para conferir o escopo: `python3 scripts/verificar_escopo_etapa2.py --repo . --escopo workflow/escopo-etapa2.json`.
+PDF/PPTX da Etapa 1 conferem com o tar entregue e a tag. O enunciado anexado confere com a cópia versionada. A auditoria anterior verificou 38 campanhas/153.600 linhas e reconstruiu 3.200 médias da base principal. Esta tomada de contexto classificou 20 jobs da base histórica, sete pilotos técnicos adicionais e onze campanhas suplementares N=30. Metadados, hashes e inventário por plataforma estão em `docs/retomada-20261026/`.
 
-Para reexecutar a auditoria em uma saída nova: `python3 scripts/auditar_continuidade.py --repo . --frozen-inputs runs/continuity-audit-20261026/inputs --out runs/continuity-audit-20261026/replay-novo`.
+Os brutos congelados para a auditoria estão no arquivo versionado `reproducibility/evidence-archives/continuity-inputs-38-campaigns-20261026.tar.gz`. Ele contém o diretório `inputs/`; extrair em destino novo e fornecer esse caminho a `scripts/auditar_continuidade.py --frozen-inputs`. O hash acompanha o arquivo. A auditoria pode ser repetida a partir desses insumos preservados.
 
-As alterações estão disponíveis no diff local para revisão. Não houve commit/push desta revisão nem envio ao Moodle.
+Próxima tarefa: concluir comparabilidade/dependência por coorte/plataforma, usando as versões de fonte identificadas, e verificar a força do H2D por caso negativo antes de alterar o instrumento. Em seguida consolidar resultados/caderno, congelar conteúdo, reconstruir/revisar slides e validar um pacote novo. Nenhum orçamento fixo de 90/110 jobs está vigente.
+
+A Etapa 2 é uma entrega parcial com progresso e validação de métodos. A coleta formal permanece não aprovada, com seus motivos relatáveis. Slides e pacote prévios precisam refletir a revisão atual; não usar seus hashes/testes antigos como validação do novo conteúdo. Revisão humana final e apresentação continuam pendentes.

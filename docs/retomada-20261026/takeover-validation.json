@@ -1,0 +1,10 @@
+{
+  "rubric_weights_sum": 20,
+  "campaigns": 38,
+  "measurements": 153600,
+  "metadata_outputs_reproduced_byte_identically": 3,
+  "frozen_archive_sha256": "d91ef6d0a3aafd4ebc042e29a328fade7bdef7c08f60d8464343c6364699cbfd",
+  "frozen_files_verified": 152,
+  "formal_authorized": false,
+  "scope": "Metadata/artifact validation; raw numerical audit was not repeated"
+}

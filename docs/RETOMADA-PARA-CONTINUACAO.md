@@ -2,6 +2,8 @@
 
 # Continuação da Etapa 2 sem depender deste chat
 
+**Atualização de continuidade em 26/10/2026:** o ponto de entrada atual é `../CONTINUAR-AQUI.md`, com o estado em `../workflow/entrega-etapa2.json`. O histórico GitHub `e6b9407` e o ramo divergente PCAD `2f3ca52` foram reconciliados na branch `codex/etapa2-auditoria-2026-10-26`. Os registros operacionais seguintes são históricos; consultar `ASSUNCAO-ETAPA2-2026-10-26.md` e os recibos datados antes de executar tarefas.
+
 ## Começar aqui
 
 Trabalhar na branch `etapa2-metodologia-2026-10-11` do repositório `hhermany/CMP223-CPU-GPU-TRANSPERF`. O commit `8dfa1eb28f35bc106793650e652b050f734a3db9` é a consolidação inicial, não o HEAD atual. Antes de executar novas coletas, ler este documento, `INDICE-ETAPA2.md`, `AUDITORIA-METODOLOGICA-2026-10-23.md`, `retomada/evidence-index.json` e `PENDENCIAS-ETAPA2.json`; usar os timestamps das evidências atuais, não os estados históricos.

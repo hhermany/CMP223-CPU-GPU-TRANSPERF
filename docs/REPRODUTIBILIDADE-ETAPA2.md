@@ -25,3 +25,8 @@ A limitação estatística reforça a distinção: a calibração suplementar te
 ## O que falta para a Etapa 3
 
 Fechar e pré-especificar o estimando, unidade de replicação, dependência, N/J, critério de validade e precisão; obter os recursos que faltam; executar uma campanha aprovada com replicação suficiente; refazer a análise final do conjunto inteiro; reconstruir pacote e artefatos desde os dados identificados; e revisar criticamente os resultados e interpretações. Fixar Guix ajuda a repetir a análise, mas kernel, driver, GPU e estado físico permanecem fora desse ambiente.
+
+
+## Insumos da auditoria preservados no Git — 26/10/2026
+
+O arquivo `reproducibility/evidence-archives/continuity-inputs-38-campaigns-20261026.tar.gz` conserva os 38 conjuntos congelados utilizados pela auditoria de continuidade: CSV, fonte, manifesto e stderr por campanha. SHA256: `d91ef6d0a3aafd4ebc042e29a328fade7bdef7c08f60d8464343c6364699cbfd`. Os 152 arquivos foram conferidos contra `docs/auditoria-continuidade-20261026/frozen-campaigns-provenance.json`. Extrair em diretório novo; o conteúdo fica em `inputs/`, utilizável por `scripts/auditar_continuidade.py --frozen-inputs`. Esse arquivo resolve a disponibilidade dos insumos dessa auditoria; os demais controles/ambientes históricos mantêm suas próprias localizações e hashes. Não é o pacote final de entrega.

@@ -1,0 +1,32 @@
+{
+  "method": "Reclassification of previously audited metadata; no new physical measurements or raw revalidation",
+  "sources": {
+    "docs/auditoria-continuidade-20261026/campaigns-strict.json": "86546c49c88153a1af5442adc0b45a0cc556c3e70aecdbc82d9d4d794b7e41c1",
+    "manuscript/scientific-review-20261024/campaign-index.csv": "6ad4a100bb515b916e30b5833789e4af7defb096f08fd7597dd97c0be01922f6",
+    "workflow/escopo-etapa2.json": "ae9ae1b41dc6ad375e7c7f737704cbaace49d54f2c956ada6b5ef586740073d1"
+  },
+  "campaigns": 38,
+  "rows": 153600,
+  "platforms": 11,
+  "cohorts": {
+    "additional_technical_pilot": {
+      "campaigns": 7,
+      "rows": 11200
+    },
+    "primary_20": {
+      "campaigns": 20,
+      "rows": 89600
+    },
+    "supplementary_N30": {
+      "campaigns": 11,
+      "rows": 52800
+    }
+  },
+  "platforms_with_multiple_source_versions": [
+    "poti2",
+    "lunaris"
+  ],
+  "pooling_authorized": false,
+  "formal_authorized": false,
+  "diagnostic_counts_are_descriptive_not_acceptance_tests": true
+}

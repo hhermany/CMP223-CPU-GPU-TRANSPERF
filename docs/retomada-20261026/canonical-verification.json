@@ -1,0 +1,18 @@
+{
+  "requirements_pdf_matches_repository": true,
+  "stage1": [
+    {
+      "path": "proposal/etapa1/CMP223-Etapa1-Proposta-ACM2_14.pdf",
+      "sha256": "462cef6e877b976c36835c7ae508c0c907dfa31593502507481c1be2828e5e95",
+      "matches_checkout": true,
+      "matches_tag": true
+    },
+    {
+      "path": "presentation/etapa1/CMP223-Etapa1-PPT.pptx",
+      "sha256": "a06ea8312cec38f00db7328252598d6ba51774c910a6afe35786bd49932a6c11",
+      "matches_checkout": true,
+      "matches_tag": true
+    }
+  ],
+  "archive_entries": 2146
+}

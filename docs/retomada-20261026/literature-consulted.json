@@ -1,0 +1,37 @@
+{
+  "observed_date": "2026-10-26",
+  "jain": {
+    "url": "https://www.cs.wustl.edu/~jain/cse567-13/ftp/k_13cs.pdf",
+    "download_bytes": 426891,
+    "sha256": "43e9f4715f0a04478c861b788d6ca9826b1c759039480fc125075f313c992b8b",
+    "pages": 41,
+    "consulted": "IC and sample-size portions; slides 13-34 and 13-35 visually inspected; not the entire book"
+  },
+  "kalibera_jones": {
+    "url": "https://kar.kent.ac.uk/33611/45/p63-kaliber.pdf",
+    "consulted_sections": [
+      "3",
+      "9.2",
+      "9.3"
+    ],
+    "purpose": "levels of repetition, variance and cost"
+  },
+  "hoefler_belli": {
+    "url": "https://spcl.inf.ethz.ch/Publications/.pdf/hoefler-scientific-benchmarking.pdf",
+    "consulted_sections": [
+      "3.1",
+      "4.2.2"
+    ],
+    "purpose": "variability, estimands and precision planning"
+  },
+  "cuda": {
+    "url": "https://docs.nvidia.com/cuda/cuda-runtime-api/api-sync-behavior.html",
+    "purpose": "pageable H2D staging and completion"
+  },
+  "hip": {
+    "current_reference_result": "HTTP 429",
+    "historical_official_reference": "https://rocm.github.io/hip/Synchonization.html",
+    "runtime_version_check_pending": true
+  },
+  "course_materials": "Read requirement PDF and prior course crosswalk; original lecture PDFs/Moodle not reopened in this takeover"
+}

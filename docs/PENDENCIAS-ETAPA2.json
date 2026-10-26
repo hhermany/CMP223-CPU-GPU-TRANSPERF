@@ -97,7 +97,7 @@
       "id": "moodle-submit",
       "category": "delivery",
       "status": "NOT_EXECUTED",
-      "acceptance": "Moodle confirma Grupo H, prazo 08/11/2026 às 23:59 e status 'Nada foi enviado'. Nenhuma submissão nesta revisão.",
+      "acceptance": "Registro histórico autenticado informa Grupo H e prazo 08/11/2026 às 23:59; esta retomada não reabriu Moodle e não realizou submissão. Conferir eventuais mudanças antes da entrega.",
       "evidence": "docs/RETOMADA-PARA-CONTINUACAO.md"
     },
     {
@@ -117,7 +117,7 @@
     {
       "id": "continuity-audit-2026-10-26",
       "category": "continuity",
-      "status": "COMPLETE_IN_SEPARATE_REVIEW",
+      "status": "COMPLETE_COMMITTED_AND_INTEGRATED",
       "acceptance": "38 campanhas congeladas/153.600 linhas auditadas; 3.200 médias dos 20 jobs reconstruídas a partir de brutos; todas as 11 plataformas preservadas; verificador rejeita exclusões indevidas.",
       "evidence": "docs/auditoria-continuidade-20261026/audit.json"
     },
@@ -141,6 +141,20 @@
       "status": "DONE_PUBLISHED_AND_VERIFIED_VIA_PCAD",
       "acceptance": "Chave dedicada do PCAD autorizada pelo usuário e cadastrada no GitHub com Read/write apenas neste repositório. Autenticação, fetch, push real e ls-remote passaram: branch publicado em 90316d7 às 11h25 de 26/10 (14:25 UTC). O checkout experimental 2f3ca52 foi preservado. As falhas anteriores são históricas e não descrevem o acesso atual pelo PCAD.",
       "evidence": "docs/scientific-validation-20261026/k20m-833207/pcad-publication-receipt-90316d7.json; docs/scientific-validation-20261026/k20m-833207/git-publication-status.json"
+    },
+    {
+      "id": "takeover-2026-10-26",
+      "category": "continuity",
+      "status": "GIT_AND_CONTEXT_CONSOLIDATED",
+      "acceptance": "Enunciado e dois handovers lidos; Etapa 1 confrontada com tar/tag; histórico GitHub e ramo PCAD reconciliados; rubrica e base técnica registradas.",
+      "evidence": "docs/ASSUNCAO-ETAPA2-2026-10-26.md; workflow/entrega-etapa2.json"
+    },
+    {
+      "id": "cohort-eligibility",
+      "category": "scientific",
+      "status": "METADATA_CLASSIFIED_COMPARABILITY_AND_DEPENDENCE_OPEN",
+      "acceptance": "38 campanhas: base principal 20/89.600, sete pilotos técnicos/11.200 e onze suplementares N30/52.800; versões por plataforma identificadas; agrupamento formal não autorizado.",
+      "evidence": "docs/retomada-20261026/cohort-summary.json; docs/retomada-20261026/campaign-eligibility.csv"
     }
   ],
   "evidence_observed_utc": "2026-10-25T17:19:00Z",
@@ -167,5 +181,8 @@
   "k20m_plan": "workflow/k20m-bloco1-shared-2026-10-26.json",
   "historical_calibration_evidence": "docs/scientific-validation-20261025/uniform-coverage-live-audit-20261025T235210Z.json",
   "calibration_protocol_scope": "Historical multi-host controller is superseded; K20m used the single authorized plan in k20m_plan.",
-  "k20m_status": "COLLECTION_AND_ANALYSIS_COMPLETE_LOCALLY_AUDITED"
+  "k20m_status": "COLLECTION_AND_ANALYSIS_COMPLETE_LOCALLY_AUDITED",
+  "delivery_state": "workflow/entrega-etapa2.json",
+  "takeover_date": "2026-10-26",
+  "partial_delivery_requires_formal_campaign_approval": false
 }

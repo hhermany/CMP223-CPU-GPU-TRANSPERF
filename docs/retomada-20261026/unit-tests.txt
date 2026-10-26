@@ -1,0 +1,50 @@
+/Library/Developer/CommandLineTools/usr/bin/python3 -c 'import sys; print("input-result"); print("diagnostic",file=sys.stderr); sys.exit(3)'
+PACKAGE /var/folders/8t/g0v9qxls6vb44hnbqc49ryp00000gp/T/tmpe5vira8y/run.tar.gz
+test_build_preserves_ai_disclosure_and_explains_stage2_n_and_j (test_apresentacao_etapa2.PresentationTests) ... ok
+test_calibration_chart_shows_volume_direction_pattern_and_limits (test_apresentacao_etapa2.PresentationTests) ... ok
+test_combined_main_chart_is_linked_and_claim_is_qualified (test_apresentacao_etapa2.PresentationTests) ... ok
+test_final_deck_has_nine_slides_in_presentation_order (test_apresentacao_etapa2.PresentationTests) ... ok
+test_duplicate_order_position_is_rejected (test_auditar_calibracao_bloco1.H2DPostcheckTests) ... ok
+test_failure_marker_overrides_success_marker (test_auditar_calibracao_bloco1.H2DPostcheckTests) ... ok
+test_job_pass_requires_successful_complete_benchmark_log (test_auditar_calibracao_bloco1.H2DPostcheckTests) ... ok
+test_missing_terminal_success_marker_is_not_a_pass (test_auditar_calibracao_bloco1.H2DPostcheckTests) ... ok
+test_nonzero_returncode_is_not_a_pass (test_auditar_calibracao_bloco1.H2DPostcheckTests) ... ok
+test_randomized_order_covers_160_conditions_in_every_repetition (test_auditar_calibracao_bloco1.H2DPostcheckTests) ... ok
+test_seed_must_match_the_planned_seed (test_auditar_calibracao_bloco1.H2DPostcheckTests) ... ok
+test_all_cells_are_paired_with_descriptive_ratio (test_auditar_calibracao_bloco1.PairedMemoryContrastTests) ... ok
+test_unpaired_cell_is_rejected (test_auditar_calibracao_bloco1.PairedMemoryContrastTests) ... ok
+test_balanced_totals_do_not_hide_missing_cell_in_one_replication (test_auditoria.ContractTests) ... ok
+test_complete_factorial_is_accepted (test_auditoria.ContractTests) ... ok
+test_duplicate_execution_order_is_rejected (test_auditoria.ContractTests) ... ok
+test_failed_integrity_or_nonpositive_time_is_rejected (test_auditoria.ContractTests) ... ok
+test_failure_marker_wins_over_terminal_pass (test_auditoria.ContractTests) ... ok
+test_h2d_rows_need_successful_completion_record (test_auditoria.ContractTests) ... ok
+test_inventory_command_success_does_not_validate_failed_benchmark (test_auditoria.ContractTests) ... ok
+test_projection_uses_actual_degrees_of_freedom_and_latency (test_auditoria.ContractTests) ... ok
+test_source_hash_mismatch_is_rejected (test_auditoria.ContractTests) ... ok
+test_clock_source_staged_by_generated_slurm (test_calibracao_prospectiva.CalibrationTests) ... ok
+test_fixed_blocks_resume_without_duplicate_submissions (test_calibracao_prospectiva.CalibrationTests) ... ok
+test_multigpu_link_fallback_uses_measured_bus_not_first_gpu (test_calibracao_prospectiva.CalibrationTests) ... ok
+test_corrupted_csv_does_not_enter_projection (test_dimensionar_n.SizingTests) ... ok
+test_n30_changes_df_and_never_produces_job_approval (test_dimensionar_n.SizingTests) ... ok
+test_changed_snapshot_rejected (test_fluxo_etapa2.ProtectionTests) ... ok
+test_command_outputs_and_failure_are_preserved (test_fluxo_etapa2.ProtectionTests) ... ok
+test_corruption_and_empty_hash_inventory (test_fluxo_etapa2.ProtectionTests) ... ok
+test_formal_requires_decision (test_fluxo_etapa2.ProtectionTests) ... ok
+test_guix_descriptor_must_be_pinned (test_fluxo_etapa2.ProtectionTests) ... ok
+test_missing_condition_and_late_failure (test_fluxo_etapa2.ProtectionTests) ... ok
+test_package_excludes_live_worker_and_verifies_all_files (test_fluxo_etapa2.ProtectionTests) ... ok
+test_pcie_coding_and_unknown_formats (test_fluxo_etapa2.ProtectionTests) ... ok
+test_pending_and_incompatible_formal_decisions_rejected (test_fluxo_etapa2.ProtectionTests) ... ok
+test_runtime_corruption_and_added_file_rejected (test_fluxo_etapa2.ProtectionTests) ... ok
+test_state_snapshot_reports_missing_paths_without_changing_system (test_fluxo_etapa2.ProtectionTests) ... ok
+test_all_eleven_promised_platforms_pass (test_verificar_escopo_etapa2.ScopeTests) ... ok
+test_changed_stage1_artifact_fails (test_verificar_escopo_etapa2.ScopeTests) ... ok
+test_partial_global_plan_fails_but_individual_jobs_are_outside_guard_scope (test_verificar_escopo_etapa2.ScopeTests) ... ok
+test_removing_draco_fails (test_verificar_escopo_etapa2.ScopeTests) ... ok
+test_sirius_cannot_be_marked_optional_due_to_same_model (test_verificar_escopo_etapa2.ScopeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 1.002s
+
+OK

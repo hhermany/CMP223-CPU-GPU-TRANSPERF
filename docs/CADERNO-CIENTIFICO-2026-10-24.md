@@ -217,3 +217,16 @@ O pacote revisável atual é `../entregas/CMP223-Etapa2-preparacao-20261025T0916
 **Limite.** A reposição calibra o mesmo workload e prevê 4.800 tempos; não fixa a amostra formal, não demonstra independência e não reativa o plano antigo de 10×11. O pacote candidato anterior ficou desatualizado após as correções de contexto e a inclusão da K20m; testes e hashes daquele build não validam esta redação.
 
 **Desfecho conferido às 13:15:46 UTC.** Coleta 833207 e análise 833208 `COMPLETED/0:0`, com durações de 14min36s e 2min37s. A cópia local passou no hash externo `177839a67194575be15617b151217a57f081dac389818974eee8eaa578be0149`, 525 hashes internos e 326 do snapshot. CSV: 4.800 tempos, 160 condições, N=30, diagnóstico de relógio retorno zero. A reconstrução independente concordou com 480 valores do resumo R/Guix. As curvas de latência e banda foram inspecionadas; 14 condições com CV>10% e dez com |lag1|>0,5 continuam nos dados. O maior CV foi 118,6%; sinalizadores exploratórios não são causa nem regra de exclusão. Entre as duas alocações K20m, a mudança absoluta mediana de média de latência foi 1,06% e a máxima 8,91%, sem inferir precisão final de duas alocações. Auditoria e revisão: `manuscript/evidence/k20m-calibration-20261026/`. O manuscrito e o slide 8 agora incluem a K20m; o slide foi inspecionado no Keynote e os quatro testes específicos do deck passaram. O PDF e o pacote integral atualizado ainda precisam ser reconstruídos e revisados.
+
+
+## Tomada de contexto e continuidade — 26/10/2026
+
+**Pergunta:** o que é necessário para assumir e concluir a parcial exigida no Projeto.pdf, preservando a entrega anterior e o trabalho já executado?
+
+**Observação:** enunciado anexado idêntico ao versionado; PDF/PPTX da Etapa 1 idênticos ao tar e à tag. GitHub/VS Code em e6b9407, árvore local limpa; PCAD em ramo divergente 2f3ca52, sem alterações rastreadas, 149 entradas untracked. A consulta atual da fila retornou zero e lista vazia. Recibos: `retomada-20261026/`.
+
+**Ação e resultado:** auditoria preservada em fc30604, histórico publicado integrado em 7802738 e ramo PCAD reconciliado em 6ad97ac. Classificação reproduzível dos metadados: 20 campanhas principais/89.600 linhas, sete pilotos técnicos/11.200 e onze suplementares N30/52.800. Onze plataformas preservadas. Poti2/Lunaris têm duas versões de fonte; isso exige comparação semântica antes de agrupamento. O pequeno arquivo versionado de insumos conserva os 38 conjuntos congelados da auditoria anterior.
+
+**Decisão:** a rubrica exige progresso, resultados preliminares e validação do método. Separar prontidão da parcial de aprovação da campanha formal. O novo estado de entrega e sua matriz governam a sequência; manter pendências científicas visíveis. A base técnica registra aplicação de Jain, Hoefler/Belli, Kalibera/Jones e semântica CUDA/HIP, sem atribuir quantidades universais de jobs às fontes.
+
+**Próximo passo:** comparabilidade/dependência por coorte e avaliação negativa do H2D; depois integrar conteúdo, reconstruir slides e validar o pacote. Sem nova submissão Slurm nesta tomada de contexto, sem envio ao Moodle e sem alegação de revisão humana concluída.

@@ -1,0 +1,12 @@
+node,gpu_model,required_by_stage1,distinct_campaigns,rows,primary_jobs,supplementary_N30_jobs,additional_technical_pilots,N_observed,source_versions,technical_checks_passed_in_previous_audit,pooling_authorized,formal_N,formal_J
+beagle,GTX 1080 Ti,True,2,6400,1,1,0,10;30,1,True,False,,
+saude,GTX 1080 Ti,True,5,20800,3,1,1,10;30,1,True,False,,
+cidia,RTX 2080 Ti,True,5,20800,3,1,1,10;30,1,True,False,,
+poti2,RTX 4070,True,4,19200,3,1,0,30,2,True,False,,
+tupi4,RTX 4090,True,2,6400,0,1,1,10;30,1,True,False,,
+grace2,L40S,True,2,6400,0,1,1,10;30,1,True,False,,
+lunaris,RX 7900 XT,True,4,19200,3,1,0,30,2,True,False,,
+sirius,RX 7900 XT,True,5,20800,3,1,1,10;30,1,True,False,,
+hype5,Tesla K80,True,5,20800,3,1,1,10;30,1,True,False,,
+draco3,Tesla K20m,True,2,6400,0,1,1,10;30,1,True,False,,
+blaise,Tesla P100-SXM2,True,2,6400,1,1,0,10;30,1,True,False,,

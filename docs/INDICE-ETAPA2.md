@@ -2,6 +2,8 @@
 
 # Etapa 2 — ponto de entrada
 
+**Tomada de contexto e consolidação de 26/10:** ler primeiro `../CONTINUAR-AQUI.md`, `ASSUNCAO-ETAPA2-2026-10-26.md` e `../workflow/entrega-etapa2.json`. Os registros abaixo preservam suas datas. A rubrica vigente está cruzada em `MATRIZ-REQUISITOS-ETAPA2.md`; a classificação das 38 campanhas está em `retomada-20261026/`. Aprovação formal não é condição automática para concluir a parcial.
+
 ## Estado revisto em 26/10/2026
 
 A Etapa 2 pratica a proposta entregue e registra alterações de protocolo justificadas pelos pilotos. A auditoria cruzada está em `docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md`.

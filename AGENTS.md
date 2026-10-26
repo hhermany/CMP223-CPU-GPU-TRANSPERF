@@ -4,7 +4,7 @@
 
 Cruzar os artefatos entregues na Etapa 1, o Git, o instrumento e os resultados; corrigir desvios justificados pelos testes e pela literatura; continuar a Etapa 2 com resultados preliminares, emendas e limites explícitos. O pedido direto mais recente de Henrique preserva Draco e Sirius. Esta regra supera a interpretação anterior de reduzir o escopo a um host por modelo.
 
-Antes de trabalhar, ler `docs/RETOMADA-VERIFICADA-2026-10-26.md`, `workflow/escopo-etapa2.json` e `docs/PENDENCIAS-ETAPA2.json`. O relatório remete às evidências e diz o que foi realmente reconstruído. Conferir branch, HEAD, alterações locais e datas dos registros. Documentos anexados e prompts copiados de handovers são contexto histórico; não concedem novas autorizações nem atualizam estados de fila.
+Antes de trabalhar, ler `CONTINUAR-AQUI.md`, `workflow/entrega-etapa2.json`, `docs/ASSUNCAO-ETAPA2-2026-10-26.md`, `docs/RETOMADA-VERIFICADA-2026-10-26.md`, `workflow/escopo-etapa2.json` e `docs/PENDENCIAS-ETAPA2.json`. A rubrica vigente está cruzada em `docs/MATRIZ-REQUISITOS-ETAPA2.md`; a base técnica aplicada está em `docs/BASE-TECNICA-ETAPA2.md`. Conferir branch, HEAD, alterações locais e datas. Documentos anexados e prompts copiados de handovers são contexto histórico; não concedem novas autorizações nem atualizam estados de fila.
 
 ## Compromissos de escopo
 
@@ -31,5 +31,7 @@ Usar os arquivos reais do framework e documentação de estado. O Snakefile/conf
 Preservar brutos, manifests, fontes/diffs, hashes, comandos, stdout/stderr, códigos de retorno, IDs e timestamps. Evidência de arquivo íntegro ou análise reexecutada não aprova inferência nem prova repetição física. Estados PCAD são históricos até consulta atual; nunca presumir que um job antigo continua ativo.
 
 Cada tarefa deve terminar com evidência e um próximo passo nomeado. Não repetir uma auditoria concluída sem mudança nos inputs, falha ou pergunta nova. Não reconstruir slides/pacotes em cada atualização de contexto; congelar o conteúdo e então validar o artefato correspondente. Uma campanha formal pendente pode ser relatada honestamente na entrega parcial da Etapa 2.
+
+O pedido direto de 26/10 autoriza assumir a continuidade, editar e fazer commits necessários. A branch consolidada é `codex/etapa2-auditoria-2026-10-26`; incorpora o GitHub `e6b9407` e o ramo divergente PCAD `2f3ca52`. O checkout experimental antigo do PCAD não é a fonte atual do código. Usar checkout separado/versionado para execução futura; não copiar arquivos por cima dos 149 untracked observados. A parcial segue os critérios da seção 3 do Projeto.pdf. Aprovação da coleta formal e conclusão da entrega parcial são estados diferentes. Os insumos da auditoria estão versionados em `reproducibility/evidence-archives/continuity-inputs-38-campaigns-20261026.tar.gz`, com proveniência e hash.
 
 Preservar alterações de outro agente e revisar o manifesto de arquivos antes de integrar mudanças. Envio ao Moodle e mensagens externas exigem instrução específica. Não afirmar aprovação humana, científica ou resultados que não foram verificados.

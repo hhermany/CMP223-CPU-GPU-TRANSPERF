@@ -73,3 +73,10 @@ A proposta da Etapa 1 identifica ChatGPT, Claude Code e Perplexity como apoio pa
    `docs/checklist-pre-campanha.md`, `docs/reprodutibilidade.md` e `docs/referencias.md` relacionadas à
    extensão AMD/ROCm e à correção de trechos desatualizados (linguagem no futuro descrevendo decisões que
    já haviam sido tomadas e executadas).
+
+
+## Codex no aplicativo desktop — continuidade de 26/10/2026
+
+Henrique autorizou assumir a continuidade, editar e fazer commits. Esta sessão leu `Projeto.pdf`, os dois handovers, artefatos da Etapa 1 e o repositório; consultou Git/fila via SSH no PCAD e fontes primárias de método/semântica das APIs. Os handovers foram usados como material histórico. Os originais das aulas/Moodle não foram reabertos nesta tomada de contexto.
+
+A contribuição inclui reconciliação do histórico, preservação da auditoria anterior e seus brutos congelados, classificação computacional de coortes, matriz da rubrica e base técnica aplicada. Código e saídas novos estão identificados no diff e em `docs/retomada-20261026/`. Não houve nova medição física nesta tomada de contexto. As verificações computacionais têm alcance registrado nos recibos; não constituem revisão humana. A interpretação final, o deck e o pacote ainda requerem leitura do autor.

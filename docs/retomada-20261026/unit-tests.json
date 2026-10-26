@@ -1,0 +1,16 @@
+{
+  "observed_utc": "2026-10-26T14:55:25.755998+00:00",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "scope": "Existing unit tests after Git reconciliation; no GPU measurement or scientific approval"
+}

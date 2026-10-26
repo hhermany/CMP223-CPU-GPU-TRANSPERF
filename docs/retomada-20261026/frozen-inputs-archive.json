@@ -1,0 +1,10 @@
+{
+  "path": "reproducibility/evidence-archives/continuity-inputs-38-campaigns-20261026.tar.gz",
+  "sha256": "d91ef6d0a3aafd4ebc042e29a328fade7bdef7c08f60d8464343c6364699cbfd",
+  "bytes": 2822604,
+  "campaigns": 38,
+  "measurements": 153600,
+  "origin": "previously audited frozen inputs; not new experiments",
+  "provenance": "docs/auditoria-continuidade-20261026/frozen-campaigns-provenance.json",
+  "extraction_subdirectory": "inputs"
+}
