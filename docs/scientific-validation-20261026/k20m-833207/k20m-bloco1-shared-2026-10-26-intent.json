@@ -1,0 +1,13 @@
+{
+  "status": "SUBMITTED",
+  "checked_utc": "2026-10-26T12:48:18.531558+00:00",
+  "node_state_before": "idle",
+  "existing_jobs_on_node": "",
+  "plan": "workflow/k20m-bloco1-shared-2026-10-26.json",
+  "plan_sha256": "42d294ee9dd930e41fddf6e967dd286c383d53ba10e1e8da16c032546e7c5966",
+  "source_head": "2f3ca52cb9484043fc06d0700a108fc8d759d3e4",
+  "source_branch": "etapa2-metodologia-2026-10-11",
+  "run": "runs/20261026T124818Z-2abd08cf",
+  "collection_job": "833207",
+  "analysis_job": "833208"
+}

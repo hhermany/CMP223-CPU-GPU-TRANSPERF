@@ -26,3 +26,7 @@
 ## Preparação do grupo
 
 Cada apresentador deve conseguir explicar o estimando de tempo/banda, a diferença N/J, o motivo de a calibração ficar fora da base e a diferença entre rastreabilidade, reexecução analítica e repetição física. Se uma pergunta não tiver evidência, declarar a lacuna e apontar a tarefa correspondente da Etapa 3.
+
+## Atualização K20m — 26/10
+
+No slide 8, informar que a coleta 833207 em Draco3/shared e a análise 833208 concluíram: 160 condições e 4.800 tempos N=30, após os aquecimentos. A cobertura técnica alcança as onze configurações/nove modelos no conjunto de 24–26/10. O gráfico do slide 6 descreve os dez hosts de 24–25/10; a nova K20m está no manuscrito, com data e bateria identificadas. A amostra formal ainda precisa ser dimensionada; todos os modelos prometidos continuam no escopo.

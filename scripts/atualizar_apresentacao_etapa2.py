@@ -139,6 +139,8 @@ PROGRESS_NOTE = (
     "A Etapa 1 e o inventário identificam Lunaris/Sirius como RX 7900 XT, embora o manifesto de Sirius use o nome genérico AMD Radeon Graphics. "
     "O K20m/Draco3 não entrou nesse bloco N=30, mas existe bateria técnica N=10 em shared. "
     "O plano antigo de dez jobs em onze hosts (110 jobs) está supersedido; não é requisito da entrega parcial. "
+    "Em 26/10 a K20m concluiu a coleta 833207 e a análise 833208 em shared; 4.800 tempos N=30 foram validados. "
+    "O conjunto de calibração de 24–26/10 tem execução técnica nas onze configurações e nove modelos, preservando a data de cada job. "
     "A campanha formal e a suficiência de N/J seguem pendentes para o trabalho futuro; a revisão e os limites estão documentados."
 )
 
@@ -304,7 +306,7 @@ def compact_to_nine_slides(parts: dict[str, bytes], data: dict) -> None:
         12: {
             "Resultados parciais e limites da Etapa 2": "Resultados parciais e limites da Etapa 2",
             "Calibração: 10 hosts; J=1 job/host; N=30 repetições por condição (4.800 medidas/job).":
-                "Calibração: 10 hosts; J=1 job/host; N=30 repetições por condição (4.800 medidas/job).",
+                "Calibração 24–26/10: 11 hosts/9 modelos. N=30 repetições por condição (4.800 medidas/job). K20m: 833207.",
             "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.":
                 "Precisão: nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições; J=1 não estima variação entre jobs.",
             "N=30 são repetições por condição, não 30 jobs. Plano 10×11 supersedido; campanha formal não aprovada.":
@@ -323,6 +325,12 @@ def compact_to_nine_slides(parts: dict[str, bytes], data: dict) -> None:
         root = ET.fromstring(parts[f"ppt/slides/slide{slide_no}.xml"])
         size = 1600 if slide_no in {3, 11, 12, 13} else 1450
         replace_text_and_font(root, replacements, size)
+        if slide_no == 12:
+            for shape in root.findall(f".//{{{P}}}sp"):
+                if shape_text(shape).startswith("Calibração 24–26/10:"):
+                    extent = shape.find(f"{{{P}}}spPr/{{{A}}}xfrm/{{{A}}}ext")
+                    if extent is not None:
+                        extent.set("cy", str(max(int(extent.get("cy", "0")), 600000)))
         if slide_no == 3:
             add_text_shape(root.find(f".//{{{P}}}spTree"), 200, "Janela e estimando",
                 (
@@ -392,6 +400,10 @@ def compact_to_nine_slides(parts: dict[str, bytes], data: dict) -> None:
             "Esta é a entrega parcial da Etapa 2: apresentar avanço, resultados e limites, sem fingir que a campanha final está concluída. "
             "N=30 são 30 repetições de cada condição dentro de um job; com 160 condições, são 4.800 tempos por job. "
             "J conta jobs separados: na calibração houve J=1 por host, então não se estima variação entre jobs. "
+            "A nova coleta K20m 833207 e a análise 833208 concluíram em 26/10; 4.800 tempos e as 160 condições foram validados. "
+            "A cobertura técnica N=30 agora alcança onze configurações e nove modelos. A figura do slide 6 continua descrevendo somente "
+            "os dez hosts de 24–25/10; a nova K20m está no manuscrito e na evidência separada de 26/10, sem inferir um bloco temporal comum. "
+            "A K20m também tem o piloto 832013 de 17/10, N=10; são duas alocações identificadas, sem juntar quarenta linhas como réplicas independentes. "
             "A proposta antiga de 10 jobs por 11 hosts (110 jobs) não foi prometida na Etapa 1, repetia modelos e está supersedida; "
             "não é exigência para esta entrega. A campanha formal e a suficiência de N/J são questões para o trabalho final."
         ),

@@ -30,7 +30,7 @@ Assim, o bloco reúne dez hosts e oito modelos físicos distintos (GTX 1080 Ti e
 
 Às 23:52:10 UTC, o registro arquivado informa que o job 833051 aguardava associação à partição dedicada `draco`; Draco3 aparecia em `shared` com `gpu:k20m:1`, e a bateria técnica 832013/832014 já havia completado no mesmo nó/partição. A consulta é histórica e não foi atualizada nesta revisão. Ela não sustenta declarar o K20m fisicamente indisponível ou automaticamente deixá-lo como trabalho futuro.
 
-Caso uma bateria uniforme adicional para o K20m seja necessária para a campanha final, a rota comprovada anteriormente é `shared` em Draco3, sujeita à confirmação operacional e ao protocolo/amostra previamente congelados. Não retomar a emenda v3 de 10×11.
+A Tesla K20m é alvo obrigatório da Etapa 1. Seu piloto existente aparece na Etapa 2, e a coleta final deve ter dimensionamento e rota autorizada. Em 26/10, Draco3 foi confirmado livre em `shared`; a coleta de reposição 833207 e a análise 833208 concluíram com retorno zero e passaram na auditoria local, com os mesmos fatores, níveis, N=30, warmup=5 e seed da tentativa cancelada. A cobertura técnica N=30 alcança as onze configurações/nove modelos no conjunto 24–26/10, preservando as datas e sem presumir um bloco temporal comum. Ver `docs/K20M-ETAPA2-2026-10-26.md` para evidência e resultado. Essa submissão específica não retoma a emenda v3 de 10×11.
 
 ## Interpretação estatística e plano correto
 

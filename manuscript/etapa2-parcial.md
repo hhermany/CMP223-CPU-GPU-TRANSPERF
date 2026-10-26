@@ -201,11 +201,26 @@ Nenhum dos seis nós com J=3 atinge a meta nas 160 condições. Beagle e Blaise 
 
 ### O que os testes de 25/10 representam
 
-Os dez jobs concluídos da calibração v2 cobrem dez configurações host, com N=30 por condição e J=1 por host: 48.000 tempos e 800 contrastes descritivos de memória. Cinco aquecimentos por condição foram descartados. Os hosts incluem modelos repetidos; Sirius é identificado apenas como “AMD Radeon Graphics”. O K20m/Draco3 não participou deste bloco, mas há uma bateria técnica anterior N=10 no mesmo nó pela partição `shared`. Assim, a cobertura de modelo não está ausente, embora o bloco uniforme esteja incompleto para essa GPU. O registro operacional de 25/10 indicou que a partição `draco` bloqueava a conta e que `shared` tinha GPU K20m; isso é evidência datada, não consulta atual.
+Os dez jobs concluídos da calibração v2 em 24–25/10 cobrem dez configurações host e oito modelos distintos, com N=30 por condição e J=1 por host: 48.000 tempos e 800 contrastes descritivos de memória. Cinco aquecimentos por condição foram descartados. Lunaris e Sirius repetem RX 7900 XT, embora o runtime de Sirius use um nome genérico. A Tesla K20m continua no escopo e tem piloto anterior em Draco3/`shared`; sua ausência nesse bloco decorre da tentativa 833051 na partição dedicada `draco`, recusada para a conta e depois cancelada sem executar. A reposição 833207/833208 concluiu em 26/10, com 4.800 tempos e 160 condições validados. Com ela, a cobertura técnica N=30 alcança onze configurações e nove modelos; as datas e coortes continuam identificadas separadamente. Evidências em `docs/K20M-ETAPA2-2026-10-26.md`.
 
 No volume B=256 MiB e K=1, a banda ΣB/ΣT com memória pinned foi maior nos dez jobs, em H2D e D2H. Ao considerar os volumes, a mediana da razão pinned/pageable em H2D fica abaixo de 1 até 64 KiB e acima de 1 desde 256 KiB; em D2H fica acima de 1 nos dez volumes. Essa é uma pista de que o contraste varia com volume e direção. Os 40 contrastes de cada ponto compartilham os mesmos jobs; J=1 não permite estimar incerteza entre jobs nem sustenta uma conclusão geral ou causal.
 
 A validação de integridade também tem níveis diferentes: D2H registra `PASS` por linha; H2D registra `NOT_DIRECTLY_CHECKED` no CSV porque a linha é escrita antes da checagem, mas os dez processos passaram no pós-check no nível do job. Esse resultado não deve ser reescrito como se o CSV tivesse uma validação linha a linha. Os snapshots e hashes das árvores de trabalho identificam os fontes usados, inclusive nos jobs com Git sujo.
+
+### Tesla K20m: evidência preliminar já disponível
+
+A coleta 832013 e a análise 832014 concluíram em 17/10. O piloto K20m/Draco3 usou as mesmas 160 condições e a mesma fonte CUDA `completion-sync-v2` do bloco posterior, com N=10 por condição e J=1. A auditoria de 26/10 conferiu hashes de CSV, fonte e stderr, cobertura completa e término bem-sucedido. Esses resultados entram nesta parcial como evidência descritiva adicional, identificada separadamente da base revisada de 20 jobs.
+
+No recorte B=256 MiB/K=1, usado também nas demais tabelas descritivas, a banda agregada ΣB/ΣT foi:
+
+| Tesla K20m / Draco3 | N por condição | H2D pageable | H2D pinned | D2H pageable | D2H pinned |
+|---|---:|---:|---:|---:|---:|
+| Piloto 17/10, job 832013 | 10 | 2,944 | 6,225 | 2,756 | 6,691 |
+| Calibração 26/10, job 833207 | 30 | 2,934 | 6,215 | 2,871 | 6,679 |
+
+Valores em GB/s decimais, com J=1 em cada linha. No conjunto completo do novo job, pinned apresentou menor média de latência em 62/80 pares B/D/K; a vantagem do recorte exibido não se generaliza a todos os volumes e granularidades. São duas alocações identificadas, com N diferente e datas distintas; não somar as quarenta observações como réplicas independentes. A revisão descritiva sinalizou CV acima de 10% em 14/160 condições e |lag1| acima de 0,5 em dez; esses indicadores não são critérios de exclusão nem estabelecem causas. Nenhuma medição foi removida. A maior mudança absoluta de média de latência entre as duas baterias foi 8,91%, com mediana de 1,06% nas 160 condições; duas alocações não garantem precisão de 5%.
+
+As auditorias reproduzíveis e os números sem arredondamento estão em `scripts/auditar_piloto_k20m_832013.py`, `scripts/auditar_calibracao_k20m_833207.py` e nos diretórios `manuscript/evidence/k20m-832013-review-20261026/` e `manuscript/evidence/k20m-calibration-20261026/`. O novo archive passou nos 525 hashes internos e a reconstrução independente concordou com 480 valores dos resumos R/Guix. A K20m permanece alvo obrigatório para o dimensionamento e a coleta final; não será removida por uma restrição de partição.
 
 ### Decisões antes da campanha final
 

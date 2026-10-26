@@ -1,0 +1,20 @@
+{
+  "recorded_utc": "2026-10-26T12:52:26.121807+00:00",
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "-o",
+    "ServerAliveInterval=10",
+    "-o",
+    "ServerAliveCountMax=2",
+    "hhermany@gppd-hpc.inf.ufrgs.br",
+    "date -u +%FT%TZ; sacct -X -j 832013,832014,833051,833207,833208 --format=JobIDRaw,Partition,NodeList,State,ExitCode,Elapsed,Start,End -P; squeue -j 833207,833208 -o \"%.18i %.12P %.12T %.35R\"; sinfo -N -n draco3 -o \"%N %P %t %G\""
+  ],
+  "returncode": 0,
+  "stdout": "2026-10-26T12:52:25Z\nJobIDRaw|Partition|NodeList|State|ExitCode|Elapsed|Start|End\n832013|shared|draco3|COMPLETED|0:0|00:05:03|2026-10-17T18:22:18|2026-10-17T18:27:21\n832014|shared|draco7|COMPLETED|0:0|00:01:25|2026-10-17T18:27:22|2026-10-17T18:28:47\n833051|draco|None assigned|CANCELLED by 2293|0:0|00:00:00|None|2026-10-25T21:04:33\n833207|shared|draco3|RUNNING|0:0|00:04:03|2026-10-26T09:48:23|Unknown\n833208|shared|None assigned|PENDING|0:0|00:00:00|Unknown|Unknown\n             JOBID    PARTITION        STATE                    NODELIST(REASON)\n            833208       shared      PENDING                        (Dependency)\n            833207       shared      RUNNING                              draco3\nNODELIST PARTITION STATE GRES\ndraco3 shared* alloc gpu:k20m:1(S:1)\n",
+  "stderr": "",
+  "scheduler_time_zone": "sacct Start/End zone is not asserted; UTC observation is provided by date -u"
+}
