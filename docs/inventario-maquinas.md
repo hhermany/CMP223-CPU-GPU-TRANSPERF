@@ -1,5 +1,7 @@
 # Inventário de máquinas e GPUs do laboratório PCAD
 
+> **Atualização em 25/10/2026:** as frases abaixo sobre “campanha de validação pendente” refletem a rodada de setembro e não significam ausência de bateria B/M/D/K. A Etapa 1 nomeia nove modelos; evidência técnica posterior existe para todos, inclusive Tesla P100/Blaise (N=10 na base principal) e Tesla K20m/Draco3 (N=10 em `shared`). Sirius segue sem SKU confirmado e pode acrescentar um modelo. Dimensionamento formal e campanha uniforme final, sob protocolo congelado, continuam pendentes para cada GPU física distinta. Este inventário descreve hardware registrado historicamente e não é consulta ao vivo do PCAD.
+
 ## Propósito
 
 Este documento fixa **quais partições Slurm do PCAD correspondem a qual fabricante e classe de
@@ -116,6 +118,14 @@ teto de Gen2 é da própria placa Tesla K20m, não da topologia do laboratório)
 exatamente com o spec. Detalhamento completo do throughput nominal vs. efetivamente medido (GB/s,
 eficiência) em `analysis/resultados-comparativos.md`, seção "Achado principal".
 
+## Retrato histórico das campanhas de setembro — não é o estado atual da Etapa 2
+
+Os números e estados de validação desta seção foram registrados em setembro de 2026. Eles descrevem
+o plano antigo de validação por host e não substituem a auditoria posterior da Etapa 1, dos jobs e da
+cobertura por modelo em `docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md`. A bateria técnica
+B/M/D/K de Blaise/P100 e Draco3/K20m aparece em evidências posteriores; isso não equivale a campanha
+formal dimensionada nem encerra a cobertura física enquanto o SKU de Sirius não for confirmado.
+
 Confirmado também: `gpu:p100` aparece em **uma única linha** das 32 — a do `blaise`. Não existe nenhum
 outro node em nenhuma outra partição do PCAD com Tesla P100, então não há atalho possível para essa
 pendência: fechar o inventário depende especificamente do `blaise` ficar livre, não de "qualquer node com
@@ -123,11 +133,12 @@ P100 livre em algum lugar". **Atualização (2026-09-08)**: o nó já liberou e 
 já foi concluído com sucesso, com N=40 decidido a partir do CoV real observado — ver `docs/metricas.md`.
 Falta só a campanha de validação em si.
 
-**Conclusão**: dos **9 modelos de GPU distintos que existem no PCAD**, **8 já têm campanha de validação real
-executada**. O único pendente é o Tesla P100 (`blaise`). Assim que a campanha de validação do `blaise` for
-concluída, o projeto terá medido **100% dos modelos de GPU disponíveis no PCAD** — não apenas as classes
-originalmente combinadas com o Prof. Lucas, mas o inventário de hardware completo do laboratório, com
-essa afirmação verificada por consulta direta ao Slurm (não por suposição).
+**Conclusão registrada em setembro (histórica e supersedida para o estado atual)**: naquele retrato, oito
+dos nove modelos então inventariados tinham campanha chamada de validação executada, e a extensão do
+P100 em `blaise` era descrita como pendente. A auditoria da Etapa 2 encontrou depois uma bateria técnica
+B/M/D/K para P100 (N=10) e para K20m (N=10 em `shared`). Ela ainda exige dimensão formal, protocolo
+uniforme e confirmação do SKU de Sirius; portanto, não se deve reutilizar a frase abaixo sobre o “único
+pendente” como conclusão vigente.
 
 ## Classificação-resumo
 

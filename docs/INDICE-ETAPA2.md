@@ -1,42 +1,55 @@
 # Etapa 2 — ponto de entrada
 
-## Estado científico em 25/10/2026
+## Estado revisto em 26/10/2026
 
-A Etapa 2 põe em prática as perguntas e fatores prometidos na Etapa 1, registra correções motivadas pelos experimentos e deixa um protocolo mais claro para a Etapa 3.
+A Etapa 2 pratica a proposta entregue e registra alterações de protocolo justificadas pelos pilotos. A auditoria cruzada está em `docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md`.
 
-- **Base principal preliminar:** 20 jobs, 89.600 medições, oito nós. Cidia, Hype5, Lunaris, Poti2, Saude e Sirius têm J=3/N=30; Beagle e Blaise têm J=1/N=10, sem estimativa de variação entre jobs.
-- **Auditoria dos seis jobs de 11/10:** os fontes preservados mostram a mesma janela medida dos outros 14 jobs: K cópias mais sincronização final, com pré-sincronização fora do relógio. Esses seis permanecem na base. Não há snapshots pareados nem metadados do binário para eles; isso limita a proveniência, sem provar que os executáveis eram idênticos.
-- **Calibração de 25/10:** dez pares completos, 48.000 tempos, J=1 por nó; suplemento descritivo separado, fora da base principal. Não é experimento final nem campanha formal. Draco3 ainda é uma pendência operacional no último estado registrado.
-- **Precisão:** nenhum dos seis nós com J=3 atende a meta de semi-amplitude relativa de 5% em todas as 160 condições. Não declarar N=30/J=3 suficientes nem usar projeções antigas como aprovação de N/J.
-- **Carga:** B/M/D/K, com K dividindo o mesmo volume B; cinco warm-ups transferem B inteiro nas duas direções. Esse detalhe não espelha K, mas não há evidência de que invalide os resultados atuais. Congelar a decisão ou avaliá-la em piloto versionado antes da Etapa 3.
-- **Gráficos:** o deck tem nove slides para cerca de 12 minutos. O slide 6 apresenta a interação pinned/pageable por volume e direção; os histogramas PDF são diagnósticos de uma campanha Tupi4/J=1, não gráficos da base principal. Escalas livres e classes limitam comparações de altura/modos; ECDF e sequência ajudam a contextualizar, mas não provam causa nem precisão entre jobs.
-- **Reprodutibilidade:** o job Slurm 833139 reexecutou o R/RMarkdown de uma campanha Tupi4. Isso comprova reexecução analítica parcial, não repetição física nem reconstrução integral do estudo.
-- **Validação local:** 4 testes do deck, 27 testes da suíte e `git diff --check` passaram nesta revisão. O PPTX foi inspecionado no Keynote e o PDF de histogramas no Preview.
+### Escopo recebido da Etapa 1
 
-## O que falta
+- O PDF entregue lista **11 configurações host/GPU e 9 modelos de GPU nomeados**. Beagle/Saude repetem GTX 1080 Ti; Lunaris/Sirius repetem o rótulo RX 7900 XT. A proposta chama Beagle/Saude de contraste suplementar de link, sem interpretação causal.
+- O usuário esclareceu depois que a cobertura primária deve incluir cada modelo físico disponível uma vez, com o mesmo B/M/D/K, CUDA em NVIDIA e HIP em AMD. Portanto, hosts com o mesmo modelo não contam como modelos adicionais. A GPU de Sirius segue sem SKU confirmado; se for diferente da RX 7900 XT de Lunaris, será um modelo adicional à matriz.
+- B×M×D×K e níveis permanecem: B com dez volumes (1 KiB–256 MiB), M pageable/pinned, D H2D/D2H e K=1/4/16/64; C=160 condições.
+- A proposta não fixa `J=10`. Prevê piloto `n0=10` observações por condição, projeção para IC95% e erro relativo de 5%, e fixação conservadora de `n_p` antes da coleta formal, sem parada opcional.
 
-1. Revisão e ensaio oral pelo grupo, incluindo a capacidade de explicar estimando, B/M/D/K, N versus J, limitações dos histogramas e o que os resultados permitem concluir.
-2. Congelar por escrito protocolo, controles, dimensionamento, cobertura e critérios de aceitação da campanha formal da Etapa 3. Não lançar novos benchmarks até isso estar aprovado.
-3. Completar a calibração operacional/estatística conforme o protocolo que vier a ser aprovado; resolver Draco3 ou registrar a redução de escopo.
-4. Submeter no Moodle o arquivo `.tgz` revisado. Nenhuma submissão foi feita nesta revisão. O Projeto.pdf não pede um PDF de relatório separado para a entrega parcial; o PDF de histogramas é material de diagnóstico.
+### Evidência experimental
+
+- **Base principal exploratória:** 20 jobs, 89.600 medidas, oito nós. Cidia, Hype5, Lunaris, Poti2, Saude e Sirius têm J=3/N=30; Beagle e Blaise têm J=1/N=10. Nenhum nó com J=3 atinge a meta individual de semi-amplitude relativa de 5% em todas as 160 condições; J=1 não estima variabilidade entre jobs.
+- **Cobertura técnica de modelos:** há uma bateria B/M/D/K para cada um dos nove modelos nomeados na Etapa 1. Sirius ainda tem identidade genérica; se for outro modelo, sua cobertura técnica e inclusão na matriz formal precisam ser confirmadas. O Tesla K20m foi executado em Draco3/shared com N=10. Isso não significa campanha formal nem precisão suficiente.
+- **Calibração de 24–25/10:** dez jobs concluídos, N=30/condição, J=1/job, 160 condições, 48.000 tempos. É suplementar, fica fora da base principal e não é a campanha final. São dez configurações host, com modelos repetidos; não são dez modelos. Sirius é identificado pelo coletor como “AMD Radeon Graphics”, sem SKU exato. A lista e os limites estão na auditoria cruzada.
+- A última consulta Slurm registrada no arquivo de auditoria é 25/10 às 23:52:10 UTC: Draco3 estava bloqueado na partição `draco`, mas disponível em `shared`; um piloto técnico anterior já completou nesse host/partição. Não houve consulta ao vivo nesta revisão, então isso é estado histórico.
+- Os pacotes do bloco 1 passaram pelas verificações arquivadas de completude/integridade; a evidência não converte J=1 em replicação entre jobs nem aprova validade estatística.
+
+### DOE, medição e análise
+
+- A correção de randomização de D ocorreu em `d9495b6`, antes da tag da proposta; não é desvio posterior da Etapa 1.
+- `completion-sync-v2` é uma emenda após a proposta: a janela mede K cópias mais sincronização explícita final. É a versão uniforme a congelar para a Etapa 3. Nos seis jobs antigos, hashes dos fontes sustentam essa janela, mas alguns manifests ainda dizem apenas “cópias bloqueantes” e falta hash do binário; mantê-los na base principal preliminar com a ressalva e avaliar sensibilidade, sem declarar identidade binária provada.
+- Cinco warm-ups são executados como transferências do B inteiro nas duas direções, antes de cada condição; não reproduzem as K chamadas da condição medida. Descrever fielmente e decidir se o protocolo futuro mantém esse aquecimento; não há evidência para alterar retroativamente dados.
+- A análise atual usa média de latência por condição dentro do job e peso igual entre jobs; banda é derivada/complementar. Esse estimando e sua unidade de replicação ainda devem ser congelados antes do dimensionamento formal.
+- Reexecução Guix/R do job 833139 abrange uma campanha Tupi4. É reexecução analítica parcial, não repetição física nem reprodução ponta a ponta.
+
+### Próximas decisões e trabalho
+
+1. Reconciliar os seis manifests/fontes antigos e documentar a sensibilidade da base.
+2. Confirmar a GPU de Sirius antes de congelar a contagem da matriz. Preservar comparações entre hosts de mesmo modelo como suplemento, se necessárias.
+3. Definir unidade de replicação, dependência temporal/entre jobs, estimando e dimensão amostral que cumpra (ou reporte honestamente não cumprir) a precisão-alvo.
+4. Selecionar, depois do inventário, um representante por GPU física distinta. A proposta nomeia nove modelos; Sirius pode acrescentar outro. Lunaris cobre a RX 7900 XT explicitamente.
+5. O PPTX foi reconstruído e substituído; os slides 3, 4, 6 e 8 foram inspecionados no Keynote. A suíte local de 27 testes passou. Após registrar a revisão, gerar e validar novo pacote `.tgz`; a validação anterior não cobre esta edição.
+
+Não há justificativa documental para o plano de 10 blocos × 11 hosts. `workflow/calibracao-prospectiva-2026-10-25-uniforme-v3.json` e `docs/COBERTURA-UNIFORME-2026-10-25.md` são registros de uma interpretação superada, não instrução vigente; ver auditoria cruzada. Nenhum benchmark foi enviado. A suíte local de software passou (27 testes); não houve consulta ao vivo ao PCAD nesta rodada.
 
 ## Arquivos para ler
 
-- `docs/GUIA-ETAPA2-PARA-APRESENTAR.md` — explicação direta dos resultados, gráficos e pontos para a fala.
-- `manuscript/etapa2-parcial.md` — promessas da Etapa 1, método, resultados, limites e plano.
-- `docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md` — crítica científica e rubricada, com separação entre base, suplemento e campanha formal.
-- `docs/AUDITORIA-JANELA-MEDIDA-BASE-ETAPA2-2026-10-25.md` — evidência da janela nos seis jobs antigos.
-- `docs/ADERENCIA-AULAS-LUCAS.md` — relação entre conteúdos do Moodle e decisões do projeto.
-- `docs/REPRODUTIBILIDADE-ETAPA2.md` — o que foi e o que não foi reexecutado.
-- `docs/REVISAO-CIENTIFICA-2026-10-24.md` — precisão, distribuições, modelos e diagnóstico da base de 20 jobs.
-- `docs/CADERNO-CIENTIFICO-2026-10-24.md` — histórico de evidências, decisões e limitações.
-- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx` e `presentation/etapa2/roteiro-etapa2-20261024.md` — deck e fala.
-- `analysis/etapa2.Rmd` e `manuscript/evidence/rmarkdown-render-20261025-job833139/` — caderno e recibo do render parcial.
+- `docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md` — promessa versus Git, testes, modelos, DOE e recomendação de repetição.
+- `manuscript/etapa2-parcial.md` — manuscrito parcial; afirmações de cobertura revisadas; ainda não foi renderizado nesta revisão.
+- `docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md` — validação científica e pendências da Etapa 3.
+- `docs/ADERENCIA-AULAS-LUCAS.md` — aplicação dos conteúdos consultados nas aulas.
+- `docs/AUDITORIA-JANELA-MEDIDA-BASE-ETAPA2-2026-10-25.md` — evidência e limites dos seis jobs antigos.
+- `docs/REPRODUTIBILIDADE-ETAPA2.md` — escopo realmente reexecutado.
+- `docs/REVISAO-CIENTIFICA-2026-10-24.md` e `docs/CADERNO-CIENTIFICO-2026-10-24.md` — resultados, precisão e histórico.
+- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx` e `presentation/etapa2/roteiro-etapa2-20261024.md` — deck de 9 slides e roteiro; slides 3, 4, 6 e 8 inspecionados visualmente após reconstrução.
 
-## Pacote e execução
+## Git e entrega
 
-O pacote revisável `.tgz`, seu hash SHA-256 e commit de origem ficam registrados em `../entregas/ultima-preparacao.json`. O relatório exato de extração, hashes e testes está em `docs/scientific-validation-20261025/final-package-validation-20261025T215822Z.json`. A preparação não é submissão final nem comprovante de envio ao Moodle. Revalidar o arquivo específico depois de qualquer alteração.
+No início desta revisão, o checkout local estava na branch `etapa2-metodologia-2026-10-11`, HEAD `57bff386`, 30 commits à frente do último `origin/etapa2-metodologia-2026-10-11` conhecido. Não houve `fetch`, `push` ou consulta atual ao remoto durante a auditoria; não afirmar que GitHub ou PCAD estão sincronizados. O workspace contém alterações locais e arquivos não rastreados anteriores a esta edição; não usar `git add .`.
 
-Coletas físicas pertencem aos nós alocados pelas partições Slurm autorizadas. Não executar benchmark no frontend/login do PCAD. Falhas e dados brutos devem permanecer preservados; correções de código valem para execuções futuras, sem reescrever medições arquivadas.
-
-A última fotografia operacional consolidada é datada e não equivale a consulta ao vivo. Ver `docs/scientific-validation-20261025/calibration-state-20261025T171900Z.json` e conferir o estado atual antes de qualquer decisão de fila.
+Qualquer validação do pacote `.tgz` é específica à versão citada no JSON de validação. Como o conteúdo documental está sendo corrigido, gerar novo artefato e conferir seu hash só depois de estabilizar o conteúdo. Nenhuma submissão ao Moodle foi realizada.

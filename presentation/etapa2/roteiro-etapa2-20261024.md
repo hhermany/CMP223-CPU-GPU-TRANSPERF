@@ -9,7 +9,7 @@
 | 3 | 2:00 | Fatores B/M/D/K, 160 condições, ordem/seed, warm-ups e definição da janela e métrica. |
 | 4 | 1:30 | Ambiente e proveniência; explicar que reexecução analítica de uma campanha é parcial, não reprodução física nem do estudo inteiro. |
 | 5 | 2:00 | Ler o gráfico por direção/memória na condição fixada; explicar peso igual por job e ausência de IC. |
-| 6 | 1:30 | Ler o contraste por volume e direção: a razão H2D cruza 1 entre 64 e 256 KiB; D2H fica acima de 1. Explicar que são 40 contrastes descritivos por ponto, com J=1 por nó. |
+| 6 | 1:30 | Ler o contraste por volume e direção: a razão H2D cruza 1 entre 64 e 256 KiB; D2H fica acima de 1. Explicar que são 40 contrastes de host por ponto (10 configurações × 4 K), com modelos repetidos, J=1 e Sirius sem SKU confirmado. |
 | 7 | 1:30 | Falha preservada e caso exploratório Poti2; a melhora preditiva não identifica causa nem generaliza. |
 | 8 | 1:30 | Precisão não atingida; tarefas necessárias para a Etapa 3 antes de qualquer campanha formal. |
 | 9 | 0:30 | Declarar assistência de IA e responsabilidade do grupo por compreender e defender método, dados e limites. |
@@ -21,7 +21,7 @@
 - No slide 4: Aula 13 orienta duas fases, coleta automatizada/documentada e análise posterior reexecutável. Job 833139 reexecuta o relatório para uma campanha Tupi4; não refaz a medição da GPU nem todas as análises.
 - Do slide 5 ao 6: o primeiro gráfico resume uma condição da base principal (J=3 em seis nós); o segundo mostra o padrão por volume/direção na calibração suplementar (J=1 por nó). Não tratar os dois recortes como a mesma amostra.
 - No slide 7: a associação em Poti2 é pós-piloto e exploratória. Não atribuir a cache, frequência, NUMA ou outra causa sem dado que a identifique.
-- No slide 8: a campanha de 110 jobs é uma proposta de calibração, não plano formal aprovado nem requisito da Etapa 2.
+- No slide 8: a cobertura primária da Etapa 3 é um host por GPU física distinta. A Etapa 1 nomeia nove modelos, mas Sirius não tem SKU confirmado; se for diferente da RX 7900 XT de Lunaris, entra como modelo adicional. O plano antigo de 110 jobs (10 blocos × 11 configurações) foi supersedido e não é requisito da proposta nem plano ativo.
 
 ## Preparação do grupo
 

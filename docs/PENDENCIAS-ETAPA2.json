@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-10-25",
+  "updated_date": "2026-10-26",
   "scope": "Continuity state; scientific completion is separate from synchronization",
   "items": [
     {
@@ -20,7 +20,7 @@
       "id": "precision",
       "category": "scientific",
       "status": "PROSPECTIVE_CALIBRATION_REQUIRED",
-      "acceptance": "Nenhum nó J3 atende5% em todas160condições; calibração fixa10novosjobs N30/nó planejada, sem aprovação formal",
+      "acceptance": "Nenhum nó J=3 atende à meta de 5% nas 160 condições; dimensionamento formal por GPU distinta segue pendente; confirmar o SKU de Sirius, que pode acrescentar um modelo; plano 10×11 supersedido",
       "evidence": "docs/REVISAO-CIENTIFICA-2026-10-24.md"
     },
     {
@@ -34,7 +34,7 @@
       "id": "platform-coverage",
       "category": "scientific",
       "status": "TECHNICAL_COVERAGE_REVIEW_COMPLETE",
-      "acceptance": "Inventário11/11 reconstruído; Cidia corrigido por BusID; precisão continua pendente",
+      "acceptance": "11 configurações host e 9 modelos nomeados; bateria técnica B/M/D/K conhecida nos 9 nomes; Sirius sem SKU confirmado pode acrescentar um modelo; precisão formal continua pendente",
       "evidence": "docs/REVISAO-CIENTIFICA-2026-10-24.md"
     },
     {
@@ -54,9 +54,9 @@
     {
       "id": "calibration-current-state",
       "category": "operational",
-      "status": "READ_ONLY_EVIDENCE_CONSOLIDATED_2026-10-25T171900Z",
-      "acceptance": "10/11 pares completos. Tupi4 833110/833111 completou com 0:0 segundo status/auditoria do worker às 17:18:55 UTC; a última fila live é 16:46 UTC, Draco3 bloqueado por associação à partição. Controlador 833011 TIMEOUT; revisão 833015 FAILED por pré-condição de coorte integral. Esta consolidação não é uma nova consulta de fila.",
-      "evidence": "docs/scientific-validation-20261025/calibration-state-20261025T171900Z.json"
+      "status": "READ_ONLY_EVIDENCE_CONSOLIDATED_2026-10-25T235210Z",
+      "acceptance": "10 das 11 configurações do primeiro bloco estavam completas às 23:52:10 UTC; Draco3 seguia pendente na partição dedicada por associação de grupo, mas GPU K20m existe em shared e piloto técnico anterior completou lá. Sem consulta posterior ao snapshot; fila é estado histórico.",
+      "evidence": "docs/scientific-validation-20261025/uniform-coverage-live-audit-20261025T235210Z.json"
     },
     {
       "id": "calibration-block1-scientific-review",
@@ -75,15 +75,15 @@
     {
       "id": "report-slides",
       "category": "delivery",
-      "status": "DECK_9_SLIDES_TESTED_AND_VISUALLY_VERIFIED_GROUP_ORAL_RESPONSIBILITY_PENDING",
-      "acceptance": "Deck final de 9 slides para 12 minutos; 4 testes específicos e 27 testes da suíte passaram; os nove slides foram inspecionados individualmente no Keynote. RMarkdown teve reexecução analítica parcial no Slurm 833139 para uma campanha Tupi4. O grupo ainda precisa revisar notas e defender método, resultados e limites.",
+      "status": "DECK_9_SLIDES_REBUILT_TESTED_PARTIAL_VISUAL_QA_GROUP_ORAL_RESPONSIBILITY_PENDING",
+      "acceptance": "Deck de 9 slides para 12 minutos reconstruído; suíte de 27 testes passou; slides 3, 4, 6 e 8 inspecionados no Keynote sem cortes no texto revisto. RMarkdown teve reexecução analítica parcial no Slurm 833139 para uma campanha Tupi4. O grupo ainda precisa revisar notas e defender método, resultados e limites.",
       "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "PREPARATION_GENERATED_VALIDATION_PASSED_NOT_SUBMITTED",
-      "acceptance": "Preparação CMP223-Etapa2-preparacao-20261025T215822Z.tar.gz gerada do commit b7751bab1d4a70e7857e83f3e1604345d1a05a01. Extração limpa: 2.198 hashes conferidos, deck com 9 slides; 4 testes do deck e suíte de 27 testes passaram. SHA-256 externo 15d5e64174804c0a17cc67b2cccab7884faec24012585c50d9af2949e617bae6. Preparação não submetida ao Moodle.",
+      "status": "HISTORICAL_PREPARATION_VALIDATED_SUPERSEDED_BY_2026-10-26_EDITS",
+      "acceptance": "A preparação CMP223-Etapa2-preparacao-20261025T215822Z.tar.gz foi extraída e validada à época; hash e testes valem só para aquele commit/deck. Esta revisão alterou fontes e apresentação; reconstruir e revalidar novo pacote após o commit.",
       "evidence": "../entregas/CMP223-Etapa2-preparacao-20261025T215822Z.tar.gz; ../entregas/CMP223-Etapa2-preparacao-20261025T215822Z.tar.gz.sha256; docs/scientific-validation-20261025/final-package-validation-20261025T215822Z.json"
     },
     {

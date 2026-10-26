@@ -1,5 +1,7 @@
 # Caderno de revisão — 24/10/2026
 
+> **Registro histórico, não plano vigente:** a decisão abaixo de dez jobs por onze nós foi uma proposta de calibração feita em 24/10. A auditoria de 25/10 cruzou-a com a Etapa 1 (onze configurações, nove modelos) e com a orientação posterior do usuário (um host por modelo); concluiu que 10×11 não deriva da proposta, repete modelos e está supersedida. Não submeter esse plano. Ver `docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md`.
+
 Pergunta: os pilotos replicados sustentam a precisão anunciada e modelos adequados?
 
 Evidência: 20 jobs e 89.600 medições, com cada campanha validada; verificação independente de 3.200 médias e 8.640 predições. Resultado: nenhum nó com J=3 atinge 5% em todas as 160 condições; J=1 não estima dispersão entre jobs. Interações melhoram muito sobre o modelo aditivo, mas a referência exploratória por condição é melhor no grid. Gráficos QQ e resíduos expõem caudas e heterogeneidade. Não apagar extremos nem aceitar pressupostos com base apenas em R².
@@ -39,7 +41,7 @@ Correção `92416c31fd486ddd93d6ae5939562c6365639f32` publicada e hash remoto co
 
 **Interpretação.** `COMPLETED` com código zero é somente estado de processo. Não confirma integridade, compatibilidade de fonte/ambiente ou aceitabilidade científica. Os sete pares permanecem fora dos 20 jobs revisados até que diffs, hashes, manifestos, medições, diagnósticos e inventários sejam confrontados. A calibração tem um job por nó nesses pares (`J=1`); não estima precisão entre jobs e não muda os resultados da tabela de 5%.
 
-**Decisão e próximos passos.** Não submeti, cancelei ou alterei jobs. Não dupliquei coletas nem acrescentei dados à análise. Preservar o orçamento fixo e os índices; quando houver nova observação, revisar cada par contra o código exato submetido e só então decidir se entra como evidência de calibração. Resolver a ausência operacional de Tupi4 antes de declarar cobertura de execução 11/11. A campanha formal continua não aprovada; nenhuma submissão ao Moodle foi realizada.
+**Decisão e próximos passos (registro de 24/10, antes do cruzamento de escopo):** não submeter, cancelar ou alterar jobs; não duplicar coletas nem acrescentar dados à análise. A antiga proposta de orçamento 10×11 foi supersedida em 25/10, quando se confirmou que a Etapa 1 lista onze configurações e nove modelos, e o usuário definiu cobertura primária por modelo. O estado operacional de Tupi4 descrito na época não define a cobertura científica atual. A campanha formal continua não aprovada; nenhuma submissão ao Moodle foi realizada.
 
 ## Validação da apresentação e caderno — 25/10/2026, 02:06 UTC
 

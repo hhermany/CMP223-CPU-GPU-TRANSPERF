@@ -4,7 +4,9 @@ Prazo informado por Henrique em 12/10/2026: **08/11/2026**, segundo cronograma e
 
 ## Escopo de plataformas
 
-Preservar as onze plataformas propostas: beagle, blaise, cidia, draco, grace, hype, lunaris, poti, saude, sirius e tupi. As nove configuradas inicialmente não representam uma redução aprovada do escopo. Saude/sirius precisam inventário e piloto novos. Uma plataforma significa uma configuração física identificada por nó, CPU/GPU, PCI ID, software e topologia; nós da mesma partição não são réplicas intercambiáveis sem verificação.
+**Correção de escopo registrada em 25/10:** a Etapa 1 contém onze configurações host/GPU e nove modelos de GPU nomeados. A cobertura primária da Etapa 3 é um host por GPU física distinta, executando o mesmo B/M/D/K, com CUDA nas NVIDIA e HIP na AMD. Sirius permanece sem SKU confirmado: verificar se repete a RX 7900 XT de Lunaris ou acrescenta um modelo. Não executar o plano histórico de dez blocos por onze hosts. Beagle/Saude são repetidos como GTX 1080 Ti; Lunaris/Sirius só serão comparação entre hosts se a identidade de Sirius confirmar o mesmo modelo e a pergunta exigir.
+
+Modelos cobertos tecnicamente no histórico: GTX 1080 Ti (Beagle ou Saude), RTX 2080 Ti (Cidia), RTX 4070 (Poti2), RTX 4090 (Tupi4), L40S (Grace2), RX 7900 XT (Lunaris), Tesla K80 (Hype5), Tesla K20m (Draco3/shared) e Tesla P100-SXM2-16GB (Blaise). “Coberto tecnicamente” não significa amostra formal dimensionada. O K20m tem bateria B/M/D/K N=10 em `shared`; a consulta de 25/10 à partição dedicada `draco` é histórica e não demonstra bloqueio atual do host.
 
 Slurm em 12/10: saude/sirius/hype5/draco disponíveis; beagle/blaise/grace/tupi ocupados e cidia reservado. Isso é disponibilidade observada, não impedimento definitivo nem autorização para usar reservas alheias. Registrar submissão, espera e eventuais restrições. Grace exige ambiente ARM separado; R x86_64 não é executável lá. Análise pode ocorrer em nó x86_64 separado, com proveniência.
 
@@ -33,10 +35,10 @@ Pacote tgz com fontes, scripts, resultados identificados, texto, slides, instru�
 
 ## Sequência até o prazo
 
-1. Ambiente, inventário das onze plataformas e diagnóstico das anomalias.
-2. Política de controle fixada, piloto atual por plataforma e dimensionamento registrado.
-3. Coleta e análise, com validação entre jobs e diagnóstico dos modelos.
-4. Texto e slides conectados às evidências; reprodução em diretório limpo e ensaio antes de 08/11.
+1. Reconciliar proveniência e diagnósticos; confirmar a GPU de Sirius, fechar o inventário de modelos físicos e selecionar um host representante por modelo antes da campanha.
+2. Congelar uma única versão do protocolo, estimando, controles e critérios; dimensionar N/J para cada modelo segundo a mesma matriz de 160 condições e registrar a regra antes da coleta.
+3. Rodar a campanha completa em todos os modelos físicos distintos confirmados (nove nomeados na proposta, possivelmente mais um por Sirius), com CUDA/HIP conforme o backend, mantendo workload comum; analisar por modelo com unidade de replicação explícita.
+4. Conectar texto, figuras e slides às evidências; reproduzir o pacote em diretório limpo e ensaiar antes de 08/11.
 
 Não marcar cada etapa concluída sem os arquivos/status que comprovem o resultado. A observação de multimodalidade exige análise; hipótese térmica/NUMA não é causa estabelecida por um gráfico.
 

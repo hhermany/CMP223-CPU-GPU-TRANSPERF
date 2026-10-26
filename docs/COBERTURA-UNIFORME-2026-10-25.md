@@ -1,0 +1,44 @@
+# Auditoria do bloco uniforme e correção do escopo — 25/10/2026
+
+> **Status: interpretação anterior supersedida.** O primeiro texto deste arquivo tratava 11 configurações de host como 11 modelos/famílias e propunha dez blocos por host. A Etapa 1 lista 11 configurações e 9 modelos nomeados; a cobertura final deve incluir cada GPU física distinta uma vez. O SKU de Sirius não está confirmado e pode acrescentar um modelo. A auditoria cruzada em `docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md` prevalece. O plano v3 de 10×11 não é plano ativo e não deve ser retomado.
+
+## Escopo e níveis
+
+A unidade de cobertura primária passa a ser um **modelo distinto de GPU**, com um host representante escolhido antes da campanha confirmatória. Usar o mesmo B/M/D/K, CUDA em NVIDIA e HIP em AMD. Não contar hosts de modelos repetidos como modelos extras. Os contrastes Beagle/Saude (GTX 1080 Ti com links diferentes) e Lunaris/Sirius (ambos rotulados RX 7900 XT na proposta) podem ser descritos à parte porque já estavam previstos/caracterizados na Etapa 1; não exigem novo bloco para completar cobertura de modelo.
+
+O fatorial da Etapa 1 continua em vigor: 10 volumes B, 2 modos de memória M, 2 direções D e 4 valores de K, totalizando 160 condições. K particiona o mesmo B. O protocolo atual `completion-sync-v2` inclui sincronização final dentro da janela e precisa ser aplicado uniformemente se mantido para a Etapa 3.
+
+## O que a evidência do primeiro bloco mostra
+
+Consulta operacional arquivada em `docs/scientific-validation-20261025/uniform-coverage-live-audit-20261025T235210Z.json`, observada às 23:52:10 UTC em 25/10/2026. Naquele instante, dez jobs tinham completado a bateria N=30 nas 160 condições (4.800 linhas por job; 48.000 linhas no total), J=1 por host. As verificações arquivadas confirmaram completude, estado de operação OK, pré-teste de relógio e hash da fonte correspondente ao backend. Isso valida integridade técnica desses pacotes segundo os critérios registrados; não fornece replicação entre jobs nem dimensionamento formal.
+
+| Cobertura do primeiro bloco, por modelo da proposta | Host(s)/observação | Estado |
+|---|---|---|
+| GTX 1080 Ti | Beagle 833006 e Saude 833018 | Mesmo modelo, duas configurações. Para cobertura primária conta uma vez. |
+| Tesla P100-SXM2-16GB | Blaise 833016 | Completo no bloco. |
+| RTX 2080 Ti | Cidia 833002 | Completo no bloco. |
+| L40S | Grace2 833061 | Completo no bloco. |
+| Tesla K80 | Hype5 833048 | Completo no bloco. |
+| RX 7900 XT | Lunaris 833013; Sirius 833004 é reportado genericamente como “AMD Radeon Graphics” | Lunaris confirma cobertura do modelo. Não presumir que Sirius seja exatamente o mesmo SKU. |
+| RTX 4070 | Poti2 833023 | Completo no bloco. |
+| RTX 4090 | Tupi4 833110 | Completo no bloco. |
+| Tesla K20m | Draco3 | Ausente deste bloco; bateria técnica anterior N=10 (832013/832014) existe em `shared`. |
+
+Assim, o bloco reúne dez hosts, mas somente oito modelos de identidade nomeada confirmada (GTX 1080 Ti é duplicada; Sirius não tem SKU confirmado). O Tesla K20m não está no bloco N=30. No conjunto histórico mais amplo, porém, há uma bateria técnica para ele; não há modelo da proposta sem qualquer execução B/M/D/K conhecida.
+
+## A rota Draco3
+
+Às 23:52:10 UTC, o registro arquivado informa que o job 833051 aguardava associação à partição dedicada `draco`; Draco3 aparecia em `shared` com `gpu:k20m:1`, e a bateria técnica 832013/832014 já havia completado no mesmo nó/partição. A consulta é histórica e não foi atualizada nesta revisão. Ela não sustenta declarar o K20m fisicamente indisponível ou automaticamente deixá-lo como trabalho futuro.
+
+Caso uma bateria uniforme adicional para o K20m seja necessária para a campanha final, a rota comprovada anteriormente é `shared` em Draco3, sujeita à confirmação operacional e ao protocolo/amostra previamente congelados. Não retomar a emenda v3 de 10×11.
+
+## Interpretação estatística e plano correto
+
+- Dez jobs da calibração: J=1 por host e N=30 por condição; o valor J=10 do plano v3 era uma escolha de orçamento fixo, não cálculo da Etapa 1.
+- A proposta pede `n0=10` por condição, estima variância e projeta `n_c,proj`, mas deixa `n_p` sem valor até o piloto e alerta que observações numa mesma alocação podem depender.
+- Para a Etapa 3, confirmar a GPU de Sirius, definir unidade de replicação defensável e escolher um representante por GPU física distinta antes de coletar. Dimensionar sob o estimando final; não fixar 10 jobs por nó por heurística isolada.
+- Comparações entre hosts/plataformas continuam descritivas de sistemas completos; CPU, memória, PCIe, driver, runtime e topologia mudam conjuntamente.
+
+## Proveniência e preservação
+
+Os dados, jobs negados, índices e hashes originais permanecem sem alteração. A evidência estruturada é uma fotografia datada do PCAD, não estado atual. Nenhum novo job foi submetido nesta correção. O JSON v3 permanece como registro da proposta operacional anterior, mas está supersedido pela decisão por modelo único e não autoriza execução.
