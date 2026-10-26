@@ -131,7 +131,7 @@ else:
 
 **Estado:** pacote candidato à entrega da Etapa 2, não submetido. A atividade “Etapa 2: Parcial” tem prazo confirmado no Moodle para 08/11/2026 às 23h59. O grupo ainda deve revisar a interpretação e ensaiar; nenhum arquivo foi enviado ao Moodle.
 
-A base científica revisada contém 20 jobs e 89.600 medições em oito nós físicos. A Etapa 1 lista onze configurações host/GPU e nove modelos nomeados; há uma bateria técnica B/M/D/K conhecida para cada nome, mas a GPU de Sirius não tem SKU confirmado e pode acrescentar um modelo. Isso não equivale à campanha formal dimensionada. Nenhum dos seis nós com J=3 atinge semi-amplitude relativa de 5% em todas as 160 condições. A campanha formal continua não aprovada.
+A base científica revisada contém 20 jobs e 89.600 medições em oito nós físicos. A Etapa 1 e o inventário completo do PCAD identificam onze configurações host/GPU e nove modelos físicos distintos; Lunaris e Sirius têm RX 7900 XT. O manifesto de uma campanha Sirius registra o rótulo genérico `AMD Radeon Graphics`, limitação daquele campo, sem acrescentar outro modelo. Há uma bateria técnica B/M/D/K conhecida para cada um dos nove modelos, mas isso não equivale à campanha formal dimensionada. Nenhum dos seis nós com J=3 atinge semi-amplitude relativa de 5% em todas as 160 condições. A campanha formal continua não aprovada.
 
 No estado mais recente consultado por {status_method}, {completion_summary} Último estado da fila: em execução: {running_jobs}; {pending_nodes}. O {controller_summary}; a {review_summary}. {draco3_summary} {tupi4} Evidência: `{queue_state_path.relative_to(root)}`. O estado de fila é temporal, e `COMPLETED` não valida dados ou inferências.
 

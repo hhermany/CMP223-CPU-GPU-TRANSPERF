@@ -1,6 +1,6 @@
 # Auditoria do bloco uniforme e correção do escopo — 25/10/2026
 
-> **Status: interpretação anterior supersedida.** O primeiro texto deste arquivo tratava 11 configurações de host como 11 modelos/famílias e propunha dez blocos por host. A Etapa 1 lista 11 configurações e 9 modelos nomeados; a cobertura final deve incluir cada GPU física distinta uma vez. O SKU de Sirius não está confirmado e pode acrescentar um modelo. A auditoria cruzada em `docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md` prevalece. O plano v3 de 10×11 não é plano ativo e não deve ser retomado.
+> **Status: interpretação anterior supersedida; identificação corrigida em 26/10.** A Etapa 1 lista 11 configurações e 9 modelos distintos; o PDF, o slide 4 do PPTX e o inventário integral do PCAD identificam Lunaris e Sirius como RX 7900 XT. O manifesto de Sirius usa o rótulo genérico `AMD Radeon Graphics`, limitação da execução registrada, sem criar incerteza sobre o modelo inventariado. A cobertura final deve incluir cada modelo uma vez. A auditoria cruzada e `docs/ERRATA-CONTEXTO-2026-10-26.md` prevalecem sobre as frases antigas deste arquivo. O plano v3 de 10×11 não é ativo.
 
 ## Escopo e níveis
 
@@ -19,12 +19,12 @@ Consulta operacional arquivada em `docs/scientific-validation-20261025/uniform-c
 | RTX 2080 Ti | Cidia 833002 | Completo no bloco. |
 | L40S | Grace2 833061 | Completo no bloco. |
 | Tesla K80 | Hype5 833048 | Completo no bloco. |
-| RX 7900 XT | Lunaris 833013; Sirius 833004 é reportado genericamente como “AMD Radeon Graphics” | Lunaris confirma cobertura do modelo. Não presumir que Sirius seja exatamente o mesmo SKU. |
+| RX 7900 XT | Lunaris 833013; Sirius 833004 reporta “AMD Radeon Graphics” no manifesto | A Etapa 1 e o inventário identificam ambas as partições como RX 7900 XT. A calibração cobre o modelo por Lunaris; o registro de Sirius mantém a limitação do rótulo de runtime. |
 | RTX 4070 | Poti2 833023 | Completo no bloco. |
 | RTX 4090 | Tupi4 833110 | Completo no bloco. |
 | Tesla K20m | Draco3 | Ausente deste bloco; bateria técnica anterior N=10 (832013/832014) existe em `shared`. |
 
-Assim, o bloco reúne dez hosts, mas somente oito modelos de identidade nomeada confirmada (GTX 1080 Ti é duplicada; Sirius não tem SKU confirmado). O Tesla K20m não está no bloco N=30. No conjunto histórico mais amplo, porém, há uma bateria técnica para ele; não há modelo da proposta sem qualquer execução B/M/D/K conhecida.
+Assim, o bloco reúne dez hosts e oito modelos físicos distintos (GTX 1080 Ti e RX 7900 XT aparecem duas vezes). O Tesla K20m não está no bloco N=30. No conjunto histórico mais amplo há uma bateria técnica para ele; os nove modelos da proposta têm execução B/M/D/K conhecida.
 
 ## A rota Draco3
 
@@ -36,7 +36,7 @@ Caso uma bateria uniforme adicional para o K20m seja necessária para a campanha
 
 - Dez jobs da calibração: J=1 por host e N=30 por condição; o valor J=10 do plano v3 era uma escolha de orçamento fixo, não cálculo da Etapa 1.
 - A proposta pede `n0=10` por condição, estima variância e projeta `n_c,proj`, mas deixa `n_p` sem valor até o piloto e alerta que observações numa mesma alocação podem depender.
-- Para a Etapa 3, confirmar a GPU de Sirius, definir unidade de replicação defensável e escolher um representante por GPU física distinta antes de coletar. Dimensionar sob o estimando final; não fixar 10 jobs por nó por heurística isolada.
+- Para a Etapa 3, definir unidade de replicação defensável e escolher um representante por cada um dos nove modelos identificados antes de coletar. Lunaris representa RX 7900 XT na cobertura primária; dimensionar sob o estimando final, sem fixar dez jobs por nó por heurística isolada.
 - Comparações entre hosts/plataformas continuam descritivas de sistemas completos; CPU, memória, PCIe, driver, runtime e topologia mudam conjuntamente.
 
 ## Proveniência e preservação

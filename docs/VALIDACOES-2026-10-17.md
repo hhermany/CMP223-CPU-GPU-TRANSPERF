@@ -1,5 +1,7 @@
 # Validações e decisões — 17/10/2026
 
+> Registro histórico de 17/10. A frase abaixo “modelo exato precisa runtime” descrevia o dado disponível naquele dia. A proposta da Etapa 1 e o inventário integral do PCAD, conferidos em 26/10, identificam Sirius como RX 7900 XT; o manifesto da campanha posterior continua com o rótulo genérico. Ver `docs/ERRATA-CONTEXTO-2026-10-26.md` para o estado atual.
+
 ## Acessos e limites
 
 PCAD conferido como hhermany@gppd-hpc, checkout interno /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF, branch etapa2-metodologia-2026-10-11, HEAD17fd634. Não houve commit/push, remoção de dados, reparo administrativo do store, mudança de frequência ou de reservas. Trabalho pesado e controladores em Slurm; apenas inspeção/submissão/transferência no frontend. Uma consulta du do ambiente foi feita no frontend; evitar novas varreduras ali e realizar inventários em Slurm.

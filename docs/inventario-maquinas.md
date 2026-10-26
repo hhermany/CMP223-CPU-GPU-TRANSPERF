@@ -1,6 +1,6 @@
 # Inventário de máquinas e GPUs do laboratório PCAD
 
-> **Atualização em 25/10/2026:** as frases abaixo sobre “campanha de validação pendente” refletem a rodada de setembro e não significam ausência de bateria B/M/D/K. A Etapa 1 nomeia nove modelos; evidência técnica posterior existe para todos, inclusive Tesla P100/Blaise (N=10 na base principal) e Tesla K20m/Draco3 (N=10 em `shared`). Sirius segue sem SKU confirmado e pode acrescentar um modelo. Dimensionamento formal e campanha uniforme final, sob protocolo congelado, continuam pendentes para cada GPU física distinta. Este inventário descreve hardware registrado historicamente e não é consulta ao vivo do PCAD.
+> **Correção em 26/10/2026:** a Etapa 1 e a tabela completa abaixo identificam Sirius com Radeon RX 7900 XT ×1, igual ao modelo listado em Lunaris. Há nove modelos distintos no inventário; Sirius não acrescenta um décimo. Um manifesto de execução do Sirius reporta o rótulo genérico `AMD Radeon Graphics`, mas isso não altera o mapeamento físico da partição. Há baterias técnicas B/M/D/K conhecidas para os nove modelos, incluindo Tesla P100/Blaise e Tesla K20m/Draco3 em `shared`. Dimensionamento formal continua pendente. O estado de disponibilidade da tabela é histórico; este arquivo não é consulta ao vivo do PCAD. Ver `docs/ERRATA-CONTEXTO-2026-10-26.md`.
 
 ## Propósito
 
@@ -124,7 +124,7 @@ Os números e estados de validação desta seção foram registrados em setembro
 o plano antigo de validação por host e não substituem a auditoria posterior da Etapa 1, dos jobs e da
 cobertura por modelo em `docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md`. A bateria técnica
 B/M/D/K de Blaise/P100 e Draco3/K20m aparece em evidências posteriores; isso não equivale a campanha
-formal dimensionada nem encerra a cobertura física enquanto o SKU de Sirius não for confirmado.
+formal dimensionada. A cobertura física dos nove modelos está identificada; o rótulo genérico de runtime em uma coleta do Sirius não cria um décimo modelo.
 
 Confirmado também: `gpu:p100` aparece em **uma única linha** das 32 — a do `blaise`. Não existe nenhum
 outro node em nenhuma outra partição do PCAD com Tesla P100, então não há atalho possível para essa
@@ -136,8 +136,8 @@ Falta só a campanha de validação em si.
 **Conclusão registrada em setembro (histórica e supersedida para o estado atual)**: naquele retrato, oito
 dos nove modelos então inventariados tinham campanha chamada de validação executada, e a extensão do
 P100 em `blaise` era descrita como pendente. A auditoria da Etapa 2 encontrou depois uma bateria técnica
-B/M/D/K para P100 (N=10) e para K20m (N=10 em `shared`). Ela ainda exige dimensão formal, protocolo
-uniforme e confirmação do SKU de Sirius; portanto, não se deve reutilizar a frase abaixo sobre o “único
+B/M/D/K para P100 (N=10) e para K20m (N=10 em `shared`). Ela ainda exige dimensionamento formal e protocolo
+uniforme. A identificação de Sirius como RX 7900 XT está confirmada na Etapa 1 e na tabela completa; portanto, não se deve reutilizar a frase abaixo sobre o “único
 pendente” como conclusão vigente.
 
 ## Classificação-resumo
