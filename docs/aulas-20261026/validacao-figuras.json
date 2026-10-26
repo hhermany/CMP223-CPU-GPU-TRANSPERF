@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-10-26T16:00:33.613235+00:00",
+  "same_environment_reexecution": true,
+  "outputs_byte_identical": 40,
+  "output_count": 40,
+  "reexecution_all_files_match": true,
+  "prior_audit_series_compared": 1760,
+  "prior_audit_max_absolute_differences": {
+    "mean_ms": 0,
+    "sd_ms": 2.220446049250313e-16,
+    "cv_latency": 2.220446049250313e-16,
+    "lag1": 3.3306690738754696e-16
+  },
+  "histogram_groups": 22,
+  "all_histograms_N30_and_mass_one": true,
+  "pdf_pages": 33,
+  "raw_observations": 52800,
+  "raw_modified": false,
+  "observations_removed": 0,
+  "figure_data_source": "experiment CSV files and preserved audit metadata; no synthetic values",
+  "proves": "reexecution of this analytical subset and numerical agreement; not physical replication or inference approval",
+  "visual_review": "33 PNGs inspected in three contact sheets; representative Draco distribution and Sirius curves inspected full size; code labels and same-axis policies checked. Agent review, not human validation.",
+  "scope_guard": "PASS",
+  "formal_authorized": false,
+  "git_diff_check_returncode": 0
+}

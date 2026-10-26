@@ -1,6 +1,20 @@
-# Controles e parâmetros externos — revisão de 17/10/2026
+# Controles e parâmetros externos — revisão de 26/10/2026
 
 Escopo: transferências RAM↔GPU, completion-sync-v2. A conta hhermany usa Slurm e não faz alterações administrativas. Ausência de root não impede toda configuração do processo; também não autoriza alterar políticas globais. Permissões e disponibilidade são registradas por máquina, sem presumir equivalência entre nós.
+
+## Disponibilidade segundo o manual atual
+
+Leitura integral do [manual PCAD](https://pcad.inf.ufrgs.br/) em 26/10/2026. A tabela abaixo descreve os controles **efetivamente registrados nas campanhas históricas**. Ela não é uma declaração de impossibilidade de controlar frequências na plataforma.
+
+O manual documenta `cpufreq-info`/`cpufreq-set` e wrappers `gpu_control`/`gpu_powerlimit` (NVIDIA), `gpu_control_amd`/`gpu_powerlimit_amd` (AMD). Os wrappers de GPU exigem alocação/SLURM_JOB_ID e têm restauração pelo epílogo; suporte/ranges dependem do nó, GPU e driver. Em NVIDIA, pares inválidos podem não ser aplicados: registrar comando, retorno e leitura do estado aplicado. Em AMD, os modos disponibilizados não equivalem a fixar MHz exatos.
+
+Esses controles **não foram aplicados por esta revisão**. A seleção de qualquer novo estado deve integrar um protocolo identificado, dentro da própria alocação, com observação do resultado e avaliação de comparabilidade. Os exemplos de turbo/sysctl do manual não autorizam este agente a executar sudo ou alterar políticas globais. Medições antigas permanecem “observadas, não fixadas”, conforme seus próprios registros.
+
+O frontend aceita apenas trabalho leve; benchmark, compilação pesada, agentes IA/VSCode Server e serviços persistentes não devem executá-lo ali. Código e análise desta revisão foram executados no Mac. Qualquer trabalho computacional no cluster deve ocorrer em nó alocado pelo Slurm; `shared` permite compartilhamento parcial e não demonstra exclusividade. Não presumir que a permissão de uma partição dedicada vale para todos os nós.
+
+HOME/NFS e SCRATCH não têm backup garantido; SCRATCH pode ser expurgado. Copiar e verificar evidências fora do cluster antes de depender delas na entrega. Manter o agradecimento ao PCAD e financiadores conforme o manual. A publicação Git leve via SSH não constitui autorização para executar um agente no frontend.
+
+## Controles registrados nos dados históricos
 
 | Parâmetro | Controle efetivo do experimento | Evidência e limite |
 |---|---|---|

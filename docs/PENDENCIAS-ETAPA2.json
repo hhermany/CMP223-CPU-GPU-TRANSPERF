@@ -47,9 +47,9 @@
     {
       "id": "course-alignment",
       "category": "methodological_alignment",
-      "status": "CORE_METHOD_MATERIAL_REVIEWED_COURSE_CROSSWALK_COMPLETE",
-      "acceptance": "Moodle autenticado; materiais centrais das Aulas 01–04 e 09–14, epistemologia/pesquisa reprodutível/SMPE e DSBox Aulas 15–16 consultados. Decks de confundimento, Simpson e visualização conferidos diretamente. Exercícios, vídeos e notebooks não são declarados concluídos.",
-      "evidence": "docs/ADERENCIA-AULAS-LUCAS.md"
+      "status": "DIRECT_PDF_REVIEW_AND_DATA_PRESENTATION_APPLIED",
+      "acceptance": "19 PDFs locais/590 páginas, cronograma e Aula19/26 páginas lidos; PCAD e DSBox pertinente consultados. 33 figuras de 52.800 medições reais das onze plataformas, sem exclusão ou mistura de coortes. Vídeo sem transcrição e exercícios externos não declarados concluídos; integração final/validação humana pendentes.",
+      "evidence": "docs/SINCRONIZACAO-AULAS-2026-10-26.md; docs/aulas-20261026/; manuscript/apresentacao-dados-20261026/provenance.json"
     },
     {
       "id": "calibration-current-state",
@@ -97,8 +97,8 @@
       "id": "moodle-submit",
       "category": "delivery",
       "status": "NOT_EXECUTED",
-      "acceptance": "Registro histórico autenticado informa Grupo H e prazo 08/11/2026 às 23:59; esta retomada não reabriu Moodle e não realizou submissão. Conferir eventuais mudanças antes da entrega.",
-      "evidence": "docs/RETOMADA-PARA-CONTINUACAO.md"
+      "acceptance": "Atividade autenticada reconsultada em 26/10: Grupo H, prazo 08/11/2026 às 23:59, Nada foi enviado. Nenhuma submissão realizada.",
+      "evidence": "docs/aulas-20261026/leitura-complementar.json"
     },
     {
       "id": "rmarkdown-render",
