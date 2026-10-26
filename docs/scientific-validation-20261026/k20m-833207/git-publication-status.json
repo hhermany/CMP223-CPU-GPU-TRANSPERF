@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-10-26T13:36:57.999624+00:00",
+  "status": "PUSH_FAILED_LOCAL_COMMIT_PRESERVED",
+  "branch": "etapa2-metodologia-2026-10-11",
+  "experiment_commit": "fbe59108ef6d6baacaf6325d2c49503c8f010838",
+  "last_github_head_observed": "48d71f6d79f294aafb8d10052db579da63806182",
+  "github_read_fetch": "SUCCEEDED",
+  "local_git_push_returncode": 128,
+  "local_git_push_error": "fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists.",
+  "local_ssh_identity_check": "GitHub SSH handshake authenticated as hhermany; the Git write transport still failed. Cause not established.",
+  "github_cli": "NOT_AUTHENTICATED",
+  "pcad_push_dry_run_returncode": 128,
+  "pcad_push_dry_run_error": "git@github.com: Permission denied (publickey).",
+  "credential_or_permission_changes": "NONE",
+  "next_action": "Restore working Git repository write authentication and fast-forward push the existing local branch. No need to repeat the completed K20m experiment."
+}
