@@ -11,7 +11,7 @@
 - Slide 5: H2D e D2H em uma figura comum, B=256 MiB/K=1, seis nós J=3/N=30; médias descritivas com peso igual por job e sem intervalos de confiança.
 - Slide 6: gráfico da calibração suplementar: mediana da razão de banda `pinned/pageable` por volume e direção. Cada ponto resume 40 contrastes no nível de host (dez configurações × quatro valores de K); há modelos repetidos e Sirius não tem SKU confirmado. Os jobs são compartilhados, J=1 por host e não há intervalo entre jobs. H2D muda de razão mediana abaixo de 1 até 64 KiB para acima de 1 a partir de 256 KiB; D2H fica acima de 1 nos dez volumes. São 48.000 tempos, fora da base principal. A tabela por host e a auditoria de integridade continuam no manuscrito e no caderno.
 - Slide 7: falha operacional preservada e diagnóstico exploratório selecionado em Poti2, sem interpretação causal.
-- Slide 8: o que está pronto e o que falta para a Etapa 3.
+- Slide 8: resultados parciais da Etapa 2, significado de N/J, precisão observada e limites da calibração.
 - Slide 9: declaração de uso de IA e responsabilidade dos integrantes.
 
 ## Significado e limite de reprodutibilidade
@@ -37,4 +37,4 @@ O script preserva a identidade visual e a fonte numérica, atualiza caches OOXML
 
 ## Verificação registrada
 
-A suíte em `scripts/test_apresentacao_etapa2.py` valida a ordem e contagem de slides, dados e texto científico, vínculo das figuras, descrição de escopo, notas e declaração de IA. A versão tem nove slides ativos para 12 minutos; os nove foram inspecionados individualmente no Keynote. O gráfico principal mostra uma condição dos seis nós com J=3/N=30; o gráfico suplementar mostra como o contraste varia com B e direção. Ambos são explicitamente descritivos e sem intervalos de confiança. A palavra “reprodutibilidade” foi qualificada como “reexecução analítica parcial”, e “GPURAM” foi corrigido para “GPU”. O grupo ainda precisa revisar as notas e ensaiar. Esta apresentação é parcial; a campanha formal e o envio ao Moodle permanecem pendentes.
+A suíte em `scripts/test_apresentacao_etapa2.py` valida a ordem e contagem de slides, dados e texto científico, vínculo das figuras, descrição de escopo, notas e declaração de IA. A versão tem nove slides ativos para 12 minutos. A tela de status explica que N=30 são repetições por condição dentro do job (4.800 tempos/job), enquanto J=1 significa um job por host na calibração; a proposta antiga 10×11 está supersedida. O gráfico principal mostra uma condição dos seis nós com J=3/N=30; o gráfico suplementar mostra como o contraste varia com B e direção. Ambos são descritivos e sem intervalos de confiança. A palavra “reprodutibilidade” foi qualificada como “reexecução analítica parcial”, e “GPURAM” foi corrigido para “GPU”. Inspecionar visualmente todos os nove slides da versão reconstruída; o grupo deve revisar as notas e ensaiar. Esta apresentação corresponde à entrega parcial da Etapa 2; não afirma campanha formal concluída.

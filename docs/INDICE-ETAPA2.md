@@ -15,7 +15,8 @@ A Etapa 2 pratica a proposta entregue e registra alterações de protocolo justi
 
 - **Base principal exploratória:** 20 jobs, 89.600 medidas, oito nós. Cidia, Hype5, Lunaris, Poti2, Saude e Sirius têm J=3/N=30; Beagle e Blaise têm J=1/N=10. Nenhum nó com J=3 atinge a meta individual de semi-amplitude relativa de 5% em todas as 160 condições; J=1 não estima variabilidade entre jobs.
 - **Cobertura técnica de modelos:** há uma bateria B/M/D/K para cada um dos nove modelos nomeados na Etapa 1. Sirius ainda tem identidade genérica; se for outro modelo, sua cobertura técnica e inclusão na matriz formal precisam ser confirmadas. O Tesla K20m foi executado em Draco3/shared com N=10. Isso não significa campanha formal nem precisão suficiente.
-- **Calibração de 24–25/10:** dez jobs concluídos, N=30/condição, J=1/job, 160 condições, 48.000 tempos. É suplementar, fica fora da base principal e não é a campanha final. São dez configurações host, com modelos repetidos; não são dez modelos. Sirius é identificado pelo coletor como “AMD Radeon Graphics”, sem SKU exato. A lista e os limites estão na auditoria cruzada.
+- **Significado de N e J:** N=30 são 30 medições temporizadas por condição dentro de cada job; 160 condições geram 4.800 tempos por job. J conta jobs separados no mesmo nó/protocolo. Portanto, N=30 não são 30 jobs nem prova de suficiência estatística.
+- **Calibração de 24–25/10:** dez jobs concluídos, N=30/condição, J=1/job, 160 condições, 48.000 tempos. É suplementar, fica fora da base principal e não é a campanha final. São dez configurações host, com modelos repetidos; não são dez modelos. O plano antigo de 10 jobs por 11 configurações, cada job com N=30 (110 jobs), não foi prometido na Etapa 1 e está supersedido; não é requisito para concluir esta parcial. Sirius é identificado pelo coletor como “AMD Radeon Graphics”, sem SKU exato. A lista e os limites estão na auditoria cruzada.
 - A última consulta Slurm registrada no arquivo de auditoria é 25/10 às 23:52:10 UTC: Draco3 estava bloqueado na partição `draco`, mas disponível em `shared`; um piloto técnico anterior já completou nesse host/partição. Não houve consulta ao vivo nesta revisão, então isso é estado histórico.
 - Os pacotes do bloco 1 passaram pelas verificações arquivadas de completude/integridade; a evidência não converte J=1 em replicação entre jobs nem aprova validade estatística.
 
@@ -46,7 +47,7 @@ Não há justificativa documental para o plano de 10 blocos × 11 hosts. `workfl
 - `docs/AUDITORIA-JANELA-MEDIDA-BASE-ETAPA2-2026-10-25.md` — evidência e limites dos seis jobs antigos.
 - `docs/REPRODUTIBILIDADE-ETAPA2.md` — escopo realmente reexecutado.
 - `docs/REVISAO-CIENTIFICA-2026-10-24.md` e `docs/CADERNO-CIENTIFICO-2026-10-24.md` — resultados, precisão e histórico.
-- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx` e `presentation/etapa2/roteiro-etapa2-20261024.md` — deck de 9 slides e roteiro; slides 3, 4, 6 e 8 inspecionados visualmente após reconstrução.
+- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx` e `presentation/etapa2/roteiro-etapa2-20261024.md` — deck de 9 slides e roteiro; os 9 slides foram inspecionados visualmente no Keynote após reconstrução em 26/10.
 
 ## Git e entrega
 

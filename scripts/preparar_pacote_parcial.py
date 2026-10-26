@@ -1,4 +1,4 @@
-"""Prepara pacote revisável local; não submete ao Moodle nem representa entrega final."""
+"""Prepara pacote candidato da Etapa 2; não submete ao Moodle."""
 import argparse,datetime,json,shutil,tarfile,hashlib,subprocess
 from pathlib import Path
 from fluxo_etapa2 import sha
@@ -40,7 +40,7 @@ if source_changes:
  raise SystemExit('A preparação exige árvore Git limpa; registre ou remova alterações locais antes de gerar o pacote.')
 source_commit=git('rev-parse','HEAD')
 source_branch=git('branch','--show-current')
-out=(a.out or root.parent/'entregas'/('CMP223-Etapa2-preparacao-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))).resolve();out.mkdir(parents=True,exist_ok=False)
+out=(a.out or root.parent/'entregas'/('CMP223-Etapa2-candidata-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))).resolve();out.mkdir(parents=True,exist_ok=False)
 analysis_root=a.analysis.resolve()
 state=json.loads((analysis_root/'status.json').read_text())
 if state.get('status')!='EXPLORATORY_BETWEEN_JOBS_COMPLETE_REVIEW_PENDING' or state.get('formal') is not False:
@@ -67,7 +67,7 @@ for entry in tracked:
  
 shutil.copytree(a.analysis,out/'pilot-analysis',ignore=shutil.ignore_patterns('__pycache__','*.pyc','package-checksums.sha256'))
 (out/'docs/PENDENCIAS-ETAPA2.json').write_text(json.dumps({**json.loads((out/'docs/PENDENCIAS-ETAPA2.json').read_text()),'items':[
- {**item,'status':'PREPARATION_GENERATED_VALIDATION_PENDING','acceptance':'Pacote criado deste commit limpo; validação independente de extração e hashes ainda será registrada.'} if item['id']=='final-bundle' else item
+ {**item,'status':'STAGE2_CANDIDATE_GENERATED_VALIDATION_PENDING','acceptance':'Pacote candidato à entrega da Etapa 2 criado deste commit limpo; validação independente de extração e hashes ainda será registrada. Não enviado ao Moodle.'} if item['id']=='final-bundle' else item
  for item in json.loads((out/'docs/PENDENCIAS-ETAPA2.json').read_text())['items']
 ]},indent=2,ensure_ascii=False)+'\n')
 index_path=out/'docs/INDICE-ETAPA2.md'
@@ -127,15 +127,15 @@ if queue_evidence.get('queue_schema')=='uniform-coverage-live-audit':
  completion_summary=f"{len(queue_evidence['complete_pairs'])} coletas do primeiro bloco ({complete_nodes}) constam concluídas; o snapshot registra verificações técnicas, sem validar inferências."
 else:
  completion_summary=f"{len(queue_evidence['complete_pairs'])} pares ({complete_nodes}) estão tecnicamente completos com código 0:0 e fora da base revisada."
-(out/'README.md').write_text(f'''# CMP223 — preparação da Etapa 2
+(out/'README.md').write_text(f'''# CMP223 — Etapa 2 parcial: pacote candidato à entrega
 
-**Estado:** pacote de preparação revisável; não é entrega final. Prazo da atividade “Etapa 2: Parcial” confirmado no Moodle para 08/11/2026 às 23h59. Nenhum arquivo foi enviado ao Moodle nesta preparação.
+**Estado:** pacote candidato à entrega da Etapa 2, não submetido. A atividade “Etapa 2: Parcial” tem prazo confirmado no Moodle para 08/11/2026 às 23h59. O grupo ainda deve revisar a interpretação e ensaiar; nenhum arquivo foi enviado ao Moodle.
 
 A base científica revisada contém 20 jobs e 89.600 medições em oito nós físicos. A Etapa 1 lista onze configurações host/GPU e nove modelos nomeados; há uma bateria técnica B/M/D/K conhecida para cada nome, mas a GPU de Sirius não tem SKU confirmado e pode acrescentar um modelo. Isso não equivale à campanha formal dimensionada. Nenhum dos seis nós com J=3 atinge semi-amplitude relativa de 5% em todas as 160 condições. A campanha formal continua não aprovada.
 
 No estado mais recente consultado por {status_method}, {completion_summary} Último estado da fila: em execução: {running_jobs}; {pending_nodes}. O {controller_summary}; a {review_summary}. {draco3_summary} {tupi4} Evidência: `{queue_state_path.relative_to(root)}`. O estado de fila é temporal, e `COMPLETED` não valida dados ou inferências.
 
-O deck tem 9 slides para fala de 12 minutos. Os gráficos H2D/D2H mostram B=256 MiB, K=1 nos seis nós da base revisada com J=3/N=30, sem intervalos de confiança. O slide 6 mostra a razão pinned/pageable por volume e direção na calibração separada, com J=1 por nó; descreve um padrão e não estima variação entre jobs. O PDF `histograms.pdf` tem dez páginas e 16 painéis por volume, de uma campanha Tupi4/J=1. Seus histogramas usam oito classes e escalas próprias: servem para examinar distribuições por condição, sem comparar alturas entre painéis ou inferir causas. O slide de proveniência classifica explicitamente o job Slurm 833139 como reexecução de uma análise para uma campanha Tupi4, sem afirmar reprodução física ou do estudo inteiro. Para cada versão, conferir o hash do deck e seu registro de validação/inspeção; resultados de outra versão não se transferem. O grupo ainda deve revisar a redação e ensaiar. As notas e `docs/uso-de-ia.md` detalham dados, método, critérios e uso assistido.
+O deck tem 9 slides ativos para fala de 12 minutos. N=30 significa 30 repetições por condição dentro de cada job; as 160 condições dão 4.800 tempos/job. J=1 na calibração significa um job por host, não 30 jobs independentes. O plano antigo de dez jobs por onze configurações (110 jobs) está supersedido e não é requisito da Etapa 2. Os gráficos H2D/D2H mostram B=256 MiB, K=1 nos seis nós da base revisada com J=3/N=30, sem intervalos de confiança. O slide 6 mostra a razão pinned/pageable por volume e direção na calibração separada, com J=1 por nó; descreve um padrão e não estima variação entre jobs. O PDF `histograms.pdf` tem dez páginas e 16 painéis por volume, de uma campanha Tupi4/J=1. Seus histogramas usam oito classes e escalas próprias: servem para examinar distribuições por condição, sem comparar alturas entre painéis ou inferir causas. O slide de proveniência classifica explicitamente o job Slurm 833139 como reexecução de uma análise para uma campanha Tupi4, sem afirmar reprodução física ou do estudo inteiro. Para cada versão, conferir o hash do deck e seu registro de validação/inspeção; resultados de outra versão não se transferem. O grupo ainda deve revisar a redação e ensaiar. As notas e `docs/uso-de-ia.md` detalham dados, método, critérios e uso assistido.
 
 Os dez pares de calibração auditados ficam em `campaigns/pcad-tupi4-job833110_20261025T171018Z/`, `campaigns/pcad-poti2-job833023_20261025T155942Z/` e `manuscript/evidence/calibration-20261025/`: 48.000 tempos em 160 condições × N=30 por nó, após excluir cinco warm-ups por condição. O resultado é exploratório e separado da base principal; J=1 por nó. Os pós-checks H2D passaram no nível de job em 10/10, enquanto o CSV conserva `NOT_DIRECTLY_CHECKED` por linha quando gravado antes do `memcmp`; D2H tem `PASS` por linha. O diagnóstico temporal é descritivo e não prova ausência de deriva ou independência. Poti2 executou HEAD `e545484` com árvore suja e 141 caminhos não rastreados; Tupi4 executou HEAD `2f3ca52` com árvore suja e 145 caminhos não rastreados. Snapshots integrais e hashes estão preservados; o commit isolado não basta como proveniência. A confirmação do autor e o ensaio continuam pendentes. A calibração suplementar agora tem dez nós/J=1, mas permanece fora da base revisada de 20 jobs.
 
@@ -206,6 +206,6 @@ files=sorted(x for x in out.rglob('*') if x.is_file())
 archive=out.with_suffix('.tar.gz')
 with tarfile.open(archive,'w:gz') as t:t.add(out,arcname=out.name)
 Path(str(archive)+'.sha256').write_text(sha(archive)+'  '+archive.name+'\n')
-report={'folder':str(out),'archive':str(archive),'sha256':sha(archive),'files':len(files),'source_branch':source_branch,'source_commit':source_commit,'status':'PREPARATION_NOT_FINAL'}
+report={'folder':str(out),'archive':str(archive),'sha256':sha(archive),'files':len(files),'source_branch':source_branch,'source_commit':source_commit,'status':'STAGE2_CANDIDATE_NOT_SUBMITTED'}
 (out.parent/'ultima-preparacao.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))
