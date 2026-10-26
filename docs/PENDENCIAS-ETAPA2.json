@@ -113,6 +113,13 @@
       "status": "CALIBRATION_AUDITED_PRELIMINARY_RESULTS_INCLUDED_REQUIRED_FINAL_MODEL",
       "acceptance": "K20m obrigatória: piloto 832013/N=10 e nova coleta 833207/N=30, duas alocações separadas. 525 hashes do pacote, 326 do snapshot e 480 valores dos resumos R conferidos. Manuscrito e slide 8 atualizados; diagnóstico conserva variabilidade e extremos. Dimensionamento e coleta final ainda pendentes.",
       "evidence": "docs/K20M-ETAPA2-2026-10-26.md; manuscript/evidence/k20m-calibration-20261026/analysis/audit.json; manuscript/evidence/k20m-calibration-20261026/descriptive-review/findings.json"
+    },
+    {
+      "id": "git-publication",
+      "category": "continuity",
+      "status": "PUSH_FAILED_LOCAL_COMMITS_PRESERVED",
+      "acceptance": "Commit experimental fbe5910 preserva coleta, análise, dados, auditoria e entregáveis editados. Fetch GitHub funcionou; push local falhou com exit128 apesar de handshake SSH autenticado como hhermany. Git no PCAD recusou a chave pública. Restabelecer autenticação de escrita e publicar o branch sem refazer experimentos.",
+      "evidence": "docs/scientific-validation-20261026/k20m-833207/git-publication-status.json"
     }
   ],
   "evidence_observed_utc": "2026-10-25T17:19:00Z",
