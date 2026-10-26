@@ -1,10 +1,12 @@
+> Guia da candidata anterior. Consultar primeiro `PARECER-CRITICO-ETAPA2-20261026.md`; não usar o roteiro como aprovação acadêmica.
+
 # Roteiro de dez slides para dez minutos
 
 Arquivos ativos em `PROJETO.json`: PPTX e PDF com **dez slides totais, sem apêndices**. Modelo mais recente do VS Code: 26/10, 10h20. Detalhes completos nas notas do PowerPoint.
 
 ## Resposta direta sobre os jobs
 
-- **Parcial da Etapa 2:** nenhuma nova coleta exigida para entregar; resultados preliminares e limites estão identificados (§3 do Projeto).
+- **Parcial da Etapa 2:** o enunciado não fixa mínimo de jobs. O parecer crítico posterior retirou a certificação de prontidão; seleção dos resultados, demonstração dos métodos e direção da final exigem revisão.
 - **Piloto v3:** J20/N30 por configuração; 220 jobs nas onze. 15 completos/72.000 observações e fila vazia no recorte de 26/10, 19h05 BRT; 205 por concluir.
 - **Campanha final:** J ainda não fixado. O piloto estima níveis de variação e custo; fixar N/J/seed antes da coleta final, mantendo o piloto fora dessa estimativa.
 - **J históricos por GPU:** projeções condicionais v2, não orçamento v3 ou jobs restantes. Não atribuir20/48/21/28/63/22 a uma regra de Jain.

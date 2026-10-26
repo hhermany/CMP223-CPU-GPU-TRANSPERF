@@ -1,5 +1,7 @@
 # Índice atual da Etapa 2
 
+**Candidata em revisão:** [parecer crítico](PARECER-CRITICO-ETAPA2-20261026.md). Validação técnica não é aprovação acadêmica; o parecer tem precedência sobre descrições anteriores de prontidão.
+
 A entrada normativa da cópia atual é `../PROJETO.json`. Documentos datados/decks anteriores são históricos, com evidência ligada aos seus hashes. [Precedência e retomada](HISTORICO-E-ESTADO-ATUAL.md).
 
 ## Entender e apresentar

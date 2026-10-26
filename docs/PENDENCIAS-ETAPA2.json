@@ -75,14 +75,14 @@
     {
       "id": "report-slides",
       "category": "delivery",
-      "status": "TEN_TOTAL_SLIDES_PPTX_PDF_CHECKED",
+      "status": "PERFORMANCE_RESULTS_AND_METHOD_DEMONSTRATION_REVISION_REQUIRED",
       "acceptance": "Dez slides totais, sem apêndices, PDF idêntico, roteiro9min20s; modelo cinza/vermelho mais recente do VSCode. Sete compromissos, onze configurações, dados reais, fundamento de J e progresso datado.",
-      "evidence": "docs/apresentacao-10min-20261026/apresentacao.json"
+      "evidence": "docs/PARECER-CRITICO-ETAPA2-20261026.md"
     },
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "VALIDATED_PARTIAL_READY_FOR_AUTHOR_REVIEW",
+      "status": "TECHNICALLY_VERIFIED_PREVIOUS_CANDIDATE_SCIENTIFIC_REVISION_REQUIRED",
       "acceptance": "2440 arquivos; 2439 hashes conferidos após extração; PPTX/PDF10páginas,3.200médias,33figuras,duas séries nativas e15jobs v3/72.000observações conferidos. Fonted50bcc6; revisão/ensaio do autor pendentes.",
       "evidence": "docs/apresentacao-10min-20261026/pacote.json"
     },
@@ -209,6 +209,9 @@
     "final_sample_size": null
   },
   "current_delivery_revision": "docs/apresentacao-10min-20261026/README.md",
-  "new_gpu_jobs_required_for_stage2_partial": 0,
-  "latest_operational_evidence": "presentation/etapa2/estado-campanhas-v3-10min.json"
+  "new_gpu_jobs_required_for_stage2_partial": null,
+  "latest_operational_evidence": "presentation/etapa2/estado-campanhas-v3-10min.json",
+  "current_critical_review": "docs/PARECER-CRITICO-ETAPA2-20261026.md",
+  "current_scientific_delivery_status": "REVISION_REQUIRED",
+  "prior_package_was_technically_verified_not_academically_approved": true
 }

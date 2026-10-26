@@ -1,3 +1,5 @@
+> **Candidata em revisão científica e de apresentação.** O parecer em `docs/PARECER-CRITICO-ETAPA2-20261026.md` substitui a conclusão anterior de prontidão. Os arquivos abaixo permanecem como a versão examinada, sem alteração dos seus hashes.
+
 # Apresentação atual: 10 minutos
 
 **Arquivos ativos:** `CMP223-Etapa 2-Apresentacao-10min.pptx` e `CMP223-Etapa 2-Apresentacao-10min.pdf`, definidos em `PROJETO.json`. São **dez slides totais, sem apêndices**. Roteiro: 9min20s, com 40s de margem; o ensaio do autor continua necessário.
@@ -23,7 +25,7 @@ Métodos completos, exemplo numérico de J, fontes e alcance ficam nas notas/cad
 
 Dois gráficos nativos: histograma de trinta tempos do Draco e contagem de condições na meta entre seis hosts históricos J3/N30. Valores reconstruídos de CSVs reais e conferidos nos caches do PPTX. Sete tabelas editáveis. Nenhum ponto ajustado manualmente.
 
-O slide 9 congela quinze jobs v3 completos/72.000 observações, fila vazia às 19h05 BRT de 26/10: Cidia 8, Saude 2, Sirius 3 e Draco 2. Fonte: `estado-campanhas-v3-10min.json` e arquivo de evidência por hash. Plano de piloto J20/N30 nas onze configurações: 220 jobs, 205 por concluir. Isso não fixa o J da campanha final. Nenhum novo job é pré-requisito da parcial da Etapa 2.
+O slide 9 congela quinze jobs v3 completos/72.000 observações, fila vazia às 19h05 BRT de 26/10: Cidia 8, Saude 2, Sirius 3 e Draco 2. Fonte: `estado-campanhas-v3-10min.json` e arquivo de evidência por hash. Plano de piloto J20/N30 nas onze configurações: 220 jobs, 205 por concluir. Isso não fixa o J da campanha final. O enunciado não fixa mínimo de jobs; a prontidão acadêmica depende da demonstração científica e não foi certificada.
 
 Próximas janelas Cidia/Saude/Sirius/Draco:20/20/10/30min, calculadas do job completo em `workflow/janelas-v3-20261026.json`. Draco completou duas tentativas de 22min42s/22min41s sob teto provisório de 60min; 30min é planejamento da próxima coleta, não execução já observada nesse teto. Sete outros ambientes ainda precisam calibrar sua duração; não extrapolar os quatro limites.
 
