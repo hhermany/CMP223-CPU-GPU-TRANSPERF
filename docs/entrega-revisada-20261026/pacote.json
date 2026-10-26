@@ -1,0 +1,74 @@
+{
+  "status": "VALIDATED_CANDIDATE_READY_FOR_AUTHOR_REVIEW",
+  "archive": "/Users/hhermany/Documents/ChatGPT/CMP223/entregas/CMP223-Etapa2-revisada-20261026T192553Z.tgz",
+  "sha256": "a35d3b73871546851d3358c0901429e9f477e8bd5019cc32287c0182fc8dcdd4",
+  "bytes": 80799226,
+  "source_commit": "673dc80db2d4084ef5d5a7146917fa60db40c663",
+  "archived_files": 2363,
+  "analytical_validation": {
+    "status": "PASS_ANALYTICAL_SUBSET",
+    "package_files_verified": 2362,
+    "frozen_campaigns": 38,
+    "frozen_rows": 153600,
+    "primary_means_reconstructed": 3200,
+    "max_primary_mean_difference_ms": 4.263256414560601e-14,
+    "supplementary_rows": 52800,
+    "regenerated_figures": 33,
+    "numeric_tables_compared": {
+      "histogram-bins.csv": 1979,
+      "selected-observations.csv": 330,
+      "condition-summary.csv": 1760,
+      "selected-cases.csv": 11,
+      "platform-findings.csv": 11,
+      "quantitative-predictions.csv": 5760,
+      "memory-contrasts.csv": 880,
+      "pcie-context.csv": 44,
+      "quantitative-model-summary.csv": 12,
+      "conditional-planning.csv": 6,
+      "quantitative-coefficients.csv": 144
+    },
+    "native_chart_series_verified": 6,
+    "scope_guard": {
+      "status": "PASS",
+      "errors": [],
+      "formal_authorized": false
+    },
+    "commands": [
+      {
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/private/var/folders/8t/g0v9qxls6vb44hnbqc49ryp00000gp/T/cmp223-candidate-verify-0rj5_v28/CMP223-Etapa2-revisada-20261026T192553Z/analysis/apresentacao_dados.py",
+          "--inputs",
+          "/private/var/folders/8t/g0v9qxls6vb44hnbqc49ryp00000gp/T/cmp223-candidate-verify-0rj5_v28/replay/inputs",
+          "--out",
+          "/private/var/folders/8t/g0v9qxls6vb44hnbqc49ryp00000gp/T/cmp223-candidate-verify-0rj5_v28/replay/apresentacao"
+        ],
+        "returncode": 0
+      },
+      {
+        "command": [
+          "/Library/Developer/CommandLineTools/usr/bin/python3",
+          "/private/var/folders/8t/g0v9qxls6vb44hnbqc49ryp00000gp/T/cmp223-candidate-verify-0rj5_v28/CMP223-Etapa2-revisada-20261026T192553Z/analysis/balanco_etapas.py",
+          "--inputs",
+          "/private/var/folders/8t/g0v9qxls6vb44hnbqc49ryp00000gp/T/cmp223-candidate-verify-0rj5_v28/replay/inputs",
+          "--out",
+          "/private/var/folders/8t/g0v9qxls6vb44hnbqc49ryp00000gp/T/cmp223-candidate-verify-0rj5_v28/replay/balanco"
+        ],
+        "returncode": 0
+      }
+    ],
+    "new_physical_collection": false,
+    "formal_authorized": false,
+    "human_review": "PENDING",
+    "limitations": [
+      "Historical R analyses and conditional planning are preserved with source/runtime evidence; this entry point does not rerun every historical R script.",
+      "Figure pixels can vary across fonts/library/platform versions; numerical tables checked with tolerances.",
+      "Does not physically repeat the GPU experiments, establish independence or approve formal sample size."
+    ]
+  },
+  "human_review": "PENDING",
+  "presentation_rehearsal": "PENDING",
+  "moodle_submission": "NOT_EXECUTED",
+  "formal_authorized": false,
+  "scope": "Stage2 partial; formal campaign and Stage3 scientific tasks remain separately identified"
+}
