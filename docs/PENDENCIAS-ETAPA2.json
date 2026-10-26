@@ -82,9 +82,9 @@
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "HISTORICAL_PREPARATION_VALIDATED_SUPERSEDED_BY_2026-10-26_EDITS",
-      "acceptance": "A preparação CMP223-Etapa2-preparacao-20261025T215822Z.tar.gz foi extraída e validada à época; hash e testes valem só para aquele commit/deck. Esta revisão alterou fontes e apresentação; reconstruir e revalidar novo pacote após o commit.",
-      "evidence": "../entregas/CMP223-Etapa2-preparacao-20261025T215822Z.tar.gz; ../entregas/CMP223-Etapa2-preparacao-20261025T215822Z.tar.gz.sha256; docs/scientific-validation-20261025/final-package-validation-20261025T215822Z.json"
+      "status": "PREPARATION_VALIDATED_NOT_FINAL",
+      "acceptance": "CMP223-Etapa2-preparacao-20261026T040808Z.tar.gz deriva do commit 4daf32be465d69a65999064579d9319a36280020; extração limpa e 2.203 hashes conferidos, suíte de 27 testes passou. É pacote revisável, não entrega final nem coleta formal.",
+      "evidence": "../entregas/CMP223-Etapa2-preparacao-20261026T040808Z.tar.gz; ../entregas/CMP223-Etapa2-preparacao-20261026T040808Z.tar.gz.sha256; docs/scientific-validation-20261026/final-package-validation-20261026T040808Z.json"
     },
     {
       "id": "scientific-validation-2026-10-25",
@@ -117,9 +117,9 @@
   "calibration_review_job": 833015,
   "calibration_index": "runs/calibration-calibracao-20261024-v2.json",
   "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json",
-  "calibration_observed_utc": "2026-10-25T17:18:55Z",
-  "calibration_current_evidence": "docs/scientific-validation-20261025/calibration-state-20261025T171900Z.json",
-  "final_bundle_path": "../entregas/CMP223-Etapa2-preparacao-20261025T172805Z.tar.gz",
-  "final_bundle_sha256": "dc1dcdcfe7d1ee56ee8f296894c465635cb75f0c31c5db42bf4c8b8a90102f3d",
+  "calibration_observed_utc": "2026-10-25T23:52:10Z",
+  "calibration_current_evidence": "docs/scientific-validation-20261025/uniform-coverage-live-audit-20261025T235210Z.json",
+  "final_bundle_path": "../entregas/CMP223-Etapa2-preparacao-20261026T040808Z.tar.gz",
+  "final_bundle_sha256": "1161c3807801a68cb9097d20a075f9cdddc0d4db07293402d78d0c6b3044033d",
   "rmarkdown_scope": "single_campaign_analysis_render"
 }
