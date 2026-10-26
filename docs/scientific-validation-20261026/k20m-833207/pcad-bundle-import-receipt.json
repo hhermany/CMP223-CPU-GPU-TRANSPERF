@@ -1,0 +1,9 @@
+{
+  "bundle_sha256": "98846ba6b42e0c0f8bb8283947fe00f3c35d1b33179f7524d74bc32441308ab1",
+  "bundle_bytes": 54606063,
+  "checkout_head_before": "2f3ca52cb9484043fc06d0700a108fc8d759d3e4",
+  "checkout_head_after": "2f3ca52cb9484043fc06d0700a108fc8d759d3e4",
+  "imported_ref": "refs/remotes/codex-local/etapa2-90316d7",
+  "imported_commit": "90316d783316848f5ed80ac635ccd3b5e6719e36",
+  "status": "COMMITS_IMPORTED_CHECKOUT_PRESERVED_GITHUB_AUTH_PENDING"
+}

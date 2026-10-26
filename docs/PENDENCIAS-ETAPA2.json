@@ -117,9 +117,9 @@
     {
       "id": "git-publication",
       "category": "continuity",
-      "status": "PUSH_BLOCKED_SSH_PROCESS_SIGKILL_LOCAL_COMMITS_PRESERVED",
-      "acceptance": "Commits locais concluídos e árvore limpa. O processo SSH que abre git-receive-pack termina com SIGKILL (-9), sem saída do protocolo; a origem do encerramento não foi estabelecida. Restaurar um canal de escrita autorizado e enviar o branch existente, sem refazer coletas ou criar commits duplicados de resultados.",
-      "evidence": "docs/scientific-validation-20261026/k20m-833207/git-publication-status.json"
+      "status": "DONE_PUBLISHED_AND_VERIFIED_VIA_PCAD",
+      "acceptance": "Chave dedicada do PCAD autorizada pelo usuário e cadastrada no GitHub com Read/write apenas neste repositório. Autenticação, fetch, push real e ls-remote passaram: branch publicado em 90316d7 às 11h25 de 26/10 (14:25 UTC). O checkout experimental 2f3ca52 foi preservado. As falhas anteriores são históricas e não descrevem o acesso atual pelo PCAD.",
+      "evidence": "docs/scientific-validation-20261026/k20m-833207/pcad-publication-receipt-90316d7.json; docs/scientific-validation-20261026/k20m-833207/git-publication-status.json"
     }
   ],
   "evidence_observed_utc": "2026-10-25T17:19:00Z",
