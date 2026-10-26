@@ -1,0 +1,36 @@
+# Critérios da entrega parcial e evidências
+
+Fonte normativa: `manuscript/references/Projeto-requisitos.pdf`, idêntico ao `Projeto.pdf` anexado por Henrique, SHA256 `7eadfd50aeb0463d7820782a639a9c0298336939102fff9775a649085c52f0e9`. Leitura das três páginas e inspeção visual da tabela da página 1 em 26/10/2026. Esta matriz verifica aderência; não atribui nota.
+
+## Rubrica da seção 3.1
+
+| Critério | Peso | Evidência existente | Trabalho para fechar a parcial | Critério verificável de término |
+|---|---:|---|---|---|
+| DESC | 1 | `docs/inventario-maquinas.md`, manifests, `manuscript/etapa2-parcial.md` | Conferir identificação das onze configurações e versões efetivamente medidas | Ambientes descritos com fonte por campanha; indisponível e observado distinguem-se de controlado |
+| RESULTS | 2 | Base principal de 20 jobs/89.600 medidas; calibração separada; tabelas/figuras em `manuscript/` | Integrar uma seleção clara de comparações B/M/D/K e cobertura Draco/Sirius, com coortes identificadas | Cada valor/figura remete ao bruto e script; unidades, N/J e variabilidade explícitos; interpretação preliminar coerente |
+| DIFF | 1 | Caderno científico, falhas do relógio/consulta Slurm, emenda temporal e limitação H2D | Resumir dificuldades, soluções verificadas e pendências relevantes | Cada dificuldade tem evidência, efeito, tratamento e limite; hipótese não aparece como causa comprovada |
+| REPRO | 2 | Fontes, logs, hashes, auditoria das 38 campanhas, provas R/Guix e render de uma bateria | Incluir insumos das saídas apresentadas e conferir o caminho de reconstrução da versão candidata | Extração nova permite conferir hashes e reconstruir as saídas declaradas no ambiente identificado; dependências e alcance registrados |
+| DOE | 2 | Fatorial no benchmark, ordem/seed nos CSVs/manifests, `workflow/escopo-etapa2.json` | Mostrar código que gera o desenho e diferenças entre piloto, calibração e futuro formal | 10×2×2×4=160 reproduzível, B total/K chamadas; N interno e J entre jobs separados; onze plataformas preservadas |
+| LITERAL | 2 | `analysis/etapa2.Rmd`, manuscrito, recibo 833139 | Atualizar interpretação e saída executável para o recorte efetivamente entregue | Código e interpretação conectados; comando, entradas e versão do render identificados; revisão humana continua identificada |
+| BOAS | 2 | Matriz de controles PCAD, snapshots e proveniência, diagnósticos e falhas preservadas | Explicar controle efetivo, observação e limitações do verificador/da replicação | Janela/warm-up/ordem/integridade descritos fielmente; limites não ocultados; não se exige controle administrativo inexistente |
+| DSBOX | 2 | R, tidy data, dplyr/readr, ggplot2, RMarkdown e Git no fluxo | Demonstrar aplicação dessas ferramentas às perguntas e figuras escolhidas | Fonte executável e saída correspondente; não alegar ferramenta apenas por estar citada ou instalada |
+| PRES | 2 | PPTX editável, dados dos gráficos, gerador e roteiro | Congelar conteúdo, reconstruir deck corrigido e fazer revisão visual/ensaio | Slides legíveis e coerentes com os números e escopo atuais; autor consegue explicar método, resultados e limites |
+| OPIN | 4 | Confronto Etapa 1→código→dados, progresso e revisões do método | Sintetizar o que as medições ensinaram e o que mudou justificadamente | Narrativa sustentada por evidências; avaliação efetiva cabe ao professor |
+
+Total: 20. Os pesos e os critérios vêm do PDF; os critérios operacionais de término da última coluna são a aplicação proposta ao projeto.
+
+## Requisitos transversais
+
+- Seções 1 e 3: apresentação à turma, ambiente, resultados preliminares, dificuldades/soluções e validação das escolhas iniciais.
+- Seção 5.2: conclusões auditáveis por scripts/cadernos, com versionamento.
+- Seção 5.3: declarar agente, autonomia, entradas, fluxo e critérios, partes afetadas e validação humana. `docs/uso-de-ia.md` registra o trabalho; a revisão final do grupo não é presumida.
+- Seção 6: `.tgz` do diretório de trabalho necessário à avaliação. Definir inventário integral do conteúdo avaliado, incluindo brutos usados nas figuras, fontes, análises, slides, texto e evidências. Classificar dependências externas e validar o pacote extraído.
+- Seção 5.1: ACM 2.14 é exigência do relatório final. O PDF não exige um novo relatório ACM final nem PDF adicional dos slides para fechar esta parcial.
+
+## Fronteira entre Etapas 2 e 3
+
+A Etapa 2 exige progresso real e validação dos métodos. A meta IC95%/5% e a amostra formal são compromissos metodológicos da proposta que precisam ser avaliados e relatados. A rubrica não exige completar a campanha formal inteira para apresentar a parcial. Insuficiência de precisão e dificuldades de validação entram como resultados metodológicos e próximos passos explícitos. As guardas `validate_formal_decision`/`n_decision` continuam aplicadas à coleta formal.
+
+Uma entrega parcial revisada pode ficar tecnicamente pronta enquanto a campanha formal permanece não aprovada. Isso exige que resultados, slides e caderno se identifiquem como preliminares e descrevam suas limitações. Cumprimento da meta futura, independência e validação humana não serão simulados por estados JSON.
+
+O prazo 08/11/2026 às 23:59 consta de registros históricos autenticados no Moodle. Esta retomada não reconsultou a atividade; o PDF anexado não contém data de entrega ou duração da apresentação.
