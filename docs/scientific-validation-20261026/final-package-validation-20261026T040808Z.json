@@ -1,0 +1,26 @@
+{
+  "validated_at_utc": "2026-10-26T04:08:08Z",
+  "status": "PREPARATION_VALIDATED_NOT_FINAL",
+  "archive": "../entregas/CMP223-Etapa2-preparacao-20261026T040808Z.tar.gz",
+  "archive_sha256": "1161c3807801a68cb9097d20a075f9cdddc0d4db07293402d78d0c6b3044033d",
+  "source_branch": "etapa2-metodologia-2026-10-11",
+  "source_commit": "4daf32be465d69a65999064579d9319a36280020",
+  "source_tree_clean_at_generation": true,
+  "internal_hashes_verified": 2203,
+  "extraction_directory": "/private/tmp/cmp223-etapa2-final-20261026/CMP223-Etapa2-preparacao-20261026T040808Z",
+  "unit_test_command": "python3 -m unittest discover -s scripts -p 'test_*.py'",
+  "unit_tests_passed": 27,
+  "checks": [
+    "external archive SHA-256 matches sidecar",
+    "archive extracted into a new temporary directory after rejecting absolute and parent-traversal paths",
+    "all listed internal file SHA-256 values match",
+    "bundle-source.json identifies the recorded source commit and clean source tree",
+    "README identifies the preparation as non-final and records the historical Slurm snapshot timestamp",
+    "all 27 unit tests pass in the extracted copy"
+  ],
+  "limitations": [
+    "This is a reviewable preparation package, not the final Moodle submission.",
+    "No benchmark was run and no current PCAD queue was queried during this validation.",
+    "This validation does not establish scientific approval, formal precision, or physical reproducibility."
+  ]
+}

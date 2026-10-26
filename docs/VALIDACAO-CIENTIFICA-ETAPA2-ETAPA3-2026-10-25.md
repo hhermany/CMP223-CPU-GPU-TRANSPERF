@@ -2,7 +2,7 @@
 
 **Revisão iniciada:** 25/10/2026; **atualização:** 26/10/2026. **Escopo:** arquivos versionados do projeto, `Projeto-requisitos.pdf`, proposta entregue da Etapa 1, cadernos/análises rastreados, pacotes de calibração disponíveis e apresentação condensada de 9 slides. Este parecer registra evidência e limites; não prevê nota.
 
-**Validade após a auditoria de 26/10:** os hashes e a extração limpa do registro `final-package-validation-20261025T215822Z.json` validam somente a versão histórica daquele pacote. Nesta rodada, o PPTX foi reconstruído e copiado para o projeto; os slides 3, 4, 6 e 8 foram inspecionados no Keynote e não apresentam corte no texto revisto. A suíte local de 27 testes passou. O pacote `.tgz` ainda precisa ser reconstruído e validado a partir do estado Git final; a validação histórica não se transfere.
+**Validação atualizada em 26/10:** o PPTX foi reconstruído e os slides 3, 4, 6 e 8 foram inspecionados no Keynote, sem corte no texto revisto. As 27 verificações passaram no checkout e no pacote extraído. O pacote `CMP223-Etapa2-preparacao-20261026T040808Z.tar.gz`, derivado do commit `4daf32be465d69a65999064579d9319a36280020`, foi extraído em diretório limpo e teve seus 2.203 hashes conferidos; SHA-256 externo `1161c3807801a68cb9097d20a075f9cdddc0d4db07293402d78d0c6b3044033d`. Registro: `docs/scientific-validation-20261026/final-package-validation-20261026T040808Z.json`. É preparação revisável, não entrega final; validação não autoriza campanha formal e não cobre nova coleta física.
 
 ## Parecer
 
