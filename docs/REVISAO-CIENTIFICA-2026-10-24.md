@@ -1,10 +1,12 @@
 # Revisão científica dos pilotos — 24/10/2026
 
+> **Estado:** análise e plano escritos antes do cruzamento com a proposta entregue. A recomendação posterior de 10×11 jobs não é requisito da Etapa 1 e está supersedida: o escopo é um representante por GPU física distinta, com matriz B/M/D/K comum. A proposta nomeia nove modelos; o SKU de Sirius pode acrescentar outro. Os resultados desta revisão permanecem evidência histórica; ver `docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md` antes de reutilizar plano ou contagem.
+
 Esta revisão substitui as pendências de leitura dos novos pilotos por resultados verificáveis. Não aprova a campanha formal nem demonstra causas das anomalias. A entrega da Etapa 2 apresenta resultados preliminares e limites, sem ocultar a incerteza.
 
 ## Conjunto e integridade
 
-Foram analisadas 89.600 medições de20jobs em8nós: Cidia, Hype5, Lunaris, Poti2, Saude e Sirius com J3/N30; Beagle e Blaise com J1/N10. Cada job cobre160condições. As outras três famílias possuem pilotos de cobertura, utilizados no inventário de11plataformas; não foram acrescentadas como replicação estatística. Nenhum extremo foi excluído.
+Foram analisadas 89.600 medições de20jobs em8nós: Cidia, Hype5, Lunaris, Poti2, Saude e Sirius com J3/N30; Beagle e Blaise com J1/N10. Cada job cobre160condições. As outras três configurações host possuem pilotos de cobertura; os dados não foram acrescentados como replicação estatística. As onze configurações da proposta correspondem a nove modelos de GPU. Nenhum extremo foi excluído.
 
 O catálogo fixa hashes das14baterias recentes; as seis anteriores preservam seus índices e CSVs. A conferência independente em Python/NumPy reproduziu3.200médias e8.640predições em jobs retidos; maior diferença absoluta na escala log foi7,46×10⁻¹⁴. Essa concordância valida a aritmética, não os pressupostos de amostragem. As análises R e os dados derivados estão em `manuscript/scientific-review-20261024/`; os dados integrais recebem pacote companheiro identificado por hash.
 
@@ -67,7 +69,7 @@ A referência por condição prevê o job retido pela média aritmética da mesm
 
 ## Cobertura e limites do sistema
 
-O inventário foi reconstruído para11famílias a partir dos nós físicos medidos, com CPU, GPU, BusID, kernel, NUMA visível e link observado. No Cidia, o sysfs não trouxe o link; o fallback lê o registro nvidia-smi arquivado e cruza o BusID, sem escolher a primeira GPU. A leitura indica Gen3×16 na GPU medida. A correção foi coberta por teste com duas GPUs, sendo a medida a segunda linha.
+O inventário histórico cobriu onze configurações host, correspondentes a nove modelos nomeados, a partir dos nós físicos medidos, com CPU, GPU, BusID, kernel, NUMA visível e link observado. No Cidia, o sysfs não trouxe o link; o fallback lê o registro nvidia-smi arquivado e cruza o BusID, sem escolher a primeira GPU. A leitura indica Gen3×16 na GPU medida. A correção foi coberta por teste com duas GPUs, sendo a medida a segunda linha.
 
 Banda=B/(T_ms×10⁶), em GB/s decimais; K subdivide B. A janela inclui APIs, staging possível e sincronização final: não é exclusivamente bandaPCIe. A razão pelo payload teórico do link é apenas contexto. Comparar Beagle/Saude, apesar da GPU com mesmo nome, não isola PCIe: CPU, driver e ambiente também diferem. Sirius permanece com o nome genérico reportado pelo hardware, sem adivinhar modelo.
 
@@ -75,9 +77,9 @@ Controle efetivo: parâmetros do workload, ordem/seed, warmup, janela, integrida
 
 ## Decisões e aceitação
 
-Fechadas nesta revisão: leitura/validação dos novos pilotos, cobertura técnica11/11, definição operacional de banda/estimando, diagnóstico exploratório de distribuição/dependência e comparação de modelos com verificação numérica independente. Permanecem dependentes de novos dados: dimensionamento formal confiável e avaliação da nova calibração. Causas não demonstradas permanecem limites explícitos, sem investigação infinita nem alegação inventada.
+Fechadas nesta revisão: leitura/validação dos novos pilotos, cobertura técnica nas onze configurações host (nove modelos), definição operacional de banda/estimando, diagnóstico exploratório de distribuição/dependência e comparação de modelos com verificação numérica independente. Isso não é uma campanha formal comum e dimensionada nos nove modelos. Permanecem pendentes o dimensionamento e a execução uniforme sob protocolo congelado. Causas não demonstradas permanecem limites explícitos, sem alegação inventada.
 
-Próxima aceitação: validar cada bateria e o diagnóstico do relógio, analisar os10blocos por nó com contexto temporal, reavaliar a adequação do intervalo e registrar uma decisão de N/J ou redução explícita do escopo. O controlador e a análise automática não assinam aprovação científica. Revisão humana do texto final continua necessária.
+Próxima aceitação (plano histórico, supersedido em 25/10): a proposta de analisar dez blocos por nó não está ativa. O plano é confirmar Sirius, selecionar um host por GPU física distinta, congelar estimando/controles e dimensionar N/J antes da campanha uniforme; ver a auditoria cruzada de 25/10. O controlador e a análise automática não assinam aprovação científica. Revisão humana do texto final continua necessária.
 
 ## Evidência adicional e emenda operacional
 

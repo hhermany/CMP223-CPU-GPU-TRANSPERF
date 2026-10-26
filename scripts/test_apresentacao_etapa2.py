@@ -46,13 +46,13 @@ class PresentationTests(unittest.TestCase):
             self.assertIn(b"<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\"",
                           archive.read("[Content_Types].xml"))
             method = " ".join(shape_texts(archive, expected[2]))
-            for phrase in ("160 condições", "seed registrada", "cinco warm-ups excluídos",
+            for phrase in ("160 condições", "ordem aleatória/seed registrada", "5 aquecimentos excluídos",
                            "sincronização final", "conclusão no host", "GB/s decimais"):
                 self.assertIn(phrase, method)
             provenance = " ".join(shape_texts(archive, expected[3]))
-            self.assertIn("Slurm 833139", provenance)
-            self.assertIn("uma campanha Tupi4", provenance)
-            self.assertIn("não reexecuta a coleta nem o estudo inteiro", provenance)
+            self.assertIn("Job Slurm 833139", provenance)
+            self.assertIn("análise de uma campanha Tupi4", provenance)
+            self.assertIn("não reexecuta a coleta física nem o estudo completo", provenance)
             opening = " ".join(shape_texts(archive, expected[0]))
             self.assertIn("Transferência RAM → GPU", opening)
             self.assertIn("reexecução analítica parcial", opening)
@@ -71,14 +71,14 @@ class PresentationTests(unittest.TestCase):
             text = "\n".join(update.shape_text(shape) for shape in shapes)
             for phrase in ("Memória pinned × pageable", "40 contrastes por ponto",
                            "H2D: mediana <1 até 64 KiB", "D2H: >1 em todos os volumes",
-                           "J=1 por nó", "48.000 tempos", "fora da base principal"):
+                           "J=1 por host", "48.000 tempos", "fora da base principal"):
                 self.assertIn(phrase, text)
             pictures = slide.findall(f".//{{{P}}}pic")
             chart = next(pic for pic in pictures
                          if pic.find(f".//{{{P}}}cNvPr").get("name") == "stage2-calibration-interaction.png")
             description = chart.find(f".//{{{P}}}cNvPr").get("descr")
             self.assertIn("40 contrastes dependentes", description)
-            self.assertIn("sem intervalo entre jobs", description)
+            self.assertIn("sem intervalo de confiança entre jobs", description)
             rel_id = chart.find(f".//{{{A}}}blip").get(f"{{{update.R}}}embed")
             rels = ET.fromstring(archive.read("ppt/slides/_rels/slide14.xml.rels"))
             target = next(rel.get("Target") for rel in rels if rel.get("Id") == rel_id)
@@ -115,7 +115,8 @@ class PresentationTests(unittest.TestCase):
                     self.assertIn(phrase, ai_text)
                 stage3 = " ".join(shape_texts(archive, slides[7]))
                 self.assertIn("semi-amplitude relativa ≤5%", stage3)
-                self.assertIn("Campanha formal ainda não aprovada", stage3)
+                self.assertIn("Campanha formal não aprovada", stage3)
+                self.assertIn("Sirius sem SKU", stage3)
                 limits = " ".join(shape_texts(archive, slides[6]))
                 self.assertIn("não a coleta nem todo o estudo", limits)
                 notes = ET.fromstring(archive.read("ppt/notesSlides/notesSlide5.xml"))

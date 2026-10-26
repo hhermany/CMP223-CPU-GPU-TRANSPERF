@@ -4,9 +4,35 @@ from pathlib import Path
 from fluxo_etapa2 import sha
 p=argparse.ArgumentParser();p.add_argument('--analysis',type=Path,required=True);p.add_argument('--out',type=Path);p.add_argument('--queue-state',type=Path);a=p.parse_args()
 root=Path(__file__).resolve().parents[1]
-queue_state_path=a.queue_state or max((root/'docs/scientific-validation-20261025').glob('calibration-state-*.json'))
+snapshot_dir=root/'docs/scientific-validation-20261025'
+queue_candidates=[*snapshot_dir.glob('calibration-state-*.json'),*snapshot_dir.glob('uniform-coverage-live-audit-*.json')]
+queue_state_path=a.queue_state or max(queue_candidates,key=lambda path:json.loads(path.read_text()).get('observed_utc',''))
 if not queue_state_path.is_absolute(): queue_state_path=root/queue_state_path
 if not queue_state_path.is_file(): raise SystemExit(f'Fotografia de fila ausente: {queue_state_path}')
+raw_queue_evidence=json.loads(queue_state_path.read_text())
+if 'completed_first_block' in raw_queue_evidence:
+ live=raw_queue_evidence['live_scheduler_check']
+ draco=live['draco3']
+ previous_path=max(snapshot_dir.glob('calibration-state-*.json'),key=lambda path:json.loads(path.read_text()).get('observed_utc',''))
+ previous=json.loads(previous_path.read_text())
+ previous_review=previous.get('review_job') or {'job_id':'833015',**previous.get('jobs',{}).get('833015',{})}
+ queue_evidence={
+  'observed_utc':raw_queue_evidence['observed_utc'],
+  'queue_observed_utc':live['command_time_utc'],
+  'status_method_description':f"consulta Slurm somente leitura em {live['command_time_utc']}",
+  'complete_pairs':[{'node':item['node'],'job_id':item['job_id'],'state':'COMPLETED'} for item in raw_queue_evidence['completed_first_block']],
+  'active_queue':[
+   {'job_id':'833051','state':'PENDING','reason':'PartitionAccess','node':'draco3'},
+   {'job_id':'833052','state':'PENDING','reason':'Dependency','node':'draco3'},
+  ],
+  'controller':{'job_id':'833011','state':'TIMEOUT','elapsed_at_query':'1-00:00:11 on draco4'},
+  'review_job':{'job_id':'833015','state':previous_review.get('state','sem estado'),'reason':previous_review.get('reason',previous_review.get('cause','sem motivo')),'observed_utc':previous['observed_utc']},
+  'draco3_collection_job':{'job_id':'833051','state':'PENDING','reason':draco['dedicated_partition_job_833051'],'node':'draco3'},
+  'tupi4':f"{previous.get('tupi4','Tupi4 concluído no estado anterior documentado.')} Status registrado em {previous['observed_utc']}; não reconsultado no snapshot atual.",
+  'queue_schema':'uniform-coverage-live-audit',
+ }
+else:
+ queue_evidence=raw_queue_evidence
 def git(*args):
  return subprocess.run(['git','-C',str(root),*args],check=True,capture_output=True,text=True).stdout.strip()
 source_changes=git('status','--porcelain','--untracked-files=all')
@@ -53,9 +79,8 @@ index_path.write_text('\n'.join(index_lines)+'\n')
  'tracked_project_files':len([x for x in tracked if x]),'analysis_status':state['status'],
  'analysis_jobs':state['jobs'],'analysis_provenance_sha256':sha(provenance_path),
  'presentation_sha256':sha(root/'presentation/etapa2/CMP223-Etapa2-Parcial.pptx'),
- 'calibration_observed_utc':json.loads(queue_state_path.read_text())['observed_utc']
+ 'calibration_observed_utc':queue_evidence['observed_utc']
 },indent=2)+'\n')
-queue_evidence=json.loads(queue_state_path.read_text())
 complete_nodes=', '.join(item['node'] for item in queue_evidence['complete_pairs'])
 node_by_job={'833023':'Poti2','833024':'Poti2 análise','833051':'Draco3','833052':'Draco3 análise','833110':'Tupi4','833111':'Tupi4 análise','833015':'revisão científica'}
 if 'active_queue' in queue_evidence:
@@ -68,8 +93,9 @@ else:
 pending= [item for item in active_queue if item.get('state')=='PENDING']
 running= [item for item in active_queue if item.get('state')=='RUNNING']
 resource_jobs=', '.join(f"{item['job_id']} ({item.get('node') or node_by_job.get(item['job_id'], 'nó não informado')})" for item in pending if item.get('reason')=='Resources') or 'nenhum'
+partition_jobs=', '.join(f"{item['job_id']} ({item.get('node') or node_by_job.get(item['job_id'], 'nó não informado')})" for item in pending if item.get('reason')=='PartitionAccess') or 'nenhum'
 dependency_jobs=', '.join(f"{item['job_id']} ({item.get('node') or node_by_job.get(item['job_id'], 'nó não informado')})" for item in pending if item.get('reason')=='Dependency') or 'nenhum'
-pending_nodes=f"aguardavam recursos: {resource_jobs}; aguardavam dependências: {dependency_jobs}"
+pending_nodes=f"aguardavam recursos: {resource_jobs}; associação de partição: {partition_jobs}; dependências: {dependency_jobs}"
 running_jobs=', '.join(f"{item['job_id']} ({item.get('node') or 'nó não informado'}, {item.get('elapsed', 'tempo não informado')})" for item in running) or 'nenhum'
 jobs=queue_evidence.get('jobs',{})
 controller=queue_evidence.get('controller') or {'job_id':'833011',**jobs.get('833011',{})}
@@ -79,7 +105,8 @@ if controller.get('state')=='RUNNING':
  controller_summary=f"controlador {controller.get('job_id', '833011')} continua RUNNING em {controller.get('node', 'nó não informado')} há {controller.get('elapsed_at_query', controller.get('elapsed', 'tempo não informado'))}"
 else:
  controller_summary=f"controlador {controller.get('job_id', '833011')} encerrou como {controller.get('state', 'sem estado')} após {controller.get('elapsed_at_query', controller.get('elapsed', 'tempo não informado'))}"
-review_summary=f"revisão {review.get('job_id', '833015')} está {review.get('state', 'sem estado')}; causa: {review.get('cause', review.get('reason', 'dependência pendente'))}"
+review_timestamp=f" (snapshot {review['observed_utc']})" if review.get('observed_utc') else ''
+review_summary=f"revisão {review.get('job_id', '833015')} está {review.get('state', 'sem estado')}{review_timestamp}; causa: {review.get('cause', review.get('reason', 'dependência pendente'))}"
 if draco3 and draco3.get('reason'):
  draco3_summary=f"Draco3 {draco3.get('job_id', '833051')} está PENDING por restrição de associação de grupo à partição `draco` ({draco3['reason']})."
 else:
@@ -96,15 +123,19 @@ status_time=queue_evidence.get('observed_utc', 'horário não informado')
 queue_time=queue_evidence.get('queue_observed_utc', status_time)
 status_method=queue_evidence.get('status_method_description',
  f"fotografia Slurm somente leitura de {queue_time}")
+if queue_evidence.get('queue_schema')=='uniform-coverage-live-audit':
+ completion_summary=f"{len(queue_evidence['complete_pairs'])} coletas do primeiro bloco ({complete_nodes}) constam concluídas; o snapshot registra verificações técnicas, sem validar inferências."
+else:
+ completion_summary=f"{len(queue_evidence['complete_pairs'])} pares ({complete_nodes}) estão tecnicamente completos com código 0:0 e fora da base revisada."
 (out/'README.md').write_text(f'''# CMP223 — preparação da Etapa 2
 
 **Estado:** pacote de preparação revisável; não é entrega final. Prazo da atividade “Etapa 2: Parcial” confirmado no Moodle para 08/11/2026 às 23h59. Nenhum arquivo foi enviado ao Moodle nesta preparação.
 
-A base científica revisada contém 20 jobs e 89.600 medições em oito nós físicos; o inventário técnico cobre 11/11 famílias. Nenhum dos seis nós com J=3 atinge semi-amplitude relativa de 5% em todas as 160 condições. A campanha formal continua não aprovada.
+A base científica revisada contém 20 jobs e 89.600 medições em oito nós físicos. A Etapa 1 lista onze configurações host/GPU e nove modelos nomeados; há uma bateria técnica B/M/D/K conhecida para cada nome, mas a GPU de Sirius não tem SKU confirmado e pode acrescentar um modelo. Isso não equivale à campanha formal dimensionada. Nenhum dos seis nós com J=3 atinge semi-amplitude relativa de 5% em todas as 160 condições. A campanha formal continua não aprovada.
 
-No estado mais recente consultado por {status_method}, {len(queue_evidence["complete_pairs"])} pares ({complete_nodes}) estão tecnicamente completos com código 0:0 e fora da base revisada. Último estado da fila: em execução: {running_jobs}; {pending_nodes}. O {controller_summary}; a {review_summary}. {draco3_summary} {tupi4} Evidência: `{queue_state_path.relative_to(root)}`. O estado de fila é temporal, e `COMPLETED` não valida dados ou inferências.
+No estado mais recente consultado por {status_method}, {completion_summary} Último estado da fila: em execução: {running_jobs}; {pending_nodes}. O {controller_summary}; a {review_summary}. {draco3_summary} {tupi4} Evidência: `{queue_state_path.relative_to(root)}`. O estado de fila é temporal, e `COMPLETED` não valida dados ou inferências.
 
-O deck tem 9 slides para fala de 12 minutos. Os gráficos H2D/D2H mostram B=256 MiB, K=1 nos seis nós da base revisada com J=3/N=30, sem intervalos de confiança. O slide 6 mostra a razão pinned/pageable por volume e direção na calibração separada, com J=1 por nó; descreve um padrão e não estima variação entre jobs. O PDF `histograms.pdf` tem dez páginas e 16 painéis por volume, de uma campanha Tupi4/J=1. Seus histogramas usam oito classes e escalas próprias: servem para examinar distribuições por condição, sem comparar alturas entre painéis ou inferir causas. O slide de proveniência classifica explicitamente o job Slurm 833139 como reexecução de uma análise para uma campanha Tupi4, sem afirmar reprodução física ou do estudo inteiro. A versão incluída é verificada pela suíte local; o caderno registra quais slides foram inspecionados visualmente. O grupo ainda deve revisar a redação e ensaiar. As notas e `docs/uso-de-ia.md` detalham dados, método, critérios e uso assistido.
+O deck tem 9 slides para fala de 12 minutos. Os gráficos H2D/D2H mostram B=256 MiB, K=1 nos seis nós da base revisada com J=3/N=30, sem intervalos de confiança. O slide 6 mostra a razão pinned/pageable por volume e direção na calibração separada, com J=1 por nó; descreve um padrão e não estima variação entre jobs. O PDF `histograms.pdf` tem dez páginas e 16 painéis por volume, de uma campanha Tupi4/J=1. Seus histogramas usam oito classes e escalas próprias: servem para examinar distribuições por condição, sem comparar alturas entre painéis ou inferir causas. O slide de proveniência classifica explicitamente o job Slurm 833139 como reexecução de uma análise para uma campanha Tupi4, sem afirmar reprodução física ou do estudo inteiro. Para cada versão, conferir o hash do deck e seu registro de validação/inspeção; resultados de outra versão não se transferem. O grupo ainda deve revisar a redação e ensaiar. As notas e `docs/uso-de-ia.md` detalham dados, método, critérios e uso assistido.
 
 Os dez pares de calibração auditados ficam em `campaigns/pcad-tupi4-job833110_20261025T171018Z/`, `campaigns/pcad-poti2-job833023_20261025T155942Z/` e `manuscript/evidence/calibration-20261025/`: 48.000 tempos em 160 condições × N=30 por nó, após excluir cinco warm-ups por condição. O resultado é exploratório e separado da base principal; J=1 por nó. Os pós-checks H2D passaram no nível de job em 10/10, enquanto o CSV conserva `NOT_DIRECTLY_CHECKED` por linha quando gravado antes do `memcmp`; D2H tem `PASS` por linha. O diagnóstico temporal é descritivo e não prova ausência de deriva ou independência. Poti2 executou HEAD `e545484` com árvore suja e 141 caminhos não rastreados; Tupi4 executou HEAD `2f3ca52` com árvore suja e 145 caminhos não rastreados. Snapshots integrais e hashes estão preservados; o commit isolado não basta como proveniência. A confirmação do autor e o ensaio continuam pendentes. A calibração suplementar agora tem dez nós/J=1, mas permanece fora da base revisada de 20 jobs.
 

@@ -51,11 +51,11 @@ lines=['# Ambientes observados nos pilotos incluídos','',
  '| Nó físico | CPU reportada | GPU reportada pelo benchmark | BusID | Kernel | Link observado pós-bateria | NUMA visíveis |',
  '|---|---|---|---|---|---|---:|']
 for r in records:lines.append('| '+' | '.join(str(r[k]).replace('|','/') for k in ('node','cpu','gpu_reported','gpu_bus_id','kernel','observed_link','numa_reported'))+' |')
-lines+=['','Dados observados, não configuração presumida nem garantia de constância. GPU genérica permanece com o nome reportado; não completar o modelo por adivinhação. NUMA visíveis não prova posicionamento dos buffers; valor −1 no sysfs não significa nóNUMA válido. A tabela cobre apenas os ambientes incluídos; não comprova cobertura das onze famílias. Manifesto, CPU topology e CSV são identificados por hash no JSON companheiro.','',
+lines+=['','Dados observados, não configuração presumida nem garantia de constância. GPU genérica permanece com o nome reportado; não completar o modelo por adivinhação. NUMA visíveis não prova posicionamento dos buffers; valor −1 no sysfs não significa nóNUMA válido. Esta tabela descreve somente os ambientes listados e, sozinha, não comprova cobertura uniforme dos nove modelos da Etapa 1. Manifesto, CPU topology e CSV são identificados por hash no JSON companheiro.','',
          'Um piloto selecionado por nó para descrição do ambiente; esta tabela não determina J nem converte partições em réplicas. Drivers/compiladores completos permanecem nos logs e inventários das campanhas; versões não extraídas aqui não são presumidas.']
 (a.out/'AMBIENTES-PILOTOS.md').write_text('\n'.join(lines)+'\n')
 if a.expected_platforms is not None:
- lines=[x.replace('A tabela cobre apenas os ambientes incluídos; não comprova cobertura das onze famílias.',f'A tabela verificou {a.expected_platforms} ambientes incluídos; cobertura técnica não aprova precisão estatística nem campanha formal.') for x in lines]
+ lines=[x.replace('Esta tabela descreve somente os ambientes listados e, sozinha, não comprova cobertura uniforme dos nove modelos da Etapa 1.',f'A tabela verificou {a.expected_platforms} configurações host incluídas; cobertura técnica não aprova precisão estatística nem campanha uniforme nos nove modelos.') for x in lines]
  (a.out/'AMBIENTES-PILOTOS.md').write_text('\n'.join(lines)+'\n')
 print('\n'.join(lines))
 

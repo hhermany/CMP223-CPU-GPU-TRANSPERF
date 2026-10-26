@@ -1,0 +1,203 @@
+{
+  "observed_utc": "2026-10-25T23:52:10Z",
+  "remote_root": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF",
+  "git_head_on_pcad": "2f3ca52cb9484043fc06d0700a108fc8d759d3e4",
+  "branch_on_pcad": "etapa2-metodologia-2026-10-11",
+  "user_decision": "Run the same workload on one GPU host per target platform family; use HIP on AMD and CUDA on NVIDIA; do not sweep every similar host.",
+  "scientific_design": {
+    "phase": "prospective fixed-budget calibration, not formal campaign",
+    "formal_approved": false,
+    "representative_hosts": 11,
+    "jobs_per_host": 10,
+    "within_job_repetitions_per_condition": 30,
+    "warmups_per_condition": 5,
+    "warmups_in_timed_rows": false,
+    "conditions": 160,
+    "rows_per_job": 4800,
+    "target_timed_rows": 528000,
+    "factors": {
+      "B_bytes": [
+        1024,
+        4096,
+        16384,
+        65536,
+        262144,
+        1048576,
+        4194304,
+        16777216,
+        67108864,
+        268435456
+      ],
+      "M": [
+        "pageable",
+        "pinned"
+      ],
+      "D": [
+        "H2D",
+        "D2H"
+      ],
+      "K": [
+        1,
+        4,
+        16,
+        64
+      ]
+    },
+    "timing_window": "completion-sync-v2: one steady_clock interval covers K cudaMemcpy/hipMemcpy calls for total B and final device synchronization; previous sync, allocation, initialization, warmup, and integrity validation are outside.",
+    "source_hashes": {
+      "CUDA": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "HIP": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad"
+    }
+  },
+  "completed_first_block": [
+    {
+      "node": "cidia",
+      "job_id": "833002",
+      "campaign": "pcad-cidia-job833002_20261024T162536Z",
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "pci_bus_id": "0000:AF:00.0",
+      "backend": "CUDA",
+      "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "seed": 242512
+    },
+    {
+      "node": "sirius",
+      "job_id": "833004",
+      "campaign": "pcad-sirius-job833004_20261024T162537Z",
+      "gpu": "AMD Radeon Graphics",
+      "pci_bus_id": "0000:0b:00.0",
+      "backend": "HIP",
+      "source_sha256": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+      "seed": 242519
+    },
+    {
+      "node": "beagle",
+      "job_id": "833006",
+      "campaign": "pcad-beagle-job833006_20261024T230911Z",
+      "gpu": "NVIDIA GeForce GTX 1080 Ti",
+      "pci_bus_id": "0000:05:00.0",
+      "backend": "CUDA",
+      "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "seed": 242510
+    },
+    {
+      "node": "lunaris",
+      "job_id": "833013",
+      "campaign": "pcad-lunaris-job833013_20261024T163643Z",
+      "gpu": "AMD Radeon RX 7900 XT",
+      "pci_bus_id": "0000:43:00.0",
+      "backend": "HIP",
+      "source_sha256": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+      "seed": 242516
+    },
+    {
+      "node": "blaise",
+      "job_id": "833016",
+      "campaign": "pcad-blaise-job833016_20261024T193405Z",
+      "gpu": "Tesla P100-SXM2-16GB",
+      "pci_bus_id": "0000:05:00.0",
+      "backend": "CUDA",
+      "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "seed": 242511
+    },
+    {
+      "node": "saude",
+      "job_id": "833018",
+      "campaign": "pcad-saude-job833018_20261024T164310Z",
+      "gpu": "NVIDIA GeForce GTX 1080 Ti",
+      "pci_bus_id": "0000:06:00.0",
+      "backend": "CUDA",
+      "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "seed": 242518
+    },
+    {
+      "node": "poti2",
+      "job_id": "833023",
+      "campaign": "pcad-poti2-job833023_20261025T155942Z",
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "pci_bus_id": "0000:01:00.0",
+      "backend": "CUDA",
+      "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "seed": 242517
+    },
+    {
+      "node": "hype5",
+      "job_id": "833048",
+      "campaign": "pcad-hype5-job833048_20261024T203354Z",
+      "gpu": "Tesla K80",
+      "pci_bus_id": "0000:83:00.0",
+      "backend": "CUDA",
+      "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "seed": 242515
+    },
+    {
+      "node": "grace2",
+      "job_id": "833061",
+      "campaign": "pcad-grace2-job833061_20261025T114148Z",
+      "gpu": "NVIDIA L40S",
+      "pci_bus_id": "0012:01:00.0",
+      "backend": "CUDA",
+      "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "seed": 242514
+    },
+    {
+      "node": "tupi4",
+      "job_id": "833110",
+      "campaign": "pcad-tupi4-job833110_20261025T171018Z",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "pci_bus_id": "0000:01:00.0",
+      "backend": "CUDA",
+      "source_sha256": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+      "seed": 242520
+    }
+  ],
+  "validation_for_each_completed_job": {
+    "rows": 4800,
+    "operation_status": {
+      "OK": 4800
+    },
+    "condition_completeness": "PASS",
+    "clock_preflight_returncode": 0,
+    "source_sha256_matches_backend": true
+  },
+  "live_scheduler_check": {
+    "command_time_utc": "2026-10-25T23:52:10Z",
+    "commands": [
+      "date -u +%FT%TZ",
+      "sinfo -N -n draco3 -o '%N %P %G %t'",
+      "squeue -u hhermany -o '%.18i %.24j %.12T %.28R %N'",
+      "sacct -X -j 833051,833052,833011 --format=JobID,JobName,State,ExitCode,Elapsed,NodeList -P"
+    ],
+    "draco3": {
+      "partition": "shared",
+      "gpu": "gpu:k20m:1",
+      "state": "plnd",
+      "dedicated_partition_job_833051": "PENDING; uid 2293 not in permitted group for partition draco",
+      "dependent_analysis_job_833052": "PENDING",
+      "prior_controller_833011": "TIMEOUT after 1-00:00:11 on draco4"
+    },
+    "shared_partition": {
+      "allow_groups": "ALL",
+      "max_time": "1-00:00:00"
+    },
+    "prior_draco3_shared_pilot": {
+      "collection_job": "832013",
+      "analysis_job": "832014",
+      "result": "technical coverage pilot completed on draco3/shared; N=10, 160 conditions"
+    }
+  },
+  "interpretation": {
+    "first_block_status": "10 of 11 representative hosts have complete, parameter-matched block 1",
+    "draco3_is_physically_unavailable": false,
+    "route_blocker": "The dedicated draco partition denies this account; shared provides a GPU route on the same node.",
+    "rework_required_for_first_10": false,
+    "new_target": "Continue the same fixed-budget design through 10 job-level blocks on all 11 representatives; only change Draco3 routing to shared.",
+    "formal_campaign": false,
+    "old_raw_data_modified": false
+  },
+  "current_scope_addendum": {
+    "recorded_date": "2026-10-26",
+    "supersedes_interpretation_field": "interpretation.new_target",
+    "decision": "Etapa 1 names nine GPU models across eleven host configurations. Stage 3 coverage is one representative host per physically distinct GPU model, with the same B/M/D/K workload and CUDA/HIP by vendor. Sirius has no confirmed SKU; include it as an additional model if it differs from the RX 7900 XT explicitly identified on Lunaris. The former 10-by-11 host-block plan is superseded and not authorized."
+  }
+}

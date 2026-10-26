@@ -1,0 +1,118 @@
+{
+  "phase": "pilot",
+  "purpose": "prospective-fixed-budget-calibration-not-formal",
+  "status": "SUPERSEDED_NOT_ACTIVE",
+  "superseded_reason": "The user clarified that primary coverage is one representative per distinct GPU model. This proposal treats 11 host configurations as 11 targets and assigns 10 jobs to each, which is not required by Stage 1 and repeats GPU models.",
+  "superseded_by": "docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md",
+  "execution_authorized": false,
+  "label": "calibracao-20261025-uniforme-v3",
+  "jobs_per_node": 10,
+  "repetitions": 30,
+  "warmup": 5,
+  "max_active_pairs": 3,
+  "max_total_user_jobs": 9,
+  "randomization_seed": 242410,
+  "collection_time": "00:40:00",
+  "analysis_node": "draco2",
+  "nodes": [
+    [
+      "beagle",
+      "beagle"
+    ],
+    [
+      "blaise",
+      "blaise"
+    ],
+    [
+      "cidia",
+      "cidia"
+    ],
+    [
+      "draco3",
+      "shared"
+    ],
+    [
+      "grace2",
+      "grace"
+    ],
+    [
+      "hype5",
+      "hype"
+    ],
+    [
+      "lunaris",
+      "lunaris"
+    ],
+    [
+      "poti2",
+      "poti"
+    ],
+    [
+      "saude",
+      "saude"
+    ],
+    [
+      "sirius",
+      "sirius"
+    ],
+    [
+      "tupi4",
+      "tupi"
+    ]
+  ],
+  "design": "10 complete blocks; platform order shuffled once per block with recorded generator; next block starts only after all current block jobs finish",
+  "primary_estimand": "arithmetic mean elapsed_ms per condition/job, equal weight between jobs within node; report time block/protocol",
+  "precision_goal": "individual conditional95% interval relative halfwidth5%; calibration does not promise or approve this precision",
+  "sample_size_rationale": "Fixed10 new allocation blocks per node as calibration, not formal sample size. Under independent normal job means, approximate relative SE of SD falls from50% atJ3 to23.6% atJ10 (1/sqrt(2*(J-1))); this heuristic is not assurance under serial dependence or nonnormality.",
+  "stopping": "exactly10 successful jobs per node; no significance/precision-driven stopping; failures preserved and stop controller for diagnosis",
+  "controls": "same B/M/D/K160conditions and completion-sync-v2; affinity/memory default within allocation; trace/periodic observer off; clock diagnostic before warmup only",
+  "source_hashes": {
+    "benchmark/gpu_transfer_benchmark.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "benchmark/gpu_transfer_benchmark_hip.cpp": "5dd87c039a92712e2af559121a37fc1f1cf4654b2060fd81c6b3d395ffaa53ad",
+    "benchmark/clock_resolution.cpp": "963e035f55957346cc258be4d2e057dd2bf7588a2f198153f370caca0be2dfa2",
+    "scripts/coletar_campanha.py": "dd9d011f6872c3d15480dd0bd78a58be8dae4fd29a78bf7298d610811efc3c75",
+    "scripts/fluxo_etapa2.py": "1d163c5911b45cfc1231e0dbd13ce653cf616bb0b445794edff1efcc37009d83",
+    "scripts/submeter_calibracao_prospectiva.py": "fea5d9dc725c915673b75927889fadd75261722a9283c16080fb0a787b93b304",
+    "scripts/analisar_contexto_pcie.py": "6c9bc73d636a9a8dcfe885d57b6f23e9fd08290e83c74f2c7b1ddd54991b3aaf",
+    "pcad/executar_campanha_pcad.py": "6a3ec2b2a35d4284c009ebf4778812f89997262b457553a19859f1d8e8e42422"
+  },
+  "formal_approved": false,
+  "analysis_source_hashes": {
+    "analysis/planejamento-latencia.R": "9cefd2894fa8ef63a81c3b40a6efc5cf39aacace02ea9fd8803ea8db7e86374c",
+    "analysis/diagnostico-estado.R": "010c05a2f0be1ccfb3ef9157dde92340c142e9e49dcab61ade17f2759d22e554",
+    "analysis/controle-trace-agregado.R": "338b7c37d5a0626d236e71b4c0b8a90b80d32803f93c5241e878e0e23fcc52f2",
+    "analysis/piloto-ampliado.R": "c445841a2858c0f2e0d1948b9ab02bf49210b7d18639f0a8b611cf81514f8a57",
+    "analysis/revisao-cientifica.R": "31fc4eb2c5ae726d76a62c999fa6cd4e058d654398f5a078c2940b9df3c0b6f6",
+    "analysis/render-relatorio-parcial.R": "b684cd89f10b7d78a5432b20804b563494c150847a6e5078eaacf94b0f3d938e",
+    "analysis/entre-jobs.R": "4c33cad3e9c031e6e7627cbeffe05d540cf40dc7c70f7eb547d8e959f6fa12fa",
+    "analysis/controle-trace.R": "6044edddd06166314bb3e85b51d63f140628dbf2aec8c12a5f55f959e02ee6be",
+    "analysis/etapa2-base.R": "86c16780ffcbb1206c807328c2e190947bd518f9533eee961055aad75efe8a87",
+    "analysis/sensibilidade-pilotos.R": "b040d00e1b2a59b09d45c2146826083e2ffe24fdc16b5f5efb75fddbb4cde7c7",
+    "analysis/controle-trace-buffer.R": "b39598d5e5e755752045d2b24e65501eee1f885ba1b5ae756acbd685b61ff981",
+    "analysis/etapa2.R": "68821d4b7f844ae62288335738c6030398cf5d30f0a3c8ed7b383595580a42e2",
+    "analysis/modelos-piloto.R": "a7dffb3a164fbf68f3314f9a9e7f250f8c16a97c399057b34cbe38d463a2f7d1"
+  },
+  "amendment": "Technical staging correction before any successful new measurement; original failed attempts832990-832997 preserved; statistical design/seeds unchanged; histogram outlines/rug made visible for narrow FD bins (no numeric transformation); operational-only route amendment: draco3 moved to shared due to partition membership denial on draco; no measurement method or statistical design change",
+  "supersedes_protocol_sha256": "4d3b6bcb48d7e49e0cc7af71701d806345726c93e68424176fe2cd1b2690ebde",
+  "protocol_lineage": {
+    "parent_v2_protocol_sha256": "4d3b6bcb48d7e49e0cc7af71701d806345726c93e68424176fe2cd1b2690ebde",
+    "parent_v2_supersedes_protocol_sha256": "9cbe917422bc9ffabf88e825f23a2148fb93061a06e6721b7ad038b859a212c9"
+  },
+  "routing_amendment": {
+    "observed_utc": "2026-10-25T23:52:10Z",
+    "change": "draco3: partition draco -> shared; nodelist remains draco3",
+    "reason": "job 833051 is pending because uid 2293 is not in the draco partition group; live sinfo shows draco3 in shared with gpu:k20m:1; a technical pilot previously completed on draco3/shared",
+    "scientific_design_changed": false,
+    "unchanged": [
+      "11 representative GPU hosts, one per hardware family",
+      "B/M/D/K factor levels and completion-sync-v2",
+      "30 repetitions per condition and five excluded warmups",
+      "10 allocation blocks per node",
+      "randomization seed and per-block seed rule",
+      "CUDA source for NVIDIA, HIP source for AMD",
+      "source hashes",
+      "formal_approved=false"
+    ],
+    "user_directive": "Use the same workload on one GPU host per partition/family, with HIP on AMD; do not sweep every equivalent host."
+  }
+}

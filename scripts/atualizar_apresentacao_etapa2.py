@@ -51,11 +51,11 @@ TEXT = {
     },
     5: {
         "Nove das onze famílias têm piloto validado.":
-            "Inventário técnico: 11/11 famílias; base revisada: 20 jobs em 8 nós.",
+            "Etapa 1: 11 configurações, 9 modelos; mesmo B/M/D/K em 1 host por modelo.",
         "CUDA e HIP; coleta nativa em x86_64 e ARM.":
-            "Três outras famílias têm apenas pilotos de cobertura; não estimam precisão entre jobs.",
+            "Calibração: 10 hosts, J=1/N=30; há modelos repetidos e Sirius sem SKU confirmado.",
         "CPU, GPU, Bus ID, link e software registrados por execução.":
-            "Coleta CUDA/HIP nativa em x86_64 e ARM; CPU, GPU, BusID, link e software registrados.",
+            "Guix/R reexecutou uma campanha Tupi4; isso não repete a coleta física nem o estudo inteiro.",
     },
     6: {
         "H2D · efeito da memória host": "H2D · banda efetiva observada pelo host",
@@ -82,7 +82,7 @@ TEXT = {
         "J: execuções separadas no mesmo nó e protocolo.":
             "Base revisada: seis nós J=3/N=30; Beagle e Blaise J=1/N=10.",
         "Novos pilotos N=30/J=3 ampliam a evidência entre execuções.":
-            "Calibração v2: dez nós J=1/N=30; mais N não substitui replicação entre jobs.",
+            "Calibração v2: dez hosts J=1/N=30; mais N não substitui replicação entre jobs.",
     },
     10: {
         "Coleta: plano, fontes, inventário, comandos, stdout e stderr.":
@@ -103,46 +103,48 @@ TEXT = {
     12: {
         "Progresso e próximos passos": "Progresso, precisão e próximos passos",
         "Pipeline verificado; precisão e controles ainda em avaliação.":
-            "Base revisada: 20 jobs/89.600 medições; calibração: 10/11 nós, J=1, 48.000 medições.",
+            "Base: 20 jobs/89.600 medidas. Calibração: 10 hosts, J=1/N=30; modelos repetidos.",
         "Concluir pilotos replicados, precisão e cobertura; integrar novos resultados.":
             "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.",
         "Apoio de IA documentado; revisão e interpretação pelo autor antes da entrega.":
-            "Draco3 permanece pendente; campanha formal não aprovada.",
+            "Etapa 3: um host por modelo; fechar estimando, N/J e controles antes da campanha formal.",
     },
 }
 
 AI_TEXT = {
     "ETAPA 2": "TRANSPARÊNCIA",
     "Progresso, precisão e próximos passos": "Uso de IA e responsabilidade",
-    "Base revisada: 20 jobs/89.600 medições; calibração: 10/11 nós, J=1, 48.000 medições.":
+    "Base: 20 jobs/89.600 medidas. Calibração: 10 hosts, J=1/N=30; modelos repetidos.":
         "Agentes: ChatGPT/Codex (OpenAI) nesta revisão; Claude Code/Cowork e Perplexity em etapas anteriores, como declarado no histórico.",
     "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.":
         "Dados: repositório, PCAD, Moodle, Projeto.pdf e Etapa 1. Método: cruzar código, hashes, logs e rubrica; qualificar o que não tem suporte.",
-    "Draco3 permanece pendente; campanha formal não aprovada.":
+    "Etapa 3: um host por modelo; fechar estimando, N/J e controles antes da campanha formal.":
         "Auxílio em texto, scripts, tabelas, análises e slides. Nenhuma medição gerada por IA; cálculos conferidos com Python/NumPy e Guix/R. Grupo deve defender método e limites na apresentação.",
 }
 
 AI_BODY_TEXT = {
     AI_TEXT[key]
     for key in (
-        "Base revisada: 20 jobs/89.600 medições; calibração: 10/11 nós, J=1, 48.000 medições.",
+        "Base: 20 jobs/89.600 medidas. Calibração: 10 hosts, J=1/N=30; modelos repetidos.",
         "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.",
-        "Draco3 permanece pendente; campanha formal não aprovada.",
+        "Etapa 3: um host por modelo; fechar estimando, N/J e controles antes da campanha formal.",
     )
 }
 
 PROGRESS_NOTE = (
-    "Síntese: base revisada de 20 jobs/89.600 medidas e inventário 11/11; resultados ainda preliminares. "
+    "Síntese: base revisada de 20 jobs/89.600 medidas; Etapa 1 lista 11 configurações host e nove modelos nomeados. "
     "Nenhum nó J=3 alcança a meta individual de 5% em todas as 160 condições. A calibração de N=30 segue separada; "
-    "dez jobs em dez nós foram auditados tecnicamente e descritivamente; Draco3 continua pendente. O controlador "
-    "833011 expirou no limite de 24 h e a revisão 833015 falhou porque exige todos os registros do índice como COMPLETE. "
-    "A campanha formal não foi aprovada. A auditoria por par verifica Tupi4 apesar da pré-condição da revisão de coorte. "
+    "dez jobs em dez configurações host foram auditados tecnicamente e descritivamente; há modelos repetidos e Sirius "
+    "não tem SKU reportado. O K20m/Draco3 não entrou nesse bloco N=30, mas existe bateria técnica N=10 em shared. "
+    "O plano de dez blocos por onze hosts está supersedido: a cobertura primária futura é um host por GPU distinta. "
+    "A Etapa 1 nomeia nove; se Sirius tiver modelo diferente de Lunaris, deve ser incluído. Estimando, unidade e N/J "
+    "devem ser fixados antes da campanha, que não foi aprovada. "
     "A revisão científica está documentada; o grupo deve defender método e limites na apresentação."
 )
 
 CALIBRATION_NOTE = (
-    "Resultado exploratório da calibração v2, separado da base principal. Dez jobs em dez nós, J=1/N=30, geraram 48.000 tempos; cinco aquecimentos por condição foram descartados. "
-    "A figura resume a razão entre a banda ΣB/ΣT com memória pinned e pageable em cada volume e direção. Em H2D, a mediana é menor que 1 até 64 KiB e maior que 1 a partir de 256 KiB; em D2H, é maior que 1 em todas as faixas. Cada ponto resume 40 contrastes (dez nós × quatro valores de K), que compartilham jobs. "
+    "Resultado exploratório da calibração v2, separado da base principal. Dez jobs em dez configurações host, J=1/N=30, geraram 48.000 tempos; cinco aquecimentos por condição foram descartados. Há modelos repetidos; Sirius é reportado genericamente e o K20m não está nesse bloco. "
+    "A figura resume a razão entre a banda ΣB/ΣT com memória pinned e pageable em cada volume e direção. Em H2D, a mediana é menor que 1 até 64 KiB e maior que 1 a partir de 256 KiB; em D2H, é maior que 1 em todas as faixas. Cada ponto resume 40 contrastes no nível de host (dez configurações × quatro valores de K), que compartilham jobs. "
     "J=1 não estima variabilidade entre jobs; a figura sugere que a associação depende de B e D, mas não confirma um efeito geral ou causal. Na condição B=256 MiB/K=1, pinned apresentou ΣB/ΣT maior nos dez nós em ambas as direções. Os dez pacotes passaram verificações "
     "técnicas de integridade/proveniência. A revisão científica descritiva por IA está feita; o grupo deve explicar e defender método e limites. Os dez comandos terminaram com código 0, "
     "benchmark_status=PASS e sem verification=FAIL; o fonte fixado aborta se o memcmp pós-H2D falha. Assim, os "
@@ -157,8 +159,9 @@ CALIBRATION_NOTE = (
 
 SPEAKER_NOTES = {
     5: (
-        "O inventário técnico cobre 11/11 famílias; a base revisada tem 20 jobs em oito nós. Seis nós têm J=3/N=30; "
-        "Beagle e Blaise têm J=1/N=10. A calibração separada chegou a dez nós, também com J=1/N=30. "
+        "A Etapa 1 lista 11 configurações host/GPU e nove modelos nomeados; a cobertura primária definida depois é um host por modelo. "
+        "A base revisada tem 20 jobs em oito nós. Seis nós têm J=3/N=30; Beagle e Blaise têm J=1/N=10. "
+        "A calibração separada chegou a dez configurações, com modelos repetidos, e J=1/N=30. "
         "Rastreabilidade preserva plano, fontes/diffs, dados, logs e hashes, inclusive quando uma árvore estava suja. "
         "Isso identifica de onde veio a análise, mas não torna o commit sozinho uma descrição suficiente da fonte. "
         "Diferenças entre nós comparam sistemas completos; não atribuir o contraste a CPU, GPU ou PCIe isoladamente."
@@ -186,7 +189,7 @@ SPEAKER_NOTES = {
     ),
     9: (
         "N é repetição dentro do job; J são jobs separados no mesmo nó e protocolo. Na base revisada, seis nós têm "
-        "J=3/N=30 e Beagle/Blaise têm J=1/N=10. O gráfico de calibração (slide anterior) resume dez nós com J=1/N=30: "
+        "J=3/N=30 e Beagle/Blaise têm J=1/N=10. O gráfico de calibração (slide anterior) resume dez hosts com J=1/N=30 e modelos repetidos: "
         "30 repetições não criam replicação entre jobs. Nenhum nó J=3 alcançou a meta de 5% em todas as 160 condições. "
         "Não converter esses dez jobs em nova linha de precisão."
     ),
@@ -270,16 +273,16 @@ def compact_to_nine_slides(parts: dict[str, bytes], data: dict) -> None:
             "D: H2D ou D2H · K: 1, 4, 16 ou 64 chamadas":
                 "D: H2D ou D2H · K: 1, 4, 16 ou 64 chamadas",
             "160 condições; ordem conjunta randomizada e seed registrada":
-                "160 condições; ordem conjunta randomizada e seed registrada; cinco warm-ups excluídos.",
+                "160 condições; ordem aleatória/seed registrada; 5 aquecimentos excluídos (B inteiro, K=1, duas direções).",
         },
         5: {
             "Ambientes observados no PCAD": "Ambiente, proveniência e reexecução",
-            "Inventário técnico: 11/11 famílias; base revisada: 20 jobs em 8 nós.":
-                "PCAD: 11/11 famílias inventariadas; CUDA/HIP em x86_64 e ARM. CPU, GPU, BusID, link e software ficam registrados.",
-            "Três outras famílias têm apenas pilotos de cobertura; não estimam precisão entre jobs.":
-                "Base principal: 20 jobs/89.600 medidas em oito nós; seis nós J=3/N=30, Beagle e Blaise J=1/N=10.",
-            "Coleta CUDA/HIP nativa em x86_64 e ARM; CPU, GPU, BusID, link e software registrados.":
-                "Guix/R: 17 tabelas e 1.656 hashes; Python: 3.200 médias e 8.640 previsões. Separadamente, Slurm 833139 renderizou o RMarkdown de uma campanha Tupi4 em Guix, com HTML/figuras hashados. Isso não reexecuta a coleta nem o estudo inteiro.",
+            "Etapa 1: 11 configurações, 9 modelos; mesmo B/M/D/K em 1 host por modelo.":
+                "Etapa 1: 11 configurações, 9 modelos nomeados; um host por GPU distinta. Sirius sem SKU.",
+            "Calibração: 10 hosts, J=1/N=30; há modelos repetidos e Sirius sem SKU confirmado.":
+                "Base: 20 jobs/89.600 medidas; seis hosts J=3/N=30, Beagle e Blaise J=1/N=10.",
+            "Guix/R reexecutou uma campanha Tupi4; isso não repete a coleta física nem o estudo inteiro.":
+                "Job Slurm 833139 reexecutou em Guix/R a análise de uma campanha Tupi4; não reexecuta a coleta física nem o estudo completo.",
         },
         6: {
             "RESULTADOS · H2D": "RESULTADOS · H2D + D2H",
@@ -300,12 +303,12 @@ def compact_to_nine_slides(parts: dict[str, bytes], data: dict) -> None:
         },
         12: {
             "Progresso, precisão e próximos passos": "O que está pronto e o que falta para a Etapa 3",
-            "Base revisada: 20 jobs/89.600 medições; calibração: 10/11 nós, J=1, 48.000 medições.":
-                "Base principal: 20 jobs/89.600 medidas. Calibração separada: 10 nós, J=1/N=30, 48.000 medidas; fora da base.",
+            "Base: 20 jobs/89.600 medidas. Calibração: 10 hosts, J=1/N=30; modelos repetidos.":
+                "Calibração: 10 hosts, J=1/N=30 e 48.000 tempos; modelos repetidos. K20m tem piloto N=10 em shared.",
             "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.":
                 "Precisão: nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições; J=1 não estima variação entre jobs.",
-            "Draco3 permanece pendente; campanha formal não aprovada.":
-                "Etapa 3: fechar N/J e controles antes da coleta; resolver acesso ao Draco3; executar campanha aprovada, análise final e relatório. Campanha formal ainda não aprovada.",
+            "Etapa 3: um host por modelo; fechar estimando, N/J e controles antes da campanha formal.":
+                "Campanha formal não aprovada; mesma B/M/D/K por GPU distinta. Sirius sem SKU; N/J e controles pendentes.",
         },
         13: {
             "Agentes: ChatGPT/Codex (OpenAI) nesta revisão; Claude Code/Cowork e Perplexity em etapas anteriores, como declarado no histórico.":
@@ -360,8 +363,8 @@ def compact_to_nine_slides(parts: dict[str, bytes], data: dict) -> None:
     notes = {
         3: (
             "O desenho tem 160 combinações B×M×D×K. B é o volume total; K divide esse volume em chamadas, "
-            "sem mudar a quantidade transferida. A ordem foi randomizada com seed registrada; cinco warm-ups por "
-            "condição ficam fora da amostra. A janela inclui as cópias e a sincronização final: é o custo até a "
+            "sem mudar a quantidade transferida. A ordem foi randomizada com seed registrada; antes de cada condição, "
+            "cinco warm-ups transferem B inteiro nas duas direções e ficam fora da amostra. A janela inclui as cópias e a sincronização final: é o custo até a "
             "conclusão observada pelo host, não utilização isolada do link."
         ),
         5: (
@@ -386,11 +389,11 @@ def compact_to_nine_slides(parts: dict[str, bytes], data: dict) -> None:
             "medem estabilidade contínua."
         ),
         12: (
-            "A Etapa 2 mostra progresso e validação dos métodos, não o estudo final. A base principal continua com "
-            "20 jobs; a calibração de dez nós é suplementar e J=1. Nenhum nó J=3 alcança a margem de 5% em todas as "
-            "condições. Para a Etapa 3, primeiro definir a unidade de replicação, N/J e precisão por condição, "
-            "pré-especificar validade e controles disponíveis, resolver acesso ao Draco3, só então executar uma "
-            "campanha aprovada e refazer a análise final."
+            "A Etapa 1 lista onze configurações host/GPU e nove modelos nomeados. A Etapa 3 deve usar um representante "
+            "por modelo confirmado; se Sirius tiver GPU distinta da RX 7900 XT, incluir esse modelo. O plano antigo de dez blocos em onze hosts está supersedido. A base principal continua com "
+            "20 jobs; a calibração de dez hosts é suplementar e J=1. O K20m tem bateria técnica N=10 em Draco3/shared. "
+            "Nenhum nó J=3 alcança a margem de 5% em todas as condições. Antes da campanha formal, definir estimando, "
+            "unidade de replicação, N/J, validade e controles disponíveis."
         ),
         13: (
             "Declarar as ferramentas e a contribuição. A assistência incluiu auditoria de métodos, resultados, "
@@ -627,23 +630,23 @@ def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
     slide = ET.fromstring(parts["ppt/slides/slide12.xml"])
     replace_shape_text(slide, {
         "ETAPA 2": "CALIBRAÇÃO EXPLORATÓRIA",
-        "Progresso, precisão e próximos passos": "Calibração exploratória: dez nós, J=1",
+        "Progresso, precisão e próximos passos": "Calibração exploratória: dez hosts, J=1",
     })
     tree = slide.find(f".//{{{P}}}spTree")
     for shape in list(tree.findall(f"{{{P}}}sp")):
         if shape_text(shape) in {
-            "Base revisada: 20 jobs/89.600 medições; calibração: 10/11 nós, J=1, 48.000 medições.",
+            "Base: 20 jobs/89.600 medidas. Calibração: 10 hosts, J=1/N=30; modelos repetidos.",
             "Nenhum nó J=3 atinge semi-amplitude relativa ≤5% em todas as 160 condições.",
-            "Draco3 permanece pendente; campanha formal não aprovada.",
+            "Etapa 3: um host por modelo; fechar estimando, N/J e controles antes da campanha formal.",
         }:
             tree.remove(shape)
 
     replace_shape_text(slide, {
-        "Calibração exploratória: dez nós, J=1":
+        "Calibração exploratória: dez hosts, J=1":
             "Memória pinned × pageable: a razão varia com B e direção",
     })
     add_text_shape(tree, 100, "Definição da razão",
-                   "Mediana de [ΣB/ΣT pinned] ÷ [ΣB/ΣT pageable] · 40 contrastes por ponto (10 nós × 4 valores de K)",
+                   "Mediana de [ΣB/ΣT pinned] ÷ [ΣB/ΣT pageable] · 40 contrastes por ponto (10 hosts × 4 K)",
                    760000, 1120000, 10640000, 350000, fill="F7F7F7", color="333333",
                    size=1250, bold=True, border="F7F7F7")
     image_path = Path(__file__).resolve().parents[1] / "manuscript/evidence/calibration-20261025/analysis/calibration-block1-memory-contrasts-20261025.json"
@@ -653,7 +656,7 @@ def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
                    760000, 4660000, 10640000, 330000, fill="F7F7F7", color="333333",
                    size=1250, bold=True, border="F7F7F7")
     add_text_shape(tree, 161, "Limites da calibração",
-                   "J=1 por nó; 48.000 tempos, cinco warm-ups excluídos. Exploratória, sem IC entre jobs e fora da base principal.",
+                   "J=1 por host; 48.000 tempos. Modelos repetidos; Sirius sem SKU confirmado. Sem IC entre jobs; fora da base principal.",
                    760000, 5090000, 10640000, 420000, fill="F7F7F7", color="7A0B0B",
                    size=1120, bold=True, border="F7F7F7")
     parts["ppt/slides/slide14.xml"] = xml_bytes(slide)
@@ -662,7 +665,7 @@ def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
     parts["ppt/slides/_rels/slide14.xml.rels"] = xml_bytes(slide_rels)
     add_picture_to_slide(
         parts, 14, image, "stage2-calibration-interaction.png", "RStage2CalibrationInteraction",
-        "Medianas descritivas da razão pinned/pageable por volume e direção; H2D cruza 1 entre 64 e 256 KiB; D2H fica acima de 1. Cada ponto resume 40 contrastes dependentes; J=1 por nó, sem intervalo entre jobs.",
+        "Medianas descritivas da razão pinned/pageable por volume e direção; H2D cruza 1 entre 64 e 256 KiB; D2H fica acima de 1. Cada ponto resume 40 contrastes dependentes de dez hosts da calibração; há modelos repetidos, J=1 por host, sem intervalo de confiança entre jobs.",
         x=700000, y=1460000, cx=11100000, cy=3150000,
     )
 
@@ -861,7 +864,7 @@ def calibration_interaction_series(summary_path: Path) -> tuple[list[str], dict[
             or summary.get("jobs_per_node") != 1
             or summary.get("paired_condition_contrasts") != 800
             or len(summary.get("nodes", [])) != 10):
-        raise ValueError("O resumo precisa conter dez nós e 800 contrastes exploratórios J=1")
+        raise ValueError("O resumo precisa conter dez hosts e 800 contrastes exploratórios J=1")
     records = summary.get("summary", [])
     sizes = sorted({record["bytes"] for record in records})
     expected_sizes = [1024, 4096, 16384, 65536, 262144, 1048576,

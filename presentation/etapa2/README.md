@@ -4,10 +4,12 @@
 
 ## Conteúdo e dados
 
+**Correção de cobertura:** a proposta da Etapa 1 lista 11 configurações host/GPU e 9 modelos nomeados. O primeiro bloco da calibração tem 10 hosts e repete modelos; não deve ser descrito como 10 ou 11 modelos. A campanha final deve usar um host por GPU física distinta. O coletor de Sirius não confirma o SKU: se sua GPU for diferente da RX 7900 XT de Lunaris, a matriz terá um modelo adicional. O plano antigo de dez blocos em onze hosts está supersedido; a auditoria cruzada documenta a decisão e a situação por modelo.
+
 - Slides 2–3: pergunta; fatores B/M/D/K, 160 condições, ordem e seed, cinco warm-ups excluídos; janela de tempo e banda efetiva decimal observada pelo host.
 - Slide 4: inventário PCAD, base principal e proveniência; diferencia verificações numéricas anteriores de uma reexecução analítica feita em uma única campanha Tupi4.
 - Slide 5: H2D e D2H em uma figura comum, B=256 MiB/K=1, seis nós J=3/N=30; médias descritivas com peso igual por job e sem intervalos de confiança.
-- Slide 6: gráfico da calibração suplementar: mediana da razão de banda `pinned/pageable` por volume e direção. Cada ponto resume 40 contrastes (dez nós × quatro valores de K); os jobs são compartilhados, J=1 por nó e não há intervalo entre jobs. H2D muda de razão mediana abaixo de 1 até 64 KiB para acima de 1 a partir de 256 KiB; D2H fica acima de 1 nos dez volumes. São 48.000 tempos, fora da base principal. A tabela por nó e a auditoria de integridade continuam no manuscrito e no caderno.
+- Slide 6: gráfico da calibração suplementar: mediana da razão de banda `pinned/pageable` por volume e direção. Cada ponto resume 40 contrastes no nível de host (dez configurações × quatro valores de K); há modelos repetidos e Sirius não tem SKU confirmado. Os jobs são compartilhados, J=1 por host e não há intervalo entre jobs. H2D muda de razão mediana abaixo de 1 até 64 KiB para acima de 1 a partir de 256 KiB; D2H fica acima de 1 nos dez volumes. São 48.000 tempos, fora da base principal. A tabela por host e a auditoria de integridade continuam no manuscrito e no caderno.
 - Slide 7: falha operacional preservada e diagnóstico exploratório selecionado em Poti2, sem interpretação causal.
 - Slide 8: o que está pronto e o que falta para a Etapa 3.
 - Slide 9: declaração de uso de IA e responsabilidade dos integrantes.
