@@ -20,7 +20,7 @@
       "id": "precision",
       "category": "scientific",
       "status": "PROSPECTIVE_CALIBRATION_REQUIRED",
-      "acceptance": "Nenhum nó J=3 atende à meta de 5% nas 160 condições; dimensionamento formal por GPU distinta segue pendente; confirmar o SKU de Sirius, que pode acrescentar um modelo; plano 10×11 supersedido",
+      "acceptance": "Nenhum nó J=3 atende à meta de 5% nas 160 condições; dimensionamento formal por GPU distinta segue pendente; nove modelos identificados; plano 10×11 supersedido; 90 jobs retirado sem justificativa",
       "evidence": "docs/REVISAO-CIENTIFICA-2026-10-24.md"
     },
     {
@@ -34,7 +34,7 @@
       "id": "platform-coverage",
       "category": "scientific",
       "status": "TECHNICAL_COVERAGE_REVIEW_COMPLETE",
-      "acceptance": "11 configurações host e 9 modelos nomeados; bateria técnica B/M/D/K conhecida nos 9 nomes; Sirius sem SKU confirmado pode acrescentar um modelo; precisão formal continua pendente",
+      "acceptance": "11 configurações host e 9 modelos distintos; Etapa 1 e inventário identificam Lunaris e Sirius como RX 7900 XT; bateria técnica B/M/D/K conhecida nos 9 modelos; precisão formal continua pendente",
       "evidence": "docs/REVISAO-CIENTIFICA-2026-10-24.md"
     },
     {

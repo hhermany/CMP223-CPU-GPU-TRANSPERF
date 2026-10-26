@@ -53,7 +53,7 @@ TEXT = {
         "Nove das onze famílias têm piloto validado.":
             "Etapa 1: 11 configurações, 9 modelos; mesmo B/M/D/K em 1 host por modelo.",
         "CUDA e HIP; coleta nativa em x86_64 e ARM.":
-            "Calibração: 10 hosts, J=1/N=30; há modelos repetidos e Sirius sem SKU confirmado.",
+            "Calibração: 10 hosts, 8 modelos, J=1/N=30; Lunaris/Sirius repetem RX 7900 XT.",
         "CPU, GPU, Bus ID, link e software registrados por execução.":
             "Guix/R reexecutou uma campanha Tupi4; isso não repete a coleta física nem o estudo inteiro.",
     },
@@ -135,14 +135,15 @@ PROGRESS_NOTE = (
     "Síntese da entrega parcial da Etapa 2: base revisada de 20 jobs/89.600 medidas; Etapa 1 lista 11 configurações host e nove modelos nomeados. "
     "Nenhum nó J=3 alcança a meta individual de 5% em todas as 160 condições. A calibração de N=30 segue separada; "
     "N=30 significa 30 repetições por condição dentro de cada job (4.800 tempos/job); J conta jobs separados. "
-    "Os dez jobs da calibração têm J=1 por host, foram auditados tecnicamente e descritivamente, e incluem modelos repetidos; Sirius "
-    "não tem SKU reportado. O K20m/Draco3 não entrou nesse bloco N=30, mas existe bateria técnica N=10 em shared. "
+    "Os dez jobs da calibração têm J=1 por host, foram auditados tecnicamente e descritivamente, e cobrem oito modelos distintos. "
+    "A Etapa 1 e o inventário identificam Lunaris/Sirius como RX 7900 XT, embora o manifesto de Sirius use o nome genérico AMD Radeon Graphics. "
+    "O K20m/Draco3 não entrou nesse bloco N=30, mas existe bateria técnica N=10 em shared. "
     "O plano antigo de dez jobs em onze hosts (110 jobs) está supersedido; não é requisito da entrega parcial. "
     "A campanha formal e a suficiência de N/J seguem pendentes para o trabalho futuro; a revisão e os limites estão documentados."
 )
 
 CALIBRATION_NOTE = (
-    "Resultado exploratório da calibração v2, separado da base principal. N=30 significa 30 repetições por condição dentro de cada job; 160 condições geram 4.800 tempos/job. J=1 significa um job por host, portanto não são 30 jobs independentes nem prova de suficiência. Dez jobs em dez configurações host geraram 48.000 tempos; cinco aquecimentos por condição foram descartados. Há modelos repetidos; Sirius é reportado genericamente e o K20m não está nesse bloco. "
+    "Resultado exploratório da calibração v2, separado da base principal. N=30 significa 30 repetições por condição dentro de cada job; 160 condições geram 4.800 tempos/job. J=1 significa um job por host, portanto não são 30 jobs independentes nem prova de suficiência. Dez jobs em dez configurações host geraram 48.000 tempos; cinco aquecimentos por condição foram descartados. Há modelos repetidos; Sirius é RX 7900 XT como Lunaris segundo a Etapa 1 e o inventário, embora a execução reporte AMD Radeon Graphics; o K20m não está nesse bloco. "
     "A figura resume a razão entre a banda ΣB/ΣT com memória pinned e pageable em cada volume e direção. Em H2D, a mediana é menor que 1 até 64 KiB e maior que 1 a partir de 256 KiB; em D2H, é maior que 1 em todas as faixas. Cada ponto resume 40 contrastes no nível de host (dez configurações × quatro valores de K), que compartilham jobs. "
     "J=1 não estima variabilidade entre jobs; a figura sugere que a associação depende de B e D, mas não confirma um efeito geral ou causal. Na condição B=256 MiB/K=1, pinned apresentou ΣB/ΣT maior nos dez nós em ambas as direções. Os dez pacotes passaram verificações "
     "técnicas de integridade/proveniência. A revisão científica descritiva por IA está feita; o grupo deve explicar e defender método e limites. Os dez comandos terminaram com código 0, "
@@ -158,7 +159,7 @@ CALIBRATION_NOTE = (
 
 SPEAKER_NOTES = {
     5: (
-        "A Etapa 1 lista 11 configurações host/GPU e nove modelos nomeados; a cobertura primária definida depois é um host por modelo. "
+        "A Etapa 1 lista 11 configurações host/GPU e nove modelos distintos; o PDF, o slide 4 do PPTX e o inventário identificam Lunaris e Sirius como RX 7900 XT. A cobertura primária usa um host por modelo. "
         "A base revisada tem 20 jobs em oito nós. Seis nós têm J=3/N=30; Beagle e Blaise têm J=1/N=10. "
         "A calibração separada chegou a dez configurações, com modelos repetidos, e J=1/N=30. "
         "Rastreabilidade preserva plano, fontes/diffs, dados, logs e hashes, inclusive quando uma árvore estava suja. "
@@ -277,8 +278,8 @@ def compact_to_nine_slides(parts: dict[str, bytes], data: dict) -> None:
         5: {
             "Ambientes observados no PCAD": "Ambiente, proveniência e reexecução",
             "Etapa 1: 11 configurações, 9 modelos; mesmo B/M/D/K em 1 host por modelo.":
-                "Etapa 1: 11 configurações, 9 modelos nomeados; um host por GPU distinta. Sirius sem SKU.",
-            "Calibração: 10 hosts, J=1/N=30; há modelos repetidos e Sirius sem SKU confirmado.":
+                "Etapa 1: 11 configurações, 9 modelos; um host por GPU distinta. Lunaris e Sirius: RX 7900 XT.",
+            "Calibração: 10 hosts, 8 modelos, J=1/N=30; Lunaris/Sirius repetem RX 7900 XT.":
                 "Base: 20 jobs/89.600 medidas; seis hosts J=3/N=30, Beagle e Blaise J=1/N=10.",
             "Guix/R reexecutou uma campanha Tupi4; isso não repete a coleta física nem o estudo inteiro.":
                 "Job Slurm 833139 reexecutou em Guix/R a análise de uma campanha Tupi4; não reexecuta a coleta física nem o estudo completo.",
@@ -655,7 +656,7 @@ def add_slide_14(parts: dict[str, bytes], calibration_data_path: Path) -> None:
                    760000, 4660000, 10640000, 330000, fill="F7F7F7", color="333333",
                    size=1250, bold=True, border="F7F7F7")
     add_text_shape(tree, 161, "Limites da calibração",
-                   "J=1 por host; 48.000 tempos. Modelos repetidos; Sirius sem SKU confirmado. Sem IC entre jobs; fora da base principal.",
+                   "J=1 por host; 48.000 tempos. Modelos repetidos, inclusive Lunaris/Sirius (RX 7900 XT). Sem IC entre jobs; fora da base principal.",
                    760000, 5090000, 10640000, 420000, fill="F7F7F7", color="7A0B0B",
                    size=1120, bold=True, border="F7F7F7")
     parts["ppt/slides/slide14.xml"] = xml_bytes(slide)

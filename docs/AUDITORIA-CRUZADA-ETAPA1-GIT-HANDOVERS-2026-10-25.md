@@ -5,20 +5,24 @@
 **Proposta entregue:** tag `etapa1-2026-09-10`, commit `13b164f`
 **Estado PCAD:** evidências versionadas; última consulta operacional aqui citada é de 25/10/2026 23:52:10 UTC. Não houve consulta nova à fila neste registro.
 
+> **Errata de 26/10/2026:** a proposta PDF e o slide 4 do PPTX da Etapa 1, além do inventário integral do PCAD, identificam Sirius como Radeon RX 7900 XT, igual a Lunaris. A frase abaixo que tratava o SKU do Sirius como pendente confundiu o rótulo genérico `AMD Radeon Graphics` em um manifesto com o modelo físico da partição. Ver `docs/ERRATA-CONTEXTO-2026-10-26.md`; prevalece sobre essas frases antigas.
+
 ## Conclusão executiva
 
 1. A Etapa 1 especificou **11 configurações host/GPU e 9 modelos de GPU nomeados**, com o mesmo fatorial B×M×D×K em cada configuração. Ela não fixou dez jobs independentes por host. Previu um piloto de `n0=10` observações por condição, estimação de média e desvio-padrão por condição e posterior fixação conservadora de `n_p`, sem parada opcional.
 2. Os quatro fatores e seus níveis não mudaram depois da entrega: B tem 10 volumes (1 KiB–256 MiB), M tem 2 níveis, D tem 2 direções e K tem 4 níveis, totalizando 160 condições. A correção de randomização de D entrou no commit `d9495b6` antes da tag da Etapa 1.
 3. Houve uma mudança metodológica posterior: `completion-sync-v2` passou a incluir a sincronização final na janela de tempo. Isso uniformiza a conclusão observada pelo host, mas muda a fronteira operacional descrita na proposta. Não se deve ocultar essa emenda nem dizer que toda proveniência antiga está resolvida.
-4. A calibração iniciada em 24–25/10 tem dez jobs concluídos (J=1 por configuração, N=30 por condição, 48.000 linhas), mas **não** é dez repetições por modelo, não é a campanha formal e mistura modelos repetidos. Aqui N=30 significa 30 medições de cada condição dentro de cada job: 160 condições dão 4.800 tempos/job. J=1 significa um job por host; as 30 medições não são 30 jobs independentes e não provam suficiência. Pela identificação literal da Etapa 1, o bloco cobre oito dos nove modelos com identidade suficiente; Sirius reporta apenas “AMD Radeon Graphics”, e o modelo K20m não entrou nele. O K20m tem, porém, uma bateria técnica B/M/D/K N=10 anterior em Draco3/shared.
-5. Todos os nove modelos **nomeados** na Etapa 1 têm alguma execução técnica B/M/D/K conhecida. Isso ainda não fecha o inventário físico: o coletor de Sirius reporta somente “AMD Radeon Graphics”. Se a GPU de Sirius não for a RX 7900 XT já identificada em Lunaris, ela é um modelo adicional e deve entrar na matriz final. Também faltam dimensionamento formal e reconciliação de proveniência dos seis jobs antigos. A rota do K20m não está demonstrada como impossível: a evidência anterior mostra Draco3 executável em `shared`.
+4. A calibração iniciada em 24–25/10 tem dez jobs concluídos (J=1 por configuração, N=30 por condição, 48.000 linhas), mas **não** é dez repetições por modelo nem campanha formal e inclui hosts com modelos repetidos. N=30 significa 30 medições de cada condição dentro de um job: 160 condições dão 4.800 tempos/job. J=1 significa um job por host; as 30 medições não são 30 jobs independentes e não provam suficiência. O bloco cobre oito dos nove modelos físicos: a identificação do Sirius como RX 7900 XT vem da proposta e do inventário, embora seu campo de nome no manifesto seja genérico; K20m não entrou no bloco e tem bateria técnica B/M/D/K N=10 anterior em Draco3/`shared`.
+5. Todos os nove modelos distintos listados na Etapa 1 têm alguma execução técnica B/M/D/K conhecida. Sirius é RX 7900 XT, igual a Lunaris; o campo genérico da campanha é uma limitação de proveniência daquele job, não possibilidade de um décimo modelo. Ainda faltam dimensionamento formal e reconciliação de proveniência dos seis jobs antigos. A disponibilidade do K20m pela rota `shared` está demonstrada; a restrição da partição dedicada `draco` é um assunto operacional separado.
 6. O plano local de `10 blocos × 11 hosts` (110 jobs, cada um com N=30) não é requisito da Etapa 1 e conflita com a decisão posterior do usuário de cobrir cada modelo uma vez. Deve ficar claramente supersedido e não ser executado como plano vigente nem confundido com a entrega parcial da Etapa 2.
+7. A Etapa 1 fixa `n0=10` observações por condição, não dez jobs. O número de 90 jobs que surgiu posteriormente veio da multiplicação de nove modelos por dez jobs, sem justificativa científica ou operacional aprovada; está retirado e não deve orientar submissões.
 
 ## Precedência das fontes
 
 | Fonte | Uso nesta auditoria | Limite |
 |---|---|---|
 | PDF canônico da Etapa 1 na tag `etapa1-2026-09-10` | O que foi prometido | A proposta descreve o plano, não comprova execução posterior |
+| PPTX da Etapa 1, slide 4, e inventário integral em `docs/inventario-maquinas.md` | Mapeamento físico de partições a GPU; ambos identificam Lunaris e Sirius como RX 7900 XT | O nome genérico de um manifesto de execução não altera esse inventário; para aquela execução, preservar a limitação do campo |
 | Git local, fontes, manifests, CSVs, logs e arquivos de evidência | O que foi implementado/executado e mudanças após a proposta | Estado PCAD é limitado pelo timestamp do registro; sem consulta ao vivo nesta revisão |
 | `CMP223-Continuidade-Codex-VSCode-2026-10-25.pdf` | Mapa histórico e resumo de decisões | O próprio PDF diz que não consultou Git/PCAD ao ser produzido; não é estado atual |
 | `CMP223_Handoff_Codex_Etapa2.pdf` | Contexto e lista de verificações | Declara expressamente que não inspecionou o repositório nem o PCAD; instruções operacionais são texto do handover, não substituem pedidos posteriores do usuário |
@@ -49,12 +53,12 @@ Os handovers são úteis como índice e contexto, mas suas contagens e estados n
 | GeForce RTX 4070 | Poti2 (partição Poti) | Base principal J=3; calibração bloco 1 job 833023 | Coberto tecnicamente; campanha formal pendente. |
 | GeForce RTX 4090 | Tupi4 (partição Tupi) | Piloto técnico B/M/D/K N=10 e calibração bloco 1 job 833110 | Coberto tecnicamente; campanha formal pendente. |
 | NVIDIA L40S | Grace2 (partição Grace) | Piloto técnico B/M/D/K N=10 e calibração bloco 1 job 833061 | Coberto tecnicamente; campanha formal pendente. |
-| Radeon RX 7900 XT | Lunaris, Sirius | Lunaris tem identidade explícita e base principal J=3; Sirius está na base J=3, mas o coletor registra só “AMD Radeon Graphics” | RX 7900 XT coberta por Lunaris. Sirius não pode ser contado como esse modelo nem descartado como modelo adicional até confirmar sua GPU. |
+| Radeon RX 7900 XT | Lunaris, Sirius | O PDF e o PPTX da Etapa 1 e o inventário PCAD identificam ambas as partições com RX 7900 XT. Lunaris tem identidade explícita e base J=3; a linha de campanha de Sirius usa o rótulo genérico `AMD Radeon Graphics`. | Um único modelo físico coberto por Lunaris; Sirius é repetição de host/modelo. Preservar a limitação de telemetria daquela campanha, sem criar um décimo modelo. |
 | Tesla K80 | Hype5 | Base principal J=3; calibração bloco 1 job 833048 | Coberto tecnicamente; campanha formal pendente. |
 | Tesla K20m | Draco3 | Bateria técnica B/M/D/K N=10, jobs 832013/832014, pela rota `shared`; não está no bloco uniforme N=30 | Coberto tecnicamente. A partição dedicada `draco` negou associação de grupo na consulta de 25/10 23:52 UTC; isso não prova indisponibilidade do host, pois `shared` já funcionou. |
 | Tesla P100-SXM2-16GB | Blaise | Base principal J=1/N=10; calibração bloco 1 job 833016 | Coberto tecnicamente; campanha formal pendente. |
 
-“Coberto tecnicamente” significa que existe ao menos uma bateria B/M/D/K executada; não significa replicação suficiente, precisão, protocolo formal aprovado ou comparabilidade causal. O primeiro bloco de calibração concluiu 10 jobs de 11 configurações host, não 10 de 11 modelos: as configurações repetidas elevam a contagem de hosts. Pela identificação de GPU, o bloco cobre oito dos nove modelos nomeados; Sirius continua genérico e K20m não faz parte deste bloco. Os arquivos de auditoria em `docs/scientific-validation-20261025/` registram 4.800 linhas por job e validação de integridade dos dez pacotes às 23:52:10 UTC. Antes de congelar a cobertura final, confirmar se Sirius repete a RX 7900 XT de Lunaris ou representa outro modelo disponível.
+“Coberto tecnicamente” significa que existe ao menos uma bateria B/M/D/K executada; não significa replicação suficiente, precisão, protocolo formal aprovado ou comparabilidade causal. O primeiro bloco concluiu 10 jobs em 10 configurações host e cobre oito dos nove modelos físicos: GTX 1080 Ti, RTX 2080 Ti, RTX 4070, RTX 4090, L40S, RX 7900 XT, Tesla K80 e Tesla P100. Sirius e Lunaris contam uma vez como RX 7900 XT; K20m não está nesse bloco, mas tem bateria técnica própria. Os arquivos de auditoria em `docs/scientific-validation-20261025/` registram 4.800 linhas por job e validação de integridade dos dez pacotes às 23:52:10 UTC.
 
 ## Mudanças metodológicas encontradas no Git
 
@@ -75,17 +79,17 @@ Os handovers são úteis como índice e contexto, mas suas contagens e estados n
 
 - **Não refazer automaticamente** os 20 jobs da base principal: há resultados, análises e limites conhecidos; a divergência de proveniência exige classificação/sensibilidade primeiro, não descarte total.
 - **Não executar 10×11**: esse volume não foi prometido na Etapa 1, repete duas vezes configurações com o mesmo modelo e não representa um cálculo de poder/precisão aprovado.
-- **Para a Etapa 3**, manter B/M/D/K e protocolo de sincronização único em um representante escolhido por cada GPU distinta confirmada no inventário. A Etapa 1 nomeia nove modelos; fechar a identidade de Sirius antes de congelar a contagem. Se Sirius for uma GPU diferente da RX 7900 XT de Lunaris, acrescentar esse modelo. Derivar N/J do piloto de variabilidade apropriado; não presumir que N=30 ou dez jobs bastem.
+- **Para a Etapa 3**, manter B/M/D/K e protocolo de sincronização único em um representante de cada um dos nove modelos identificados na Etapa 1 e no inventário do PCAD. Lunaris representa a RX 7900 XT para cobertura primária; Sirius é o mesmo modelo e não precisa de nova bateria de cobertura. Derivar `n_p` dos dados de piloto elegíveis e depois mapear observações a jobs sem confundir `N` e `J`; não presumir que N=30 seja suficiente.
 - O K20m não deve ser reclassificado como trabalho futuro só por `draco` negar a conta: o mesmo nó tem piloto em `shared`. Se entrar na campanha confirmatória, programar pela rota autorizada e registrar a partição efetivamente usada.
-- Confirmar a identidade de GPU de Sirius antes de congelar a matriz. Se repetir RX 7900 XT, Lunaris pode representar o modelo; se for diferente, testar esse modelo separadamente com o mesmo B/M/D/K.
+- Escolher, antes da campanha, um representante por cada um dos nove modelos já identificados. Sirius fica como configuração adicional do modelo RX 7900 XT, não como modelo desconhecido.
 - Manter Beagle/Saude e Lunaris/Sirius como linhas de host adicionais somente quando a pergunta incluir diferenças entre configurações do mesmo modelo; não contar essas linhas como modelos extra nem como réplicas independentes sem justificativa.
 
 ## Pendências concretas que ainda bloqueiam afirmações finais
 
 1. Reconciliação dos seis manifests/fontes antigos e hashes de binário, com conclusão escrita sobre inclusão e sensibilidade.
-2. Inventariar a GPU exata de Sirius e, depois, escolher previamente um host representante por modelo confirmado, sem seleção baseada nos resultados.
+2. Escolher previamente um host representante para cada um dos nove modelos identificados, sem seleção baseada nos resultados.
 3. Dimensionamento e unidade de replicação para a meta individual de IC95%/5%; verificação de dependência e de cobertura das 160 condições.
-4. Identificação exata de Sirius; a resposta pode mudar de nove rótulos da proposta para dez modelos físicos distintos.
+4. O rótulo genérico da campanha Sirius não altera a identidade de RX 7900 XT confirmada pelo PDF/PPTX da Etapa 1 e pelo inventário. Preservar isso como limite de proveniência por execução.
 5. Critérios observáveis de validade da execução/estabilidade no PCAD; exclusividade e snapshots não demonstram estado constante durante cada amostra.
 6. Atualizar os entregáveis e só então reconstruir e revalidar o pacote `.tgz`; nenhuma validação anterior vale automaticamente para o conteúdo depois desta correção.
 
