@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "authority": "Pedido direto de Henrique de 26/10: iniciar campanhas por host disponível e fechar dimensionamento cientificamente defensável",
+  "phase": "calibration",
+  "protocol": "completion-sync-v3-integrity",
+  "calibration_jobs_per_platform": 8,
+  "calibration_budget_reason": "Primeiro lote finito para estimar variância entre alocações do protocolo corrigido. J8 é escolha operacional explícita, não número suficiente de Jain/Kalibera nem amostra final. A aproximação normal dá erro relativo do desvio da ordem de 27%, versus 50% com J3; usar análise de sensibilidade, não tomar o CV como conhecido.",
+  "N": 30,
+  "warmup": 5,
+  "seed_base": 2610000,
+  "B_bytes": [1024,4096,16384,65536,262144,1048576,4194304,16777216,67108864,268435456],
+  "controls": {
+    "allocation": "exclusive node, one GPU, sequential job-array tasks per platform",
+    "cpu": "one allowed CPU recorded and bound; locality to GPU not asserted",
+    "clock_and_power": "observed before/after, no fixed clocks or power claim",
+    "trace": "off",
+    "population": "named physical configuration and native runtime under recorded exclusive allocations; time span reported",
+    "independence": "not established by array/job identifiers; inspect job order and drift; short-window pilot is not representative of all dates"
+  },
+  "platforms": {
+    "cidia": {"partition":"cidia","backend":"cuda","validation_node":"cidia","seed_group":1},
+    "sirius": {"partition":"sirius","backend":"hip","validation_node":"sirius","seed_group":2},
+    "saude": {"partition":"saude","backend":"cuda","validation_node":"cidia","seed_group":3},
+    "draco3": {"partition":"shared","backend":"cuda","validation_node":"cidia","seed_group":4}
+  },
+  "submission_policy": "Submit only after clean v3 backend validation passes. No controller that retries forever. Remaining seven required platforms stay in the authoritative scope, eligible for later same-protocol pilots as resources permit.",
+  "formal_decision_rule": {
+    "estimand":"equal-weight mean of job mean elapsed_ms per condition",
+    "confidence":0.95,
+    "individual_relative_halfwidth":0.05,
+    "N_fixed":30,
+    "pilot_excluded_from_final_estimation":true,
+    "fix_J_before_formal":true,
+    "historical_variance_factor_1_2_is_not_a_requirement":true,
+    "formal_jobs_not_authorized_by_this_plan":true,
+    "when_precision_missed":"Preserve and report shortfall; no continuing until significance/precision without a new preregistered design."
+  }
+}
