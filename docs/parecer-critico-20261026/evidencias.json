@@ -1,0 +1,18 @@
+{
+  "reviewed_utc": "2026-10-26T23:37:03.606623+00:00",
+  "reviewed_commit": "77d4908573f96bd46a01f77e62781d9bb7907163",
+  "project_pdf_sha256": "7eadfd50aeb0463d7820782a639a9c0298336939102fff9775a649085c52f0e9",
+  "reviewed_pptx": "presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pptx",
+  "reviewed_pdf_sha256": "73366674c838121dd8e23150d3ac91090552b5dbff54ccccfc3255a030da1a8b",
+  "github_default_branch": "main",
+  "github_default_head": "17fd634a6f2cecbebd4ca5cbf2bb28370c0d2345",
+  "github_review_branch": "codex/etapa2-auditoria-2026-10-26",
+  "github_review_head": "77d4908573f96bd46a01f77e62781d9bb7907163",
+  "default_branch_contains_review": false,
+  "planning_inputs": "reproducibility/evidence-archives/v3-presentation-20261026T2206Z.tar.gz",
+  "planning_inputs_sha256": "60643bf9558f33d69223cafea8a8b1acb163002a1fbaf1038cf56fe11a94dab4",
+  "new_physical_collection": false,
+  "formal_approved": false,
+  "scientific_readiness": "REVISION_REQUIRED",
+  "artifact_checks_do_not_certify_academic_quality": true
+}

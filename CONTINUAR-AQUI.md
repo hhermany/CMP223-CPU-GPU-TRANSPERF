@@ -1,5 +1,9 @@
 # Continuar o CMP223 sem reiniciar o trabalho
 
+## Parecer vigente: candidata em revisão
+
+Ler primeiro `docs/PARECER-CRITICO-ETAPA2-20261026.md`. A validação técnica anterior não certifica a qualidade acadêmica. A seleção de resultados, demonstração dos métodos e direção N/J da Etapa 3 precisam de revisão. A branch padrão GitHub `main` não contém a revisão; não a considerar entregue apenas por existir no ramo Codex.
+
 ## Entrada atual
 
 Ler `PROJETO.json`, este arquivo, `workflow/entrega-etapa2.json`, `docs/COMPARATIVO-ETAPAS-1-2-3.md` e `docs/FUNDAMENTACAO-AMOSTRAGEM.md`. Conferir branch/HEAD/árvore e executar `python3 scripts/verificar_estado_projeto.py --require-clean`. A branch consolidada é `codex/etapa2-auditoria-2026-10-26`. Não sobrescrever checkouts antigos do VSCode/PCAD. Edições, commits/publicação e campanhas estão autorizados; Moodle exige pedido específico.
@@ -32,5 +36,5 @@ Fonte do lote já submetido:commit `3266ab97b5900be84cadc951aaeb2c115c1e99b9`, d
 1. Consultar squeue/sacct e resultados do lote. Preservar completos e falhas com IDs/hash; não repetir índices automaticamente. Respeitar normal10 tarefas submetidas/5 executando e uma coleta por host.
 2. Implantar o plano J20/N30 revisto em novo snapshot de execução; revisar duração/controles próprios de cada host. Só então retirar a retenção. Não promover J15 pontual,20/48/etc histórico ou J20 piloto à amostra formal.
 3. No piloto fixado, revisar sequência/deriva/dependência e custos; documentar N/J/seed/população antes da campanha separada. Pilotos ficam fora da média final. Fechamento técnico, execução e precisão observada são estados diferentes.
-4. A parcial não exige nova coleta GPU: os resultados são preliminares e os limites estão declarados. Os 220 jobs são o piloto J20 das onze configurações, não a quantidade final suficiente. Recorte final da apresentação: 15 completos/72.000 observações, fila vazia em 26/10 às 19:05 BRT; 205 pilotos ainda por concluir, sujeitos à implantação do plano. Não aguardar a campanha inteira para entregar a parcial.
+4. O enunciado não estabelece mínimo numérico de jobs. Isso não certifica a prontidão da parcial: mostrar resultados das métricas principais, métodos aplicados e um caminho viável para a final continua necessário. Os 220 jobs são o orçamento proposto de piloto J20, não a quantidade final suficiente. Recorte final da apresentação: 15 completos/72.000 observações, fila vazia em 26/10 às 19:05 BRT; 205 pilotos ainda por concluir, sujeitos à implantação do plano. Não aguardar a campanha inteira para entregar a parcial.
 5. Pacote da parcial:usar recibo por hash/commit após extração e reexecução. Ensaio/revisão do autor e envio Moodle não foram realizados. A entrega parcial pode relatar honestamente que o dimensionamento final continua em andamento.

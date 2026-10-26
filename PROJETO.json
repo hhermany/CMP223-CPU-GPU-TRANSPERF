@@ -41,5 +41,7 @@
   "historical_records": "docs/HISTORICO-E-ESTADO-ATUAL.md",
   "moodle_submission": "NOT_EXECUTED",
   "scientific_sampling_plan": "workflow/plano-amostragem-v3-revisado-20261026.json",
-  "submission_hold": "workflow/revisao-metodo-v3.json"
+  "submission_hold": "workflow/revisao-metodo-v3.json",
+  "critical_review": "docs/PARECER-CRITICO-ETAPA2-20261026.md",
+  "scientific_delivery_status": "REVISION_REQUIRED"
 }

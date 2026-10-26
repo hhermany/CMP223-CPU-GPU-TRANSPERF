@@ -12,7 +12,11 @@ python3 scripts/verificar_estado_projeto.py --require-clean
 
 A configuração corrente deriva do escopo das onze plataformas. O Snakefile/config anteriores estão preservados em `workflow/historico/`. Documentos datados e handovers são evidência histórica, não decisões atuais. [Precedência e continuidade](docs/HISTORICO-E-ESTADO-ATUAL.md).
 
-## Etapa 2: evolução da proposta
+## Etapa 2: candidata em revisão
+
+[**Parecer crítico vigente**](docs/PARECER-CRITICO-ETAPA2-20261026.md): o pacote passou na conferência técnica, mas a apresentação e o relato precisam demonstrar melhor resultados de desempenho, ambiente/métodos e direção da campanha final. O rótulo anterior de prontidão foi retirado. A revisão está no ramo Codex; a branch padrão `main` ainda não a contém.
+
+### Evolução da proposta
 
 - [Comparativo completo Etapas 1, 2 e 3](docs/COMPARATIVO-ETAPAS-1-2-3.md).
 - [PowerPoint atual](presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pptx) e [PDF](presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pdf): **10 slides totais, sem apêndices**, para 10 minutos; modelo mais recente do VS Code, tabelas/gráficos editáveis e fontes nas notas.
@@ -26,7 +30,7 @@ A base histórica v2 tem 38 campanhas/153.600 observações: 20 principais/89.60
 
 `benchmark/v3/` contém **completion-sync-v3-integrity**, sem hooks de falha na produção. Mantém K cópias + sincronização final e cinco aquecimentos de B inteiro; modifica padrão/sentinela e escreve H2D PASS após conferir a cópia. A preparação mudou: não agrupar automaticamente v2/v3.
 
-Validação em CUDA/Cidia 833261 e HIP/Sirius 833262: 264 casos adversariais e 512 observações positivas por backend. Fontes, logs e as primeiras três coletas v3 completas/14.400 observações estão no arquivo versionado `reproducibility/evidence-archives/v3-start-20261026.tar.gz`, com hash e índice em `docs/evolucao-20261026/`. O lote continua no Slurm; o arquivo preserva somente o recorte fechado naquele instante.
+Validação em CUDA/Cidia 833261 e HIP/Sirius 833262: 264 casos adversariais e 512 observações positivas por backend. Fontes, logs e as primeiras três coletas v3 completas/14.400 observações estão no arquivo versionado `reproducibility/evidence-archives/v3-start-20261026.tar.gz`, com hash e índice em `docs/evolucao-20261026/`. Esse é um recorte histórico; a situação atual do Slurm exige nova consulta.
 
 O plano científico revisto está em `workflow/plano-amostragem-v3-revisado-20261026.json`: piloto J20/N30, com critério explícito para a incerteza do desvio e análise de custo N/J antes da campanha final. O J8 original fica imutável como proveniência dos jobs já submetidos. `workflow/revisao-metodo-v3.json` retém novas submissões até implantar a revisão; jobs já enviados continuam. O dispatcher respeita essa retenção e a QoS normal. [Fundamentação e exemplos](docs/FUNDAMENTACAO-AMOSTRAGEM.md).
 
@@ -46,4 +50,4 @@ Uso de IA em [docs/uso-de-ia.md](docs/uso-de-ia.md). Revisão e ensaio do autor 
 
 ## Jobs e duração da apresentação
 
-Nenhum novo job é pré-requisito da parcial da Etapa 2 (§3 do Projeto). O piloto prospectivo é J20/N30 por configuração:220 jobs nas onze. Recorte final:15 completos/72.000 observações, fila vazia;205 pilotos por concluir. O J da campanha final ainda depende de variância/custo. Não confundir projeções históricas v2 com orçamento v3. [Roteiro cronometrado e respostas](docs/GUIA-DEFESA-ETAPA2.md).
+O enunciado não estabelece mínimo numérico de jobs para a parcial. Isso não certifica que esta candidata já demonstre progresso e validação suficientes. O piloto prospectivo é J20/N30 por configuração:220 jobs nas onze. Recorte final:15 completos/72.000 observações, fila vazia;205 pilotos por concluir. O J da campanha final ainda depende de variância/custo. Não confundir projeções históricas v2 com orçamento v3. [Roteiro cronometrado e respostas](docs/GUIA-DEFESA-ETAPA2.md).

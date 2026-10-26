@@ -1,0 +1,57 @@
+{
+  "status": "PLANNING_NOT_FORMAL_APPROVAL",
+  "platforms": [
+    {
+      "node": "cidia",
+      "pilot_J": 8,
+      "conditions": 160,
+      "N": 30,
+      "conditions_halfwidth_le_5pct": 160,
+      "J_plugin_max": 8,
+      "J_sensitivity_max": 19,
+      "status": "AWAIT_FIXED_PILOT_20",
+      "formal_authorized": false
+    },
+    {
+      "node": "draco3",
+      "pilot_J": 2,
+      "conditions": 160,
+      "N": 30,
+      "conditions_halfwidth_le_5pct": 64,
+      "J_plugin_max": 71,
+      "J_sensitivity_max": null,
+      "status": "AWAIT_FIXED_PILOT_20",
+      "formal_authorized": false
+    },
+    {
+      "node": "saude",
+      "pilot_J": 2,
+      "conditions": 160,
+      "N": 30,
+      "conditions_halfwidth_le_5pct": 72,
+      "J_plugin_max": 11,
+      "J_sensitivity_max": 4125,
+      "status": "AWAIT_FIXED_PILOT_20",
+      "formal_authorized": false
+    },
+    {
+      "node": "sirius",
+      "pilot_J": 3,
+      "conditions": 160,
+      "N": 30,
+      "conditions_halfwidth_le_5pct": 136,
+      "J_plugin_max": 14,
+      "J_sensitivity_max": 310,
+      "status": "AWAIT_FIXED_PILOT_20",
+      "formal_authorized": false
+    }
+  ],
+  "formula": "t(.975,J-1)*sd(job means)/(sqrt(J)*mean(job means))",
+  "parameter_sensitivity": "normal-theory 95% upper sigma / 95% lower mean; joint per-condition parameter coverage at least 90% under assumptions, not future-width assurance or simultaneous160 coverage",
+  "limitations": [
+    "N30 fixed, not optimized",
+    "Job IDs do not establish independence",
+    "Short time window does not represent all dates",
+    "Final J fixed before a separate campaign; no optional stopping"
+  ]
+}

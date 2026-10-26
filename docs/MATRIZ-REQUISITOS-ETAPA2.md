@@ -1,3 +1,5 @@
+> Parecer vigente: `PARECER-CRITICO-ETAPA2-20261026.md`. Há lacunas na seleção dos resultados e demonstração dos critérios. As descrições de integração abaixo são inventário de evidências, não certificação de aderência suficiente.
+
 > Candidata atual: `PROJETO.json`, deck de 10 slides totais, sem apêndices, para 10min, comparação e fundamentação N/J, instrumento v3 validado e lote inicial por host. `docs/apresentacao-10min-20261026/` registra a revisão atual; recibos anteriores são históricos. As tabelas abaixo preservam o histórico de aderência, sem atribuir nota ou aprovação humana.
 
 # Critérios da entrega parcial e evidências

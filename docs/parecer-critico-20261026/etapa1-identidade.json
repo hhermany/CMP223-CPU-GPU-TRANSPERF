@@ -1,0 +1,14 @@
+[
+  {
+    "tar_member": "CMP223-CPU-GPU-TRANSPERF/presentation/etapa1/CMP223-Etapa1-PPT.pptx",
+    "sha256": "a06ea8312cec38f00db7328252598d6ba51774c910a6afe35786bd49932a6c11",
+    "canonical": "presentation/etapa1/CMP223-Etapa1-PPT.pptx",
+    "matches": true
+  },
+  {
+    "tar_member": "CMP223-CPU-GPU-TRANSPERF/proposal/etapa1/CMP223-Etapa1-Proposta-ACM2_14.pdf",
+    "sha256": "462cef6e877b976c36835c7ae508c0c907dfa31593502507481c1be2828e5e95",
+    "canonical": "proposal/etapa1/CMP223-Etapa1-Proposta-ACM2_14.pdf",
+    "matches": true
+  }
+]
