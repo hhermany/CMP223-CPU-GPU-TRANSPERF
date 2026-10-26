@@ -1,0 +1,9 @@
+test_build_preserves_ai_disclosure_and_explains_stage2_n_and_j (test_apresentacao_etapa2.PresentationTests) ... ok
+test_calibration_chart_shows_volume_direction_pattern_and_limits (test_apresentacao_etapa2.PresentationTests) ... ok
+test_combined_main_chart_is_linked_and_claim_is_qualified (test_apresentacao_etapa2.PresentationTests) ... ok
+test_final_deck_has_nine_slides_in_presentation_order (test_apresentacao_etapa2.PresentationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.377s
+
+OK

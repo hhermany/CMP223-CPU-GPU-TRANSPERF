@@ -1,0 +1,12 @@
+node,gpu_model,backend,required_by_stage1,primary_index_jobs,local_raw_campaigns,local_raw_rows,local_raw_jobs,calibration_campaigns,calibration_N,technical_errors,formal_sample_size_approved
+beagle,GTX 1080 Ti,CUDA,True,1,2,6400,"['832807', '833006']",1,[30],[],False
+saude,GTX 1080 Ti,CUDA,True,3,5,20800,"['831983', '832823', '832825', '832827', '833018']",1,[30],[],False
+cidia,RTX 2080 Ti,CUDA,True,3,5,20800,"['831980', '832813', '832817', '832821', '833002']",1,[30],[],False
+poti2,RTX 4070,CUDA,True,3,4,19200,"['830181', '830185', '830189', '833023']",1,[30],[],False
+tupi4,RTX 4090,CUDA,True,0,2,6400,"['832078', '833110']",1,[30],[],False
+grace2,L40S,CUDA,True,0,2,6400,"['832072', '833061']",1,[30],[],False
+lunaris,RX 7900 XT,HIP,True,3,4,19200,"['830183', '830187', '830191', '833013']",1,[30],[],False
+sirius,RX 7900 XT,HIP,True,3,5,20800,"['831990', '832829', '832831', '832833', '833004']",1,[30],[],False
+hype5,Tesla K80,CUDA,True,3,5,20800,"['831992', '832835', '832837', '832843', '833048']",1,[30],[],False
+draco3,Tesla K20m,CUDA,True,0,2,6400,"['832013', '833207']",1,[30],[],False
+blaise,Tesla P100-SXM2,CUDA,True,1,2,6400,"['832809', '833016']",1,[30],[],False

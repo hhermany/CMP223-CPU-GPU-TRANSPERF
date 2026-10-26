@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-10-26T13:02:02.809207+00:00",
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "-o",
+    "ServerAliveInterval=10",
+    "-o",
+    "ServerAliveCountMax=2",
+    "hhermany@gppd-hpc.inf.ufrgs.br",
+    "date -u +%FT%TZ; sacct -X -j 833207,833208 --format=JobIDRaw,Partition,NodeList,State,ExitCode,Elapsed -P; cd /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF; if test -f runs/20261026T124818Z-2abd08cf/status.json; then cat runs/20261026T124818Z-2abd08cf/status.json; fi; tail -4 runs/20261026T124818Z-2abd08cf/source/slurm-logs/*833207.err"
+  ],
+  "returncode": 0,
+  "stdout": "2026-10-26T13:02:02Z\nJobIDRaw|Partition|NodeList|State|ExitCode|Elapsed\n833207|shared|draco3|RUNNING|0:0|00:13:39\n833208|shared|None assigned|PENDING|0:0|00:00:00\n+ [2026-10-26T12:48:31Z] /var/spool/slurmd/job833207/slurm_script:156: nvidia-smi\n+ [2026-10-26T12:48:31Z] /var/spool/slurmd/job833207/slurm_script:170: echo '===== COLETA ====='\n+ [2026-10-26T12:48:31Z] /var/spool/slurmd/job833207/slurm_script:178: set +e\n+ [2026-10-26T12:48:31Z] /var/spool/slurmd/job833207/slurm_script:179: python3 coletar_campanha.py --project-root /scratch/hhermany//cmp223-transfer-833207/project --benchmark ./gpu_transfer_benchmark --benchmark-source ./gpu_transfer_benchmark.cu --label pcad-draco3-job833207 --repetitions 30 --warmup 5 --seed 242513 --source-git-commit 2f3ca52cb9484043fc06d0700a108fc8d759d3e4 --source-git-branch etapa2-metodologia-2026-10-11 --source-git-dirty true --memory-modes pageable pinned --k-levels 1 4 16 64 --sizes 1024 4096 16384 65536 262144 1048576 4194304 16777216 67108864 268435456\n",
+  "stderr": ""
+}

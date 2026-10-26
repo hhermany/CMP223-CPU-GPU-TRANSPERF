@@ -1,0 +1,19 @@
+test_balanced_totals_do_not_hide_missing_cell_in_one_replication (test_auditoria.ContractTests.test_balanced_totals_do_not_hide_missing_cell_in_one_replication) ... ok
+test_complete_factorial_is_accepted (test_auditoria.ContractTests.test_complete_factorial_is_accepted) ... ok
+test_duplicate_execution_order_is_rejected (test_auditoria.ContractTests.test_duplicate_execution_order_is_rejected) ... ok
+test_failed_integrity_or_nonpositive_time_is_rejected (test_auditoria.ContractTests.test_failed_integrity_or_nonpositive_time_is_rejected) ... ok
+test_h2d_rows_need_successful_completion_record (test_auditoria.ContractTests.test_h2d_rows_need_successful_completion_record) ... ok
+test_projection_uses_actual_degrees_of_freedom_and_latency (test_auditoria.ContractTests.test_projection_uses_actual_degrees_of_freedom_and_latency) ... ok
+test_source_hash_mismatch_is_rejected (test_auditoria.ContractTests.test_source_hash_mismatch_is_rejected) ... ok
+test_corrupted_csv_does_not_enter_projection (test_dimensionar_n.SizingTests.test_corrupted_csv_does_not_enter_projection) ... ok
+test_n30_changes_df_and_never_produces_job_approval (test_dimensionar_n.SizingTests.test_n30_changes_df_and_never_produces_job_approval) ... ok
+test_all_eleven_promised_platforms_pass (test_verificar_escopo_etapa2.ScopeTests.test_all_eleven_promised_platforms_pass) ... ok
+test_changed_stage1_artifact_fails (test_verificar_escopo_etapa2.ScopeTests.test_changed_stage1_artifact_fails) ... ok
+test_partial_global_plan_fails_but_individual_jobs_are_outside_guard_scope (test_verificar_escopo_etapa2.ScopeTests.test_partial_global_plan_fails_but_individual_jobs_are_outside_guard_scope) ... ok
+test_removing_draco_fails (test_verificar_escopo_etapa2.ScopeTests.test_removing_draco_fails) ... ok
+test_sirius_cannot_be_marked_optional_due_to_same_model (test_verificar_escopo_etapa2.ScopeTests.test_sirius_cannot_be_marked_optional_due_to_same_model) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.426s
+
+OK

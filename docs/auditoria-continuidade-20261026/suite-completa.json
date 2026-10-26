@@ -1,0 +1,9 @@
+{
+  "command": "python3 -m unittest discover -s scripts -p 'test_*.py' -v",
+  "cwd": "/Users/hhermany/Documents/ChatGPT/CMP223/etapa2-revisada",
+  "tests": 43,
+  "returncode": 0,
+  "result": "OK",
+  "new_tests": 16,
+  "scope": "Unit tests with fixtures; not physical GPU runs or scientific approval"
+}

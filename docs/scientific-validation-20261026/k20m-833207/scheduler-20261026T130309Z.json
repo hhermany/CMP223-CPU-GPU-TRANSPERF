@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-10-26T13:03:09.486377+00:00",
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "-o",
+    "ServerAliveInterval=10",
+    "-o",
+    "ServerAliveCountMax=2",
+    "hhermany@gppd-hpc.inf.ufrgs.br",
+    "date -u +%FT%TZ; sacct -X -j 833207,833208 --format=JobIDRaw,Partition,NodeList,State,ExitCode,Elapsed -P; cd /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF; if test -f runs/20261026T124818Z-2abd08cf/status.json; then cat runs/20261026T124818Z-2abd08cf/status.json; fi; if test -f runs/20261026T124818Z-2abd08cf.tar.gz.sha256; then cat runs/20261026T124818Z-2abd08cf.tar.gz.sha256; fi"
+  ],
+  "returncode": 0,
+  "stdout": "2026-10-26T13:03:09Z\nJobIDRaw|Partition|NodeList|State|ExitCode|Elapsed\n833207|shared|draco3|COMPLETED|0:0|00:14:36\n833208|shared|draco2|RUNNING|0:0|00:00:09\n{\n  \"status\": \"RUNNING\",\n  \"analysis_job\": \"833208\",\n  \"collection_job\": \"833207\"\n}\n",
+  "stderr": ""
+}

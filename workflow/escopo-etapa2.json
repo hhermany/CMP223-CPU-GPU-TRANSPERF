@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-10-26",
+  "authority": "Pedido direto de Henrique nesta conversa: cruzar Etapa 1, Git e testes; preservar Draco e Sirius; justificar amostragem pela análise e literatura.",
+  "canonical_tag": "etapa1-2026-09-10",
+  "canonical_sources": [
+    {
+      "path": "proposal/etapa1/CMP223-Etapa1-Proposta-ACM2_14.pdf",
+      "sha256": "462cef6e877b976c36835c7ae508c0c907dfa31593502507481c1be2828e5e95"
+    },
+    {
+      "path": "presentation/etapa1/CMP223-Etapa1-PPT.pptx",
+      "sha256": "a06ea8312cec38f00db7328252598d6ba51774c910a6afe35786bd49932a6c11"
+    }
+  ],
+  "platforms": [
+    {
+      "stage1_name": "beagle",
+      "target_node": "beagle",
+      "gpu_model": "GTX 1080 Ti",
+      "backend": "CUDA",
+      "required": true,
+      "formal_N": null,
+      "formal_J": null
+    },
+    {
+      "stage1_name": "saude",
+      "target_node": "saude",
+      "gpu_model": "GTX 1080 Ti",
+      "backend": "CUDA",
+      "required": true,
+      "formal_N": null,
+      "formal_J": null
+    },
+    {
+      "stage1_name": "cidia",
+      "target_node": "cidia",
+      "gpu_model": "RTX 2080 Ti",
+      "backend": "CUDA",
+      "required": true,
+      "formal_N": null,
+      "formal_J": null
+    },
+    {
+      "stage1_name": "poti",
+      "target_node": "poti2",
+      "gpu_model": "RTX 4070",
+      "backend": "CUDA",
+      "required": true,
+      "formal_N": null,
+      "formal_J": null
+    },
+    {
+      "stage1_name": "tupi",
+      "target_node": "tupi4",
+      "gpu_model": "RTX 4090",
+      "backend": "CUDA",
+      "required": true,
+      "formal_N": null,
+      "formal_J": null
+    },
+    {
+      "stage1_name": "grace",
+      "target_node": "grace2",
+      "gpu_model": "L40S",
+      "backend": "CUDA",
+      "required": true,
+      "formal_N": null,
+      "formal_J": null
+    },
+    {
+      "stage1_name": "lunaris",
+      "target_node": "lunaris",
+      "gpu_model": "RX 7900 XT",
+      "backend": "HIP",
+      "required": true,
+      "formal_N": null,
+      "formal_J": null
+    },
+    {
+      "stage1_name": "sirius",
+      "target_node": "sirius",
+      "gpu_model": "RX 7900 XT",
+      "backend": "HIP",
+      "required": true,
+      "formal_N": null,
+      "formal_J": null
+    },
+    {
+      "stage1_name": "hype5",
+      "target_node": "hype5",
+      "gpu_model": "Tesla K80",
+      "backend": "CUDA",
+      "required": true,
+      "formal_N": null,
+      "formal_J": null
+    },
+    {
+      "stage1_name": "draco",
+      "target_node": "draco3",
+      "gpu_model": "Tesla K20m",
+      "backend": "CUDA",
+      "required": true,
+      "formal_N": null,
+      "formal_J": null
+    },
+    {
+      "stage1_name": "blaise",
+      "target_node": "blaise",
+      "gpu_model": "Tesla P100-SXM2",
+      "backend": "CUDA",
+      "required": true,
+      "formal_N": null,
+      "formal_J": null
+    }
+  ],
+  "distinct_gpu_models": 9,
+  "model_count_is_not_a_scope_reduction_rule": true,
+  "design": {
+    "B_bytes": [
+      1024,
+      4096,
+      16384,
+      65536,
+      262144,
+      1048576,
+      4194304,
+      16777216,
+      67108864,
+      268435456
+    ],
+    "M": [
+      "pageable",
+      "pinned"
+    ],
+    "D": [
+      "H2D",
+      "D2H"
+    ],
+    "K": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "conditions": 160
+  },
+  "sampling": {
+    "pilot_n0": 10,
+    "pilot_unit": "observations_per_condition_per_platform",
+    "formal_status": "NOT_APPROVED_AUDIT_EXISTING_DATA_FIRST",
+    "confidence_level": 0.95,
+    "individual_relative_halfwidth_target": 0.05,
+    "unit_of_replication_requires_explicit_justification": true,
+    "fixed_job_budget": null
+  },
+  "routing": {
+    "status": "HISTORICAL_VERIFY_BEFORE_SUBMISSION",
+    "draco3": "shared worked for GPU job 832013; draco4 CPU analysis is a different machine/service"
+  },
+  "audit": {
+    "path": "docs/auditoria-continuidade-20261026/audit.json",
+    "head_observed": "3b744cd14214c6b38b83bbe71c7472f2275e76cc",
+    "local_raw_campaigns": 38,
+    "local_raw_measurements": 153600,
+    "primary_jobs": 20,
+    "primary_raw_campaigns_missing_locally": 0,
+    "primary_means_reconstructed": 3200,
+    "companion_archive_sha256": "f9c3422b0e753ce69ead163bb3772b2ed32f3245405b4c80bb735e88d9ffbe8f"
+  }
+}

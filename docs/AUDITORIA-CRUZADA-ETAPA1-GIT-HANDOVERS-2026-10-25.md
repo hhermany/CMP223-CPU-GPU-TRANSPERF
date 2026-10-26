@@ -1,9 +1,11 @@
+> **Atualização de escopo de 26/10:** o pedido direto atual preserva as 11 plataformas prometidas, incluindo Draco e Sirius. A interpretação de escolher somente um host por modelo está superada. Ler `docs/RETOMADA-VERIFICADA-2026-10-26.md` e `workflow/escopo-etapa2.json`; esses arquivos registram a nova auditoria, seus limites e a próxima ação.
+
 # Auditoria cruzada: Etapa 1, Git, experimentos e handovers
 
 **Data:** 25/10/2026
 **Base local examinada:** branch `etapa2-metodologia-2026-10-11`, HEAD `57bff386`
 **Proposta entregue:** tag `etapa1-2026-09-10`, commit `13b164f`
-**Estado PCAD:** evidências versionadas; última consulta operacional aqui citada é de 25/10/2026 23:52:10 UTC. Não houve consulta nova à fila neste registro.
+**Estado PCAD:** a auditoria original usa o snapshot de 25/10/2026 23:52:10 UTC. A retomada específica da K20m em 26/10, com nova consulta e submissão autorizada, está em `docs/K20M-ETAPA2-2026-10-26.md`; os snapshots antigos permanecem datados e imutáveis.
 
 > **Errata de 26/10/2026:** a proposta PDF e o slide 4 do PPTX da Etapa 1, além do inventário integral do PCAD, identificam Sirius como Radeon RX 7900 XT, igual a Lunaris. A frase abaixo que tratava o SKU do Sirius como pendente confundiu o rótulo genérico `AMD Radeon Graphics` em um manifesto com o modelo físico da partição. Ver `docs/ERRATA-CONTEXTO-2026-10-26.md`; prevalece sobre essas frases antigas.
 
@@ -80,7 +82,7 @@ Os handovers são úteis como índice e contexto, mas suas contagens e estados n
 - **Não refazer automaticamente** os 20 jobs da base principal: há resultados, análises e limites conhecidos; a divergência de proveniência exige classificação/sensibilidade primeiro, não descarte total.
 - **Não executar 10×11**: esse volume não foi prometido na Etapa 1, repete duas vezes configurações com o mesmo modelo e não representa um cálculo de poder/precisão aprovado.
 - **Para a Etapa 3**, manter B/M/D/K e protocolo de sincronização único em um representante de cada um dos nove modelos identificados na Etapa 1 e no inventário do PCAD. Lunaris representa a RX 7900 XT para cobertura primária; Sirius é o mesmo modelo e não precisa de nova bateria de cobertura. Derivar `n_p` dos dados de piloto elegíveis e depois mapear observações a jobs sem confundir `N` e `J`; não presumir que N=30 seja suficiente.
-- O K20m não deve ser reclassificado como trabalho futuro só por `draco` negar a conta: o mesmo nó tem piloto em `shared`. Se entrar na campanha confirmatória, programar pela rota autorizada e registrar a partição efetivamente usada.
+- A Tesla K20m integra obrigatoriamente o escopo prometido. Seu piloto existente deve aparecer na Etapa 2; a coleta final deve usar a rota autorizada, registrando a partição efetiva e o dimensionamento. A consulta de 26/10 confirmou o piloto concluído, o job posterior 833051 cancelado sem executar e Draco3 livre em `shared`; ver `docs/K20M-ETAPA2-2026-10-26.md`.
 - Escolher, antes da campanha, um representante por cada um dos nove modelos já identificados. Sirius fica como configuração adicional do modelo RX 7900 XT, não como modelo desconhecido.
 - Manter Beagle/Saude e Lunaris/Sirius como linhas de host adicionais somente quando a pergunta incluir diferenças entre configurações do mesmo modelo; não contar essas linhas como modelos extra nem como réplicas independentes sem justificativa.
 

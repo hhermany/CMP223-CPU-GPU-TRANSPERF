@@ -1,3 +1,5 @@
+> **Atualização de escopo de 26/10:** o pedido direto atual preserva as 11 plataformas prometidas, incluindo Draco e Sirius. A interpretação de escolher somente um host por modelo está superada. Ler `docs/RETOMADA-VERIFICADA-2026-10-26.md` e `workflow/escopo-etapa2.json`; esses arquivos registram a nova auditoria, seus limites e a próxima ação.
+
 # Continuação da Etapa 2 sem depender deste chat
 
 ## Começar aqui
@@ -10,7 +12,7 @@ O usuário quer continuidade prática, com autonomia para ajustes e validações
 
 O job Slurm 833139 executou R/RMarkdown na partição `shared`, nó computacional `draco4`, CPU-only, para uma campanha Tupi4. O render passou e produziu HTML e figuras com hashes. Isto é reexecução computacional parcial; não reprodução física, independente ou de ponta a ponta. Recibo: `manuscript/evidence/rmarkdown-render-20261025-job833139/reproducibility-receipt.json`; leitura metodológica em `docs/REPRODUTIBILIDADE-ETAPA2.md`. **Atualização de 26/10:** o PPTX ativo foi reconstruído com a correção de cobertura e os nove slides foram inspecionados no Keynote. As 27 verificações e os dois pacotes `.tgz` citados nos registros abaixo pertencem a builds anteriores; não validam os arquivos após esta errata. O candidato anterior não deve ser entregue até ser reconstruído e validado. Não executar comandos de benchmark no login/frontend do PCAD; medições pertencem às partições Slurm autorizadas. Nenhum arquivo foi enviado ao Moodle; a Etapa 2 confirma Grupo H, prazo 08/11/2026 às 23h59 e status “Nada foi enviado”. O item `moodle-submit` permanece `NOT_EXECUTED`.
 
-**Correção registrada em 26/10/2026:** a Etapa 1 e o inventário completo do PCAD identificam 11 configurações host/GPU e 9 modelos físicos. Lunaris e Sirius têm Radeon RX 7900 XT; o nome genérico `AMD Radeon Graphics` em um manifesto não acrescenta um modelo. GTX 1080 Ti também se repete em Beagle/Saude. O bloco de 24–25/10 tem dez hosts, oito modelos distintos e não inclui K20m; há bateria técnica anterior do K20m em Draco3/`shared`. Draco e Sirius são assuntos diferentes: identidade de GPU e rota Slurm, respectivamente. A proposta define `n0=10` observações por condição, não 10 jobs nem 90 jobs. O plano de 10×11 e o número 90 sem justificativa estão retirados. Para decisões atuais, prevalecem `docs/ERRATA-CONTEXTO-2026-10-26.md`, a Etapa 1 e `docs/inventario-maquinas.md`; os registros de 25/10 são fotografias históricas.
+**Correção registrada em 26/10/2026:** a Etapa 1 e o inventário completo do PCAD identificam 11 configurações host/GPU e 9 modelos físicos. Lunaris e Sirius têm Radeon RX 7900 XT; o nome genérico `AMD Radeon Graphics` em um manifesto não acrescenta um modelo. GTX 1080 Ti também se repete em Beagle/Saude. O bloco de 24–25/10 tem dez hosts, oito modelos distintos e não inclui K20m; há bateria técnica anterior da K20m em Draco3/`shared`. Sirius refere-se à identificação RX 7900 XT; Draco3 é o nó da K20m com rota Slurm `shared`. A K20m é obrigatória no escopo; sua retomada está em `docs/K20M-ETAPA2-2026-10-26.md`. A proposta define `n0=10` observações por condição, não 10 jobs nem 90 jobs. O plano de 10×11 e o número 90 sem justificativa estão retirados. Para decisões atuais, prevalecem `docs/ERRATA-CONTEXTO-2026-10-26.md`, a Etapa 1 e `docs/inventario-maquinas.md`; os registros de 25/10 são fotografias históricas.
 
 ## Objetivo e prazo
 
@@ -62,7 +64,7 @@ Uso de IA deve declarar agente, autonomia, dados fornecidos, método, critérios
 
 ## Revisão científica histórica de 24/10/2026
 
-`REVISAO-CIENTIFICA-2026-10-24.md` documenta a revisão da base de 20 jobs e é útil para resultados, mas suas contagens/planos operacionais precedem a decisão do usuário de cobrir cada modelo uma vez. O plano antigo de dez jobs por host/11 hosts não deriva da Etapa 1 e não é a campanha vigente. O protocolo formal segue sem amostra aprovada.
+`REVISAO-CIENTIFICA-2026-10-24.md` documenta a revisão da base de 20 jobs e é útil para resultados, mas suas contagens/planos operacionais precedem o pedido atual de preservar as onze configurações da proposta. O plano antigo de dez jobs por host/11 hosts não deriva da Etapa 1 e não é a campanha vigente. O protocolo formal segue sem amostra aprovada.
 
 Emenda: usar `workflow/calibracao-prospectiva-2026-10-24-v2.json`. A primeira tentativa832990falhou por fonte de relógio ausente no scratch antes da medição; logs preservados. Não retomar automaticamente seu índice antigo. Revisão Guix832988 validou17tabelas e1.656hashes. Confirmar IDs/estado da v2 no registro operacional, sem presumir sucesso.
 

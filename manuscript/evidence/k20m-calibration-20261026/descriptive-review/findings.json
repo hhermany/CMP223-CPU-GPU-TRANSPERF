@@ -1,0 +1,22 @@
+{
+  "validation": {
+    "result": "PASS",
+    "campaign": "/private/tmp/cmp223-k20m-833207-fym0wbd2/20261026T124818Z-2abd08cf/source/campaigns/pcad-draco3-job833207_20261026T124832Z",
+    "rows": 4800,
+    "conditions": 160,
+    "repetitions": 30
+  },
+  "run": "20261026T124818Z-2abd08cf",
+  "node": "draco3",
+  "gpu": "Tesla K20m",
+  "J": 1,
+  "N": 30,
+  "source_csv_sha256": "5b8f452d2e366b5207dd5e9518cf1ca5b04aeac35b2385264496aa0a4b15ada7",
+  "analysis_script_sha256": "993e25012476ebcd0ccb3d52bf8d50ea542c56559656771c28141871ba7cf72a",
+  "mean_latency_pinned_lower_pairs": 62,
+  "memory_pairs": 80,
+  "cv_over_10_percent": 14,
+  "absolute_lag1_over_half": 10,
+  "early_late_over_10_percent": 0,
+  "scope": "single-job exploratory; finite-sample serial diagnostics; thresholds are descriptive flags, not statistical tests or exclusion rules"
+}
