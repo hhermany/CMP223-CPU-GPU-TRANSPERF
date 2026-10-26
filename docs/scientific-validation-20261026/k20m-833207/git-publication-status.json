@@ -1,6 +1,6 @@
 {
   "recorded_utc": "2026-10-26T13:36:57.999624+00:00",
-  "status": "PUSH_FAILED_LOCAL_COMMIT_PRESERVED",
+  "status": "PUSH_BLOCKED_SSH_RECEIVE_PACK_PROCESS_KILLED",
   "branch": "etapa2-metodologia-2026-10-11",
   "experiment_commit": "fbe59108ef6d6baacaf6325d2c49503c8f010838",
   "last_github_head_observed": "48d71f6d79f294aafb8d10052db579da63806182",
@@ -12,5 +12,15 @@
   "pcad_push_dry_run_returncode": 128,
   "pcad_push_dry_run_error": "git@github.com: Permission denied (publickey).",
   "credential_or_permission_changes": "NONE",
-  "next_action": "Restore working Git repository write authentication and fast-forward push the existing local branch. No need to repeat the completed K20m experiment."
+  "next_action": "Complete publication through an authorized interactive Git connection, or resolve the process termination. Local commits are complete; do not repeat the K20m experiment or create duplicate result commits.",
+  "last_diagnostic_utc": "2026-10-26T13:49:56.149521+00:00",
+  "write_transport_diagnostic": {
+    "command_service": "git-receive-pack hhermany/CMP223-CPU-GPU-TRANSPERF.git",
+    "input": "empty; no ref update requested",
+    "ssh_returncode": -9,
+    "signal": "SIGKILL",
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "interpretation": "The write-service SSH process was killed before protocol output. The origin of the kill was not established; do not attribute it to an invalid password or missing repo without evidence."
+  }
 }

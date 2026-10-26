@@ -117,8 +117,8 @@
     {
       "id": "git-publication",
       "category": "continuity",
-      "status": "PUSH_FAILED_LOCAL_COMMITS_PRESERVED",
-      "acceptance": "Commit experimental fbe5910 preserva coleta, análise, dados, auditoria e entregáveis editados. Fetch GitHub funcionou; push local falhou com exit128 apesar de handshake SSH autenticado como hhermany. Git no PCAD recusou a chave pública. Restabelecer autenticação de escrita e publicar o branch sem refazer experimentos.",
+      "status": "PUSH_BLOCKED_SSH_PROCESS_SIGKILL_LOCAL_COMMITS_PRESERVED",
+      "acceptance": "Commits locais concluídos e árvore limpa. O processo SSH que abre git-receive-pack termina com SIGKILL (-9), sem saída do protocolo; a origem do encerramento não foi estabelecida. Restaurar um canal de escrita autorizado e enviar o branch existente, sem refazer coletas ou criar commits duplicados de resultados.",
       "evidence": "docs/scientific-validation-20261026/k20m-833207/git-publication-status.json"
     }
   ],
