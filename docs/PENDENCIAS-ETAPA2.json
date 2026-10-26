@@ -19,8 +19,8 @@
     {
       "id": "precision",
       "category": "scientific",
-      "status": "PROSPECTIVE_CALIBRATION_REQUIRED",
-      "acceptance": "Nenhum nó J=3 atende à meta de 5% nas 160 condições; dimensionamento formal por GPU distinta segue pendente; nove modelos identificados; plano 10×11 supersedido; 90 jobs retirado sem justificativa",
+      "status": "PILOT_ELIGIBILITY_AND_SAMPLE_SIZING_PENDING",
+      "acceptance": "Cobertura técnica N=30 disponível para os nove modelos após K20m 833207; dimensionamento formal e revisão de dependência seguem pendentes. A base histórica J=3 não cumpre 5% nas 160 condições. N=30 não fixa quantidade final de jobs; planos 10×11 e 90 jobs continuam retirados.",
       "evidence": "docs/REVISAO-CIENTIFICA-2026-10-24.md"
     },
     {
@@ -33,9 +33,9 @@
     {
       "id": "platform-coverage",
       "category": "scientific",
-      "status": "TECHNICAL_COVERAGE_REVIEW_COMPLETE",
-      "acceptance": "11 configurações host e 9 modelos distintos; Etapa 1 e inventário identificam Lunaris e Sirius como RX 7900 XT; bateria técnica B/M/D/K conhecida nos 9 modelos; precisão formal continua pendente",
-      "evidence": "docs/REVISAO-CIENTIFICA-2026-10-24.md"
+      "status": "PARAMETER_MATCHED_TECHNICAL_COVERAGE_COMPLETE_9_MODELS",
+      "acceptance": "Onze configurações/nove modelos têm bateria técnica B/M/D/K de 160 condições e N=30 no conjunto 24–26/10; datas e coortes preservadas. K20m 833207 e análise 833208 concluídas e auditadas. Todos os modelos prometidos permanecem no escopo; cobertura técnica não aprova precisão formal.",
+      "evidence": "docs/K20M-ETAPA2-2026-10-26.md; manuscript/evidence/k20m-calibration-20261026/analysis/audit.json; docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md"
     },
     {
       "id": "models",
@@ -54,9 +54,9 @@
     {
       "id": "calibration-current-state",
       "category": "operational",
-      "status": "READ_ONLY_EVIDENCE_CONSOLIDATED_2026-10-25T235210Z",
-      "acceptance": "10 das 11 configurações do primeiro bloco estavam completas às 23:52:10 UTC; Draco3 seguia pendente na partição dedicada por associação de grupo, mas GPU K20m existe em shared e piloto técnico anterior completou lá. Sem consulta posterior ao snapshot; fila é estado histórico.",
-      "evidence": "docs/scientific-validation-20261025/uniform-coverage-live-audit-20261025T235210Z.json"
+      "status": "K20M_COMPLETE_LOCALLY_AUDITED_2026-10-26T131546Z",
+      "acceptance": "Coleta K20m 833207/Draco3/shared e análise 833208/Draco2/shared COMPLETED/0:0. 4.800 tempos/160 condições/N=30; hashes, clock e resumos R conferidos localmente. Piloto anterior 832013/832014 também concluído; tentativa 833051 cancelada sem iniciar. Nenhum job K20m desta retomada permanece pendente.",
+      "evidence": "docs/scientific-validation-20261026/k20m-833207/scheduler-final-20261026T131546Z.json; manuscript/evidence/k20m-calibration-20261026/analysis/audit.json"
     },
     {
       "id": "calibration-block1-scientific-review",
@@ -75,15 +75,15 @@
     {
       "id": "report-slides",
       "category": "delivery",
-      "status": "DECK_9_SLIDES_REBUILT_TESTED_VISUALLY_REVIEWED_GROUP_ORAL_RESPONSIBILITY_PENDING",
-      "acceptance": "Deck de 9 slides para 12 minutos reconstruído e todos os slides ativos inspecionados no Keynote; suíte de 27 testes passou. RMarkdown teve reexecução analítica parcial no Slurm 833139 para uma campanha Tupi4. O grupo ainda precisa revisar notas e defender método, resultados e limites.",
-      "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
+      "status": "DECK_K20M_COVERAGE_UPDATED_4_TESTS_PASSED_SLIDE8_VISUALLY_REVIEWED",
+      "acceptance": "Nove slides mantidos; slide 8 e notas incluem K20m 833207 e cobertura técnica N=30 em nove modelos/11 configurações, com datas 24–26/10. Slide 8 inspecionado no Keynote, quatro testes específicos passaram. Os outros oito slides conservam a revisão visual anterior. Manuscrito inclui as duas baterias K20m. O PDF e o pacote atualizado ainda precisam ser reconstruídos e revisados.",
+      "evidence": "docs/scientific-validation-20261026/k20m-833207/presentation-validation.json; manuscript/etapa2-parcial.md"
     },
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "STAGE2_CANDIDATE_VALIDATED_GROUP_REVIEW_PENDING",
-      "acceptance": "CMP223-Etapa2-candidata-20261026T043350Z.tar.gz deriva do commit 8666513824685aa61daf32bab8ff86ea49f022f1; extração limpa e 2.204 hashes conferidos, SHA-256 externo validado e suíte de 27 testes passou. Candidato da Etapa 2 ainda não submetido; revisão oral do grupo pendente.",
+      "status": "STALE_AFTER_CONTEXT_ERRATA_REBUILD_REQUIRED",
+      "acceptance": "O pacote de 04:33:50 UTC deriva de 8666513 e foi validado antes das correções de contexto em 3b744cd e da inclusão dos resultados K20m. Seus 2.204 hashes e 27 testes são históricos. Reconstruir e validar o conteúdo atualizado antes de tratá-lo como candidato à entrega.",
       "evidence": "../entregas/CMP223-Etapa2-candidata-20261026T043350Z.tar.gz; ../entregas/CMP223-Etapa2-candidata-20261026T043350Z.tar.gz.sha256; docs/scientific-validation-20261026/stage2-candidate-validation-20261026T043350Z.json"
     },
     {
@@ -106,6 +106,13 @@
       "status": "COMPLETED_SINGLE_CAMPAIGN_SCOPE_LIMITED",
       "acceptance": "Slurm 833139 em shared/draco4, CPU-only, reexecutou analysis/etapa2.R e renderizou analysis/etapa2.Rmd para uma campanha Tupi4; retorno zero, HTML e duas figuras hashados. Não repetiu coleta física nem executou o estudo integral.",
       "evidence": "manuscript/evidence/rmarkdown-render-20261025-job833139/reproducibility-receipt.json"
+    },
+    {
+      "id": "k20m-required-coverage",
+      "category": "scientific",
+      "status": "CALIBRATION_AUDITED_PRELIMINARY_RESULTS_INCLUDED_REQUIRED_FINAL_MODEL",
+      "acceptance": "K20m obrigatória: piloto 832013/N=10 e nova coleta 833207/N=30, duas alocações separadas. 525 hashes do pacote, 326 do snapshot e 480 valores dos resumos R conferidos. Manuscrito e slide 8 atualizados; diagnóstico conserva variabilidade e extremos. Dimensionamento e coleta final ainda pendentes.",
+      "evidence": "docs/K20M-ETAPA2-2026-10-26.md; manuscript/evidence/k20m-calibration-20261026/analysis/audit.json; manuscript/evidence/k20m-calibration-20261026/descriptive-review/findings.json"
     }
   ],
   "evidence_observed_utc": "2026-10-25T17:19:00Z",
@@ -118,10 +125,19 @@
   "calibration_index": "runs/calibration-calibracao-20261024-v2.json",
   "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json",
   "calibration_observed_utc": "2026-10-25T23:52:10Z",
-  "calibration_current_evidence": "docs/scientific-validation-20261025/uniform-coverage-live-audit-20261025T235210Z.json",
+  "calibration_current_evidence": "docs/scientific-validation-20261026/k20m-833207/scheduler-final-20261026T131546Z.json",
   "final_bundle_path": "../entregas/CMP223-Etapa2-candidata-20261026T043350Z.tar.gz",
   "final_bundle_sha256": "8c1d5755de770e7d6c1ac683a9045a1b45f363ee26767fd93e810ed3ca90e96c",
   "final_bundle_source_commit": "8666513824685aa61daf32bab8ff86ea49f022f1",
-  "final_bundle_status": "STAGE2_CANDIDATE_VALIDATED_NOT_SUBMITTED",
-  "rmarkdown_scope": "single_campaign_analysis_render"
+  "final_bundle_status": "STALE_AFTER_CONTEXT_ERRATA_AND_K20M_UPDATE_REBUILD_REQUIRED",
+  "rmarkdown_scope": "single_campaign_analysis_render",
+  "latest_operational_observed_utc": "2026-10-26T13:15:46Z",
+  "calibration_controller_status": "HISTORICAL_TIMEOUT_DO_NOT_RESTART_SUPERSEDED_CONTROLLER",
+  "k20m_collection_job": 833207,
+  "k20m_analysis_job": 833208,
+  "k20m_run": "runs/20261026T124818Z-2abd08cf",
+  "k20m_plan": "workflow/k20m-bloco1-shared-2026-10-26.json",
+  "historical_calibration_evidence": "docs/scientific-validation-20261025/uniform-coverage-live-audit-20261025T235210Z.json",
+  "calibration_protocol_scope": "Historical multi-host controller is superseded; K20m used the single authorized plan in k20m_plan.",
+  "k20m_status": "COLLECTION_AND_ANALYSIS_COMPLETE_LOCALLY_AUDITED"
 }

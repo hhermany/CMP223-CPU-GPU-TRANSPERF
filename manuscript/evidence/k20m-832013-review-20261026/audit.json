@@ -1,0 +1,77 @@
+{
+  "analysis_script": "scripts/auditar_piloto_k20m_832013.py",
+  "campaign": "manuscript/evidence/inputs/pcad-draco3-job832013_20261017T212230Z",
+  "campaign_timestamp_utc": "2026-10-17T21:22:30.870102+00:00",
+  "collection_job": 832013,
+  "analysis_job": 832014,
+  "host": "draco3",
+  "partition": "shared",
+  "gpu": "Tesla K20m",
+  "rows": 1600,
+  "conditions": 160,
+  "N": 10,
+  "J": 1,
+  "warmup": 5,
+  "seed": 22501,
+  "timing_window": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+  "hashes_verified_against_manifest": {
+    "transfer.csv": "a27bc0a39ca241cf0edc4a96a42ff895799437346c4010ea961cccfd374831d5",
+    "benchmark_source.cu": "c5ec95cdaf0a7c00237f10a72be68c669043ca7b64a1399cc6787923029d7cc3",
+    "benchmark.stderr": "557b95cde7b35536475947c53423317e268d0356085ff27e3db15b1797263f28"
+  },
+  "same_cuda_source_as_24_25_oct_block": true,
+  "per_row_integrity_status": {
+    "NOT_DIRECTLY_CHECKED": 800,
+    "PASS": 800
+  },
+  "technical_audit": "PASS",
+  "decision": "Include the existing K20m pilot in Stage 2 as descriptive preliminary evidence; K20m remains a required model in the final scope.",
+  "limits": [
+    "One allocation: between-job variation and final sample size are not estimable from this pilot alone.",
+    "This pilot has N=10 and does not complete the later N=30 block.",
+    "Condition-order coverage checks do not establish statistical independence.",
+    "This audit verifies archived data and source hashes; it does not repeat the physical experiment or approve the formal campaign."
+  ],
+  "selected_descriptive_results": [
+    {
+      "direction": "H2D",
+      "host_memory": "pageable",
+      "bytes": 268435456,
+      "k": 1,
+      "N": 10,
+      "J": 1,
+      "mean_elapsed_ms": 91.1724955,
+      "aggregate_GBps": 2.944259170793455
+    },
+    {
+      "direction": "H2D",
+      "host_memory": "pinned",
+      "bytes": 268435456,
+      "k": 1,
+      "N": 10,
+      "J": 1,
+      "mean_elapsed_ms": 43.1254987,
+      "aggregate_GBps": 6.22451830336747
+    },
+    {
+      "direction": "D2H",
+      "host_memory": "pageable",
+      "bytes": 268435456,
+      "k": 1,
+      "N": 10,
+      "J": 1,
+      "mean_elapsed_ms": 97.40020999999999,
+      "aggregate_GBps": 2.7560048997840974
+    },
+    {
+      "direction": "D2H",
+      "host_memory": "pinned",
+      "bytes": 268435456,
+      "k": 1,
+      "N": 10,
+      "J": 1,
+      "mean_elapsed_ms": 40.1193663,
+      "aggregate_GBps": 6.690919641968522
+    }
+  ]
+}

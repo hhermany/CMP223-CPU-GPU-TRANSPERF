@@ -465,5 +465,45 @@
     "observed_utc": "2026-10-25T16:28:00Z",
     "script": "scripts/auditar_calibracao_poti2_833023.py",
     "result": "9 nodes, 43,200 rows, 720 descriptive contrasts; exploratory only"
+  },
+  "supplemental_k20m_update": {
+    "observed_utc": "2026-10-26T13:15:46Z",
+    "required_in_stage1_scope": true,
+    "historical_pilot": {
+      "node": "draco3",
+      "partition": "shared",
+      "collection_job": 832013,
+      "analysis_job": 832014,
+      "campaign": "manuscript/evidence/inputs/pcad-draco3-job832013_20261017T212230Z",
+      "rows": 1600,
+      "conditions": 160,
+      "N": 10,
+      "J": 1,
+      "audit": "manuscript/evidence/k20m-832013-review-20261026/audit.json",
+      "technical_validation": "PASS",
+      "scientific_use": "descriptive Stage 2 supplement; not added to the historical primary 20-job cohort"
+    },
+    "replacement_calibration": {
+      "collection_job": 833207,
+      "analysis_job": 833208,
+      "run": "runs/20261026T124818Z-2abd08cf",
+      "plan": "workflow/k20m-bloco1-shared-2026-10-26.json",
+      "state": "COLLECTION_AND_ANALYSIS_COMPLETED_0_0",
+      "expected_rows": 4800,
+      "N": 30,
+      "J": 1,
+      "validation": "PASS_TECHNICAL_AND_ARITHMETIC",
+      "formal_approved": false,
+      "rows": 4800,
+      "conditions": 160,
+      "audit": "manuscript/evidence/k20m-calibration-20261026/analysis/audit.json",
+      "archive": "manuscript/evidence/k20m-calibration-20261026/remote-runs/20261026T124818Z-2abd08cf.tar.gz",
+      "archive_sha256": "177839a67194575be15617b151217a57f081dac389818974eee8eaa578be0149",
+      "campaign": "campaigns/pcad-draco3-job833207_20261026T124832Z",
+      "completed_utc": "2026-10-26T13:05:34.723710+00:00",
+      "scientific_review": "EXPLORATORY_DESCRIPTIVE_WITH_LIMITS",
+      "temporal_scope": "26 October supplement, separate from the 24-25 October cohort"
+    },
+    "scheduler_evidence": "docs/scientific-validation-20261026/k20m-833207/scheduler-final-20261026T131546Z.json"
   }
 }

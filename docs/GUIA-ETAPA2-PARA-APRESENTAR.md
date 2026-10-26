@@ -59,7 +59,7 @@ O estado atual é **rastreabilidade forte e reexecução analítica parcial**. A
 1. Confirmar a pergunta e o estimando principal: hoje, média de latência por condição dentro de cada job e peso igual entre jobs do mesmo nó. A banda `ΣB/ΣT` é complementar e deriva das mesmas observações.
 2. Decidir como a meta de 5% se aplica às 160 condições e calcular J por nó com os dados entre jobs. Não chamar os dez jobs de calibração de tamanho amostral final.
 3. Fixar protocolo, aquecimentos, critérios de validade e controles acessíveis. Hoje os cinco warm-ups transferem B inteiro em ambas as direções, mesmo quando a condição medida usa K chamadas. Não há evidência atual de que isso invalide as medições; se forem alterados para espelhar K, testar a mudança em piloto separado e versionar o protocolo.
-4. Escolher, antes da campanha, um representante para cada um dos nove modelos identificados. Lunaris representa RX 7900 XT; Sirius é o mesmo modelo. O K20m tem bateria técnica em Draco3/shared; confirmar a rota operacional se entrar na campanha formal.
+4. Escolher, antes da campanha, um representante para cada um dos nove modelos identificados. Lunaris representa RX 7900 XT; Sirius é o mesmo modelo. A K20m é obrigatória no escopo e já tem piloto em Draco3/shared; seus resultados preliminares e a retomada estão em `docs/K20M-ETAPA2-2026-10-26.md`.
 5. Rodar a campanha formal apenas depois de registrar o desenho, preservar cada execução e reconstruir a análise completa do conjunto final.
 6. Ler o roteiro, explicar os limites e ensaiar. A análise e a apresentação assistidas por IA não substituem a responsabilidade do grupo de interpretar e defender o trabalho.
 
