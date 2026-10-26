@@ -67,6 +67,12 @@ def require_file(path: Path, executable: bool = False) -> None:
 
 def submit(args: argparse.Namespace) -> int:
     root = Path(args.project_root).resolve()
+    if (root / "PROJETO.json").exists() and not getattr(args, "allow_historical_v2", False):
+        raise SystemExit(
+            "Entrada histórica v2. Consulte PROJETO.json e o plano versionado atual; "
+            "não iniciar campanha corrente por este gerador. "
+            "Reprodução histórica intencional exige --allow-historical-v2."
+        )
     source_cuda = root / args.benchmark_source
     source_rocm = root / args.benchmark_source_rocm
     collector = root / args.collector
@@ -378,6 +384,7 @@ def main() -> int:
     submit_parser.add_argument("--reservation")
     submit_parser.add_argument("--sbatch", action="append", default=[], help="diretiva extra sem #SBATCH")
     submit_parser.add_argument("--dry-run", action="store_true")
+    submit_parser.add_argument("--allow-historical-v2", action="store_true", help="uso intencional do gerador histórico; não aprova coleta formal")
     submit_parser.set_defaults(handler=submit)
 
     status_parser = subparsers.add_parser("status")

@@ -1,0 +1,29 @@
+{
+  "status": "PLANNING_NOT_FORMAL_APPROVAL",
+  "platforms": [
+    {
+      "node": "cidia",
+      "pilot_J": 1,
+      "status": "AWAIT_FIXED_PILOT_8"
+    },
+    {
+      "node": "sirius",
+      "pilot_J": 2,
+      "conditions": 160,
+      "N": 30,
+      "conditions_halfwidth_le_5pct": 70,
+      "J_plugin_max": 20,
+      "J_sensitivity_max": null,
+      "status": "AWAIT_FIXED_PILOT_8",
+      "formal_authorized": false
+    }
+  ],
+  "formula": "t(.975,J-1)*sd(job means)/(sqrt(J)*mean(job means))",
+  "parameter_sensitivity": "normal-theory 95% upper sigma / 95% lower mean; joint per-condition parameter coverage at least 90% under assumptions, not future-width assurance or simultaneous160 coverage",
+  "limitations": [
+    "N30 fixed, not optimized",
+    "Job IDs do not establish independence",
+    "Short time window does not represent all dates",
+    "Final J fixed before a separate campaign; no optional stopping"
+  ]
+}

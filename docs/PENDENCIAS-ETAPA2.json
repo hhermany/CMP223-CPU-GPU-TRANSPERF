@@ -19,9 +19,9 @@
     {
       "id": "precision",
       "category": "scientific",
-      "status": "CONDITIONAL_PROJECTIONS_REPORTED_FINAL_DESIGN_OPEN",
-      "acceptance": "Scenario J totals exist for six platforms using historical J3/N30; five lack defensible final projections. Independence, controls and final protocol/N/J remain Stage3 tasks.",
-      "evidence": "docs/COMPARATIVO-ETAPAS-1-2-3.md"
+      "status": "FIXED_P20_DESIGN_IMPLEMENTATION_PENDING",
+      "acceptance": "Piloto J20/N30 com fundamento explícito; escolha formal N/J pelo custo e dispersão permanece pendente. J8 antigo é proveniência, sem encerramento científico.",
+      "evidence": "docs/FUNDAMENTACAO-AMOSTRAGEM.md; workflow/plano-amostragem-v3-revisado-20261026.json"
     },
     {
       "id": "new-pilots-review",
@@ -75,16 +75,16 @@
     {
       "id": "report-slides",
       "category": "delivery",
-      "status": "REVISED_CONTENT_AND_13_RENDERED_SLIDES_CHECKED_AUTHOR_PENDING",
-      "acceptance": "Manuscript section9, complete comparison, defense guide and 13-slide deck integrated; human review/rehearsal pending.",
-      "evidence": "docs/entrega-revisada-20261026/apresentacao.json"
+      "status": "FUNDAMENTACAO_DECK_29SLIDES_CHECKED",
+      "acceptance": "17 principais+12 apêndices; dados/IC conferidos por reexecução, comparação, números de testes, exemplo J, plano do piloto e orçamento de tempo real por host.",
+      "evidence": "presentation/etapa2/CMP223-Etapa2-Entrega-final.pptx"
     },
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "VALIDATED_CANDIDATE_READY_FOR_AUTHOR_REVIEW",
+      "status": "SUPERSEDED_BY_REQUESTED_EVOLUTION_NEW_VALIDATION_PENDING",
       "acceptance": "2363 archived files; 2362 manifest entries checked after fresh extraction; 3200 means reconstructed; 33 figures, 11 numeric CSVs and 6 PPTX series verified. Does not imply human review or formal approval.",
-      "evidence": "docs/entrega-revisada-20261026/pacote.json"
+      "evidence": "scripts/preparar_candidata_revisada.py"
     },
     {
       "id": "scientific-validation-2026-10-25",
@@ -131,16 +131,16 @@
     {
       "id": "h2d-integrity-strength",
       "category": "instrument",
-      "status": "GPU_NEGATIVE_TESTS_AND_STRONG_PROTOTYPE_PASSED_PRODUCTION_INTEGRATION_STAGE3",
-      "acceptance": "CUDA/Cidia833252 and HIP/Sirius833253:60cases each; legacy accepted22faults/backend, strong prototype detected22; all positive controls passed. Does not establish historical physical copy failure.",
-      "evidence": "manuscript/evidence/h2d-adversarial-20261026/"
+      "status": "CLEAN_V3_VALIDATED_BOTH_BACKENDS",
+      "acceptance": "Jobs833261/CUDA and833262/HIP:264faultcases+512positiveobservations/backend. Production sources clean; new calibration separate fromv2.",
+      "evidence": "docs/evolucao-20261026/evidencia-v3.json"
     },
     {
       "id": "git-publication",
       "category": "continuity",
-      "status": "WRITE_ACCESS_VERIFIED_PUBLICATION_RECEIPT_EXTERNAL",
-      "acceptance": "Dedicated PCAD write key configured for this repository. Baseline 6a789c9 published; candidate commits use the same own branch. Latest immutable publication receipt is outside checkout; compare ls-remote with local HEAD.",
-      "evidence": "../auditoria-20261026/assuncao/publication-etapa2-revisada.json"
+      "status": "PCAD_WRITE_ROUTE_CONFIGURED_VERIFY_HEAD",
+      "acceptance": "Publication uses ownbranch through dedicatedPCADbare; verifylocalHEADagainstls-remote andimmutable externalreceipt.",
+      "evidence": "../auditoria-20261026/assuncao/publication-evolucao.json"
     },
     {
       "id": "takeover-2026-10-26",
@@ -171,7 +171,7 @@
   "final_bundle_path": "/Users/hhermany/Documents/ChatGPT/CMP223/entregas/CMP223-Etapa2-revisada-20261026T192553Z.tgz",
   "final_bundle_sha256": "a35d3b73871546851d3358c0901429e9f477e8bd5019cc32287c0182fc8dcdd4",
   "final_bundle_source_commit": "673dc80db2d4084ef5d5a7146917fa60db40c663",
-  "final_bundle_status": "VALIDATED_CANDIDATE_READY_FOR_AUTHOR_REVIEW",
+  "final_bundle_status": "SUPERSEDED_BY_REQUESTED_EVOLUTION_NEW_VALIDATION_PENDING",
   "rmarkdown_scope": "single_campaign_analysis_render",
   "latest_operational_observed_utc": "2026-10-26T19:24:34.742424+00:00",
   "calibration_controller_status": "HISTORICAL_TIMEOUT_DO_NOT_RESTART_SUPERSEDED_CONTROLLER",
@@ -185,12 +185,21 @@
   "delivery_state": "workflow/entrega-etapa2.json",
   "takeover_date": "2026-10-26",
   "partial_delivery_requires_formal_campaign_approval": false,
-  "updated_utc": "2026-10-26T19:28:04.581050+00:00",
+  "updated_utc": "2026-10-26T20:30:21.720141+00:00",
   "h2d_diagnostic_jobs": [
     833252,
     833253
   ],
   "h2d_diagnostic_status": "COMPLETED_0:0_BOTH_BACKENDS",
   "human_review": "PENDING",
-  "presentation_rehearsal": "PENDING"
+  "presentation_rehearsal": "PENDING",
+  "prospective_campaign": {
+    "protocol": "completion-sync-v3-integrity",
+    "status": "VALIDATED_INSTRUMENT_FINITE_CALIBRATION_RUNNING",
+    "plan": "workflow/calibracao-v3-por-host-20261026.json",
+    "snapshot": "workflow/estado-campanhas-v3.json",
+    "formal_authorized": false,
+    "pilot_J": 8,
+    "N": 30
+  }
 }

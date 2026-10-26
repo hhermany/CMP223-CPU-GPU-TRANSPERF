@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "branch": "codex/etapa2-auditoria-2026-10-26",
+  "read_first": "CONTINUAR-AQUI.md",
+  "scientific_scope": "workflow/escopo-etapa2.json",
+  "delivery_state": "workflow/entrega-etapa2.json",
+  "current_config": "workflow/config.yaml",
+  "active_protocol": "completion-sync-v3-integrity",
+  "protocol_sources": [
+    "benchmark/v3/gpu_transfer_benchmark.cu",
+    "benchmark/v3/gpu_transfer_benchmark_hip.cpp"
+  ],
+  "historical_protocol_sources": [
+    "benchmark/gpu_transfer_benchmark.cu",
+    "benchmark/gpu_transfer_benchmark_hip.cpp"
+  ],
+  "calibration_plan": "workflow/calibracao-v3-por-host-20261026.json",
+  "presentation": {
+    "path": "presentation/etapa2/CMP223-Etapa2-Entrega-final.pptx",
+    "slides": 29,
+    "main_slides": 17,
+    "native_chart_series": 9,
+    "builder": "scripts/editar_deck_evolucao.mjs",
+    "frozen_campaign_snapshot": "presentation/etapa2/estado-campanhas-v3-do-deck.json"
+  },
+  "comparison": "docs/COMPARATIVO-ETAPAS-1-2-3.md",
+  "sampling_basis": "docs/FUNDAMENTACAO-AMOSTRAGEM.md",
+  "replay": "scripts/reproduzir_candidata_etapa2.py",
+  "verification": "scripts/verificar_estado_projeto.py",
+  "package_builder": "scripts/preparar_candidata_revisada.py",
+  "historical_records": "docs/HISTORICO-E-ESTADO-ATUAL.md",
+  "moodle_submission": "NOT_EXECUTED",
+  "scientific_sampling_plan": "workflow/plano-amostragem-v3-revisado-20261026.json",
+  "submission_hold": "workflow/revisao-metodo-v3.json"
+}

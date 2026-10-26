@@ -1,0 +1,7 @@
+{
+  "hold_new_submissions": true,
+  "reason": "Revisão solicitada pelo autor: J8 não é encerramento científico. Plano P20/N30 fundamentado e duração por host documentados; implantar plano revisto e verificar controles antes de novas submissões.",
+  "revised_plan": "workflow/plano-amostragem-v3-revisado-20261026.json",
+  "already_submitted_jobs_continue": true,
+  "next_action": "Implementar plano revisado em novo snapshot de execução, com vínculo aos pilotos compatíveis e limites Slurm por host; não alterar fontes dos jobs ativos."
+}

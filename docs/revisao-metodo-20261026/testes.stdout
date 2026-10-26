@@ -1,0 +1,2 @@
+/Library/Developer/CommandLineTools/usr/bin/python3 -c 'import sys; print("input-result"); print("diagnostic",file=sys.stderr); sys.exit(3)'
+PACKAGE /var/folders/8t/g0v9qxls6vb44hnbqc49ryp00000gp/T/tmpjvsmj4ll/run.tar.gz

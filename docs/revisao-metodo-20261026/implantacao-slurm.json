@@ -1,0 +1,12 @@
+{
+  "remote_root": "/home/users/hhermany/cmp223-v3-campanhas-20261026T200145Z",
+  "dispatcher": "pcad/submeter_restante_v3.py",
+  "budget": "workflow/janelas-v3-20261026.json",
+  "hold": "workflow/revisao-metodo-v3.json",
+  "probe_result": {
+    "status": "HELD_FOR_METHOD_REVIEW",
+    "new_submissions": []
+  },
+  "active_snapshot_production_files_changed": false,
+  "new_plan_P20_installed": false
+}
