@@ -1,5 +1,15 @@
 # Uso de inteligência artificial
 
+## Estado vigente da candidata revisada — 26/10/2026
+
+O autor autorizou continuidade, edições, commits e uso do PCAD. O Codex desktop escreveu o comparativo integral da proposta/Git, `analysis/balanco_etapas.py`, o diagnóstico `scripts/validar_h2d_adversarial.py`, o gerador JavaScript do novo deck e o fluxo Python de pacote/reexecução. Também integrou texto, estado e guia de defesa. As entradas foram arquivos reais da Etapa 1, fontes/CSVs/manifests/logs preservados, aulas/enunciado e evidência dos jobs identificados; os handovers foram contexto histórico.
+
+Houve novas execuções funcionais em GPU: Cidia/CUDA 833252 e Sirius/HIP 833253. O agente inseriu falhas controladas em fontes diagnósticas e comparou o legado com um protótipo forte. Esses 120 casos e seus tempos permanecem separados dos dados de desempenho. Efeitos, modelos, histograma e gráficos do deck foram calculados dos CSVs por APIs; não foram criadas ou corrigidas medições para favorecer gráficos, ajuste ou precisão. O protótipo não foi promovido silenciosamente a benchmark de produção.
+
+Critérios: preservação/hash dos insumos, casos negativos/positivos, reexecução das transformações, comparação numérica, retenção de jobs para avaliação dos modelos e inspeção das treze renderizações. O deck atual é `CMP223-Etapa2-Parcial-revisada.pptx`; a declaração aparece no slide 10. Recibos em `docs/entrega-revisada-20261026/`. Conteúdo, código e redação têm auxílio de IA; revisão técnica automática não é validação humana. O autor ainda precisa revisar a interpretação e ensaiar. Nenhum envio ao Moodle foi realizado.
+
+As entradas abaixo preservam datas e estágios anteriores; referências a nove slides, ausência de nova medição ou materiais não reabertos descrevem aqueles momentos e não substituem esta atualização.
+
 Esta declaração consolida o histórico declarado na proposta da Etapa 1 e o auxílio usado nas etapas posteriores; as contribuições, datas e limites ficam separados abaixo.
 
 ## ChatGPT

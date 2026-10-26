@@ -4,6 +4,8 @@ Este repositório acompanha a proposta da Etapa 1 e os experimentos preliminares
 
 **Continuidade assumida em 26/10/2026:** começar por [CONTINUAR-AQUI.md](CONTINUAR-AQUI.md). A [matriz da rubrica](docs/MATRIZ-REQUISITOS-ETAPA2.md) e `workflow/entrega-etapa2.json` orientam o fechamento da parcial. A branch consolidada `codex/etapa2-auditoria-2026-10-26` incorpora o histórico atual do GitHub e o ramo divergente do PCAD.
 
+**Candidata revisada:** o [comparativo completo](docs/COMPARATIVO-ETAPAS-1-2-3.md) confronta tudo que foi prometido no PDF/PPTX/Git da Etapa 1, os resultados e o plano da final. Há um [deck revisado de 13 slides](presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx), dez para exposição e três apêndices, e um [guia de defesa](docs/GUIA-DEFESA-ETAPA2.md). Os slides antigos sem `revisada` são históricos.
+
 ## Pergunta do estudo
 
 Como o volume total transferido (B), o tipo de memória do host (M), a direção (D) e o número de chamadas (K) se associam ao tempo observado pelo host até a conclusão da cópia?
@@ -16,7 +18,9 @@ A base principal revisada tem 20 jobs e 89.600 medidas em oito nós físicos. Se
 
 Os dez jobs de calibração de 24–25/10 somam 48.000 tempos. A K20m em Draco3 completou uma campanha suplementar N=30 em 26/10 (833207; 4.800 tempos). São onze configurações/nove modelos com cobertura técnica N=30 em datas identificadas, preservadas fora da base principal. Cada uma dessas campanhas tem um job; elas não dimensionam a amostra formal. A auditoria congelada, incluindo sete pilotos técnicos adicionais, cobre 38 campanhas/153.600 linhas. Metadados e classificação: `docs/retomada-20261026/`.
 
-A campanha formal continua sem aprovação. O tamanho final da amostra e os controles precisam ser fechados antes da coleta da Etapa 3. Consulte [o guia para apresentar a Etapa 2](docs/GUIA-ETAPA2-PARA-APRESENTAR.md) para a distinção entre esses conjuntos e para uma explicação dos gráficos.
+A campanha formal continua sem aprovação. O tamanho final da amostra e os controles precisam ser fechados antes da coleta da Etapa 3. O comparativo explicita as projeções condicionais para seis plataformas e a insuficiência de dados para projetar as outras cinco. Não há orçamento fixo de 90/110 jobs.
+
+Dois diagnósticos funcionais novos em Cidia/CUDA e Sirius/HIP confirmaram que o verificador H2D legado aceita as falhas injetadas; o protótipo forte detectou os 22 casos adversariais por backend, com controles sem falha aprovados. Esses tempos não entram na base de desempenho. Isso não demonstra erro físico nas medições históricas. A análise quantitativa B/K também avaliou duas formas globais simples em jobs retidos; as falhas de predição são relatadas, sem ajustar os dados para produzir um modelo favorável.
 
 ## Protocolo atual
 
@@ -32,12 +36,20 @@ A coleta preserva plano, fonte efetivamente executada, diferenças do Git, ident
 
 Leia [o estado da reprodutibilidade](docs/REPRODUTIBILIDADE-ETAPA2.md) e [o cruzamento com as aulas de Lucas](docs/ADERENCIA-AULAS-LUCAS.md) antes de interpretar os resultados como finais.
 
+O novo fluxo reexecuta as 33 figuras suplementares e o balanço numérico a partir dos brutos congelados, reconstrói as 3.200 médias principais e confere onze CSVs e seis séries do PPTX:
+
+```sh
+python3 scripts/reproduzir_candidata_etapa2.py --out /tmp/cmp223-reexecucao-nova
+```
+
+Usar destino novo; dependências em `reproducibility/requirements-apresentacao-dados.txt`. O escopo não inclui todo script R histórico ou repetição física. Após commit/árvore limpa, `python3 scripts/preparar_candidata_revisada.py` gera `.tgz`, extrai e confere os bytes arquivados. O recibo `../entregas/ultima-candidata-revisada.json` identifica o pacote atual; a validação acompanha `docs/entrega-revisada-20261026/`. Revisão do autor, ensaio e submissão permanecem identificados separadamente.
+
 ## Arquivos principais
 
 - [Índice de continuidade da Etapa 2](docs/INDICE-ETAPA2.md): estado, evidências e arquivos de trabalho.
 - [Manuscrito parcial](manuscript/etapa2-parcial.md): promessas da Etapa 1, método, resultados e limites.
 - [Caderno computacional](analysis/etapa2.Rmd): transforma uma campanha identificada e registra parâmetros, saídas e proveniência.
-- [Apresentação](presentation/etapa2/CMP223-Etapa2-Parcial.pptx): nove slides ativos para cerca de 12 minutos.
+- [Apresentação revisada](presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx): dez slides principais e três apêndices, com objetos nativos e dados rastreáveis.
 - [Validação científica e plano da Etapa 3](docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md).
 - `manuscript/evidence/` e `docs/scientific-validation-20261025/`: recibos, auditorias e registros de execução.
 

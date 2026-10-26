@@ -1,0 +1,52 @@
+{
+  "updated_utc": "2026-10-26T19:24:34.742424+00:00",
+  "path": "presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx",
+  "sha256": "60fd7c90c0dd9fbf98a38fb850e9cee697767cb7d7ea32fcf39786dbcadf0bdd",
+  "slides": 13,
+  "main_slides": 10,
+  "appendix_slides": 3,
+  "native_charts": 3,
+  "native_tables": 6,
+  "native_chart_workbook_validation": true,
+  "first_party_reimport": true,
+  "individual_rendered_slides_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "inspection_result": "Legible; no content clipped in the inspected full-size renders.",
+  "font": "Arial",
+  "warnings": [
+    {
+      "available_bottom_in": 6.2917,
+      "columns": 4,
+      "declared_bottom_in": 5.8854,
+      "estimated_native_bottom_in": 6.3587,
+      "footer_object_ids": [
+        "6"
+      ],
+      "kind": "native_table_overflow",
+      "overflow_in": 0.0671,
+      "rows": 12,
+      "slide": 11,
+      "table_id": "5"
+    }
+  ],
+  "native_powerpoint_open_verified": false,
+  "human_review": "PENDING",
+  "presentation_rehearsal": "PENDING",
+  "builder": "scripts/construir_deck_etapa2.mjs",
+  "authoring_dependency": "@oai/artifact-tool 2.8.99 and private presentation finalization helpers; not vendored",
+  "raw_values_source": "manuscript/balanco-etapas-20261026/deck-data.json",
+  "histogram_probability_serialization": "15 significant digits for Excel workbook compatibility; raw timings and counts unchanged"
+}

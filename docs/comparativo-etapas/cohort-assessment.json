@@ -1,0 +1,14 @@
+{
+  "status": "REVIEW_COMPLETE_FOR_PARTIAL_DESCRIPTION",
+  "campaigns": 38,
+  "raw_measurements": 153600,
+  "trace_records": 0,
+  "formal_authorized": false,
+  "automatic_pooling": false,
+  "conclusion": "Keep historical primary cohorts for preliminary description/model diagnostics, retain source and provenance limitations. Supplementary N30 remains J1 per platform; no new final N/J decision.",
+  "evidence": [
+    "docs/AUDITORIA-JANELA-MEDIDA-BASE-ETAPA2-2026-10-25.md",
+    "docs/retomada-20261026/source-diffs-course-review/assessment.json",
+    "docs/comparativo-etapas/cohort-use-decisions.csv"
+  ]
+}

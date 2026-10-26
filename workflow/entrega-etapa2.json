@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-10-26T16:02:18.891230+00:00",
+  "updated_utc": "2026-10-26T19:24:34.742424+00:00",
   "authority": "Pedido direto de Henrique em 26/10/2026: assumir continuidade, analisar Git, registrar e fazer commits necessários",
   "normative_source": {
     "path": "manuscript/references/Projeto-requisitos.pdf",
@@ -14,8 +14,8 @@
     ]
   },
   "branch": "codex/etapa2-auditoria-2026-10-26",
-  "takeover_status": "GIT_RECONCILED_REQUIREMENTS_AND_TECHNICAL_BASE_RECORDED",
-  "delivery_status": "PREPARING_PARTIAL_NOT_READY_FOR_SUBMISSION",
+  "takeover_status": "CONSOLIDATED_AND_PARTIAL_CONTENT_INTEGRATED",
+  "delivery_status": "CONTENT_FROZEN_BUNDLE_EXTRACTION_VALIDATION_PENDING",
   "formal_campaign_status": "NOT_APPROVED",
   "formal_approval_is_a_prerequisite_for_partial_delivery": false,
   "human_final_review": "PENDING",
@@ -23,52 +23,52 @@
     {
       "id": "DESC",
       "weight": 1,
-      "status": "EVIDENCE_EXISTS_FINAL_INTEGRATION_PENDING"
+      "status": "INTEGRATED_IN_REVISED_CANDIDATE_AUTHOR_REVIEW_PENDING"
     },
     {
       "id": "RESULTS",
       "weight": 2,
-      "status": "EVIDENCE_EXISTS_FINAL_INTEGRATION_PENDING"
+      "status": "INTEGRATED_IN_REVISED_CANDIDATE_AUTHOR_REVIEW_PENDING"
     },
     {
       "id": "DIFF",
       "weight": 1,
-      "status": "EVIDENCE_EXISTS_FINAL_INTEGRATION_PENDING"
+      "status": "INTEGRATED_IN_REVISED_CANDIDATE_AUTHOR_REVIEW_PENDING"
     },
     {
       "id": "REPRO",
       "weight": 2,
-      "status": "EVIDENCE_EXISTS_FINAL_INTEGRATION_PENDING"
+      "status": "INTEGRATED_IN_REVISED_CANDIDATE_AUTHOR_REVIEW_PENDING"
     },
     {
       "id": "DOE",
       "weight": 2,
-      "status": "EVIDENCE_EXISTS_FINAL_INTEGRATION_PENDING"
+      "status": "INTEGRATED_IN_REVISED_CANDIDATE_AUTHOR_REVIEW_PENDING"
     },
     {
       "id": "LITERAL",
       "weight": 2,
-      "status": "EVIDENCE_EXISTS_FINAL_INTEGRATION_PENDING"
+      "status": "INTEGRATED_IN_REVISED_CANDIDATE_AUTHOR_REVIEW_PENDING"
     },
     {
       "id": "BOAS",
       "weight": 2,
-      "status": "EVIDENCE_EXISTS_FINAL_INTEGRATION_PENDING"
+      "status": "INTEGRATED_IN_REVISED_CANDIDATE_AUTHOR_REVIEW_PENDING"
     },
     {
       "id": "DSBOX",
       "weight": 2,
-      "status": "EVIDENCE_EXISTS_FINAL_INTEGRATION_PENDING"
+      "status": "INTEGRATED_IN_REVISED_CANDIDATE_AUTHOR_REVIEW_PENDING"
     },
     {
       "id": "PRES",
       "weight": 2,
-      "status": "EVIDENCE_EXISTS_FINAL_INTEGRATION_PENDING"
+      "status": "INTEGRATED_IN_REVISED_CANDIDATE_AUTHOR_REVIEW_PENDING"
     },
     {
       "id": "OPIN",
       "weight": 4,
-      "status": "EVIDENCE_EXISTS_FINAL_INTEGRATION_PENDING"
+      "status": "INTEGRATED_IN_REVISED_CANDIDATE_AUTHOR_REVIEW_PENDING"
     }
   ],
   "matrix": "docs/MATRIZ-REQUISITOS-ETAPA2.md",
@@ -79,35 +79,42 @@
     "local_git": "docs/retomada-20261026/local-git-check.json",
     "canonical": "docs/retomada-20261026/canonical-verification.json",
     "cohorts": "docs/retomada-20261026/cohort-summary.json",
-    "raw_archive": "docs/retomada-20261026/frozen-inputs-archive.json"
+    "raw_archive": "docs/retomada-20261026/frozen-inputs-archive.json",
+    "comparison": "docs/COMPARATIVO-ETAPAS-1-2-3.md",
+    "cohort_assessment": "docs/comparativo-etapas/cohort-assessment.json",
+    "h2d_fault_tests": "manuscript/evidence/h2d-adversarial-20261026",
+    "quantitative_analysis": "manuscript/balanco-etapas-20261026",
+    "presentation": "docs/entrega-revisada-20261026/apresentacao.json",
+    "source_replay": "docs/entrega-revisada-20261026/reexecucao-fontes.json"
   },
   "next_task": {
-    "id": "cohort-comparability",
+    "id": "reproducible-bundle",
     "status": "OPEN",
     "inputs": [
-      "docs/retomada-20261026/campaign-eligibility.csv",
-      "docs/retomada-20261026/platform-eligibility.csv",
-      "docs/auditoria-continuidade-20261026/condition-diagnostics.csv"
+      "scripts/preparar_candidata_revisada.py",
+      "scripts/reproduzir_candidata_etapa2.py"
     ],
-    "done_when": "Classificação por coorte/plataforma com comparação semântica das fontes, pressupostos de agregação/planejamento e lacunas específicas; não aprovar por contagem N/J",
-    "preliminary_source_review": "docs/retomada-20261026/source-diffs-course-review/assessment.json"
+    "done_when": "Snapshot committed tracked project files, create tgz, extract archived bytes, verify checksums and rerun the declared analytical subset; record immutable package hash."
   },
   "remaining_delivery_tasks": [
     {
-      "id": "method-validation",
-      "done_when": "Limites de dependência, janela, aquecimento e força do H2D avaliados e relatados; alteração do instrumento somente com validação própria"
-    },
-    {
-      "id": "integrated-partial",
-      "done_when": "Manuscrito/caderno/figuras coerentes, com recortes e onze plataformas identificados; resultados rastreáveis"
-    },
-    {
-      "id": "presentation",
-      "done_when": "Conteúdo congelado, deck reconstruído e inspecionado visualmente; revisão e ensaio do autor identificados"
-    },
-    {
       "id": "reproducible-bundle",
-      "done_when": "Empacotador atualizado, insumos necessários incluídos, extração nova e reexecução do escopo declarado registradas"
+      "status": "OPEN",
+      "inputs": [
+        "scripts/preparar_candidata_revisada.py",
+        "scripts/reproduzir_candidata_etapa2.py"
+      ],
+      "done_when": "Snapshot committed tracked project files, create tgz, extract archived bytes, verify checksums and rerun the declared analytical subset; record immutable package hash."
+    },
+    {
+      "id": "author-review-and-rehearsal",
+      "status": "PENDING",
+      "done_when": "Author reads and owns interpretation, reviews AI declaration and rehearses presentation."
+    },
+    {
+      "id": "moodle-submit",
+      "status": "NOT_EXECUTED",
+      "done_when": "User specifically authorizes submission of an identified package."
     }
   ],
   "deadline": {
@@ -120,11 +127,13 @@
   "verification": {
     "unit_tests": 43,
     "unit_test_returncode": 0,
-    "unit_test_evidence": "docs/retomada-20261026/unit-tests.json",
+    "unit_test_evidence": "docs/entrega-revisada-20261026/testes.json",
     "scope_guard": "PASS",
     "scope_guard_does_not_authorize_formal": true,
     "artifact_validation": "docs/retomada-20261026/takeover-validation.json",
-    "course_figures": "docs/aulas-20261026/validacao-figuras.json"
+    "course_figures": "docs/aulas-20261026/validacao-figuras.json",
+    "source_replay": "docs/entrega-revisada-20261026/reexecucao-fontes.json",
+    "presentation": "docs/entrega-revisada-20261026/apresentacao.json"
   },
   "course_alignment": {
     "status": "PROVIDED_PDFS_AND_AULA19_READ_TECHNIQUES_APPLIED",
@@ -146,5 +155,30 @@
     "new_figures": 33,
     "new_inference_approval": false,
     "external_videos_exercises_completed": false
-  }
+  },
+  "completed_tasks": [
+    {
+      "id": "cohort-comparability",
+      "status": "COMPLETE_FOR_PARTIAL_DESCRIPTION_NO_FORMAL_POOLING",
+      "evidence": "docs/comparativo-etapas/cohort-assessment.json"
+    },
+    {
+      "id": "method-validation",
+      "status": "DEFINED_GPU_FAULT_CASES_PASSED_WITH_LIMITS",
+      "evidence": "manuscript/evidence/h2d-adversarial-20261026",
+      "remaining_stage3": "Clean production integration, wider fault coverage and state/cache comparability."
+    },
+    {
+      "id": "integrated-partial",
+      "status": "COMPLETE_FOR_AUTHOR_REVIEW",
+      "evidence": "manuscript/etapa2-parcial.md"
+    },
+    {
+      "id": "presentation",
+      "status": "RENDERED_AND_CHECKED_AUTHOR_REVIEW_AND_REHEARSAL_PENDING",
+      "evidence": "docs/entrega-revisada-20261026/apresentacao.json"
+    }
+  ],
+  "formal_sample_size_approved": false,
+  "presentation_rehearsal": "PENDING"
 }

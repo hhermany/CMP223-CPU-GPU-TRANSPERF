@@ -1,0 +1,42 @@
+{
+  "script": "analysis/balanco_etapas.py",
+  "script_sha256": "e3ca10f2f058c02a7d89ceb766a23b92127504b423c9343db746e7d79469f317",
+  "numpy": "2.0.2",
+  "inputs": {
+    "manuscript/apresentacao-dados-20261026/condition-summary.csv": "aaf1a39d642413dc7962d6b70028f2b1910fb814f2e7d6d44e68ab828969a47a",
+    "manuscript/scientific-review-20261024/entre-jobs/job-condition-summary.csv": "4bce74e1174f9a5c80f4c106b22491a137d64c908ece168437d0491d27850f5e",
+    "manuscript/scientific-review-20261024/planejamento/planning-summary.csv": "6b5c768b096723ae260c8a40b29c8de76775c58ae4b4c173a125c04e6c1ad095",
+    "docs/retomada-20261026/campaign-eligibility.csv": "616e18964d7671405810db81852cdb5a72ee65075610b9e8ff0b48c1d7b4a316",
+    "manuscript/apresentacao-dados-20261026/selected-observations.csv": "de1cc6ec7b36bca8072987def9c378d1d8897e9d80ef20c0575a456622be0e80",
+    "manuscript/apresentacao-dados-20261026/histogram-bins.csv": "953718d750af94b8314c28636a796564f2b92b5c60f96d11257fc732093283ec",
+    "manuscript/scientific-review-20261024/diagnosticos-v2/precision-current.csv": "c0c59a81c977e261dae9c219e1edb6393cb685b467eed9f961f04bf09695d1de"
+  },
+  "raw_draco_sha256": "5b8f452d2e366b5207dd5e9518cf1ca5b04aeac35b2385264496aa0a4b15ada7",
+  "supplementary_manifest_hashes": {
+    "pcad-beagle-job833006_20261024T230911Z": "08d3bdd3bb9cee129e060286551ae707b11e8bf9a036f57bca8d39f788045838",
+    "pcad-blaise-job833016_20261024T193405Z": "420dcb0a5e571682deb477a4649fe12911149f3626b47602411742d788b079d7",
+    "pcad-cidia-job833002_20261024T162536Z": "7bd710bd515a8886460d9fddec38ab0bfeb043515b805856316c11e682110fa2",
+    "pcad-draco3-job833207_20261026T124832Z": "230e3bff283408c3ab83ed0599474cf46119a68112a0b6b45a915fc175ff7492",
+    "pcad-grace2-job833061_20261025T114148Z": "55ea97a3bb0247fc1143da5fc9528b3752a08cdc77b20659e8044df0fdeff449",
+    "pcad-hype5-job833048_20261024T203354Z": "86ccddb0b26920a07344aacabaf05b12596b52e7c02d5661123b091a46791f14",
+    "pcad-lunaris-job833013_20261024T163643Z": "db9aad3e45cc80e68ecdccff1ebcec6e70eeff9e088164a0f14e840b9265cb2b",
+    "pcad-poti2-job833023_20261025T155942Z": "084f6708130fe248e9d646a6cf74cb48a9cf72be82cec66e5479f597358b1230",
+    "pcad-saude-job833018_20261024T164310Z": "ddb7a95237ace210e2b43749e6988250d0fee515cf359a4b84932c06e5c30060",
+    "pcad-sirius-job833004_20261024T162537Z": "ca8adc884cc211e03a94d49e3f977ac4660f9d9ec0cfe2b4200bf5c20cc3aecd",
+    "pcad-tupi4-job833110_20261025T171018Z": "554a208c0ad92bd56bf66dc3411db257cb147af6e0d22527279fa8e18cebe167"
+  },
+  "outputs": {
+    "platform-findings.csv": "167377d4261dd9aee542466769228a19633e0879329091b610b8d0363866ce42",
+    "quantitative-predictions.csv": "3439632fdce6533bf699b7e87476b594b85d0055d7afe3feff11eb8be14c47c6",
+    "memory-contrasts.csv": "03d142baaac74e7c8918d53a18aca1211b910823d80388e5fb7550784693b262",
+    "deck-data.json": "6618df9c384b259e5db340d83d08ee676891ac7d03a7a95d92cdb71416104af8",
+    "pcie-context.csv": "66c0337c4af39972d30e2adab4396065573e04ad0c0055f17030bf92f9a2ca3d",
+    "quantitative-model-summary.csv": "bb6c3f2677c5dcb441c7ffdbf1d30aa2e64630374247040b9a23d26af575bf9f",
+    "conditional-planning.csv": "df9933c2de40b73980f7a77b43493ccb52220dde7a6b0bb3f48f7dbd065e6155",
+    "quantitative-coefficients.csv": "ff93c98a51a534d8f342443b8e0fd59ee74ab83933618b6b1f5c6be09303a4c2"
+  },
+  "formal_authorized": false,
+  "observations_removed": 0,
+  "physical_measurements_new": 0,
+  "note": "Source primary means were independently reconstructed in the continuity audit. This is new descriptive/model analysis, not new raw-data audit or physical collection."
+}

@@ -29,6 +29,20 @@ Total: 20. Os pesos e os critérios vêm do PDF; os critérios operacionais de t
 
 ## Fronteira entre Etapas 2 e 3
 
+### Evidência consolidada na candidata revisada
+
+| Critério | Integração atual |
+|---|---|
+| DESC / DIFF / OPIN | `COMPARATIVO-ETAPAS-1-2-3.md`, manuscrito §9 e slides 1–3/8–9/13 cruzam proposta, execução, dificuldades, correções e alcance. |
+| RESULTS | 33 figuras, 880 pares de memória, distribuição e extremos preservados; precisão em seis plataformas J3 e modelos quantitativos com avaliação por jobs. Slides 4–7 e apêndice 11. |
+| DOE | Onze configurações e fatorial 160 preservados; N/J e projeções condicionais explícitos. Código/planos e apêndice 12; amostra formal não aprovada. |
+| REPRO | Brutos das 38 campanhas versionados, 3.200 médias reconstruídas, reexecução Python de figuras/tabelas, comparação do deck e extração nova do pacote. Alcance R/físico declarado. |
+| LITERAL / DSBOX | RMarkdown histórico, caderno visual com código/interpretação, duas análises Python por API, CSVs/proveniência e balanço interpretado no manuscrito/comparativo. |
+| BOAS | Janela/warm-up reais; coortes avaliadas; controles PCAD documentados; casos negativos em CUDA/HIP confirmam o limite do H2D e testam um protótipo forte, sem misturar tempos diagnósticos. |
+| PRES | Deck revisado 13 slides, dez principais, nativos editáveis, notas e inspeção das treze renderizações. `GUIA-DEFESA-ETAPA2.md` apoia o ensaio ainda pendente. |
+
+Recibos atuais: `entrega-revisada-20261026/`. Essa integração é uma verificação técnica de aderência, não nota atribuída, revisão humana concluída ou conclusão da campanha formal.
+
 A Etapa 2 exige progresso real e validação dos métodos. A meta IC95%/5% e a amostra formal são compromissos metodológicos da proposta que precisam ser avaliados e relatados. A rubrica não exige completar a campanha formal inteira para apresentar a parcial. Insuficiência de precisão e dificuldades de validação entram como resultados metodológicos e próximos passos explícitos. As guardas `validate_formal_decision`/`n_decision` continuam aplicadas à coleta formal.
 
 Uma entrega parcial revisada pode ficar tecnicamente pronta enquanto a campanha formal permanece não aprovada. Isso exige que resultados, slides e caderno se identifiquem como preliminares e descrevam suas limitações. Cumprimento da meta futura, independência e validação humana não serão simulados por estados JSON.

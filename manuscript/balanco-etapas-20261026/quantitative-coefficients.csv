@@ -1,0 +1,145 @@
+node,model,heldout_job,host_memory,direction,coefficients,fit_target,byte_scale,validation
+cidia,linear_B_K,runs/20261023T041430Z-c0b97bf2,pageable,H2D,"[-0.30790814031461605, 0.23636553433402452, 0.033777164532728735]",mean_ms,MiB,whole job held out; exploratory
+cidia,linear_B_K,runs/20261023T041430Z-c0b97bf2,pageable,D2H,"[-0.31569566938388405, 0.24250756602178367, 0.03365971815530208]",mean_ms,MiB,whole job held out; exploratory
+cidia,linear_B_K,runs/20261023T041430Z-c0b97bf2,pinned,H2D,"[-0.005806594612313133, 0.13763534503617214, 0.006352925028777706]",mean_ms,MiB,whole job held out; exploratory
+cidia,linear_B_K,runs/20261023T041430Z-c0b97bf2,pinned,D2H,"[-0.007228757168102259, 0.12757468175838743, 0.005779107928007017]",mean_ms,MiB,whole job held out; exploratory
+cidia,linear_B_K,runs/20261023T042728Z-dccba608,pageable,H2D,"[-0.30977662162091085, 0.2374646568424427, 0.03378859065261935]",mean_ms,MiB,whole job held out; exploratory
+cidia,linear_B_K,runs/20261023T042728Z-dccba608,pageable,D2H,"[-0.3271936226040217, 0.24267471194099768, 0.033468575764803596]",mean_ms,MiB,whole job held out; exploratory
+cidia,linear_B_K,runs/20261023T042728Z-dccba608,pinned,H2D,"[-0.007077998638524273, 0.13843076711819713, 0.006294227888498756]",mean_ms,MiB,whole job held out; exploratory
+cidia,linear_B_K,runs/20261023T042728Z-dccba608,pinned,D2H,"[-0.007432617955872054, 0.12765832210119457, 0.005673517762169569]",mean_ms,MiB,whole job held out; exploratory
+cidia,linear_B_K,runs/20261023T043957Z-847c5a72,pageable,H2D,"[-0.2977295349108714, 0.23577635376866632, 0.03277952035459971]",mean_ms,MiB,whole job held out; exploratory
+cidia,linear_B_K,runs/20261023T043957Z-847c5a72,pageable,D2H,"[-0.3017162998336452, 0.23817203474430712, 0.031800347990927846]",mean_ms,MiB,whole job held out; exploratory
+cidia,linear_B_K,runs/20261023T043957Z-847c5a72,pinned,H2D,"[-0.007478501122945275, 0.1325195564963798, 0.0061984698941566895]",mean_ms,MiB,whole job held out; exploratory
+cidia,linear_B_K,runs/20261023T043957Z-847c5a72,pinned,D2H,"[-0.010220678786036486, 0.12286930270051125, 0.005491844412252536]",mean_ms,MiB,whole job held out; exploratory
+cidia,logB_logK_interaction,runs/20261023T041430Z-c0b97bf2,pageable,H2D,"[-0.91596910097325, 0.7898320804427342, 0.3440848460493902, -0.07862098494430286]",log(mean_ms),MiB,whole job held out; exploratory
+cidia,logB_logK_interaction,runs/20261023T041430Z-c0b97bf2,pageable,D2H,"[-0.8604364312815517, 0.7685294853703029, 0.36624177347917725, -0.08369125719494963]",log(mean_ms),MiB,whole job held out; exploratory
+cidia,logB_logK_interaction,runs/20261023T041430Z-c0b97bf2,pinned,H2D,"[-1.3909393323092298, 0.7347003771383617, 0.4008248101820697, -0.09123755611723852]",log(mean_ms),MiB,whole job held out; exploratory
+cidia,logB_logK_interaction,runs/20261023T041430Z-c0b97bf2,pinned,D2H,"[-1.4856484245872739, 0.7389199682068286, 0.40204174467953424, -0.0947312158419797]",log(mean_ms),MiB,whole job held out; exploratory
+cidia,logB_logK_interaction,runs/20261023T042728Z-dccba608,pageable,H2D,"[-0.9192349235942592, 0.7916111905118872, 0.3442027857876333, -0.07856256469872315]",log(mean_ms),MiB,whole job held out; exploratory
+cidia,logB_logK_interaction,runs/20261023T042728Z-dccba608,pageable,D2H,"[-0.8842976586533122, 0.7723867081569064, 0.36879479822286204, -0.08456801531455466]",log(mean_ms),MiB,whole job held out; exploratory
+cidia,logB_logK_interaction,runs/20261023T042728Z-dccba608,pinned,H2D,"[-1.3948865224505294, 0.7370199900231486, 0.4004642135406306, -0.09132778834036685]",log(mean_ms),MiB,whole job held out; exploratory
+cidia,logB_logK_interaction,runs/20261023T042728Z-dccba608,pinned,D2H,"[-1.494811689303128, 0.7424591234684985, 0.4012744019203687, -0.09516202587275267]",log(mean_ms),MiB,whole job held out; exploratory
+cidia,logB_logK_interaction,runs/20261023T043957Z-847c5a72,pageable,H2D,"[-0.9236533002126208, 0.7920060757734434, 0.33917426610332413, -0.07782154244942614]",log(mean_ms),MiB,whole job held out; exploratory
+cidia,logB_logK_interaction,runs/20261023T043957Z-847c5a72,pageable,D2H,"[-0.8928223679000759, 0.7714463821095082, 0.36374682842565575, -0.08433741819702154]",log(mean_ms),MiB,whole job held out; exploratory
+cidia,logB_logK_interaction,runs/20261023T043957Z-847c5a72,pinned,H2D,"[-1.434311280412139, 0.7343475423883268, 0.4035224750800174, -0.09130260236823662]",log(mean_ms),MiB,whole job held out; exploratory
+cidia,logB_logK_interaction,runs/20261023T043957Z-847c5a72,pinned,D2H,"[-1.5335312528863414, 0.739225051163326, 0.402227424849556, -0.09503206258115894]",log(mean_ms),MiB,whole job held out; exploratory
+hype5,linear_B_K,runs/20261023T053943Z-bb5140b5,pageable,H2D,"[-0.30072806488909737, 0.141923037615736, 0.03144200513705988]",mean_ms,MiB,whole job held out; exploratory
+hype5,linear_B_K,runs/20261023T053943Z-bb5140b5,pageable,D2H,"[-0.0588434723918478, 0.1257130975439157, 0.03013170420154126]",mean_ms,MiB,whole job held out; exploratory
+hype5,linear_B_K,runs/20261023T053943Z-bb5140b5,pinned,H2D,"[-0.013190602362158202, 0.11333307091780381, 0.009805224298604996]",mean_ms,MiB,whole job held out; exploratory
+hype5,linear_B_K,runs/20261023T053943Z-bb5140b5,pinned,D2H,"[-0.003240191597542788, 0.10067702799227798, 0.009044407354892182]",mean_ms,MiB,whole job held out; exploratory
+hype5,linear_B_K,runs/20261023T055136Z-57fcaa13,pageable,H2D,"[-0.3033116694776076, 0.14533238472242074, 0.03111839351721788]",mean_ms,MiB,whole job held out; exploratory
+hype5,linear_B_K,runs/20261023T055136Z-57fcaa13,pageable,D2H,"[-0.061719199035028, 0.11513289724332278, 0.02777104796605218]",mean_ms,MiB,whole job held out; exploratory
+hype5,linear_B_K,runs/20261023T055136Z-57fcaa13,pinned,H2D,"[-0.016864413263289486, 0.1112398430539788, 0.009821722793386068]",mean_ms,MiB,whole job held out; exploratory
+hype5,linear_B_K,runs/20261023T055136Z-57fcaa13,pinned,D2H,"[-0.012042374196064446, 0.09818449333724164, 0.008922470697005148]",mean_ms,MiB,whole job held out; exploratory
+hype5,linear_B_K,runs/20261023T060346Z-af1fe8b6,pageable,H2D,"[-0.29443327724431556, 0.1396648052955773, 0.03145111799775639]",mean_ms,MiB,whole job held out; exploratory
+hype5,linear_B_K,runs/20261023T060346Z-af1fe8b6,pageable,D2H,"[-0.06065142457328131, 0.1257072333104101, 0.03019772249146429]",mean_ms,MiB,whole job held out; exploratory
+hype5,linear_B_K,runs/20261023T060346Z-af1fe8b6,pinned,H2D,"[-0.012415021466504481, 0.11356336200243353, 0.00980528424348849]",mean_ms,MiB,whole job held out; exploratory
+hype5,linear_B_K,runs/20261023T060346Z-af1fe8b6,pinned,D2H,"[-0.0025164489526395776, 0.1007087080809444, 0.008983927987513442]",mean_ms,MiB,whole job held out; exploratory
+hype5,logB_logK_interaction,runs/20261023T053943Z-bb5140b5,pageable,H2D,"[-1.220423840187286, 0.6936837738573545, 0.43027723890948916, -0.08349692954631337]",log(mean_ms),MiB,whole job held out; exploratory
+hype5,logB_logK_interaction,runs/20261023T053943Z-bb5140b5,pageable,D2H,"[-1.071644290058665, 0.6745448372994309, 0.42974042515016403, -0.08507039793057701]",log(mean_ms),MiB,whole job held out; exploratory
+hype5,logB_logK_interaction,runs/20261023T053943Z-bb5140b5,pinned,H2D,"[-1.403311300993813, 0.6711044131164146, 0.44861902693952144, -0.09402294546544729]",log(mean_ms),MiB,whole job held out; exploratory
+hype5,logB_logK_interaction,runs/20261023T053943Z-bb5140b5,pinned,D2H,"[-1.49231671221527, 0.6642668733707495, 0.4486933692600978, -0.09490593537204457]",log(mean_ms),MiB,whole job held out; exploratory
+hype5,logB_logK_interaction,runs/20261023T055136Z-57fcaa13,pageable,H2D,"[-1.215339832356626, 0.6956876849000043, 0.42877807442384835, -0.08329964885744065]",log(mean_ms),MiB,whole job held out; exploratory
+hype5,logB_logK_interaction,runs/20261023T055136Z-57fcaa13,pageable,D2H,"[-1.1467820793996413, 0.667223731957589, 0.436531151429716, -0.08514912223839632]",log(mean_ms),MiB,whole job held out; exploratory
+hype5,logB_logK_interaction,runs/20261023T055136Z-57fcaa13,pinned,H2D,"[-1.435518107383028, 0.670481415795104, 0.4521190865352948, -0.09401499073249904]",log(mean_ms),MiB,whole job held out; exploratory
+hype5,logB_logK_interaction,runs/20261023T055136Z-57fcaa13,pinned,D2H,"[-1.5288383297444084, 0.6630420969525449, 0.4504758455015069, -0.09471689376524806]",log(mean_ms),MiB,whole job held out; exploratory
+hype5,logB_logK_interaction,runs/20261023T060346Z-af1fe8b6,pageable,H2D,"[-1.2214179239925842, 0.6909477352430106, 0.43028472507910465, -0.08303982464927274]",log(mean_ms),MiB,whole job held out; exploratory
+hype5,logB_logK_interaction,runs/20261023T060346Z-af1fe8b6,pageable,D2H,"[-1.0703769725179786, 0.6737210246148263, 0.42950368314233817, -0.08486802259594779]",log(mean_ms),MiB,whole job held out; exploratory
+hype5,logB_logK_interaction,runs/20261023T060346Z-af1fe8b6,pinned,H2D,"[-1.400163152288309, 0.6705455690688018, 0.4474969076468691, -0.09374588568832239]",log(mean_ms),MiB,whole job held out; exploratory
+hype5,logB_logK_interaction,runs/20261023T060346Z-af1fe8b6,pinned,D2H,"[-1.4905228756985425, 0.6636735859752761, 0.4474003654618202, -0.09444013830756634]",log(mean_ms),MiB,whole job held out; exploratory
+lunaris,linear_B_K,runs/20261011T051807Z-04b0d982,pageable,H2D,"[-1.19469914085766, 0.11385125852586918, 0.0809747870637011]",mean_ms,MiB,whole job held out; exploratory
+lunaris,linear_B_K,runs/20261011T051807Z-04b0d982,pageable,D2H,"[-1.1706200296001645, 0.11666451746325865, 0.08262515601697397]",mean_ms,MiB,whole job held out; exploratory
+lunaris,linear_B_K,runs/20261011T051807Z-04b0d982,pinned,H2D,"[0.07402340826710524, 0.03688948791930169, 0.016120666172568566]",mean_ms,MiB,whole job held out; exploratory
+lunaris,linear_B_K,runs/20261011T051807Z-04b0d982,pinned,D2H,"[0.059866501339649485, 0.037156857043185165, 0.016277630542873893]",mean_ms,MiB,whole job held out; exploratory
+lunaris,linear_B_K,runs/20261011T052139Z-709b1c86,pageable,H2D,"[-1.193523336952525, 0.11381841351267782, 0.08108986778021664]",mean_ms,MiB,whole job held out; exploratory
+lunaris,linear_B_K,runs/20261011T052139Z-709b1c86,pageable,D2H,"[-1.151194496854519, 0.11922046531044053, 0.08002150463369428]",mean_ms,MiB,whole job held out; exploratory
+lunaris,linear_B_K,runs/20261011T052139Z-709b1c86,pinned,H2D,"[0.07448138398103303, 0.03687934136716667, 0.016207892173446467]",mean_ms,MiB,whole job held out; exploratory
+lunaris,linear_B_K,runs/20261011T052139Z-709b1c86,pinned,D2H,"[0.059688257605525145, 0.03716069448036459, 0.01633760306067699]",mean_ms,MiB,whole job held out; exploratory
+lunaris,linear_B_K,runs/20261011T052512Z-6179b973,pageable,H2D,"[-1.2031970883833112, 0.11435978039259484, 0.08131513611208661]",mean_ms,MiB,whole job held out; exploratory
+lunaris,linear_B_K,runs/20261011T052512Z-6179b973,pageable,D2H,"[-1.1996989012298698, 0.12004177677945205, 0.08195948257730946]",mean_ms,MiB,whole job held out; exploratory
+lunaris,linear_B_K,runs/20261011T052512Z-6179b973,pinned,H2D,"[0.07361726360386116, 0.03687804838321217, 0.016197884233245568]",mean_ms,MiB,whole job held out; exploratory
+lunaris,linear_B_K,runs/20261011T052512Z-6179b973,pinned,D2H,"[0.05986327794088335, 0.0371699134282879, 0.01630004589796119]",mean_ms,MiB,whole job held out; exploratory
+lunaris,logB_logK_interaction,runs/20261011T051807Z-04b0d982,pageable,H2D,"[-1.0955639221454858, 0.5196699682580281, 0.4986148218200672, -0.07308947106134264]",log(mean_ms),MiB,whole job held out; exploratory
+lunaris,logB_logK_interaction,runs/20261011T051807Z-04b0d982,pageable,D2H,"[-1.1260688711122666, 0.5221678798830119, 0.5163651104003569, -0.07261379638849458]",log(mean_ms),MiB,whole job held out; exploratory
+lunaris,logB_logK_interaction,runs/20261011T051807Z-04b0d982,pinned,H2D,"[-1.6182246299954683, 0.44209834046316576, 0.5165033990610888, -0.08254462052167917]",log(mean_ms),MiB,whole job held out; exploratory
+lunaris,logB_logK_interaction,runs/20261011T051807Z-04b0d982,pinned,D2H,"[-1.6878715184347002, 0.4340781625851549, 0.5292889144896946, -0.08122101557970651]",log(mean_ms),MiB,whole job held out; exploratory
+lunaris,logB_logK_interaction,runs/20261011T052139Z-709b1c86,pageable,H2D,"[-1.0968515662728011, 0.5187359053411067, 0.5009895808193795, -0.07299149122988317]",log(mean_ms),MiB,whole job held out; exploratory
+lunaris,logB_logK_interaction,runs/20261011T052139Z-709b1c86,pageable,D2H,"[-1.1171342873910703, 0.522897856469895, 0.5144860351929696, -0.07293853352062575]",log(mean_ms),MiB,whole job held out; exploratory
+lunaris,logB_logK_interaction,runs/20261011T052139Z-709b1c86,pinned,H2D,"[-1.6152165834313856, 0.441005982717992, 0.516693053530329, -0.08250505325533407]",log(mean_ms),MiB,whole job held out; exploratory
+lunaris,logB_logK_interaction,runs/20261011T052139Z-709b1c86,pinned,D2H,"[-1.6907479369848237, 0.433359727662481, 0.5306341261144304, -0.08120596326566827]",log(mean_ms),MiB,whole job held out; exploratory
+lunaris,logB_logK_interaction,runs/20261011T052512Z-6179b973,pageable,H2D,"[-1.1061971437218565, 0.5196157129367279, 0.5029719910888969, -0.07314570779482744]",log(mean_ms),MiB,whole job held out; exploratory
+lunaris,logB_logK_interaction,runs/20261011T052512Z-6179b973,pageable,D2H,"[-1.1276528776526833, 0.522818832923814, 0.5173564773093574, -0.0727358038144093]",log(mean_ms),MiB,whole job held out; exploratory
+lunaris,logB_logK_interaction,runs/20261011T052512Z-6179b973,pinned,H2D,"[-1.6201901520444322, 0.4424072292190436, 0.51784631208487, -0.08273255323484958]",log(mean_ms),MiB,whole job held out; exploratory
+lunaris,logB_logK_interaction,runs/20261011T052512Z-6179b973,pinned,D2H,"[-1.6958547506658894, 0.43527021355848144, 0.5317197071170511, -0.08169391610229446]",log(mean_ms),MiB,whole job held out; exploratory
+poti2,linear_B_K,runs/20261011T051807Z-f17f727f,pageable,H2D,"[-0.17772012568231554, 0.07415022707285307, 0.01116489836893963]",mean_ms,MiB,whole job held out; exploratory
+poti2,linear_B_K,runs/20261011T051807Z-f17f727f,pageable,D2H,"[-0.04754031796735196, 0.07589762348713704, 0.010992600559945399]",mean_ms,MiB,whole job held out; exploratory
+poti2,linear_B_K,runs/20261011T051807Z-f17f727f,pinned,H2D,"[-0.00022853467759907897, 0.04392845302652154, 0.0036022769451761203]",mean_ms,MiB,whole job held out; exploratory
+poti2,linear_B_K,runs/20261011T051807Z-f17f727f,pinned,D2H,"[-0.000860083577881842, 0.04002906814920946, 0.0033759017661691565]",mean_ms,MiB,whole job held out; exploratory
+poti2,linear_B_K,runs/20261011T052139Z-3e5989b0,pageable,H2D,"[-0.17687471525891926, 0.07388552081259178, 0.011083638685494139]",mean_ms,MiB,whole job held out; exploratory
+poti2,linear_B_K,runs/20261011T052139Z-3e5989b0,pageable,D2H,"[-0.04831983347140345, 0.07559085101975395, 0.010995392829967842]",mean_ms,MiB,whole job held out; exploratory
+poti2,linear_B_K,runs/20261011T052139Z-3e5989b0,pinned,H2D,"[-0.0003320659136600068, 0.04392706067203494, 0.0035908926812018302]",mean_ms,MiB,whole job held out; exploratory
+poti2,linear_B_K,runs/20261011T052139Z-3e5989b0,pinned,D2H,"[-0.0026070926141355736, 0.04018231459529547, 0.003383284036679407]",mean_ms,MiB,whole job held out; exploratory
+poti2,linear_B_K,runs/20261011T052512Z-a357c8d3,pageable,H2D,"[-0.17759990598886993, 0.07440254988251926, 0.011079486190127764]",mean_ms,MiB,whole job held out; exploratory
+poti2,linear_B_K,runs/20261011T052512Z-a357c8d3,pageable,D2H,"[-0.04551619118469923, 0.07601008663854737, 0.0109421323470881]",mean_ms,MiB,whole job held out; exploratory
+poti2,linear_B_K,runs/20261011T052512Z-a357c8d3,pinned,H2D,"[-0.0002875319894446392, 0.04393187347973318, 0.0035810582645596197]",mean_ms,MiB,whole job held out; exploratory
+poti2,linear_B_K,runs/20261011T052512Z-a357c8d3,pinned,D2H,"[-0.0016051897037900845, 0.04014735006048645, 0.0033488995263876663]",mean_ms,MiB,whole job held out; exploratory
+poti2,logB_logK_interaction,runs/20261011T051807Z-f17f727f,pageable,H2D,"[-2.122528439829185, 0.719549913932105, 0.4274796033543196, -0.08687962808382776]",log(mean_ms),MiB,whole job held out; exploratory
+poti2,logB_logK_interaction,runs/20261011T051807Z-f17f727f,pageable,D2H,"[-1.7952608221674453, 0.7088726440552482, 0.4154680740520126, -0.08742375313658665]",log(mean_ms),MiB,whole job held out; exploratory
+poti2,logB_logK_interaction,runs/20261011T051807Z-f17f727f,pinned,H2D,"[-2.3334714095068523, 0.6752824237179006, 0.44028504197225504, -0.09472058640835737]",log(mean_ms),MiB,whole job held out; exploratory
+poti2,logB_logK_interaction,runs/20261011T051807Z-f17f727f,pinned,D2H,"[-2.4184488175172585, 0.6701337681967753, 0.44420489788207973, -0.09653925599180385]",log(mean_ms),MiB,whole job held out; exploratory
+poti2,logB_logK_interaction,runs/20261011T052139Z-3e5989b0,pageable,H2D,"[-2.1292605909831788, 0.7194925480322935, 0.42759607334822075, -0.0870054403708566]",log(mean_ms),MiB,whole job held out; exploratory
+poti2,logB_logK_interaction,runs/20261011T052139Z-3e5989b0,pageable,D2H,"[-1.8006559558653663, 0.7085024784869808, 0.4154367427938828, -0.0873694501718826]",log(mean_ms),MiB,whole job held out; exploratory
+poti2,logB_logK_interaction,runs/20261011T052139Z-3e5989b0,pinned,H2D,"[-2.337045676417642, 0.6757759408515355, 0.44049456211328447, -0.09484219630288479]",log(mean_ms),MiB,whole job held out; exploratory
+poti2,logB_logK_interaction,runs/20261011T052139Z-3e5989b0,pinned,D2H,"[-2.4195579664762583, 0.6703402207183228, 0.4441465079998315, -0.09652427137602936]",log(mean_ms),MiB,whole job held out; exploratory
+poti2,logB_logK_interaction,runs/20261011T052512Z-a357c8d3,pageable,H2D,"[-2.1217015794553187, 0.7195424949973568, 0.4260235505824058, -0.0862374727092227]",log(mean_ms),MiB,whole job held out; exploratory
+poti2,logB_logK_interaction,runs/20261011T052512Z-a357c8d3,pageable,D2H,"[-1.7950026518653914, 0.7094623486498761, 0.41490551680145865, -0.08717355609516991]",log(mean_ms),MiB,whole job held out; exploratory
+poti2,logB_logK_interaction,runs/20261011T052512Z-a357c8d3,pinned,H2D,"[-2.3381489063008645, 0.6773840012552056, 0.4406303484988384, -0.09516405351705579]",log(mean_ms),MiB,whole job held out; exploratory
+poti2,logB_logK_interaction,runs/20261011T052512Z-a357c8d3,pinned,D2H,"[-2.4181431420535957, 0.6706211257151345, 0.4432048864102828, -0.09637454522279455]",log(mean_ms),MiB,whole job held out; exploratory
+saude,linear_B_K,runs/20261023T045250Z-423a0827,pageable,H2D,"[-0.2297227872293953, 0.13021831096603617, 0.023305796202321746]",mean_ms,MiB,whole job held out; exploratory
+saude,linear_B_K,runs/20261023T045250Z-423a0827,pageable,D2H,"[0.08929643115033965, 0.1039239426517157, 0.02295971276997374]",mean_ms,MiB,whole job held out; exploratory
+saude,linear_B_K,runs/20261023T045250Z-423a0827,pinned,H2D,"[-0.004839299515089357, 0.08757834841829862, 0.006745225911130608]",mean_ms,MiB,whole job held out; exploratory
+saude,linear_B_K,runs/20261023T045250Z-423a0827,pinned,D2H,"[-0.0016723670785852877, 0.07981801045498245, 0.006295614515657012]",mean_ms,MiB,whole job held out; exploratory
+saude,linear_B_K,runs/20261023T050212Z-68a3a7ec,pageable,H2D,"[-0.225169285111452, 0.12780508566621235, 0.023380101122817323]",mean_ms,MiB,whole job held out; exploratory
+saude,linear_B_K,runs/20261023T050212Z-68a3a7ec,pageable,D2H,"[0.024065996240695598, 0.10250886023805142, 0.024257130682860256]",mean_ms,MiB,whole job held out; exploratory
+saude,linear_B_K,runs/20261023T050212Z-68a3a7ec,pinned,H2D,"[-0.00495942172179818, 0.08758668241939821, 0.006814394824407436]",mean_ms,MiB,whole job held out; exploratory
+saude,linear_B_K,runs/20261023T050212Z-68a3a7ec,pinned,D2H,"[-0.0018641412987791348, 0.07981766382353872, 0.0064268049107404765]",mean_ms,MiB,whole job held out; exploratory
+saude,linear_B_K,runs/20261023T051158Z-3d3582f1,pageable,H2D,"[-0.2233611405609391, 0.1277333604555058, 0.023338106666666716]",mean_ms,MiB,whole job held out; exploratory
+saude,linear_B_K,runs/20261023T051158Z-3d3582f1,pageable,D2H,"[0.06652750565832309, 0.10400255973304988, 0.023068364260560047]",mean_ms,MiB,whole job held out; exploratory
+saude,linear_B_K,runs/20261023T051158Z-3d3582f1,pinned,H2D,"[-0.00478634356343558, 0.08758239398201137, 0.0067425234494196]",mean_ms,MiB,whole job held out; exploratory
+saude,linear_B_K,runs/20261023T051158Z-3d3582f1,pinned,D2H,"[-0.001924396045387324, 0.07981636483638015, 0.006304347975807279]",mean_ms,MiB,whole job held out; exploratory
+saude,logB_logK_interaction,runs/20261023T045250Z-423a0827,pageable,H2D,"[-1.398516298048248, 0.720517602671327, 0.4030492973950357, -0.08145153077607649]",log(mean_ms),MiB,whole job held out; exploratory
+saude,logB_logK_interaction,runs/20261023T045250Z-423a0827,pageable,D2H,"[-1.1811037550580292, 0.6939641939510856, 0.4016490874014454, -0.08659027043347259]",log(mean_ms),MiB,whole job held out; exploratory
+saude,logB_logK_interaction,runs/20261023T045250Z-423a0827,pinned,H2D,"[-1.656577814609814, 0.6741959619307398, 0.43240882235979033, -0.0926822743434126]",log(mean_ms),MiB,whole job held out; exploratory
+saude,logB_logK_interaction,runs/20261023T045250Z-423a0827,pinned,D2H,"[-1.7449721823898432, 0.6754291100824331, 0.4349108025810679, -0.09479523908576708]",log(mean_ms),MiB,whole job held out; exploratory
+saude,logB_logK_interaction,runs/20261023T050212Z-68a3a7ec,pageable,H2D,"[-1.3974052369215133, 0.7177190010170719, 0.40151491017650803, -0.08094782012077664]",log(mean_ms),MiB,whole job held out; exploratory
+saude,logB_logK_interaction,runs/20261023T050212Z-68a3a7ec,pageable,D2H,"[-1.2166146808461888, 0.6859373917150208, 0.4106850179899448, -0.08499397678818396]",log(mean_ms),MiB,whole job held out; exploratory
+saude,logB_logK_interaction,runs/20261023T050212Z-68a3a7ec,pinned,H2D,"[-1.6562353336221212, 0.6733518692707586, 0.43387443859456143, -0.09271081854259647]",log(mean_ms),MiB,whole job held out; exploratory
+saude,logB_logK_interaction,runs/20261023T050212Z-68a3a7ec,pinned,D2H,"[-1.7398472680953705, 0.6735246942219055, 0.43650369111558907, -0.09466876788292225]",log(mean_ms),MiB,whole job held out; exploratory
+saude,logB_logK_interaction,runs/20261023T051158Z-3d3582f1,pageable,H2D,"[-1.3980188263668265, 0.7180496902186794, 0.4020343357918224, -0.08111469363127563]",log(mean_ms),MiB,whole job held out; exploratory
+saude,logB_logK_interaction,runs/20261023T051158Z-3d3582f1,pageable,D2H,"[-1.2031585113784653, 0.6925947426939983, 0.4055637245481357, -0.08639092024090093]",log(mean_ms),MiB,whole job held out; exploratory
+saude,logB_logK_interaction,runs/20261023T051158Z-3d3582f1,pinned,H2D,"[-1.664666509191606, 0.6771577745894152, 0.43481496622645793, -0.09359436649609387]",log(mean_ms),MiB,whole job held out; exploratory
+saude,logB_logK_interaction,runs/20261023T051158Z-3d3582f1,pinned,D2H,"[-1.7461331971930822, 0.675548233715546, 0.4350164165066559, -0.09473199470425808]",log(mean_ms),MiB,whole job held out; exploratory
+sirius,linear_B_K,runs/20261023T052200Z-6aece417,pageable,H2D,"[-0.11798988900317052, 0.06310681883923853, 0.027890666794459066]",mean_ms,MiB,whole job held out; exploratory
+sirius,linear_B_K,runs/20261023T052200Z-6aece417,pageable,D2H,"[-0.16918490036407074, 0.07266297312918915, 0.035202531959321]",mean_ms,MiB,whole job held out; exploratory
+sirius,linear_B_K,runs/20261023T052200Z-6aece417,pinned,H2D,"[0.04558321364561653, 0.0365911425142743, 0.0140904345522388]",mean_ms,MiB,whole job held out; exploratory
+sirius,linear_B_K,runs/20261023T052200Z-6aece417,pinned,D2H,"[0.057638257340013495, 0.039630999977026724, 0.014081361224270771]",mean_ms,MiB,whole job held out; exploratory
+sirius,linear_B_K,runs/20261023T052755Z-44d4eb9f,pageable,H2D,"[-0.12481258764849315, 0.06330400915007486, 0.028163918694273708]",mean_ms,MiB,whole job held out; exploratory
+sirius,linear_B_K,runs/20261023T052755Z-44d4eb9f,pageable,D2H,"[-0.17293098452199548, 0.07300565643233776, 0.03543282477416837]",mean_ms,MiB,whole job held out; exploratory
+sirius,linear_B_K,runs/20261023T052755Z-44d4eb9f,pinned,H2D,"[0.04619128626109976, 0.03659058271643127, 0.01407845810750165]",mean_ms,MiB,whole job held out; exploratory
+sirius,linear_B_K,runs/20261023T052755Z-44d4eb9f,pinned,D2H,"[0.057716713790489156, 0.03967097443214459, 0.014073266994439509]",mean_ms,MiB,whole job held out; exploratory
+sirius,linear_B_K,runs/20261023T053342Z-3f40fec5,pageable,H2D,"[-0.12374831505773765, 0.06316228456139114, 0.028086871184762465]",mean_ms,MiB,whole job held out; exploratory
+sirius,linear_B_K,runs/20261023T053342Z-3f40fec5,pageable,D2H,"[-0.1713650336398065, 0.07288275861749065, 0.03514519125012191]",mean_ms,MiB,whole job held out; exploratory
+sirius,linear_B_K,runs/20261023T053342Z-3f40fec5,pinned,H2D,"[0.044785952590960194, 0.03656588392757689, 0.014283132081260318]",mean_ms,MiB,whole job held out; exploratory
+sirius,linear_B_K,runs/20261023T053342Z-3f40fec5,pinned,D2H,"[0.0573539044410074, 0.039721779141749826, 0.014254856221831985]",mean_ms,MiB,whole job held out; exploratory
+sirius,logB_logK_interaction,runs/20261023T052200Z-6aece417,pageable,H2D,"[-1.238363322617737, 0.48263552564946616, 0.46958650382589945, -0.07201361525177215]",log(mean_ms),MiB,whole job held out; exploratory
+sirius,logB_logK_interaction,runs/20261023T052200Z-6aece417,pageable,D2H,"[-1.1939086099688985, 0.49184784189656316, 0.4811963071464055, -0.06872286332794439]",log(mean_ms),MiB,whole job held out; exploratory
+sirius,logB_logK_interaction,runs/20261023T052200Z-6aece417,pinned,H2D,"[-1.5888677943919107, 0.4327952361309655, 0.4728213377344123, -0.07747708709744443]",log(mean_ms),MiB,whole job held out; exploratory
+sirius,logB_logK_interaction,runs/20261023T052200Z-6aece417,pinned,D2H,"[-1.5509201063048665, 0.44398490206955016, 0.4686418240225367, -0.07765734386323468]",log(mean_ms),MiB,whole job held out; exploratory
+sirius,logB_logK_interaction,runs/20261023T052755Z-44d4eb9f,pageable,H2D,"[-1.2369342769052711, 0.4804335376298876, 0.4703313024510028, -0.07113430391531779]",log(mean_ms),MiB,whole job held out; exploratory
+sirius,logB_logK_interaction,runs/20261023T052755Z-44d4eb9f,pageable,D2H,"[-1.1966288426012193, 0.49080455570619835, 0.4840058642731231, -0.068177910767953]",log(mean_ms),MiB,whole job held out; exploratory
+sirius,logB_logK_interaction,runs/20261023T052755Z-44d4eb9f,pinned,H2D,"[-1.5853230404811711, 0.43131335125302533, 0.472101457438581, -0.0771145500627948]",log(mean_ms),MiB,whole job held out; exploratory
+sirius,logB_logK_interaction,runs/20261023T052755Z-44d4eb9f,pinned,D2H,"[-1.5450735253889858, 0.44282248175654904, 0.4669722530152027, -0.07720130929034748]",log(mean_ms),MiB,whole job held out; exploratory
+sirius,logB_logK_interaction,runs/20261023T053342Z-3f40fec5,pageable,H2D,"[-1.252569921741552, 0.48320628680743516, 0.47366932754416524, -0.07273858318274697]",log(mean_ms),MiB,whole job held out; exploratory
+sirius,logB_logK_interaction,runs/20261023T053342Z-3f40fec5,pageable,D2H,"[-1.2069081073567496, 0.49478766038526734, 0.48431752194638844, -0.07010020834100988]",log(mean_ms),MiB,whole job held out; exploratory
+sirius,logB_logK_interaction,runs/20261023T053342Z-3f40fec5,pinned,H2D,"[-1.6041752996105778, 0.43466592108909863, 0.47875733089338424, -0.07844703603658668]",log(mean_ms),MiB,whole job held out; exploratory
+sirius,logB_logK_interaction,runs/20261023T053342Z-3f40fec5,pinned,D2H,"[-1.5544683387976015, 0.4449740786152771, 0.47181759267961115, -0.07831809012310945]",log(mean_ms),MiB,whole job held out; exploratory

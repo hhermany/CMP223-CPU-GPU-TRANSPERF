@@ -1,3 +1,5 @@
+> Atualização de 26/10: a candidata revisada acrescenta reexecução Python das 33 figuras e do balanço numérico, reconstrução de 3.200 médias e comparação de seis séries nativas do PPTX. Executar `python3 scripts/reproduzir_candidata_etapa2.py --out DESTINO_NOVO`. O novo empacotador valida esses passos após extrair o `.tgz`. Não reexecuta todo R histórico nem repete medições físicas. Recibos em `docs/entrega-revisada-20261026/`; os escopos históricos abaixo continuam identificados.
+
 # Reprodutibilidade demonstrada na Etapa 2
 
 ## O que significa reproduzir este experimento
