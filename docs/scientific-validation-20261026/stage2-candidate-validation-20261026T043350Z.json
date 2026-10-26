@@ -1,0 +1,35 @@
+{
+  "validated_at_utc": "2026-10-26T04:33:50Z",
+  "status": "STAGE2_CANDIDATE_VALIDATED_NOT_SUBMITTED",
+  "archive": "../entregas/CMP223-Etapa2-candidata-20261026T043350Z.tar.gz",
+  "archive_sha256": "8c1d5755de770e7d6c1ac683a9045a1b45f363ee26767fd93e810ed3ca90e96c",
+  "source_branch": "etapa2-metodologia-2026-10-11",
+  "source_commit": "8666513824685aa61daf32bab8ff86ea49f022f1",
+  "source_tree_clean_at_generation": true,
+  "payload_files": 2204,
+  "internal_hashes_verified": 2204,
+  "extraction_directory": "/private/tmp/cmp223-etapa2-bundle-20261026T043350Z/CMP223-Etapa2-candidata-20261026T043350Z",
+  "unit_test_command": "python3 -m unittest discover -s scripts -p 'test_*.py'",
+  "unit_tests_passed_in_checkout": 27,
+  "unit_tests_passed_in_extracted_copy": 27,
+  "slide_visual_review": {
+    "active_slide_count": 9,
+    "application": "Keynote",
+    "result": "all nine slides reviewed after reconstruction; revised text including N/J fits without clipping"
+  },
+  "checks": [
+    "source commit matches bundle-source.json and was clean when the candidate package was generated",
+    "archive extracted to a fresh temporary directory",
+    "all 2204 file hashes listed by bundle-checksums.sha256 match",
+    "external archive SHA-256 matches its sidecar",
+    "all 27 tests pass in the working checkout",
+    "all 27 tests pass in the extracted package",
+    "all nine active slides were reviewed visually in Keynote"
+  ],
+  "limitations": [
+    "The archive is a candidate Stage 2 submission, not submitted to Moodle.",
+    "The group still needs to review and present the scientific interpretation.",
+    "No benchmark was run and no current PCAD queue was queried during this validation.",
+    "This package validation does not establish formal 5% precision, physical reproducibility, or completion of the Stage 3 campaign."
+  ]
+}

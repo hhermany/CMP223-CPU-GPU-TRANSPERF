@@ -75,16 +75,16 @@
     {
       "id": "report-slides",
       "category": "delivery",
-      "status": "DECK_9_SLIDES_REBUILT_TESTED_PARTIAL_VISUAL_QA_GROUP_ORAL_RESPONSIBILITY_PENDING",
-      "acceptance": "Deck de 9 slides para 12 minutos reconstruído; suíte de 27 testes passou; slides 3, 4, 6 e 8 inspecionados no Keynote sem cortes no texto revisto. RMarkdown teve reexecução analítica parcial no Slurm 833139 para uma campanha Tupi4. O grupo ainda precisa revisar notas e defender método, resultados e limites.",
+      "status": "DECK_9_SLIDES_REBUILT_TESTED_VISUALLY_REVIEWED_GROUP_ORAL_RESPONSIBILITY_PENDING",
+      "acceptance": "Deck de 9 slides para 12 minutos reconstruído e todos os slides ativos inspecionados no Keynote; suíte de 27 testes passou. RMarkdown teve reexecução analítica parcial no Slurm 833139 para uma campanha Tupi4. O grupo ainda precisa revisar notas e defender método, resultados e limites.",
       "evidence": "docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md"
     },
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "PREPARATION_VALIDATED_NOT_FINAL",
-      "acceptance": "CMP223-Etapa2-preparacao-20261026T040808Z.tar.gz deriva do commit 4daf32be465d69a65999064579d9319a36280020; extração limpa e 2.203 hashes conferidos, suíte de 27 testes passou. É pacote revisável, não entrega final nem coleta formal.",
-      "evidence": "../entregas/CMP223-Etapa2-preparacao-20261026T040808Z.tar.gz; ../entregas/CMP223-Etapa2-preparacao-20261026T040808Z.tar.gz.sha256; docs/scientific-validation-20261026/final-package-validation-20261026T040808Z.json"
+      "status": "STAGE2_CANDIDATE_VALIDATED_GROUP_REVIEW_PENDING",
+      "acceptance": "CMP223-Etapa2-candidata-20261026T043350Z.tar.gz deriva do commit 8666513824685aa61daf32bab8ff86ea49f022f1; extração limpa e 2.204 hashes conferidos, SHA-256 externo validado e suíte de 27 testes passou. Candidato da Etapa 2 ainda não submetido; revisão oral do grupo pendente.",
+      "evidence": "../entregas/CMP223-Etapa2-candidata-20261026T043350Z.tar.gz; ../entregas/CMP223-Etapa2-candidata-20261026T043350Z.tar.gz.sha256; docs/scientific-validation-20261026/stage2-candidate-validation-20261026T043350Z.json"
     },
     {
       "id": "scientific-validation-2026-10-25",
@@ -119,7 +119,9 @@
   "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json",
   "calibration_observed_utc": "2026-10-25T23:52:10Z",
   "calibration_current_evidence": "docs/scientific-validation-20261025/uniform-coverage-live-audit-20261025T235210Z.json",
-  "final_bundle_path": "../entregas/CMP223-Etapa2-preparacao-20261026T040808Z.tar.gz",
-  "final_bundle_sha256": "1161c3807801a68cb9097d20a075f9cdddc0d4db07293402d78d0c6b3044033d",
+  "final_bundle_path": "../entregas/CMP223-Etapa2-candidata-20261026T043350Z.tar.gz",
+  "final_bundle_sha256": "8c1d5755de770e7d6c1ac683a9045a1b45f363ee26767fd93e810ed3ca90e96c",
+  "final_bundle_source_commit": "8666513824685aa61daf32bab8ff86ea49f022f1",
+  "final_bundle_status": "STAGE2_CANDIDATE_VALIDATED_NOT_SUBMITTED",
   "rmarkdown_scope": "single_campaign_analysis_render"
 }
