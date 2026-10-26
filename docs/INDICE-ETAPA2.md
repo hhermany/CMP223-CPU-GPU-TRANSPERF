@@ -13,7 +13,7 @@ A entrada normativa da cópia atual é `../PROJETO.json`. Documentos datados/dec
 
 - V2:38 campanhas congeladas, caderno de 33 figuras em `manuscript/apresentacao-dados-20261026/`, balanço/modelos em `manuscript/balanco-etapas-20261026/`.
 - V3:fontes limpos em `benchmark/v3/`, plano/snapshot em `workflow/`, validação e primeiras três campanhas preservadas em `reproducibility/evidence-archives/v3-start-20261026.tar.gz`.
-- `docs/evolucao-20261026/`: índice de evidência, testes, revisão do deck e recibos da nova candidata.
+- `docs/apresentacao-10min-20261026/`: modelo, notas, revisão das dez páginas e recibo do pacote extraído. `docs/evolucao-20261026/` e demais recibos datados preservam revisões anteriores.
 - `analysis/dimensionar_v3.py`: quantis t/qui-quadrado testados e projeções por médias de jobs; não aprova formal automaticamente.
 - `pcad/submeter_restante_v3.py`: passagem limitada de submissão no diretório do lote, respeitando a cota e índices já registrados.
 
