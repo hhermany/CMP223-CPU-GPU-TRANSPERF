@@ -82,8 +82,8 @@
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "TEN_SLIDE_REVISION_PACKAGE_REPLAY_PENDING",
-      "acceptance": "Pacote atualizado após commit com PPTX/PDF de dez páginas e extração/reexecução integral do recorte declarado.",
+      "status": "VALIDATED_PARTIAL_READY_FOR_AUTHOR_REVIEW",
+      "acceptance": "2440 arquivos; 2439 hashes conferidos após extração; PPTX/PDF10páginas,3.200médias,33figuras,duas séries nativas e15jobs v3/72.000observações conferidos. Fonted50bcc6; revisão/ensaio do autor pendentes.",
       "evidence": "docs/apresentacao-10min-20261026/pacote.json"
     },
     {
@@ -168,10 +168,10 @@
   "operational_evidence": "docs/scientific-validation-20261024/calibration-resume-check.json",
   "calibration_observed_utc": "2026-10-25T23:52:10Z",
   "calibration_current_evidence": "docs/scientific-validation-20261026/k20m-833207/scheduler-final-20261026T131546Z.json",
-  "final_bundle_path": "/Users/hhermany/Documents/ChatGPT/CMP223/entregas/CMP223-Etapa2-revisada-20261026T192553Z.tgz",
-  "final_bundle_sha256": "a35d3b73871546851d3358c0901429e9f477e8bd5019cc32287c0182fc8dcdd4",
-  "final_bundle_source_commit": "673dc80db2d4084ef5d5a7146917fa60db40c663",
-  "final_bundle_status": "SUPERSEDED_BY_REQUESTED_EVOLUTION_NEW_VALIDATION_PENDING",
+  "final_bundle_path": "/Users/hhermany/Documents/ChatGPT/CMP223/entregas/CMP223-Etapa2-revisada-20261026T222009Z.tgz",
+  "final_bundle_sha256": "a1be9568558004ebf54d96ab72b40039f65dfd9003ba21ce8fb92f641623bd97",
+  "final_bundle_source_commit": "d50bcc6f68f4bcc1a9d6c0d5df28fa624991db43",
+  "final_bundle_status": "VALIDATED_CANDIDATE_READY_FOR_AUTHOR_REVIEW",
   "rmarkdown_scope": "single_campaign_analysis_render",
   "latest_operational_observed_utc": "2026-10-26T22:05:23.491142+00:00",
   "calibration_controller_status": "HISTORICAL_TIMEOUT_DO_NOT_RESTART_SUPERSEDED_CONTROLLER",
@@ -185,7 +185,7 @@
   "delivery_state": "workflow/entrega-etapa2.json",
   "takeover_date": "2026-10-26",
   "partial_delivery_requires_formal_campaign_approval": false,
-  "updated_utc": "2026-10-26T22:18:13.750213+00:00",
+  "updated_utc": "2026-10-26T22:21:26.226552+00:00",
   "h2d_diagnostic_jobs": [
     833252,
     833253

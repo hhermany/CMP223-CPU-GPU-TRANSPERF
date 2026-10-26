@@ -29,3 +29,5 @@ O piloto J20 usa orientação de Kalibera/Jones (§9.1) e critério próprio exp
 `notas.json`: roteiro e método por slide. `apresentacao.json`: revisão estrutural, visual e numérica. `pacote.json`: recibo da extração/reexecução, após congelamento em commit. Recibos valem somente para seus hashes/commit.
 
 Resultado preliminar, independência não estabelecida por IDs de jobs, precisão global não alcançada nas bases J3 e modelos globais inadequados continuam declarados. Revisão/ensaio do autor e envio ao Moodle não são simulados.
+
+O pacote validado tem 2440 arquivos e usa a fonte `d50bcc6f68f4bcc1a9d6c0d5df28fa624991db43`. O commit posterior registra este recibo/estado e não é falsamente apresentado como incluído no arquivo. Hash do `.tgz`: `a1be9568558004ebf54d96ab72b40039f65dfd9003ba21ce8fb92f641623bd97`.
