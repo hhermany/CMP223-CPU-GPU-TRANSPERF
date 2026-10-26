@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "status": "DESIGN_FIXED_EXECUTION_PENDING",
+  "phase": "calibration",
+  "protocol": "completion-sync-v3-integrity",
+  "supersedes_as_scientific_dimensioning": "workflow/calibracao-v3-por-host-20261026.json",
+  "old_plan_is_immutable_execution_provenance": true,
+  "initial_J_per_platform": 20,
+  "initial_N_per_condition_job": 30,
+  "conditions_per_job": 160,
+  "initial_observations_per_platform": 96000,
+  "pilot_basis": {
+    "literature": "Kalibera and Jones 2013 section9.1: initial experiment; 20 suggested, 30 if possible, not universal minimum.",
+    "planning_sigma_upper_confidence": 0.95,
+    "planning_sigma_upper_over_sample_sd_target": 1.4,
+    "normal_theory_minimum_J_for_target": 19,
+    "normal_theory_factor_at_J20": 1.3704103976822322,
+    "rounding": "J19 rounded to J20; tolerance1.4 is a project planning choice, not a Jain or Kalibera requirement.",
+    "N30_basis": "Initial-experiment guidance plus existing full-grid observations and within-job sequence diagnostics; formal N not asserted optimal.",
+    "scope": "Per condition, normal independent job means. Does not establish independence, simultaneous160 coverage or precision of a future mean."
+  },
+  "existing_v3_jobs": {
+    "policy": "Compatible completed N30 jobs can form the initial pilot; all excluded from later formal mean. Preserve original J8 plan, indices, failures and source commit.",
+    "do_not_modify_running_snapshots": true,
+    "J8_is_not_the_scientific_stop": true
+  },
+  "formal_selection": {
+    "estimand": "Equal-weight mean of job mean elapsed_ms per condition/platform",
+    "individual_confidence": 0.95,
+    "relative_halfwidth_target": 0.05,
+    "pilot_excluded_from_final": true,
+    "N_candidates_for_cost_review": [1,5,10,20,30],
+    "cost_objective": "minimize J(N)*(startup_cost+N*full_grid_repetition_cost), subject to all160 projected individual precision constraints and acceptable dependence/state diagnostics",
+    "N_prefixes_are_exploratory_not_new_allocations": true,
+    "variance_components": "Var(job_mean_N)=sigma_between^2+sigma_within^2/N under independent residual model; retain covariance terms for dependence",
+    "J_rule": "Smallest J: t(.975,J-1)*pilot_CV_job_means(N)/sqrt(J)<=.05; maximum over160; report parameter sensitivity with upper sigma/lower mean",
+    "fix_N_J_seeds_before_formal": true,
+    "no_automatic_formal_release": true,
+    "precision_shortfall": "Report actual widths and unmet conditions; no optional continuation to reach a preferred conclusion."
+  },
+  "execution_requirements": {
+    "all_eleven_platforms_retained": true,
+    "reuse_verified_full_job_durations_per_host": true,
+    "normal_qos_max_submitted_tasks": 10,
+    "normal_qos_max_running_tasks": 5,
+    "sequential_exclusive_per_node": true,
+    "time_windows_and_drift": "Record timestamps/order and inspect temporal blocks before generalizing beyond observed sessions. IDs alone do not establish independent samples.",
+    "dispatcher_hold_until_revised_plan_is_implemented": true
+  },
+  "walltime_policy": {
+    "model": "One-sided99% normal prediction for one future same-N/protocol full Slurm elapsed time, at least2 complete stable observations",
+    "engineering_reserve_seconds": 120,
+    "round_up_seconds": 300,
+    "minimum_seconds": 600,
+    "timeouts": "Censored observations retained separately, never treated as completed durations",
+    "unmeasured_host": "One bounded full-workload sizing run with explicit provisional cap; revise after full elapsed accounting. No cross-GPU substitution.",
+    "queue_wait": "Excluded from Slurm time limit; included in calendar feasibility. No guaranteed queue start."
+  }
+}

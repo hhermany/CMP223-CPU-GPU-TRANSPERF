@@ -1,56 +1,45 @@
 # CMP223 — Transferências RAM–GPU no PCAD
 
-Este repositório acompanha a proposta da Etapa 1 e os experimentos preliminares da Etapa 2. O estudo usa um microbenchmark CUDA/HIP para medir cópias entre a memória do host (RAM) e a memória da GPU.
+Estudo de volume B, memória M, direção D e chamadas K no tempo de conclusão de cópias CUDA/HIP. H2D é principal; D2H complementar. Onze configurações e nove modelos de GPU, incluindo Draco3 e Sirius. Não há kernel de aplicação ou leitura de arquivos na janela.
 
-**Continuidade assumida em 26/10/2026:** começar por [CONTINUAR-AQUI.md](CONTINUAR-AQUI.md). A [matriz da rubrica](docs/MATRIZ-REQUISITOS-ETAPA2.md) e `workflow/entrega-etapa2.json` orientam o fechamento da parcial. A branch consolidada `codex/etapa2-auditoria-2026-10-26` incorpora o histórico atual do GitHub e o ramo divergente do PCAD.
+## Começar e retomar
 
-**Candidata revisada:** o [comparativo completo](docs/COMPARATIVO-ETAPAS-1-2-3.md) confronta tudo que foi prometido no PDF/PPTX/Git da Etapa 1, os resultados e o plano da final. Há um [deck revisado de 13 slides](presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx), dez para exposição e três apêndices, e um [guia de defesa](docs/GUIA-DEFESA-ETAPA2.md). Os slides antigos sem `revisada` são históricos.
+**[PROJETO.json](PROJETO.json)** é a entrada atual. Ler [CONTINUAR-AQUI.md](CONTINUAR-AQUI.md), conferir branch/HEAD/árvore e executar:
 
-## Pergunta do estudo
+```sh
+python3 scripts/verificar_estado_projeto.py --require-clean
+```
 
-Como o volume total transferido (B), o tipo de memória do host (M), a direção (D) e o número de chamadas (K) se associam ao tempo observado pelo host até a conclusão da cópia?
+A configuração corrente deriva do escopo das onze plataformas. O Snakefile/config anteriores estão preservados em `workflow/historico/`. Documentos datados e handovers são evidência histórica, não decisões atuais. [Precedência e continuidade](docs/HISTORICO-E-ESTADO-ATUAL.md).
 
-H2D é o foco principal; D2H é complementar. O benchmark não executa um kernel de aplicação. Os resultados descrevem o serviço de transferência medido e não isolam o desempenho do enlace PCIe nem de uma GPU específica.
+## Etapa 2: evolução da proposta
 
-## Estado da Etapa 2 — 26/10/2026
+- [Comparativo completo Etapas 1, 2 e 3](docs/COMPARATIVO-ETAPAS-1-2-3.md).
+- [Apresentação atual](presentation/etapa2/CMP223-Etapa2-Entrega-final.pptx): 17 slides principais e doze apêndices, tabelas/gráficos editáveis e fontes nas notas.
+- [Guia de defesa](docs/GUIA-DEFESA-ETAPA2.md), [manuscrito](manuscript/etapa2-parcial.md) e [rubrica](docs/MATRIZ-REQUISITOS-ETAPA2.md).
+- [Fundamentação de N/J](docs/FUNDAMENTACAO-AMOSTRAGEM.md), com Jain e Kalibera/Jones, hipóteses e fórmulas.
+- [Caderno visual](manuscript/apresentacao-dados-20261026/CADERNO.md): 33 figuras dos onze jobs suplementares v2, preservando extremos e coortes.
 
-A base principal revisada tem 20 jobs e 89.600 medidas em oito nós físicos. Seis nós têm J=3 jobs com N=30 repetições por condição; Beagle e Blaise têm J=1/N=10 e não permitem estimar variação entre jobs. Nenhum dos seis nós replicados atinge a meta de semi-amplitude relativa de 5% em todas as 160 condições.
+A base histórica v2 tem 38 campanhas/153.600 observações: 20 principais/89.600, sete pilotos técnicos/11.200 e onze suplementares/52.800. Nenhuma das seis plataformas J3 demonstrou a meta em todas as 160 condições. As projeções históricas não são orçamento v3 ou jobs restantes.
 
-Os dez jobs de calibração de 24–25/10 somam 48.000 tempos. A K20m em Draco3 completou uma campanha suplementar N=30 em 26/10 (833207; 4.800 tempos). São onze configurações/nove modelos com cobertura técnica N=30 em datas identificadas, preservadas fora da base principal. Cada uma dessas campanhas tem um job; elas não dimensionam a amostra formal. A auditoria congelada, incluindo sete pilotos técnicos adicionais, cobre 38 campanhas/153.600 linhas. Metadados e classificação: `docs/retomada-20261026/`.
+## Instrumento prospectivo e campanhas por host
 
-A campanha formal continua sem aprovação. O tamanho final da amostra e os controles precisam ser fechados antes da coleta da Etapa 3. O comparativo explicita as projeções condicionais para seis plataformas e a insuficiência de dados para projetar as outras cinco. Não há orçamento fixo de 90/110 jobs.
+`benchmark/v3/` contém **completion-sync-v3-integrity**, sem hooks de falha na produção. Mantém K cópias + sincronização final e cinco aquecimentos de B inteiro; modifica padrão/sentinela e escreve H2D PASS após conferir a cópia. A preparação mudou: não agrupar automaticamente v2/v3.
 
-Dois diagnósticos funcionais novos em Cidia/CUDA e Sirius/HIP confirmaram que o verificador H2D legado aceita as falhas injetadas; o protótipo forte detectou os 22 casos adversariais por backend, com controles sem falha aprovados. Esses tempos não entram na base de desempenho. Isso não demonstra erro físico nas medições históricas. A análise quantitativa B/K também avaliou duas formas globais simples em jobs retidos; as falhas de predição são relatadas, sem ajustar os dados para produzir um modelo favorável.
+Validação em CUDA/Cidia 833261 e HIP/Sirius 833262: 264 casos adversariais e 512 observações positivas por backend. Fontes, logs e as primeiras três coletas v3 completas/14.400 observações estão no arquivo versionado `reproducibility/evidence-archives/v3-start-20261026.tar.gz`, com hash e índice em `docs/evolucao-20261026/`. O lote continua no Slurm; o arquivo preserva somente o recorte fechado naquele instante.
 
-## Protocolo atual
+O plano científico revisto está em `workflow/plano-amostragem-v3-revisado-20261026.json`: piloto J20/N30, com critério explícito para a incerteza do desvio e análise de custo N/J antes da campanha final. O J8 original fica imutável como proveniência dos jobs já submetidos. `workflow/revisao-metodo-v3.json` retém novas submissões até implantar a revisão; jobs já enviados continuam. O dispatcher respeita essa retenção e a QoS normal. [Fundamentação e exemplos](docs/FUNDAMENTACAO-AMOSTRAGEM.md).
 
-O fatorial tem 160 condições: dez volumes de 1 KiB a 256 MiB; memória `pageable` ou `pinned`; direções H2D e D2H; e K=1, 4, 16 ou 64 chamadas. K divide o mesmo volume B, não multiplica os bytes transferidos.
+O novo recorte `v3-review-20261026.tar.gz` preserva oito jobs completos/38.400 observações; `manuscript/fundamentacao-20261026/` reconstrói o exemplo de J, os prefixos N e a duração integral. Cidia/Saude/Sirius requerem, no mesmo N30 e política descrita, 20/20/10min. Draco completou duas coletas em22min41–42s após o timeout20min; o próximo limite derivado é30min. O recorte operacional atualizado tem12jobs/57.600 observações e está em `v3-progress-20261026.tar.gz`; o exemplo estatístico/IC continua no recorte anterior de oito jobs. O dispatcher lê `workflow/janelas-v3-20261026.json`.
 
-No protocolo `completion-sync-v2`, o relógio monotônico do host cobre as K cópias e uma sincronização final da GPU. A sincronização anterior, alocação, inicialização, aquecimento e verificação de integridade ficam fora da janela. Os cinco warm-ups por condição transferem B inteiro em ambas as direções, mesmo quando a condição medida usa K chamadas; não há evidência atual de que isso invalide os dados, mas é uma escolha a congelar ou testar em piloto separado. O tempo é observado pelo host; a banda efetiva é B/T em GB/s decimais e deriva da mesma medida de tempo. Protocolos antigos, com outra fronteira de medição, devem permanecer separados.
-
-As medições são submetidas pelo Slurm em alocações autorizadas. Não rode o benchmark no frontend do PCAD. O ambiente Guix de análise não fixa kernel, driver nem estado físico da GPU; snapshots de antes/depois não provam que clock, temperatura ou link permaneceram constantes durante a bateria.
-
-## Reprodutibilidade
-
-A coleta preserva plano, fonte efetivamente executada, diferenças do Git, identificação do nó e da GPU, comandos, retornos, logs, dados brutos e hashes. O job Slurm 833139 reexecutou a análise R/RMarkdown de uma campanha Tupi4. Isso mostra reexecução analítica parcial; não repetiu a coleta e não reconstruiu o estudo inteiro num só fluxo. A reprodução física independente e a reconstrução completa das saídas finais continuam pendentes.
-
-Leia [o estado da reprodutibilidade](docs/REPRODUTIBILIDADE-ETAPA2.md) e [o cruzamento com as aulas de Lucas](docs/ADERENCIA-AULAS-LUCAS.md) antes de interpretar os resultados como finais.
-
-O novo fluxo reexecuta as 33 figuras suplementares e o balanço numérico a partir dos brutos congelados, reconstrói as 3.200 médias principais e confere onze CSVs e seis séries do PPTX:
+## Reexecutar a análise
 
 ```sh
 python3 scripts/reproduzir_candidata_etapa2.py --out /tmp/cmp223-reexecucao-nova
 ```
 
-Usar destino novo; dependências em `reproducibility/requirements-apresentacao-dados.txt`. O escopo não inclui todo script R histórico ou repetição física. Após commit/árvore limpa, `python3 scripts/preparar_candidata_revisada.py` gera `.tgz`, extrai e confere os bytes arquivados. O recibo `../entregas/ultima-candidata-revisada.json` identifica o pacote atual; a validação acompanha `docs/entrega-revisada-20261026/`. Revisão do autor, ensaio e submissão permanecem identificados separadamente.
+Usar destino novo. Dependências diretas: `reproducibility/requirements-apresentacao-dados.txt` (Python observado: 3.9.6, NumPy 2.0.2, Matplotlib 3.9.4). O comando extrai os arquivos versionados, reconstrói 3.200 médias principais, regenera figuras/balanço, confere tabelas numéricas e nove séries do PPTX, incluindo barras de IC e evidências/planejamento v3, fundamentação e custos. Não exige Git, GPU, Slurm ou SDK privado dos slides. Não reexecuta todo script R histórico nem repete medições físicas; fontes/ambientes/recibos R são preservados.
 
-## Arquivos principais
+Após commit e árvore limpa, `python3 scripts/preparar_candidata_revisada.py` cria `.tgz` com todos os arquivos rastreados e valida os bytes extraídos. O recibo `../entregas/ultima-candidata-revisada.json` identifica hash e commit; o estado aponta à versão correspondente. Runtime e banco Git não são incluídos. Autoria do PPTX usa SDK privado declarado no README da apresentação; os dados podem ser conferidos sem ele.
 
-- [Índice de continuidade da Etapa 2](docs/INDICE-ETAPA2.md): estado, evidências e arquivos de trabalho.
-- [Manuscrito parcial](manuscript/etapa2-parcial.md): promessas da Etapa 1, método, resultados e limites.
-- [Caderno computacional](analysis/etapa2.Rmd): transforma uma campanha identificada e registra parâmetros, saídas e proveniência.
-- [Apresentação revisada](presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx): dez slides principais e três apêndices, com objetos nativos e dados rastreáveis.
-- [Validação científica e plano da Etapa 3](docs/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md).
-- `manuscript/evidence/` e `docs/scientific-validation-20261025/`: recibos, auditorias e registros de execução.
-
-O projeto não tem um PDF de relatório da Etapa 2. O `Projeto.pdf` exige o diretório de trabalho em `.tgz`, sem pedir um PDF separado para a entrega parcial. A atividade no Moodle ainda não foi submetida.
+Uso de IA em [docs/uso-de-ia.md](docs/uso-de-ia.md). Revisão e ensaio do autor pendentes; Moodle não submetido. A entrega parcial e a aprovação da campanha formal são estados distintos.

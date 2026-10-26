@@ -1,0 +1,39 @@
+{
+  "accounting": "833268_1|TIMEOUT|0:0|00:20:12\n833268_1.batch|CANCELLED|0:15|00:20:13\n833268_1.extern|COMPLETED|0:0|00:20:12\n",
+  "retry": {
+    "node": "draco3",
+    "indices": [
+      1
+    ],
+    "attempt": 2,
+    "reason": "Only retry after confirmed TIMEOUT; same fixed experimental parameters and seed",
+    "previous_job": "833268",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--qos=normal",
+      "--partition=shared",
+      "--nodelist=draco3",
+      "--nodes=1",
+      "--ntasks=1",
+      "--cpus-per-task=1",
+      "--gres=gpu:1",
+      "--exclusive",
+      "--mem=4G",
+      "--time=01:00:00",
+      "--array=1",
+      "--job-name=cmp223-v3-cal-draco3",
+      "--output=/home/users/hhermany/cmp223-v3-campanhas-20261026T200145Z/draco3-%A_%a.out",
+      "--error=/home/users/hhermany/cmp223-v3-campanhas-20261026T200145Z/draco3-%A_%a.err",
+      "--wrap",
+      "python3 /home/users/hhermany/cmp223-v3-campanhas-20261026T200145Z/scripts/executar_lote_v3.py --plan /home/users/hhermany/cmp223-v3-campanhas-20261026T200145Z/workflow/calibracao-v3-por-host-20261026.json --node draco3"
+    ],
+    "returncode": 0,
+    "stdout": "833275\n",
+    "stderr": "",
+    "submitted_utc": "2026-10-26T20:35:44.503861+00:00"
+  },
+  "partial_data_used": false,
+  "failed_archive": "/home/users/hhermany/cmp223-v3-campanhas-20261026T200145Z/draco3-timeout-833268.tar.gz",
+  "failed_archive_sha256": "211f94253c6c2505eba4a4e7341806648f0c1ced6ba7c7c63a405b61f66ae364"
+}

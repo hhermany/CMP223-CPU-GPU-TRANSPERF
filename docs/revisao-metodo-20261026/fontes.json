@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-26",
+  "sources": [
+    {
+      "url": "https://www.cs.vu.nl/~bwn200/papers/werkhoven-ccgrid2014.pdf",
+      "sha256": "3e11c126e267b0e6ef94485c22b509788762e77064627b0ac45ff12624192b21",
+      "read_scope": "10 páginas; §V.A, parâmetros e validação, conferida; sem contagem explícita de repetições nessa seção"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vetter/shoc/master/src/cuda/level0/BusSpeedDownload.cu",
+      "sha256": "0dd9afeeefb2217aa4bfc07bbd231e3c3d413a5ee5ca0f88c654dbbb48460d21",
+      "read_scope": "Código completo177linhas; opção pinned, passes, eventosCUDA; URL móvel, bytes identificados por SHA256"
+    },
+    {
+      "local_path": "/Users/hhermany/Downloads/CMP223 - Aulas/Check-list-good-graphics-tableau-en.pdf",
+      "sha256": "0ecde2a1347514e60b8249b141bc6034b58a0759305c2307148ab72c30adaa2e",
+      "read_scope": "Página única, texto e renderização conferidos",
+      "preserved_path": "manuscript/references/checklist-graficos-recebido.pdf"
+    },
+    {
+      "url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc231.htm",
+      "read_scope": "Limite unilateral superior para sigma; fórmula sob normalidade"
+    },
+    {
+      "url": "https://www.itl.nist.gov/div898/handbook/pmd/section5/pmd512.htm",
+      "read_scope": "Predição de observação futura; variância residual + variância da média predita"
+    }
+  ],
+  "prior_sources": "docs/evolucao-20261026/fontes.json",
+  "copied_counts_from_comparable_benchmarks": false
+}

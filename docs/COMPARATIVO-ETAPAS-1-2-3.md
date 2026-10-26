@@ -1,6 +1,8 @@
+> Revisão vigente de amostragem/Slurm: `FUNDAMENTACAO-AMOSTRAGEM.md` e `workflow/plano-amostragem-v3-revisado-20261026.json`. Piloto P20/N30 fundamentado; J8 original preservado como proveniência. Deck ativo em `PROJETO.json`; números históricos não aprovam a campanha v3.
+
 # Da proposta entregue à parcial e à entrega final
 
-Registro de 26/10/2026. Este é o balanço do conteúdo científico do trabalho. Resultados preliminares não são certificados como leis gerais; execução correta de software, evidência sobre desempenho e inferência estatística têm alcances distintos.
+Registro de 26/10/2026. Atualização prospectiva: instrumento v3 limpo validado em CUDA/HIP e lote finito por host iniciado; ver `FUNDAMENTACAO-AMOSTRAGEM.md`, `../PROJETO.json` e manuscrito §10. As contagens/modelos/projeções abaixo referem-se à base histórica v2, salvo indicação explícita. Este é o balanço do conteúdo científico do trabalho. Resultados preliminares não são certificados como leis gerais; execução correta de software, evidência sobre desempenho e inferência estatística têm alcances distintos.
 
 ## 1. O problema, em linguagem direta
 

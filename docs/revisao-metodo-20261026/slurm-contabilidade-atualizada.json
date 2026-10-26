@@ -1,0 +1,145 @@
+{
+  "observed_utc": "2026-10-26T21:22:05.149055+00:00",
+  "command": [
+    "sacct",
+    "-X",
+    "-n",
+    "-P",
+    "-j",
+    "833264,833269,833274,833280,833283,833275,833277,833267,833270,833265,833266,833276,833268",
+    "--format=JobIDRaw,State,ElapsedRaw,TimelimitRaw,ExitCode,NodeList,Start,End"
+  ],
+  "timezone": "America/Sao_Paulo",
+  "jobs": [
+    {
+      "job_id": "833264",
+      "state": "COMPLETED",
+      "elapsed_seconds": 918,
+      "requested_minutes": 20,
+      "exit_code": "0:0",
+      "node": "cidia",
+      "start_slurm_local": "2026-10-26T17:01:46",
+      "end_slurm_local": "2026-10-26T17:17:04"
+    },
+    {
+      "job_id": "833269",
+      "state": "COMPLETED",
+      "elapsed_seconds": 919,
+      "requested_minutes": 20,
+      "exit_code": "0:0",
+      "node": "cidia",
+      "start_slurm_local": "2026-10-26T17:17:05",
+      "end_slurm_local": "2026-10-26T17:32:24"
+    },
+    {
+      "job_id": "833274",
+      "state": "COMPLETED",
+      "elapsed_seconds": 919,
+      "requested_minutes": 20,
+      "exit_code": "0:0",
+      "node": "cidia",
+      "start_slurm_local": "2026-10-26T17:32:41",
+      "end_slurm_local": "2026-10-26T17:48:00"
+    },
+    {
+      "job_id": "833280",
+      "state": "COMPLETED",
+      "elapsed_seconds": 921,
+      "requested_minutes": 20,
+      "exit_code": "0:0",
+      "node": "cidia",
+      "start_slurm_local": "2026-10-26T17:48:16",
+      "end_slurm_local": "2026-10-26T18:03:37"
+    },
+    {
+      "job_id": "833283",
+      "state": "COMPLETED",
+      "elapsed_seconds": 920,
+      "requested_minutes": 20,
+      "exit_code": "0:0",
+      "node": "cidia",
+      "start_slurm_local": "2026-10-26T18:03:53",
+      "end_slurm_local": "2026-10-26T18:19:13"
+    },
+    {
+      "job_id": "833266",
+      "state": "COMPLETED",
+      "elapsed_seconds": 235,
+      "requested_minutes": 20,
+      "exit_code": "0:0",
+      "node": "sirius",
+      "start_slurm_local": "2026-10-26T17:03:17",
+      "end_slurm_local": "2026-10-26T17:07:12"
+    },
+    {
+      "job_id": "833265",
+      "state": "COMPLETED",
+      "elapsed_seconds": 236,
+      "requested_minutes": 20,
+      "exit_code": "0:0",
+      "node": "sirius",
+      "start_slurm_local": "2026-10-26T17:07:12",
+      "end_slurm_local": "2026-10-26T17:11:08"
+    },
+    {
+      "job_id": "833267",
+      "state": "COMPLETED",
+      "elapsed_seconds": 858,
+      "requested_minutes": 20,
+      "exit_code": "0:0",
+      "node": "saude",
+      "start_slurm_local": "2026-10-26T17:12:58",
+      "end_slurm_local": "2026-10-26T17:27:16"
+    },
+    {
+      "job_id": "833268",
+      "state": "TIMEOUT",
+      "elapsed_seconds": 1212,
+      "requested_minutes": 20,
+      "exit_code": "0:0",
+      "node": "draco3",
+      "start_slurm_local": "2026-10-26T17:12:58",
+      "end_slurm_local": "2026-10-26T17:33:10"
+    },
+    {
+      "job_id": "833270",
+      "state": "COMPLETED",
+      "elapsed_seconds": 856,
+      "requested_minutes": 20,
+      "exit_code": "0:0",
+      "node": "saude",
+      "start_slurm_local": "2026-10-26T17:27:32",
+      "end_slurm_local": "2026-10-26T17:41:48"
+    },
+    {
+      "job_id": "833275",
+      "state": "COMPLETED",
+      "elapsed_seconds": 1362,
+      "requested_minutes": 60,
+      "exit_code": "0:0",
+      "node": "draco3",
+      "start_slurm_local": "2026-10-26T17:35:44",
+      "end_slurm_local": "2026-10-26T17:58:26"
+    },
+    {
+      "job_id": "833276",
+      "state": "COMPLETED",
+      "elapsed_seconds": 235,
+      "requested_minutes": 20,
+      "exit_code": "0:0",
+      "node": "sirius",
+      "start_slurm_local": "2026-10-26T17:37:12",
+      "end_slurm_local": "2026-10-26T17:41:07"
+    },
+    {
+      "job_id": "833277",
+      "state": "COMPLETED",
+      "elapsed_seconds": 1361,
+      "requested_minutes": 60,
+      "exit_code": "0:0",
+      "node": "draco3",
+      "start_slurm_local": "2026-10-26T17:58:41",
+      "end_slurm_local": "2026-10-26T18:21:22"
+    }
+  ]
+}

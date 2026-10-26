@@ -1,0 +1,24 @@
+{
+  "observed_utc": "2026-10-26T20:37:12.700583+00:00",
+  "sources": [
+    {
+      "name": "Jain: Comparing Systems Using Sample Data",
+      "url": "https://www.cse.wustl.edu/~jain/cse567-17/ftp/k_13cs.pdf",
+      "sha256": "34eecb4bc1129d8dc056f1d3f0594c585b2a7cac92f0d60ce4acfd04ec903c5a",
+      "pages": 43,
+      "consulted": "small-sample CI and sample size; slides9,34–35; not full textbook"
+    },
+    {
+      "name": "Kalibera and Jones: Rigorous Benchmarking in Reasonable Time",
+      "url": "https://kar.kent.ac.uk/33611/45/p63-kaliber.pdf",
+      "sha256": "b50fb85079cbaea9524eb202393a60807dd3fc270d91eb80de5dba0faf02dbab",
+      "consulted": "Sections9.1–9.3 on multi-level repetitions, pilot and real experiment"
+    },
+    {
+      "name": "PCAD manual",
+      "url": "https://pcad.inf.ufrgs.br/",
+      "sha256": "50552a8bd4dc1df5dd2266d7fb24ebe81973e3302f573f9051e3da47b3222edc",
+      "consulted": "workload/frontend restrictions and controls in GPU allocations"
+    }
+  ]
+}

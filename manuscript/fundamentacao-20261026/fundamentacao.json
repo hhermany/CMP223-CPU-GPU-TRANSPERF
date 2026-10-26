@@ -1,0 +1,373 @@
+{
+  "status": "METHOD_REVIEW_NOT_SUBMISSION_APPROVAL",
+  "raw_jobs": 8,
+  "raw_observations": 38400,
+  "workload": {
+    "N": 30,
+    "conditions": 160,
+    "observations": 4800,
+    "measured_copy_calls": 102000,
+    "warmup_copy_calls": 48000,
+    "prefill_copy_calls": 4800,
+    "post_h2d_copy_calls": 2400,
+    "measured_bytes": 171798528000,
+    "warmup_bytes": 1717985280000,
+    "prefill_bytes": 171798528000,
+    "post_h2d_bytes": 85899264000,
+    "total_api_payload_bytes": 2147481600000
+  },
+  "jobs": [
+    {
+      "node": "cidia",
+      "job_id": "833264",
+      "index": 1,
+      "N": 30,
+      "rows": 4800,
+      "slurm_seconds": 918,
+      "compile_seconds": 3.8610366452485323,
+      "collector_seconds": 912.3305510319769,
+      "benchmark_process_seconds": 910.645239,
+      "sum_measured_windows_seconds": 32.46987748399996,
+      "process_outside_windows_seconds": 878.175361516,
+      "measured_fraction_of_slurm": 0.03537023691067533
+    },
+    {
+      "node": "cidia",
+      "job_id": "833269",
+      "index": 2,
+      "N": 30,
+      "rows": 4800,
+      "slurm_seconds": 919,
+      "compile_seconds": 3.6936828084290028,
+      "collector_seconds": 914.4928616452962,
+      "benchmark_process_seconds": 913.483855,
+      "sum_measured_windows_seconds": 32.61468399399993,
+      "process_outside_windows_seconds": 880.869171006,
+      "measured_fraction_of_slurm": 0.035489318818280664
+    },
+    {
+      "node": "cidia",
+      "job_id": "833274",
+      "index": 3,
+      "N": 30,
+      "rows": 4800,
+      "slurm_seconds": 919,
+      "compile_seconds": 3.6714092046022415,
+      "collector_seconds": 914.4354806263,
+      "benchmark_process_seconds": 913.436123,
+      "sum_measured_windows_seconds": 32.59784112999994,
+      "process_outside_windows_seconds": 880.8382818700001,
+      "measured_fraction_of_slurm": 0.03547099143634379
+    },
+    {
+      "node": "saude",
+      "job_id": "833267",
+      "index": 1,
+      "N": 30,
+      "rows": 4800,
+      "slurm_seconds": 858,
+      "compile_seconds": 4.913681156933308,
+      "collector_seconds": 851.9484011828899,
+      "benchmark_process_seconds": 850.862041,
+      "sum_measured_windows_seconds": 17.470083033999995,
+      "process_outside_windows_seconds": 833.391957966,
+      "measured_fraction_of_slurm": 0.02036140213752913
+    },
+    {
+      "node": "saude",
+      "job_id": "833270",
+      "index": 2,
+      "N": 30,
+      "rows": 4800,
+      "slurm_seconds": 856,
+      "compile_seconds": 4.968045741319656,
+      "collector_seconds": 849.5990433301777,
+      "benchmark_process_seconds": 848.508486,
+      "sum_measured_windows_seconds": 17.315415228000067,
+      "process_outside_windows_seconds": 831.1930707719998,
+      "measured_fraction_of_slurm": 0.020228288817757088
+    },
+    {
+      "node": "sirius",
+      "job_id": "833265",
+      "index": 2,
+      "N": 30,
+      "rows": 4800,
+      "slurm_seconds": 236,
+      "compile_seconds": 2.1952437683939934,
+      "collector_seconds": 232.17805945500731,
+      "benchmark_process_seconds": 231.206994,
+      "sum_measured_windows_seconds": 10.917798169999974,
+      "process_outside_windows_seconds": 220.28919583000004,
+      "measured_fraction_of_slurm": 0.04626185665254227
+    },
+    {
+      "node": "sirius",
+      "job_id": "833266",
+      "index": 1,
+      "N": 30,
+      "rows": 4800,
+      "slurm_seconds": 235,
+      "compile_seconds": 2.2133541516959667,
+      "collector_seconds": 231.31774580292404,
+      "benchmark_process_seconds": 229.521975,
+      "sum_measured_windows_seconds": 10.848701380000042,
+      "process_outside_windows_seconds": 218.67327361999995,
+      "measured_fraction_of_slurm": 0.04616468672340444
+    },
+    {
+      "node": "sirius",
+      "job_id": "833276",
+      "index": 3,
+      "N": 30,
+      "rows": 4800,
+      "slurm_seconds": 235,
+      "compile_seconds": 2.173401288688183,
+      "collector_seconds": 231.64655875973403,
+      "benchmark_process_seconds": 230.480132,
+      "sum_measured_windows_seconds": 10.902066806000013,
+      "process_outside_windows_seconds": 219.57806519399998,
+      "measured_fraction_of_slurm": 0.046391773642553244
+    }
+  ],
+  "walltime_by_node": [
+    {
+      "node": "cidia",
+      "status": "CONDITIONAL_PER_JOB_PREDICTION",
+      "complete_jobs": 3,
+      "observed_seconds": [
+        918,
+        919,
+        919
+      ],
+      "mean_seconds": 918.6666666666666,
+      "sd_seconds": 0.5773502691896257,
+      "prediction_level": 0.99,
+      "prediction_upper_seconds": 923.3097044895221,
+      "reserve_seconds": 120,
+      "rounding_seconds": 300,
+      "requested_seconds": 1200
+    },
+    {
+      "node": "saude",
+      "status": "CONDITIONAL_PER_JOB_PREDICTION",
+      "complete_jobs": 2,
+      "observed_seconds": [
+        858,
+        856
+      ],
+      "mean_seconds": 857,
+      "sd_seconds": 1.4142135623730951,
+      "prediction_level": 0.99,
+      "prediction_upper_seconds": 912.1147503549921,
+      "reserve_seconds": 120,
+      "rounding_seconds": 300,
+      "requested_seconds": 1200
+    },
+    {
+      "node": "sirius",
+      "status": "CONDITIONAL_PER_JOB_PREDICTION",
+      "complete_jobs": 3,
+      "observed_seconds": [
+        236,
+        235,
+        235
+      ],
+      "mean_seconds": 235.33333333333334,
+      "sd_seconds": 0.5773502691896257,
+      "prediction_level": 0.99,
+      "prediction_upper_seconds": 239.97637115618883,
+      "reserve_seconds": 120,
+      "rounding_seconds": 300,
+      "requested_seconds": 600
+    }
+  ],
+  "worked_examples": [
+    {
+      "node": "cidia",
+      "pilot_J": 3,
+      "N": 30,
+      "condition": [
+        "1024",
+        "pageable",
+        "D2H",
+        "1"
+      ],
+      "mean_ms": 0.007399544444444444,
+      "sd_job_means_ms": 0.0006509540565229653,
+      "cv": 0.08797218009977623,
+      "J": 15,
+      "halfwidth_relative_now": 0.21853501017074572,
+      "t_at_projected_J": 2.144786687917801,
+      "halfwidth_relative_at_projected_J": 0.0487173695104762,
+      "J_parameter_sensitivity": 323
+    },
+    {
+      "node": "saude",
+      "pilot_J": 2,
+      "N": 30,
+      "condition": [
+        "4194304",
+        "pageable",
+        "D2H",
+        "1"
+      ],
+      "mean_ms": 0.5955611999999999,
+      "sd_job_means_ms": 0.04193652329318681,
+      "cv": 0.07041513666972735,
+      "J": 11,
+      "halfwidth_relative_now": 0.6326549022411616,
+      "t_at_projected_J": 2.228138851986272,
+      "halfwidth_relative_at_projected_J": 0.0473055324913405,
+      "J_parameter_sensitivity": 4125
+    },
+    {
+      "node": "sirius",
+      "pilot_J": 3,
+      "N": 30,
+      "condition": [
+        "16777216",
+        "pageable",
+        "D2H",
+        "1"
+      ],
+      "mean_ms": 1.1123891777777777,
+      "sd_job_means_ms": 0.09614932537497388,
+      "cv": 0.08643497014871324,
+      "J": 14,
+      "halfwidth_relative_now": 0.21471636896043228,
+      "t_at_projected_J": 2.160368656462791,
+      "halfwidth_relative_at_projected_J": 0.04990606595666337,
+      "J_parameter_sensitivity": 310
+    }
+  ],
+  "mean_ci_common_condition": [
+    {
+      "node": "cidia",
+      "bytes": 1024,
+      "host_memory": "pageable",
+      "direction": "D2H",
+      "k": 1,
+      "N": 30,
+      "J": 3,
+      "mean_us": 7.3995444444444445,
+      "halfwidth_us": 1.6170595204255533,
+      "relative_halfwidth": 0.21853501017074595,
+      "error_bar_percentage": 21.853501017074596
+    },
+    {
+      "node": "saude",
+      "bytes": 1024,
+      "host_memory": "pageable",
+      "direction": "D2H",
+      "k": 1,
+      "N": 30,
+      "J": 2,
+      "mean_us": 8.359733333333333,
+      "halfwidth_us": 1.2989976641949346,
+      "relative_halfwidth": 0.15538745225464942,
+      "error_bar_percentage": 15.538745225464943
+    },
+    {
+      "node": "sirius",
+      "bytes": 1024,
+      "host_memory": "pageable",
+      "direction": "D2H",
+      "k": 1,
+      "N": 30,
+      "J": 3,
+      "mean_us": 40.469,
+      "halfwidth_us": 0.6522839670972999,
+      "relative_halfwidth": 0.016118114287412583,
+      "error_bar_percentage": 1.6118114287412586
+    }
+  ],
+  "pilot_sigma_factors": [
+    {
+      "J": 3,
+      "upper_sigma_95_over_sample_sd": 4.415396442701796
+    },
+    {
+      "J": 8,
+      "upper_sigma_95_over_sample_sd": 1.7971507316515405
+    },
+    {
+      "J": 19,
+      "upper_sigma_95_over_sample_sd": 1.3844999129118185
+    },
+    {
+      "J": 20,
+      "upper_sigma_95_over_sample_sd": 1.3704103976822322
+    },
+    {
+      "J": 30,
+      "upper_sigma_95_over_sample_sd": 1.2797046616093053
+    }
+  ],
+  "minimum_pilot_for_factor_1_4": 19,
+  "fixed_initial_pilot": {
+    "J": 20,
+    "N": 30,
+    "reason": "Kalibera/Jones initial-experiment guidance plus an explicit normal-theory planning criterion: 95% one-sided upper sigma <=1.4 sample SD; minimum J19, round to J20. Not a guarantee or a requirement imposed by the paper."
+  },
+  "prefix_N_analysis": "Exploratory prefixes of the same jobs; costs assume linear full-grid repetition, no N-dependent state change. Not independent pilots or formal N selection.",
+  "walltime_policy": "99% one-sided normal prediction for one future same-protocol job, +120s engineering reserve, ceil to 5min, minimum10min; censored failures excluded from fitted times and retained separately.",
+  "proof": [
+    {
+      "node": "cidia",
+      "job_id": "833264",
+      "csv": "results/cidia/job-833264/campaigns/v3-cidia-833264_20261026T200151Z/transfer.csv",
+      "csv_sha256": "343b4d6657c8dabac44498d7b909e0a04bb67d600b1b712f863e569696926458",
+      "source_sha256": "ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833269",
+      "csv": "results/cidia/job-833269/campaigns/v3-cidia-833269_20261026T201710Z/transfer.csv",
+      "csv_sha256": "276396fdcb658fc8be61d7c07108ba741de94105cd473b4ccdca303653ad1ef6",
+      "source_sha256": "ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833274",
+      "csv": "results/cidia/job-833274/campaigns/v3-cidia-833274_20261026T203245Z/transfer.csv",
+      "csv_sha256": "72eec04eb59905dc9b928c8c9230a02f048fb4cf4fa70d0505a974b62dcb6e19",
+      "source_sha256": "ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6"
+    },
+    {
+      "node": "saude",
+      "job_id": "833267",
+      "csv": "results/saude/job-833267/campaigns/v3-saude-833267_20261026T201304Z/transfer.csv",
+      "csv_sha256": "ae13a0b644beacaa16ff3e3deb1d39fc8ef19ff2c224b0693f3bb03effce2817",
+      "source_sha256": "ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6"
+    },
+    {
+      "node": "saude",
+      "job_id": "833270",
+      "csv": "results/saude/job-833270/campaigns/v3-saude-833270_20261026T202738Z/transfer.csv",
+      "csv_sha256": "f59c0042318c6b17a311dc1976813bbb3df3f2af8635a9ec1cd70d0f63bbcb8f",
+      "source_sha256": "ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6"
+    },
+    {
+      "node": "sirius",
+      "job_id": "833265",
+      "csv": "results/sirius/job-833265/campaigns/v3-sirius-833265_20261026T200715Z/transfer.csv",
+      "csv_sha256": "bc0fa6b008f4aab046438c6a46cd7a48f3b3bc99eb7bfba006d067b65b48c58f",
+      "source_sha256": "0464fad00c2e3183020180e41d724f02a621ea0c7f2c3eed2c2b139842b3f604"
+    },
+    {
+      "node": "sirius",
+      "job_id": "833266",
+      "csv": "results/sirius/job-833266/campaigns/v3-sirius-833266_20261026T200320Z/transfer.csv",
+      "csv_sha256": "35005834ff5dddc2fc5a8673a6eb9349ea8344effa4cae19d23e76a7aa8eff1e",
+      "source_sha256": "0464fad00c2e3183020180e41d724f02a621ea0c7f2c3eed2c2b139842b3f604"
+    },
+    {
+      "node": "sirius",
+      "job_id": "833276",
+      "csv": "results/sirius/job-833276/campaigns/v3-sirius-833276_20261026T203715Z/transfer.csv",
+      "csv_sha256": "0e6765b74a7cb5be2780081f4940aba72dd03719cc914a98accba1da5a5f8f71",
+      "source_sha256": "0464fad00c2e3183020180e41d724f02a621ea0c7f2c3eed2c2b139842b3f604"
+    }
+  ]
+}

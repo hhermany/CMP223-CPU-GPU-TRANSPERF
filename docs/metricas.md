@@ -276,10 +276,7 @@ efetivamente reportada nos resultados. A distinção importa porque, como
 descrito abaixo, a etapa 1 sozinha se mostrou insuficiente para garantir a
 meta de precisão em pelo menos uma das máquinas já medidas.
 
-**Justificativa qualitativa (Jain):**
-- Jain recomenda apresentar medidas de dispersão (mediana, média, min, max).
-- 30+ repetições permite calcular essas métricas com alguma robustez.
-- Compatível com prática em benchmarks de sistemas (SHOC usa 10–30 repetições tipicamente).
+**Registro histórico revisto em26/10/2026:** a justificativa qualitativa anterior associava N30 a robustez e a supostas10–30 passagens típicas do SHOC. Essa quantidade não foi sustentada pela fonte e não é fundamento vigente. Apresentar dispersão não determina N; o desenho atual separa N/J, usa precisão e custo, conforme `FUNDAMENTACAO-AMOSTRAGEM.md` e o plano revisado. As contas abaixo preservam os pilotos antigos pinned/K1, sem aprovar a grade atual.
 
 ### Etapa 1 — projeção do N a partir de um piloto curto (Hoefler & Belli)
 

@@ -1,3 +1,13 @@
+## Atualização: apresentação de evolução e protocolo v3
+
+O autor solicitou incorporar comparativos, achados, mudanças e planejamento ao PPT, corrigir a continuidade do Git e iniciar campanhas por host. O agente editou por importação o deck anterior, acrescentou quadros nativos e fontes científicas nas notas, organizou o contrato `PROJETO.json` e a configuração das onze plataformas, preservando o histórico. Recriou por API os gráficos cujos workbooks o importador não manteve, usando as mesmas séries completas dos CSVs.
+
+O agente implementou a versão limpa v3 CUDA/HIP, seu validador adversarial, o worker que reutiliza o coletor e um dispatcher leve de passagem única. Validou em Slurm833261/833262 e iniciou o lote finito por host. Esses dados e diagnósticos não foram misturados à base v2; o primeiro arquivo preservado contém três coletas/14.400 observações. Escreveu análise de planejamento e testes de quantis/projeções, sem produzir medições por IA. A escolha J8 é operacional e declarada; a decisão formal continua aberta.
+
+Entradas: fontes e dados reais, requisitos/aulas, fontes primárias Jain/Kalibera-Jones e manual PCAD, estado efetivo do Slurm. Critérios: casos corretos/errados, hashes, grade, reexecução, comparação numérica, inspeção das renderizações e contrato de arquivos. Revisão/ensaio humanos e Moodle não executados.
+
+---
+
 # Uso de inteligência artificial
 
 ## Estado vigente da candidata revisada — 26/10/2026
@@ -98,3 +108,8 @@ Após o pedido de sincronização com as aulas, o agente leu diretamente os 19 P
 O agente escreveu `analysis/apresentacao_dados.py`, o caderno/figuras/CSVs gerados em `manuscript/apresentacao-dados-20261026/`, e o cruzamento `docs/SINCRONIZACAO-AULAS-2026-10-26.md`. Os dados de entrada são onze campanhas suplementares N30 já coletadas, preservadas no arquivo de 38 campanhas; não são valores criados pelo modelo. Métodos de classes, seleção pós-coleta por CV, métricas, N/J, transformações e limites estão explícitos. A revisão de controles corrige a disponibilidade documentada no PCAD; não mudou o estado do cluster nem retroativamente o protocolo dos dados.
 
 Critérios computacionais de aceitação: hashes das entradas, fatorial e ordem completos, zero remoções/imputações, estatísticas comparadas a resultados preservados, soma das probabilidades e reexecução dos artefatos. A inspeção visual é do agente. A validação e interpretação humana exigidas pelo enunciado continuam pendentes; publicar o código não equivale a essa validação.
+
+
+### Revisão solicitada pelo autor: números de testes e custo
+
+A crítica de26/10 motivou confrontar as antigas justificativasN com os pilotos pinned/K1, consultar seções primárias deJain/Kalibera/vanWerkhoven e códigoSHOC, derivar contagens funcionais e workload, refazer custoN/J e incorporar duraçãoSlurm real. A IA propôs o critério explícito de incerteza do desvio para o pilotoJ20; trata-se de escolha declarada do projeto, não prescrição da literatura. Gráficos e intervalos usam CSVs reais/API; o exportador que omitiu as barras de erro foi identificado e substituído por segmentos deIC nativos conferidos numericamente. Nenhuma revisão humana, independência estatística ou amostra formal suficiente é presumida.

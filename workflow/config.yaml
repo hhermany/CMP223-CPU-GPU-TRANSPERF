@@ -1,138 +1,107 @@
-# Configuração do Snakefile -- um registro por plataforma já usada no
-# projeto.
-#
-# "n_p_formal_bmdk" é o N de repetições DECIDIDO (não recalculado
-# automaticamente) para a campanha de validação formal daquela plataforma,
-# NO DESENHO ATUAL B x M x D x K (C=160 condições/plataforma, desde
-# 2026-09-09/10) -- ver docs/desenho-experimental.md, docs/metricas.md,
-# seção "Número de repetições", e claude/auditoria-repo-e-plano.md. A regra
-# `campanha_<maquina>` do Snakefile RECUSA rodar enquanto este campo estiver
-# `null` -- nenhuma plataforma tem esse N decidido ainda (2026-09-10):
-# nenhum piloto que cobrisse pageable/K>1 foi rodado até agora (ver nota em
-# "n_p_historico_bmk_pinned_only" abaixo).
-#
-# "n_p_historico_bmk_pinned_only" preserva, só como PROVENIÊNCIA/histórico,
-# os N decididos ATÉ 2026-09-09 sob o desenho ANTERIOR (C=20: só
-# `host_memory=pinned`, sem K -- antes de M e K existirem como fatores).
-# Esses valores NÃO devem ser copiados para n_p_formal_bmdk sem antes rodar
-# um piloto B x M x D x K novo (que cubra pageable e K>1) e redimensionar
-# com scripts/dimensionar_n.py -- o próprio script já agrupa corretamente
-# por (bytes, direction, host_memory, k) e escolhe o pior caso entre todas
-# as combinações do CSV de entrada; o problema nunca foi o script, foi que
-# os pilotos usados até agora nunca mostraram a ele uma condição
-# pageable/K>1 (ver docs/metricas.md, "Notação: níveis, condições e
-# repetições"). Nenhuma regra do Snakefile lê mais este campo.
-#
-# Adicionar uma plataforma nova é só adicionar uma entrada aqui -- nenhuma
-# regra do Snakefile precisa mudar.
-
-sizes: [1024, 4096, 16384, 65536, 262144, 1048576, 4194304, 16777216, 67108864, 268435456]
-seed: 22301
-warmup: 5
-piloto_repetitions: 10
-
-# Fatores M (memória host) e K (granularidade), desenho B x M x D x K
-# (2026-09-09, ver docs/desenho-experimental.md). k_levels só é válido se
-# todo tamanho em "sizes" acima for divisível por cada nível de k (ver
-# validação em coletar_campanha.py e no próprio benchmark). Trocar aqui não
-# exige mudança em nenhuma regra do Snakefile.
-#
-# k_levels FECHADO em 2026-09-09 (não é mais placeholder) a partir de um
-# piloto real de overhead/banda em poti2 (RTX 4070, job 820374, N=10,
-# 960 medições, --k-levels 1 2 4 8 16 32 64 128 --sizes 1048576 16777216
-# 268435456) analisado por scripts/estimar_overhead_k.py -- que ajusta
-# T_ms = beta0 + alfa*K + G*bytes por regressão sobre os dados reais
-# (mesma forma do modelo alfa-beta de Hockney, "The communication
-# challenge for MPP", Parallel Computing 20(3):389-398, 1994, e do modelo
-# especifico p/ CPU-GPU de van Werkhoven, Maassen, Seinstra & Bal,
-# "Performance models for CPU-GPU data transfers", CCGrid 2014,
-# doi:10.1109/CCGrid.2014.16). Ajuste teve R^2 >= 0,994 nas 4 combinacoes
-# direcao x memoria (R^2 = 1,0000 em ambas pinned). Overhead por chamada
-# medido: ~3,4-3,8 us (pinned) vs. ~14,4-16,4 us (pageable) -- pageable
-# tem overhead ~4x maior e banda assintotica ~metade da pinned neste node,
-# consistente com o staging interno que o driver faz para pageable.
-# "Tamanho de chunk na virada" overhead<->banda medido: ~87-89 KiB
-# (pinned), ~193-223 KiB (pageable).
-#
-# k_levels=[1,4,16,64] (espacamento x4, igual ao de "sizes" acima) foi
-# escolhido para que, dentro da faixa de tamanhos ja usada no projeto
-# (1 KiB a 256 MiB), pelo menos os tamanhos medios/grandes (1 MiB a
-# 64 MiB) cheguem perto ou atravessem essa virada -- tamanhos pequenos
-# (<=64 KiB) ja nascem dominados por overhead mesmo em K=1 (nenhum K
-# os traz de volta pra banda; o esperado ali e so degradacao monotonica
-# com K crescente, um resultado valido por si so). Nao foi escolhido um K
-# ainda maior (256/512/1024) para conter o custo total de campanha: cada
-# nivel de K a mais multiplica o numero de medicoes (K x M x B x D).
-#
-# Limitacao conhecida, registrada explicitamente: alfa e G medidos aqui
-# sao especificos do poti2 (RTX 4070, PCIe Gen4) -- nao foi repetido este
-# piloto nas demais 8 plataformas do inventario (algumas com PCIe/driver
-# bem mais antigos, ex. draco1/Tesla K20m) por restricao de tempo em
-# 2026-09-09. k_levels e global (nao por maquina) nesta decisao; refinar
-# por maquina fica como melhoria futura caso a campanha formal mostre que
-# a virada varia muito entre plataformas. Ver claude/rodadas-12-13-14-bmdk.md
-# (projeto Claude) para o detalhe completo desta decisao.
-memory_modes: [pageable, pinned]
-k_levels: [1, 4, 16, 64]
-
-machines:
-  beagle:
-    partition: beagle
-    nodelist: beagle
-    accelerator: cuda
-    n_p_formal_bmdk: null
-    n_p_historico_bmk_pinned_only: 30
-  cidia:
-    partition: cidia
-    nodelist: cidia
-    accelerator: cuda
-    n_p_formal_bmdk: null
-    n_p_historico_bmk_pinned_only: 30
-  grace1:
-    partition: grace
-    nodelist: grace1
-    accelerator: cuda
-    n_p_formal_bmdk: null
-    n_p_historico_bmk_pinned_only: 30
-  poti2:
-    partition: poti
-    nodelist: poti2
-    accelerator: cuda
-    n_p_formal_bmdk: null
-    n_p_historico_bmk_pinned_only: 30
-  tupi3:
-    partition: tupi
-    nodelist: tupi3
-    accelerator: cuda
-    n_p_formal_bmdk: null
-    n_p_historico_bmk_pinned_only: 30
-  lunaris:
-    partition: lunaris
-    nodelist: lunaris
-    accelerator: rocm
-    n_p_formal_bmdk: null
-    n_p_historico_bmk_pinned_only: 50
-  hype5:
-    partition: hype
-    nodelist: hype5
-    accelerator: cuda
-    n_p_formal_bmdk: null
-    n_p_historico_bmk_pinned_only: 50
-  draco1:
-    partition: shared
-    nodelist: draco1
-    accelerator: cuda
-    n_p_formal_bmdk: null
-    n_p_historico_bmk_pinned_only: 60
-  blaise:
-    partition: blaise
-    nodelist: blaise
-    accelerator: cuda
-    n_p_formal_bmdk: null
-    n_p_historico_bmk_pinned_only: 40  # decidido em 2026-09-08 a partir do
-             # piloto real (job 819682): pior caso bytes=65536/H2D,
-             # CoV=11,85%, n_proj(e=5%)=28,73 -- ver docs/metricas.md. Esse
-             # piloto e esse N são do desenho ANTERIOR (pinned/K=1 só, ver
-             # nota no topo do arquivo) -- não foram usados para nenhuma
-             # campanha de validação (nem sob o desenho antigo, nem sob o
-             # atual).
+{
+  "generated_from": "workflow/escopo-etapa2.json",
+  "execution_entrypoint": "scripts/executar_lote_v3.py",
+  "historical_workflow": "workflow/historico/Snakefile-etapa1.txt",
+  "sizes": [
+    1024,
+    4096,
+    16384,
+    65536,
+    262144,
+    1048576,
+    4194304,
+    16777216,
+    67108864,
+    268435456
+  ],
+  "memory_modes": [
+    "pageable",
+    "pinned"
+  ],
+  "k_levels": [
+    1,
+    4,
+    16,
+    64
+  ],
+  "warmup": 5,
+  "machines": {
+    "beagle": {
+      "partition": "beagle",
+      "nodelist": "beagle",
+      "accelerator": "cuda",
+      "formal_N": null,
+      "formal_J": null
+    },
+    "saude": {
+      "partition": "saude",
+      "nodelist": "saude",
+      "accelerator": "cuda",
+      "formal_N": null,
+      "formal_J": null
+    },
+    "cidia": {
+      "partition": "cidia",
+      "nodelist": "cidia",
+      "accelerator": "cuda",
+      "formal_N": null,
+      "formal_J": null
+    },
+    "poti2": {
+      "partition": "poti",
+      "nodelist": "poti2",
+      "accelerator": "cuda",
+      "formal_N": null,
+      "formal_J": null
+    },
+    "tupi4": {
+      "partition": "tupi",
+      "nodelist": "tupi4",
+      "accelerator": "cuda",
+      "formal_N": null,
+      "formal_J": null
+    },
+    "grace2": {
+      "partition": "grace",
+      "nodelist": "grace2",
+      "accelerator": "cuda",
+      "formal_N": null,
+      "formal_J": null
+    },
+    "lunaris": {
+      "partition": "lunaris",
+      "nodelist": "lunaris",
+      "accelerator": "hip",
+      "formal_N": null,
+      "formal_J": null
+    },
+    "sirius": {
+      "partition": "sirius",
+      "nodelist": "sirius",
+      "accelerator": "hip",
+      "formal_N": null,
+      "formal_J": null
+    },
+    "hype5": {
+      "partition": "hype",
+      "nodelist": "hype5",
+      "accelerator": "cuda",
+      "formal_N": null,
+      "formal_J": null
+    },
+    "draco3": {
+      "partition": "shared",
+      "nodelist": "draco3",
+      "accelerator": "cuda",
+      "formal_N": null,
+      "formal_J": null
+    },
+    "blaise": {
+      "partition": "blaise",
+      "nodelist": "blaise",
+      "accelerator": "cuda",
+      "formal_N": null,
+      "formal_J": null
+    }
+  }
+}

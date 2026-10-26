@@ -1,0 +1,14 @@
+{
+  "observed_utc": "2026-10-26T20:37:12.700583+00:00",
+  "command": "python3 -m unittest discover -s scripts -p 'test_*.py'",
+  "tests": 50,
+  "returncode": 0,
+  "result": "OK",
+  "includes": [
+    "reference t/chi-square quantiles",
+    "960 historical R projections",
+    "implicit legacy submit blocked",
+    "finite coordinator holds new failures and recognizes acknowledged retry"
+  ],
+  "human_review": "PENDING"
+}

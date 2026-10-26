@@ -1,3 +1,5 @@
+> Estado atual: `PROJETO.json`. As seções anteriores preservam resultados/coortes v2; a seção 10 registra o instrumento v3 e o lote prospectivo iniciado após a revisão do autor.
+
 > **Atualização de escopo de 26/10:** o pedido direto atual preserva as 11 plataformas prometidas, incluindo Draco e Sirius. A interpretação de escolher somente um host por modelo está superada. Ler `docs/RETOMADA-VERIFICADA-2026-10-26.md` e `workflow/escopo-etapa2.json`; esses arquivos registram a nova auditoria, seus limites e a próxima ação.
 
 # Análise experimental de transferências RAM–GPU: progresso e validação dos métodos
@@ -139,7 +141,7 @@ No caso poti2/pageable/D2H/64 KiB/K=1, observaram-se agrupamentos de latência e
 
 No lunaris, o caso selecionado não apresentou ganho material semelhante com essa covariável. Os 24 diagnósticos de afinidade/observador em Poti/Lunaris foram concluídos, com poucos blocos e incerteza relevante; não demonstram causa universal ou ausência de perturbação. Não é adequado atribuir os patamares a NUMA, temperatura ou relógio apenas por inspeção de histogramas. Resultados não explicados permanecem como limites e motivam diagnósticos, sem transformação dos dados para ocultá-los.
 
-A revisão ampliada encontrou ganho dos modelos com interações, mas erros menores em referência exploratória por condição e resíduos com caudas/heterogeneidade. Não foram aceitos automaticamente os pressupostos de modelos lineares nem excluídos extremos. A tabela completa de precisão, validação por job retido e limites está em `docs/REVISAO-CIENTIFICA-2026-10-24.md`, com fontes derivadas em `manuscript/scientific-review-20261024/`. Dimensionamento formal depende da calibração prospectiva; a Etapa2 pode comunicar esses resultados preliminares e suas limitações.
+A revisão ampliada encontrou ganho dos modelos com interações, mas erros menores em referência exploratória por condição e resíduos com caudas/heterogeneidade. Não foram aceitos automaticamente os pressupostos de modelos lineares nem excluídos extremos. A tabela completa de precisão, validação por job retido e limites está em `docs/REVISAO-CIENTIFICA-2026-10-24.md`, com fontes derivadas em `manuscript/scientific-review-20261024/`. Dimensionamento formal depende da calibração prospectiva; a Etapa 2 pode comunicar esses resultados preliminares e suas limitações.
 
 ## 5. Dificuldades e soluções verificadas
 
@@ -286,3 +288,28 @@ A Etapa 3 exige versão limpa de integridade, escolha/readback de controles perm
 ### Material para avaliação da parcial
 
 O deck atual é `presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx`, dez slides principais e três apêndices. O slide 10 declara IA; todos têm notas. O guia `docs/GUIA-DEFESA-ETAPA2.md` explica a apresentação. A reexecução `scripts/reproduzir_candidata_etapa2.py` extrai os brutos congelados, reconstrói 3.200 médias, reexecuta as 33 figuras e o balanço, compara onze CSVs e seis séries nativas do PPTX. Ela não executa todos os scripts R históricos nem repete a coleta física. O empacotador revisado usa todos os arquivos rastreados e valida uma extração nova do `.tgz`; recibos identificam exatamente commit, hash e escopo. Revisão humana e ensaio permanecem pendentes; Moodle não foi submetido.
+
+## 10. Evolução incorporada à apresentação e início por host
+
+Após a revisão do autor, os sete compromissos da Etapa 1 foram organizados em dois quadros nativos nos slides 3–4. Achados, mudanças metodológicas, fundamento de N/J, projeções das onze configurações e progresso por host integram os 17 slides principais; doze apêndices preservam detalhes. O PPTX atual é `CMP223-Etapa2-Entrega-final.pptx`. A reconstrução do pacote e os recibos atuais ficam em `docs/evolucao-20261026/`.
+
+O fundamento está em `docs/FUNDAMENTACAO-AMOSTRAGEM.md`: média de latência por condição, médias dos jobs com pesos iguais, IC t individual de 95% e semi-amplitude relativa de 5%. Jain relaciona dispersão/confiança/precisão; Kalibera/Jones distinguem níveis e custos de repetição. O fator 1,2 do planejamento histórico é sensibilidade escolhida, não requisito universal. A implementação numérica t/qui-quadrado foi testada em quantis de referência e contra960 projeções R preservadas.
+
+A versão limpa `completion-sync-v3-integrity`, em `benchmark/v3/`, foi compilada e validada nos jobs 833261/Cidia/CUDA e 833262/Sirius/HIP. Cada backend passou nos 264 casos adversariais e 512 observações de controle, incluindo as duas direções, quatro níveis K, duas modalidades de memória, tamanhos e warm-ups distintos. Não há hooks de falha nos fontes de produção. A preparação mudou e os resultados v2/v3 não foram agrupados. O legado continua com sua ressalva; os novos testes não estabelecem falha física histórica.
+
+Foi fixado antes da coleta um lote de oito alocações N30 por host inicial disponível, usando fonte no commit 3266ab9, seeds distintas, exclusividade, CPU permitida registrada e trace desligado. J8 é uma escolha finita de calibração, não a quantidade formal ou suficiência comprovada. QoS normal permite dez submissões/cinco execuções; a ordem usa vagas liberadas, sem repetir índices ou ignorar a política. Cidia, Sirius, Saude e Draco3 iniciaram o processo; os outros sete alvos continuam obrigatórios.
+
+O primeiro arquivo fechado preserva três coletas v3: Cidia J1 e Sirius J2, total 14.400 observações, separadas dos 153.600 dados v2. A reexecução confirma grade160/N30, hashes e PASS por linha. O diagnóstico inicial de Sirius encontra70/160 condições com semi-amplitude t relativa≤5% sob seus pressupostos; dois jobs ainda não dimensionam a campanha final. Não declarar host encerrado por esse recorte.
+
+A análise `analysis/dimensionar_v3.py` calcula CV das médias, projeção pontual e sensibilidade normal à incerteza do desvio/média. As condições de validade e alcance temporal permanecem explícitas. O lote operacionalJ8 foi revisto pelo plano científicoJ20/N30; após o piloto revisto, fixar N/J e seeds de uma campanha separada; o piloto não compõe sua estimativa final. Preservar insuficiências e não continuar por conveniência até cumprir a meta.
+
+O Git também foi corrigido operacionalmente: `PROJETO.json` aponta às entradas atuais; configuração deriva das onze plataformas; Snakefile/config antigos foram arquivados; gerador v2 exige seleção histórica explícita. O verificador rejeita deriva do contrato. A entrega antiga permanece imutável, acompanhada de inventário; não foi reescrita para esconder divergências.
+
+
+## 11. Fundamentação quantitativa e custo do workload (revisão de26/10)
+
+A revisão do autor exigiu distinguir160 condições, N observações internas, J médias de alocações e casos funcionais. `docs/FUNDAMENTACAO-AMOSTRAGEM.md` liga cada escolha ao compromisso entregue, aos pilotos do Git, a Jain, Kalibera/Jones e benchmarksCPU–GPU comparáveis. O plano revisto usa pilotoJ20/N30, com critério explícito para a incerteza do desvio; não é a amostra final. N/J formais serão fixados pela variância e custo antes da campanha separada.
+
+Oito jobs v3/38.400 observações preservados sustentam um exemplo real: na pior condiçãoCidia, CV8,797% e J3 dão21,85% de semi-amplitude; J15 projeta4,872%, enquanto a sensibilidade dos parâmetros leva a323. Isso expõe a fragilidade do piloto curto, em vez de apresentar um orçamento arbitrário. PrefixosN e duração foram reconstruídos por `analysis/fundamentar_campanha.py`.
+
+N30/160 condições implica4.800 janelas,102.000 chamadas medidas e aproximadamente1,953TiB de payload nas APIs incluindo aquecimento/preparação/check. A duração integral Slurm, compilação e janelas são separadas. Limites por host derivam da duração completa, predição individual condicional e reserva declarada, com timeout preservado como censura. A média/IC v3 e os gráficos históricos seguem o checklist recebido; dados/limites permanecem reais e rastreáveis.

@@ -1,3 +1,5 @@
+> Entrada atual: `PROJETO.json` e `benchmark/v3/`. Este documento preserva o fluxo histórico v2. O gerador antigo exige `--allow-historical-v2` explícito nesta cópia; isso não aprova campanha formal.
+
 # Execução no PCAD
 
 A execução é feita via Slurm. O job:

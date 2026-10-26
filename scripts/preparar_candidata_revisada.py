@@ -34,10 +34,11 @@ def main():
         if src.is_symlink() or not src.is_file():raise ValueError('Tipo de entrada não permitido: '+str(rel))
         dst=out/rel;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
     state=json.loads((out/'workflow/entrega-etapa2.json').read_text())
+    project=json.loads((out/'PROJETO.json').read_text()) if (out/'PROJETO.json').exists() else None
     source=dict(schema_version=2,source_commit=commit,source_branch=git('branch','--show-current').decode().strip(),
         source_tree_clean=True,tracked_project_files=len(tracked),generated_utc=datetime.now(timezone.utc).isoformat(),
         scope_platforms=11,formal_campaign_status=state['formal_campaign_status'],human_review='PENDING',
-        presentation='presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx',
+        presentation=project['presentation']['path'] if project else 'presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx',
         scientific_summary='docs/COMPARATIVO-ETAPAS-1-2-3.md',
         dependency_note='Python/library dependencies and historical R environment are declared; execution runtimes and Git object database are not vendored.',
         status='CANDIDATE_REQUIRES_EXTRACTION_AND_ANALYTICAL_VALIDATION')

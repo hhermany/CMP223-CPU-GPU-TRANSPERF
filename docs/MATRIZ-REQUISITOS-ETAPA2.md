@@ -1,3 +1,5 @@
+> Candidata atual: `PROJETO.json`, deck de29 slides(17 principais), comparação e fundamentação N/J, instrumento v3 validado e lote inicial por host. `docs/evolucao-20261026/` registra evidências/validação. As tabelas abaixo preservam o histórico de aderência, sem atribuir nota ou aprovação humana.
+
 # Critérios da entrega parcial e evidências
 
 Fonte normativa: `manuscript/references/Projeto-requisitos.pdf`, idêntico ao `Projeto.pdf` anexado por Henrique, SHA256 `7eadfd50aeb0463d7820782a639a9c0298336939102fff9775a649085c52f0e9`. Leitura das três páginas e inspeção visual da tabela da página 1 em 26/10/2026. Esta matriz verifica aderência; não atribui nota.
@@ -39,7 +41,7 @@ Total: 20. Os pesos e os critérios vêm do PDF; os critérios operacionais de t
 | REPRO | Brutos das 38 campanhas versionados, 3.200 médias reconstruídas, reexecução Python de figuras/tabelas, comparação do deck e extração nova do pacote. Alcance R/físico declarado. |
 | LITERAL / DSBOX | RMarkdown histórico, caderno visual com código/interpretação, duas análises Python por API, CSVs/proveniência e balanço interpretado no manuscrito/comparativo. |
 | BOAS | Janela/warm-up reais; coortes avaliadas; controles PCAD documentados; casos negativos em CUDA/HIP confirmam o limite do H2D e testam um protótipo forte, sem misturar tempos diagnósticos. |
-| PRES | Deck revisado 13 slides, dez principais, nativos editáveis, notas e inspeção das treze renderizações. `GUIA-DEFESA-ETAPA2.md` apoia o ensaio ainda pendente. |
+| PRES | Deck atual de29 slides,17 principais, com contagens, exemplo de J, piloto fundamentado, tempo Slurm e média/IC; nativos editáveis, notas e revisão visual. `GUIA-DEFESA-ETAPA2.md` apoia o ensaio ainda pendente. |
 
 Recibos atuais: `entrega-revisada-20261026/`. Essa integração é uma verificação técnica de aderência, não nota atribuída, revisão humana concluída ou conclusão da campanha formal.
 

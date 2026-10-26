@@ -1,0 +1,144 @@
+{
+  "observed_utc": "2026-10-26T21:22:05.149055+00:00",
+  "observed_local": "26/10/2026 · 18:22 BRT",
+  "remote_root": "/home/users/hhermany/cmp223-v3-campanhas-20261026T200145Z",
+  "source_commit": "3266ab97b5900be84cadc951aaeb2c115c1e99b9",
+  "phase": "calibration",
+  "formal_authorized": false,
+  "platforms": [
+    {
+      "node": "cidia",
+      "completed": 5,
+      "submitted": 8,
+      "revised_pilot": 20
+    },
+    {
+      "node": "sirius",
+      "completed": 3,
+      "submitted": 3,
+      "revised_pilot": 20
+    },
+    {
+      "node": "saude",
+      "completed": 2,
+      "submitted": 2,
+      "revised_pilot": 20
+    },
+    {
+      "node": "draco3",
+      "completed": 2,
+      "submitted": 2,
+      "revised_pilot": 20
+    }
+  ],
+  "completed_jobs": [
+    {
+      "node": "cidia",
+      "job_id": "833264",
+      "index": 1,
+      "csv": "results/cidia/job-833264/campaigns/v3-cidia-833264_20261026T200151Z/transfer.csv",
+      "csv_sha256": "343b4d6657c8dabac44498d7b909e0a04bb67d600b1b712f863e569696926458"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833269",
+      "index": 2,
+      "csv": "results/cidia/job-833269/campaigns/v3-cidia-833269_20261026T201710Z/transfer.csv",
+      "csv_sha256": "276396fdcb658fc8be61d7c07108ba741de94105cd473b4ccdca303653ad1ef6"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833274",
+      "index": 3,
+      "csv": "results/cidia/job-833274/campaigns/v3-cidia-833274_20261026T203245Z/transfer.csv",
+      "csv_sha256": "72eec04eb59905dc9b928c8c9230a02f048fb4cf4fa70d0505a974b62dcb6e19"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833280",
+      "index": 4,
+      "csv": "results/cidia/job-833280/campaigns/v3-cidia-833280_20261026T204821Z/transfer.csv",
+      "csv_sha256": "a527496458322a3f5700643d6749b137c0e107ab4f1cc1650d6d4e3746f2f73a"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833283",
+      "index": 5,
+      "csv": "results/cidia/job-833283/campaigns/v3-cidia-833283_20261026T210358Z/transfer.csv",
+      "csv_sha256": "4ed93598e11e95b82b68dfd8f64785adec56aa185b5ca5f37b7547b4ab63f8e5"
+    },
+    {
+      "node": "draco3",
+      "job_id": "833275",
+      "index": 1,
+      "csv": "results/draco3/job-833275/campaigns/v3-draco3-833275_20261026T203552Z/transfer.csv",
+      "csv_sha256": "b260eaff311535c0f522c0303f28199f3a857816aacf868d19b4ff5656d0be88"
+    },
+    {
+      "node": "draco3",
+      "job_id": "833277",
+      "index": 2,
+      "csv": "results/draco3/job-833277/campaigns/v3-draco3-833277_20261026T205849Z/transfer.csv",
+      "csv_sha256": "9cd7f96b17416b2ff25b7142a72a5bdaa55aa9d2173daf27175e9ecff61f9dfc"
+    },
+    {
+      "node": "saude",
+      "job_id": "833267",
+      "index": 1,
+      "csv": "results/saude/job-833267/campaigns/v3-saude-833267_20261026T201304Z/transfer.csv",
+      "csv_sha256": "ae13a0b644beacaa16ff3e3deb1d39fc8ef19ff2c224b0693f3bb03effce2817"
+    },
+    {
+      "node": "saude",
+      "job_id": "833270",
+      "index": 2,
+      "csv": "results/saude/job-833270/campaigns/v3-saude-833270_20261026T202738Z/transfer.csv",
+      "csv_sha256": "f59c0042318c6b17a311dc1976813bbb3df3f2af8635a9ec1cd70d0f63bbcb8f"
+    },
+    {
+      "node": "sirius",
+      "job_id": "833265",
+      "index": 2,
+      "csv": "results/sirius/job-833265/campaigns/v3-sirius-833265_20261026T200715Z/transfer.csv",
+      "csv_sha256": "bc0fa6b008f4aab046438c6a46cd7a48f3b3bc99eb7bfba006d067b65b48c58f"
+    },
+    {
+      "node": "sirius",
+      "job_id": "833266",
+      "index": 1,
+      "csv": "results/sirius/job-833266/campaigns/v3-sirius-833266_20261026T200320Z/transfer.csv",
+      "csv_sha256": "35005834ff5dddc2fc5a8673a6eb9349ea8344effa4cae19d23e76a7aa8eff1e"
+    },
+    {
+      "node": "sirius",
+      "job_id": "833276",
+      "index": 3,
+      "csv": "results/sirius/job-833276/campaigns/v3-sirius-833276_20261026T203715Z/transfer.csv",
+      "csv_sha256": "0e6765b74a7cb5be2780081f4940aba72dd03719cc914a98accba1da5a5f8f71"
+    }
+  ],
+  "completed_rows": 57600,
+  "original_plan": "workflow/calibracao-v3-por-host-20261026.json",
+  "revised_scientific_plan": "workflow/plano-amostragem-v3-revisado-20261026.json",
+  "submission_hold": "workflow/revisao-metodo-v3.json",
+  "runtime_budget": "workflow/janelas-v3-20261026.json",
+  "censored_jobs": [
+    {
+      "job_id": "833268",
+      "state": "TIMEOUT",
+      "elapsed_seconds": 1212,
+      "requested_minutes": 20,
+      "exit_code": "0:0",
+      "node": "draco3",
+      "start_slurm_local": "2026-10-26T17:12:58",
+      "end_slurm_local": "2026-10-26T17:33:10"
+    }
+  ],
+  "normal_qos": {
+    "MaxSubmitJobsPU": 10,
+    "MaxJobsPU": 5
+  },
+  "source_archive": "reproducibility/evidence-archives/v3-progress-20261026.tar.gz",
+  "source_archive_sha256": "9e6a0b87135c50fa8adda5a60f264765889f4ffa6e4019d0b7f03031b54efd4a",
+  "next_action": "Implantar plano científico revisto em novo snapshot; os índices Cidia6–8 já submetidos continuam. Nenhuma campanha formal foi iniciada."
+}

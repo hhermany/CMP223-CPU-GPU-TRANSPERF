@@ -1,50 +1,44 @@
-# Entender e defender a parcial
+# Defesa da evolução do experimento
 
-Roteiro de apoio ao autor, preparado em 26/10/2026. Não registra ensaio realizado nem validação humana. O [comparativo completo](COMPARATIVO-ETAPAS-1-2-3.md) contém fontes e números por plataforma.
+Deck ativo: `PROJETO.json`,17 slides principais e12 apêndices. A duração precisa ser ajustada ao tempo informado pelo professor; nenhum ensaio foi declarado realizado. Fonte das contas: `FUNDAMENTACAO-AMOSTRAGEM.md`.
 
-## A explicação de um minuto
+## Linha da apresentação
 
-“Medimos o serviço de copiar dados da RAM para a memória da GPU e de volta. Cruzamos tamanho total, tipo de memória, direção e quantidade de chamadas, sem executar uma aplicação. Mantivemos as onze configurações propostas. Os pilotos mostram que agrupar cópias e usar memória pinned pode ajudar, mas o efeito depende da condição. Revelaram também precisão insuficiente entre jobs e uma fraqueza na checagem H2D. A parcial apresenta esses resultados, a solução prototipada e as decisões para uma campanha final comparável, dimensionada e reexecutável.”
+Executamos o desenho proposto, preservando onze configurações. Os dados mostram efeitos condicionais de memória/chamadas e dificuldades reais de precisão, instrumentação e modelagem. A Etapa2 corrige essas escolhas com evidência e estabelece o que precisa ser fechado na final.
 
-## Fala sugerida: dez slides, cerca de 12 minutos
+| Slide | O que explicar |
+|---|---|
+| 1–2 | Custo de mover dados antes do processamentoGPU; cópiaRAM↔GPU, K chamadas e espera final. Não é leitura de arquivo ou DMA isolado. |
+| 3–4 | Quais compromissos da proposta foram executados e quais precisaram de revisão. |
+| 5 | Pinned menor em61–80/80 pares e K>1 mais lento em114–120/120 contrastes por host; descrições com exceções, não leis universais. |
+| 6 | Extremo preservado, escolha pós-coleta do exemplo de maior CV, sensibilidade de bins/ECDF. Não identificar uma causa sem evidência. |
+| 7 | Nenhuma das seis plataformas históricas J3 atingiu a meta em todas as 160 condições. |
+| 8–9 | Fraqueza do verificador, falhas injetadas, v3 limpo e emendas de janela/warm-up/N/J. Não alegar falha física histórica. |
+| 10 | B/K quantitativos,5.760 previsões em jobs retidos e inadequação dos dois modelos globais. |
+| 11 | 160 tratamentos; N observações internas; J médias de jobs; casos funcionais separados. |
+| 12 | ExemploCidia:CV8,797%; J3 dá21,85%; J15 projeta4,872%; incerteza do piloto leva a sensibilidade323. Portanto ainda não sabemos que15 bastam. |
+| 13 | PilotoJ20/N30: orientação de Kalibera/Jones e critério declarado para dispersão. O número não é a amostra final; escolher N/J pelo custo e precisão. |
+| 14 | Onze configurações; cenários históricos não são jobs restantes ou dimensionamentov3. |
+| 15 | Tempo de cópia não dimensiona sozinho o Slurm: preparação/verificação dominam boa parte da duração. Mostrar observado versus solicitado e a situação Draco. |
+| 16 | Recorte operacional de12jobs preservados, datado; plano revisto e o que falta implementar. Não usar o slide como fila ao vivo. |
+| 17 | Rastreabilidade, responsabilidades/IA e entrega final: campanhas fixadas, incerteza real, regimes/interações e recomendações com alcance. |
 
-| Slide | Tempo | Mensagem |
-|---|---:|---|
-| 1 | 0:40 | Custo é tempo de transferência em memória. Os dados precisam chegar à GPU para uma aplicação usá-los. |
-| 2 | 1:10 | K chamadas mais espera final pelo host; não é DMA isolado nem leitura de arquivo. Banda transforma o mesmo tempo. |
-| 3 | 1:20 | 160 condições. 64MiB/K64 significa 64 chamadas de 1MiB. N30 é 30 janelas/condição; J é jobs. |
-| 4 | 1:10 | Draco: quatro séries com valores reais. Não generalizar esse recorte a todos os volumes ou estimar incerteza entre jobs. |
-| 5 | 1:20 | Extremo preservado. O histograma muda com classes; FD449/N30 não define forma populacional. Causa desconhecida. |
-| 6 | 1:20 | Pinned menor em 61–80/80 pares por host; K>1 mais lento em 114–120/120 contrastes. Evidência descritiva condicional. |
-| 7 | 1:10 | J3 não bastou para a meta nas 160 condições. IC é por condição e depende dos pressupostos. |
-| 8 | 1:30 | Verificador legado aceitava cópias omitidas porque a GPU já continha os bytes esperados. Protótipo detectou os casos nos dois backends; não constatamos erro físico histórico. |
-| 9 | 1:30 | Dois modelos quantitativos globais falharam em jobs retidos. Final exige protocolo limpo, controles, N/J, coleta e análise de regimes. |
-| 10 | 0:50 | Brutos, código, caderno e reexecução com alcance declarado. IA auxiliou; autor revisa e assume a defesa. |
+## Respostas que precisam estar prontas
 
-Slides 11–13 são apêndices. Tempos são sugestão, não exigência atribuída ao professor.
+**Por que tantos jobs?** A unidade para o IC é a média da alocação. Aumentar N reduz uma parcela da variação; não elimina a variação entre alocações. A necessidade depende da dispersão, da meta e do custo, não de haver nove modelos ou de uma regra universal de30.
 
-## Perguntas que precisamos responder
+**Por que20 no piloto?** A §9.1 de Kalibera/Jones sugere 20/30 inicialmente. Nosso critério adicional usa o limite95% do desvio: fator≤1,4 exige19 sob normalidade, arredondado20. A tolerância é uma decisão declarada nossa. Não valida pressupostos ou garante a campanha final.
 
-**O que é pinned?** Memória do host registrada/alocada para não ser paginada durante seu uso, permitindo outro caminho no runtime. Pageable pode exigir staging. Medimos cópia com buffers preparados; não medimos todo o custo de obter/liberar pinned nem provamos que compensa em qualquer aplicação.
+**Por que manter N30 inicialmente?** Orientação de experimento inicial viável, série para diagnósticos e dados existentes. O N formal será avaliado pelo custo total, sem promover prefixos exploratórios a novos experimentos. No exemploCidia, reduzirN10 pode exigir mais jobs e mais horas totais.
 
-**Por que não basta GB/s?** A taxa vem de B/T. Média de taxas e taxa agregada ΣB/ΣT não são iguais em geral. Planejamos média de latência por condição; dimensionador legado de taxa não aprova outro estimando.
+**Qual é o J final?** Ainda não está fechado para v3. Há fórmula, critério e piloto definidos; a tabela v2 e o exemploJ15 não provam suficiência. A parcial precisa demonstrar esse progresso sem simular uma conclusão que depende da campanha futura.
 
-**Por que N30 não resolve?** Observações da mesma alocação compartilham contexto. Não medem sozinhas variação entre jobs/dias/estado. J3 permite uma estimativa inicial com poucos graus de liberdade; jobs distintos também não garantem independência.
+**Como chegamos a30min em Draco?** O timeout20min foi preservado. Duas tentativas com teto60min completaram em22min42/41s. A predição superior99% deu1389,06s; +120s e arredondamento5min resulta30min. É uma estimativa condicional do mesmo workload, sem incluir fila ou garantir ausência de falhas.
 
-**Quantos jobs faltam?** Não há orçamento final aprovado. Cenários condicionais de J total com N30: Cidia20, Hype48, Lunaris21, Poti28, Saude63 e Sirius22. Usam a pior condição e variância histórica ×1,2, hipótese de sensibilidade. Cinco plataformas não têm projeção defensável nesta análise. Nova versão do protocolo pode exigir recalibração; não subtrair cegamente o que já rodou.
+**Por que IC95%/5%?** É o compromisso de precisão individual da proposta. Não é obrigação de Jain ou probabilidade de todas as 160 condições simultaneamente estarem corretas.
 
-**A Etapa 2 falhou?** A parcial exige progresso e validação das escolhas. Executamos o desenho, analisamos dados e encontramos limites que precisam alterar a preparação da final. Esses achados documentados são resultados metodológicos. Não são resultados confirmatórios.
+**O histograma satisfaz o checklist?** Mostra probabilidade por classe, bins explícitos, unidades e extremo. A aparência é sensível ao N/binning; ECDF e sequência acompanham. Médias/IC têm N/J e estimando identificados.
 
-**Por que dois hosts da mesma GPU?** Foram prometidos como configurações distintas. CPU, link, topologia, driver e compartilhamento mudam. Não são réplicas intercambiáveis nem identificam isoladamente efeito da GPU.
+**Quando encerramos um host?** Coleta fixada executada, validade técnica examinada, ICs/contrastes e eventual insuficiência relatados. Não remover condições difíceis nem continuar até sair um resultado conveniente.
 
-**H2D invalida todos os dados?** O teste demonstra fraqueza do verificador; não demonstra erro nas cópias históricas. Dados ficam preservados e preliminares, com ressalva. A final exige versão limpa e testes de cópias corretas/erradas, incluindo efeito da preparação fora da janela.
-
-**Qual hipótese foi refutada?** A suficiência do verificador foi contrariada nos casos testados. Há contraexemplos a “pinned sempre vence”. As duas formas globais simples não foram adequadas. Essas regras universais não eram promessas da proposta. Efeitos condicionais de memória/granularidade têm apoio descritivo, sem certificação causal ou universal.
-
-**Onde entram as aulas?** Desenho fatorial, ordem/seed, estimando, fronteira da medição, N/J, histogramas/ECDF/sequência, modelos avaliados por jobs, código e interpretação no caderno, ambientes, falhas, brutos e hashes. O mapa por material está em `SINCRONIZACAO-AULAS-2026-10-26.md`.
-
-**O que recomendar agora?** Agrupar transferências e considerar pinned têm apoio nos recortes medidos. Recomendação quantitativa final precisa dizer tamanho, direção, sistema, custo de preparação e incerteza. Não há uma GPU vencedora geral ou extrapolação para velocidade de aplicações.
-
-## Revisão antes de entregar
-
-Ler slides/notas e comparativo; reproduzir uma figura e localizar seu CSV; conferir declaração de IA; ensaiar N/J, janela e integridade sem ler. Conferir o `.tgz` no recibo de validação. O envio ao Moodle ainda não foi realizado.
+Antes de apresentar, localizar o CSV de uma figura, refazer uma conta de J, explicar janela/warm-up e distinguir o que é observado, projetado e pendente. Revisão humana e envio ao Moodle não foram realizados pelo agente.

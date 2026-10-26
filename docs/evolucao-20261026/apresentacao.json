@@ -1,0 +1,77 @@
+{
+  "observed_utc": "2026-10-26T20:37:12.700583+00:00",
+  "path": "presentation/etapa2/CMP223-Etapa2-Evolucao-entrega.pptx",
+  "sha256": "60b66580d9b295e6dd04eee47f667088b7baddea352087a8f9e4835644b487f6",
+  "slides": 21,
+  "main_slides": 14,
+  "appendices": 7,
+  "native_charts": 3,
+  "native_tables": 12,
+  "individual_full_size_renders_inspected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "changed_slides_reinspected": [
+    4,
+    8,
+    13,
+    20
+  ],
+  "native_chart_validation": true,
+  "first_party_import": true,
+  "font": "Arial",
+  "warnings": [
+    {
+      "available_bottom_in": 6.3125,
+      "columns": 2,
+      "declared_bottom_in": 6.0938,
+      "estimated_native_bottom_in": 6.3587,
+      "footer_object_ids": [
+        "6"
+      ],
+      "kind": "native_table_overflow",
+      "overflow_in": 0.0462,
+      "rows": 12,
+      "slide": 12,
+      "table_id": "5"
+    },
+    {
+      "available_bottom_in": 6.2917,
+      "columns": 4,
+      "declared_bottom_in": 5.8854,
+      "estimated_native_bottom_in": 6.3587,
+      "footer_object_ids": [
+        "6"
+      ],
+      "kind": "native_table_overflow",
+      "overflow_in": 0.0671,
+      "rows": 12,
+      "slide": 17,
+      "table_id": "5"
+    }
+  ],
+  "native_powerpoint_open_verified": false,
+  "human_review": "PENDING",
+  "source_builder": "scripts/editar_deck_evolucao.mjs",
+  "source_builder_sha256": "46210d64523dd91bdaf97b468cfb1a3ea488c6f41c3a7a7e6a4e1f8fd74cfe46",
+  "note": "Existing native deck imported; missing chart workbooks repaired by re-authoring from complete CSV-derived arrays. Frozen campaign snapshot separate from live operational state."
+}

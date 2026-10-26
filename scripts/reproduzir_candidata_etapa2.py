@@ -105,11 +105,15 @@ def main():
         expected_series.append([float(r['elapsed_ms']) for r in values])
     expected_series.append([float(r['probability']) for r in data['draco_sturges']])
     expected_series.append([int(r['conditional_halfwidth_le_5pct']) for r in sorted(data['precision'],key=lambda r:r['node']) if int(r['jobs'])==3])
+    ci_reference=root/'manuscript/fundamentacao-20261026/media-ic-1KiB.csv'
+    ci_rows=sorted(rows(ci_reference),key=lambda r:r['node']) if ci_reference.exists() else []
+    expected_series.extend([[float(r['mean_us'])-float(r['halfwidth_us']),float(r['mean_us']),float(r['mean_us'])+float(r['halfwidth_us'])] for r in ci_rows])
     ns={'c':'http://schemas.openxmlformats.org/drawingml/2006/chart'};native=[]
-    ppt=root/'presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx'
+    project=json.loads((root/'PROJETO.json').read_text()) if (root/'PROJETO.json').exists() else None
+    ppt=root/(project['presentation']['path'] if project else 'presentation/etapa2/CMP223-Etapa2-Parcial-revisada.pptx')
     with ZipFile(ppt) as z:
         slide_files=[n for n in z.namelist() if n.startswith('ppt/slides/slide') and n.endswith('.xml')]
-        if len(slide_files)!=13:raise ValueError('Contagem de slides diverge')
+        if len(slide_files)!=(project['presentation']['slides'] if project else 13):raise ValueError('Contagem de slides diverge')
         for name in z.namelist():
             if name.startswith('ppt/') and '/charts/chart' in name and name.endswith('.xml'):
                 xml=ET.fromstring(z.read(name))
@@ -126,10 +130,79 @@ def main():
     if native:raise ValueError('Série de gráfico sem fonte conferida')
     guard=subprocess.run([sys.executable,str(root/'scripts/verificar_escopo_etapa2.py'),'--repo',str(root),'--escopo',str(root/'workflow/escopo-etapa2.json')],capture_output=True,text=True)
     if guard.returncode:raise ValueError(guard.stdout+guard.stderr)
+    if project:
+        current=subprocess.run([sys.executable,str(root/'scripts/verificar_estado_projeto.py'),'--root',str(root)],capture_output=True,text=True)
+        if current.returncode:raise ValueError(current.stdout+current.stderr)
+    v3_validation=None
+    v3_archive=root/'reproducibility/evidence-archives/v3-start-20261026.tar.gz'
+    if v3_archive.exists():
+        if sha(v3_archive)!=Path(str(v3_archive)+'.sha256').read_text().split()[0]:
+            raise ValueError('V3 evidence archive hash mismatch')
+        v3=out/'v3';v3.mkdir()
+        with tarfile.open(v3_archive) as t:
+            for m in t.getmembers():
+                rel=Path(m.name)
+                if rel.is_absolute() or '..' in rel.parts or m.issym() or m.islnk():
+                    raise ValueError('Unsafe v3 evidence member')
+                dest=v3/rel
+                if m.isdir():dest.mkdir(parents=True,exist_ok=True)
+                elif m.isfile():dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(t.extractfile(m).read())
+        for report in v3.glob('validation/*/result.json'):
+            d=json.loads(report.read_text())
+            if not d['all_passed'] or len(d['cases'])!=268:raise ValueError('V3 functional validation failed')
+            for name,h in d['files'].items():
+                if sha(report.parent/name)!=h:raise ValueError('V3 functional evidence hash mismatch')
+        cmd=[sys.executable,str(root/'analysis/dimensionar_v3.py'),'--inputs',str(v3),'--out',str(out/'v3-planning')]
+        r=subprocess.run(cmd,capture_output=True,text=True)
+        if r.returncode:raise ValueError(r.stderr)
+        count=compare_csv(root/'manuscript/v3-primeiro-lote-20261026/condition-planning.csv',out/'v3-planning/condition-planning.csv')
+        v3_validation=dict(functional_backends=2,fault_cases_per_backend=264,positive_observations_per_backend=512,
+                           calibration_jobs=3,calibration_rows=14400,planning_conditions_compared=count,
+                           formal_authorized=False)
+    method_validation=None
+    review_archive=root/'reproducibility/evidence-archives/v3-review-20261026.tar.gz'
+    if review_archive.exists():
+        if sha(review_archive)!=Path(str(review_archive)+'.sha256').read_text().split()[0]:
+            raise ValueError('Method review evidence archive hash mismatch')
+        review=out/'v3-review';review.mkdir()
+        with tarfile.open(review_archive) as t:
+            for m in t.getmembers():
+                rel=Path(m.name)
+                if rel.is_absolute() or '..' in rel.parts or not m.isfile():raise ValueError('Unsafe method review member')
+                dest=review/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(t.extractfile(m).read())
+        dest=out/'fundamentacao'
+        cmd=[sys.executable,str(root/'analysis/fundamentar_campanha.py'),'--inputs',str(review),
+             '--accounting',str(root/'docs/revisao-metodo-20261026/slurm-contabilidade.json'),'--out',str(dest)]
+        r=subprocess.run(cmd,capture_output=True,text=True)
+        if r.returncode:raise ValueError(r.stderr)
+        compared={f.name:compare_csv(f,dest/f.name) for f in (root/'manuscript/fundamentacao-20261026').glob('*.csv')}
+        basis=json.loads((dest/'fundamentacao.json').read_text())
+        method_validation=dict(jobs=basis['raw_jobs'],rows=basis['raw_observations'],numeric_tables_compared=compared,
+                               CI_error_bars_compared=len(ci_rows),workload=basis['workload'],formal_authorized=False)
+    runtime_validation=None
+    runtime_archive=root/'reproducibility/evidence-archives/v3-progress-20261026.tar.gz'
+    if runtime_archive.exists():
+        if sha(runtime_archive)!=Path(str(runtime_archive)+'.sha256').read_text().split()[0]:
+            raise ValueError('Runtime evidence archive hash mismatch')
+        progress=out/'v3-progress';progress.mkdir()
+        with tarfile.open(runtime_archive) as t:
+            for m in t.getmembers():
+                rel=Path(m.name)
+                if rel.is_absolute() or '..' in rel.parts or not m.isfile():raise ValueError('Unsafe runtime evidence member')
+                dest=progress/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(t.extractfile(m).read())
+        target=out/'janelas.json'
+        cmd=[sys.executable,str(root/'analysis/planejar_janelas.py'),'--inputs',str(progress),
+             '--accounting',str(root/'docs/revisao-metodo-20261026/slurm-contabilidade-atualizada.json'),'--out',str(target)]
+        r=subprocess.run(cmd,capture_output=True,text=True)
+        if r.returncode:raise ValueError(r.stderr)
+        got=json.loads(target.read_text());reference=json.loads((root/'workflow/janelas-v3-20261026.json').read_text())
+        if got!=reference:raise ValueError('Full-job time budgets did not reproduce')
+        runtime_validation=dict(completed_jobs=got['completed_jobs'],completed_rows=got['completed_rows'],
+                                requested_seconds={v['node']:v['requested_seconds'] for v in got['nodes']})
     result=dict(status='PASS_ANALYTICAL_SUBSET',package_files_verified=checked,frozen_campaigns=38,
         frozen_rows=153600,primary_means_reconstructed=len(differences),max_primary_mean_difference_ms=max(differences),
         supplementary_rows=52800,regenerated_figures=33,numeric_tables_compared=comparisons,
-        native_chart_series_verified=len(expected_series),scope_guard=json.loads(guard.stdout),commands=commands,
+        native_chart_series_verified=len(expected_series),scope_guard=json.loads(guard.stdout),commands=commands,v3_evidence=v3_validation,method_review=method_validation,runtime_budget=runtime_validation,
         new_physical_collection=False,formal_authorized=False,human_review='PENDING',
         limitations=['Historical R analyses and conditional planning are preserved with source/runtime evidence; this entry point does not rerun every historical R script.',
             'Figure pixels can vary across fonts/library/platform versions; numerical tables checked with tolerances.',
