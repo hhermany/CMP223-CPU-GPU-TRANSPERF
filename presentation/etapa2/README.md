@@ -1,27 +1,36 @@
-# Apresentação da Etapa2
+# Apresentação atual: 10 minutos
 
-O arquivo ativo é **CMP223-Etapa2-Entrega-final.pptx**, indicado em `PROJETO.json`:17 slides principais e12 apêndices. Os decks anteriores permanecem como histórico/fonte; não substituem a entrada atual.
+**Arquivos ativos:** `CMP223-Etapa 2-Apresentacao-10min.pptx` e `CMP223-Etapa 2-Apresentacao-10min.pdf`, definidos em `PROJETO.json`. São **dez slides totais, sem apêndices**. Roteiro: 9min20s, com 40s de margem; o ensaio do autor continua necessário.
 
-| Slides | Conteúdo |
-|---|---|
-| 1–4 | Serviço/janela e comparativo Etapa1→Etapa2 |
-| 5–10 | Memória/chamadas, distribuição/extremos, precisão, integridade, emendas e modelos |
-| 11–13 | Contagens distintas, cálculo real de J e fundamento do piloto revisto |
-| 14–16 | Projeções históricas das onze configurações, duração Slurm por host e progresso no recorte |
-| 17 | Reprodutibilidade, Etapa3 e uso de IA |
-| 18–24 | Grade, sequência Draco, inventário, cenário histórico, etapas, Git e pressupostos |
-| 25–29 | Workload, matriz de falhas, benchmarks comparáveis, média/IC e custo N/J |
+Modelo: último PPTX do VS Code, modificado em 26/10/2026 às 10h20, `CMP223-Etapa 2-Parcial.pptx`, SHA256 `bf366a8a9024f7d1b1132eba2a0c210df17b86fb7e1db33b1d187f23ed14684a`. Fundo cinza em gradiente, faixa vermelha, Arial, capa, rodapé e marca INF/UFRGS preservados. O modelo tem nove slides ativos e cinco partes XML órfãs; o novo PPTX tem dez slides ativos e dez partes.
 
-## Dados e interpretação
+| Slide | Assunto | Tempo |
+|---|---|---:|
+| 1 | Objeto, fatores e escopo | 30s |
+| 2 | Comparativo: execução dos quatro primeiros compromissos | 60s |
+| 3 | Comparativo: precisão, modelos, integridade e correção documental | 55s |
+| 4 | Pinned e fracionamento: tendências e exceções | 50s |
+| 5 | Histograma real do Draco e extremo preservado | 55s |
+| 6 | Verificador antigo, testes de falha e emendas | 55s |
+| 7 | Precisão entre jobs e falhas dos modelos globais | 65s |
+| 8 | Projeção histórica de J nas onze configurações e limites | 80s |
+| 9 | Justificativa do piloto, progresso e janelas Slurm | 65s |
+| 10 | Entrega parcial, pendências da final e reprodutibilidade/IA | 45s |
 
-As três figuras históricas mantêm CSVs v2 reais. O novo gráfico v3 apresenta média/limites IC95% individuais entre jobs na mesma condição; os segmentos verticais são calculados da tabela, não observações adicionais. N30 e J3/J2/J3 identificados; normalidade/independência não demonstradas com poucos jobs. Caches numéricos são confrontados com reexecução. Sem misturar v2/v3 ou ajustar pontos para encaixar curvas.
+Métodos completos, exemplo numérico de J, fontes e alcance ficam nas notas/cadernos. `docs/GUIA-DEFESA-ETAPA2.md` reúne as falas. Não acrescentar apêndices para acomodar detalhes.
 
-O exemplo Cidia15/323 explica a instabilidade de dimensionar com J3. A tabela histórica20/48/21/28/63/22 usa v2 e sensibilidade de variância×1,2. O novo piloto J20/N30 tem critério explícito, mas não determina o J final. Fontes e contas em `docs/FUNDAMENTACAO-AMOSTRAGEM.md`, `docs/REVISAO-METRICAS-E-GRAFICOS.md` e `manuscript/fundamentacao-20261026/`.
+## Dados e recorte
 
-O progresso do slide16 é o recorte operacional preservado de12jobs/57.600 observações, datado e separado da fila atual. O exemplo estatístico e a média/IC usam o recorte anterior de oito jobs/38.400 observações. Jobs podem avançar depois do congelamento. Consultar `workflow/estado-campanhas-v3.json` e nova consulta Slurm para operar; não reconstruir slides a cada mudança da fila.
+Dois gráficos nativos: histograma de trinta tempos do Draco e contagem de condições na meta entre seis hosts históricos J3/N30. Valores reconstruídos de CSVs reais e conferidos nos caches do PPTX. Sete tabelas editáveis. Nenhum ponto ajustado manualmente.
 
-## Fonte editável e reprodução
+O slide 9 congela quinze jobs v3 completos/72.000 observações, fila vazia às 19h05 BRT de 26/10: Cidia 8, Saude 2, Sirius 3 e Draco 2. Fonte: `estado-campanhas-v3-10min.json` e arquivo de evidência por hash. Plano de piloto J20/N30 nas onze configurações: 220 jobs, 205 por concluir. Isso não fixa o J da campanha final. Nenhum novo job é pré-requisito da parcial da Etapa 2.
 
-`scripts/editar_deck_evolucao.mjs` importa o deck anterior de13 slides e edita/adiciona objetos nativos. Autoria depende de `@oai/artifact-tool`2.8.99 e auxiliares privados do runtime Codex, com caminhos explícitos; não são dependências públicas incluídas. Tabelas/gráficos permanecem editáveis no PPTX e dados/contas podem ser conferidos sem o SDK.
+Próximas janelas Cidia/Saude/Sirius/Draco:20/20/10/30min, calculadas do job completo em `workflow/janelas-v3-20261026.json`. Draco completou duas tentativas de 22min42s/22min41s sob teto provisório de 60min; 30min é planejamento da próxima coleta, não execução já observada nesse teto. Sete outros ambientes ainda precisam calibrar sua duração; não extrapolar os quatro limites.
 
-`python3 scripts/reproduzir_candidata_etapa2.py --out /tmp/cmp223-reexecucao-nova` confere os dados dos gráficos e refaz as contas, sem GPU/Slurm. Validação do deck em `docs/revisao-metodo-20261026/apresentacao.json`; não constitui ensaio do autor nem inspeção no aplicativo PowerPoint. O guia de defesa apoia a preparação oral.
+## Autoria, PDF e reprodução
+
+`scripts/montar_etapa2_10min.mjs` importa o modelo, edita/reutiliza os slides e duplica um para atingir dez. Dependência de autoria: `@oai/artifact-tool` 2.8.99 e auxiliares do runtime Codex, com caminhos explícitos. A conferência numérica dos gráficos não exige esse SDK.
+
+O PDF usa as mesmas renderizações de 2560×1440 dos dez slides, com texto pesquisável retirado do OOXML final. Conserva a aparência; os objetos editáveis estão no PPTX. O exportador PDF nativo do SDK está sem dados de fontes padrão; `scripts/exportar_pdf_slides.py` usa ReportLab sem gerar ou retocar gráficos científicos.
+
+`python3 scripts/reproduzir_candidata_etapa2.py --out DESTINO_NOVO` reconstrói o recorte e confere números sem GPU/Slurm. Recibos atuais em `docs/apresentacao-10min-20261026/`. Não é inspeção no aplicativo PowerPoint nem ensaio humano. A versão de 29 slides foi substituída; versões anteriores são fontes/histórico.

@@ -75,16 +75,16 @@
     {
       "id": "report-slides",
       "category": "delivery",
-      "status": "FUNDAMENTACAO_DECK_29SLIDES_CHECKED",
-      "acceptance": "17 principais+12 apêndices; dados/IC conferidos por reexecução, comparação, números de testes, exemplo J, plano do piloto e orçamento de tempo real por host.",
-      "evidence": "presentation/etapa2/CMP223-Etapa2-Entrega-final.pptx"
+      "status": "TEN_TOTAL_SLIDES_PPTX_PDF_CHECKED",
+      "acceptance": "Dez slides totais, sem apêndices, PDF idêntico, roteiro9min20s; modelo cinza/vermelho mais recente do VSCode. Sete compromissos, onze configurações, dados reais, fundamento de J e progresso datado.",
+      "evidence": "docs/apresentacao-10min-20261026/apresentacao.json"
     },
     {
       "id": "final-bundle",
       "category": "delivery",
-      "status": "VALIDATED_PARTIAL_READY_FOR_AUTHOR_REVIEW",
-      "acceptance": "2422 arquivos;2421 hashes conferidos após extração;3200 médias,33 figuras,9 sériesPPTX,IC e janelas por host reproduzidos. Fonte d3ce02d; revisão/ensaio do autor pendentes.",
-      "evidence": "docs/revisao-metodo-20261026/pacote.json"
+      "status": "TEN_SLIDE_REVISION_PACKAGE_REPLAY_PENDING",
+      "acceptance": "Pacote atualizado após commit com PPTX/PDF de dez páginas e extração/reexecução integral do recorte declarado.",
+      "evidence": "docs/apresentacao-10min-20261026/pacote.json"
     },
     {
       "id": "scientific-validation-2026-10-25",
@@ -173,7 +173,7 @@
   "final_bundle_source_commit": "673dc80db2d4084ef5d5a7146917fa60db40c663",
   "final_bundle_status": "SUPERSEDED_BY_REQUESTED_EVOLUTION_NEW_VALIDATION_PENDING",
   "rmarkdown_scope": "single_campaign_analysis_render",
-  "latest_operational_observed_utc": "2026-10-26T19:24:34.742424+00:00",
+  "latest_operational_observed_utc": "2026-10-26T22:05:23.491142+00:00",
   "calibration_controller_status": "HISTORICAL_TIMEOUT_DO_NOT_RESTART_SUPERSEDED_CONTROLLER",
   "k20m_collection_job": 833207,
   "k20m_analysis_job": 833208,
@@ -185,7 +185,7 @@
   "delivery_state": "workflow/entrega-etapa2.json",
   "takeover_date": "2026-10-26",
   "partial_delivery_requires_formal_campaign_approval": false,
-  "updated_utc": "2026-10-26T20:30:21.720141+00:00",
+  "updated_utc": "2026-10-26T22:18:13.750213+00:00",
   "h2d_diagnostic_jobs": [
     833252,
     833253
@@ -195,11 +195,20 @@
   "presentation_rehearsal": "PENDING",
   "prospective_campaign": {
     "protocol": "completion-sync-v3-integrity",
-    "status": "VALIDATED_INSTRUMENT_FINITE_CALIBRATION_RUNNING",
-    "plan": "workflow/calibracao-v3-por-host-20261026.json",
-    "snapshot": "workflow/estado-campanhas-v3.json",
+    "status": "FIFTEEN_PILOT_JOBS_COMPLETE_REVISED_P20_IMPLEMENTATION_PENDING",
+    "plan": "workflow/plano-amostragem-v3-revisado-20261026.json",
+    "snapshot": "presentation/etapa2/estado-campanhas-v3-10min.json",
     "formal_authorized": false,
-    "pilot_J": 8,
-    "N": 30
-  }
+    "pilot_J": 20,
+    "N": 30,
+    "original_submitted_plan": "workflow/calibracao-v3-por-host-20261026.json",
+    "pilot_total": 220,
+    "pilot_completed": 15,
+    "pilot_remaining": 205,
+    "submitted_incomplete": 0,
+    "final_sample_size": null
+  },
+  "current_delivery_revision": "docs/apresentacao-10min-20261026/README.md",
+  "new_gpu_jobs_required_for_stage2_partial": 0,
+  "latest_operational_evidence": "presentation/etapa2/estado-campanhas-v3-10min.json"
 }

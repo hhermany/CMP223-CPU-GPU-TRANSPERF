@@ -16,7 +16,7 @@ O autor solicitou justificativa concreta de contagens, N/J e tempo Slurm. O plan
 - Auditoria histórica encerrada:38 campanhas v2/153.600 observações,3.200 médias reconstruídas. Coortes separadas; Draco/Sirius preservados. Brutos no arquivo versionado de 38 campanhas. Não repetir a auditoria sem mudança de input ou pergunta nova.
 - Aulas recebidas e Aula19 estudadas;33 figuras reais por API. Modelos quantitativos:5.760 previsões em jobs retidos, falhas dos modelos globais relatadas. Projeções v2 não são orçamento v3 ou jobs restantes.
 - Diagnóstico legado833252/833253; versão limpa v3 validada833261/Cidia e833262/Sirius:264 casos de falha detectados e512 observações positivas/backend. Não demonstra erro físico histórico. V3 mudou preparação e permanece separado de v2.
-- Deck ativo definido em `PROJETO.json`:17 slides principais+12 apêndices. Comparativo, resultados, contagens, exemplo real de J, plano do piloto, literatura, custos Slurm e média com IC. Não confundir snapshot das figuras com fila ao vivo.
+- Deck ativo definido em `PROJETO.json`: **10 slides totais para 10 minutos, sem apêndices**, no modelo mais recente do VS Code (26/10, 10h20). PDF com as mesmas dez páginas; roteiro de 9min20s e cálculos completos nas notas. Versões de 29/13 slides são históricas. Não ampliar o deck por causa de novos detalhes.
 
 ## Evidências v3 e execução
 
@@ -32,4 +32,5 @@ Fonte do lote já submetido:commit `3266ab97b5900be84cadc951aaeb2c115c1e99b9`, d
 1. Consultar squeue/sacct e resultados do lote. Preservar completos e falhas com IDs/hash; não repetir índices automaticamente. Respeitar normal10 tarefas submetidas/5 executando e uma coleta por host.
 2. Implantar o plano J20/N30 revisto em novo snapshot de execução; revisar duração/controles próprios de cada host. Só então retirar a retenção. Não promover J15 pontual,20/48/etc histórico ou J20 piloto à amostra formal.
 3. No piloto fixado, revisar sequência/deriva/dependência e custos; documentar N/J/seed/população antes da campanha separada. Pilotos ficam fora da média final. Fechamento técnico, execução e precisão observada são estados diferentes.
-4. Pacote da parcial:usar recibo por hash/commit após extração e reexecução. Ensaio/revisão do autor e envio Moodle não foram realizados. A entrega parcial pode relatar honestamente que o dimensionamento final continua em andamento.
+4. A parcial não exige nova coleta GPU: os resultados são preliminares e os limites estão declarados. Os 220 jobs são o piloto J20 das onze configurações, não a quantidade final suficiente. Recorte final da apresentação: 15 completos/72.000 observações, fila vazia em 26/10 às 19:05 BRT; 205 pilotos ainda por concluir, sujeitos à implantação do plano. Não aguardar a campanha inteira para entregar a parcial.
+5. Pacote da parcial:usar recibo por hash/commit após extração e reexecução. Ensaio/revisão do autor e envio Moodle não foram realizados. A entrega parcial pode relatar honestamente que o dimensionamento final continua em andamento.

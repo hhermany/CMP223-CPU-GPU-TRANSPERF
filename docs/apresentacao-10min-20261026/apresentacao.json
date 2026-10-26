@@ -1,0 +1,76 @@
+{
+  "status": "TEN_SLIDE_PPTX_PDF_STRUCTURALLY_NUMERICALLY_AND_VISUALLY_CHECKED",
+  "checked_utc": "2026-10-26T22:19:09.642523+00:00",
+  "pptx": {
+    "path": "presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pptx",
+    "sha256": "a84f5dffd630fe91f8e1c9fe6d2aa5ff30cf995250b316fee6a0a811ae30dc85",
+    "bytes": 125171,
+    "active_slides": 10,
+    "native_table_slides": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      9,
+      10
+    ],
+    "native_chart_slides": [
+      5,
+      7
+    ],
+    "hidden_slides": [],
+    "speaker_notes": 10
+  },
+  "pdf": {
+    "path": "presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pdf",
+    "sha256": "73366674c838121dd8e23150d3ac91090552b5dbff54ccccfc3255a030da1a8b",
+    "bytes": 4187600,
+    "pages": 10,
+    "rendered_all_pages_with": "Poppler pdftoppm",
+    "source_render_pixels": [
+      2560,
+      1440
+    ],
+    "searchable_text": true
+  },
+  "reference": {
+    "original_path": "/Users/hhermany/Documents/VS Code/pessoal/CMP223-CPU-GPU-TRANSPERF/presentation/etapa2/CMP223-Etapa2-Parcial.pptx",
+    "reference_path": "presentation/etapa2/CMP223-Etapa2-Parcial.pptx",
+    "sha256": "bf366a8a9024f7d1b1132eba2a0c210df17b86fb7e1db33b1d187f23ed14684a",
+    "latest_vscode_file_mtime_local": "2026-10-26T10:20:54-03:00",
+    "active_source_slides": 9,
+    "unused_slide_xml_parts": 5,
+    "style": "Original gradient background, red footer/accent, Arial, INF/UFRGS logo and original cover retained",
+    "requested_slides_total": 10,
+    "presentation_minutes": 10,
+    "appendix_slides": 0
+  },
+  "layout_findings": 0,
+  "layout_warnings": 0,
+  "chart_series_verified": 2,
+  "script_seconds": 560,
+  "appendices": 0,
+  "presentation_minutes": 10,
+  "visual_review": {
+    "all_ten_slides_reviewed": true,
+    "all_ten_pdf_pages_reviewed": true,
+    "saved_pptx_reimported_and_all_ten_rendered": true,
+    "original_model_compared": true,
+    "checks": [
+      "Cabeçalhos, fundo, rodapé, faixa vermelha e logo do modelo",
+      "Tabelas editáveis legíveis sem sobreposição",
+      "Gráficos com unidades, N/J, origem e extremos preservados",
+      "Onze configurações preservadas; plano piloto separado do J final",
+      "PDF/PPTX com mesmo conteúdo e mesma ordem"
+    ]
+  },
+  "new_jobs_required_for_partial": 0,
+  "pilot_completed": 15,
+  "pilot_remaining": 205,
+  "final_campaign_J": null,
+  "powerpoint_application_tested": false,
+  "human_review": "PENDING",
+  "rehearsal": "PENDING",
+  "moodle_submission": "NOT_EXECUTED"
+}
