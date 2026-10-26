@@ -134,6 +134,13 @@
       "status": "NEGATIVE_FAULT_TEST_AND_VERSIONED_CORRECTION_REQUIRED",
       "acceptance": "Pré-preenchimento H2D usa os mesmos bytes e pode ocultar cópia omitida; confirmar com injeção de falha e preparar sentinela/padrão distinguível fora da janela. Preservar dados históricos com limitação, sem alegar erro físico observado.",
       "evidence": "benchmark/gpu_transfer_benchmark.cu; benchmark/gpu_transfer_benchmark_hip.cpp; docs/RETOMADA-VERIFICADA-2026-10-26.md"
+    },
+    {
+      "id": "git-publication",
+      "category": "continuity",
+      "status": "DONE_PUBLISHED_AND_VERIFIED_VIA_PCAD",
+      "acceptance": "Chave dedicada do PCAD autorizada pelo usuário e cadastrada no GitHub com Read/write apenas neste repositório. Autenticação, fetch, push real e ls-remote passaram: branch publicado em 90316d7 às 11h25 de 26/10 (14:25 UTC). O checkout experimental 2f3ca52 foi preservado. As falhas anteriores são históricas e não descrevem o acesso atual pelo PCAD.",
+      "evidence": "docs/scientific-validation-20261026/k20m-833207/pcad-publication-receipt-90316d7.json; docs/scientific-validation-20261026/k20m-833207/git-publication-status.json"
     }
   ],
   "evidence_observed_utc": "2026-10-25T17:19:00Z",

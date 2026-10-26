@@ -83,10 +83,12 @@ def main():
                 continue
             target = CAMPAIGN / relative
             data = archive.extractfile(item).read()
-            if target.exists() and target.read_bytes() != data:
-                raise ValueError(f"Refusing to overwrite different campaign data: {target}")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
+            if target.exists():
+                if target.read_bytes() != data:
+                    raise ValueError(f"Refusing to overwrite different campaign data: {target}")
+            else:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
         r_summary = list(csv.DictReader(io.StringIO(read("analysis/" + CAMPAIGN_ID + "/summary.csv").decode())))
     validation = validate(CAMPAIGN)
     if (validation["rows"], validation["conditions"], validation["repetitions"]) != (4800, 160, 30):

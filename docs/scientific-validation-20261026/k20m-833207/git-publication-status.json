@@ -1,0 +1,46 @@
+{
+  "status": "PUBLISHED_AND_VERIFIED_VIA_PCAD",
+  "branch": "etapa2-metodologia-2026-10-11",
+  "publishing_host": "gppd-hpc.inf.ufrgs.br",
+  "published_commit": "90316d783316848f5ed80ac635ccd3b5e6719e36",
+  "verified_utc": "2026-10-26T14:25:46.651836+00:00",
+  "proof": "docs/scientific-validation-20261026/k20m-833207/pcad-publication-receipt-90316d7.json",
+  "key": {
+    "title": "CMP223 — PCAD hhermany — 2026-10-26",
+    "fingerprint": "SHA256:WA6QRPXSpceHEfX5QjiqAwKXUWy6LniCIDgnvSIrlIE",
+    "github_scope": "Read/write on hhermany/CMP223-CPU-GPU-TRANSPERF only",
+    "private_key_location": "PCAD user .ssh/id_ed25519_cmp223_github",
+    "private_key_mode": "0600",
+    "private_key_contents_in_repository": false,
+    "user_authorization": "Explicit confirmation to add the repository write key and publish the prepared commits."
+  },
+  "pcad_checkout_preserved_at": "2f3ca52cb9484043fc06d0700a108fc8d759d3e4",
+  "imported_publication_ref": "refs/remotes/codex-local/etapa2-90316d7",
+  "next_action": "Use the verified PCAD Git write route. Do not reopen the solved authentication diagnosis without a new observed failure. The preserved experimental checkout and the published GitHub branch have different heads; reconcile before changing that checkout.",
+  "historical_failure_state": {
+    "recorded_utc": "2026-10-26T13:36:57.999624+00:00",
+    "status": "PUSH_BLOCKED_SSH_RECEIVE_PACK_PROCESS_KILLED",
+    "branch": "etapa2-metodologia-2026-10-11",
+    "experiment_commit": "fbe59108ef6d6baacaf6325d2c49503c8f010838",
+    "last_github_head_observed": "48d71f6d79f294aafb8d10052db579da63806182",
+    "github_read_fetch": "SUCCEEDED",
+    "local_git_push_returncode": 128,
+    "local_git_push_error": "fatal: Could not read from remote repository. Please make sure you have the correct access rights and the repository exists.",
+    "local_ssh_identity_check": "GitHub SSH handshake authenticated as hhermany; the Git write transport still failed. Cause not established.",
+    "github_cli": "NOT_AUTHENTICATED",
+    "pcad_push_dry_run_returncode": 128,
+    "pcad_push_dry_run_error": "git@github.com: Permission denied (publickey).",
+    "credential_or_permission_changes": "NONE",
+    "next_action": "Complete publication through an authorized interactive Git connection, or resolve the process termination. Local commits are complete; do not repeat the K20m experiment or create duplicate result commits.",
+    "last_diagnostic_utc": "2026-10-26T13:49:56.149521+00:00",
+    "write_transport_diagnostic": {
+      "command_service": "git-receive-pack hhermany/CMP223-CPU-GPU-TRANSPERF.git",
+      "input": "empty; no ref update requested",
+      "ssh_returncode": -9,
+      "signal": "SIGKILL",
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "interpretation": "The write-service SSH process was killed before protocol output. The origin of the kill was not established; do not attribute it to an invalid password or missing repo without evidence."
+    }
+  }
+}
