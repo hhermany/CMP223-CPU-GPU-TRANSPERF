@@ -11,9 +11,10 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from datetime import datetime, timezone
 
 FILES = ['benchmark/v3/gpu_transfer_benchmark.cu', 'benchmark/v3/gpu_transfer_benchmark_hip.cpp',
-         'benchmark/v3/README.md', 'scripts/executar_piloto_v3.py', 'scripts/coletar_campanha.py',
+         'benchmark/v3/README.md', 'scripts/executar_piloto_v3.py', 'scripts/rastreio_piloto_v3.py', 'scripts/coletar_campanha.py',
          'scripts/submeter_piloto_v3.py', 'workflow/piloto-v3-p20-20261027.json',
          'workflow/liberacao-piloto-p20-20261027.json', 'workflow/janelas-v3-20261026.json']
 
@@ -42,6 +43,16 @@ def main(repo, dest):
     meta = dict(commit=git('rev-parse', 'HEAD'), branch=git('branch', '--show-current'),
                 files={rel: sha(dest/rel) for rel in FILES})
     (dest/'source.json').write_text(json.dumps(meta, indent=2) + '\n')
+    (dest/'archives').mkdir()
+    campaign = dict(campaign='CMP223-E3-P20', title='Piloto P20 v3: variabilidade entre jobs por plataforma (Etapa 3)',
+        created_utc=datetime.now(timezone.utc).isoformat(), snapshot=str(dest), source_commit=meta['commit'],
+        source_branch=meta['branch'], plan='workflow/piloto-v3-p20-20261027.json', plan_sha256=meta['files']['workflow/piloto-v3-p20-20261027.json'],
+        release='workflow/liberacao-piloto-p20-20261027.json', platforms=sorted(plan['platforms']), J_per_platform=plan['J_per_platform'],
+        N=plan['N'], prior_jobs=plan['prior_jobs'], registry='registro-p20.jsonl',
+        layout=dict(job_directory='results/<host>/CMP223-E3-P20_<host>_i<NN>_job<SLURM_JOB_ID>_<inicio UTC>/',
+            identification='IDENTIFICACAO.json em cada diretório de job', archive='archives/<host>/<nome do diretório>.tar.gz + .sha256',
+            registry='uma linha JSON por job, inclusive falhas, com SHA256 do pacote e do CSV'))
+    (dest/'CAMPANHA.json').write_text(json.dumps(campaign, indent=2, ensure_ascii=False) + '\n')
     print(json.dumps(meta, indent=2))
 
 

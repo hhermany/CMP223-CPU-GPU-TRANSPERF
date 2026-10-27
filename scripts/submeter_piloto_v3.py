@@ -38,7 +38,7 @@ def main():
     state = json.loads(state_path.read_text()) if state_path.exists() else {'records': []}
 
     done = {n: set(plan['prior_jobs']['completed_indices'].get(n, [])) for n in plan['platforms']}
-    for f in root.glob('results/*/job-*/result.json'):
+    for f in root.glob('results/*/*/result.json'):
         r = json.loads(f.read_text()); done[r['node']].add(r['index'])
     queue = subprocess.check_output(['squeue', '-r', '-h', '-u', 'hhermany', '-o', '%i %j'], text=True).splitlines()
     queued_nodes = {line.split()[1].removeprefix('cmp223-p20-') for line in queue if ' cmp223-p20-' in line}
