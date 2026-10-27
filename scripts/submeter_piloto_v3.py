@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Uma passagem finita de submissão do piloto P20 v3, também usada pelo encadeamento.
 
-Um job por vez por plataforma (nó exclusivo, sequencial); no máximo 10 tarefas na fila
-(MaxSubmitJobsPU da QoS normal). Uma tarefa que saiu da fila sem result.json é tratada
+Um job por vez por plataforma (nó exclusivo, sequencial), na QoS short (jobs de até 2 h:
+até 10 rodando e 25 na fila por usuário; a normal permite só 5 e 10). Uma tarefa que saiu da fila sem result.json é tratada
 como falha: a plataforma para de receber submissões até revisão, sem retry automático.
 Cada job submetido por aqui, ao terminar com sucesso, chama este script com --chain-after
 para submeter o próximo índice do mesmo host; em falha não encadeia. Uma trava de arquivo
@@ -16,7 +16,8 @@ import json
 from pathlib import Path
 import subprocess
 
-LIMIT = 10
+LIMIT = 25  # MaxSubmitJobsPU da QoS short
+QOS = 'short'  # MaxWall 2 h; os jobs do piloto levam de 4 a 30 min
 
 
 def hms(seconds):
@@ -78,7 +79,7 @@ def submit_pass(a, root):
         w = windows.get(node)
         seconds = w['requested_seconds'] if w and w.get('complete_jobs', 0) >= 2 else plan['walltime']['provisional_unmeasured_seconds']
         index = remaining[0]
-        cmd = ['sbatch', '--parsable', '--qos=normal', '--partition=' + cfg['partition'], '--nodelist=' + node,
+        cmd = ['sbatch', '--parsable', '--qos=' + QOS, '--partition=' + cfg['partition'], '--nodelist=' + node,
                '--nodes=1', '--ntasks=1', '--cpus-per-task=1', '--gres=gpu:1', '--exclusive', '--mem=4G',
                '--time=' + hms(seconds), '--array=' + str(index), '--job-name=cmp223-p20-' + node,
                '--output=' + str(root/'logs'/(node + '-%A_%a.out')), '--error=' + str(root/'logs'/(node + '-%A_%a.err')),
