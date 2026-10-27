@@ -1,0 +1,67 @@
+{
+  "observed_utc": "2026-10-26T23:57:49.181524+00:00",
+  "read_only": true,
+  "requested_cohort_ids": [
+    "833263",
+    "833264",
+    "833265",
+    "833266",
+    "833267",
+    "833268",
+    "833269",
+    "833270",
+    "833274",
+    "833275",
+    "833276",
+    "833277",
+    "833280",
+    "833283",
+    "833290",
+    "833300"
+  ],
+  "results": [
+    {
+      "command": [
+        "squeue",
+        "-h",
+        "-u",
+        "hhermany",
+        "-o",
+        "%i|%j|%T|%N|%R|%l|%M"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "sacct",
+        "-n",
+        "-P",
+        "-u",
+        "hhermany",
+        "-j",
+        "833263,833264,833265,833266,833267,833268,833269,833270,833274,833275,833276,833277,833280,833283,833290,833300",
+        "--format=JobID,JobIDRaw,State,ElapsedRaw,TimelimitRaw,NodeList,ExitCode",
+        "-X"
+      ],
+      "returncode": 0,
+      "stdout": "833263_1|833264|COMPLETED|918|20|cidia|0:0\n833263_2|833269|COMPLETED|919|20|cidia|0:0\n833263_3|833274|COMPLETED|919|20|cidia|0:0\n833263_4|833280|COMPLETED|921|20|cidia|0:0\n833263_5|833283|COMPLETED|920|20|cidia|0:0\n833263_6|833290|COMPLETED|918|20|cidia|0:0\n833263_7|833300|COMPLETED|919|20|cidia|0:0\n833263_8|833263|COMPLETED|919|20|cidia|0:0\n833265_1|833266|COMPLETED|235|20|sirius|0:0\n833265_2|833265|COMPLETED|236|20|sirius|0:0\n833267_1|833267|COMPLETED|858|20|saude|0:0\n833268_1|833268|TIMEOUT|1212|20|draco3|0:0\n833270_2|833270|COMPLETED|856|20|saude|0:0\n833275_1|833275|COMPLETED|1362|60|draco3|0:0\n833276_3|833276|COMPLETED|235|20|sirius|0:0\n833277_2|833277|COMPLETED|1361|60|draco3|0:0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "--git-dir=/home/users/hhermany/cmp223-codex-publicacao-20261026.git",
+        "ls-remote",
+        "--symref",
+        "origin",
+        "HEAD",
+        "refs/heads/codex/etapa2-auditoria-2026-10-26"
+      ],
+      "returncode": 0,
+      "stdout": "ref: refs/heads/main\tHEAD\n17fd634a6f2cecbebd4ca5cbf2bb28370c0d2345\tHEAD\n49c2913424a7a16294f4ae2c7607480da809eb5e\trefs/heads/codex/etapa2-auditoria-2026-10-26\n",
+      "stderr": ""
+    }
+  ]
+}

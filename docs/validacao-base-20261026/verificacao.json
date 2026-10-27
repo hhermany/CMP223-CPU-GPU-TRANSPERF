@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-10-27T00:07:54.709477+00:00",
+  "compared_conditions": 640,
+  "max_abs_difference_mean_ms": 0.0,
+  "max_abs_difference_relative_halfwidth": 1.1102230246251565e-16,
+  "comparison": "prior planning-15 unchanged, all current means and widths checked",
+  "source_and_output_hashes_match": true,
+  "figures_visually_inspected": [
+    "latencia-cidia.png",
+    "banda-cidia.png",
+    "diagnostico-cidia.png"
+  ],
+  "all_figures_match_inspected_hashes": true,
+  "new_jobs_submitted": 0,
+  "formal_approval": false
+}

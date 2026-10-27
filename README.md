@@ -14,6 +14,8 @@ A configuração corrente deriva do escopo das onze plataformas. O Snakefile/con
 
 ## Etapa 2: candidata em revisão
 
+[**Decisões antes da nova apresentação**](docs/DECISOES-ANTES-DA-APRESENTACAO-ETAPA2.md) é a continuidade vigente: grade mantida, correção dos metadados, análise pareada e próxima onda Cidia/Sirius definida antes de reconstruir os artefatos. O [caderno científico v3](manuscript/base-cientifica-v3-20261026/CADERNO.md) acrescenta curvas de latência/banda, 800 contrastes pareados e diagnóstico de distribuição/ordem dos quinze jobs completos. Não aprova a amostra final. Os arquivos exatos da Etapa1 indicados pelo autor foram reconferidos e são idênticos aos preservados.
+
 [**Parecer crítico vigente**](docs/PARECER-CRITICO-ETAPA2-20261026.md): o pacote passou na conferência técnica, mas a apresentação e o relato precisam demonstrar melhor resultados de desempenho, ambiente/métodos e direção da campanha final. O rótulo anterior de prontidão foi retirado. A revisão está no ramo Codex; a branch padrão `main` ainda não a contém.
 
 ### Evolução da proposta
@@ -34,7 +36,7 @@ Validação em CUDA/Cidia 833261 e HIP/Sirius 833262: 264 casos adversariais e 5
 
 O plano científico revisto está em `workflow/plano-amostragem-v3-revisado-20261026.json`: piloto J20/N30, com critério explícito para a incerteza do desvio e análise de custo N/J antes da campanha final. O J8 original fica imutável como proveniência dos jobs já submetidos. `workflow/revisao-metodo-v3.json` retém novas submissões até implantar a revisão; jobs já enviados continuam. O dispatcher respeita essa retenção e a QoS normal. [Fundamentação e exemplos](docs/FUNDAMENTACAO-AMOSTRAGEM.md).
 
-O novo recorte `v3-review-20261026.tar.gz` preserva oito jobs completos/38.400 observações; `manuscript/fundamentacao-20261026/` reconstrói o exemplo de J, os prefixos N e a duração integral. Cidia/Saude/Sirius requerem, no mesmo N30 e política descrita, 20/20/10min. Draco completou duas coletas em22min41–42s após o timeout20min; o próximo limite derivado é30min. O recorte operacional atualizado tem12jobs/57.600 observações e está em `v3-progress-20261026.tar.gz`; o exemplo estatístico/IC continua no recorte anterior de oito jobs. O dispatcher lê `workflow/janelas-v3-20261026.json`.
+Os recortes `v3-review-20261026.tar.gz` (oito jobs) e `v3-progress-20261026.tar.gz` (doze) são históricos. A base atual preservada é `v3-presentation-20261026T2206Z.tar.gz`: quinze jobs/72.000 observações. A contabilidade reconferida em26/10 às20:57BRT está em `docs/validacao-base-20261026/`; fila vazia. Cidia/Saude/Sirius mantêm, no mesmo N30 e política descrita,20/20/10min. Draco completou duas coletas em22min41–42s após o timeout20min; o próximo limite derivado é30min. O dispatcher lê `workflow/janelas-v3-20261026.json`; continua retido até implantação do plano revisto.
 
 ## Reexecutar a análise
 

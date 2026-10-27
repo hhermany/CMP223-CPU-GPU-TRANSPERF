@@ -1,28 +1,31 @@
 {
   "status": "CONDITIONAL_EXECUTION_BUDGET_NOT_FORMAL_SAMPLE_SIZE",
-  "observed_utc": "2026-10-26T21:22:05.149055+00:00",
+  "observed_utc": "2026-10-26T23:57:49.181524+00:00",
   "protocol": "completion-sync-v3-integrity",
   "N": 30,
   "nodes": [
     {
       "node": "cidia",
       "status": "CONDITIONAL_PER_JOB_PREDICTION",
-      "complete_jobs": 5,
+      "complete_jobs": 8,
       "observed_seconds": [
+        919,
         918,
         919,
         919,
         921,
-        920
+        920,
+        918,
+        919
       ],
-      "mean_seconds": 919.4,
-      "sd_seconds": 1.140175425099138,
+      "mean_seconds": 919.125,
+      "sd_seconds": 0.9910312089651149,
       "prediction_level": 0.99,
-      "prediction_upper_seconds": 924.0799357876068,
+      "prediction_upper_seconds": 922.2762887919987,
       "reserve_seconds": 120,
       "rounding_seconds": 300,
       "requested_seconds": 1200,
-      "pilot_J20_execution_hours": 5.107777777777778
+      "pilot_J20_execution_hours": 5.10625
     },
     {
       "node": "draco3",
@@ -77,9 +80,16 @@
       "pilot_J20_execution_hours": 1.3074074074074076
     }
   ],
-  "completed_jobs": 12,
-  "completed_rows": 57600,
+  "completed_jobs": 15,
+  "completed_rows": 72000,
   "proof": [
+    {
+      "node": "cidia",
+      "job_id": "833263",
+      "index": 8,
+      "csv": "results/cidia/job-833263/campaigns/v3-cidia-833263_20261026T214959Z/transfer.csv",
+      "csv_sha256": "1b6da116e635a41d890586395fa8b9df19e3a61439988259208a9351eb4928e4"
+    },
     {
       "node": "cidia",
       "job_id": "833264",
@@ -114,6 +124,20 @@
       "index": 5,
       "csv": "results/cidia/job-833283/campaigns/v3-cidia-833283_20261026T210358Z/transfer.csv",
       "csv_sha256": "4ed93598e11e95b82b68dfd8f64785adec56aa185b5ca5f37b7547b4ab63f8e5"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833290",
+      "index": 6,
+      "csv": "results/cidia/job-833290/campaigns/v3-cidia-833290_20261026T211919Z/transfer.csv",
+      "csv_sha256": "4b3bb1072b96457a9f21f58492128ec4e16af3bae1825df77747626541846b00"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833300",
+      "index": 7,
+      "csv": "results/cidia/job-833300/campaigns/v3-cidia-833300_20261026T213439Z/transfer.csv",
+      "csv_sha256": "df27d264692a02180b8c0ebfb2478839285566d93d5ddf0d4bfd121395cc5939"
     },
     {
       "node": "draco3",
@@ -168,15 +192,14 @@
   "censored_jobs": [
     {
       "job_id": "833268",
+      "array_task": "833268_1",
       "state": "TIMEOUT",
       "elapsed_seconds": 1212,
       "requested_minutes": 20,
-      "exit_code": "0:0",
       "node": "draco3",
-      "start_slurm_local": "2026-10-26T17:12:58",
-      "end_slurm_local": "2026-10-26T17:33:10"
+      "exit_code": "0:0"
     }
   ],
-  "accounting_sha256": "6eb5a4be8a75546f39097da3c2e34887a354be74eb3a8a7a1c7fd80d5b0e5979",
+  "accounting_sha256": "153eb53ea51887ba1e394f775b6ddeb5669773d6f5ea2651dc5c177b12362c43",
   "policy": "Individual99% one-sided normal prediction for same-protocol/N future job, +120s reserve, ceil5min, minimum10min; >=2 complete stable iid times required. Does not include queue wait or guarantee no timeout."
 }

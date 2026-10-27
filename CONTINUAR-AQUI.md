@@ -1,5 +1,9 @@
 # Continuar o CMP223 sem reiniciar o trabalho
 
+## Validação e próxima tarefa vigentes
+
+Ler [DECISOES-ANTES-DA-APRESENTACAO-ETAPA2.md](docs/DECISOES-ANTES-DA-APRESENTACAO-ETAPA2.md). A identidade dos arquivos exatos da Etapa1 foi reconferida. O novo caderno `manuscript/base-cientifica-v3-20261026/CADERNO.md` contém curvas centrais e800 contrastes pareados das quinze coletas preservadas. O coletor local foi corrigido para metadados do protocolo executado; os quinze manifests antigos e o snapshot PCAD não foram reescritos. A prioridade seguinte é implantar a onda Cidia/Sirius em novo snapshot com plano P20 e duração integral por host, vinculando índices/falhas existentes. Ainda não houve submissão ou nova coleta. Não reconstruir slides/pacotes nem repetir a auditoria histórica em lugar dessa implantação.
+
 ## Parecer vigente: candidata em revisão
 
 Ler primeiro `docs/PARECER-CRITICO-ETAPA2-20261026.md`. A validação técnica anterior não certifica a qualidade acadêmica. A seleção de resultados, demonstração dos métodos e direção N/J da Etapa 3 precisam de revisão. A branch padrão GitHub `main` não contém a revisão; não a considerar entregue apenas por existir no ramo Codex.

@@ -43,5 +43,8 @@
   "scientific_sampling_plan": "workflow/plano-amostragem-v3-revisado-20261026.json",
   "submission_hold": "workflow/revisao-metodo-v3.json",
   "critical_review": "docs/PARECER-CRITICO-ETAPA2-20261026.md",
-  "scientific_delivery_status": "REVISION_REQUIRED"
+  "scientific_delivery_status": "REVISION_REQUIRED",
+  "experimental_decisions": "docs/DECISOES-ANTES-DA-APRESENTACAO-ETAPA2.md",
+  "current_scientific_notebook": "manuscript/base-cientifica-v3-20261026/CADERNO.md",
+  "scientific_validation_evidence": "docs/validacao-base-20261026"
 }

@@ -1,0 +1,114 @@
+{
+  "status": "RAW_AND_DESIGN_CHECKS_PASSED_INFERENCE_CONDITIONAL",
+  "jobs": 15,
+  "rows": 72000,
+  "conditions": 640,
+  "contrasts": 800,
+  "stale_v2_manifest_labels": 15,
+  "platforms": [
+    {
+      "node": "cidia",
+      "J": 8,
+      "N": 30,
+      "conditions": 160,
+      "within_5pct": 160,
+      "worst_relative_halfwidth": 0.04524101818284371,
+      "worst_condition": [
+        1024,
+        "pageable",
+        "D2H",
+        1
+      ],
+      "pinned_lower_mean": 62,
+      "K_slower_mean": 120,
+      "start_utc": "2026-10-26T20:01:52.104307+00:00",
+      "last_start_utc": "2026-10-26T21:49:59.532348+00:00"
+    },
+    {
+      "node": "draco3",
+      "J": 2,
+      "N": 30,
+      "conditions": 160,
+      "within_5pct": 64,
+      "worst_relative_halfwidth": 1.89640806787824,
+      "worst_condition": [
+        16384,
+        "pinned",
+        "H2D",
+        4
+      ],
+      "pinned_lower_mean": 62,
+      "K_slower_mean": 120,
+      "start_utc": "2026-10-26T20:35:53.306712+00:00",
+      "last_start_utc": "2026-10-26T20:58:49.828852+00:00"
+    },
+    {
+      "node": "saude",
+      "J": 2,
+      "N": 30,
+      "conditions": 160,
+      "within_5pct": 72,
+      "worst_relative_halfwidth": 0.6326549022411615,
+      "worst_condition": [
+        4194304,
+        "pageable",
+        "D2H",
+        1
+      ],
+      "pinned_lower_mean": 62,
+      "K_slower_mean": 120,
+      "start_utc": "2026-10-26T20:13:04.260177+00:00",
+      "last_start_utc": "2026-10-26T20:27:38.500370+00:00"
+    },
+    {
+      "node": "sirius",
+      "J": 3,
+      "N": 30,
+      "conditions": 160,
+      "within_5pct": 136,
+      "worst_relative_halfwidth": 0.21471636896043228,
+      "worst_condition": [
+        16777216,
+        "pageable",
+        "D2H",
+        1
+      ],
+      "pinned_lower_mean": 80,
+      "K_slower_mean": 117,
+      "start_utc": "2026-10-26T20:03:20.872713+00:00",
+      "last_start_utc": "2026-10-26T20:37:15.824884+00:00"
+    }
+  ],
+  "analysis_sources": {
+    "analysis/validar_base_v3.py": "9f5fb8254d37512f41234169138db2e0fe0db2a4648e8e6d81eef51ff0eb4cb7",
+    "analysis/dimensionar_v3.py": "ed4664989807b654b47be8d30b4eb2152c948a21f0445a979d38405653675fae",
+    "scripts/analisar_contexto_pcie.py": "6c9bc73d636a9a8dcfe885d57b6f23e9fd08290e83c74f2c7b1ddd54991b3aaf"
+  },
+  "software": {
+    "python": "3.9.6",
+    "numpy": "2.0.2",
+    "matplotlib": "3.9.4"
+  },
+  "outputs": {
+    "latencia-cidia.png": "c118a34b56c66b49884e128c192e2ae7a2e2f2d8a072656af26f447e25dc8f13",
+    "CADERNO.md": "05ab7ae717d3d720dc3a74b284313dac59106ddb2ec3b2e68be3c3390cd8c6fc",
+    "jobs.csv": "a2099d8f34ec910da0a2a522180f86b17a3abc194f51546408981c6007ac5537",
+    "sequence.csv": "333f37cce5437988297a7bbc53e676538732e6ebf8013b2d7882981d8406e73d",
+    "conditions.csv": "eb8ad48b9655e31777455ace807712ec6a44f43a72a0eb3654db89dde098f15a",
+    "banda-cidia.png": "0cc13608180aecedd2f429bbad93598798efbbbb6161d5e06abda14a4767bc26",
+    "contrasts.csv": "8ceae527fa80131bfaa05223284f288b96dfd67cfdd1de096ef07b00fa8c3468",
+    "prefix-sensitivity.csv": "c62b6e49ff75d7029bae8f19b1b57abe85f824ec7c411e8662b1fd672f686725",
+    "diagnostico-cidia.png": "794b89e6be0fa412c463ae3620ff16740513a9c82dc82fe675ea7c02fdc7dd8f"
+  },
+  "no_new_observations": true,
+  "no_filtering": true,
+  "no_protocol_pooling": true,
+  "no_formal_release": true,
+  "assumptions": [
+    "Individual t intervals conditional on appropriate independent stable job means; no simultaneous coverage",
+    "Paired differences use same job as block, not independent treatment groups; all comparisons exploratory",
+    "Sequence and correlation diagnostics are descriptive, not proof of iid, warmup sufficiency or equilibrium",
+    "B/mean latency is not mean instantaneous rate; inverse-CI bounds require positive latency interval",
+    "Prefix analysis reuses same jobs; it does not establish optimal N or final sample size"
+  ]
+}

@@ -171,7 +171,7 @@
   "final_bundle_path": "/Users/hhermany/Documents/ChatGPT/CMP223/entregas/CMP223-Etapa2-revisada-20261026T222009Z.tgz",
   "final_bundle_sha256": "a1be9568558004ebf54d96ab72b40039f65dfd9003ba21ce8fb92f641623bd97",
   "final_bundle_source_commit": "d50bcc6f68f4bcc1a9d6c0d5df28fa624991db43",
-  "final_bundle_status": "VALIDATED_CANDIDATE_READY_FOR_AUTHOR_REVIEW",
+  "final_bundle_status": "PREVIOUS_BYTES_TECHNICALLY_VERIFIED_NOT_DELIVERY_READY",
   "rmarkdown_scope": "single_campaign_analysis_render",
   "latest_operational_observed_utc": "2026-10-26T22:05:23.491142+00:00",
   "calibration_controller_status": "HISTORICAL_TIMEOUT_DO_NOT_RESTART_SUPERSEDED_CONTROLLER",
@@ -185,7 +185,7 @@
   "delivery_state": "workflow/entrega-etapa2.json",
   "takeover_date": "2026-10-26",
   "partial_delivery_requires_formal_campaign_approval": false,
-  "updated_utc": "2026-10-26T22:21:26.226552+00:00",
+  "updated_utc": "2026-10-27T00:04:35.814499+00:00",
   "h2d_diagnostic_jobs": [
     833252,
     833253
@@ -213,5 +213,7 @@
   "latest_operational_evidence": "presentation/etapa2/estado-campanhas-v3-10min.json",
   "current_critical_review": "docs/PARECER-CRITICO-ETAPA2-20261026.md",
   "current_scientific_delivery_status": "REVISION_REQUIRED",
-  "prior_package_was_technically_verified_not_academically_approved": true
+  "prior_package_was_technically_verified_not_academically_approved": true,
+  "experimental_decisions": "docs/DECISOES-ANTES-DA-APRESENTACAO-ETAPA2.md",
+  "current_scientific_notebook": "manuscript/base-cientifica-v3-20261026/CADERNO.md"
 }
