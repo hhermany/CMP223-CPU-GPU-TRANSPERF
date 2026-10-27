@@ -7,6 +7,10 @@ e condição (B, M, D, K), usa a média de latência de cada job como unidade am
 Para cada plataforma reporta J projetado (pior das 160 condições), J com o limite superior
 95% do desvio (incerteza do piloto), J(N) usando só as N primeiras repetições de cada job
 (N = 1, 5, 10, 20, 30), custo Slurm estimado, componentes de variância e tendência no tempo.
+Também calcula, por condição, o número ótimo de repetições dentro do job pela regra de dois
+níveis de Kalibera & Jones (2013): N* = ⌈√((c_job/c_rep)·(σ²_dentro/σ²_entre))⌉, com c_job o
+custo fixo de um job e c_rep o de uma repetição da grade, e a autocorrelação lag-1 entre
+repetições consecutivas da mesma condição no job (a regra supõe repetições ~independentes).
 São projeções condicionais a médias de jobs aproximadamente independentes e estáveis.
 Uso: piloto_p20.py <snapshot P20> <diretório de saída>
 """
@@ -22,6 +26,7 @@ import sys
 TARGET, CONF = 0.05, 0.975
 MIN_J_TREND, MIN_J_STABLE = 6, 5  # abaixo disso, tendência não é calculada e a projeção é instável
 N_PREFIXES = [1, 5, 10, 20, 30]
+N_STAR_CAP = 1000  # σ²_entre estimado em 0 deixa N* ilimitado
 
 
 # ---- quantis t e qui-quadrado só com a biblioteca padrão -------------------------------
@@ -128,9 +133,19 @@ def load(root):
     return jobs
 
 
+def lag1(xs):
+    m = st.fmean(xs); d = [x - m for x in xs]; den = sum(x * x for x in d)
+    return sum(a * b for a, b in zip(d, d[1:])) / den if den else 0.0
+
+
 def analyse(node, jobs):
     jobs = sorted(jobs, key=lambda j: j['started'])
     J = len(jobs); N = jobs[0]['N']
+    durations = [j['duration'] for j in jobs if j['duration']]
+    per_job = st.fmean(durations) if durations else None
+    timed = st.fmean(j['timed_seconds'] for j in jobs)
+    c_rep = timed / N
+    c_job = per_job - timed if per_job else None
     conditions = sorted(jobs[0]['cells'])
     rows, prefix_cv = [], {n: [] for n in N_PREFIXES if n <= N}
     order = list(range(J))
@@ -142,6 +157,8 @@ def analyse(node, jobs):
         between = max(0.0, s * s - within / N)
         s_up = s * math.sqrt((J - 1) / chi2_q(0.05, J - 1)) if J > 2 else float('nan')
         rho = st.correlation(order, means) if J >= MIN_J_TREND and s > 0 else float('nan')
+        n_star = (N_STAR_CAP if between == 0 else min(N_STAR_CAP, math.ceil(math.sqrt(c_job / c_rep * within / between)))) if c_job else None
+        ac1 = st.fmean(lag1([j['cells'][c][r] for r in range(1, N + 1)]) for j in jobs)
         for n in prefix_cv:
             pm = [st.fmean(j['cells'][c][r] for r in range(1, n + 1)) for j in jobs]
             prefix_cv[n].append(st.stdev(pm) / st.fmean(pm))
@@ -150,12 +167,9 @@ def analyse(node, jobs):
                          J_needed=j_needed(cv), J_needed_sigma_upper95=j_needed(s_up / m) if J > 2 else None,
                          var_within_ms2=within, var_between_ms2=between,
                          share_between=between / (between + within / N) if between + within else 0.0,
-                         trend_corr_job_order=rho))
+                         trend_corr_job_order=rho, N_star_kalibera_jones=n_star, lag1_autocorr_within_job=ac1))
     worst = max(rows, key=lambda r: r['J_needed'])
-    durations = [j['duration'] for j in jobs if j['duration']]
-    per_job = st.fmean(durations) if durations else None
-    timed = st.fmean(j['timed_seconds'] for j in jobs)
-    startup = per_job - timed if per_job else None
+    startup = c_job
     n_rows = []
     for n, cvs in prefix_cv.items():
         jn = max(j_needed(cv) for cv in cvs)
@@ -175,7 +189,12 @@ def analyse(node, jobs):
         mean_share_between=round(st.fmean(r['share_between'] for r in rows), 3),
         conditions_strong_trend=None if J < MIN_J_TREND else sum(abs(r['trend_corr_job_order']) > 0.6 for r in rows if not math.isnan(r['trend_corr_job_order'])),
         job_seconds_mean=round(per_job, 1) if per_job else None, timed_seconds_mean=round(timed, 1),
-        N_sensitivity=n_rows)
+        N_sensitivity=n_rows,
+        cost_job_fixed_seconds=round(c_job, 1) if c_job else None, cost_rep_seconds=round(c_rep, 3),
+        N_star_worst_condition=worst['N_star_kalibera_jones'],
+        lag1_autocorr_median=round(st.median(r['lag1_autocorr_within_job'] for r in rows), 3),
+        lag1_autocorr_worst_condition=round(worst['lag1_autocorr_within_job'], 3),
+        conditions_lag1_above_0_3=sum(r['lag1_autocorr_within_job'] > 0.3 for r in rows))
 
 
 def main(root, outdir):
