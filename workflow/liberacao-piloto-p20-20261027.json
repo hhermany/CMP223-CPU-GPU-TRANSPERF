@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-27",
+  "pilot_p20_submissions_allowed": true,
+  "formal_campaign_hold": true,
+  "authority": "Pedido de Henrique em 27/10/2026 para adiantar a Etapa 3",
+  "condition_met": "workflow/revisao-metodo-v3.json pedia implantar o plano P20 em snapshot novo, ligado aos pilotos compatíveis e com limites por host; isso é feito por scripts/preparar_snapshot_piloto_v3.py, scripts/executar_piloto_v3.py e scripts/submeter_piloto_v3.py",
+  "plan": "workflow/piloto-v3-p20-20261027.json",
+  "scope": "Libera só o piloto P20. Não libera campanha formal nem fixa N/J finais."
+}
