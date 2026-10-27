@@ -12,12 +12,16 @@ import subprocess
 import sys
 import time
 
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from rastreio_piloto_v3 import CAMPAIGN,archive_and_register,job_name,write_identification
+
 
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
 def main():
+    started=datetime.now(timezone.utc)
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--plan',type=Path,required=True)
     p.add_argument('--node',required=True)
@@ -35,7 +39,7 @@ def main():
         raise ValueError('This worker only executes the fixed P20 pilot plan')
     if index in plan['prior_jobs']['completed_indices'].get(a.node,[]):
         raise ValueError('Index already completed in the prior snapshot')
-    if any(json.loads(f.read_text())['index']==index for f in (root/'results'/a.node).glob('job-*/result.json')):
+    if any(json.loads(f.read_text())['index']==index for f in (root/'results'/a.node).glob('*/result.json')):
         raise ValueError('Index already completed in this snapshot')
     if os.uname().nodename!=a.node:
         raise ValueError('Unexpected physical node')
@@ -47,8 +51,29 @@ def main():
     source=root/'benchmark/v3'/filename
     if sha(source)!=validated['source_sha256']:
         raise ValueError('Production source differs from validated source')
-    job=os.environ['SLURM_JOB_ID'];out=root/'results'/a.node/('job-'+job)
+    job=os.environ['SLURM_JOB_ID'];out=root/'results'/a.node/job_name(a.node,index,job,started)
     out.mkdir(parents=True,exist_ok=False)
+    ident=dict(campaign=CAMPAIGN,campaign_record='CAMPANHA.json',phase=plan['phase'],protocol=plan['protocol'],
+        node=a.node,partition=cfg['partition'],backend=cfg['backend'],index=index,J_target=plan['J_per_platform'],N=plan['N'],
+        seed=plan['seed_base']+index+100*cfg['seed_group'],slurm_job_id=job,slurm_array_job_id=os.environ.get('SLURM_ARRAY_JOB_ID'),
+        user=os.environ.get('USER'),directory=str(out.relative_to(root)),started_utc=started.isoformat(),
+        source_commit=metadata['commit'],source_branch=metadata['branch'],plan_sha256=sha(a.plan),worker_sha256=sha(__file__),
+        source_sha256=sha(source),status='EM_EXECUCAO')
+    write_identification(out,ident)
+    try:
+        result=collect(a,root,metadata,plan,cfg,index,job,out,source)
+    except Exception as e:
+        ident.update(status='FALHA',error=f'{type(e).__name__}: {e}'[-1000:],finished_utc=datetime.now(timezone.utc).isoformat())
+        write_identification(out,ident);archive_and_register(root,out,ident);raise
+    finished=datetime.now(timezone.utc)
+    ident.update(status='COMPLETO',finished_utc=finished.isoformat(),duration_seconds=round((finished-started).total_seconds(),1),
+        rows=result['rows'],csv=result['csv'],csv_sha256=result['csv_sha256'],binary_sha256=result['binary_sha256'],
+        campaign_id=Path(result['csv']).parent.name)
+    write_identification(out,ident);entry=archive_and_register(root,out,ident)
+    print(json.dumps(entry,ensure_ascii=False))
+
+
+def collect(a,root,metadata,plan,cfg,index,job,out,source):
     compiler=shutil.which('nvcc' if cfg['backend']=='cuda' else 'hipcc')
     if not compiler:
         raise RuntimeError('Native compiler unavailable')
@@ -93,7 +118,7 @@ def main():
         cpu_allowed_before=allowed,cpu_bound=allowed[0],completed_utc=datetime.now(timezone.utc).isoformat(),
         controls=plan['controls'],formal_authorized=False)
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
-    print(json.dumps(result))
+    return result
 
 
 if __name__=='__main__':main()
