@@ -16,22 +16,35 @@
   ],
   "calibration_plan": "workflow/calibracao-v3-por-host-20261026.json",
   "presentation": {
-    "path": "presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pptx",
-    "pdf": "presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pdf",
+    "path": "presentation/etapa2/CMP223-Etapa2-Entrega.pptx",
+    "pdf": null,
     "slides": 10,
     "main_slides": 10,
     "appendix_slides": 0,
     "duration_minutes": 10,
-    "script_seconds": 560,
+    "script_seconds": 570,
     "native_chart_series": 2,
     "chart_data_keys": [
       "draco_sturges",
       "precision"
     ],
-    "builder": "scripts/montar_etapa2_10min.mjs",
+    "builder": "scripts/montar_etapa2_entrega.py",
     "frozen_campaign_snapshot": "presentation/etapa2/estado-campanhas-v3-10min.json",
     "reference": "presentation/etapa2/CMP223-Etapa2-Parcial.pptx",
-    "reference_sha256": "bf366a8a9024f7d1b1132eba2a0c210df17b86fb7e1db33b1d187f23ed14684a"
+    "reference_sha256": "bf366a8a9024f7d1b1132eba2a0c210df17b86fb7e1db33b1d187f23ed14684a",
+    "pdf_status": "PENDING_AUTHOR_EXPORT: o PCAD não tem conversor PPTX→PDF; o PDF anterior corresponde ao deck de origem",
+    "source_deck": "presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pptx",
+    "previous_builder": "scripts/montar_etapa2_10min.mjs",
+    "main_result_figure": {
+      "path": "presentation/etapa2/figuras/banda-h2d-k1-cidia.png",
+      "sha256": "1030a14f7b2ffe93d5525c5b193da9222bd5fd73992fa72c5bee9a9251953015",
+      "data": "presentation/etapa2/figuras/banda-h2d-k1-cidia.csv",
+      "generator": "analysis/figura_slide_banda.R",
+      "slurm": "workflow/figura-slide-etapa2.sbatch",
+      "slurm_job": "833333",
+      "input": "manuscript/base-cientifica-v3-20261026/conditions.csv"
+    },
+    "sha256": "cd57ef67c81c50c0697aa6848e3f385562b32a5967614fdab27a1424bf39c010"
   },
   "comparison": "docs/COMPARATIVO-ETAPAS-1-2-3.md",
   "sampling_basis": "docs/FUNDAMENTACAO-AMOSTRAGEM.md",
