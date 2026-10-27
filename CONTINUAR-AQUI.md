@@ -1,5 +1,9 @@
 # Continuar o CMP223 sem reiniciar o trabalho
 
+## Passagem solicitada para o Claude
+
+O autor pediu commit/push do trabalho incompleto e passagem para outro assistente. Ler [HANDOFF-PARA-CLAUDE.md](HANDOFF-PARA-CLAUDE.md) para caminhos exatos das cópias, arquivos versionados, itens ignorados e pendências. A cópia completa atual está neste checkout do Mac; o snapshot experimental PCAD e o checkout antigo do VSCode são versões diferentes. Nenhuma nova campanha ou reconstrução de slides foi iniciada nesta passagem.
+
 ## Validação e próxima tarefa vigentes
 
 Ler [DECISOES-ANTES-DA-APRESENTACAO-ETAPA2.md](docs/DECISOES-ANTES-DA-APRESENTACAO-ETAPA2.md). A identidade dos arquivos exatos da Etapa1 foi reconferida. O novo caderno `manuscript/base-cientifica-v3-20261026/CADERNO.md` contém curvas centrais e800 contrastes pareados das quinze coletas preservadas. O coletor local foi corrigido para metadados do protocolo executado; os quinze manifests antigos e o snapshot PCAD não foram reescritos. A prioridade seguinte é implantar a onda Cidia/Sirius em novo snapshot com plano P20 e duração integral por host, vinculando índices/falhas existentes. Ainda não houve submissão ou nova coleta. Não reconstruir slides/pacotes nem repetir a auditoria histórica em lugar dessa implantação.

@@ -1,0 +1,1 @@
+{"job_id": "833252", "node": "cidia", "backend": "cuda", "all_expected_outcomes": true, "legacy_false_acceptances": 22, "strong_detected_faults": 22}
