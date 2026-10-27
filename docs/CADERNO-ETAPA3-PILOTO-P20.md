@@ -23,3 +23,42 @@ O comando de cada job passou a ser `worker && submetedor --chain-after $SLURM_JO
 Observação: com 11 hosts, a QoS normal (5 jobs rodando, 10 na fila por usuário) deixava hosts livres parados com `QOSMaxJobsPerUserLimit`; o Lunaris esperou com o nó livre. A conta também tem a QoS short (até 2 h por job, 10 rodando, 25 na fila). Os jobs do piloto levam de 4 a 30 min, com tetos de no máximo 1 h.
 
 Decisão: submeter o piloto na QoS short. Ganho: **dobra os jobs simultâneos de 5 para 10 e a fila de 10 para 25, permitindo que os hosts livres rodem em paralelo sem esperar vaga, o que reduz o tempo total do piloto para cerca de metade sem alterar medição, plano ou rastreabilidade.** Não altera a prioridade na fila de cada partição: só ocupa nós livres ou que liberem na vez normal. Os jobs já pendentes foram passados para short com `scontrol update`.
+
+## Primeiro resultado do piloto: quantos testes por host — 27/10/2026, 14h59 BRT
+
+Recorte: `registro-p20.jsonl` em 27/10/2026 17:59 UTC; análise `manuscript/etapa3-piloto-p20/analise-20261027T1759Z/` (código `analysis/piloto_p20.py` e `analysis/piloto_p20_custo_n.py`). Sirius, Lunaris, Cidia e Grace2 completaram J = 20; Saude e Blaise estavam com 15 e Draco3 com 10 (ainda em execução); Tupi4, Poti2, Beagle e Hype5, sem jobs (nós ocupados por outros usuários). Nenhuma falha. Validação do código: reproduz o caderno v3 para a Cidia J = 8 (160/160 condições na meta, maior h_rel 4,52%; J(N) 1487/129/38/13/8).
+
+**Pergunta:** a quantidade de testes prevista (N = 30 repetições por condição dentro do job, J = 20 jobs no piloto) precisa mudar para IC95% com semi-amplitude relativa ≤ 5% em cada condição?
+
+| Host | J feito | Condições na meta | J necessário com N = 30 (pior condição) | Idem com σ no limite superior 95% |
+|---|---:|---:|---:|---:|
+| sirius | 20 | 160/160 | 8 | 12 |
+| saude | 15 | 160/160 | 11 | 21 |
+| blaise | 15 | 160/160 | 10 | 18 |
+| lunaris | 20 | 160/160 | 16 | 28 |
+| cidia | 20 | 159/160 | 23 | 41 |
+| grace2 | 20 | 158/160 | 63 | 115 |
+| draco3 | 10 | 154/160 | 80 | 212 |
+
+**Evidência:** as condições que exigem J > 20 são todas de volume pequeno (1 a 64 KiB), em H2D, sobretudo K = 1 e K = 4. Nelas, a variância entre jobs estimada é de 0% a 14% da variância da média do job, com uma exceção de 45% na Draco3 (64 KiB, pageable, H2D, K = 4): a dispersão vem de picos ocasionais dentro do job, não de diferenças entre alocações. A autocorrelação lag-1 entre repetições consecutivas da mesma condição tem mediana entre −0,03 e +0,01 por host e não passa de 0,3 em nenhuma das 1.120 condições analisadas; o pressuposto de repetições aproximadamente independentes dentro do job é plausível nestes dados. O custo de um job é quase todo fixo (compilação, aquecimento, verificação e registro de ambiente): na Cidia, cerca de 882 s fixos contra 1,1 s por repetição da grade.
+
+**Método:** Kalibera & Jones (2013), *Rigorous Benchmarking in Reasonable Time*, tratam experimentos em níveis (repetições dentro de execuções e execuções repetidas). Um experimento inicial estima a variância de cada nível, e o número ótimo de repetições no nível inferior é r = ⌈√((c_superior/c_inferior)·(σ²_inferior/σ²_superior))⌉. O P20 é esse experimento inicial. Nas condições críticas, σ²_entre ≈ 0 e c_job/c_rep ≈ 800, o que leva o N ótimo a centenas: a regra indica repetir mais dentro do job e não abrir mais jobs. Jain (1991), cap. 13, fundamenta o tamanho de amostra pelo IC da média; aqui a unidade amostral continua sendo a média do job, como fixado no plano.
+
+**Custo estimado da campanha formal para cumprir a meta nas 160 condições** (J mínimo 10; extrapolação para N > 30 pelos componentes de variância):
+
+| Host | N = 30 | N = 100 | N = 200 |
+|---|---|---|---|
+| sirius | J 10 · 0,7 h | J 10 · 0,7 h | J 10 · 0,8 h |
+| saude | J 11 · 2,6 h | J 11 · 2,7 h | J 11 · 2,9 h |
+| blaise | J 10 · 2,0 h | J 10 · 2,2 h | J 10 · 2,3 h |
+| lunaris | J 16 · 1,1 h | J 13 · 1,0 h | J 12 · 1,1 h |
+| cidia | J 23 · 5,8 h | J 10 · 2,8 h | J 10 · 3,1 h |
+| grace2 | J 64 · 6,7 h | J 21 · 2,3 h | J 12 · 1,5 h |
+| draco3 | J 80 · 30,2 h | J 34 · 13,9 h | J 24 · 10,9 h |
+| **Total (7 hosts)** | **≈ 49 h** | **≈ 26 h** | **≈ 23 h** |
+
+**Interpretação permitida:** com N = 30, a meta de 5% exige de 8 a 80 jobs conforme o host; o número de testes previsto precisa ser fixado por host, e não uniforme. Pela regra de Kalibera & Jones, aumentar N é a forma metodologicamente indicada e mais barata de atingir a meta nos hosts com picos em volumes pequenos (Cidia, Grace2, Draco3): com N = 100, o custo total cai para cerca de metade.
+
+**O que ainda não se pode afirmar:** que N = 100 atingirá a meta (é extrapolação da variância dentro do job, supõe a mesma distribuição dos picos); que as projeções valem para outros dias ou estados do cluster (o piloto cobre 26 e 27/10); que os 4 hosts ainda sem jobs seguem o mesmo padrão; e as projeções de Saude, Blaise e Draco3 ainda mudam até J = 20.
+
+**Decisão:** nenhuma mudança no plano agora. Proposta de emenda para a campanha formal, a decidir com todos os 11 hosts no piloto: fixar N por host pela regra de Kalibera & Jones (candidato N = 100 nos hosts com condições críticas) e J pela projeção correspondente, com mínimo de 10 jobs; registrar a emenda antes da coleta formal. O piloto continua até J = 20 em todas as plataformas, sem alteração.
