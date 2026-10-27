@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 
 FILES = ['benchmark/v3/gpu_transfer_benchmark.cu', 'benchmark/v3/gpu_transfer_benchmark_hip.cpp',
          'benchmark/v3/README.md', 'scripts/executar_piloto_v3.py', 'scripts/rastreio_piloto_v3.py', 'scripts/coletar_campanha.py',
-         'scripts/submeter_piloto_v3.py', 'workflow/piloto-v3-p20-20261027.json',
+         'scripts/submeter_piloto_v3.py', 'scripts/estado_piloto_v3.py', 'workflow/piloto-v3-p20-20261027.json',
          'workflow/liberacao-piloto-p20-20261027.json', 'workflow/janelas-v3-20261026.json']
 
 
