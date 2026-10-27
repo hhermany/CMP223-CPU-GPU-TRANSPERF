@@ -62,3 +62,13 @@ Recorte: `registro-p20.jsonl` em 27/10/2026 17:59 UTC; análise `manuscript/etap
 **O que ainda não se pode afirmar:** que N = 100 atingirá a meta (é extrapolação da variância dentro do job, supõe a mesma distribuição dos picos); que as projeções valem para outros dias ou estados do cluster (o piloto cobre 26 e 27/10); que os 4 hosts ainda sem jobs seguem o mesmo padrão; e as projeções de Saude, Blaise e Draco3 ainda mudam até J = 20.
 
 **Decisão:** nenhuma mudança no plano agora. Proposta de emenda para a campanha formal, a decidir com todos os 11 hosts no piloto: fixar N por host pela regra de Kalibera & Jones (candidato N = 100 nos hosts com condições críticas) e J pela projeção correspondente, com mínimo de 10 jobs; registrar a emenda antes da coleta formal. O piloto continua até J = 20 em todas as plataformas, sem alteração.
+
+## Corrente de dependências do Slurm no lugar da rotina externa — 27/10/2026
+
+Problema: o encadeamento ao fim do job dependia de uma rotina de passagens no Mac como rede de segurança. Essa rotina precisava ser interrompida à mão (uma vez com `pkill`), dependia do Mac acordado e teve um defeito de registro local. O autor pediu uma solução de praxe, em que os testes terminem sozinhos ao concluir.
+
+Decisão: a corrente passa a ser do próprio Slurm. Cada job, **ao começar**, enfileira o próximo índice do mesmo host com `--dependency=afterok:<este job> --kill-on-invalid-dep=yes`. O sucessor começa assim que o atual termina com sucesso e já está na fila, o que guarda a vez nas partições disputadas. Se o atual falhar, o Slurm cancela o sucessor e o host para para revisão. No índice 20 não há sucessor, e a corrente termina sem nenhum processo para encerrar. A corrente usa no máximo 2 tarefas por host (22 para 11 hosts), dentro do limite de 25 da QoS short. A rotina do Mac foi encerrada pelo controle de tarefas da sessão; não há processo externo.
+
+Operação: `scripts/estado_piloto_v3.py --root <snapshot>` mostra, somente leitura, o estado de cada host (COMPLETO, CORRENTE, ÚLTIMO, AGUARDANDO NÓ, FALHA, PARADO). `scripts/submeter_piloto_v3.py --root <snapshot>` inicia ou retoma, é idempotente e seguro de repetir. Os jobs submetidos antes desta revisão terminam com o modo antigo (`--chain-after`), mantido por compatibilidade; o job seguinte de cada host já entra na corrente nova.
+
+Verificação antes de aplicar: simulações do modo sucessor (o i18 enfileira o i19; nenhum índice duplicado), uma passagem simulada sem novos jobs nem falsas falhas, e `sbatch --test-only` aceitando `--dependency=afterok` com `--kill-on-invalid-dep=yes` (Slurm 23.02.6). A simulação expôs e corrigiu um falso positivo de falha: o job que chama o modo sucessor era excluído também da detecção de falhas.
