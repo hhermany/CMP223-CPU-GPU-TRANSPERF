@@ -313,6 +313,25 @@ def collect_optional(command: list[str], output: Path) -> dict | None:
     return execute(command, output, output.with_name(output.stem + ".stderr" + output.suffix))
 
 
+def protocol_metadata(stderr: str) -> dict:
+    """Record the protocol emitted by the executed binary, never infer v3 from a filename."""
+    fields = {}
+    for line in stderr.splitlines():
+        key, separator, value = line.partition("=")
+        if separator and key in ("protocol", "integrity", "warmup_semantics", "timed_operation"):
+            if key in fields and fields[key] != value:
+                raise ValueError("Conflicting benchmark metadata: " + key)
+            fields[key] = value
+    protocol = fields.get("protocol", "UNREPORTED_INSPECT_PRESERVED_SOURCE")
+    return {
+        "protocol": protocol,
+        "metadata_source": "benchmark.stderr from this executed binary",
+        "timed_operation": fields.get("timed_operation", "unreported; inspect preserved source"),
+        "integrity": fields.get("integrity", "unreported; inspect preserved source"),
+        "warmup_semantics": fields.get("warmup_semantics", "unreported; inspect preserved source"),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--benchmark", type=Path, required=True)
@@ -422,7 +441,7 @@ def main() -> int:
             "K_granularity": "manipulated; levels = parameters.k_levels (number of chunked copy calls per condition; BW_eff = bytes/T, never k*bytes/T)",
         },
         "fixed_condition": {
-            "timed_operation": "completion-sync-v2: one host steady_clock window spans K cudaMemcpy/hipMemcpy calls transferring total B and final device synchronization; previous device synchronization, allocation, initialization, warmup and validation are outside",
+            "timed_operation": "pending executed-binary metadata; inspect benchmark.stderr and preserved source",
             "bandwidth_estimand": "effective host-observed completion bandwidth B/(elapsed_ms*1e6) in decimal GB/s; includes API/staging/final wait, not isolated PCIe capacity; K divides B",
             "timer": "std::chrono::steady_clock",
             # Nome deliberadamente diferente da coluna do CSV "condition_order"
@@ -480,6 +499,9 @@ def main() -> int:
     )
     # Keep the benchmark command first: validation contract checks its exit.
     manifest["commands"].insert(0, run_record)
+    manifest["fixed_condition"].update(protocol_metadata(
+        (campaign_dir / "benchmark.stderr").read_text(encoding="utf-8", errors="replace")
+    ))
     state_snapshot(campaign_dir / 'state-after.json', 'after-benchmark')
     if run_record["returncode"] != 0:
         (campaign_dir / "manifest.json").write_text(

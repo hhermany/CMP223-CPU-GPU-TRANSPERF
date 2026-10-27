@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-10-26T23:37:03.606623+00:00",
+  "updated_utc": "2026-10-27T00:04:35.814499+00:00",
   "authority": "Pedido direto de Henrique em 26/10/2026: assumir continuidade, analisar Git, registrar e fazer commits necessários",
   "normative_source": {
     "path": "manuscript/references/Projeto-requisitos.pdf",
@@ -89,12 +89,15 @@
     "v3_start": "docs/evolucao-20261026/evidencia-v3.json",
     "sampling_basis": "docs/FUNDAMENTACAO-AMOSTRAGEM.md",
     "runtime_budget": "workflow/janelas-v3-20261026.json",
-    "v3_progress": "presentation/etapa2/estado-campanhas-v3-10min.json"
+    "v3_progress": "presentation/etapa2/estado-campanhas-v3-10min.json",
+    "scientific_base_v3": "manuscript/base-cientifica-v3-20261026/validation.json",
+    "current_queue": "docs/validacao-base-20261026/pcad.json"
   },
   "next_task": {
-    "id": "implement-fixed-P20-pilot-and-final-NJ-cost-decision",
-    "status": "DESIGN_FIXED_IMPLEMENTATION_PENDING",
-    "done_when": "Run revised fixed pilot with host-specific full elapsed budgets; review variance/cost/dependence and freeze separate formal N/J before collection."
+    "id": "implement-reviewed-Cidia-Sirius-pilot-wave-in-new-snapshot",
+    "status": "IMPLEMENTATION_REQUIRED_NO_JOBS_SUBMITTED",
+    "specification": "docs/DECISOES-ANTES-DA-APRESENTACAO-ETAPA2.md",
+    "done_when": "New executor/dispatcher consumes reviewed P20 plan, links completed indices/failures and uses full host-specific durations; verify source, seeds, controls and hold before finite submission. No retrospective stop or formal promotion."
   },
   "remaining_delivery_tasks": [
     {
@@ -124,9 +127,9 @@
   },
   "moodle_submission": "NOT_EXECUTED",
   "verification": {
-    "unit_tests": 54,
+    "unit_tests": 62,
     "unit_test_returncode": 0,
-    "unit_test_evidence": "docs/revisao-metodo-20261026/testes.json",
+    "unit_test_evidence": "docs/validacao-base-20261026/testes.json",
     "scope_guard": "PASS",
     "scope_guard_does_not_authorize_formal": true,
     "artifact_validation": "docs/retomada-20261026/takeover-validation.json",
@@ -134,7 +137,8 @@
     "source_replay": "docs/apresentacao-10min-20261026/reexecucao.json",
     "presentation": "docs/apresentacao-10min-20261026/apresentacao.json",
     "previous_archived_bytes_replay": "docs/revisao-metodo-20261026/pacote.json",
-    "archived_bytes_replay": "docs/apresentacao-10min-20261026/pacote.json"
+    "archived_bytes_replay": "docs/apresentacao-10min-20261026/pacote.json",
+    "scientific_base": "docs/validacao-base-20261026/verificacao.json"
   },
   "course_alignment": {
     "status": "PROVIDED_PDFS_AND_AULA19_READ_TECHNIQUES_APPLIED",
@@ -171,17 +175,17 @@
     },
     {
       "id": "integrated-partial",
-      "status": "COMPLETE_FOR_AUTHOR_REVIEW",
+      "status": "SCIENTIFIC_CONTENT_REVISION_REQUIRED_PREVIOUS_TECHNICAL_RECEIPT_PRESERVED",
       "evidence": "manuscript/etapa2-parcial.md"
     },
     {
       "id": "presentation",
-      "status": "RENDERED_AND_CHECKED_AUTHOR_REVIEW_AND_REHEARSAL_PENDING",
+      "status": "SCIENTIFIC_CONTENT_REVISION_REQUIRED_PREVIOUS_TECHNICAL_RECEIPT_PRESERVED",
       "evidence": "docs/apresentacao-10min-20261026/apresentacao.json"
     },
     {
       "id": "reproducible-bundle",
-      "status": "VALIDATED_CANDIDATE_READY_FOR_AUTHOR_REVIEW",
+      "status": "PREVIOUS_BYTES_TECHNICALLY_VERIFIED_NOT_DELIVERY_READY",
       "evidence": "docs/apresentacao-10min-20261026/pacote.json"
     }
   ],
@@ -246,5 +250,7 @@
   "previous_readiness_assessment_retracted": true,
   "partial_delivery_job_requirement_note": "The assignment specifies no numeric job minimum. Sufficient scientific progress and method validation still require assessment; zero new jobs is not a readiness certificate.",
   "github_default_branch_contains_revision": false,
-  "next_delivery_task": "Integrate benchmark performance results, environment/design demonstration and evidence-based per-host Stage3 sampling/cost direction into the ten-slide candidate and narrative."
+  "next_delivery_task": "Integrate benchmark performance results, environment/design demonstration and evidence-based per-host Stage3 sampling/cost direction into the ten-slide candidate and narrative.",
+  "experimental_decisions": "docs/DECISOES-ANTES-DA-APRESENTACAO-ETAPA2.md",
+  "current_scientific_notebook": "manuscript/base-cientifica-v3-20261026/CADERNO.md"
 }

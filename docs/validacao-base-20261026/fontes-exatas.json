@@ -1,0 +1,18 @@
+[
+  {
+    "bytes": 103248,
+    "sha256": "a06ea8312cec38f00db7328252598d6ba51774c910a6afe35786bd49932a6c11",
+    "canonical_path": "presentation/etapa1/CMP223-Etapa1-PPT.pptx",
+    "matches_canonical": true,
+    "slides": 10,
+    "supplied_filename": "CMP223-Etapa1-PPT.pptx"
+  },
+  {
+    "bytes": 459104,
+    "sha256": "462cef6e877b976c36835c7ae508c0c907dfa31593502507481c1be2828e5e95",
+    "canonical_path": "proposal/etapa1/CMP223-Etapa1-Proposta-ACM2_14.pdf",
+    "matches_canonical": true,
+    "pages": 7,
+    "supplied_filename": "CMP223-Etapa1-Proposta-ACM2_14.pdf"
+  }
+]

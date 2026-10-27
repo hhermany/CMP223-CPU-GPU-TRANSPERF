@@ -1,0 +1,23 @@
+{
+  "recorded_utc": "2026-10-27T00:06:59.324295+00:00",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts",
+    "-p",
+    "test_*.py"
+  ],
+  "returncode": 0,
+  "tests": 62,
+  "reported_seconds": 1.233,
+  "tested_source_sha256": {
+    "scripts/coletar_campanha.py": "75bee41d851c39d292da6f29c5eee7c5170da5e16f6fa94c78e9bacebcedd092",
+    "scripts/test_metadados_protocolo.py": "7c23a9f1cb95152b285d84578a1d465c64503fbe28ae9d95cdb649e99675457e",
+    "analysis/validar_base_v3.py": "9f5fb8254d37512f41234169138db2e0fe0db2a4648e8e6d81eef51ff0eb4cb7",
+    "scripts/test_base_cientifica_v3.py": "ae3a64587f6b6dde36b9a68871e936efdc7357302ed460ead9f94f44eaa0f36e"
+  },
+  "scope": "software regression and numeric fixtures; not academic or inferential approval"
+}
