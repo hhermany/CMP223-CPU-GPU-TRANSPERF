@@ -1,0 +1,33 @@
+{
+  "phase": "pilot",
+  "usage_authorized": true,
+  "analysis_engine": "r-base-explicit-fallback",
+  "analysis_partition": "shared",
+  "analysis_node": "draco7",
+  "n_decision": null,
+  "collection": {
+    "partition": "poti",
+    "nodelist": "poti2",
+    "time": "00:10:00",
+    "repetitions": 20,
+    "warmup": 5,
+    "seed": 22311,
+    "sizes_bytes": [
+      1024,
+      1048576
+    ],
+    "memory_modes": [
+      "pageable",
+      "pinned"
+    ],
+    "k_levels": [
+      1,
+      4,
+      16,
+      64
+    ]
+  },
+  "purpose": "paired-trace-overhead-completion-sync-v2",
+  "pair": 1,
+  "trace_enabled": false
+}

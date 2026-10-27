@@ -1,0 +1,219 @@
+===== SLURM CONTEXT =====
+SLURM_CLUSTER_NAME=(null)
+SLURM_CONF=/usr/local/etc/slurm.conf
+SLURM_CPUS_ON_NODE=16
+SLURM_CPUS_PER_TASK=1
+SLURM_GPUS_ON_NODE=1
+SLURM_GTIDS=0
+SLURM_JOB_ACCOUNT=gppd
+SLURM_JOB_CPUS_PER_NODE=16
+SLURM_JOB_END_TIME=1791693459
+SLURM_JOB_GID=501
+SLURM_JOB_GPUS=0
+SLURM_JOB_ID=830109
+SLURM_JOBID=830109
+SLURM_JOB_NAME=cmp223-etapa2-smoke-poti2
+SLURM_JOB_NODELIST=poti2
+SLURM_JOB_NUM_NODES=1
+SLURM_JOB_PARTITION=poti
+SLURM_JOB_QOS=ate 24 h (padrao)
+SLURM_JOB_START_TIME=1791693159
+SLURM_JOB_UID=2293
+SLURM_JOB_USER=hhermany
+SLURM_LOCALID=0
+SLURM_NNODES=1
+SLURM_NODE_ALIASES=(null)
+SLURM_NODEID=0
+SLURM_NODELIST=poti2
+SLURM_NPROCS=1
+SLURM_NTASKS=1
+SLURM_PRIO_PROCESS=0
+SLURM_PROCID=0
+SLURM_SCRIPT_CONTEXT=prolog_task
+SLURM_SUBMIT_DIR=/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF
+SLURM_SUBMIT_HOST=gppd-hpc
+SLURM_TASK_PID=1727386
+SLURM_TASKS_PER_NODE=1
+SLURM_TOPOLOGY_ADDR_PATTERN=node
+SLURM_TOPOLOGY_ADDR=poti2
+SLURM_WORKING_CLUSTER=(null):192.168.30.2:6817:9984:109
+CUDA_VISIBLE_DEVICES=0
+HOSTNAME=poti2
+PWD=/scratch/hhermany/cmp223-transfer-830109/project
+SCRATCH=/scratch/hhermany/
+===== GUIX VERSION =====
+===== GUIX DESCRIBE =====
+===== DETECCAO DE ACELERADOR (sem intervencao manual) =====
+ACCELERATOR=cuda
+===== IDENTIFICACAO DO MODELO DE GPU (documentado em docs/inventario-maquinas.md) =====
+GPU_MODEL=NVIDIA GeForce RTX 4070
+NODE=poti2 PARTITION=poti
+===== PREFLIGHT =====
+preflight=cmp223_gpu_transfer_nvidia
+timestamp=2026-10-11T01:32:39-03:00
+hostname=poti2
+device_index=0
+gpu_name=NVIDIA GeForce RTX 4070
+gpu_bus_id=00000000:01:00.0
+
+[query_fields_selected]
+generation_current_field=unavailable
+generation_max_field=unavailable
+width_current_field=unavailable
+width_max_field=unavailable
+
+[gpu_identity]
+NVIDIA GeForce RTX 4070, GPU-1b23348b-c16e-0f07-5db9-25367faaec97, 590.44.01, P8, Enabled, 52, 210 MHz, 10.59 W, 200.00 W
+
+[gpu_pcie]
+generation_current=unknown
+generation_max=unknown
+width_current=unknown
+width_max=unknown
+
+[pci_device]
+01:00.0 VGA compatible controller [0300]: NVIDIA Corporation AD104 [GeForce RTX 4070] [10de:2786] (rev a1)
+
+[pci_link]
+
+[gpu_exclusivity_check]
+
+[pci_sysfs]
+sysfs_path=unavailable
+numa_node=unknown
+current_link_speed=unknown
+current_link_width=unknown
+max_link_speed=unknown
+max_link_width=unknown
+
+[cuda]
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Thu_Mar_19_11:12:51_PM_PDT_2026
+Cuda compilation tools, release 13.2, V13.2.78
+Build cuda_13.2.r13.2/compiler.37668154_0
+
+[virtualization]
+virtualization=none
+
+[cpu_numa]
+CPU(s):                                  28
+On-line CPU(s) list:                     0-27
+Thread(s) per core:                      2
+Core(s) per socket:                      20
+Socket(s):                               1
+CPU(s) scaling MHz:                      119%
+Virtualization:                          VT-x
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-27
+
+[memory_swap]
+               total        used        free      shared  buff/cache   available
+Mem:            94Gi       1.8Gi        83Gi       1.4Mi        10Gi        92Gi
+Swap:             0B          0B          0B
+
+preflight_status=PASS
+===== CUDA ENVIRONMENT =====
+NVCC_BIN=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/compilers/bin/nvcc
+HOST_CXX=/usr/bin/g++-11
+===== COMPILACAO CUDA (host compiler nativo /usr/bin/g++-11, SEM Guix - evita mismatch de ABI/glibc com libcuda.so) =====
+===== NVIDIA-SMI =====
+Sun Oct 11 01:32:41 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 590.44.01              Driver Version: 590.44.01      CUDA Version: 13.1     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4070        On  |   00000000:01:00.0 Off |                  N/A |
+|  0%   52C    P8             10W /  200W |       1MiB /  12282MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+===== COLETA =====
+{
+  "campaign_id": "pcad-poti2-job830109_20261011T043241Z",
+  "campaign_dir": "/scratch/hhermany/cmp223-transfer-830109/project/campaigns/pcad-poti2-job830109_20261011T043241Z",
+  "archive": "/scratch/hhermany/cmp223-transfer-830109/project/campaigns/pcad-poti2-job830109_20261011T043241Z.tar.gz",
+  "csv_summary": {
+    "exists": true,
+    "rows": 144,
+    "rows_by_direction": {
+      "H2D": 72,
+      "D2H": 72
+    },
+    "rows_by_memory_mode": {
+      "pinned": 72,
+      "pageable": 72
+    },
+    "rows_by_k": {
+      "4": 36,
+      "1": 36,
+      "64": 36,
+      "16": 36
+    },
+    "distinct_conditions_bytes_memory_k": 24,
+    "distinct_conditions_bmdk": 48,
+    "expected_conditions_per_repetition": 48,
+    "repetitions_seen": [
+      "1",
+      "2",
+      "3"
+    ],
+    "repetitions_with_incomplete_or_duplicate_conditions": [],
+    "operation_status": {
+      "OK": 144
+    },
+    "gpu_names": [
+      "NVIDIA GeForce RTX 4070"
+    ],
+    "pci_bus_ids": [
+      "0000:01:00.0"
+    ],
+    "single_gpu_identity": true,
+    "header": [
+      "gpu_name",
+      "pci_bus_id",
+      "host_memory",
+      "bytes",
+      "k",
+      "direction",
+      "repetition",
+      "condition_order",
+      "elapsed_ms",
+      "GBps",
+      "operation_status",
+      "integrity_status"
+    ]
+  },
+  "git_commit": "17fd634a6f2cecbebd4ca5cbf2bb28370c0d2345",
+  "git_dirty_before": true
+}
+===== BENCHMARK STDERR (/scratch/hhermany//cmp223-transfer-830109/project/campaigns/pcad-poti2-job830109_20261011T043241Z/benchmark.stderr) =====
+benchmark=cmp223_gpu_transfer
+gpu_name=NVIDIA GeForce RTX 4070
+pci_bus_id=0000:01:00.0
+compute_capability=8.9
+host_memory_modes=pageable,pinned
+k_levels=1,4,16,64
+sizes_bytes=1024,1048576,268435456
+repetitions=3
+warmup=1
+seed=22301
+conditions_per_repetition=48
+timer=std::chrono::steady_clock
+timed_operation=blocking cudaMemcpy only (a single timer spans all k sub-calls of a condition)
+condition_order=randomized_for_each_repetition_by_seed (bytes x memory_mode x k x direction, jointly -- direction included in the shuffle since 2026-09-10; before, it alternated by repetition parity, not randomized)
+pcie_metadata=collect_with_external_preflight
+benchmark_status=PASS
+===== COPIA RESULTADOS =====
+===== RESULTADOS =====
+/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/campaigns/pcad-poti2-job830109_20261011T043241Z.tar.gz

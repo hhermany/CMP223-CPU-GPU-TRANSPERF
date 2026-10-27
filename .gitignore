@@ -57,3 +57,7 @@ jobs/pcad_transfer_*.slurm
 
 # Inputs congelados locais: origem/hash em docs/auditoria-continuidade-20261026/.
 /runs/continuity-audit-20261026/
+
+# Artefatos operacionais locais (grandes, nao versionados) - adicionado por Claude em 2026-10-27
+runs/
+environments/

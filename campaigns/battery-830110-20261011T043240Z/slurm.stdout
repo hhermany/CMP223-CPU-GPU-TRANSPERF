@@ -1,0 +1,240 @@
+===== SLURM CONTEXT =====
+SLURM_CLUSTER_NAME=(null)
+SLURM_CONF=/usr/local/etc/slurm.conf
+SLURM_CPUS_ON_NODE=48
+SLURM_CPUS_PER_TASK=1
+SLURM_GPUS_ON_NODE=2
+SLURM_GTIDS=0
+SLURM_JOB_ACCOUNT=gppd
+SLURM_JOB_CPUS_PER_NODE=48
+SLURM_JOB_END_TIME=1791693459
+SLURM_JOB_GID=501
+SLURM_JOB_GPUS=0,1
+SLURM_JOB_ID=830110
+SLURM_JOBID=830110
+SLURM_JOB_NAME=cmp223-etapa2-smoke-lunaris
+SLURM_JOB_NODELIST=lunaris
+SLURM_JOB_NUM_NODES=1
+SLURM_JOB_PARTITION=lunaris
+SLURM_JOB_QOS=ate 24 h (padrao)
+SLURM_JOB_START_TIME=1791693159
+SLURM_JOB_UID=2293
+SLURM_JOB_USER=hhermany
+SLURM_LOCALID=0
+SLURM_NNODES=1
+SLURM_NODE_ALIASES=(null)
+SLURM_NODEID=0
+SLURM_NODELIST=lunaris
+SLURM_NPROCS=1
+SLURM_NTASKS=1
+SLURM_PRIO_PROCESS=0
+SLURM_PROCID=0
+SLURM_SCRIPT_CONTEXT=prolog_task
+SLURM_SUBMIT_DIR=/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF
+SLURM_SUBMIT_HOST=gppd-hpc
+SLURM_TASK_PID=2782684
+SLURM_TASKS_PER_NODE=1
+SLURM_TOPOLOGY_ADDR=lunaris
+SLURM_TOPOLOGY_ADDR_PATTERN=node
+SLURM_WORKING_CLUSTER=(null):192.168.30.2:6817:9984:109
+CUDA_VISIBLE_DEVICES=0,1
+HOSTNAME=lunaris
+PWD=/scratch/hhermany/cmp223-transfer-830110/project
+SCRATCH=/scratch/hhermany/
+===== GUIX VERSION =====
+===== GUIX DESCRIBE =====
+===== DETECCAO DE ACELERADOR (sem intervencao manual) =====
+ACCELERATOR=rocm
+===== IDENTIFICACAO DO MODELO DE GPU (documentado em docs/inventario-maquinas.md) =====
+GPU_MODEL=Radeon RX 7900 XT
+NODE=lunaris PARTITION=lunaris
+===== PREFLIGHT =====
+preflight=cmp223_gpu_transfer_rocm
+timestamp=2026-10-11T01:32:40-03:00
+hostname=lunaris
+device_index=0
+rocm_tool=rocm-smi
+gpu_name=Radeon RX 7900 XT
+gpu_bus_id=0000:03:00.0
+
+[gpu_identity_raw]
+
+
+============================ ROCm System Management Interface ============================
+============================== Version of System Component ===============================
+Driver version: 6.16.13
+==========================================================================================
+======================================= Unique ID ========================================
+GPU[0]		: Unique ID: 0xf182ffe37ff41e92
+GPU[1]		: Unique ID: 0x21556f108e5669a9
+==========================================================================================
+====================================== Product Info ======================================
+GPU[0]		: Card Series: 		Radeon RX 7900 XT
+GPU[0]		: Card Model: 		0x744c
+GPU[0]		: Card Vendor: 		Advanced Micro Devices, Inc. [AMD/ATI]
+GPU[0]		: Card SKU: 		TIC106715
+GPU[0]		: Subsystem ID: 	0x2423
+GPU[0]		: Device Rev: 		0xcc
+GPU[0]		: Node ID: 		2
+GPU[0]		: GUID: 		35340
+GPU[0]		: GFX Version: 		gfx1100
+GPU[1]		: Card Series: 		Radeon RX 7900 XT
+GPU[1]		: Card Model: 		0x744c
+GPU[1]		: Card Vendor: 		Advanced Micro Devices, Inc. [AMD/ATI]
+GPU[1]		: Card SKU: 		TIC106715
+GPU[1]		: Subsystem ID: 	0x2423
+GPU[1]		: Device Rev: 		0xcc
+GPU[1]		: Node ID: 		1
+GPU[1]		: GUID: 		31293
+GPU[1]		: GFX Version: 		gfx1100
+==========================================================================================
+================================== End of ROCm SMI Log ===================================
+
+[gpu_pcie_raw]
+rocm-smi --showpcieinfo indisponivel nesta versao (ver lspci/sysfs abaixo)
+
+[pci_device]
+03:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 31 [Radeon RX 7900 XT/7900 XTX] [1002:744c] (rev cc)
+
+[pci_link]
+
+[pci_sysfs]
+sysfs_path=/sys/devices/pci0000:00/0000:00:01.1/0000:01:00.0/0000:02:00.0/0000:03:00.0
+numa_node=-1
+current_link_speed=16.0 GT/s PCIe
+current_link_width=16
+max_link_speed=16.0 GT/s PCIe
+max_link_width=16
+
+[gpu_exclusivity_check]
+
+
+============================ ROCm System Management Interface ============================
+===================================== KFD Processes ======================================
+No KFD PIDs currently running
+==========================================================================================
+================================== End of ROCm SMI Log ===================================
+
+[rocm]
+HIP version: 7.2.53211-c2d9476115
+AMD clang version 22.0.0git (https://github.com/RadeonOpenCompute/llvm-project roc-7.2.3 26084 f58b06dce1f9c15707c5f808fd002e18c2accf7e)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /opt/rocm-7.2.3/lib/llvm/bin
+Configuration file: /opt/rocm-7.2.3/lib/llvm/bin/clang++.cfg
+
+[virtualization]
+virtualization=none
+
+[cpu_numa]
+CPU(s):                                  48
+On-line CPU(s) list:                     0-47
+Thread(s) per core:                      2
+Core(s) per socket:                      24
+Socket(s):                               1
+CPU(s) scaling MHz:                      48%
+Virtualization:                          AMD-V
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-47
+
+[memory_swap]
+               total        used        free      shared  buff/cache   available
+Mem:           251Gi       3.9Gi       142Gi        12Mi       107Gi       247Gi
+Swap:             0B          0B          0B
+
+preflight_status=PASS
+===== ROCM ENVIRONMENT =====
+HIPCC_BIN=/opt/rocm-7.2.3/bin/hipcc
+===== COMPILACAO HIP =====
+===== ROCM-SMI =====
+
+
+======================================= ROCm System Management Interface =======================================
+================================================= Concise Info =================================================
+Device  Node  IDs              Temp    Power  Partitions          SCLK  MCLK   Fan  Perf  PwrCap  VRAM%  GPU%  
+[3m              (DID,     GUID)  (Edge)  (Avg)  (Mem, Compute, ID)                                               [0m
+================================================================================================================
+0       2     0x744c,   35340  32.0°C  13.0W  N/A, N/A, 0         1Mhz  96Mhz  0%   auto  274.0W  0%     0%    
+1       1     0x744c,   31293  30.0°C  7.0W   N/A, N/A, 0         0Mhz  96Mhz  0%   auto  274.0W  0%     0%    
+================================================================================================================
+============================================= End of ROCm SMI Log ==============================================
+===== COLETA =====
+{
+  "campaign_id": "pcad-lunaris-job830110_20261011T043243Z",
+  "campaign_dir": "/scratch/hhermany/cmp223-transfer-830110/project/campaigns/pcad-lunaris-job830110_20261011T043243Z",
+  "archive": "/scratch/hhermany/cmp223-transfer-830110/project/campaigns/pcad-lunaris-job830110_20261011T043243Z.tar.gz",
+  "csv_summary": {
+    "exists": true,
+    "rows": 144,
+    "rows_by_direction": {
+      "H2D": 72,
+      "D2H": 72
+    },
+    "rows_by_memory_mode": {
+      "pinned": 72,
+      "pageable": 72
+    },
+    "rows_by_k": {
+      "4": 36,
+      "1": 36,
+      "64": 36,
+      "16": 36
+    },
+    "distinct_conditions_bytes_memory_k": 24,
+    "distinct_conditions_bmdk": 48,
+    "expected_conditions_per_repetition": 48,
+    "repetitions_seen": [
+      "1",
+      "2",
+      "3"
+    ],
+    "repetitions_with_incomplete_or_duplicate_conditions": [],
+    "operation_status": {
+      "OK": 144
+    },
+    "gpu_names": [
+      "Radeon RX 7900 XT"
+    ],
+    "pci_bus_ids": [
+      "0000:43:00.0"
+    ],
+    "single_gpu_identity": true,
+    "header": [
+      "gpu_name",
+      "pci_bus_id",
+      "host_memory",
+      "bytes",
+      "k",
+      "direction",
+      "repetition",
+      "condition_order",
+      "elapsed_ms",
+      "GBps",
+      "operation_status",
+      "integrity_status"
+    ]
+  },
+  "git_commit": "17fd634a6f2cecbebd4ca5cbf2bb28370c0d2345",
+  "git_dirty_before": true
+}
+===== BENCHMARK STDERR (/scratch/hhermany//cmp223-transfer-830110/project/campaigns/pcad-lunaris-job830110_20261011T043243Z/benchmark.stderr) =====
+benchmark=cmp223_gpu_transfer
+accelerator=AMD/ROCm(HIP)
+gpu_name=Radeon RX 7900 XT
+pci_bus_id=0000:43:00.0
+compute_capability=11.0
+host_memory_modes=pageable,pinned
+k_levels=1,4,16,64
+sizes_bytes=1024,1048576,268435456
+repetitions=3
+warmup=1
+seed=22301
+conditions_per_repetition=48
+timer=std::chrono::steady_clock
+timed_operation=blocking hipMemcpy only (a single timer spans all k sub-calls of a condition)
+condition_order=randomized_for_each_repetition_by_seed (bytes x memory_mode x k x direction, jointly -- direction included in the shuffle since 2026-09-10; before, it alternated by repetition parity, not randomized)
+pcie_metadata=collect_with_external_preflight
+benchmark_status=PASS
+===== COPIA RESULTADOS =====
+===== RESULTADOS =====
+/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/campaigns/pcad-lunaris-job830110_20261011T043243Z.tar.gz

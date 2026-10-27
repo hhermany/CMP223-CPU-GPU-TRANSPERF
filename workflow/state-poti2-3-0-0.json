@@ -1,0 +1,36 @@
+{
+  "phase": "pilot",
+  "usage_authorized": true,
+  "analysis_engine": "r-project-library",
+  "analysis_partition": "shared",
+  "analysis_node": "draco7",
+  "n_decision": null,
+  "collection": {
+    "partition": "poti",
+    "nodelist": "poti2",
+    "time": "00:15:00",
+    "repetitions": 60,
+    "warmup": 5,
+    "seed": 22403,
+    "sizes_bytes": [
+      65536,
+      268435456
+    ],
+    "memory_modes": [
+      "pageable",
+      "pinned"
+    ],
+    "k_levels": [
+      1,
+      4,
+      16,
+      64
+    ]
+  },
+  "analysis_environment": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/R-rebuilt-830390",
+  "purpose": "diagnostic-state-v1",
+  "block": 3,
+  "diagnostic_controls": {
+    "sample_state": false
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "phase": "pilot",
+  "usage_authorized": true,
+  "analysis_engine": "guix-pack",
+  "analysis_partition": "shared",
+  "analysis_node": "draco2",
+  "n_decision": null,
+  "collection": {
+    "partition": "saude",
+    "nodelist": "saude",
+    "time": "00:40:00",
+    "repetitions": 30,
+    "warmup": 5,
+    "seed": 242518,
+    "sizes_bytes": [
+      1024,
+      4096,
+      16384,
+      65536,
+      262144,
+      1048576,
+      4194304,
+      16777216,
+      67108864,
+      268435456
+    ],
+    "memory_modes": [
+      "pageable",
+      "pinned"
+    ],
+    "k_levels": [
+      1,
+      4,
+      16,
+      64
+    ]
+  },
+  "analysis_environment": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-analysis-descriptor-832024/environment.json",
+  "analysis_environment_sha256": "95737f7ce1e3bc952f9b037db1bc0a4c8228e1981e63cf93a29361b6dce3928f",
+  "purpose": "prospective-fixed-budget-calibration-not-formal",
+  "clock_preflight": true,
+  "snapshot_scope": "execution-only",
+  "formal_sizing_eligible": false,
+  "calibration_protocol_sha256": "4d3b6bcb48d7e49e0cc7af71701d806345726c93e68424176fe2cd1b2690ebde",
+  "block": 1
+}

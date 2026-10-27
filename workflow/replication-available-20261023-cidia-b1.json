@@ -1,0 +1,43 @@
+{
+  "phase": "pilot",
+  "usage_authorized": true,
+  "analysis_engine": "guix-pack",
+  "analysis_partition": "shared",
+  "analysis_node": "draco7",
+  "n_decision": null,
+  "collection": {
+    "partition": "cidia",
+    "nodelist": "cidia",
+    "time": "00:15:00",
+    "repetitions": 30,
+    "warmup": 5,
+    "seed": 23101,
+    "sizes_bytes": [
+      1024,
+      4096,
+      16384,
+      65536,
+      262144,
+      1048576,
+      4194304,
+      16777216,
+      67108864,
+      268435456
+    ],
+    "memory_modes": [
+      "pageable",
+      "pinned"
+    ],
+    "k_levels": [
+      1,
+      4,
+      16,
+      64
+    ]
+  },
+  "analysis_environment": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-analysis-descriptor-832024/environment.json",
+  "analysis_environment_sha256": "95737f7ce1e3bc952f9b037db1bc0a4c8228e1981e63cf93a29361b6dce3928f",
+  "purpose": "replicated-coverage-pilot-not-formal",
+  "block": 1,
+  "formal_sizing_eligible": false
+}

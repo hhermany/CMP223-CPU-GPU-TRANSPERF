@@ -1,0 +1,114 @@
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:18: PROJECT_ROOT=/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:19: WORK_ROOT=/scratch/hhermany//cmp223-transfer-830111
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:20: WORK_PROJECT=/scratch/hhermany//cmp223-transfer-830111/project
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:22: mkdir -p /scratch/hhermany//cmp223-transfer-830111/project
+++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:24: date -u +%Y%m%dT%H%M%SZ
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:24: BATTERY_ID=battery-830111-20261011T043356Z
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:25: BATTERY_DIR=/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/campaigns/battery-830111-20261011T043356Z
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:43: trap preserve_battery EXIT
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:44: cp /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/benchmark/gpu_transfer_benchmark.cu /scratch/hhermany//cmp223-transfer-830111/project/gpu_transfer_benchmark.cu
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:45: cp /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/benchmark/gpu_transfer_benchmark_hip.cpp /scratch/hhermany//cmp223-transfer-830111/project/gpu_transfer_benchmark_hip.cpp
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:46: cp /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/scripts/coletar_campanha.py /scratch/hhermany//cmp223-transfer-830111/project/coletar_campanha.py
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:49: cp /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/reproducibility/guix-manifest.scm /scratch/hhermany//cmp223-transfer-830111/project/guix-manifest.scm
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:50: cp /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/reproducibility/guix-channels-pcad-2026-09-05.scm /scratch/hhermany//cmp223-transfer-830111/project/guix-channels.scm
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:53: cp /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/scripts/gpu_transfer_preflight_nvidia.sh /scratch/hhermany//cmp223-transfer-830111/project/preflight_nvidia.sh
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:54: cp /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/scripts/gpu_transfer_preflight_rocm.sh /scratch/hhermany//cmp223-transfer-830111/project/preflight_rocm.sh
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:55: chmod +x /scratch/hhermany//cmp223-transfer-830111/project/preflight_nvidia.sh /scratch/hhermany//cmp223-transfer-830111/project/preflight_rocm.sh
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:57: cd /scratch/hhermany//cmp223-transfer-830111/project
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:59: echo '===== SLURM CONTEXT ====='
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:60: grep '^SLURM_'
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:60: sort
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:60: env
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:61: echo CUDA_VISIBLE_DEVICES=0
+++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:62: hostname
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:62: echo HOSTNAME=poti2
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:63: echo PWD=/scratch/hhermany/cmp223-transfer-830111/project
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:64: echo SCRATCH=/scratch/hhermany/
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:66: echo '===== GUIX VERSION ====='
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:67: command -v guix
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:68: guix --version
+/var/spool/slurmd/job830111/slurm_script: line 73: 1728534 Bus error               guix --version
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:68: true
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:69: echo '===== GUIX DESCRIBE ====='
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:70: guix describe -f channels
+/var/spool/slurmd/job830111/slurm_script: line 73: 1728538 Bus error               guix describe -f channels
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:70: true
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:75: echo '===== DETECCAO DE ACELERADOR (sem intervencao manual) ====='
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:76: '[' -n /opt/nvidia/hpc_sdk/Linux_x86_64/26.5 ']'
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:77: for bindir in "$NVHPC_ROOT/cuda/bin" "$NVHPC_ROOT/compilers/bin"
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:78: '[' '!' -d /opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/bin ']'
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:78: export PATH=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/usr/local/go/bin:/usr/local/cuda/bin
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:78: PATH=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/usr/local/go/bin:/usr/local/cuda/bin
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:77: for bindir in "$NVHPC_ROOT/cuda/bin" "$NVHPC_ROOT/compilers/bin"
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:78: '[' '!' -d /opt/nvidia/hpc_sdk/Linux_x86_64/26.5/compilers/bin ']'
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:78: export PATH=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/compilers/bin:/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/usr/local/go/bin:/usr/local/cuda/bin
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:78: PATH=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/compilers/bin:/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/cuda/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games:/usr/local/go/bin:/usr/local/cuda/bin
+++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:81: command -v nvcc
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:81: NVCC_BIN=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/compilers/bin/nvcc
+++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:82: command -v hipcc
+++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:82: true
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:82: HIPCC_BIN=
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:83: '[' -n /opt/nvidia/hpc_sdk/Linux_x86_64/26.5/compilers/bin/nvcc ']'
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:84: ACCELERATOR=cuda
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:93: echo ACCELERATOR=cuda
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:95: echo '===== IDENTIFICACAO DO MODELO DE GPU (documentado em docs/inventario-maquinas.md) ====='
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:101: '[' cuda = cuda ']'
+++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:102: nvidia-smi --query-gpu=name --format=csv,noheader
+++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:102: head -n1
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:102: GPU_MODEL='NVIDIA GeForce RTX 4070'
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:111: echo 'GPU_MODEL=NVIDIA GeForce RTX 4070'
+++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:112: hostname
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:112: echo 'NODE=poti2 PARTITION=poti'
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:114: echo '===== PREFLIGHT ====='
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:115: '[' cuda = cuda ']'
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:116: PREFLIGHT_SCRIPT=./preflight_nvidia.sh
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:120: ./preflight_nvidia.sh
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:127: '[' cuda = cuda ']'
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:128: echo '===== CUDA ENVIRONMENT ====='
+++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:129: readlink -f /opt/nvidia/hpc_sdk/Linux_x86_64/26.5/compilers/bin/nvcc
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:129: NVCC_BIN=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/compilers/bin/nvcc
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:130: echo NVCC_BIN=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/compilers/bin/nvcc
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:131: HOST_CXX=
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:132: for candidate in g++-11 g++-10 g++-9
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:133: command -v g++-11
+++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:134: command -v g++-11
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:134: HOST_CXX=/usr/bin/g++-11
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:135: break
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:138: '[' -z /usr/bin/g++-11 ']'
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:142: echo HOST_CXX=/usr/bin/g++-11
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:143: echo '===== COMPILACAO CUDA (host compiler nativo /usr/bin/g++-11, SEM Guix - evita mismatch de ABI/glibc com libcuda.so) ====='
++ [2026-10-11T04:33:56Z] /var/spool/slurmd/job830111/slurm_script:144: /opt/nvidia/hpc_sdk/Linux_x86_64/26.5/compilers/bin/nvcc -O3 -std=c++17 -ccbin /usr/bin/g++-11 gpu_transfer_benchmark.cu -o gpu_transfer_benchmark
++ [2026-10-11T04:33:57Z] /var/spool/slurmd/job830111/slurm_script:145: chmod +x gpu_transfer_benchmark
++ [2026-10-11T04:33:57Z] /var/spool/slurmd/job830111/slurm_script:146: BENCHMARK_BIN=./gpu_transfer_benchmark
++ [2026-10-11T04:33:57Z] /var/spool/slurmd/job830111/slurm_script:147: BENCHMARK_SRC=./gpu_transfer_benchmark.cu
++ [2026-10-11T04:33:57Z] /var/spool/slurmd/job830111/slurm_script:148: echo '===== NVIDIA-SMI ====='
++ [2026-10-11T04:33:57Z] /var/spool/slurmd/job830111/slurm_script:149: nvidia-smi
++ [2026-10-11T04:33:58Z] /var/spool/slurmd/job830111/slurm_script:163: echo '===== COLETA ====='
++ [2026-10-11T04:33:58Z] /var/spool/slurmd/job830111/slurm_script:171: set +e
++ [2026-10-11T04:33:58Z] /var/spool/slurmd/job830111/slurm_script:172: python3 coletar_campanha.py --project-root /scratch/hhermany//cmp223-transfer-830111/project --benchmark ./gpu_transfer_benchmark --benchmark-source ./gpu_transfer_benchmark.cu --label pcad-poti2-job830111 --repetitions 10 --warmup 5 --seed 22301 --source-git-commit 17fd634a6f2cecbebd4ca5cbf2bb28370c0d2345 --source-git-branch etapa2-metodologia-2026-10-11 --source-git-dirty true --memory-modes pageable pinned --k-levels 1 4 16 64 --sizes 1024 4096 16384 65536 262144 1048576 4194304 16777216 67108864 268435456
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:186: COLETA_STATUS=0
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:187: set -e
+++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:189: head -n1
+++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:189: ls -dt /scratch/hhermany//cmp223-transfer-830111/project/campaigns/pcad-poti2-job830111_20261011T043358Z/
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:189: LATEST_CAMPAIGN_DIR=/scratch/hhermany//cmp223-transfer-830111/project/campaigns/pcad-poti2-job830111_20261011T043358Z/
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:190: '[' -n /scratch/hhermany//cmp223-transfer-830111/project/campaigns/pcad-poti2-job830111_20261011T043358Z/ ']'
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:190: '[' -f /scratch/hhermany//cmp223-transfer-830111/project/campaigns/pcad-poti2-job830111_20261011T043358Z/benchmark.stderr ']'
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:191: echo '===== BENCHMARK STDERR (/scratch/hhermany//cmp223-transfer-830111/project/campaigns/pcad-poti2-job830111_20261011T043358Z/benchmark.stderr) ====='
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:192: cat /scratch/hhermany//cmp223-transfer-830111/project/campaigns/pcad-poti2-job830111_20261011T043358Z/benchmark.stderr
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:195: echo '===== COPIA RESULTADOS ====='
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:196: mkdir -p /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/campaigns
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:197: cp -a /scratch/hhermany//cmp223-transfer-830111/project/campaigns/. /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/campaigns/
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:199: '[' 0 -ne 0 ']'
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:204: echo '===== RESULTADOS ====='
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:205: find /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/campaigns -maxdepth 1 -type f -name 'pcad-*-job830111*.tar.gz' -printf '%p\n'
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:1: preserve_battery
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:27: status=0
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:28: trap - EXIT
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:29: set +e
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:30: mkdir -p /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/campaigns/battery-830111-20261011T043356Z
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:31: cp -a /scratch/hhermany//cmp223-transfer-830111/project/. /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/campaigns/battery-830111-20261011T043356Z/
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:33: printf '%s
+' 0
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:34: cp /var/spool/slurmd/job830111/slurm_script /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/campaigns/battery-830111-20261011T043356Z/job.slurm
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:35: cp /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/slurm-logs/cmp223-etapa2-pilot-poti2-830111.out /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/campaigns/battery-830111-20261011T043356Z/slurm.stdout
++ [2026-10-11T04:35:05Z] /var/spool/slurmd/job830111/slurm_script:36: cp /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/slurm-logs/cmp223-etapa2-pilot-poti2-830111.err /home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/campaigns/battery-830111-20261011T043356Z/slurm.stderr
