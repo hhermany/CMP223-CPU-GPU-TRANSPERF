@@ -36,7 +36,7 @@ def main():
         active=ET.fromstring(z.read('ppt/presentation.xml')).find('{http://schemas.openxmlformats.org/presentationml/2006/main}sldIdLst')
         if len(active)!=state['presentation']['slides']:raise ValueError('Presentation active slide list drift')
     pres=state['presentation']
-    if 'pdf' in pres:
+    if pres.get('pdf'):
         from pypdf import PdfReader
         if len(PdfReader(r/pres['pdf']).pages)!=pres['slides']:raise ValueError('PDF/PPTX page count differs')
     if pres.get('duration_minutes')==10:
