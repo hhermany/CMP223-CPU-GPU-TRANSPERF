@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/usr/local/cuda/bin/nvcc",
+    "-O3",
+    "-std=c++17",
+    "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/benchmark/v3/gpu_transfer_benchmark.cu",
+    "-o",
+    "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/results/cidia/job-833387/benchmark",
+    "-ccbin",
+    "/usr/bin/g++-11"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 3.798240488395095
+}

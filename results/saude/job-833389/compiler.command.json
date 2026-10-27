@@ -1,0 +1,8 @@
+{
+  "command": [
+    "/usr/local/cuda/bin/nvcc",
+    "--version"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.004784217104315758
+}

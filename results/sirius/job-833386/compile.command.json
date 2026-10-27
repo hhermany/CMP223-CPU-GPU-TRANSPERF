@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/opt/rocm/bin/hipcc",
+    "-O3",
+    "-std=c++17",
+    "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/benchmark/v3/gpu_transfer_benchmark_hip.cpp",
+    "-o",
+    "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/results/sirius/job-833386/benchmark"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 2.2457156740128994
+}

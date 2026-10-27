@@ -1,0 +1,85 @@
+{
+  "campaign_id": "v3-sirius-833388_20261027T093844Z",
+  "campaign_dir": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/results/sirius/job-833388/campaigns/v3-sirius-833388_20261027T093844Z",
+  "archive": "/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/results/sirius/job-833388/campaigns/v3-sirius-833388_20261027T093844Z.tar.gz",
+  "csv_summary": {
+    "exists": true,
+    "rows": 4800,
+    "rows_by_direction": {
+      "D2H": 2400,
+      "H2D": 2400
+    },
+    "rows_by_memory_mode": {
+      "pinned": 2400,
+      "pageable": 2400
+    },
+    "rows_by_k": {
+      "16": 1200,
+      "4": 1200,
+      "64": 1200,
+      "1": 1200
+    },
+    "distinct_conditions_bytes_memory_k": 80,
+    "distinct_conditions_bmdk": 160,
+    "expected_conditions_per_repetition": 160,
+    "repetitions_seen": [
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "2",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "3",
+      "30",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "repetitions_with_incomplete_or_duplicate_conditions": [],
+    "operation_status": {
+      "OK": 4800
+    },
+    "gpu_names": [
+      "AMD Radeon Graphics"
+    ],
+    "pci_bus_ids": [
+      "0000:0b:00.0"
+    ],
+    "single_gpu_identity": true,
+    "header": [
+      "gpu_name",
+      "pci_bus_id",
+      "host_memory",
+      "bytes",
+      "k",
+      "direction",
+      "repetition",
+      "condition_order",
+      "elapsed_ms",
+      "GBps",
+      "operation_status",
+      "integrity_status"
+    ]
+  },
+  "git_commit": "d067d7d157fbb490737c1eafdaf54d74315195cc",
+  "git_dirty_before": false
+}

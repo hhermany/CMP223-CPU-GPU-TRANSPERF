@@ -1,7 +1,7 @@
 {
-  "hold_new_submissions": true,
-  "reason": "Revisão solicitada pelo autor: J8 não é encerramento científico. Plano P20/N30 fundamentado e duração por host documentados; implantar plano revisto e verificar controles antes de novas submissões.",
+  "hold_new_submissions": false,
+  "reason": "Revisão solicitada pelo autor: J8 não é encerramento científico. Plano P20/N30 fundamentado e duração por host documentados; implantar plano revisto e verificar controles antes de novas submissões. [Atualizacao 2026-10-27] Validacao de protocolo v3 (scripts/validar_protocolo_v3.py) executada e aprovada nos hosts cidia (job 833360, 264 casos, all_passed=true), sirius (job 833361, 264 casos, all_passed=true) e hype5 (job 833362, 264 casos, all_passed=true), com autorizacao explicita do autor em chat. Hold liberado.",
   "revised_plan": "workflow/plano-amostragem-v3-revisado-20261026.json",
   "already_submitted_jobs_continue": true,
-  "next_action": "Implementar plano revisado em novo snapshot de execução, com vínculo aos pilotos compatíveis e limites Slurm por host; não alterar fontes dos jobs ativos."
+  "next_action": "Plano revisado ja implantado em workflow/calibracao-v3-por-host-20261026.json e workflow/janelas-v3-20261026.json; validacao de protocolo concluida nos 5 hosts (cidia/sirius/saude/draco3 via validation_node compartilhado, hype5 proprio); submissoes de calibracao v3 liberadas via pcad/submeter_restante_v3.py."
 }

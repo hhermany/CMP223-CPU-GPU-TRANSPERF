@@ -1,0 +1,5154 @@
+{
+  "protocol": "completion-sync-v3-integrity",
+  "purpose": "functional validation; no performance inference",
+  "job_id": "833361",
+  "node": "sirius",
+  "backend": "hip",
+  "source_sha256": "0464fad00c2e3183020180e41d724f02a621ea0c7f2c3eed2c2b139842b3f604",
+  "clean_binary_sha256": "a63b4e0c58166415604fefefae7fba94fef824d0de3d107e73a50e150416256d",
+  "cases": [
+    {
+      "case": "production-w0-s2602601",
+      "command": [
+        "validation/validation-sirius/production",
+        "2",
+        "0",
+        "2602601",
+        "--memory-modes",
+        "pageable",
+        "pinned",
+        "--k-levels",
+        "1",
+        "4",
+        "16",
+        "64",
+        "--sizes",
+        "1024",
+        "4096",
+        "1048576",
+        "268435456"
+      ],
+      "returncode": 0,
+      "rows": 128,
+      "passed": true
+    },
+    {
+      "case": "production-w0-s2602602",
+      "command": [
+        "validation/validation-sirius/production",
+        "2",
+        "0",
+        "2602602",
+        "--memory-modes",
+        "pageable",
+        "pinned",
+        "--k-levels",
+        "1",
+        "4",
+        "16",
+        "64",
+        "--sizes",
+        "1024",
+        "4096",
+        "1048576",
+        "268435456"
+      ],
+      "returncode": 0,
+      "rows": 128,
+      "passed": true
+    },
+    {
+      "case": "production-w5-s2602601",
+      "command": [
+        "validation/validation-sirius/production",
+        "2",
+        "5",
+        "2602601",
+        "--memory-modes",
+        "pageable",
+        "pinned",
+        "--k-levels",
+        "1",
+        "4",
+        "16",
+        "64",
+        "--sizes",
+        "1024",
+        "4096",
+        "1048576",
+        "268435456"
+      ],
+      "returncode": 0,
+      "rows": 128,
+      "passed": true
+    },
+    {
+      "case": "production-w5-s2602602",
+      "command": [
+        "validation/validation-sirius/production",
+        "2",
+        "5",
+        "2602602",
+        "--memory-modes",
+        "pageable",
+        "pinned",
+        "--k-levels",
+        "1",
+        "4",
+        "16",
+        "64",
+        "--sizes",
+        "1024",
+        "4096",
+        "1048576",
+        "268435456"
+      ],
+      "returncode": 0,
+      "rows": 128,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k4-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k16-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k64-rotate",
+      "command": [
+        "validation/validation-sirius/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "fault_cases": 264,
+  "production_control_cases": 4,
+  "production_control_observations": 512,
+  "limitations": [
+    "Two GPUs do not prove correctness on every target/runtime.",
+    "Protocol preparation differs from v2; no pooling or equivalence claim.",
+    "No independence or final sample size approval."
+  ],
+  "files": {
+    "gpu_transfer_benchmark_hip.cpp": "0464fad00c2e3183020180e41d724f02a621ea0c7f2c3eed2c2b139842b3f604",
+    "faulty.cpp": "eb3a940a9972a243c766a836bef2409292f1e4b7c18aa85d9ecee16dfa2a5237",
+    "compiler.stdout": "7ba2ce02281d7f3d8a10db0cec84c2c35052cf682bea41ac2754718bb65bbf56",
+    "compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-production.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-production.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-diagnostic.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-diagnostic.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "production-w0-s2602601.stdout": "147ff9346f0e551e90aee01b01812966d55d17488628491a608b63b1feff522a",
+    "production-w0-s2602601.stderr": "f5b0600db82102dbb4f3bb4b6cc50213690caa0b7e395117f54488699e98a1e4",
+    "production-w0-s2602602.stdout": "affe8b7f1ca64d63c5466be593b4a66de39cb4cf1021781a0537ce1b895d22c4",
+    "production-w0-s2602602.stderr": "b9e3d9b35e0046b816103852ed089f90260ae82bbd2fd20bd64cfb426c7cb03f",
+    "production-w5-s2602601.stdout": "dade94bd7c854ad0235c24ed233ad35606a3fbc5360e66b63e5d5ea6317d3ca8",
+    "production-w5-s2602601.stderr": "d744f551015328beec4d1dc8b3ef47e1107a59903c77a35fd5efd75dbc72d910",
+    "production-w5-s2602602.stdout": "bf6804a525f1a5814886dab9fcdae581dfa0707617ecf3d858a0aacfc4109771",
+    "production-w5-s2602602.stderr": "2da2eca2571dd340a345888709dcacee05673f8174ac119998e5c2fc52c747ca",
+    "w0-b1024-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k1-skip-all.stderr": "661847540d1915e0f3966c8cfc2890b4d0fe688de0cfccb0910a994f83b9bfd1",
+    "w0-b1024-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k1-skip-first.stderr": "661847540d1915e0f3966c8cfc2890b4d0fe688de0cfccb0910a994f83b9bfd1",
+    "w0-b1024-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k4-skip-all.stderr": "d714a47bc78db3cf8b5346fe5556a5e94545340e3e8aa1567a17df8833f492f3",
+    "w0-b1024-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k4-skip-first.stderr": "d714a47bc78db3cf8b5346fe5556a5e94545340e3e8aa1567a17df8833f492f3",
+    "w0-b1024-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k4-rotate.stderr": "d714a47bc78db3cf8b5346fe5556a5e94545340e3e8aa1567a17df8833f492f3",
+    "w0-b1024-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k16-skip-all.stderr": "2d7a31d1e1b64f66fb8576ee548930ceeea874245988338930df7a7f4d914767",
+    "w0-b1024-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k16-skip-first.stderr": "2d7a31d1e1b64f66fb8576ee548930ceeea874245988338930df7a7f4d914767",
+    "w0-b1024-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k16-rotate.stderr": "2d7a31d1e1b64f66fb8576ee548930ceeea874245988338930df7a7f4d914767",
+    "w0-b1024-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k64-skip-all.stderr": "9feea4457e3e4dcae028b2be507df39097fe9c4934f55c6159ae2dfddff92804",
+    "w0-b1024-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k64-skip-first.stderr": "9feea4457e3e4dcae028b2be507df39097fe9c4934f55c6159ae2dfddff92804",
+    "w0-b1024-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k64-rotate.stderr": "9feea4457e3e4dcae028b2be507df39097fe9c4934f55c6159ae2dfddff92804",
+    "w0-b1024-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k1-skip-all.stderr": "d15b8d0175b6800065041b29b287dacd1281a5c728d13433618d075cc379652f",
+    "w0-b1024-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k1-skip-first.stderr": "d15b8d0175b6800065041b29b287dacd1281a5c728d13433618d075cc379652f",
+    "w0-b1024-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k4-skip-all.stderr": "f9968f3daa8a9425a6d059f1e28169085759fc35493b90412071c7f847db64e1",
+    "w0-b1024-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k4-skip-first.stderr": "f9968f3daa8a9425a6d059f1e28169085759fc35493b90412071c7f847db64e1",
+    "w0-b1024-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k4-rotate.stderr": "f9968f3daa8a9425a6d059f1e28169085759fc35493b90412071c7f847db64e1",
+    "w0-b1024-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k16-skip-all.stderr": "75e1cd2fbdbabfa7f67541fb19c2093bc62ac4b1e5d011834718bf3c9026d47e",
+    "w0-b1024-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k16-skip-first.stderr": "75e1cd2fbdbabfa7f67541fb19c2093bc62ac4b1e5d011834718bf3c9026d47e",
+    "w0-b1024-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k16-rotate.stderr": "75e1cd2fbdbabfa7f67541fb19c2093bc62ac4b1e5d011834718bf3c9026d47e",
+    "w0-b1024-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k64-skip-all.stderr": "86e5c316e9b04c84073a026abdf22734983246b571c96a622480beff0c795963",
+    "w0-b1024-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k64-skip-first.stderr": "86e5c316e9b04c84073a026abdf22734983246b571c96a622480beff0c795963",
+    "w0-b1024-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k64-rotate.stderr": "86e5c316e9b04c84073a026abdf22734983246b571c96a622480beff0c795963",
+    "w0-b1024-D2H-pageable-k1-skip-all.stdout": "ce81cca9b3effa59fc7a3fefc8aaed386f3d8a24add2e0ad54a155a186124436",
+    "w0-b1024-D2H-pageable-k1-skip-all.stderr": "79d340b6934a1b8194c60662983a3aa63b0a52b9dbb79e4d1ac19aa7e9941b71",
+    "w0-b1024-D2H-pageable-k1-skip-first.stdout": "d671897273c3a4eb73639990ba129512d9d6a774477ad9f23976eb472b57bf59",
+    "w0-b1024-D2H-pageable-k1-skip-first.stderr": "79d340b6934a1b8194c60662983a3aa63b0a52b9dbb79e4d1ac19aa7e9941b71",
+    "w0-b1024-D2H-pageable-k4-skip-all.stdout": "6a6cb457323275a2b9f657b01adbad8ed13b91975c16dae03dc320423570da0f",
+    "w0-b1024-D2H-pageable-k4-skip-all.stderr": "7e2d430c802658bc5ef02ba16ffcd2ca503c41a85b82ea1cac3671ee857f78d3",
+    "w0-b1024-D2H-pageable-k4-skip-first.stdout": "ac06085a3f33e81c67eb2fe375b6e52235f8b77d765a5428e7fa8a60f1d0b64d",
+    "w0-b1024-D2H-pageable-k4-skip-first.stderr": "7e2d430c802658bc5ef02ba16ffcd2ca503c41a85b82ea1cac3671ee857f78d3",
+    "w0-b1024-D2H-pageable-k4-rotate.stdout": "b192ae404084d02e48f01eef95d2a7a476d8e26fc12dc96c56e63ea6ccfe604d",
+    "w0-b1024-D2H-pageable-k4-rotate.stderr": "7e2d430c802658bc5ef02ba16ffcd2ca503c41a85b82ea1cac3671ee857f78d3",
+    "w0-b1024-D2H-pageable-k16-skip-all.stdout": "bf2da9a5e04192f6d0e42ab926119dd688a8ad1ff3efa37dd3c4a386bd9d0899",
+    "w0-b1024-D2H-pageable-k16-skip-all.stderr": "3dd267eebfc40bea7e22cc880246c48b4a08c9047776672ca051a1797e304833",
+    "w0-b1024-D2H-pageable-k16-skip-first.stdout": "103c29aa0ebdceef233cf0ef87f1ac46c7c411544926ee0c3d967a278d907e5a",
+    "w0-b1024-D2H-pageable-k16-skip-first.stderr": "3dd267eebfc40bea7e22cc880246c48b4a08c9047776672ca051a1797e304833",
+    "w0-b1024-D2H-pageable-k16-rotate.stdout": "cbe984adca0fb86b3bc6c0a39b58e47378dd8f88b8058a002b13ea5dac680886",
+    "w0-b1024-D2H-pageable-k16-rotate.stderr": "3dd267eebfc40bea7e22cc880246c48b4a08c9047776672ca051a1797e304833",
+    "w0-b1024-D2H-pageable-k64-skip-all.stdout": "ad402eb83312edec36ece2b1673e6f1fbfe5d56ab30fa20b2fff7b74ef58a2dc",
+    "w0-b1024-D2H-pageable-k64-skip-all.stderr": "2096e5d5fb37dabcd33fbd104cc1d3fca4351bdd5b1b317c313de1ede936ef9c",
+    "w0-b1024-D2H-pageable-k64-skip-first.stdout": "3577e8b9daff6aa7a4ae7eeccfd1f0171068a376ee3f52c46a582738f4344d12",
+    "w0-b1024-D2H-pageable-k64-skip-first.stderr": "2096e5d5fb37dabcd33fbd104cc1d3fca4351bdd5b1b317c313de1ede936ef9c",
+    "w0-b1024-D2H-pageable-k64-rotate.stdout": "d2680279aa694f806e2b1b5b8df69c38fe304b0984bdcdba9ec42002f0363d39",
+    "w0-b1024-D2H-pageable-k64-rotate.stderr": "2096e5d5fb37dabcd33fbd104cc1d3fca4351bdd5b1b317c313de1ede936ef9c",
+    "w0-b1024-D2H-pinned-k1-skip-all.stdout": "b98a0dca95a5cbdb99f50babffa2db5fba358d42f6e83ee367144d27e4c1fccf",
+    "w0-b1024-D2H-pinned-k1-skip-all.stderr": "46e65ea69325bceef103d792e604cb7b3c26e844a169008f3d58585f05436ca2",
+    "w0-b1024-D2H-pinned-k1-skip-first.stdout": "dd13dc6f47dafaa97dc8dd0f16e6936671ae64afcf196c1d1ad41b58fb2a1d7e",
+    "w0-b1024-D2H-pinned-k1-skip-first.stderr": "46e65ea69325bceef103d792e604cb7b3c26e844a169008f3d58585f05436ca2",
+    "w0-b1024-D2H-pinned-k4-skip-all.stdout": "8cbe0629d6f03b3614d3c00b0be35acb4a9e59db23c98641a19e99eb8d2d098e",
+    "w0-b1024-D2H-pinned-k4-skip-all.stderr": "b003abd68ac2ec08844d32ef44534095ba8fd902ee55e1b02405ec4b3dfc9198",
+    "w0-b1024-D2H-pinned-k4-skip-first.stdout": "a2b3e9157e90115fb53ea5dd50f8143297d72670923279d20f6108da572c2b6c",
+    "w0-b1024-D2H-pinned-k4-skip-first.stderr": "b003abd68ac2ec08844d32ef44534095ba8fd902ee55e1b02405ec4b3dfc9198",
+    "w0-b1024-D2H-pinned-k4-rotate.stdout": "498501c596c2d09ebe55e9cabd8cb9f80051dabd575e461a92a599e72c596566",
+    "w0-b1024-D2H-pinned-k4-rotate.stderr": "b003abd68ac2ec08844d32ef44534095ba8fd902ee55e1b02405ec4b3dfc9198",
+    "w0-b1024-D2H-pinned-k16-skip-all.stdout": "3d5cb7561ac4ec609ac5e7732b18d65c5481fdd511d696076c0f525d0c60e538",
+    "w0-b1024-D2H-pinned-k16-skip-all.stderr": "fae3f8956da1b99aeec03ddc06d081e4580e707ebef6870d24901e18d7e044d6",
+    "w0-b1024-D2H-pinned-k16-skip-first.stdout": "063e31c0ecea1a6de1448fc4787973804b1f4023036d6f5857225a342d08e1e7",
+    "w0-b1024-D2H-pinned-k16-skip-first.stderr": "fae3f8956da1b99aeec03ddc06d081e4580e707ebef6870d24901e18d7e044d6",
+    "w0-b1024-D2H-pinned-k16-rotate.stdout": "43e08d6e0890b0586f1328d5d463a342343624e07b22adde24d486eb20f3315a",
+    "w0-b1024-D2H-pinned-k16-rotate.stderr": "fae3f8956da1b99aeec03ddc06d081e4580e707ebef6870d24901e18d7e044d6",
+    "w0-b1024-D2H-pinned-k64-skip-all.stdout": "0fadd4f4f515e67b09d25e748055bc917839730893ff7dda2f92a233c35cd2b8",
+    "w0-b1024-D2H-pinned-k64-skip-all.stderr": "11792e3749d244c0a00f2d2fb5ca43f858017751a0aac82711e4c25d7a581a07",
+    "w0-b1024-D2H-pinned-k64-skip-first.stdout": "dc31894da76b348aa608747f0e2396f7204945102a154745990a9033f8299ef0",
+    "w0-b1024-D2H-pinned-k64-skip-first.stderr": "11792e3749d244c0a00f2d2fb5ca43f858017751a0aac82711e4c25d7a581a07",
+    "w0-b1024-D2H-pinned-k64-rotate.stdout": "b89132edc8e9b0f0d4bf04b67073c25eec6d4dadf1758215571c6bb213884177",
+    "w0-b1024-D2H-pinned-k64-rotate.stderr": "11792e3749d244c0a00f2d2fb5ca43f858017751a0aac82711e4c25d7a581a07",
+    "w0-b4096-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k1-skip-all.stderr": "a3ae2d2c1f09d9c278461ee5e94f052b399227aaa60797dac4a37a314f8c1fc4",
+    "w0-b4096-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k1-skip-first.stderr": "a3ae2d2c1f09d9c278461ee5e94f052b399227aaa60797dac4a37a314f8c1fc4",
+    "w0-b4096-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k4-skip-all.stderr": "636fe6154ee73e3b8ff423396e8abb74cb7e5cd923aae66c7f1fee91604ea151",
+    "w0-b4096-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k4-skip-first.stderr": "636fe6154ee73e3b8ff423396e8abb74cb7e5cd923aae66c7f1fee91604ea151",
+    "w0-b4096-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k4-rotate.stderr": "636fe6154ee73e3b8ff423396e8abb74cb7e5cd923aae66c7f1fee91604ea151",
+    "w0-b4096-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k16-skip-all.stderr": "3e2c8f5a6f44d835da6a4644eb39c43d52a6b0408c9b52ad6e4e6ede62a8b332",
+    "w0-b4096-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k16-skip-first.stderr": "3e2c8f5a6f44d835da6a4644eb39c43d52a6b0408c9b52ad6e4e6ede62a8b332",
+    "w0-b4096-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k16-rotate.stderr": "3e2c8f5a6f44d835da6a4644eb39c43d52a6b0408c9b52ad6e4e6ede62a8b332",
+    "w0-b4096-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k64-skip-all.stderr": "b9643bf92a4ef19ef4c02ef4cab847383b06ed1094079b481a8e8ce4c8bb9d29",
+    "w0-b4096-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k64-skip-first.stderr": "b9643bf92a4ef19ef4c02ef4cab847383b06ed1094079b481a8e8ce4c8bb9d29",
+    "w0-b4096-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k64-rotate.stderr": "b9643bf92a4ef19ef4c02ef4cab847383b06ed1094079b481a8e8ce4c8bb9d29",
+    "w0-b4096-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k1-skip-all.stderr": "48a1bb6b8334a94d31e2f9f40c15336dcd3ee797e98893efe8f46e6dd9fd8553",
+    "w0-b4096-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k1-skip-first.stderr": "48a1bb6b8334a94d31e2f9f40c15336dcd3ee797e98893efe8f46e6dd9fd8553",
+    "w0-b4096-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k4-skip-all.stderr": "cf1115e787516907071dd98104f23b9376468afc964da7710b9dfc9e5db4e141",
+    "w0-b4096-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k4-skip-first.stderr": "cf1115e787516907071dd98104f23b9376468afc964da7710b9dfc9e5db4e141",
+    "w0-b4096-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k4-rotate.stderr": "cf1115e787516907071dd98104f23b9376468afc964da7710b9dfc9e5db4e141",
+    "w0-b4096-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k16-skip-all.stderr": "e1b6bd5e30c0c218e7ba332945cd146a2500d3908258b0dd306f868859cbb08c",
+    "w0-b4096-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k16-skip-first.stderr": "e1b6bd5e30c0c218e7ba332945cd146a2500d3908258b0dd306f868859cbb08c",
+    "w0-b4096-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k16-rotate.stderr": "e1b6bd5e30c0c218e7ba332945cd146a2500d3908258b0dd306f868859cbb08c",
+    "w0-b4096-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k64-skip-all.stderr": "09c5b65b941bfe31ec031747d559c5df0456a51a0539b9a9f9a9b99d459565c8",
+    "w0-b4096-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k64-skip-first.stderr": "09c5b65b941bfe31ec031747d559c5df0456a51a0539b9a9f9a9b99d459565c8",
+    "w0-b4096-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k64-rotate.stderr": "09c5b65b941bfe31ec031747d559c5df0456a51a0539b9a9f9a9b99d459565c8",
+    "w0-b4096-D2H-pageable-k1-skip-all.stdout": "38f2f52f352aa801e9eb769e20b20731b59466d4bc8c3cbb61dafb1f45e2eecb",
+    "w0-b4096-D2H-pageable-k1-skip-all.stderr": "0ab58a6fc1937e6c5392f61a1c5027e845df3bb86696f63b7a41b784c35409bc",
+    "w0-b4096-D2H-pageable-k1-skip-first.stdout": "3148a59bb3dd018e127be0e5fe11b77f50471679107094209310240d59d23a7d",
+    "w0-b4096-D2H-pageable-k1-skip-first.stderr": "0ab58a6fc1937e6c5392f61a1c5027e845df3bb86696f63b7a41b784c35409bc",
+    "w0-b4096-D2H-pageable-k4-skip-all.stdout": "fafcd5f20d33f3f6f2811f00d84a27c5cdd14234b62789b3eb2d1b19fca1f64b",
+    "w0-b4096-D2H-pageable-k4-skip-all.stderr": "ee46027056a4ddb95058e45af4e5ad66c61986ae4bf5a3c4c94e9c65f0833066",
+    "w0-b4096-D2H-pageable-k4-skip-first.stdout": "91ce47376942e005db23a77e77c8014d9d7f382e418721662984665ecfcf3289",
+    "w0-b4096-D2H-pageable-k4-skip-first.stderr": "ee46027056a4ddb95058e45af4e5ad66c61986ae4bf5a3c4c94e9c65f0833066",
+    "w0-b4096-D2H-pageable-k4-rotate.stdout": "62523c051690efcd9aa517169466bce46dbfa9a427cec18ade6b29536c8d4352",
+    "w0-b4096-D2H-pageable-k4-rotate.stderr": "ee46027056a4ddb95058e45af4e5ad66c61986ae4bf5a3c4c94e9c65f0833066",
+    "w0-b4096-D2H-pageable-k16-skip-all.stdout": "24cf8c628219009d978a077cbaa12dfb5dbae63e5d83d2191d647ffbafb6dc16",
+    "w0-b4096-D2H-pageable-k16-skip-all.stderr": "115fda369eca731d936659fe3d51cfc0a00c602307b8b0281835af2a1cd4d8ab",
+    "w0-b4096-D2H-pageable-k16-skip-first.stdout": "6a549c979808fc61684e651c5cdc93e44f73324154845d39b430c8b0c9dbe429",
+    "w0-b4096-D2H-pageable-k16-skip-first.stderr": "115fda369eca731d936659fe3d51cfc0a00c602307b8b0281835af2a1cd4d8ab",
+    "w0-b4096-D2H-pageable-k16-rotate.stdout": "5f94dd0a107f1fc2ac3cee0aeefa02365b8d4f03e28364a8a6ac20dfdc20e619",
+    "w0-b4096-D2H-pageable-k16-rotate.stderr": "115fda369eca731d936659fe3d51cfc0a00c602307b8b0281835af2a1cd4d8ab",
+    "w0-b4096-D2H-pageable-k64-skip-all.stdout": "7280825bfce86bd95c3f0ed604e0212fb635d3efa5435c5a6ce765d421bb32c4",
+    "w0-b4096-D2H-pageable-k64-skip-all.stderr": "14e422ebc4d4c488fe69c308c51e023a208047dd38609b76711342bb92aefb37",
+    "w0-b4096-D2H-pageable-k64-skip-first.stdout": "1ffc49404b5158dd85aceeabe880b1ec88257ae58674c5eb0dc156077abe7e62",
+    "w0-b4096-D2H-pageable-k64-skip-first.stderr": "14e422ebc4d4c488fe69c308c51e023a208047dd38609b76711342bb92aefb37",
+    "w0-b4096-D2H-pageable-k64-rotate.stdout": "75508dd4c2104760855ac6bd105657497fe08ea2f22ca50520d923c309fe1593",
+    "w0-b4096-D2H-pageable-k64-rotate.stderr": "14e422ebc4d4c488fe69c308c51e023a208047dd38609b76711342bb92aefb37",
+    "w0-b4096-D2H-pinned-k1-skip-all.stdout": "dc78f12ca3f84cc10eec6dd0014ccb5af57e937a61f4190a1a055385df55aff0",
+    "w0-b4096-D2H-pinned-k1-skip-all.stderr": "7b7c79b3500a679652e84f5b339d6244d9af69060fbaace3a7e3556f8ce0abfe",
+    "w0-b4096-D2H-pinned-k1-skip-first.stdout": "30a99948a93a8da2e41a74ba36d6a4355c087b096ccf8e6d7c221cf1c8d048bf",
+    "w0-b4096-D2H-pinned-k1-skip-first.stderr": "7b7c79b3500a679652e84f5b339d6244d9af69060fbaace3a7e3556f8ce0abfe",
+    "w0-b4096-D2H-pinned-k4-skip-all.stdout": "c3c6cb1eebd334d86e0741feee88dac27463bb7baa173402c04483615b7e9da2",
+    "w0-b4096-D2H-pinned-k4-skip-all.stderr": "db6c5dfc381696cd6f63cf9fede62731ae56416ee56e353313433d5bbf5465e7",
+    "w0-b4096-D2H-pinned-k4-skip-first.stdout": "a9d43726ef5c8b5ed3baac7f91b85fccbaa17afb4104269bc6abf05bf68a9086",
+    "w0-b4096-D2H-pinned-k4-skip-first.stderr": "db6c5dfc381696cd6f63cf9fede62731ae56416ee56e353313433d5bbf5465e7",
+    "w0-b4096-D2H-pinned-k4-rotate.stdout": "7ecf71685c82cbf692474b5f5546fd809803eea301840e60a3bb2d06acb04203",
+    "w0-b4096-D2H-pinned-k4-rotate.stderr": "db6c5dfc381696cd6f63cf9fede62731ae56416ee56e353313433d5bbf5465e7",
+    "w0-b4096-D2H-pinned-k16-skip-all.stdout": "740f0d3ee1748f1448943845ab1b5ee1422ef2b3e8d63a971d8a64f53019df9b",
+    "w0-b4096-D2H-pinned-k16-skip-all.stderr": "7948d4e51c50cfacd31e5ad24a45c167ff6f20eb6f1b28afdf01aade9044fac3",
+    "w0-b4096-D2H-pinned-k16-skip-first.stdout": "bcfaffb2ab1db59b64cb812496c3db190fdf1bbf0d296a782ee882a14e5a013a",
+    "w0-b4096-D2H-pinned-k16-skip-first.stderr": "7948d4e51c50cfacd31e5ad24a45c167ff6f20eb6f1b28afdf01aade9044fac3",
+    "w0-b4096-D2H-pinned-k16-rotate.stdout": "ce97747739241244ed34a40a9853760126b7d09672761e0cf1c37be3697fd78c",
+    "w0-b4096-D2H-pinned-k16-rotate.stderr": "7948d4e51c50cfacd31e5ad24a45c167ff6f20eb6f1b28afdf01aade9044fac3",
+    "w0-b4096-D2H-pinned-k64-skip-all.stdout": "1060a83839042571965a59bc1189f6de8576c01df6b23f6d250844cea80914a9",
+    "w0-b4096-D2H-pinned-k64-skip-all.stderr": "28d923096977ef49022f85edad948e96a22a19ad30b2ca5b93986a60f5bef88f",
+    "w0-b4096-D2H-pinned-k64-skip-first.stdout": "d6bcf3f6ce57bd1d1dcd9832403d8e333d87f1ffe74aa555189da1aba3cbbf1e",
+    "w0-b4096-D2H-pinned-k64-skip-first.stderr": "28d923096977ef49022f85edad948e96a22a19ad30b2ca5b93986a60f5bef88f",
+    "w0-b4096-D2H-pinned-k64-rotate.stdout": "4e0263f29026c635d6cf1ffa80ca3abe8cb9288777cac97eae698f60af9b86ce",
+    "w0-b4096-D2H-pinned-k64-rotate.stderr": "28d923096977ef49022f85edad948e96a22a19ad30b2ca5b93986a60f5bef88f",
+    "w0-b1048576-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k1-skip-all.stderr": "0b3e1b7dd27d3a82285afd100c7441b8a185afece7d5a77498049e37ebb1997e",
+    "w0-b1048576-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k1-skip-first.stderr": "0b3e1b7dd27d3a82285afd100c7441b8a185afece7d5a77498049e37ebb1997e",
+    "w0-b1048576-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k4-skip-all.stderr": "7162c050b14e3896e118c2b766defc6c2fa74152151c01b1e94224469b111281",
+    "w0-b1048576-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k4-skip-first.stderr": "7162c050b14e3896e118c2b766defc6c2fa74152151c01b1e94224469b111281",
+    "w0-b1048576-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k4-rotate.stderr": "7162c050b14e3896e118c2b766defc6c2fa74152151c01b1e94224469b111281",
+    "w0-b1048576-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k16-skip-all.stderr": "92917917c1b52c824426ed94e50b312a30100a1697ce906675d67febcb1d338d",
+    "w0-b1048576-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k16-skip-first.stderr": "92917917c1b52c824426ed94e50b312a30100a1697ce906675d67febcb1d338d",
+    "w0-b1048576-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k16-rotate.stderr": "92917917c1b52c824426ed94e50b312a30100a1697ce906675d67febcb1d338d",
+    "w0-b1048576-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k64-skip-all.stderr": "e3d83812cea266109bfcb3d9d29bde9dc21c17966d3c004f624a5ef72116a4b6",
+    "w0-b1048576-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k64-skip-first.stderr": "e3d83812cea266109bfcb3d9d29bde9dc21c17966d3c004f624a5ef72116a4b6",
+    "w0-b1048576-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k64-rotate.stderr": "e3d83812cea266109bfcb3d9d29bde9dc21c17966d3c004f624a5ef72116a4b6",
+    "w0-b1048576-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k1-skip-all.stderr": "d2136c9aa8236548cc5401a7c6c54c08787aa6ceb44c54da5c3b5798871bf1c9",
+    "w0-b1048576-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k1-skip-first.stderr": "d2136c9aa8236548cc5401a7c6c54c08787aa6ceb44c54da5c3b5798871bf1c9",
+    "w0-b1048576-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k4-skip-all.stderr": "58fdb2c2715af1c25df652ae0db8b25711ef48b980dffb73cb12bf98a54e3e4f",
+    "w0-b1048576-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k4-skip-first.stderr": "58fdb2c2715af1c25df652ae0db8b25711ef48b980dffb73cb12bf98a54e3e4f",
+    "w0-b1048576-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k4-rotate.stderr": "58fdb2c2715af1c25df652ae0db8b25711ef48b980dffb73cb12bf98a54e3e4f",
+    "w0-b1048576-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k16-skip-all.stderr": "d5bfe17a654b9ecb203089737c161e23c32487477bd88596247419424eede892",
+    "w0-b1048576-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k16-skip-first.stderr": "d5bfe17a654b9ecb203089737c161e23c32487477bd88596247419424eede892",
+    "w0-b1048576-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k16-rotate.stderr": "d5bfe17a654b9ecb203089737c161e23c32487477bd88596247419424eede892",
+    "w0-b1048576-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k64-skip-all.stderr": "f0ee5c398ab5a429503974a451189a82c1a3505efb6c4b34c72ab581bc684c2d",
+    "w0-b1048576-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k64-skip-first.stderr": "f0ee5c398ab5a429503974a451189a82c1a3505efb6c4b34c72ab581bc684c2d",
+    "w0-b1048576-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k64-rotate.stderr": "f0ee5c398ab5a429503974a451189a82c1a3505efb6c4b34c72ab581bc684c2d",
+    "w0-b1048576-D2H-pageable-k1-skip-all.stdout": "e91374921850a6714dc90de2adde8f65929e06d3afe4627ef719ffdbf7afb264",
+    "w0-b1048576-D2H-pageable-k1-skip-all.stderr": "b317c9d4d41d8f55aed9a23e03cd6bc12006a1154cdddddc96976bcc04fef1ed",
+    "w0-b1048576-D2H-pageable-k1-skip-first.stdout": "c69ea4254d2e8a859305493e2a98c796ccbce932cea63cb1b4227f427ac3cce8",
+    "w0-b1048576-D2H-pageable-k1-skip-first.stderr": "b317c9d4d41d8f55aed9a23e03cd6bc12006a1154cdddddc96976bcc04fef1ed",
+    "w0-b1048576-D2H-pageable-k4-skip-all.stdout": "c8f7f9dbef9688612da8a5c967eb8d0d44b7659d9d52ffdf15df15d184f16a08",
+    "w0-b1048576-D2H-pageable-k4-skip-all.stderr": "b48beb0266a74dbe79d59cd78699b55e4b1d0751eb9e30411793ef564e49dc3d",
+    "w0-b1048576-D2H-pageable-k4-skip-first.stdout": "2ffb073e370ec11914265c190e6eb309a183edd66fd999bc55898cab5e4706ce",
+    "w0-b1048576-D2H-pageable-k4-skip-first.stderr": "b48beb0266a74dbe79d59cd78699b55e4b1d0751eb9e30411793ef564e49dc3d",
+    "w0-b1048576-D2H-pageable-k4-rotate.stdout": "3fe6082b8a7eecf9e623ddc329dae5310a8a18b644d2f7643d306686e2559af9",
+    "w0-b1048576-D2H-pageable-k4-rotate.stderr": "b48beb0266a74dbe79d59cd78699b55e4b1d0751eb9e30411793ef564e49dc3d",
+    "w0-b1048576-D2H-pageable-k16-skip-all.stdout": "695459c10c59b50ba258b1803e83ec9dbe4b9535abd0c267c3760bad6e3e7f02",
+    "w0-b1048576-D2H-pageable-k16-skip-all.stderr": "819b1ee594e1e5bc534a3c377df4e9dafd4d0c78fb435459f70685f77737a4ea",
+    "w0-b1048576-D2H-pageable-k16-skip-first.stdout": "bb6ca441685f5399532eec1457afe1cab035a968cd10e50cb9c0c89914e5b8a3",
+    "w0-b1048576-D2H-pageable-k16-skip-first.stderr": "819b1ee594e1e5bc534a3c377df4e9dafd4d0c78fb435459f70685f77737a4ea",
+    "w0-b1048576-D2H-pageable-k16-rotate.stdout": "ca00f651f1dbde7a7f2ab5b817a49f0371a95331de8e58aed6bee576d3f13c5f",
+    "w0-b1048576-D2H-pageable-k16-rotate.stderr": "819b1ee594e1e5bc534a3c377df4e9dafd4d0c78fb435459f70685f77737a4ea",
+    "w0-b1048576-D2H-pageable-k64-skip-all.stdout": "5b20aa3d106c02b9fae850f7fa7a9f3cbce466fc1b1e7242b82d2ac0962b9686",
+    "w0-b1048576-D2H-pageable-k64-skip-all.stderr": "b8dbf839ffe2f749814b72f70e4402c35685d85c593810254d611acd49c136d1",
+    "w0-b1048576-D2H-pageable-k64-skip-first.stdout": "5b1d284e5ef86a1a2b20bc50b863ab8e32fa788fa965eb8ca7c69a33ffeefb13",
+    "w0-b1048576-D2H-pageable-k64-skip-first.stderr": "b8dbf839ffe2f749814b72f70e4402c35685d85c593810254d611acd49c136d1",
+    "w0-b1048576-D2H-pageable-k64-rotate.stdout": "c8c7e2aa95d828b82e1bb3c82eb8176703b4e970b5cbc1bbf8aa0bc7c8febd39",
+    "w0-b1048576-D2H-pageable-k64-rotate.stderr": "b8dbf839ffe2f749814b72f70e4402c35685d85c593810254d611acd49c136d1",
+    "w0-b1048576-D2H-pinned-k1-skip-all.stdout": "e329e21067f7e44ac9b1b21fe9bcd2ce1c4be3cb241d6880499c1f78cdb3a35a",
+    "w0-b1048576-D2H-pinned-k1-skip-all.stderr": "396643df655571c4aa623842408614c5b5d8cabc5afa7b6c8d32b8e2bedd57a4",
+    "w0-b1048576-D2H-pinned-k1-skip-first.stdout": "33ad177eacbc1b1bb87d06210e2622964d545bffc840a12bbf38f1d5dbf9ad4f",
+    "w0-b1048576-D2H-pinned-k1-skip-first.stderr": "396643df655571c4aa623842408614c5b5d8cabc5afa7b6c8d32b8e2bedd57a4",
+    "w0-b1048576-D2H-pinned-k4-skip-all.stdout": "e26a033ec32c64ac9a15b61a9b0dc5605bc30ee68a3149770df8b167e997f34a",
+    "w0-b1048576-D2H-pinned-k4-skip-all.stderr": "81b303b711cb07d88bbaf92b1f6a72636e59d24bc7851643aec871fa85a5ebf6",
+    "w0-b1048576-D2H-pinned-k4-skip-first.stdout": "ad3733ca8f33b81571614f57bbc50991d00c8fd7d25fbd30c2c1d7aebad4ccfc",
+    "w0-b1048576-D2H-pinned-k4-skip-first.stderr": "81b303b711cb07d88bbaf92b1f6a72636e59d24bc7851643aec871fa85a5ebf6",
+    "w0-b1048576-D2H-pinned-k4-rotate.stdout": "d98c9025ed331b2726d590adc2d131f7a46b2dbb4cfddab50c8a485002491acb",
+    "w0-b1048576-D2H-pinned-k4-rotate.stderr": "81b303b711cb07d88bbaf92b1f6a72636e59d24bc7851643aec871fa85a5ebf6",
+    "w0-b1048576-D2H-pinned-k16-skip-all.stdout": "5f395ea96b9e1c469473d297a4ed5b8fb9528db0762988fe16fef987bd3372f9",
+    "w0-b1048576-D2H-pinned-k16-skip-all.stderr": "f6c9d13b22e0b07f097fdd9a5e95dec93beab8e4b537ca0de43c8c191c69864f",
+    "w0-b1048576-D2H-pinned-k16-skip-first.stdout": "f7a7c714426a2ac6420398a69e2ca982ee12e6da9d387006cce480c5625457ce",
+    "w0-b1048576-D2H-pinned-k16-skip-first.stderr": "f6c9d13b22e0b07f097fdd9a5e95dec93beab8e4b537ca0de43c8c191c69864f",
+    "w0-b1048576-D2H-pinned-k16-rotate.stdout": "df2508975d15a50228735beffe38f97ce744583ae4a61dacd3fcfab4bbbbdd76",
+    "w0-b1048576-D2H-pinned-k16-rotate.stderr": "f6c9d13b22e0b07f097fdd9a5e95dec93beab8e4b537ca0de43c8c191c69864f",
+    "w0-b1048576-D2H-pinned-k64-skip-all.stdout": "0e4a2a5ccfbbede4cca2936374f259f4a895dfb8fc42e62ba5e80846af6a002b",
+    "w0-b1048576-D2H-pinned-k64-skip-all.stderr": "901441d17ab12bf570fdfc0f31b37c4e188bd3156d734c8bf93734c90ee16cd1",
+    "w0-b1048576-D2H-pinned-k64-skip-first.stdout": "7e168e8add61acdb210a8e6b32192fd1899d8f55bb3c43b858b82f4465ddf647",
+    "w0-b1048576-D2H-pinned-k64-skip-first.stderr": "901441d17ab12bf570fdfc0f31b37c4e188bd3156d734c8bf93734c90ee16cd1",
+    "w0-b1048576-D2H-pinned-k64-rotate.stdout": "ab5be13f8ab0751606a584527a93e6e25a103a260bf5e414b08fdecbada0fa1d",
+    "w0-b1048576-D2H-pinned-k64-rotate.stderr": "901441d17ab12bf570fdfc0f31b37c4e188bd3156d734c8bf93734c90ee16cd1",
+    "w5-b1024-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k1-skip-all.stderr": "e7ed31702590165b4bd55d3caa29bd8438cfea3a5bdf4a9b62a0c1e4d8af3af4",
+    "w5-b1024-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k1-skip-first.stderr": "e7ed31702590165b4bd55d3caa29bd8438cfea3a5bdf4a9b62a0c1e4d8af3af4",
+    "w5-b1024-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k4-skip-all.stderr": "e85f25c451950ac8d53562953ec26a7e1cfeed28e69df3616685cc9613ef7f0a",
+    "w5-b1024-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k4-skip-first.stderr": "e85f25c451950ac8d53562953ec26a7e1cfeed28e69df3616685cc9613ef7f0a",
+    "w5-b1024-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k4-rotate.stderr": "e85f25c451950ac8d53562953ec26a7e1cfeed28e69df3616685cc9613ef7f0a",
+    "w5-b1024-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k16-skip-all.stderr": "5402a4f301acfce302bd24d27b447501a76550315716511e2198e75e143dbbb3",
+    "w5-b1024-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k16-skip-first.stderr": "5402a4f301acfce302bd24d27b447501a76550315716511e2198e75e143dbbb3",
+    "w5-b1024-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k16-rotate.stderr": "5402a4f301acfce302bd24d27b447501a76550315716511e2198e75e143dbbb3",
+    "w5-b1024-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k64-skip-all.stderr": "0ff8d39cdca0930bdf9bc398f0ccfde3c82aa580dd4e4aacd5a80a612cbe0231",
+    "w5-b1024-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k64-skip-first.stderr": "0ff8d39cdca0930bdf9bc398f0ccfde3c82aa580dd4e4aacd5a80a612cbe0231",
+    "w5-b1024-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k64-rotate.stderr": "0ff8d39cdca0930bdf9bc398f0ccfde3c82aa580dd4e4aacd5a80a612cbe0231",
+    "w5-b1024-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k1-skip-all.stderr": "5c431fbd256eb7ad0b49eae229a821925d20e87aaf6b4e6b91b7e12a874596f7",
+    "w5-b1024-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k1-skip-first.stderr": "5c431fbd256eb7ad0b49eae229a821925d20e87aaf6b4e6b91b7e12a874596f7",
+    "w5-b1024-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k4-skip-all.stderr": "516169604390aec8f7a7b80ce515754b90b1933a33c366709d2df7d8fa2e811d",
+    "w5-b1024-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k4-skip-first.stderr": "516169604390aec8f7a7b80ce515754b90b1933a33c366709d2df7d8fa2e811d",
+    "w5-b1024-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k4-rotate.stderr": "516169604390aec8f7a7b80ce515754b90b1933a33c366709d2df7d8fa2e811d",
+    "w5-b1024-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k16-skip-all.stderr": "58ad58c1903f65dbec9b253fb4dee056d13b0e8a8bb61fa03c93e40f8b2d77fc",
+    "w5-b1024-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k16-skip-first.stderr": "58ad58c1903f65dbec9b253fb4dee056d13b0e8a8bb61fa03c93e40f8b2d77fc",
+    "w5-b1024-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k16-rotate.stderr": "58ad58c1903f65dbec9b253fb4dee056d13b0e8a8bb61fa03c93e40f8b2d77fc",
+    "w5-b1024-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k64-skip-all.stderr": "323d765d0886997f86c92d34fa1a57c1628631d44148057bcdfa3eb63f5452cb",
+    "w5-b1024-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k64-skip-first.stderr": "323d765d0886997f86c92d34fa1a57c1628631d44148057bcdfa3eb63f5452cb",
+    "w5-b1024-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k64-rotate.stderr": "323d765d0886997f86c92d34fa1a57c1628631d44148057bcdfa3eb63f5452cb",
+    "w5-b1024-D2H-pageable-k1-skip-all.stdout": "bb7fbb2604dcb29e85ca2713e9d313a8529aaaa055046f8f7ddf8f9397109808",
+    "w5-b1024-D2H-pageable-k1-skip-all.stderr": "4b011aa81b143266e06d99e479f50d1d036d35de83a0a6abac8afff7f8735365",
+    "w5-b1024-D2H-pageable-k1-skip-first.stdout": "2e473650221b1ddfc168920fd45f3b73ff4ec013375eb27b60ebcb4896e0b27f",
+    "w5-b1024-D2H-pageable-k1-skip-first.stderr": "4b011aa81b143266e06d99e479f50d1d036d35de83a0a6abac8afff7f8735365",
+    "w5-b1024-D2H-pageable-k4-skip-all.stdout": "0a1b2a9d9ad16baa34a573d90cb4ca39cd8517ae4e7ab233b72453ae547f15f4",
+    "w5-b1024-D2H-pageable-k4-skip-all.stderr": "4f7783bc4af7c94276957663ed5b96616536401a16b1b5725755e2acadc7e58c",
+    "w5-b1024-D2H-pageable-k4-skip-first.stdout": "7ddf2f1f50ea9867d744c03c0efe71260988000340a6ed3f632385eca1596b66",
+    "w5-b1024-D2H-pageable-k4-skip-first.stderr": "4f7783bc4af7c94276957663ed5b96616536401a16b1b5725755e2acadc7e58c",
+    "w5-b1024-D2H-pageable-k4-rotate.stdout": "eb0bdca56e2f65cb76f115a6b61c61e4f74c8807fce87a751abe256fc6e92a82",
+    "w5-b1024-D2H-pageable-k4-rotate.stderr": "4f7783bc4af7c94276957663ed5b96616536401a16b1b5725755e2acadc7e58c",
+    "w5-b1024-D2H-pageable-k16-skip-all.stdout": "55d02ab16680777d6d6de95aa8109f1a11b6e2a8f5fd4ad5f6387e9277db9e62",
+    "w5-b1024-D2H-pageable-k16-skip-all.stderr": "a26ca8b82444edae1a281546591d201070c05cda6a64d632af8112f9ea2a809c",
+    "w5-b1024-D2H-pageable-k16-skip-first.stdout": "b96a808ada827930f004cfc85fb0bd5e33a744bcda559e7ba53700754c0296df",
+    "w5-b1024-D2H-pageable-k16-skip-first.stderr": "a26ca8b82444edae1a281546591d201070c05cda6a64d632af8112f9ea2a809c",
+    "w5-b1024-D2H-pageable-k16-rotate.stdout": "75c9f54eb2974f0846d8a722fbabac0afd18856422023c743a0850c90f6706cd",
+    "w5-b1024-D2H-pageable-k16-rotate.stderr": "a26ca8b82444edae1a281546591d201070c05cda6a64d632af8112f9ea2a809c",
+    "w5-b1024-D2H-pageable-k64-skip-all.stdout": "943d415052fec6ce2101e6e6975691e9c6090ae868af63aa1ac18eef3b09786f",
+    "w5-b1024-D2H-pageable-k64-skip-all.stderr": "e472d19814e16f884061ebfcf1a37b45f63e2909839612700c60cf6dc3cf9693",
+    "w5-b1024-D2H-pageable-k64-skip-first.stdout": "51d1bc04beb563ba0b7322f40534cad64fe964eb523f0551810112e793d2adb1",
+    "w5-b1024-D2H-pageable-k64-skip-first.stderr": "e472d19814e16f884061ebfcf1a37b45f63e2909839612700c60cf6dc3cf9693",
+    "w5-b1024-D2H-pageable-k64-rotate.stdout": "72cd13279e2dbda42a601cdd1285b7b60070f062b363f87a5e4dcc113c51ac69",
+    "w5-b1024-D2H-pageable-k64-rotate.stderr": "e472d19814e16f884061ebfcf1a37b45f63e2909839612700c60cf6dc3cf9693",
+    "w5-b1024-D2H-pinned-k1-skip-all.stdout": "256d76f21fb5f458070460f9951ef8e5842e851207805d22eba916d68a7b676a",
+    "w5-b1024-D2H-pinned-k1-skip-all.stderr": "4adfed0b9e2945d54a89c68053611236a5315af309af2b8e2efba1addc801437",
+    "w5-b1024-D2H-pinned-k1-skip-first.stdout": "93212800e7a17e94097f50c3d2384c4ea4866b4f1701172fb3b6a59914131be7",
+    "w5-b1024-D2H-pinned-k1-skip-first.stderr": "4adfed0b9e2945d54a89c68053611236a5315af309af2b8e2efba1addc801437",
+    "w5-b1024-D2H-pinned-k4-skip-all.stdout": "e993afc6e67230ae28ba3a1948424c18b332cfd78f3bd31bded282a544355a16",
+    "w5-b1024-D2H-pinned-k4-skip-all.stderr": "6789704ced37046ee5368f5c4399acc1defb708e08f22af63dbc62e5a981f4d7",
+    "w5-b1024-D2H-pinned-k4-skip-first.stdout": "bbdf57dde93884f3aa40c70d1459b5282d465963e45f7e34e77035c914ef09f8",
+    "w5-b1024-D2H-pinned-k4-skip-first.stderr": "6789704ced37046ee5368f5c4399acc1defb708e08f22af63dbc62e5a981f4d7",
+    "w5-b1024-D2H-pinned-k4-rotate.stdout": "0e23766d9c8990c7a969c8daa3eec1605b97b825fd74f0166d590f8ec2007238",
+    "w5-b1024-D2H-pinned-k4-rotate.stderr": "6789704ced37046ee5368f5c4399acc1defb708e08f22af63dbc62e5a981f4d7",
+    "w5-b1024-D2H-pinned-k16-skip-all.stdout": "d415904dc3beb842a8f6f755431c12f672812dc388c08099840ada4550416121",
+    "w5-b1024-D2H-pinned-k16-skip-all.stderr": "09a5c9ca03ba0d2e5b22296aeb6e4d3c1d3537a4e22a70fd4cf6a638a8048d9b",
+    "w5-b1024-D2H-pinned-k16-skip-first.stdout": "b13031b020bcfc114961888c95a4ab515e1dcc6ba613a5df78aa05f7119ad494",
+    "w5-b1024-D2H-pinned-k16-skip-first.stderr": "09a5c9ca03ba0d2e5b22296aeb6e4d3c1d3537a4e22a70fd4cf6a638a8048d9b",
+    "w5-b1024-D2H-pinned-k16-rotate.stdout": "a56cc8ae45c961768bf30cef1e232440058cfc9649c774ab897c4307b7a1f0d6",
+    "w5-b1024-D2H-pinned-k16-rotate.stderr": "09a5c9ca03ba0d2e5b22296aeb6e4d3c1d3537a4e22a70fd4cf6a638a8048d9b",
+    "w5-b1024-D2H-pinned-k64-skip-all.stdout": "9a1de87528e4b3cc7a4cd990d73c27c7ef869ac9033ea7f1bfe8b90339103487",
+    "w5-b1024-D2H-pinned-k64-skip-all.stderr": "0fab2352623693d5177d6ce8acdc513df70352610207b57aeed339a370001265",
+    "w5-b1024-D2H-pinned-k64-skip-first.stdout": "431dc3ee27f1e920fc2084c00a1f9680d46af53f1d29076b8411326f5562982b",
+    "w5-b1024-D2H-pinned-k64-skip-first.stderr": "0fab2352623693d5177d6ce8acdc513df70352610207b57aeed339a370001265",
+    "w5-b1024-D2H-pinned-k64-rotate.stdout": "e90d83e3952b620ea3cfe6575109637e94ad6b841445ec16cef2b026aa7feb9b",
+    "w5-b1024-D2H-pinned-k64-rotate.stderr": "0fab2352623693d5177d6ce8acdc513df70352610207b57aeed339a370001265",
+    "w5-b4096-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k1-skip-all.stderr": "d8cf301367ced0d04d281c17a4c83bf53a269e1a3847e9f4fd5ccd4eb6769235",
+    "w5-b4096-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k1-skip-first.stderr": "d8cf301367ced0d04d281c17a4c83bf53a269e1a3847e9f4fd5ccd4eb6769235",
+    "w5-b4096-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k4-skip-all.stderr": "be3f554d07c1b00ab5f95b6169e202c2593e05ee0d638df67a576df25cca2656",
+    "w5-b4096-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k4-skip-first.stderr": "be3f554d07c1b00ab5f95b6169e202c2593e05ee0d638df67a576df25cca2656",
+    "w5-b4096-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k4-rotate.stderr": "be3f554d07c1b00ab5f95b6169e202c2593e05ee0d638df67a576df25cca2656",
+    "w5-b4096-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k16-skip-all.stderr": "720043e39d474a64c62dc5d6ef9796f30242ab4241e76829cec2b5efc4f5b4f1",
+    "w5-b4096-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k16-skip-first.stderr": "720043e39d474a64c62dc5d6ef9796f30242ab4241e76829cec2b5efc4f5b4f1",
+    "w5-b4096-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k16-rotate.stderr": "720043e39d474a64c62dc5d6ef9796f30242ab4241e76829cec2b5efc4f5b4f1",
+    "w5-b4096-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k64-skip-all.stderr": "ea7256f76beb9b7d5b413f6da9eacddecba5170e7db4b31da9610d5238d49a69",
+    "w5-b4096-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k64-skip-first.stderr": "ea7256f76beb9b7d5b413f6da9eacddecba5170e7db4b31da9610d5238d49a69",
+    "w5-b4096-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k64-rotate.stderr": "ea7256f76beb9b7d5b413f6da9eacddecba5170e7db4b31da9610d5238d49a69",
+    "w5-b4096-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k1-skip-all.stderr": "082e9361c46780b328226c50a366027926696707fecb3db212da652229f1ea98",
+    "w5-b4096-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k1-skip-first.stderr": "082e9361c46780b328226c50a366027926696707fecb3db212da652229f1ea98",
+    "w5-b4096-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k4-skip-all.stderr": "1b727c42759f5322d12bfb7d31f0012b37bc82736bf9d72862b7f3b79b6d4922",
+    "w5-b4096-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k4-skip-first.stderr": "1b727c42759f5322d12bfb7d31f0012b37bc82736bf9d72862b7f3b79b6d4922",
+    "w5-b4096-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k4-rotate.stderr": "1b727c42759f5322d12bfb7d31f0012b37bc82736bf9d72862b7f3b79b6d4922",
+    "w5-b4096-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k16-skip-all.stderr": "f389f4f508ac1ec93fb0c76a0303a450e825dc52caa995e2db3f95d0464206d8",
+    "w5-b4096-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k16-skip-first.stderr": "f389f4f508ac1ec93fb0c76a0303a450e825dc52caa995e2db3f95d0464206d8",
+    "w5-b4096-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k16-rotate.stderr": "f389f4f508ac1ec93fb0c76a0303a450e825dc52caa995e2db3f95d0464206d8",
+    "w5-b4096-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k64-skip-all.stderr": "670d32add27502a8904f12ed3b6278410743aa9bfe9b11233bec95c1acb1370c",
+    "w5-b4096-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k64-skip-first.stderr": "670d32add27502a8904f12ed3b6278410743aa9bfe9b11233bec95c1acb1370c",
+    "w5-b4096-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k64-rotate.stderr": "670d32add27502a8904f12ed3b6278410743aa9bfe9b11233bec95c1acb1370c",
+    "w5-b4096-D2H-pageable-k1-skip-all.stdout": "1b2500cb0d898aa606697a84525cbae8e0422ea9f93e3ed962af57202fe8ddc4",
+    "w5-b4096-D2H-pageable-k1-skip-all.stderr": "3b7a3ebdb925422140e75841b1fe945be328cb00712746e3e03a26f966a65289",
+    "w5-b4096-D2H-pageable-k1-skip-first.stdout": "1d950dda64b05411b7e1b08396dfdc02dbfe5fdb70b7646c563b19292329f456",
+    "w5-b4096-D2H-pageable-k1-skip-first.stderr": "3b7a3ebdb925422140e75841b1fe945be328cb00712746e3e03a26f966a65289",
+    "w5-b4096-D2H-pageable-k4-skip-all.stdout": "ea05f9e944c402da0594d17261d3074a0db436013f671e701f4baa845817a2a5",
+    "w5-b4096-D2H-pageable-k4-skip-all.stderr": "920fc9b511c7483504edaee6bdd1ff1df4f8f489d3a5ae8d43a6cdda1721c49c",
+    "w5-b4096-D2H-pageable-k4-skip-first.stdout": "aff9b948aa6aa5d329a463032931f89627505db0367035ec44974771acb47f95",
+    "w5-b4096-D2H-pageable-k4-skip-first.stderr": "920fc9b511c7483504edaee6bdd1ff1df4f8f489d3a5ae8d43a6cdda1721c49c",
+    "w5-b4096-D2H-pageable-k4-rotate.stdout": "91a5f343335f942cdf2c965c3e0bb48906072081589bb34911d1869d0fafe0a4",
+    "w5-b4096-D2H-pageable-k4-rotate.stderr": "920fc9b511c7483504edaee6bdd1ff1df4f8f489d3a5ae8d43a6cdda1721c49c",
+    "w5-b4096-D2H-pageable-k16-skip-all.stdout": "44efea539fa108395957703e49f18df0689c21d1ed950747d6fbbc311eea3ae7",
+    "w5-b4096-D2H-pageable-k16-skip-all.stderr": "5e730938742d1ae9a6cbafa3ca9c0db3217c7f2dd12fc67047bc48f2098ee60d",
+    "w5-b4096-D2H-pageable-k16-skip-first.stdout": "5b9a94598f4d983951341b7e5e05462e9021782322abb6253319329d93d938b5",
+    "w5-b4096-D2H-pageable-k16-skip-first.stderr": "5e730938742d1ae9a6cbafa3ca9c0db3217c7f2dd12fc67047bc48f2098ee60d",
+    "w5-b4096-D2H-pageable-k16-rotate.stdout": "290e344e20311ad30c003bdf6462edf9d55ea68739c9fb99a5f74771ac178cbb",
+    "w5-b4096-D2H-pageable-k16-rotate.stderr": "5e730938742d1ae9a6cbafa3ca9c0db3217c7f2dd12fc67047bc48f2098ee60d",
+    "w5-b4096-D2H-pageable-k64-skip-all.stdout": "abc74eb835e796c03b329e7460544d47b7ad74ef4b7445593b17936b5e80bc66",
+    "w5-b4096-D2H-pageable-k64-skip-all.stderr": "6853819b59d4f32459a3b6ad015f32eeb4956ddf5b7012a4c76172a8fc4ab00c",
+    "w5-b4096-D2H-pageable-k64-skip-first.stdout": "10beb88f7911ceab59ce78bd7c8f40b4528f03bf112f27577796974c76fc08a5",
+    "w5-b4096-D2H-pageable-k64-skip-first.stderr": "6853819b59d4f32459a3b6ad015f32eeb4956ddf5b7012a4c76172a8fc4ab00c",
+    "w5-b4096-D2H-pageable-k64-rotate.stdout": "577facf63817ad206099e453d5ae9ee652ddddca7bdf015ce50ddfd35077c3b2",
+    "w5-b4096-D2H-pageable-k64-rotate.stderr": "6853819b59d4f32459a3b6ad015f32eeb4956ddf5b7012a4c76172a8fc4ab00c",
+    "w5-b4096-D2H-pinned-k1-skip-all.stdout": "f42efe395e272dc8c99114c195974861650f3e6b232bb1854b4f58e921008304",
+    "w5-b4096-D2H-pinned-k1-skip-all.stderr": "bcc95fbcefe7e9388fafa4770efd7b9ecb2ae94b01bab3461e8efda84445c1dd",
+    "w5-b4096-D2H-pinned-k1-skip-first.stdout": "deed994c99674d7100cf27eb6d3038742ad3c8bc922e66e7dc7607eabb673fcf",
+    "w5-b4096-D2H-pinned-k1-skip-first.stderr": "bcc95fbcefe7e9388fafa4770efd7b9ecb2ae94b01bab3461e8efda84445c1dd",
+    "w5-b4096-D2H-pinned-k4-skip-all.stdout": "6fe62cc23a326c164fdb898afbe06d9d70cf4a566116ce2b43388d240b3df6f8",
+    "w5-b4096-D2H-pinned-k4-skip-all.stderr": "e3db668155839613c4df65125ca5665820b6d9a620612ea1699e8f4f6d89972e",
+    "w5-b4096-D2H-pinned-k4-skip-first.stdout": "46158bc6c21acb174f0cf75e56aab0f5b263f5789a55bc43e396b89bab0d1cf7",
+    "w5-b4096-D2H-pinned-k4-skip-first.stderr": "e3db668155839613c4df65125ca5665820b6d9a620612ea1699e8f4f6d89972e",
+    "w5-b4096-D2H-pinned-k4-rotate.stdout": "022021a24c1d7145f858679934363008b12b28329f63338e75719a5c70f40ed2",
+    "w5-b4096-D2H-pinned-k4-rotate.stderr": "e3db668155839613c4df65125ca5665820b6d9a620612ea1699e8f4f6d89972e",
+    "w5-b4096-D2H-pinned-k16-skip-all.stdout": "5c09984eecafec43d39eaf5a6bc6a0724d37332d0dc603802c9e002d38433227",
+    "w5-b4096-D2H-pinned-k16-skip-all.stderr": "0e10bacd39d7808bbc75ed862c0cbf0ff330f66adff66eaa563a7b1fa9565f83",
+    "w5-b4096-D2H-pinned-k16-skip-first.stdout": "fdc53728a0fbd016bc41350f8104a001afe288f03ee04a06018377e7c32bf157",
+    "w5-b4096-D2H-pinned-k16-skip-first.stderr": "0e10bacd39d7808bbc75ed862c0cbf0ff330f66adff66eaa563a7b1fa9565f83",
+    "w5-b4096-D2H-pinned-k16-rotate.stdout": "4dd82a685f5638222cb46bebc2ee4b46900ca1f5f08126e2bec4636f1c4042b0",
+    "w5-b4096-D2H-pinned-k16-rotate.stderr": "0e10bacd39d7808bbc75ed862c0cbf0ff330f66adff66eaa563a7b1fa9565f83",
+    "w5-b4096-D2H-pinned-k64-skip-all.stdout": "5d1ed48aa565fba7248a6a092d3a491ddbf78b4801c0a163a735aad308bb0e74",
+    "w5-b4096-D2H-pinned-k64-skip-all.stderr": "070ecc2dc304d045e4677ec7db8348b5d9bb3570220bc4fdc5913c506c6db081",
+    "w5-b4096-D2H-pinned-k64-skip-first.stdout": "23d60394367addec7ee8460e0150a0a3bf7b8bfc346d2988c2df9464d8ba1875",
+    "w5-b4096-D2H-pinned-k64-skip-first.stderr": "070ecc2dc304d045e4677ec7db8348b5d9bb3570220bc4fdc5913c506c6db081",
+    "w5-b4096-D2H-pinned-k64-rotate.stdout": "44b1159cd9ff2bd29cacbd10bfd14ffa63739531126299b4a07eb7794e905b75",
+    "w5-b4096-D2H-pinned-k64-rotate.stderr": "070ecc2dc304d045e4677ec7db8348b5d9bb3570220bc4fdc5913c506c6db081",
+    "w5-b1048576-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k1-skip-all.stderr": "05f61cf2a54231ed89b5a4aef6920027f86f4570e9056d1af7f40d5aef67921f",
+    "w5-b1048576-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k1-skip-first.stderr": "05f61cf2a54231ed89b5a4aef6920027f86f4570e9056d1af7f40d5aef67921f",
+    "w5-b1048576-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k4-skip-all.stderr": "563b250971fdd70d1a345de5087ffc12f48d2cd0444291822388455e674a512b",
+    "w5-b1048576-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k4-skip-first.stderr": "563b250971fdd70d1a345de5087ffc12f48d2cd0444291822388455e674a512b",
+    "w5-b1048576-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k4-rotate.stderr": "563b250971fdd70d1a345de5087ffc12f48d2cd0444291822388455e674a512b",
+    "w5-b1048576-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k16-skip-all.stderr": "fdce9b9a69b5a7b3578e32115abb4f5051224c0730136665672a4eeb576f5332",
+    "w5-b1048576-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k16-skip-first.stderr": "fdce9b9a69b5a7b3578e32115abb4f5051224c0730136665672a4eeb576f5332",
+    "w5-b1048576-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k16-rotate.stderr": "fdce9b9a69b5a7b3578e32115abb4f5051224c0730136665672a4eeb576f5332",
+    "w5-b1048576-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k64-skip-all.stderr": "c0664430898be034aaa3e9a93c7167275e369f3a7cb9255c2bc7201ea389e49a",
+    "w5-b1048576-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k64-skip-first.stderr": "c0664430898be034aaa3e9a93c7167275e369f3a7cb9255c2bc7201ea389e49a",
+    "w5-b1048576-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k64-rotate.stderr": "c0664430898be034aaa3e9a93c7167275e369f3a7cb9255c2bc7201ea389e49a",
+    "w5-b1048576-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k1-skip-all.stderr": "66fae46eba074b9ea73728e3c541a5733c53fb4d6bb47c0feb3a9fe558e573da",
+    "w5-b1048576-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k1-skip-first.stderr": "66fae46eba074b9ea73728e3c541a5733c53fb4d6bb47c0feb3a9fe558e573da",
+    "w5-b1048576-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k4-skip-all.stderr": "57307ecce63658e93d719aa2160b4273bf8086ed6d13585627bad499ef5748c2",
+    "w5-b1048576-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k4-skip-first.stderr": "57307ecce63658e93d719aa2160b4273bf8086ed6d13585627bad499ef5748c2",
+    "w5-b1048576-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k4-rotate.stderr": "57307ecce63658e93d719aa2160b4273bf8086ed6d13585627bad499ef5748c2",
+    "w5-b1048576-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k16-skip-all.stderr": "50a9f01d2a6e1655c4ebb8a96b4f841eaf9a55ad095c51caabb46986753fe9da",
+    "w5-b1048576-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k16-skip-first.stderr": "50a9f01d2a6e1655c4ebb8a96b4f841eaf9a55ad095c51caabb46986753fe9da",
+    "w5-b1048576-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k16-rotate.stderr": "50a9f01d2a6e1655c4ebb8a96b4f841eaf9a55ad095c51caabb46986753fe9da",
+    "w5-b1048576-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k64-skip-all.stderr": "6be3197d5e1db21cc1d24f187f2b56dba836f31200797f6240e14884608d4ffe",
+    "w5-b1048576-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k64-skip-first.stderr": "6be3197d5e1db21cc1d24f187f2b56dba836f31200797f6240e14884608d4ffe",
+    "w5-b1048576-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k64-rotate.stderr": "6be3197d5e1db21cc1d24f187f2b56dba836f31200797f6240e14884608d4ffe",
+    "w5-b1048576-D2H-pageable-k1-skip-all.stdout": "8ac837a2fc1d0a8e42ab960b7afc525549b0921be97d250865bbe915ceffda09",
+    "w5-b1048576-D2H-pageable-k1-skip-all.stderr": "0677e9c2a9430525f6293840cfe3a222564f4e1e4888554410edbbf982bdaf87",
+    "w5-b1048576-D2H-pageable-k1-skip-first.stdout": "b06dc2d06d4422afb777ece1cff3ca80538d6a1ba9ef243e5fe43d12915443ca",
+    "w5-b1048576-D2H-pageable-k1-skip-first.stderr": "0677e9c2a9430525f6293840cfe3a222564f4e1e4888554410edbbf982bdaf87",
+    "w5-b1048576-D2H-pageable-k4-skip-all.stdout": "60c4444498af44591f57b1f048ddfdd679aec0100431f24deb29120ca871c66c",
+    "w5-b1048576-D2H-pageable-k4-skip-all.stderr": "f53b0b1cfb85e56c837c70ebe61d3ebc88dcf165449065ec3553f616979286fa",
+    "w5-b1048576-D2H-pageable-k4-skip-first.stdout": "d0d1c3b707ead79864f91426bbbcdfda252dde935a49be2ddfecc2cc56071551",
+    "w5-b1048576-D2H-pageable-k4-skip-first.stderr": "f53b0b1cfb85e56c837c70ebe61d3ebc88dcf165449065ec3553f616979286fa",
+    "w5-b1048576-D2H-pageable-k4-rotate.stdout": "986dab23af99237edbe547f944c469bc17e89cd1c447c4893382b2b2d209f4ba",
+    "w5-b1048576-D2H-pageable-k4-rotate.stderr": "f53b0b1cfb85e56c837c70ebe61d3ebc88dcf165449065ec3553f616979286fa",
+    "w5-b1048576-D2H-pageable-k16-skip-all.stdout": "dda3e4a15c8b6efd1b60cac3d7131800456458bb7453f7339257ff9e6b71a5e4",
+    "w5-b1048576-D2H-pageable-k16-skip-all.stderr": "6a6d1fef65a266e80e33fd119fb28a8c64ec4496ec905e5fe01efc70e1946342",
+    "w5-b1048576-D2H-pageable-k16-skip-first.stdout": "c79801088fd40305121f041bdf6972234571e785c2a0783f9ab6aa4816cac511",
+    "w5-b1048576-D2H-pageable-k16-skip-first.stderr": "6a6d1fef65a266e80e33fd119fb28a8c64ec4496ec905e5fe01efc70e1946342",
+    "w5-b1048576-D2H-pageable-k16-rotate.stdout": "4c2a0ef559ee911a105d1a0ce2c956bf6c28406184b86be244f4d9aefdf60a20",
+    "w5-b1048576-D2H-pageable-k16-rotate.stderr": "6a6d1fef65a266e80e33fd119fb28a8c64ec4496ec905e5fe01efc70e1946342",
+    "w5-b1048576-D2H-pageable-k64-skip-all.stdout": "b7c5da47a6c5f6a62b7e454f99352a62d3cbaa95f18c2a4bad341e41b6b214ce",
+    "w5-b1048576-D2H-pageable-k64-skip-all.stderr": "7ee8e28212b4f5455400f65b3db8d216f57a8fe5d756d7c7a5fa78b87f4d5a4e",
+    "w5-b1048576-D2H-pageable-k64-skip-first.stdout": "853347026a6fac1fe42dc33fdaa35c38c3cede4cfbaae3dee4ff8a6d8cc483f0",
+    "w5-b1048576-D2H-pageable-k64-skip-first.stderr": "7ee8e28212b4f5455400f65b3db8d216f57a8fe5d756d7c7a5fa78b87f4d5a4e",
+    "w5-b1048576-D2H-pageable-k64-rotate.stdout": "1202c60aada464ecac6047e43a10e33fdd1a670e6e6c1eb3af9b9956bdb72b5f",
+    "w5-b1048576-D2H-pageable-k64-rotate.stderr": "7ee8e28212b4f5455400f65b3db8d216f57a8fe5d756d7c7a5fa78b87f4d5a4e",
+    "w5-b1048576-D2H-pinned-k1-skip-all.stdout": "770dbc0b7e974967176a5713666a34ba531ba44f79c00a245f708debedf39c3d",
+    "w5-b1048576-D2H-pinned-k1-skip-all.stderr": "062b1afd9739dc7311bd86b956a2cbe77b4139e95da57e3f79f9c83c7c513dae",
+    "w5-b1048576-D2H-pinned-k1-skip-first.stdout": "8e56c53518f9d143c20c5b40dfef45aeabd4e8e4c9383200a26e5d579b553f55",
+    "w5-b1048576-D2H-pinned-k1-skip-first.stderr": "062b1afd9739dc7311bd86b956a2cbe77b4139e95da57e3f79f9c83c7c513dae",
+    "w5-b1048576-D2H-pinned-k4-skip-all.stdout": "b6a78c10d43185a9333797f6e22a3a59ecb14eebfc6ed735e2864c31c1371c31",
+    "w5-b1048576-D2H-pinned-k4-skip-all.stderr": "ceaf5c76286f2408f87f66ec087ab9ae523eea4d701e18ab8381b9d96fb8434b",
+    "w5-b1048576-D2H-pinned-k4-skip-first.stdout": "767b76489029d5c44c8d1e786d9b9bbf2722d202ac56ac57f1e758e921d7df2a",
+    "w5-b1048576-D2H-pinned-k4-skip-first.stderr": "ceaf5c76286f2408f87f66ec087ab9ae523eea4d701e18ab8381b9d96fb8434b",
+    "w5-b1048576-D2H-pinned-k4-rotate.stdout": "0dc19f8f4b3e9b9ee9922210ebecb47ca2c154668df234c92dfb193f509c2760",
+    "w5-b1048576-D2H-pinned-k4-rotate.stderr": "ceaf5c76286f2408f87f66ec087ab9ae523eea4d701e18ab8381b9d96fb8434b",
+    "w5-b1048576-D2H-pinned-k16-skip-all.stdout": "8eeecc25114bc576d128e70624821868f009c24173c8af1a9d4a373f865fd2fe",
+    "w5-b1048576-D2H-pinned-k16-skip-all.stderr": "12121f51da639412eab5c95d4f6dc54c3a651f65c5a6fc4b7147f995a4f6df35",
+    "w5-b1048576-D2H-pinned-k16-skip-first.stdout": "a7378aa02c09b47913c80e8406327bbd3a6a9cd7050abe27d0f73ac3c85efe19",
+    "w5-b1048576-D2H-pinned-k16-skip-first.stderr": "12121f51da639412eab5c95d4f6dc54c3a651f65c5a6fc4b7147f995a4f6df35",
+    "w5-b1048576-D2H-pinned-k16-rotate.stdout": "87d33ca2d230ac646334e86c6f01ed61c5aeea51021a14c1ee93c3097a0964aa",
+    "w5-b1048576-D2H-pinned-k16-rotate.stderr": "12121f51da639412eab5c95d4f6dc54c3a651f65c5a6fc4b7147f995a4f6df35",
+    "w5-b1048576-D2H-pinned-k64-skip-all.stdout": "c4574aa0050d1d9d6988ee4fbc739cedc303964a4d45254e06699cf5f7f24f6c",
+    "w5-b1048576-D2H-pinned-k64-skip-all.stderr": "88e090951b9bc15b1add832d287a7f8a69a965d741b1e75efc881fd64eb6e05d",
+    "w5-b1048576-D2H-pinned-k64-skip-first.stdout": "83175319b0a1419a88ae21301b3b650a1e72771fc4c6cefd1dc4999fd9da37aa",
+    "w5-b1048576-D2H-pinned-k64-skip-first.stderr": "88e090951b9bc15b1add832d287a7f8a69a965d741b1e75efc881fd64eb6e05d",
+    "w5-b1048576-D2H-pinned-k64-rotate.stdout": "0ce7c6e3dd312854565a0a52462310604c5e5be26399d154e0c3f055f81f9c3e",
+    "w5-b1048576-D2H-pinned-k64-rotate.stderr": "88e090951b9bc15b1add832d287a7f8a69a965d741b1e75efc881fd64eb6e05d"
+  }
+}

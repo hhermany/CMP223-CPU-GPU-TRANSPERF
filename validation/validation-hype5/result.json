@@ -1,0 +1,5154 @@
+{
+  "protocol": "completion-sync-v3-integrity",
+  "purpose": "functional validation; no performance inference",
+  "job_id": "833362",
+  "node": "hype5",
+  "backend": "cuda",
+  "source_sha256": "ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6",
+  "clean_binary_sha256": "16044dc0978978e0d81b19cc7e55343117b3a89725eb1c91db5653bce930950b",
+  "cases": [
+    {
+      "case": "production-w0-s2602601",
+      "command": [
+        "validation/validation-hype5/production",
+        "2",
+        "0",
+        "2602601",
+        "--memory-modes",
+        "pageable",
+        "pinned",
+        "--k-levels",
+        "1",
+        "4",
+        "16",
+        "64",
+        "--sizes",
+        "1024",
+        "4096",
+        "1048576",
+        "268435456"
+      ],
+      "returncode": 0,
+      "rows": 128,
+      "passed": true
+    },
+    {
+      "case": "production-w0-s2602602",
+      "command": [
+        "validation/validation-hype5/production",
+        "2",
+        "0",
+        "2602602",
+        "--memory-modes",
+        "pageable",
+        "pinned",
+        "--k-levels",
+        "1",
+        "4",
+        "16",
+        "64",
+        "--sizes",
+        "1024",
+        "4096",
+        "1048576",
+        "268435456"
+      ],
+      "returncode": 0,
+      "rows": 128,
+      "passed": true
+    },
+    {
+      "case": "production-w5-s2602601",
+      "command": [
+        "validation/validation-hype5/production",
+        "2",
+        "5",
+        "2602601",
+        "--memory-modes",
+        "pageable",
+        "pinned",
+        "--k-levels",
+        "1",
+        "4",
+        "16",
+        "64",
+        "--sizes",
+        "1024",
+        "4096",
+        "1048576",
+        "268435456"
+      ],
+      "returncode": 0,
+      "rows": 128,
+      "passed": true
+    },
+    {
+      "case": "production-w5-s2602602",
+      "command": [
+        "validation/validation-hype5/production",
+        "2",
+        "5",
+        "2602602",
+        "--memory-modes",
+        "pageable",
+        "pinned",
+        "--k-levels",
+        "1",
+        "4",
+        "16",
+        "64",
+        "--sizes",
+        "1024",
+        "4096",
+        "1048576",
+        "268435456"
+      ],
+      "returncode": 0,
+      "rows": 128,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k1-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k1-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k4-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k4-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k4-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k16-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k16-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k16-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k64-skip-all",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k64-skip-first",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k64-rotate",
+      "command": [
+        "validation/validation-hype5/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "fault_cases": 264,
+  "production_control_cases": 4,
+  "production_control_observations": 512,
+  "limitations": [
+    "Two GPUs do not prove correctness on every target/runtime.",
+    "Protocol preparation differs from v2; no pooling or equivalence claim.",
+    "No independence or final sample size approval."
+  ],
+  "files": {
+    "gpu_transfer_benchmark.cu": "ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6",
+    "faulty.cu": "b03ebd72ffb91de6966e9bc4854f0ea99bb99fd45ebf9d245f4a8822d62dd6ae",
+    "compiler.stdout": "d311dbfe8f6f9daf71b78669dc82ce000742712243f10463e40ff1490df08420",
+    "compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-production.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-production.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-diagnostic.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-diagnostic.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "production-w0-s2602601.stdout": "1a4f801666deab332db20ec19831423c0e0a3e0fe0072dd78586db888b0cdea1",
+    "production-w0-s2602601.stderr": "aaebff644a6f69e3dbe996482797be2fb15cd9cc1348b573e3d10ac7e1cf3f94",
+    "production-w0-s2602602.stdout": "e00cd7945760e0c2d658c3a8c2888a6a9949755eaaea7e535a57eba3df99a9dc",
+    "production-w0-s2602602.stderr": "8ff0cc8e4d6279a74e6df1114acff54b10cc0db327114402ca65d87538de2f38",
+    "production-w5-s2602601.stdout": "c6f471498913c279a24b42a85906d4db9de53295654d227d328dd684bb314ecf",
+    "production-w5-s2602601.stderr": "b7f60a5cf73bccc47bd54eaa6dd687e910d9803068c745743e57ab8948af6bf6",
+    "production-w5-s2602602.stdout": "322d14cdcc93d0923fbfa555d35a806e3a70e946f7b72c05b997b214a5d5e733",
+    "production-w5-s2602602.stderr": "cdc87e8a2ca0bcb8d305947ee8e71967029ecfe759d2a89a5381aa87d8bbc50f",
+    "w0-b1024-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k1-skip-all.stderr": "d61a9e04a760b22bc44791936a0ce7450313bf1b6ee0ee6ece9b24dddca23d11",
+    "w0-b1024-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k1-skip-first.stderr": "d61a9e04a760b22bc44791936a0ce7450313bf1b6ee0ee6ece9b24dddca23d11",
+    "w0-b1024-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k4-skip-all.stderr": "7657375468d8cd2d8cae36feeeeeaaf02ff613f8ec619efc1830f50c5e7cec7b",
+    "w0-b1024-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k4-skip-first.stderr": "7657375468d8cd2d8cae36feeeeeaaf02ff613f8ec619efc1830f50c5e7cec7b",
+    "w0-b1024-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k4-rotate.stderr": "7657375468d8cd2d8cae36feeeeeaaf02ff613f8ec619efc1830f50c5e7cec7b",
+    "w0-b1024-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k16-skip-all.stderr": "2dac66dbb60942a114593b05e30f8ce7bdc2cb016f75e872c3f4e5f0949a18bc",
+    "w0-b1024-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k16-skip-first.stderr": "2dac66dbb60942a114593b05e30f8ce7bdc2cb016f75e872c3f4e5f0949a18bc",
+    "w0-b1024-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k16-rotate.stderr": "2dac66dbb60942a114593b05e30f8ce7bdc2cb016f75e872c3f4e5f0949a18bc",
+    "w0-b1024-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k64-skip-all.stderr": "75e8324dfded4d804627a84b0e18eeb8ce550dfe0e6d0f604d6700f98c35ecce",
+    "w0-b1024-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k64-skip-first.stderr": "75e8324dfded4d804627a84b0e18eeb8ce550dfe0e6d0f604d6700f98c35ecce",
+    "w0-b1024-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k64-rotate.stderr": "75e8324dfded4d804627a84b0e18eeb8ce550dfe0e6d0f604d6700f98c35ecce",
+    "w0-b1024-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k1-skip-all.stderr": "5912bda26cedf17b9e27022ab420b37d2f03ddada0eebd3245fd6eae1a605a3d",
+    "w0-b1024-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k1-skip-first.stderr": "5912bda26cedf17b9e27022ab420b37d2f03ddada0eebd3245fd6eae1a605a3d",
+    "w0-b1024-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k4-skip-all.stderr": "1d8f22a7279035dd44e5f5e06f5e2500baa8e467637ddbf0f6f5764dede83cce",
+    "w0-b1024-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k4-skip-first.stderr": "1d8f22a7279035dd44e5f5e06f5e2500baa8e467637ddbf0f6f5764dede83cce",
+    "w0-b1024-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k4-rotate.stderr": "1d8f22a7279035dd44e5f5e06f5e2500baa8e467637ddbf0f6f5764dede83cce",
+    "w0-b1024-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k16-skip-all.stderr": "b0ead1a9a63281d7b13f1742a728c84c04629aaf90002d3710b96a8e876e92e0",
+    "w0-b1024-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k16-skip-first.stderr": "b0ead1a9a63281d7b13f1742a728c84c04629aaf90002d3710b96a8e876e92e0",
+    "w0-b1024-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k16-rotate.stderr": "b0ead1a9a63281d7b13f1742a728c84c04629aaf90002d3710b96a8e876e92e0",
+    "w0-b1024-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k64-skip-all.stderr": "fa3e8a4acf31cbdf6d8dfc0c8adaac5fac04e562e769022dbb70577b99b7f687",
+    "w0-b1024-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k64-skip-first.stderr": "fa3e8a4acf31cbdf6d8dfc0c8adaac5fac04e562e769022dbb70577b99b7f687",
+    "w0-b1024-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k64-rotate.stderr": "fa3e8a4acf31cbdf6d8dfc0c8adaac5fac04e562e769022dbb70577b99b7f687",
+    "w0-b1024-D2H-pageable-k1-skip-all.stdout": "43d5e3f90631ad646f37b85b990a5abb24fa5a5e6368fe13f05ccaa3ec719ba8",
+    "w0-b1024-D2H-pageable-k1-skip-all.stderr": "44a08f2168650b4f65f9674ed294c1512d0ff34d10ded7f4a89e67383e070960",
+    "w0-b1024-D2H-pageable-k1-skip-first.stdout": "2bb8c7c15005e12c252da6c85d42f4068573089ffdc051e81b0a713266b5b859",
+    "w0-b1024-D2H-pageable-k1-skip-first.stderr": "44a08f2168650b4f65f9674ed294c1512d0ff34d10ded7f4a89e67383e070960",
+    "w0-b1024-D2H-pageable-k4-skip-all.stdout": "5e1434a1626b95cb745ffa884066d5f1e454272ea9b081a84335d7a844b3370d",
+    "w0-b1024-D2H-pageable-k4-skip-all.stderr": "6d4a4632d437beeb807dee5c5c92edaaec9158357bb9f97aec667e21ff1bddba",
+    "w0-b1024-D2H-pageable-k4-skip-first.stdout": "5f7e17529d54b1ed5daae054a3ace48094fbc1aca56fdf32da5b200e7d427f87",
+    "w0-b1024-D2H-pageable-k4-skip-first.stderr": "6d4a4632d437beeb807dee5c5c92edaaec9158357bb9f97aec667e21ff1bddba",
+    "w0-b1024-D2H-pageable-k4-rotate.stdout": "dd7e593fc4cab3f3e36e8c9a4ec8636dd6ef60cfc1150f73dd4478d167a63e59",
+    "w0-b1024-D2H-pageable-k4-rotate.stderr": "6d4a4632d437beeb807dee5c5c92edaaec9158357bb9f97aec667e21ff1bddba",
+    "w0-b1024-D2H-pageable-k16-skip-all.stdout": "fc3b700a19daf4d63c4dc1d63a15128336ab553cf96e9f721b09f5ef5cdd9e52",
+    "w0-b1024-D2H-pageable-k16-skip-all.stderr": "f63e0add59c2e24dd899d187bfa68febbd62066d685211f79b5b4e3867f4e7b0",
+    "w0-b1024-D2H-pageable-k16-skip-first.stdout": "c6f1493ab8e7ace7173f597e21fd1a5735b42090226996cb87103effa54586ab",
+    "w0-b1024-D2H-pageable-k16-skip-first.stderr": "f63e0add59c2e24dd899d187bfa68febbd62066d685211f79b5b4e3867f4e7b0",
+    "w0-b1024-D2H-pageable-k16-rotate.stdout": "b467f581a9f4514afe58177df95858a22d87436e7150d5ed2574b1c387dd018e",
+    "w0-b1024-D2H-pageable-k16-rotate.stderr": "f63e0add59c2e24dd899d187bfa68febbd62066d685211f79b5b4e3867f4e7b0",
+    "w0-b1024-D2H-pageable-k64-skip-all.stdout": "fed4925894985b162be73b0eaec3d4236a9d944b2f256e0bd856d6fb8caf20b5",
+    "w0-b1024-D2H-pageable-k64-skip-all.stderr": "107b0f143a0e1a3aab76209e7162fa8ca3c7da4b86b8cf7723456e5cb6c38062",
+    "w0-b1024-D2H-pageable-k64-skip-first.stdout": "4f3dabd11bcf2a762f9ebd1f49c89a0bb37b41af28e18627587dd0c84e4cf78f",
+    "w0-b1024-D2H-pageable-k64-skip-first.stderr": "107b0f143a0e1a3aab76209e7162fa8ca3c7da4b86b8cf7723456e5cb6c38062",
+    "w0-b1024-D2H-pageable-k64-rotate.stdout": "04d532aabb838a7811105465c6ddb6a52be3d5f9567a60080a1b79ad8d3714eb",
+    "w0-b1024-D2H-pageable-k64-rotate.stderr": "107b0f143a0e1a3aab76209e7162fa8ca3c7da4b86b8cf7723456e5cb6c38062",
+    "w0-b1024-D2H-pinned-k1-skip-all.stdout": "e84c2aec386490094dcf24cb5180ad796ad027d9062863b41b4578990eec8d5e",
+    "w0-b1024-D2H-pinned-k1-skip-all.stderr": "9b497f75f7ee6e51fe0499a9ae1bc7231733f9daf06025cdf55eb47e2dde1806",
+    "w0-b1024-D2H-pinned-k1-skip-first.stdout": "523d02987f3f40828ccf034b7870191552b2ec95632c3405cd5c375e8ada0844",
+    "w0-b1024-D2H-pinned-k1-skip-first.stderr": "9b497f75f7ee6e51fe0499a9ae1bc7231733f9daf06025cdf55eb47e2dde1806",
+    "w0-b1024-D2H-pinned-k4-skip-all.stdout": "44dd4519f47fa001d1665db5636d23d06cb4741dfc9d975ae7fc429353e337cc",
+    "w0-b1024-D2H-pinned-k4-skip-all.stderr": "a8c825b727ea8653daf2c7f4c4152f09d40f7f2634e935617e349195e83a1dfe",
+    "w0-b1024-D2H-pinned-k4-skip-first.stdout": "51f4035c44cb819414b146932a0136df962589edb518725c7670b17c1814921c",
+    "w0-b1024-D2H-pinned-k4-skip-first.stderr": "a8c825b727ea8653daf2c7f4c4152f09d40f7f2634e935617e349195e83a1dfe",
+    "w0-b1024-D2H-pinned-k4-rotate.stdout": "ae052fb3572ba8aa84ac284a0e8907ecff0a9d3871afb3568f74720c3ea2b075",
+    "w0-b1024-D2H-pinned-k4-rotate.stderr": "a8c825b727ea8653daf2c7f4c4152f09d40f7f2634e935617e349195e83a1dfe",
+    "w0-b1024-D2H-pinned-k16-skip-all.stdout": "c0bc099e61c672df3dc98163366d1606e2ab6e0ee275a3b5b83e12ea22d190f1",
+    "w0-b1024-D2H-pinned-k16-skip-all.stderr": "b1c02e6ec9bff297673b1505b227d94021a8483cb053d298f8286bdd1ff2955f",
+    "w0-b1024-D2H-pinned-k16-skip-first.stdout": "4c344e9e05440d7e5a070e44d79b5f612fc0bc432f202be4f053829f39f8a4ac",
+    "w0-b1024-D2H-pinned-k16-skip-first.stderr": "b1c02e6ec9bff297673b1505b227d94021a8483cb053d298f8286bdd1ff2955f",
+    "w0-b1024-D2H-pinned-k16-rotate.stdout": "bf5d3147ab1a353673d65fbd263cf9ef3a1c69557a7b913dd72009ea441a0b4a",
+    "w0-b1024-D2H-pinned-k16-rotate.stderr": "b1c02e6ec9bff297673b1505b227d94021a8483cb053d298f8286bdd1ff2955f",
+    "w0-b1024-D2H-pinned-k64-skip-all.stdout": "fd1ad4cd404777f8116530d3232b633825f27b0779020d21dd4d7feb8e0438d3",
+    "w0-b1024-D2H-pinned-k64-skip-all.stderr": "34cead8af8c7441c6a555cc17f725b6c31e7f7597b0febd09240a8b3e842227b",
+    "w0-b1024-D2H-pinned-k64-skip-first.stdout": "ad9d270fe26727719ea0b86ff77db9a0a7f09d8e632f6e3a19331f48b1afcda6",
+    "w0-b1024-D2H-pinned-k64-skip-first.stderr": "34cead8af8c7441c6a555cc17f725b6c31e7f7597b0febd09240a8b3e842227b",
+    "w0-b1024-D2H-pinned-k64-rotate.stdout": "e047699926575cf9af4a86b85b6bfca1185bd56fab4a3177bed210599c71f377",
+    "w0-b1024-D2H-pinned-k64-rotate.stderr": "34cead8af8c7441c6a555cc17f725b6c31e7f7597b0febd09240a8b3e842227b",
+    "w0-b4096-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k1-skip-all.stderr": "ca03294ec631a68ed36e2756bf4345baa14e0ec8492591ed45dc39a9d411df13",
+    "w0-b4096-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k1-skip-first.stderr": "ca03294ec631a68ed36e2756bf4345baa14e0ec8492591ed45dc39a9d411df13",
+    "w0-b4096-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k4-skip-all.stderr": "efd1b546ea4070c4b0c51d925a101bd23e5364690d9614ccf12ac39deea947b0",
+    "w0-b4096-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k4-skip-first.stderr": "efd1b546ea4070c4b0c51d925a101bd23e5364690d9614ccf12ac39deea947b0",
+    "w0-b4096-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k4-rotate.stderr": "efd1b546ea4070c4b0c51d925a101bd23e5364690d9614ccf12ac39deea947b0",
+    "w0-b4096-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k16-skip-all.stderr": "ade5e5bcf6988e7110c453cc240bf53ece6ec4db372028ba0c03654bfe34767f",
+    "w0-b4096-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k16-skip-first.stderr": "ade5e5bcf6988e7110c453cc240bf53ece6ec4db372028ba0c03654bfe34767f",
+    "w0-b4096-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k16-rotate.stderr": "ade5e5bcf6988e7110c453cc240bf53ece6ec4db372028ba0c03654bfe34767f",
+    "w0-b4096-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k64-skip-all.stderr": "41e0c1d7f3340d83e4cdef2b8e8f40efe4c4b7a3f3a948c5b113dae575077c0b",
+    "w0-b4096-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k64-skip-first.stderr": "41e0c1d7f3340d83e4cdef2b8e8f40efe4c4b7a3f3a948c5b113dae575077c0b",
+    "w0-b4096-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k64-rotate.stderr": "41e0c1d7f3340d83e4cdef2b8e8f40efe4c4b7a3f3a948c5b113dae575077c0b",
+    "w0-b4096-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k1-skip-all.stderr": "37ad54816493aebd62fdb135375853429101542c28c7b3ae315b2775ab77a845",
+    "w0-b4096-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k1-skip-first.stderr": "37ad54816493aebd62fdb135375853429101542c28c7b3ae315b2775ab77a845",
+    "w0-b4096-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k4-skip-all.stderr": "54233cd51d8dddf6ad2c1d0f2678f19134eb10ece7b379f90c5a6f182e3f4f57",
+    "w0-b4096-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k4-skip-first.stderr": "54233cd51d8dddf6ad2c1d0f2678f19134eb10ece7b379f90c5a6f182e3f4f57",
+    "w0-b4096-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k4-rotate.stderr": "54233cd51d8dddf6ad2c1d0f2678f19134eb10ece7b379f90c5a6f182e3f4f57",
+    "w0-b4096-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k16-skip-all.stderr": "a10a7f8587cf8757b6fb177aeab964a878b3e7681ddd11de78ed1bf6200e750a",
+    "w0-b4096-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k16-skip-first.stderr": "a10a7f8587cf8757b6fb177aeab964a878b3e7681ddd11de78ed1bf6200e750a",
+    "w0-b4096-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k16-rotate.stderr": "a10a7f8587cf8757b6fb177aeab964a878b3e7681ddd11de78ed1bf6200e750a",
+    "w0-b4096-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k64-skip-all.stderr": "76dafd3379dbeae2e0737d78113d20074f4dda93e0da78289206887c296663ba",
+    "w0-b4096-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k64-skip-first.stderr": "76dafd3379dbeae2e0737d78113d20074f4dda93e0da78289206887c296663ba",
+    "w0-b4096-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k64-rotate.stderr": "76dafd3379dbeae2e0737d78113d20074f4dda93e0da78289206887c296663ba",
+    "w0-b4096-D2H-pageable-k1-skip-all.stdout": "3f50a3914d4982ee2f1f0592046a4768e90596fb831d463e22fee2e56f20cb13",
+    "w0-b4096-D2H-pageable-k1-skip-all.stderr": "6f550c045c719437bd77b502fab94b2f4520152458419f57ed708bf32f72ce38",
+    "w0-b4096-D2H-pageable-k1-skip-first.stdout": "d2b984e495551c33cddd744bb67e12b5ef4fa4ff3b250ed02668331cb53ef797",
+    "w0-b4096-D2H-pageable-k1-skip-first.stderr": "6f550c045c719437bd77b502fab94b2f4520152458419f57ed708bf32f72ce38",
+    "w0-b4096-D2H-pageable-k4-skip-all.stdout": "48c26234db9bd071c2fc4df1cd058f4734a2e0543daab8c5b9c1b553ce88f2b7",
+    "w0-b4096-D2H-pageable-k4-skip-all.stderr": "c8cb873930c0e62b8191bfc08529c9a5e7de392146077f7b956787ba95998db7",
+    "w0-b4096-D2H-pageable-k4-skip-first.stdout": "589b4de9de615f42aa66f4c4ea82a34fcf1f04e789675ed4ed65a5a580897f3d",
+    "w0-b4096-D2H-pageable-k4-skip-first.stderr": "c8cb873930c0e62b8191bfc08529c9a5e7de392146077f7b956787ba95998db7",
+    "w0-b4096-D2H-pageable-k4-rotate.stdout": "9defc4cea68a26128a06c131c5c4c18eb48af10b9f5cc8d049f22f1d61c7a17a",
+    "w0-b4096-D2H-pageable-k4-rotate.stderr": "c8cb873930c0e62b8191bfc08529c9a5e7de392146077f7b956787ba95998db7",
+    "w0-b4096-D2H-pageable-k16-skip-all.stdout": "c3ea12079f08d5e986829557203c8b356ce28b32381b244a7d9a41c6c1f501db",
+    "w0-b4096-D2H-pageable-k16-skip-all.stderr": "4b27090718463a34d51dde24992c329d9203fe30563f738b8af6333a28f983bc",
+    "w0-b4096-D2H-pageable-k16-skip-first.stdout": "ed9dde4ff2a754b893a28b9780bfac5124fdb1e3959a0d6925dd3041451c0229",
+    "w0-b4096-D2H-pageable-k16-skip-first.stderr": "4b27090718463a34d51dde24992c329d9203fe30563f738b8af6333a28f983bc",
+    "w0-b4096-D2H-pageable-k16-rotate.stdout": "e50dedd96fab69749ca0f006dffb1ad4b02cc719541b5b27052dc0c1c721d351",
+    "w0-b4096-D2H-pageable-k16-rotate.stderr": "4b27090718463a34d51dde24992c329d9203fe30563f738b8af6333a28f983bc",
+    "w0-b4096-D2H-pageable-k64-skip-all.stdout": "4a2df64d866687ba01187c76c789dca6a350cf9d5c6f4a92af2913fd9c785efb",
+    "w0-b4096-D2H-pageable-k64-skip-all.stderr": "fc40d9b68c044c05f9d25f956e8a3cb52566cca0738944e9f81ec9bf2ab1a892",
+    "w0-b4096-D2H-pageable-k64-skip-first.stdout": "94501542d109ef595ae9c7fdc3d2d1db2506c7c0dd555d759ebefa9f2f5ab5a5",
+    "w0-b4096-D2H-pageable-k64-skip-first.stderr": "fc40d9b68c044c05f9d25f956e8a3cb52566cca0738944e9f81ec9bf2ab1a892",
+    "w0-b4096-D2H-pageable-k64-rotate.stdout": "d170fce13c1d76f88ddcec6e09a63dd29b9a019cbedeb4558540a722cd633aa5",
+    "w0-b4096-D2H-pageable-k64-rotate.stderr": "fc40d9b68c044c05f9d25f956e8a3cb52566cca0738944e9f81ec9bf2ab1a892",
+    "w0-b4096-D2H-pinned-k1-skip-all.stdout": "735db519a77f1e00d29e526f79a94a57271ee4d83034daf561f0c5978c862bb5",
+    "w0-b4096-D2H-pinned-k1-skip-all.stderr": "22b2c766a919f67040dd96aee6f81dc4c905d94b4006ceb290c6fa6164ea2b19",
+    "w0-b4096-D2H-pinned-k1-skip-first.stdout": "44e05a97d63f28b542159af39216b884278a46ded7dd3b96bec38db3ff191f57",
+    "w0-b4096-D2H-pinned-k1-skip-first.stderr": "22b2c766a919f67040dd96aee6f81dc4c905d94b4006ceb290c6fa6164ea2b19",
+    "w0-b4096-D2H-pinned-k4-skip-all.stdout": "18505a5b24ef62ab9182e281e288eab44be66915b6847387f89fefc5ffbd136c",
+    "w0-b4096-D2H-pinned-k4-skip-all.stderr": "8ea8fe51da5d2adf2e52e03b7ed3f6cd8a3a7d6e7f088031a35fd7de9824efa0",
+    "w0-b4096-D2H-pinned-k4-skip-first.stdout": "10148071aeda4356eba357a9c432a33a64d163c293d8be81dff8771805cdb8cd",
+    "w0-b4096-D2H-pinned-k4-skip-first.stderr": "8ea8fe51da5d2adf2e52e03b7ed3f6cd8a3a7d6e7f088031a35fd7de9824efa0",
+    "w0-b4096-D2H-pinned-k4-rotate.stdout": "3ca02c0749aecb5365be755ad57212000afdfebd9fb2e4930817f27f35c81f43",
+    "w0-b4096-D2H-pinned-k4-rotate.stderr": "8ea8fe51da5d2adf2e52e03b7ed3f6cd8a3a7d6e7f088031a35fd7de9824efa0",
+    "w0-b4096-D2H-pinned-k16-skip-all.stdout": "6fc050917ee96b83313c0d7cd8cae38a849da25f475759736c4049b8862a6cd2",
+    "w0-b4096-D2H-pinned-k16-skip-all.stderr": "8622375d28dec73f2609834ed0e88d94716cd052399f77e0be63057e0231ea42",
+    "w0-b4096-D2H-pinned-k16-skip-first.stdout": "23a5f4fae8b29797b865ad421db1321a0d70da8d1cf87648d766f973121e8509",
+    "w0-b4096-D2H-pinned-k16-skip-first.stderr": "8622375d28dec73f2609834ed0e88d94716cd052399f77e0be63057e0231ea42",
+    "w0-b4096-D2H-pinned-k16-rotate.stdout": "83e34b95fcf4e12fa4cfc802ae9086a0b9442e939f5f309d644c7090d489e29b",
+    "w0-b4096-D2H-pinned-k16-rotate.stderr": "8622375d28dec73f2609834ed0e88d94716cd052399f77e0be63057e0231ea42",
+    "w0-b4096-D2H-pinned-k64-skip-all.stdout": "49559d3cefbbb4a88366059d854ada8de33b08d4f38d93f8c0ef749defb37216",
+    "w0-b4096-D2H-pinned-k64-skip-all.stderr": "f41783a2c48c74edfbe70a934abeb4f7420dc3342944d9356dd06946b5705461",
+    "w0-b4096-D2H-pinned-k64-skip-first.stdout": "8c3fccbf230a0984dd4631dc2d31e360d59b3553ed5a9d41298024705680440e",
+    "w0-b4096-D2H-pinned-k64-skip-first.stderr": "f41783a2c48c74edfbe70a934abeb4f7420dc3342944d9356dd06946b5705461",
+    "w0-b4096-D2H-pinned-k64-rotate.stdout": "bb432eb20b7d51a80e6851b84b571f9b68136a183bf4991761e12c2456266623",
+    "w0-b4096-D2H-pinned-k64-rotate.stderr": "f41783a2c48c74edfbe70a934abeb4f7420dc3342944d9356dd06946b5705461",
+    "w0-b1048576-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k1-skip-all.stderr": "e895cb064e0f24e46242ad78844a7df69beb507ed7744c8e72e25307d0d44f7d",
+    "w0-b1048576-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k1-skip-first.stderr": "e895cb064e0f24e46242ad78844a7df69beb507ed7744c8e72e25307d0d44f7d",
+    "w0-b1048576-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k4-skip-all.stderr": "2a5ee1ab20fe7aec86648ecf8c9440eb61c41569690191d5e8cd858373b56b74",
+    "w0-b1048576-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k4-skip-first.stderr": "2a5ee1ab20fe7aec86648ecf8c9440eb61c41569690191d5e8cd858373b56b74",
+    "w0-b1048576-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k4-rotate.stderr": "2a5ee1ab20fe7aec86648ecf8c9440eb61c41569690191d5e8cd858373b56b74",
+    "w0-b1048576-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k16-skip-all.stderr": "0dc5bf12b67cb73360e678ab679593efdb1947c8641d6f972aafa7576f46e885",
+    "w0-b1048576-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k16-skip-first.stderr": "0dc5bf12b67cb73360e678ab679593efdb1947c8641d6f972aafa7576f46e885",
+    "w0-b1048576-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k16-rotate.stderr": "0dc5bf12b67cb73360e678ab679593efdb1947c8641d6f972aafa7576f46e885",
+    "w0-b1048576-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k64-skip-all.stderr": "07667e93c66bcaf66b34d39eb0223b803faa76138f41a50109b49b08a5321a55",
+    "w0-b1048576-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k64-skip-first.stderr": "07667e93c66bcaf66b34d39eb0223b803faa76138f41a50109b49b08a5321a55",
+    "w0-b1048576-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k64-rotate.stderr": "07667e93c66bcaf66b34d39eb0223b803faa76138f41a50109b49b08a5321a55",
+    "w0-b1048576-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k1-skip-all.stderr": "bffc0424fe807fd76a14f6ae4d7a3372a45d4b3354e77af63e25c8998291744c",
+    "w0-b1048576-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k1-skip-first.stderr": "bffc0424fe807fd76a14f6ae4d7a3372a45d4b3354e77af63e25c8998291744c",
+    "w0-b1048576-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k4-skip-all.stderr": "d3a48307478b1ba31f1ed9ffa68c8c23768b006006aeb2b3e642564bf41dc7c9",
+    "w0-b1048576-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k4-skip-first.stderr": "d3a48307478b1ba31f1ed9ffa68c8c23768b006006aeb2b3e642564bf41dc7c9",
+    "w0-b1048576-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k4-rotate.stderr": "d3a48307478b1ba31f1ed9ffa68c8c23768b006006aeb2b3e642564bf41dc7c9",
+    "w0-b1048576-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k16-skip-all.stderr": "2092199348eaffe758836299d05537cc533daf4164db0430e2785d9c9b291115",
+    "w0-b1048576-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k16-skip-first.stderr": "2092199348eaffe758836299d05537cc533daf4164db0430e2785d9c9b291115",
+    "w0-b1048576-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k16-rotate.stderr": "2092199348eaffe758836299d05537cc533daf4164db0430e2785d9c9b291115",
+    "w0-b1048576-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k64-skip-all.stderr": "077051ea7f548c73fed34be3ff79b47be8837058341f2efc0a3d454c1c2bba9e",
+    "w0-b1048576-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k64-skip-first.stderr": "077051ea7f548c73fed34be3ff79b47be8837058341f2efc0a3d454c1c2bba9e",
+    "w0-b1048576-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k64-rotate.stderr": "077051ea7f548c73fed34be3ff79b47be8837058341f2efc0a3d454c1c2bba9e",
+    "w0-b1048576-D2H-pageable-k1-skip-all.stdout": "07f3e2cc8f6046120ef8af919ebb47b6d3c0995d937bee18f3cf68a91cdb4ad6",
+    "w0-b1048576-D2H-pageable-k1-skip-all.stderr": "6a088e0fecfd1de23679180a55d3c8995105f9e2bd2aeb6aea8b7485e206f3a1",
+    "w0-b1048576-D2H-pageable-k1-skip-first.stdout": "fc4563df44904652220b201a9ae2291842ffefd601ef3a76b9dd1c01cba1a085",
+    "w0-b1048576-D2H-pageable-k1-skip-first.stderr": "6a088e0fecfd1de23679180a55d3c8995105f9e2bd2aeb6aea8b7485e206f3a1",
+    "w0-b1048576-D2H-pageable-k4-skip-all.stdout": "6a31228054f72d89395084352cdab768faab562bc89632ca84288cc99146046d",
+    "w0-b1048576-D2H-pageable-k4-skip-all.stderr": "210eb001fd29eab2bcd3f553644987af00358165a4bad5a19e63fa90e6968dba",
+    "w0-b1048576-D2H-pageable-k4-skip-first.stdout": "23b7bc2410f5c669146ed08ec5ba9b54b20a671014628f8abe077f3356cc9649",
+    "w0-b1048576-D2H-pageable-k4-skip-first.stderr": "210eb001fd29eab2bcd3f553644987af00358165a4bad5a19e63fa90e6968dba",
+    "w0-b1048576-D2H-pageable-k4-rotate.stdout": "ed87dec1764f77bcc7d5c3901add1869f0777d492584373faf8c23fc2b116068",
+    "w0-b1048576-D2H-pageable-k4-rotate.stderr": "210eb001fd29eab2bcd3f553644987af00358165a4bad5a19e63fa90e6968dba",
+    "w0-b1048576-D2H-pageable-k16-skip-all.stdout": "a4b90ddce10a1b0d20b9546980f2946a6edb70811ae4326fd59a299b1cc96eb9",
+    "w0-b1048576-D2H-pageable-k16-skip-all.stderr": "c640d1e41e3a6b57a951bd4fc2c6e8227924480eb35497938fe657dfe06e81b1",
+    "w0-b1048576-D2H-pageable-k16-skip-first.stdout": "5c54af6d30719f324f898f07e1689ed3f7f742891f8ae4a6619f83e09600102c",
+    "w0-b1048576-D2H-pageable-k16-skip-first.stderr": "c640d1e41e3a6b57a951bd4fc2c6e8227924480eb35497938fe657dfe06e81b1",
+    "w0-b1048576-D2H-pageable-k16-rotate.stdout": "fefa7bc6c45f81548c2c9770f6f0b3a1b1f23dff2d83cf63b05da57a62caeb5e",
+    "w0-b1048576-D2H-pageable-k16-rotate.stderr": "c640d1e41e3a6b57a951bd4fc2c6e8227924480eb35497938fe657dfe06e81b1",
+    "w0-b1048576-D2H-pageable-k64-skip-all.stdout": "c93e47e8ad87491fb0ed726ad80a00f043a681802af21fc90820e4314272e844",
+    "w0-b1048576-D2H-pageable-k64-skip-all.stderr": "a24b04511a412be4a71e9b195da6e90e4eacf0f54572de41c2a9e62210ab175e",
+    "w0-b1048576-D2H-pageable-k64-skip-first.stdout": "f05f5452d4065b958ad41a9b411d58e33c7c5fe581eb68c655d5ad7ac2d00b46",
+    "w0-b1048576-D2H-pageable-k64-skip-first.stderr": "a24b04511a412be4a71e9b195da6e90e4eacf0f54572de41c2a9e62210ab175e",
+    "w0-b1048576-D2H-pageable-k64-rotate.stdout": "60b786da5c348e9907c4c0ce9714ba1997b63c6779021cff3d208ad04fa51b92",
+    "w0-b1048576-D2H-pageable-k64-rotate.stderr": "a24b04511a412be4a71e9b195da6e90e4eacf0f54572de41c2a9e62210ab175e",
+    "w0-b1048576-D2H-pinned-k1-skip-all.stdout": "4bb283dd37d87679cb113f756c61e8aa2be39d661663ac9b62a007d1fbb3459d",
+    "w0-b1048576-D2H-pinned-k1-skip-all.stderr": "1e52578d799d51283e289ddf03ef06b8bed556e5cd3df57cef37132a617146fa",
+    "w0-b1048576-D2H-pinned-k1-skip-first.stdout": "fd0ddd33061420821c59325aad695f32f3050d77380f52b4a48b48477369f450",
+    "w0-b1048576-D2H-pinned-k1-skip-first.stderr": "1e52578d799d51283e289ddf03ef06b8bed556e5cd3df57cef37132a617146fa",
+    "w0-b1048576-D2H-pinned-k4-skip-all.stdout": "3e41fa73681f8990d6067aba233ddb2e7ce9d2a67af8a8997c832074a61fec7e",
+    "w0-b1048576-D2H-pinned-k4-skip-all.stderr": "73b3568d80db4b8a79f04db80ddd29fc633ad5418ea0d42b60c01d6e4227f2ff",
+    "w0-b1048576-D2H-pinned-k4-skip-first.stdout": "524c3e18bf23936ef538c0c842873dc6281bce54e3042e6b200cc6da3777ccb8",
+    "w0-b1048576-D2H-pinned-k4-skip-first.stderr": "73b3568d80db4b8a79f04db80ddd29fc633ad5418ea0d42b60c01d6e4227f2ff",
+    "w0-b1048576-D2H-pinned-k4-rotate.stdout": "8e612f5b7c14987b801fe76e38040f72bde4ef378eea003beb616ac562f8c009",
+    "w0-b1048576-D2H-pinned-k4-rotate.stderr": "73b3568d80db4b8a79f04db80ddd29fc633ad5418ea0d42b60c01d6e4227f2ff",
+    "w0-b1048576-D2H-pinned-k16-skip-all.stdout": "c4f4fcb2f7ce6bcce994ea933f0f728e8ebade52ce3f9ae4558432c39c60d265",
+    "w0-b1048576-D2H-pinned-k16-skip-all.stderr": "c5470d2f2a1d3e5f1f3f06fa0cc8098da96ac0fbc9d1b3e1cb7cbeab9474cc0d",
+    "w0-b1048576-D2H-pinned-k16-skip-first.stdout": "de704d40377c3b5624a6479f89ad3bac1b5efe3b1b1018fa97d99bd930224898",
+    "w0-b1048576-D2H-pinned-k16-skip-first.stderr": "c5470d2f2a1d3e5f1f3f06fa0cc8098da96ac0fbc9d1b3e1cb7cbeab9474cc0d",
+    "w0-b1048576-D2H-pinned-k16-rotate.stdout": "56674fd876b5e2b9ada3866f45a4406fad3a8af301140ed597d572c95309b257",
+    "w0-b1048576-D2H-pinned-k16-rotate.stderr": "c5470d2f2a1d3e5f1f3f06fa0cc8098da96ac0fbc9d1b3e1cb7cbeab9474cc0d",
+    "w0-b1048576-D2H-pinned-k64-skip-all.stdout": "df03d5410dd877f31a79742c61204baaf791b9e69e07398d72814c5fb7329ae4",
+    "w0-b1048576-D2H-pinned-k64-skip-all.stderr": "be28e70f9e380dccdb36e2d37bbc638f839cb49cef9e99c658b04e279739a8c4",
+    "w0-b1048576-D2H-pinned-k64-skip-first.stdout": "fc08eb7f315cee06b6bb94f87c3366e974a2bc800d2a49bb5981392259b36e1d",
+    "w0-b1048576-D2H-pinned-k64-skip-first.stderr": "be28e70f9e380dccdb36e2d37bbc638f839cb49cef9e99c658b04e279739a8c4",
+    "w0-b1048576-D2H-pinned-k64-rotate.stdout": "d46843c322f389706e0321248dbd8ebeedfeca9d517e48c1e245a752614cb38f",
+    "w0-b1048576-D2H-pinned-k64-rotate.stderr": "be28e70f9e380dccdb36e2d37bbc638f839cb49cef9e99c658b04e279739a8c4",
+    "w5-b1024-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k1-skip-all.stderr": "af77e00d0e4903847dc5eda7cc98162f5e906b6672578d7077093a9f4e87856b",
+    "w5-b1024-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k1-skip-first.stderr": "af77e00d0e4903847dc5eda7cc98162f5e906b6672578d7077093a9f4e87856b",
+    "w5-b1024-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k4-skip-all.stderr": "22d61940a5bd1b82fdec8b446ece8e92883fa9c71c9436f94825994cce9fcb36",
+    "w5-b1024-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k4-skip-first.stderr": "22d61940a5bd1b82fdec8b446ece8e92883fa9c71c9436f94825994cce9fcb36",
+    "w5-b1024-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k4-rotate.stderr": "22d61940a5bd1b82fdec8b446ece8e92883fa9c71c9436f94825994cce9fcb36",
+    "w5-b1024-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k16-skip-all.stderr": "6daf583a9ec9abf0d8cbbac13a89d70c264b1e869deb96f2e55a105ab9c1c152",
+    "w5-b1024-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k16-skip-first.stderr": "6daf583a9ec9abf0d8cbbac13a89d70c264b1e869deb96f2e55a105ab9c1c152",
+    "w5-b1024-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k16-rotate.stderr": "6daf583a9ec9abf0d8cbbac13a89d70c264b1e869deb96f2e55a105ab9c1c152",
+    "w5-b1024-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k64-skip-all.stderr": "b6f0f4bd733f467ab1957e3e5304237eecdeeed7130e5515be72e18fed42335b",
+    "w5-b1024-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k64-skip-first.stderr": "b6f0f4bd733f467ab1957e3e5304237eecdeeed7130e5515be72e18fed42335b",
+    "w5-b1024-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k64-rotate.stderr": "b6f0f4bd733f467ab1957e3e5304237eecdeeed7130e5515be72e18fed42335b",
+    "w5-b1024-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k1-skip-all.stderr": "9bc2d64dcc08af63b93811b7501b23cfc7f5ecf070727cd8409a8bbb4a67b6c5",
+    "w5-b1024-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k1-skip-first.stderr": "9bc2d64dcc08af63b93811b7501b23cfc7f5ecf070727cd8409a8bbb4a67b6c5",
+    "w5-b1024-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k4-skip-all.stderr": "80cbfbad8873b04ab0ba26bdf6394a6bcfc2b63b434622b4ee71c5927852b02d",
+    "w5-b1024-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k4-skip-first.stderr": "80cbfbad8873b04ab0ba26bdf6394a6bcfc2b63b434622b4ee71c5927852b02d",
+    "w5-b1024-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k4-rotate.stderr": "80cbfbad8873b04ab0ba26bdf6394a6bcfc2b63b434622b4ee71c5927852b02d",
+    "w5-b1024-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k16-skip-all.stderr": "89aafb62eaf293b45ec2862ec441fbac29212873ee712f73f2f135ca2a589577",
+    "w5-b1024-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k16-skip-first.stderr": "89aafb62eaf293b45ec2862ec441fbac29212873ee712f73f2f135ca2a589577",
+    "w5-b1024-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k16-rotate.stderr": "89aafb62eaf293b45ec2862ec441fbac29212873ee712f73f2f135ca2a589577",
+    "w5-b1024-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k64-skip-all.stderr": "7de54dfc06bc60803350765ad17fb79dcd90ea0f4670f9b664064fd18c07941c",
+    "w5-b1024-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k64-skip-first.stderr": "7de54dfc06bc60803350765ad17fb79dcd90ea0f4670f9b664064fd18c07941c",
+    "w5-b1024-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k64-rotate.stderr": "7de54dfc06bc60803350765ad17fb79dcd90ea0f4670f9b664064fd18c07941c",
+    "w5-b1024-D2H-pageable-k1-skip-all.stdout": "2fbfdedf0343df778223c3daba8c9ab191576aa6c44786d7bea91efe4430bf46",
+    "w5-b1024-D2H-pageable-k1-skip-all.stderr": "a9910a240feb4a4c1ef0fe9492a6fc48cdca8f43449c2e0fb7fa2c7b79fbde27",
+    "w5-b1024-D2H-pageable-k1-skip-first.stdout": "0b095ed5bdcc7d81cf92411f0b0d784d998f00d8c9dcd3b4cf3034978fe91601",
+    "w5-b1024-D2H-pageable-k1-skip-first.stderr": "a9910a240feb4a4c1ef0fe9492a6fc48cdca8f43449c2e0fb7fa2c7b79fbde27",
+    "w5-b1024-D2H-pageable-k4-skip-all.stdout": "62742878a927d0947240d6b436db952e3637e1b79488a76e3113c433264f7bbf",
+    "w5-b1024-D2H-pageable-k4-skip-all.stderr": "b580127fc90e6e6de37cf5c3e47ca8c0e58d733231cd2090652dbd44e611de19",
+    "w5-b1024-D2H-pageable-k4-skip-first.stdout": "86825bfd83bdbee2c785686a8a63679304e0377d982c27cc4f260bfa7ef3609e",
+    "w5-b1024-D2H-pageable-k4-skip-first.stderr": "b580127fc90e6e6de37cf5c3e47ca8c0e58d733231cd2090652dbd44e611de19",
+    "w5-b1024-D2H-pageable-k4-rotate.stdout": "5607a2e0e797f2b84ad64c57886b1fe2ca391197012f8c97daf519c7951c7ed3",
+    "w5-b1024-D2H-pageable-k4-rotate.stderr": "b580127fc90e6e6de37cf5c3e47ca8c0e58d733231cd2090652dbd44e611de19",
+    "w5-b1024-D2H-pageable-k16-skip-all.stdout": "27ed44e28c18a9438e09c6613f6fdcb83082b25609a6b9d9b252d5fba30bd52d",
+    "w5-b1024-D2H-pageable-k16-skip-all.stderr": "ac33d94549ceac0d14afbbc5e8f56805708716635245b059a95ad652a3e22db3",
+    "w5-b1024-D2H-pageable-k16-skip-first.stdout": "f0069b867a1ad7fbf92e861a730994d16fddcfac0cb5f683641a6ead30e6a572",
+    "w5-b1024-D2H-pageable-k16-skip-first.stderr": "ac33d94549ceac0d14afbbc5e8f56805708716635245b059a95ad652a3e22db3",
+    "w5-b1024-D2H-pageable-k16-rotate.stdout": "6a2c5f74fd8dbfcee4ad2fd562e2cdd04dad30b54e8992896ea658e2f4365f2e",
+    "w5-b1024-D2H-pageable-k16-rotate.stderr": "ac33d94549ceac0d14afbbc5e8f56805708716635245b059a95ad652a3e22db3",
+    "w5-b1024-D2H-pageable-k64-skip-all.stdout": "0e8c67461a72a377fd13264abc4a51491de0b7307ca69ed22f05c4105479c302",
+    "w5-b1024-D2H-pageable-k64-skip-all.stderr": "8f33b0f05057da4dad942a65706c21a9fe3a97664b6b10fe4b55a785ec045841",
+    "w5-b1024-D2H-pageable-k64-skip-first.stdout": "967d4eeb5f6d592fde3fe3f52d0c25e7694f4dc6488fc3eda3aa387d4b314492",
+    "w5-b1024-D2H-pageable-k64-skip-first.stderr": "8f33b0f05057da4dad942a65706c21a9fe3a97664b6b10fe4b55a785ec045841",
+    "w5-b1024-D2H-pageable-k64-rotate.stdout": "fff25e8744737fb625184dafc06f789ab0199ea36de72dc23e3e7ebcaacb265e",
+    "w5-b1024-D2H-pageable-k64-rotate.stderr": "8f33b0f05057da4dad942a65706c21a9fe3a97664b6b10fe4b55a785ec045841",
+    "w5-b1024-D2H-pinned-k1-skip-all.stdout": "8f7a49ce8a487028272144acfdeb98ab48b0e5dbbd2da04fedb91ecf6ae894c6",
+    "w5-b1024-D2H-pinned-k1-skip-all.stderr": "d9efc13a884b2b5004ed87c5215c124b0b69e1c609f5001a17c15b3d2e0c756b",
+    "w5-b1024-D2H-pinned-k1-skip-first.stdout": "6680b926e42b94c7fc4c4ee4578f77b085707042e53b86d01b2923b3b713c301",
+    "w5-b1024-D2H-pinned-k1-skip-first.stderr": "d9efc13a884b2b5004ed87c5215c124b0b69e1c609f5001a17c15b3d2e0c756b",
+    "w5-b1024-D2H-pinned-k4-skip-all.stdout": "7d9e71137bb9427dc85ee4526c331fdc4adf17d18b17bd495c10aa67574511c3",
+    "w5-b1024-D2H-pinned-k4-skip-all.stderr": "70ed6cec44c99856426c99808c44e556148cc6b4931a2c0e795dbccc74e267cb",
+    "w5-b1024-D2H-pinned-k4-skip-first.stdout": "3e419bbed272ec5195624f64d9a889fa7998142108bc9c805828b3a020250f09",
+    "w5-b1024-D2H-pinned-k4-skip-first.stderr": "70ed6cec44c99856426c99808c44e556148cc6b4931a2c0e795dbccc74e267cb",
+    "w5-b1024-D2H-pinned-k4-rotate.stdout": "55116a06ec9f74bc4f8452e5271d466bddc4fc6eefec499f39685dcb5d8a62ef",
+    "w5-b1024-D2H-pinned-k4-rotate.stderr": "70ed6cec44c99856426c99808c44e556148cc6b4931a2c0e795dbccc74e267cb",
+    "w5-b1024-D2H-pinned-k16-skip-all.stdout": "e451cc5e4232ef10727e616c5e1a20bb70215958393350ff7d4dbbd7975b742f",
+    "w5-b1024-D2H-pinned-k16-skip-all.stderr": "ebbeaa509543d3e056ca64be016aa3e0d26fbfbf2fee31296e62b2d17064e456",
+    "w5-b1024-D2H-pinned-k16-skip-first.stdout": "e1010a6ab40cbe02170f4d1407f011e9fe80e6550831480c25a9139b03e8632a",
+    "w5-b1024-D2H-pinned-k16-skip-first.stderr": "ebbeaa509543d3e056ca64be016aa3e0d26fbfbf2fee31296e62b2d17064e456",
+    "w5-b1024-D2H-pinned-k16-rotate.stdout": "f93675dae34b55212160acb0b2e8259bef3924d76c76b89fa135066289808bc9",
+    "w5-b1024-D2H-pinned-k16-rotate.stderr": "ebbeaa509543d3e056ca64be016aa3e0d26fbfbf2fee31296e62b2d17064e456",
+    "w5-b1024-D2H-pinned-k64-skip-all.stdout": "1d8c5bbe5eb37d3071037833f64d4e3ff90a393945519ad58f31c7e4c68fdc69",
+    "w5-b1024-D2H-pinned-k64-skip-all.stderr": "f3ceff6cb945c21d18667c1e7ab204207ee4d6e17b35d703adc4a3fc7e8226a6",
+    "w5-b1024-D2H-pinned-k64-skip-first.stdout": "6bfe9794735790a130528ae47082d1f25dfc658ba19d891aa4b20621341506ce",
+    "w5-b1024-D2H-pinned-k64-skip-first.stderr": "f3ceff6cb945c21d18667c1e7ab204207ee4d6e17b35d703adc4a3fc7e8226a6",
+    "w5-b1024-D2H-pinned-k64-rotate.stdout": "8aa18fe2679ce80addba5e5512c6a83e7131885c1a92efc4e70aef37dcec4e16",
+    "w5-b1024-D2H-pinned-k64-rotate.stderr": "f3ceff6cb945c21d18667c1e7ab204207ee4d6e17b35d703adc4a3fc7e8226a6",
+    "w5-b4096-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k1-skip-all.stderr": "6197c384c28468f29159cfea99da7653e4134fbcc2dd2d3b74500aac9be82fe1",
+    "w5-b4096-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k1-skip-first.stderr": "6197c384c28468f29159cfea99da7653e4134fbcc2dd2d3b74500aac9be82fe1",
+    "w5-b4096-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k4-skip-all.stderr": "d2b6b7f8e9ffaf2b91e75e0cf57a7917e290491263d9344251c6620c5b8240d1",
+    "w5-b4096-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k4-skip-first.stderr": "d2b6b7f8e9ffaf2b91e75e0cf57a7917e290491263d9344251c6620c5b8240d1",
+    "w5-b4096-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k4-rotate.stderr": "d2b6b7f8e9ffaf2b91e75e0cf57a7917e290491263d9344251c6620c5b8240d1",
+    "w5-b4096-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k16-skip-all.stderr": "82b68ab937cea05c3222c8c0016f0fc0c43be3afc50189433f112e65e72dcc24",
+    "w5-b4096-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k16-skip-first.stderr": "82b68ab937cea05c3222c8c0016f0fc0c43be3afc50189433f112e65e72dcc24",
+    "w5-b4096-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k16-rotate.stderr": "82b68ab937cea05c3222c8c0016f0fc0c43be3afc50189433f112e65e72dcc24",
+    "w5-b4096-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k64-skip-all.stderr": "94712cd69d880c585be3d1683ff6331cee5f18a4e3c64ef85d73c790b2dda6d9",
+    "w5-b4096-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k64-skip-first.stderr": "94712cd69d880c585be3d1683ff6331cee5f18a4e3c64ef85d73c790b2dda6d9",
+    "w5-b4096-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k64-rotate.stderr": "94712cd69d880c585be3d1683ff6331cee5f18a4e3c64ef85d73c790b2dda6d9",
+    "w5-b4096-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k1-skip-all.stderr": "1d9c022e6847948d28f0e340c3eacf7836ccea78bc200fc521518001086471c2",
+    "w5-b4096-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k1-skip-first.stderr": "1d9c022e6847948d28f0e340c3eacf7836ccea78bc200fc521518001086471c2",
+    "w5-b4096-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k4-skip-all.stderr": "e004a46e05a952abe278eff17bbce5c8ed6bdbc8f83cdfb09e949038ba4c0849",
+    "w5-b4096-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k4-skip-first.stderr": "e004a46e05a952abe278eff17bbce5c8ed6bdbc8f83cdfb09e949038ba4c0849",
+    "w5-b4096-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k4-rotate.stderr": "e004a46e05a952abe278eff17bbce5c8ed6bdbc8f83cdfb09e949038ba4c0849",
+    "w5-b4096-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k16-skip-all.stderr": "bbe1de5f1859c7799e7d66ad3d283da144e3ef6531baf32cf31c29e61d310807",
+    "w5-b4096-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k16-skip-first.stderr": "bbe1de5f1859c7799e7d66ad3d283da144e3ef6531baf32cf31c29e61d310807",
+    "w5-b4096-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k16-rotate.stderr": "bbe1de5f1859c7799e7d66ad3d283da144e3ef6531baf32cf31c29e61d310807",
+    "w5-b4096-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k64-skip-all.stderr": "fd36914d74b1cb7d9469f6547b6497e0729820ac225afbbd6f1f7b27c030c516",
+    "w5-b4096-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k64-skip-first.stderr": "fd36914d74b1cb7d9469f6547b6497e0729820ac225afbbd6f1f7b27c030c516",
+    "w5-b4096-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k64-rotate.stderr": "fd36914d74b1cb7d9469f6547b6497e0729820ac225afbbd6f1f7b27c030c516",
+    "w5-b4096-D2H-pageable-k1-skip-all.stdout": "8e7e403b7f9c9226bdb25858a4de94e41740725f3b2001f3015b43c744580b21",
+    "w5-b4096-D2H-pageable-k1-skip-all.stderr": "da1d88012bcc4da35314e1234680766147351a6fcd16683cabd8519369dbd6ec",
+    "w5-b4096-D2H-pageable-k1-skip-first.stdout": "e488a6ebd6c85786314b25249e7aa21179a6dea7798fb6f37544b00688a0d5d5",
+    "w5-b4096-D2H-pageable-k1-skip-first.stderr": "da1d88012bcc4da35314e1234680766147351a6fcd16683cabd8519369dbd6ec",
+    "w5-b4096-D2H-pageable-k4-skip-all.stdout": "0ac9ef65bb6b1770c46fd3bc6d1d3cb37cc32cc1d510a05df16aa6ccb8b9e5de",
+    "w5-b4096-D2H-pageable-k4-skip-all.stderr": "98111dd6512308c0f3d75b254553330d54ec5a2e96482946bd65ee05412727cc",
+    "w5-b4096-D2H-pageable-k4-skip-first.stdout": "4c8f6f9e3ad1f915ebbb8271b07af0431efba4e072f8a42dfee847eb192f5a42",
+    "w5-b4096-D2H-pageable-k4-skip-first.stderr": "98111dd6512308c0f3d75b254553330d54ec5a2e96482946bd65ee05412727cc",
+    "w5-b4096-D2H-pageable-k4-rotate.stdout": "36339c33c07f678c5463bc127214e7a6e903d0c9b71d785f21bff27620ea90ed",
+    "w5-b4096-D2H-pageable-k4-rotate.stderr": "98111dd6512308c0f3d75b254553330d54ec5a2e96482946bd65ee05412727cc",
+    "w5-b4096-D2H-pageable-k16-skip-all.stdout": "0e6427c5d3844500b567046963860a4f03e824b47ac8291ab0c62ce6ae0dc278",
+    "w5-b4096-D2H-pageable-k16-skip-all.stderr": "7ffa0b2d025e7b623a0a672bdbcae90c8b3bf3c6be81c2f93310d232128f40b3",
+    "w5-b4096-D2H-pageable-k16-skip-first.stdout": "3f5843b650dad02bfd10ed20e93a673ad4e922c26e64f1b8713e629ec4586815",
+    "w5-b4096-D2H-pageable-k16-skip-first.stderr": "7ffa0b2d025e7b623a0a672bdbcae90c8b3bf3c6be81c2f93310d232128f40b3",
+    "w5-b4096-D2H-pageable-k16-rotate.stdout": "572b942f750b216150a00ce4c5ddd90ea29c7f27e0317326a6fe522ccef4ac36",
+    "w5-b4096-D2H-pageable-k16-rotate.stderr": "7ffa0b2d025e7b623a0a672bdbcae90c8b3bf3c6be81c2f93310d232128f40b3",
+    "w5-b4096-D2H-pageable-k64-skip-all.stdout": "ffc63fcee8605cfc49877284a46557ca15272051a46b6178d30f094b07d28fe6",
+    "w5-b4096-D2H-pageable-k64-skip-all.stderr": "ec2ebbdf5467002c3530725ad8fef777e4ebb5dca60210a815c1c182f993238c",
+    "w5-b4096-D2H-pageable-k64-skip-first.stdout": "c32efbb17600ceb251e7ebb4fc794c0f010f6d97b82291c7bcf5c53f098e4e21",
+    "w5-b4096-D2H-pageable-k64-skip-first.stderr": "ec2ebbdf5467002c3530725ad8fef777e4ebb5dca60210a815c1c182f993238c",
+    "w5-b4096-D2H-pageable-k64-rotate.stdout": "7aecc6c7903799333a70acb516a55d54dc7312336f167164d5b7a16f94707c48",
+    "w5-b4096-D2H-pageable-k64-rotate.stderr": "ec2ebbdf5467002c3530725ad8fef777e4ebb5dca60210a815c1c182f993238c",
+    "w5-b4096-D2H-pinned-k1-skip-all.stdout": "191db410caf63201c7d61901d5410f0af695374f61ab0557dfeea3bdaf27ac0b",
+    "w5-b4096-D2H-pinned-k1-skip-all.stderr": "3103d01e51b69a78b366f328ddd9ed9074c4ec755cde70925ebf5bafb4b920a1",
+    "w5-b4096-D2H-pinned-k1-skip-first.stdout": "1b19fc28b9857f438c470ba47bc95388357f6cb53dd3a07abd7072f11b987947",
+    "w5-b4096-D2H-pinned-k1-skip-first.stderr": "3103d01e51b69a78b366f328ddd9ed9074c4ec755cde70925ebf5bafb4b920a1",
+    "w5-b4096-D2H-pinned-k4-skip-all.stdout": "2671f981a0309c281727aba5dd935ebc71fa796ddbe2fb18068a712b5067582b",
+    "w5-b4096-D2H-pinned-k4-skip-all.stderr": "4c196bf2d32258fd1552f53a3101160c73a9abd73b609121a78b5096032ff8ea",
+    "w5-b4096-D2H-pinned-k4-skip-first.stdout": "4d85aaee247260d1891067b66a1ec4934fbf171a46e6e1a92a4991b388541fdd",
+    "w5-b4096-D2H-pinned-k4-skip-first.stderr": "4c196bf2d32258fd1552f53a3101160c73a9abd73b609121a78b5096032ff8ea",
+    "w5-b4096-D2H-pinned-k4-rotate.stdout": "8a7421310e2ce53031f2d51aec18c7ab3ab223d9bddcd8f2d0b592109b4f9fb2",
+    "w5-b4096-D2H-pinned-k4-rotate.stderr": "4c196bf2d32258fd1552f53a3101160c73a9abd73b609121a78b5096032ff8ea",
+    "w5-b4096-D2H-pinned-k16-skip-all.stdout": "2afd80fdbc787c157b1c912d7d813f1ec97c1ec11006f551ea46dfdcfe0accf7",
+    "w5-b4096-D2H-pinned-k16-skip-all.stderr": "59abeeeadae3ed80cc213019e9c09ad9f3527156648c34790ae0fc5d2d8fdb8e",
+    "w5-b4096-D2H-pinned-k16-skip-first.stdout": "f60fedb645379695c07740106f71d4a7cf56f34c1f611e90cb66391dbef0d7a6",
+    "w5-b4096-D2H-pinned-k16-skip-first.stderr": "59abeeeadae3ed80cc213019e9c09ad9f3527156648c34790ae0fc5d2d8fdb8e",
+    "w5-b4096-D2H-pinned-k16-rotate.stdout": "36ccb0c9ee8ecaf12a31706198b73a7a8d2305f8c1d5994c6587aafa287b6a8d",
+    "w5-b4096-D2H-pinned-k16-rotate.stderr": "59abeeeadae3ed80cc213019e9c09ad9f3527156648c34790ae0fc5d2d8fdb8e",
+    "w5-b4096-D2H-pinned-k64-skip-all.stdout": "2bea265f279fbe74542da602ce426512dc891144630e9d7c2dbac792db41641b",
+    "w5-b4096-D2H-pinned-k64-skip-all.stderr": "60b6983d93a222b9e4a4d195fb3c3f29d106a8ececb2230f10cd222f146817fb",
+    "w5-b4096-D2H-pinned-k64-skip-first.stdout": "9dd8973813398da3eaefa52c4ef6de401a1d02f20d254c74cb693cc09d317362",
+    "w5-b4096-D2H-pinned-k64-skip-first.stderr": "60b6983d93a222b9e4a4d195fb3c3f29d106a8ececb2230f10cd222f146817fb",
+    "w5-b4096-D2H-pinned-k64-rotate.stdout": "20bba697aa52584a2a5e844b614ef0fd3cf1bd1a6409f6cf2baf70c01bae1e14",
+    "w5-b4096-D2H-pinned-k64-rotate.stderr": "60b6983d93a222b9e4a4d195fb3c3f29d106a8ececb2230f10cd222f146817fb",
+    "w5-b1048576-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k1-skip-all.stderr": "25137df59cf45692db17dd92611b25ac31d6e0626298bb4a64650b5656bb9e48",
+    "w5-b1048576-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k1-skip-first.stderr": "25137df59cf45692db17dd92611b25ac31d6e0626298bb4a64650b5656bb9e48",
+    "w5-b1048576-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k4-skip-all.stderr": "9416280deef4de7153de923be684ac706a5d390c6d4128c64468fa01f6a08dc9",
+    "w5-b1048576-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k4-skip-first.stderr": "9416280deef4de7153de923be684ac706a5d390c6d4128c64468fa01f6a08dc9",
+    "w5-b1048576-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k4-rotate.stderr": "9416280deef4de7153de923be684ac706a5d390c6d4128c64468fa01f6a08dc9",
+    "w5-b1048576-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k16-skip-all.stderr": "e9baaa25a5da80b7beb5003c8e6f25f49eedad6fe350fb375de0ac90d305dcff",
+    "w5-b1048576-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k16-skip-first.stderr": "e9baaa25a5da80b7beb5003c8e6f25f49eedad6fe350fb375de0ac90d305dcff",
+    "w5-b1048576-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k16-rotate.stderr": "e9baaa25a5da80b7beb5003c8e6f25f49eedad6fe350fb375de0ac90d305dcff",
+    "w5-b1048576-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k64-skip-all.stderr": "682245d6a9040cccaadf7d79a59a00f4cbf19021881aee5cf5d75a10f67df34f",
+    "w5-b1048576-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k64-skip-first.stderr": "682245d6a9040cccaadf7d79a59a00f4cbf19021881aee5cf5d75a10f67df34f",
+    "w5-b1048576-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k64-rotate.stderr": "682245d6a9040cccaadf7d79a59a00f4cbf19021881aee5cf5d75a10f67df34f",
+    "w5-b1048576-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k1-skip-all.stderr": "2dd526985f61eac5a548991fcffd4f0dcdd3ccc672a38d06c1f7a4f25f1f815b",
+    "w5-b1048576-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k1-skip-first.stderr": "2dd526985f61eac5a548991fcffd4f0dcdd3ccc672a38d06c1f7a4f25f1f815b",
+    "w5-b1048576-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k4-skip-all.stderr": "82792f28000695d88163b772b5b321244a94ab0ab15ea7b8fdd93f057c658d2d",
+    "w5-b1048576-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k4-skip-first.stderr": "82792f28000695d88163b772b5b321244a94ab0ab15ea7b8fdd93f057c658d2d",
+    "w5-b1048576-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k4-rotate.stderr": "82792f28000695d88163b772b5b321244a94ab0ab15ea7b8fdd93f057c658d2d",
+    "w5-b1048576-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k16-skip-all.stderr": "fc7f43b7ae0295267f9a689173cdaa2ac44ebd114ad2ac57d8d6223fbd895585",
+    "w5-b1048576-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k16-skip-first.stderr": "fc7f43b7ae0295267f9a689173cdaa2ac44ebd114ad2ac57d8d6223fbd895585",
+    "w5-b1048576-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k16-rotate.stderr": "fc7f43b7ae0295267f9a689173cdaa2ac44ebd114ad2ac57d8d6223fbd895585",
+    "w5-b1048576-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k64-skip-all.stderr": "fb1094d6026e76212d3a0a8233d142065b9d62d7e3d88ee791a36d351cfe50ab",
+    "w5-b1048576-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k64-skip-first.stderr": "fb1094d6026e76212d3a0a8233d142065b9d62d7e3d88ee791a36d351cfe50ab",
+    "w5-b1048576-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k64-rotate.stderr": "fb1094d6026e76212d3a0a8233d142065b9d62d7e3d88ee791a36d351cfe50ab",
+    "w5-b1048576-D2H-pageable-k1-skip-all.stdout": "bbfdcb0e03a2f8958179b1b33084c17060271d8f6bdb5ae2655937dbf26deef9",
+    "w5-b1048576-D2H-pageable-k1-skip-all.stderr": "4633c8bc3a7e7ca5998c4bda824e515400915623c9208e4bc1bb9ba41cfe38e3",
+    "w5-b1048576-D2H-pageable-k1-skip-first.stdout": "e9ec9b4c15e0bdba409db09813e2757c7f024d101e4955f169f85fd4dd4d2dbe",
+    "w5-b1048576-D2H-pageable-k1-skip-first.stderr": "4633c8bc3a7e7ca5998c4bda824e515400915623c9208e4bc1bb9ba41cfe38e3",
+    "w5-b1048576-D2H-pageable-k4-skip-all.stdout": "7fff4869c47b839e6e4b097b75a5d3170b0b2d239f47406ca95ed683ce2ea799",
+    "w5-b1048576-D2H-pageable-k4-skip-all.stderr": "6dca74532a8b8589d76ba1d07298786984e856afdb761b84b26ae28cd76ae27c",
+    "w5-b1048576-D2H-pageable-k4-skip-first.stdout": "47bb18d2c7a4a1900ec458e0d2d077e8ac499162613a90bcc377e85eb8cff204",
+    "w5-b1048576-D2H-pageable-k4-skip-first.stderr": "6dca74532a8b8589d76ba1d07298786984e856afdb761b84b26ae28cd76ae27c",
+    "w5-b1048576-D2H-pageable-k4-rotate.stdout": "9e6f37a679d711639e867a6033547c6a16bab072c597073e760efb7a2776f4ca",
+    "w5-b1048576-D2H-pageable-k4-rotate.stderr": "6dca74532a8b8589d76ba1d07298786984e856afdb761b84b26ae28cd76ae27c",
+    "w5-b1048576-D2H-pageable-k16-skip-all.stdout": "6d0aa7ea7a21c734c523dd17cff2b94a1fbcfa1972b4cbe42d5b67b19519a746",
+    "w5-b1048576-D2H-pageable-k16-skip-all.stderr": "6251dd168dae1952163699db7c4ebc3225672fd1ddb4afd45394baa5f70ee19c",
+    "w5-b1048576-D2H-pageable-k16-skip-first.stdout": "e41555c5f3a2b86824baf32b6afbef61846664b426c94155faea459109627661",
+    "w5-b1048576-D2H-pageable-k16-skip-first.stderr": "6251dd168dae1952163699db7c4ebc3225672fd1ddb4afd45394baa5f70ee19c",
+    "w5-b1048576-D2H-pageable-k16-rotate.stdout": "956695d776f687c12eefbb3035316fc39f0e8fdd5aaeeef1b75ef5e2d7e93451",
+    "w5-b1048576-D2H-pageable-k16-rotate.stderr": "6251dd168dae1952163699db7c4ebc3225672fd1ddb4afd45394baa5f70ee19c",
+    "w5-b1048576-D2H-pageable-k64-skip-all.stdout": "c1e4eeeab59c50c7d0d2e83147a249d8846fda008dd0c77cd7d0de33f55a3ed3",
+    "w5-b1048576-D2H-pageable-k64-skip-all.stderr": "789c00b0130ec35cfcf4aecab46287436f650bdbe7b28b8168969353267893e5",
+    "w5-b1048576-D2H-pageable-k64-skip-first.stdout": "375bda1009878608bd3c1188659c5a5a2ef2dbc648e46742fdfd521dda2df354",
+    "w5-b1048576-D2H-pageable-k64-skip-first.stderr": "789c00b0130ec35cfcf4aecab46287436f650bdbe7b28b8168969353267893e5",
+    "w5-b1048576-D2H-pageable-k64-rotate.stdout": "935c9e6209000a5b6a44a3c7c1c263cd9cd5ca3bde6d55ef6814d01daf9a971c",
+    "w5-b1048576-D2H-pageable-k64-rotate.stderr": "789c00b0130ec35cfcf4aecab46287436f650bdbe7b28b8168969353267893e5",
+    "w5-b1048576-D2H-pinned-k1-skip-all.stdout": "62c6a37eb411b598c2186662108b62065c55faa422a428f5d66749f9e51db549",
+    "w5-b1048576-D2H-pinned-k1-skip-all.stderr": "2a8fc8f080b4ecd6bee9e233bffb69d386b6f6c896ea982be8ebda94e58a1b9f",
+    "w5-b1048576-D2H-pinned-k1-skip-first.stdout": "c9df7d0466578071d2783f812ebb550ebe686dc71cdc21f5e7acff51f2652154",
+    "w5-b1048576-D2H-pinned-k1-skip-first.stderr": "2a8fc8f080b4ecd6bee9e233bffb69d386b6f6c896ea982be8ebda94e58a1b9f",
+    "w5-b1048576-D2H-pinned-k4-skip-all.stdout": "14db827c7e259d078b3fd92fa2a892fef7c2923020c86fb609a793debfffc957",
+    "w5-b1048576-D2H-pinned-k4-skip-all.stderr": "2061a37d522985b8053b5bbe7917f2f41a44206b60a3e6291e1a84b3ff633ae7",
+    "w5-b1048576-D2H-pinned-k4-skip-first.stdout": "3e7e09c20c2a8e00c166a4f6cd49e5da4c2c843f16d346f290d4e174dda3bd83",
+    "w5-b1048576-D2H-pinned-k4-skip-first.stderr": "2061a37d522985b8053b5bbe7917f2f41a44206b60a3e6291e1a84b3ff633ae7",
+    "w5-b1048576-D2H-pinned-k4-rotate.stdout": "45435d61f6ee5980be82fdff5d1b28e07fad116313a83a2152897b35f7b46871",
+    "w5-b1048576-D2H-pinned-k4-rotate.stderr": "2061a37d522985b8053b5bbe7917f2f41a44206b60a3e6291e1a84b3ff633ae7",
+    "w5-b1048576-D2H-pinned-k16-skip-all.stdout": "7cc1227faf91dd7c432cef33522fdc9528a852a8661ecac493b5730e7af7a84f",
+    "w5-b1048576-D2H-pinned-k16-skip-all.stderr": "e897987b758539377f3d8d544985294d6a9ccbd476c80d565c763a2499d44482",
+    "w5-b1048576-D2H-pinned-k16-skip-first.stdout": "d1796b3fd48d676c8fe49c8f834a0ee7a4fd65e3bb04cef9c4fcc1e6e1246662",
+    "w5-b1048576-D2H-pinned-k16-skip-first.stderr": "e897987b758539377f3d8d544985294d6a9ccbd476c80d565c763a2499d44482",
+    "w5-b1048576-D2H-pinned-k16-rotate.stdout": "4d70466c272d1dd7db9db209a81f5c6f56ba3e6d7f7397772304b3920bf3c870",
+    "w5-b1048576-D2H-pinned-k16-rotate.stderr": "e897987b758539377f3d8d544985294d6a9ccbd476c80d565c763a2499d44482",
+    "w5-b1048576-D2H-pinned-k64-skip-all.stdout": "1d557453a31709bf5a275d4c796e80dd882b568f78329cb855bef81ebdb28f9e",
+    "w5-b1048576-D2H-pinned-k64-skip-all.stderr": "c6bc5a006e4677a3b4907c2e3e954a9b6cc04a3b8e27b99d7fe58b658a28f7f3",
+    "w5-b1048576-D2H-pinned-k64-skip-first.stdout": "ebda05f952c82f25909dbdb727858a4ad0ad3766aab05d063543a2e3ffcf97c5",
+    "w5-b1048576-D2H-pinned-k64-skip-first.stderr": "c6bc5a006e4677a3b4907c2e3e954a9b6cc04a3b8e27b99d7fe58b658a28f7f3",
+    "w5-b1048576-D2H-pinned-k64-rotate.stdout": "b4cb7d97c896010250efee636a93e6f54715323f9943e5d7ea521aaafda52283",
+    "w5-b1048576-D2H-pinned-k64-rotate.stderr": "c6bc5a006e4677a3b4907c2e3e954a9b6cc04a3b8e27b99d7fe58b658a28f7f3"
+  }
+}

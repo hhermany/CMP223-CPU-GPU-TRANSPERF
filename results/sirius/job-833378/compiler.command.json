@@ -1,0 +1,8 @@
+{
+  "command": [
+    "/opt/rocm/bin/hipcc",
+    "--version"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.05030498281121254
+}
