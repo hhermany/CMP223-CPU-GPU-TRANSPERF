@@ -72,3 +72,30 @@ Decisão: a corrente passa a ser do próprio Slurm. Cada job, **ao começar**, e
 Operação: `scripts/estado_piloto_v3.py --root <snapshot>` mostra, somente leitura, o estado de cada host (COMPLETO, CORRENTE, ÚLTIMO, AGUARDANDO NÓ, FALHA, PARADO). `scripts/submeter_piloto_v3.py --root <snapshot>` inicia ou retoma, é idempotente e seguro de repetir. Os jobs submetidos antes desta revisão terminam com o modo antigo (`--chain-after`), mantido por compatibilidade; o job seguinte de cada host já entra na corrente nova.
 
 Verificação antes de aplicar: simulações do modo sucessor (o i18 enfileira o i19; nenhum índice duplicado), uma passagem simulada sem novos jobs nem falsas falhas, e `sbatch --test-only` aceitando `--dependency=afterok` com `--kill-on-invalid-dep=yes` (Slurm 23.02.6). A simulação expôs e corrigiu um falso positivo de falha: o job que chama o modo sucessor era excluído também da detecção de falhas.
+
+## Resultado com 9 hosts completos: precisaremos de mais testes? — 27/10/2026, 21h BRT
+
+Recorte: análise `manuscript/etapa3-piloto-p20/analise-20261027T2359Z/` (`registro-p20.jsonl` em 27/10/2026 23:59 UTC). Completos com J = 20: Cidia, Sirius, Lunaris, Saude, Blaise, Grace2, Tupi4, Draco3 e Poti2. Beagle com 12 jobs e Hype5 com 0, ambos em execução ou na fila. Nenhuma falha em 192 jobs.
+
+| Host | Condições na meta (J = 20) | J necessário, N = 30 | J necessário, N = 100 | Custo estimado, N = 100 |
+|---|---:|---:|---:|---:|
+| sirius | 160/160 | 8 | 10 | 0,7 h |
+| blaise | 160/160 | 8 | 10 | 2,2 h |
+| saude | 160/160 | 10 | 10 | 2,5 h |
+| poti2 | 160/160 | 11 | 10 | 1,0 h |
+| lunaris | 160/160 | 16 | 13 | 1,0 h |
+| beagle (J = 12) | 158/160 | 16 | 10 | 5,5 h |
+| cidia | 159/160 | 23 | 10 | 2,8 h |
+| grace2 | 158/160 | 63 | 21 | 2,3 h |
+| draco3 | 154/160 | 51 | 24 | 9,8 h |
+| tupi4 | 155/160 | 1087 | 330 | 31,0 h |
+
+J mínimo de 10 em todas as projeções; extrapolação para N > 30 pelos componentes de variância, como na entrada anterior. A projeção da Draco3 caiu de 80 (J = 10) para 51 (J = 20): com poucos jobs, a projeção era instável.
+
+**Tupi4 — evidência:** as cinco condições com J > 20 (1 a 64 KiB, H2D e D2H, K = 4 e 16) têm variância entre jobs nula (0 a 0,3%). Em 19 de 20 jobs, a dispersão dentro do job é mínima (por exemplo, 16 KiB pageable H2D K = 4: mediana 0,0136 ms, máximo ≤ 0,016 ms). Em poucos jobs, uma única repetição de 30 fica de 40 a 150 vezes acima da mediana (job 833623: 1,913 ms; job 833602: 1,064 ms; job 833637: 0,683 ms; job 833605: 0,577 ms), o que eleva a média daquele job em até 5,7 vezes. A autocorrelação lag-1 é próxima de zero; os picos são isolados. Picos do mesmo tipo, menos frequentes, explicam as condições críticas de Cidia, Grace2 e Draco3.
+
+**Interpretação permitida:** para 9 dos 10 hosts com dados, a quantidade de testes do piloto é adequada e a campanha formal é viável com J de 10 a 24 por host com N = 100 (cerca de 28 h no total), ou de 8 a 63 com N = 30. No Tupi4, com a média como estimando, a meta de 5% nas condições de volume pequeno não é atingível com um número razoável de testes: a largura do IC é dominada por picos raros, e mais repetições só a reduzem lentamente.
+
+**O que ainda não se pode afirmar:** a causa dos picos (sistema operacional, driver, interrupções ou outra); que eles ocorram com a mesma frequência em outros dias; que a mediana ou outro estimando robusto atinja a meta (não calculado aqui); os resultados de Beagle e Hype5.
+
+**Decisão:** o piloto não precisa de mais jobs; segue até J = 20 em Beagle e Hype5, sem alteração. Para a campanha formal, a emenda proposta ganha um ponto que só o autor pode decidir, antes da coleta: nos volumes pequenos, manter a média como estimando e declarar que a meta não é atingível no Tupi4 (e marginal em outros hosts), ou acrescentar um estimando robusto pré-especificado (por exemplo, mediana com IC não paramétrico, como recomendam Hoefler & Belli, SC'15, para dados não normais), mantendo a média e todos os extremos no relatório. Nenhuma observação é removida em nenhum caso.
