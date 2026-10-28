@@ -23,8 +23,8 @@ def sha(p):
     return h.hexdigest()
 
 
-def job_name(node, index, job, started):
-    return f'{CAMPAIGN}_{node}_i{index:02d}_job{job}_{started:%Y%m%dT%H%M%SZ}'
+def job_name(node, index, job, started, campaign=CAMPAIGN):
+    return f'{campaign}_{node}_i{index:02d}_job{job}_{started:%Y%m%dT%H%M%SZ}'
 
 
 def write_identification(directory, record):
@@ -33,7 +33,7 @@ def write_identification(directory, record):
     return path
 
 
-def archive_and_register(root, directory, record):
+def archive_and_register(root, directory, record, registry='registro-p20.jsonl'):
     """Empacota o diretório do job, grava o .sha256 e acrescenta o registro central."""
     directory = Path(directory)
     target = Path(root)/'archives'/record['node']
@@ -44,7 +44,7 @@ def archive_and_register(root, directory, record):
     digest = sha(tgz)
     (target/(tgz.name + '.sha256')).write_text(f'{digest}  {tgz.name}\n')
     entry = dict(record, archive=str(tgz.relative_to(root)), archive_sha256=digest, archive_bytes=tgz.stat().st_size)
-    with open(Path(root)/'registro-p20.jsonl', 'a') as f:
+    with open(Path(root)/registry, 'a') as f:
         fcntl.flock(f, fcntl.LOCK_EX)
         f.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + '\n')
         fcntl.flock(f, fcntl.LOCK_UN)
