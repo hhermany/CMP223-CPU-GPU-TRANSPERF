@@ -27,6 +27,10 @@ TARGET, CONF = 0.05, 0.975
 MIN_J_TREND, MIN_J_STABLE = 6, 5  # abaixo disso, tendência não é calculada e a projeção é instável
 N_PREFIXES = [1, 5, 10, 20, 30]
 N_STAR_CAP = 1000  # σ²_entre estimado em 0 deixa N* ilimitado
+# Custo fixo de um job até a primeira medição (compilação, ambiente, aquecimento), medido no job
+# 833676 da confirmação: 36 s. O resto do job escala com N: cada repetição da grade inclui
+# preparação, verificação de integridade e sincronização além da janela cronometrada.
+C_JOB_FIXED_SECONDS = 36.0
 
 
 # ---- quantis t e qui-quadrado só com a biblioteca padrão -------------------------------
@@ -146,8 +150,8 @@ def analyse(node, jobs):
     durations = [j['duration'] for j in jobs if j['duration']]
     per_job = st.fmean(durations) if durations else None
     timed = st.fmean(j['timed_seconds'] for j in jobs)
-    c_rep = timed / N
-    c_job = per_job - timed if per_job else None
+    c_job = min(C_JOB_FIXED_SECONDS, per_job) if per_job else None
+    c_rep = (per_job - c_job) / N if per_job else timed / N
     conditions = sorted(jobs[0]['cells'])
     rows, prefix_cv = [], {n: [] for n in N_PREFIXES if n <= N}
     order = list(range(J))

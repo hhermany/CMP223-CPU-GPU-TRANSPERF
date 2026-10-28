@@ -8,12 +8,26 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import sys
 import time
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from rastreio_piloto_v3 import CAMPAIGN,archive_and_register,job_name,write_identification
+
+
+class TempoEsgotado(Exception):
+    """SIGTERM do Slurm no limite de tempo: restam KillWait (30 s no PCAD) para registrar o job."""
+
+
+def on_sigterm(signum, frame):
+    raise TempoEsgotado('SIGTERM recebido (limite de tempo do Slurm ou cancelamento)')
+
+
+def partial_rows(out):
+    files = list((out/'campaigns').glob('*/transfer.csv'))
+    return sum(1 for _ in files[0].open()) - 1 if len(files) == 1 else 0
 
 
 def sha(p):
@@ -60,10 +74,13 @@ def main():
         source_commit=metadata['commit'],source_branch=metadata['branch'],plan_sha256=sha(a.plan),worker_sha256=sha(__file__),
         source_sha256=sha(source),status='EM_EXECUCAO')
     write_identification(out,ident)
+    signal.signal(signal.SIGTERM,on_sigterm)
     try:
         result=collect(a,root,metadata,plan,cfg,index,job,out,source)
     except Exception as e:
-        ident.update(status='FALHA',error=f'{type(e).__name__}: {e}'[-1000:],finished_utc=datetime.now(timezone.utc).isoformat())
+        signal.signal(signal.SIGTERM,signal.SIG_IGN)
+        ident.update(status='TEMPO_ESGOTADO' if isinstance(e,TempoEsgotado) else 'FALHA',error=f'{type(e).__name__}: {e}'[-1000:],
+            finished_utc=datetime.now(timezone.utc).isoformat(),rows_partial=partial_rows(out))
         write_identification(out,ident);archive_and_register(root,out,ident,plan.get('registry','registro-p20.jsonl'));raise
     finished=datetime.now(timezone.utc)
     ident.update(status='COMPLETO',finished_utc=finished.isoformat(),duration_seconds=round((finished-started).total_seconds(),1),
