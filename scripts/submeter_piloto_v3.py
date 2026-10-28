@@ -80,11 +80,16 @@ def state_of(root, plan, prefix, exclude=None):
 def submit(a, root):
     campaign = json.loads((root/'CAMPANHA.json').read_text())
     release = json.loads((root/campaign['release']).read_text())
-    if not release.get('submissions_allowed', release.get('pilot_p20_submissions_allowed')) or not release.get('formal_campaign_hold'):
-        raise SystemExit('Liberação ausente ou inconsistente')
+    if not release.get('submissions_allowed', release.get('pilot_p20_submissions_allowed')):
+        raise SystemExit('Liberação ausente')
     plan_path = root/campaign['plan']
     plan = json.loads(plan_path.read_text())
-    assert plan['phase'] in ('pilot_p20', 'confirmation') and not plan['formal_authorized']
+    if plan['phase'] == 'formal':
+        if not (plan.get('formal_authorized') and release.get('formal_authorized_by_author')):
+            raise SystemExit('Campanha formal sem autorização explícita do autor na liberação')
+    else:
+        assert plan['phase'] in ('pilot_p20', 'confirmation') and not plan['formal_authorized'] and release.get('formal_campaign_hold')
+    J_of = (lambda n: plan['J_per_platform'][n]) if isinstance(plan['J_per_platform'], dict) else (lambda n: plan['J_per_platform'])
     prefix = plan.get('job_prefix', 'cmp223-p20-')
     source = plan['walltime'].get('measured_source')
     windows = {r['node']: r for r in json.loads((root/source).read_text())['nodes'] if 'requested_seconds' in r} if source else {}
@@ -95,7 +100,7 @@ def submit(a, root):
     for node in a.node or list(plan['platforms']):
         cfg = plan['platforms'][node]
         busy = ({a.index} if a.successor_of else set()) | (present.get(node, set()) - {None})
-        remaining = sorted(set(range(1, plan['J_per_platform'] + 1)) - done[node] - busy)
+        remaining = sorted(set(range(1, J_of(node) + 1)) - done[node] - busy)
         if not remaining:
             skipped[node] = 'piloto completo' if not busy else 'último índice em execução: sem sucessor'; continue
         if node in failed:

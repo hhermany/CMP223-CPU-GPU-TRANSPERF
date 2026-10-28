@@ -49,8 +49,11 @@ def main():
             raise ValueError('Snapshot changed: '+relative)
     plan=json.loads(a.plan.read_text());cfg=plan['platforms'][a.node]
     index=int(os.environ['SLURM_ARRAY_TASK_ID'])
-    if plan['phase'] not in ('pilot_p20','confirmation') or not 1<=index<=plan['J_per_platform']:
-        raise ValueError('This worker only executes the fixed P20 pilot or confirmation plan')
+    J_target=plan['J_per_platform'][a.node] if isinstance(plan['J_per_platform'],dict) else plan['J_per_platform']
+    if plan['phase'] not in ('pilot_p20','confirmation','formal') or not 1<=index<=J_target:
+        raise ValueError('This worker only executes a fixed P20 pilot, confirmation or formal plan')
+    if plan['phase']=='formal' and not plan.get('formal_authorized'):
+        raise ValueError('Formal plan without explicit authorization')
     if index in plan.get('prior_jobs',{}).get('completed_indices',{}).get(a.node,[]):
         raise ValueError('Index already completed in the prior snapshot')
     if any(json.loads(f.read_text())['index']==index for f in (root/'results'/a.node).glob('*/result.json')):
@@ -68,7 +71,7 @@ def main():
     job=os.environ['SLURM_JOB_ID'];out=root/'results'/a.node/job_name(a.node,index,job,started,plan.get('campaign',CAMPAIGN))
     out.mkdir(parents=True,exist_ok=False)
     ident=dict(campaign=plan.get('campaign',CAMPAIGN),campaign_record='CAMPANHA.json',phase=plan['phase'],protocol=plan['protocol'],
-        node=a.node,partition=cfg['partition'],backend=cfg['backend'],index=index,J_target=plan['J_per_platform'],N=plan['N'],
+        node=a.node,partition=cfg['partition'],backend=cfg['backend'],index=index,J_target=J_target,N=plan['N'],
         seed=plan['seed_base']+index+100*cfg['seed_group'],slurm_job_id=job,slurm_array_job_id=os.environ.get('SLURM_ARRAY_JOB_ID'),
         user=os.environ.get('USER'),directory=str(out.relative_to(root)),started_utc=started.isoformat(),
         source_commit=metadata['commit'],source_branch=metadata['branch'],plan_sha256=sha(a.plan),worker_sha256=sha(__file__),
@@ -133,7 +136,7 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
         binary_sha256=sha(binary),csv=str(campaigns[0].relative_to(root)),csv_sha256=sha(campaigns[0]),
         seed=plan['seed_base']+index+100*cfg['seed_group'],
         cpu_allowed_before=allowed,cpu_bound=allowed[0],completed_utc=datetime.now(timezone.utc).isoformat(),
-        controls=plan['controls'],formal_authorized=False)
+        controls=plan['controls'],formal_authorized=plan['phase']=='formal')
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 

@@ -16,7 +16,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__); p.add_argument('--root', type=Path, required=True)
     root = p.parse_args().root.resolve()
     campaign = json.loads((root/'CAMPANHA.json').read_text())
-    plan = json.loads((root/campaign['plan']).read_text()); J = plan['J_per_platform']
+    plan = json.loads((root/campaign['plan']).read_text())
+    J_of = (lambda n: plan['J_per_platform'][n]) if isinstance(plan['J_per_platform'], dict) else (lambda n: plan['J_per_platform'])
     prefix = plan.get('job_prefix', 'cmp223-p20-')
     done = {n: set(plan.get('prior_jobs', {}).get('completed_indices', {}).get(n, [])) for n in plan['platforms']}
     for f in root.glob('results/*/*/result.json'):
@@ -34,7 +35,7 @@ def main():
             queue.setdefault(name.removeprefix(prefix), []).append((int(task), st, reason, used))
     total = 0
     for node in plan['platforms']:
-        n = len(done[node]); total += n; q = sorted(queue.get(node, []))
+        J = J_of(node); n = len(done[node]); total += n; q = sorted(queue.get(node, []))
         running = [x for x in q if x[1] == 'RUNNING']; pending = [x for x in q if x[1] == 'PENDING']
         if n >= J: situation = 'COMPLETO'
         elif failures.get(node) and not q: situation = 'FALHA ' + ', '.join(failures[node])
@@ -42,8 +43,8 @@ def main():
         elif running: situation = f'ÚLTIMO: i{running[0][0]} rodando ({running[0][3]})' if n == J - 1 else f'i{running[0][0]} rodando ({running[0][3]}), sem sucessor ainda'
         elif pending: situation = f'AGUARDANDO NÓ: i{pending[0][0]} ({pending[0][2]})'
         else: situation = 'PARADO: retomar com submeter_piloto_v3.py --root ' + str(root)
-        print(f'{node:8s} {n:2d}/{J}  {situation}')
-    print(f'total    {total}/{J * len(plan["platforms"])}')
+        print(f'{node:8s} {n:3d}/{J:<3d} {situation}')
+    print(f'total    {total}/{sum(J_of(n) for n in plan["platforms"])}')
 
 
 if __name__ == '__main__':
