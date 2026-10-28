@@ -159,3 +159,29 @@ Plano registrado antes da coleta: `workflow/confirmacao-lunaris-n30-j28-20261028
 **O que não se pode afirmar:** que todas as condições atinjam a meta com J = 28 em outra campanha; a causa do comportamento do job 3; que o resultado do Lunaris se transfira para outros hosts sem confirmação própria.
 
 **Decisão:** confirmação encerrada e relatada como saiu (159/160). Para a campanha formal, a margem do J conservador é necessária e deve ser mantida; nas condições pequenas pageable, o resultado reforça usar o J do limite superior do desvio, não o pontual.
+
+## Resultado final do piloto P20: 11 hosts, 220 jobs — 28/10/2026
+
+Piloto concluído: 220 de 220 jobs (11 hosts × 20), nenhuma falha, de 26/10/2026 20:01 UTC a 28/10/2026. Todas as correntes do Slurm terminaram sozinhas no índice 20. Análise final em job de CPU no Slurm (833774, 2 min 40 s): `manuscript/etapa3-piloto-p20/analise-final-20261028/`, com resumo, 1.760 condições, custo por N, recorte do registro, log e SHA256.
+
+**Pergunta:** quantos jobs, com N = 30 repetições, cada host precisa para IC95% com semi-amplitude relativa ≤ 5% (meta da Etapa 1, Jain cap. 13) em todas as 160 condições?
+
+| Host | GPU | Condições na meta com J = 20 | J necessário (estimativa pontual) | J conservador (σ no limite superior 95%) | Pior condição | Duração do job |
+|---|---|---:|---:|---:|---|---:|
+| sirius | RX 7900 XT | 160/160 | 8 | 12 | 16 MiB pageable D2H K1 | 3,9 min |
+| blaise | Tesla P100 | 160/160 | 8 | 13 | 64 KiB pinned D2H K1 | 12,3 min |
+| saude | GTX 1080 Ti | 160/160 | 10 | 16 | 4 MiB pageable D2H K1 | 14,2 min |
+| poti2 | RTX 4070 | 160/160 | 11 | 18 | 256 KiB pageable D2H K1 | 5,3 min |
+| beagle | GTX 1080 Ti | 160/160 | 11 | 19 | 1 KiB pageable D2H K1 | 30,7 min |
+| hype5 | Tesla K80 | 160/160 | 14 | 23 | 4 KiB pageable H2D K1 | 14,5 min |
+| lunaris | RX 7900 XT | 160/160 | 16 | 28 | 64 KiB pageable H2D K1 | 4,1 min |
+| cidia | RTX 2080 Ti | 159/160 | 23 | 41 | 4 KiB pageable H2D K4 | 15,2 min |
+| draco3 | Tesla K20m | 154/160 | 51 | 93 | 16 KiB pageable H2D K4 | 22,7 min |
+| grace2 | L40S | 158/160 | 63 | 115 | 4 KiB pinned H2D K1 | 6,2 min |
+| tupi4 | RTX 4090 | 155/160 | 1087 | 2039 | 16 KiB pageable H2D K4 | 5,3 min |
+
+**Interpretação permitida:** com N = 30, 7 dos 11 hosts atingem a meta em todas as condições com até 20 jobs, e o J necessário vai de 8 a 16 nesses hosts. Cidia, Draco3 e Grace2 precisam de mais jobs em poucas condições de volume pequeno. No Tupi4, picos raros dentro do job (ver entrada de 27/10, 21h) tornam a meta da média inviável em 5 condições. A confirmação no Lunaris (28 jobs novos, J conservador) atingiu a meta em 159/160 condições, com a exceção em 5,01% na condição que o piloto apontou como a mais difícil. Conclusão para a campanha formal: manter N = 30 e fixar J por host, com o J conservador como referência.
+
+**O que não se pode afirmar:** que as projeções valham para outras datas ou estados do cluster (o piloto cobre 26 a 28/10); a causa dos picos e das alocações divergentes; que J conservador garanta a meta em todas as condições (a confirmação no Lunaris mostra que pode ficar no limite).
+
+**Pendência para a campanha formal (decisão do autor):** o estimando nos volumes pequenos (média, como na proposta, mais um estimando robusto pré-registrado, ou só a média declarando a meta inviável no Tupi4) e o J por host (pontual ou conservador). Registrar essas escolhas antes da coleta formal.
