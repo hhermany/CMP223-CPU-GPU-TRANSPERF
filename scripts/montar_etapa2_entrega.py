@@ -9,6 +9,7 @@ Usa somente a biblioteca padrão (o frontend do PCAD não tem python-pptx). Edi�
 Uso: python3 scripts/montar_etapa2_entrega.py <deck-10min.pptx> <figura.png> <saida.pptx>
 """
 import html
+import json
 import re
 import sys
 import zipfile
@@ -165,6 +166,80 @@ NOTES = {
 }
 
 
+
+# Atualização de 28/10/2026: o slide de jobs passa a mostrar o resultado do piloto P20
+# (11 hosts, 220 jobs), a confirmação no Lunaris e o J da campanha formal, lidos dos
+# arquivos de resultado versionados, não digitados.
+PILOT = 'manuscript/etapa3-piloto-p20/analise-final-20261028/resumo.json'
+CONFIRM = 'manuscript/etapa3-confirmacao/conf-lunaris-n30-j28-20261028/resumo.json'
+FORMAL = 'workflow/campanha-formal-etapa3-20261028.json'
+
+
+def jobs_table_values():
+    pilot = {d['node']: d for d in json.load(open(PILOT))['platforms']}
+    formal = json.load(open(FORMAL))['J_per_platform']
+    conf = [d for d in json.load(open(CONFIRM))['platforms'] if d['node'] == 'lunaris'][0]
+    values = {}
+    for node, d in pilot.items():
+        point = d['J_needed_worst']
+        values[node] = (f'— → {formal[node]}†' if point > 1000 else f'{point} → {formal[node]}')
+    return values, conf, sum(formal.values())
+
+
+def edit_jobs_table(xml, values):
+    rows = re.findall(r'<a:tr\b.*?</a:tr>', xml, re.S)
+    if len(rows) != 12:
+        raise SystemExit('slide8: tabela com %d linhas' % len(rows))
+    xml = xml.replace('<a:gridCol w="5095875"', '<a:gridCol w="4234125"', 1).replace('<a:gridCol w="1238250"', '<a:gridCol w="2100000"', 1)
+    for row in rows:
+        cells = re.findall(r'<a:tc\b.*?</a:tc>', row, re.S)
+        label = ''.join(re.findall(r'<a:t>([^<]*)</a:t>', cells[0]))
+        node = label.split(' / ')[0]
+        new = 'Jobs: piloto → formal*' if label == 'Configuração / GPU' else values[node]
+        texts = re.findall(r'<a:t>[^<]*</a:t>', cells[1])
+        if len(texts) != 1:
+            raise SystemExit('slide8: célula inesperada em ' + label)
+        xml = xml.replace(row, row.replace(cells[1], cells[1].replace(texts[0], f'<a:t>{esc(new)}</a:t>')), 1)
+    return xml
+
+
+VALUES, CONF, FORMAL_TOTAL = jobs_table_values()
+EDITS[8] = [
+    ('QUANTOS JOBS?', 'PILOTO E CONFIRMAÇÃO'),
+    ('Projeção histórica: ponto de partida, com limites', 'Quantos jobs bastam? Depende do host'),
+    ('V2: apenas J3, N30', 'Piloto v3: 220 jobs, N = 30'),
+    ('Pior das 160 condições', 'Lunaris, 28 jobs novos: %d/160' % CONF['conditions_meeting_target']),
+    ('Variância ×1,2: sensibilidade', 'Formal: %d jobs em andamento' % FORMAL_TOTAL),
+    ('J final v3 ainda não fechado.', 'N = 30 e J definido por host.'),
+    ('* J total condicional, não jobs restantes. — = sem projeção segura. Jain, cap.13; Kalibera/Jones, §9.',
+     '* Piloto: J pontual na pior das 160 condições. Formal: σ no limite superior 95%, maior entre média e mediana '
+     'por job. † Média inviável por picos raros; J pela mediana. Jain cap. 13; Kalibera & Jones.'),
+]
+EDITS[10] = [
+    ('Completar piloto por host; fixar N/J, seeds e população', 'Piloto concluído: N = 30 e J por host fixados'),
+    ('Executar campanhas e relatar a precisão alcançada', 'Campanha formal em andamento: %d jobs, 11 hosts' % FORMAL_TOTAL),
+]
+NOTES[8] = ['TEMPO SUGERIDO: 80s', 'FALA',
+    'A meta da proposta é a de Jain: IC de 95%% com erro de até 5%% da média. O piloto rodou 20 jobs de 30 repetições '
+    'em cada uma das 11 configurações. A tabela mostra, à esquerda da seta, quantos jobs cada host precisa na pior das '
+    '160 condições, e, à direita, o número usado na campanha formal, com margem para a incerteza do próprio piloto. '
+    'A meta é a mesma; o que muda é a variabilidade de cada máquina: Sirius precisa de 8 jobs, Grace2 de 63. Para '
+    'comprovar o método, rodamos no Lunaris o número formal, 28 jobs, em dados novos, com a previsão registrada antes: '
+    'a meta foi atingida em %d das 160 condições, e a exceção ficou em 5,01%%, na condição que o piloto apontava como '
+    'a mais difícil. No Tupi4, picos raros tornam a meta da média inviável; por isso a campanha formal também reporta a '
+    'mediana de cada job, definida antes da coleta.' % CONF['conditions_meeting_target'],
+    '', 'MÉTODO E FONTES',
+    'Piloto P20: %s (job Slurm 833774), 220 jobs, 26 a 28/10/2026, nenhuma falha. J pontual: menor J com '
+    't(0,975; J−1)·CV/√J ≤ 0,05 na pior condição, com o CV entre médias de job. J formal: CV no limite superior 95%% '
+    '(qui-quadrado), maior entre o estimando principal (média das médias de job) e o secundário (média das medianas de '
+    'job, analysis/piloto_p20_mediana.py, job 833775), em %s. Confirmação: %s, plano registrado antes da coleta '
+    '(commit a7b752f), previsão 160/160 e maior h_rel 3,61%%; observado %d/160, maior %.2f%%. Errata de 27/10: o custo por '
+    'repetição é de 7 a 60 s conforme o host, por isso N = 30 é o mais barato. Decisão: docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md.'
+    % (PILOT, FORMAL, CONFIRM, CONF['conditions_meeting_target'], 100 * CONF['max_h_rel'])]
+NOTES[10][2] = (NOTES[10][2] + ' O piloto já fixou N = 30 e o número de jobs de cada host, e a campanha formal da '
+                'Etapa 3 está em execução com esses números.')
+
+
 def main(src, figure, out):
     with zipfile.ZipFile(src) as z:
         infos = z.infolist()
@@ -178,6 +253,7 @@ def main(src, figure, out):
             put(n, replace_texts(s, [(FOOTER_OLD, FOOTER_NEW)], n))
     for i, pairs in EDITS.items():
         put(f"ppt/slides/slide{i}.xml", replace_texts(get(f"ppt/slides/slide{i}.xml"), pairs, f"slide{i}"))
+    put('ppt/slides/slide8.xml', edit_jobs_table(get('ppt/slides/slide8.xml'), VALUES))
     put("ppt/slides/slide9.xml", main_result_slide(get("ppt/slides/slide9.xml")))
     for i, texts in NOTES.items():
         n = f"ppt/notesSlides/notesSlide{i}.xml"

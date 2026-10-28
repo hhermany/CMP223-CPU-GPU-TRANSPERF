@@ -32,7 +32,7 @@
     "frozen_campaign_snapshot": "presentation/etapa2/estado-campanhas-v3-10min.json",
     "reference": "presentation/etapa2/CMP223-Etapa2-Parcial.pptx",
     "reference_sha256": "bf366a8a9024f7d1b1132eba2a0c210df17b86fb7e1db33b1d187f23ed14684a",
-    "pdf_status": "PENDING_AUTHOR_EXPORT: o PCAD não tem conversor PPTX→PDF; o PDF anterior corresponde ao deck de origem",
+    "pdf_status": "PENDING_AUTHOR_EXPORT: o PCAD não tem conversor PPTX→PDF",
     "source_deck": "presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pptx",
     "previous_builder": "scripts/montar_etapa2_10min.mjs",
     "main_result_figure": {
@@ -44,7 +44,12 @@
       "slurm_job": "833333",
       "input": "manuscript/base-cientifica-v3-20261026/conditions.csv"
     },
-    "sha256": "cd57ef67c81c50c0697aa6848e3f385562b32a5967614fdab27a1424bf39c010"
+    "sha256": "6b25e74a4f51688146067e4ef3272c67f119a41a50e87a08903c6eab2ce52866",
+    "jobs_slide_sources": [
+      "manuscript/etapa3-piloto-p20/analise-final-20261028/resumo.json",
+      "manuscript/etapa3-confirmacao/conf-lunaris-n30-j28-20261028/resumo.json",
+      "workflow/campanha-formal-etapa3-20261028.json"
+    ]
   },
   "comparison": "docs/COMPARATIVO-ETAPAS-1-2-3.md",
   "sampling_basis": "docs/FUNDAMENTACAO-AMOSTRAGEM.md",
