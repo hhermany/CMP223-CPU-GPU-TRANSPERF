@@ -203,3 +203,17 @@ Campanha `CMP223-E3-FORMAL` (plano `workflow/campanha-formal-etapa3-20261028.jso
 **Interpretação permitida:** com o J fixado antes da coleta, Sirius e Tupi4 atingiram a meta nas 160 condições nos dois estimandos. No Lunaris, a meta não foi atingida em 7 condições por uma alocação anômala, que nenhum dos dois estimandos absorve, porque o efeito é entre jobs e não dentro do job. É exatamente o tipo de variação que a replicação entre alocações deve revelar.
 
 **Decisão:** conforme o plano, nenhum job é removido e nenhum job extra é rodado para atingir a meta. O Lunaris é relatado com 153/160 e a precisão atingida em cada condição. A causa da alocação anômala fica como questão aberta para a Etapa 3 (por exemplo, comparar o estado do host registrado em state-before/state-after desse job com o dos demais).
+
+## Campanha formal: 5 hosts completos — 28/10/2026, 14h30 BRT
+
+Recorte de 28/10/2026 17:22 UTC, 181 jobs, nenhuma falha. Análise: `manuscript/etapa3-formal/analise-parcial-20261028T1722Z/` (job Slurm 834032).
+
+| Host | J | Média: na meta | Maior h_rel (média) | Mediana por job: na meta | Condições fora (média) |
+|---|---:|---:|---:|---:|---|
+| sirius | 12 | 160/160 | 3,57% | 160/160 | — |
+| tupi4 | 51 | 160/160 | 4,89% | 160/160 | — |
+| saude | 22 | 159/160 | 5,56% | 160/160 | 4 KiB pageable D2H K1 |
+| hype5 | 23 | 159/160 | 6,83% | 160/160 | 16 KiB pinned D2H K1 |
+| lunaris | 28 | 153/160 | 11,29% | 153/160 | 7 pageable D2H (job 833832) |
+
+**Interpretação permitida:** em Saude e Hype5, a única condição fora da meta pela média está dentro da meta pela mediana por job, o padrão dos picos raros dentro do job, que o estimando secundário foi definido para revelar. No Lunaris, o desvio é de uma alocação inteira (entrada anterior) e afeta os dois estimandos. Nos 5 hosts, 791 das 800 condições atingiram a meta pela média e 793 de 800 pela mediana.
