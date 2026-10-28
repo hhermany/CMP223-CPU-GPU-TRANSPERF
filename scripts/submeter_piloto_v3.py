@@ -110,11 +110,13 @@ def submit(a, root):
         log = root/'logs'/('corrente-' + node + '.log')
         wrap = ('python3 ' + str(root/'scripts/submeter_piloto_v3.py') + ' --root ' + str(root) + ' --node ' + node
                 + ' --successor-of $SLURM_JOB_ID --index $SLURM_ARRAY_TASK_ID >> ' + str(log) + ' 2>&1; '
-                + 'python3 ' + str(root/'scripts/executar_piloto_v3.py') + ' --plan ' + str(plan_path) + ' --node ' + node)
+                + 'exec python3 ' + str(root/'scripts/executar_piloto_v3.py') + ' --plan ' + str(plan_path) + ' --node ' + node)
         cmd = ['sbatch', '--parsable', '--qos=' + QOS, '--partition=' + cfg['partition'], '--nodelist=' + node,
                '--nodes=1', '--ntasks=1', '--cpus-per-task=1', '--gres=gpu:1', '--exclusive', '--mem=4G',
                '--time=' + hms(seconds), '--array=' + str(index), '--job-name=' + prefix + node,
-               '--output=' + str(root/'logs'/(node + '-%A_%a.out')), '--error=' + str(root/'logs'/(node + '-%A_%a.err'))]
+               '--output=' + str(root/'logs'/(node + '-%A_%a.out')), '--error=' + str(root/'logs'/(node + '-%A_%a.err')),
+               # O worker substitui o shell (exec) e recebe SIGTERM 60 s antes do limite: tempo para registrar e empacotar.
+               '--signal=B:TERM@60']
         if a.successor_of:
             cmd += ['--dependency=afterok:' + a.successor_of, '--kill-on-invalid-dep=yes']
         cmd += ['--wrap', wrap]

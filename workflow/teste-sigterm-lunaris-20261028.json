@@ -40,15 +40,21 @@
   "authority": "Verificação de software pedida pela errata de 27/10/2026: job encerrado por tempo deve ficar identificado, empacotado e registrado",
   "question": "Um job encerrado pelo Slurm no limite de tempo gera IDENTIFICACAO.json com status TEMPO_ESGOTADO, pacote .tar.gz com .sha256 e linha no registro?",
   "expected": "status TEMPO_ESGOTADO, rows_partial ≥ 0, pacote e registro presentes; sacct TIMEOUT. Dados não usados em nenhuma análise.",
-  "J_per_platform": 1,
+  "J_per_platform": 2,
   "N": 30,
   "seed_base": 2810000,
   "seed_rule": "seed_base + índice + 100*seed_group",
   "walltime": {
     "seconds_by_node": {
-      "lunaris": 60
+      "lunaris": 120
     },
-    "reason": "limite de 1 min de propósito, abaixo dos ≈ 4 min de um job do Lunaris"
+    "reason": "limite de 2 min de propósito; com --signal=B:TERM@60 o worker recebe SIGTERM aos 60 s, abaixo dos ≈ 4 min de um job do Lunaris"
   },
-  "stop_rule": "Um único job."
+  "stop_rule": "Um único job.",
+  "revisions": [
+    {
+      "date": "2026-10-28",
+      "change": "J 1→2 e limite 60→120 s: o índice 1 (job 833685) mostrou que o SIGTERM ia só ao shell; o índice 2 testa exec + --signal=B:TERM@60"
+    }
+  ]
 }
