@@ -15,20 +15,23 @@ import subprocess
 def main():
     p = argparse.ArgumentParser(description=__doc__); p.add_argument('--root', type=Path, required=True)
     root = p.parse_args().root.resolve()
-    plan = json.loads((root/'workflow/piloto-v3-p20-20261027.json').read_text()); J = plan['J_per_platform']
-    done = {n: set(plan['prior_jobs']['completed_indices'].get(n, [])) for n in plan['platforms']}
+    campaign = json.loads((root/'CAMPANHA.json').read_text())
+    plan = json.loads((root/campaign['plan']).read_text()); J = plan['J_per_platform']
+    prefix = plan.get('job_prefix', 'cmp223-p20-')
+    done = {n: set(plan.get('prior_jobs', {}).get('completed_indices', {}).get(n, [])) for n in plan['platforms']}
     for f in root.glob('results/*/*/result.json'):
         r = json.loads(f.read_text()); done[r['node']].add(r['index'])
     failures = {}
-    for line in (root/'registro-p20.jsonl').read_text().splitlines():
+    registry = root/campaign.get('registry', 'registro-p20.jsonl')
+    for line in (registry.read_text().splitlines() if registry.exists() else []):
         e = json.loads(line)
         if e['status'] != 'COMPLETO':
             failures.setdefault(e['node'], []).append(f"i{e['index']} job{e['slurm_job_id']}")
     queue = {}
     for line in subprocess.check_output(['squeue', '-r', '-h', '-u', 'hhermany', '-o', '%j|%K|%T|%r|%M'], text=True).splitlines():
         name, task, st, reason, used = line.split('|')
-        if name.startswith('cmp223-p20-'):
-            queue.setdefault(name.removeprefix('cmp223-p20-'), []).append((int(task), st, reason, used))
+        if name.startswith(prefix):
+            queue.setdefault(name.removeprefix(prefix), []).append((int(task), st, reason, used))
     total = 0
     for node in plan['platforms']:
         n = len(done[node]); total += n; q = sorted(queue.get(node, []))

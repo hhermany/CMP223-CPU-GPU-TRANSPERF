@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Submissão do piloto P20 v3 como corrente de dependências do Slurm, sem processo externo.
+"""Submissão do piloto P20 v3 e de confirmações como corrente de dependências do Slurm.
+
+Plano e liberação vêm de CAMPANHA.json do snapshot; sem processo externo.
 
 Cada job, ao começar, deixa o próximo índice do mesmo host na fila com
 --dependency=afterok:<este job> --kill-on-invalid-dep=yes. O sucessor começa assim que
@@ -50,9 +52,9 @@ def main():
         submit(a, root)
 
 
-def state_of(root, plan, exclude=None):
+def state_of(root, plan, prefix, exclude=None):
     """Índices completos, tarefas na fila (exceto `exclude`) e hosts com falha pendente."""
-    done = {n: set(plan['prior_jobs']['completed_indices'].get(n, [])) for n in plan['platforms']}
+    done = {n: set(plan.get('prior_jobs', {}).get('completed_indices', {}).get(n, [])) for n in plan['platforms']}
     for f in root.glob('results/*/*/result.json'):
         r = json.loads(f.read_text()); done[r['node']].add(r['index'])
     queue = [line.split() for line in subprocess.check_output(
@@ -60,8 +62,8 @@ def state_of(root, plan, exclude=None):
     def by_node(entries):
         out = {}
         for job, name, task in entries:
-            if name.startswith('cmp223-p20-'):
-                out.setdefault(name.removeprefix('cmp223-p20-'), set()).add(int(task) if task.isdigit() else None)
+            if name.startswith(prefix):
+                out.setdefault(name.removeprefix(prefix), set()).add(int(task) if task.isdigit() else None)
         return out
     present = by_node(queue)  # fila completa: um job que está rodando não é falha
     queue = [q for q in queue if q[0] != exclude]
@@ -76,15 +78,18 @@ def state_of(root, plan, exclude=None):
 
 
 def submit(a, root):
-    release = json.loads((root/'workflow/liberacao-piloto-p20-20261027.json').read_text())
-    if not release.get('pilot_p20_submissions_allowed') or not release.get('formal_campaign_hold'):
-        raise SystemExit('Liberação do piloto ausente ou inconsistente')
-    plan_path = root/'workflow/piloto-v3-p20-20261027.json'
+    campaign = json.loads((root/'CAMPANHA.json').read_text())
+    release = json.loads((root/campaign['release']).read_text())
+    if not release.get('submissions_allowed', release.get('pilot_p20_submissions_allowed')) or not release.get('formal_campaign_hold'):
+        raise SystemExit('Liberação ausente ou inconsistente')
+    plan_path = root/campaign['plan']
     plan = json.loads(plan_path.read_text())
-    assert plan['phase'] == 'pilot_p20' and not plan['formal_authorized']
-    windows = {r['node']: r for r in json.loads((root/plan['walltime']['measured_source']).read_text())['nodes']
-               if 'requested_seconds' in r}
-    done, queue, queued, present, failed, records = state_of(root, plan, exclude=a.successor_of or a.chain_after)
+    assert plan['phase'] in ('pilot_p20', 'confirmation') and not plan['formal_authorized']
+    prefix = plan.get('job_prefix', 'cmp223-p20-')
+    source = plan['walltime'].get('measured_source')
+    windows = {r['node']: r for r in json.loads((root/source).read_text())['nodes'] if 'requested_seconds' in r} if source else {}
+    fixed = plan['walltime'].get('seconds_by_node', {})
+    done, queue, queued, present, failed, records = state_of(root, plan, prefix, exclude=a.successor_of or a.chain_after)
     slots = max(0, LIMIT - len(queue))
     new, skipped = [], {}
     for node in a.node or list(plan['platforms']):
@@ -100,7 +105,7 @@ def submit(a, root):
         if slots <= 0:
             skipped[node] = 'limite de fila'; continue
         w = windows.get(node)
-        seconds = w['requested_seconds'] if w and w.get('complete_jobs', 0) >= 2 else plan['walltime']['provisional_unmeasured_seconds']
+        seconds = fixed.get(node) or (w['requested_seconds'] if w and w.get('complete_jobs', 0) >= 2 else plan['walltime']['provisional_unmeasured_seconds'])
         index = remaining[0]
         log = root/'logs'/('corrente-' + node + '.log')
         wrap = ('python3 ' + str(root/'scripts/submeter_piloto_v3.py') + ' --root ' + str(root) + ' --node ' + node
@@ -108,7 +113,7 @@ def submit(a, root):
                 + 'python3 ' + str(root/'scripts/executar_piloto_v3.py') + ' --plan ' + str(plan_path) + ' --node ' + node)
         cmd = ['sbatch', '--parsable', '--qos=' + QOS, '--partition=' + cfg['partition'], '--nodelist=' + node,
                '--nodes=1', '--ntasks=1', '--cpus-per-task=1', '--gres=gpu:1', '--exclusive', '--mem=4G',
-               '--time=' + hms(seconds), '--array=' + str(index), '--job-name=cmp223-p20-' + node,
+               '--time=' + hms(seconds), '--array=' + str(index), '--job-name=' + prefix + node,
                '--output=' + str(root/'logs'/(node + '-%A_%a.out')), '--error=' + str(root/'logs'/(node + '-%A_%a.err'))]
         if a.successor_of:
             cmd += ['--dependency=afterok:' + a.successor_of, '--kill-on-invalid-dep=yes']

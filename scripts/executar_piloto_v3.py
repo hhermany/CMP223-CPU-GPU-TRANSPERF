@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Worker Slurm do piloto P20 v3; mesma medição do lote J8, índices até J_per_platform."""
+"""Worker Slurm do piloto P20 v3 e de campanhas de confirmação; mesma medição do lote J8."""
 import argparse
 import csv
 from datetime import datetime, timezone
@@ -35,9 +35,9 @@ def main():
             raise ValueError('Snapshot changed: '+relative)
     plan=json.loads(a.plan.read_text());cfg=plan['platforms'][a.node]
     index=int(os.environ['SLURM_ARRAY_TASK_ID'])
-    if plan['phase']!='pilot_p20' or not 1<=index<=plan['J_per_platform']:
-        raise ValueError('This worker only executes the fixed P20 pilot plan')
-    if index in plan['prior_jobs']['completed_indices'].get(a.node,[]):
+    if plan['phase'] not in ('pilot_p20','confirmation') or not 1<=index<=plan['J_per_platform']:
+        raise ValueError('This worker only executes the fixed P20 pilot or confirmation plan')
+    if index in plan.get('prior_jobs',{}).get('completed_indices',{}).get(a.node,[]):
         raise ValueError('Index already completed in the prior snapshot')
     if any(json.loads(f.read_text())['index']==index for f in (root/'results'/a.node).glob('*/result.json')):
         raise ValueError('Index already completed in this snapshot')
@@ -51,9 +51,9 @@ def main():
     source=root/'benchmark/v3'/filename
     if sha(source)!=validated['source_sha256']:
         raise ValueError('Production source differs from validated source')
-    job=os.environ['SLURM_JOB_ID'];out=root/'results'/a.node/job_name(a.node,index,job,started)
+    job=os.environ['SLURM_JOB_ID'];out=root/'results'/a.node/job_name(a.node,index,job,started,plan.get('campaign',CAMPAIGN))
     out.mkdir(parents=True,exist_ok=False)
-    ident=dict(campaign=CAMPAIGN,campaign_record='CAMPANHA.json',phase=plan['phase'],protocol=plan['protocol'],
+    ident=dict(campaign=plan.get('campaign',CAMPAIGN),campaign_record='CAMPANHA.json',phase=plan['phase'],protocol=plan['protocol'],
         node=a.node,partition=cfg['partition'],backend=cfg['backend'],index=index,J_target=plan['J_per_platform'],N=plan['N'],
         seed=plan['seed_base']+index+100*cfg['seed_group'],slurm_job_id=job,slurm_array_job_id=os.environ.get('SLURM_ARRAY_JOB_ID'),
         user=os.environ.get('USER'),directory=str(out.relative_to(root)),started_utc=started.isoformat(),
@@ -64,12 +64,12 @@ def main():
         result=collect(a,root,metadata,plan,cfg,index,job,out,source)
     except Exception as e:
         ident.update(status='FALHA',error=f'{type(e).__name__}: {e}'[-1000:],finished_utc=datetime.now(timezone.utc).isoformat())
-        write_identification(out,ident);archive_and_register(root,out,ident);raise
+        write_identification(out,ident);archive_and_register(root,out,ident,plan.get('registry','registro-p20.jsonl'));raise
     finished=datetime.now(timezone.utc)
     ident.update(status='COMPLETO',finished_utc=finished.isoformat(),duration_seconds=round((finished-started).total_seconds(),1),
         rows=result['rows'],csv=result['csv'],csv_sha256=result['csv_sha256'],binary_sha256=result['binary_sha256'],
         campaign_id=Path(result['csv']).parent.name)
-    write_identification(out,ident);entry=archive_and_register(root,out,ident)
+    write_identification(out,ident);entry=archive_and_register(root,out,ident,plan.get('registry','registro-p20.jsonl'))
     print(json.dumps(entry,ensure_ascii=False))
 
 
@@ -94,7 +94,7 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
     for key in ['CMP223_TRACE','CMP223_DIAGNOSTIC_SAMPLING','CMP223_TEST_FAULT','CMP223_TEST_DIRECTION']:
         os.environ.pop(key,None)
     cmd=[sys.executable,str(root/'scripts/coletar_campanha.py'),'--project-root',str(out),
-        '--benchmark',str(binary),'--benchmark-source',str(source),'--label','p20-'+a.node+'-'+job,
+        '--benchmark',str(binary),'--benchmark-source',str(source),'--label',plan.get('label_prefix','p20')+'-'+a.node+'-'+job,
         '--repetitions',str(plan['N']),'--warmup',str(plan['warmup']),
         '--seed',str(plan['seed_base']+index+100*cfg['seed_group']),
         '--source-git-commit',metadata['commit'],'--source-git-branch',metadata['branch'],
@@ -110,7 +110,7 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
     expected={(str(b),m,d,str(k),str(n)) for b in plan['B_bytes'] for m in ['pageable','pinned']
               for d in ['H2D','D2H'] for k in [1,4,16,64] for n in range(1,plan['N']+1)}
     if unique!=expected or len(unique)!=len(rows):raise ValueError('Missing/duplicate condition/repetition')
-    result=dict(status='PILOT_P20_COMPLETE_REVIEW_PENDING',phase=plan['phase'],node=a.node,
+    result=dict(status=plan['phase'].upper()+'_COMPLETE_REVIEW_PENDING',phase=plan['phase'],node=a.node,
         job_id=job,array_job_id=os.environ.get('SLURM_ARRAY_JOB_ID'),index=index,N=plan['N'],rows=len(rows),
         protocol=plan['protocol'],source_commit=metadata['commit'],source_sha256=sha(source),
         binary_sha256=sha(binary),csv=str(campaigns[0].relative_to(root)),csv_sha256=sha(campaigns[0]),

@@ -114,7 +114,9 @@ def sha(p):
 
 def load(root):
     jobs = []
-    for line in (root/'registro-p20.jsonl').read_text().splitlines():
+    camp = root/'CAMPANHA.json'
+    registry = json.loads(camp.read_text()).get('registry', 'registro-p20.jsonl') if camp.exists() else 'registro-p20.jsonl'
+    for line in (root/registry).read_text().splitlines():
         e = json.loads(line)
         if e['status'] != 'COMPLETO':
             continue
@@ -214,7 +216,7 @@ def main(root, outdir):
         w = csv.DictWriter(f, fieldnames=list(all_rows[0])); w.writeheader(); w.writerows(all_rows)
     report = dict(generated_utc=datetime.utcnow().isoformat() + 'Z', snapshot=str(root), target_h_rel=TARGET,
                   confidence=0.95, jobs_used=len(jobs),
-                  registry_sha256=sha(root/'registro-p20.jsonl'), platforms=summary,
+                  registry_sha256=sha(root/(json.loads((root/'CAMPANHA.json').read_text()).get('registry', 'registro-p20.jsonl'))), platforms=summary,
                   limits='Projeções individuais por condição, sem cobertura simultânea; condicionais a médias de jobs '
                          'aproximadamente independentes e estáveis no período observado. O piloto fica fora da média formal.')
     (outdir/'resumo.json').write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n')
