@@ -1,0 +1,69 @@
+{
+  "generated_utc": "2026-10-28T04:16:24.524231Z",
+  "snapshot": "/home/users/hhermany/cmp223-etapa3-piloto-runs/conf-lunaris-n30-j28-20261028",
+  "target_h_rel": 0.05,
+  "confidence": 0.95,
+  "jobs_used": 28,
+  "registry_sha256": "fcad157895020255b4857aabe5610ac45a9f8f5fbbf4d8a5e229e986cb6cf8ce",
+  "platforms": [
+    {
+      "node": "lunaris",
+      "J": 28,
+      "N": 30,
+      "projection_reliability": "estável",
+      "first_utc": "2026-10-28T00:59:46.559227+00:00",
+      "last_utc": "2026-10-28T02:52:20.549806+00:00",
+      "conditions_meeting_target": 159,
+      "max_h_rel": 0.0501,
+      "J_needed_worst": 29,
+      "worst_condition": {
+        "bytes": 65536,
+        "memory": "pageable",
+        "direction": "H2D",
+        "k": 1,
+        "cv": 0.1291
+      },
+      "J_needed_worst_sigma_upper95": 46,
+      "J_needed_median_condition": 4,
+      "conditions_needing_more_than_20": 1,
+      "mean_share_between": 0.659,
+      "conditions_strong_trend": 0,
+      "job_seconds_mean": 248.0,
+      "timed_seconds_mean": 14.6,
+      "N_sensitivity": [
+        {
+          "N": 1,
+          "J_needed": 209,
+          "slurm_hours": 2.12
+        },
+        {
+          "N": 5,
+          "J_needed": 35,
+          "slurm_hours": 0.37
+        },
+        {
+          "N": 10,
+          "J_needed": 39,
+          "slurm_hours": 0.44
+        },
+        {
+          "N": 20,
+          "J_needed": 29,
+          "slurm_hours": 0.37
+        },
+        {
+          "N": 30,
+          "J_needed": 29,
+          "slurm_hours": 0.41
+        }
+      ],
+      "cost_job_fixed_seconds": 36.0,
+      "cost_rep_seconds": 7.068,
+      "N_star_worst_condition": 6,
+      "lag1_autocorr_median": -0.033,
+      "lag1_autocorr_worst_condition": -0.023,
+      "conditions_lag1_above_0_3": 0
+    }
+  ],
+  "limits": "Projeções individuais por condição, sem cobertura simultânea; condicionais a médias de jobs aproximadamente independentes e estáveis no período observado. O piloto fica fora da média formal."
+}
