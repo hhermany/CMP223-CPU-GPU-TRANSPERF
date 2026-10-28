@@ -1,0 +1,24 @@
+{
+  "campaign": "CMP223-E3-CONF-LUNARIS",
+  "title": "Confirmação no Lunaris da recomendação corrigida do piloto P20: N = 30, J = 28",
+  "created_utc": "2026-10-28T00:59:44.156507+00:00",
+  "snapshot": "/home/users/hhermany/cmp223-etapa3-piloto-runs/conf-lunaris-n30-j28-20261028",
+  "source_commit": "67ac7c908a4154c3cc6b129bd090a79101647768",
+  "source_branch": "etapa3-piloto",
+  "plan": "workflow/confirmacao-lunaris-n30-j28-20261028.json",
+  "plan_sha256": "d1c963b1f05b27827907164bc09c1ffa8669693cf580f51907ab74687b8a58fd",
+  "release": "workflow/liberacao-confirmacao-lunaris-20261028.json",
+  "platforms": [
+    "lunaris"
+  ],
+  "J_per_platform": 28,
+  "N": 30,
+  "prior_jobs": null,
+  "registry": "registro-conf.jsonl",
+  "layout": {
+    "job_directory": "results/<host>/CMP223-E3-CONF-LUNARIS_<host>_i<NN>_job<SLURM_JOB_ID>_<inicio UTC>/",
+    "identification": "IDENTIFICACAO.json em cada diretório de job",
+    "archive": "archives/<host>/<nome do diretório>.tar.gz + .sha256",
+    "registry": "uma linha JSON por job, inclusive falhas, com SHA256 do pacote e do CSV"
+  }
+}

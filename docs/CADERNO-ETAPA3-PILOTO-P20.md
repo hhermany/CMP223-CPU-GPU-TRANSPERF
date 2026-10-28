@@ -138,3 +138,24 @@ Pergunta: um job encerrado pelo Slurm no limite de tempo fica identificado, empa
 2. Correção: o worker substitui o shell (`exec`) e recebe SIGTERM antes do limite (`--signal=B:TERM@60`). Job 833686 (limite de 120 s): **registrou-se**. Status `TEMPO_ESGOTADO`, 462 linhas parciais, pacote com SHA256 conferido, erro `TempoEsgotado` no registro. O sinal chegou aos 31 s (o Slurm entrega o aviso com granularidade de até 60 s); como o worker encerra antes do limite, o sacct marca FAILED, e o motivo fica no `IDENTIFICACAO.json`.
 
 Evidência: `manuscript/etapa3-confirmacao/teste-sigterm-lunaris-20261028/`. A confirmação no Lunaris e as campanhas seguintes usam a correção; o piloto P20 já em andamento (Beagle, Hype5) segue com a versão anterior do worker, com tetos medidos que não foram atingidos em nenhum dos 192 jobs.
+
+## Resultado da confirmação no Lunaris: N = 30 × J = 28 — 28/10/2026
+
+Plano registrado antes da coleta: `workflow/confirmacao-lunaris-n30-j28-20261028.json` (commit `a7b752f`). Campanha `CMP223-E3-CONF-LUNARIS`, 28 jobs de 28/10/2026 00:59 a 02:52 UTC, todos completos, 28 pacotes com SHA256 conferido, nenhuma falha. Evidência: `manuscript/etapa3-confirmacao/conf-lunaris-n30-j28-20261028/`.
+
+**Pergunta:** com 30 repetições e 28 jobs, o Lunaris atinge IC95% com semi-amplitude relativa ≤ 5% (meta da Etapa 1, Jain cap. 13) nas 160 condições?
+
+| | Previsão (antes da coleta) | Observado |
+|---|---:|---:|
+| Condições na meta | 160/160 | **159/160** |
+| Maior h_rel | 3,61% | **5,01%** |
+| Condição de maior h_rel | 64 KiB, pageable, H2D, K = 1 | **a mesma** |
+| Mediana de h_rel nas 160 condições | — | 0,96% |
+
+**Evidência sobre a condição acima da meta:** o piloto identificou corretamente a condição mais difícil, mas subestimou sua variabilidade. No job 3 (833689), essa condição ficou lenta do começo ao fim (mediana dentro do job 0,0331 ms, contra 0,0190 ms nos outros 27); não foi um pico isolado. O mesmo job não foi mais lento nas demais condições pequenas pageable (razão média 1,04, dentro da faixa dos outros jobs), e todos os 28 jobs rodaram fixados na CPU 0. Sem esse job, h_rel seria 2,05%: cálculo só descritivo, o job não é removido. Causa não identificada.
+
+**Interpretação permitida:** a quantidade de testes projetada pelo piloto (30 repetições e J conservador de 28) atingiu a meta em 159 das 160 condições em dados novos; a única exceção ficou 0,01 ponto percentual acima da meta, na condição que o próprio piloto apontou como a mais difícil. Isso confirma o método de dimensionamento e mostra o seu limite: uma alocação ocasionalmente diferente numa condição pequena basta para levar o IC ao limite. É variação entre alocações, que é exatamente o que J deve cobrir.
+
+**O que não se pode afirmar:** que todas as condições atinjam a meta com J = 28 em outra campanha; a causa do comportamento do job 3; que o resultado do Lunaris se transfira para outros hosts sem confirmação própria.
+
+**Decisão:** confirmação encerrada e relatada como saiu (159/160). Para a campanha formal, a margem do J conservador é necessária e deve ser mantida; nas condições pequenas pageable, o resultado reforça usar o J do limite superior do desvio, não o pontual.
