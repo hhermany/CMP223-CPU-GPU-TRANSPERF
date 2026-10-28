@@ -129,3 +129,12 @@ J mínimo de 10 em todas as projeções; extrapolação para N > 30 pelos compon
 **Rastreabilidade de jobs encerrados por tempo:** o job 833676 não tinha sido registrado nem empacotado, porque o worker não tratava o SIGTERM que o Slurm envia no limite de tempo (KillWait = 30 s no PCAD). O worker passa a tratar SIGTERM: grava `IDENTIFICACAO.json` com status `TEMPO_ESGOTADO`, número de linhas parciais, pacote `.tar.gz` e linha no registro. O job 833676 foi registrado depois do fato por `scripts/registrar_tempo_esgotado.py`, a partir do sacct, sem alterar os dados medidos (pacote SHA256 `26990caff03d…`). A corrente funcionou como previsto: o sucessor 833677 foi cancelado pelo Slurm (`--kill-on-invalid-dep`).
 
 **Decisão:** a confirmação N = 100 × J = 10 na Cidia fica encerrada como registrada (1 job, TEMPO_ESGOTADO); sua premissa de custo estava errada. Uma nova confirmação, com a recomendação corrigida, deve ser registrada antes da coleta.
+
+## Teste do registro de jobs encerrados por tempo — 28/10/2026
+
+Pergunta: um job encerrado pelo Slurm no limite de tempo fica identificado, empacotado e registrado? Campanha de teste `CMP223-E3-TESTE-SIGTERM`, Lunaris, dados não usados em nenhuma análise.
+
+1. Job 833685 (limite de 60 s, tratamento de SIGTERM só no worker): **não se registrou**. O Slurm sinaliza o shell do `--wrap`; o shell morre e o Python é encerrado junto. Registrado depois do fato com `scripts/registrar_tempo_esgotado.py` (1.295 linhas parciais).
+2. Correção: o worker substitui o shell (`exec`) e recebe SIGTERM antes do limite (`--signal=B:TERM@60`). Job 833686 (limite de 120 s): **registrou-se**. Status `TEMPO_ESGOTADO`, 462 linhas parciais, pacote com SHA256 conferido, erro `TempoEsgotado` no registro. O sinal chegou aos 31 s (o Slurm entrega o aviso com granularidade de até 60 s); como o worker encerra antes do limite, o sacct marca FAILED, e o motivo fica no `IDENTIFICACAO.json`.
+
+Evidência: `manuscript/etapa3-confirmacao/teste-sigterm-lunaris-20261028/`. A confirmação no Lunaris e as campanhas seguintes usam a correção; o piloto P20 já em andamento (Beagle, Hype5) segue com a versão anterior do worker, com tetos medidos que não foram atingidos em nenhum dos 192 jobs.
