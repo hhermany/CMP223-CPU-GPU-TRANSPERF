@@ -185,3 +185,21 @@ Piloto concluído: 220 de 220 jobs (11 hosts × 20), nenhuma falha, de 26/10/202
 **O que não se pode afirmar:** que as projeções valham para outras datas ou estados do cluster (o piloto cobre 26 a 28/10); a causa dos picos e das alocações divergentes; que J conservador garanta a meta em todas as condições (a confirmação no Lunaris mostra que pode ficar no limite).
 
 **Pendência para a campanha formal (decisão do autor):** o estimando nos volumes pequenos (média, como na proposta, mais um estimando robusto pré-registrado, ou só a média declarando a meta inviável no Tupi4) e o J por host (pontual ou conservador). Registrar essas escolhas antes da coleta formal.
+
+## Campanha formal: primeiros hosts completos — 28/10/2026, 13h BRT
+
+Campanha `CMP223-E3-FORMAL` (plano `workflow/campanha-formal-etapa3-20261028.json`, registrado antes da coleta; decisão em `docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md`). Recorte de 28/10/2026 16:14 UTC, 162 jobs, nenhuma falha. Análise: `manuscript/etapa3-formal/analise-parcial-20261028T1614Z/` (jobs Slurm 834004 e seguinte). Só os hosts com o J planejado completo são interpretados; os demais ainda estão em execução.
+
+| Host | J | Média: condições na meta | Maior h_rel (média) | Mediana por job: condições na meta |
+|---|---:|---:|---:|---:|
+| sirius | 12 | 160/160 | 3,57% | 160/160 |
+| tupi4 | 51 | 160/160 | 4,89% | 160/160 |
+| lunaris | 28 | 153/160 | 11,29% | 153/160 |
+
+**Tupi4:** os picos raros que tornavam a meta da média inviável no piloto foram menos frequentes nesta sessão; com J = 51 (definido pelo estimando secundário), a média também atingiu a meta nas 160 condições. A frequência dos picos variou entre sessões; não se afirma que a média atinja a meta em outra data.
+
+**Lunaris, evidência:** as 7 condições fora da meta são todas pageable D2H, de 256 KiB a 16 MiB. Em todas, um único job, 833832 (índice 13, início 12:13 UTC), ficou de 1,9 a 2,7 vezes acima da mediana geral, com a mediana dentro do próprio job também deslocada: não são picos isolados, a alocação inteira foi mais lenta nesse caminho. No mesmo job, pageable H2D e as duas direções pinned ficaram entre 0,91 e 1,06 da mediana geral; CPU fixada 0, como nos demais. A variância entre jobs responde por 98–100% da variância da média nessas condições, e não há tendência temporal (correlação com a ordem ≈ 0). Hipótese, não medida: em pageable D2H, o driver copia para um buffer intermediário e depois, pela CPU, para a memória paginável; um estado diferente da memória ou da CPU do host naquela alocação afetaria só esse caminho.
+
+**Interpretação permitida:** com o J fixado antes da coleta, Sirius e Tupi4 atingiram a meta nas 160 condições nos dois estimandos. No Lunaris, a meta não foi atingida em 7 condições por uma alocação anômala, que nenhum dos dois estimandos absorve, porque o efeito é entre jobs e não dentro do job. É exatamente o tipo de variação que a replicação entre alocações deve revelar.
+
+**Decisão:** conforme o plano, nenhum job é removido e nenhum job extra é rodado para atingir a meta. O Lunaris é relatado com 153/160 e a precisão atingida em cada condição. A causa da alocação anômala fica como questão aberta para a Etapa 3 (por exemplo, comparar o estado do host registrado em state-before/state-after desse job com o dos demais).
