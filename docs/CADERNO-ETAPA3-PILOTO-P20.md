@@ -99,3 +99,33 @@ J mínimo de 10 em todas as projeções; extrapolação para N > 30 pelos compon
 **O que ainda não se pode afirmar:** a causa dos picos (sistema operacional, driver, interrupções ou outra); que eles ocorram com a mesma frequência em outros dias; que a mediana ou outro estimando robusto atinja a meta (não calculado aqui); os resultados de Beagle e Hype5.
 
 **Decisão:** o piloto não precisa de mais jobs; segue até J = 20 em Beagle e Hype5, sem alteração. Para a campanha formal, a emenda proposta ganha um ponto que só o autor pode decidir, antes da coleta: nos volumes pequenos, manter a média como estimando e declarar que a meta não é atingível no Tupi4 (e marginal em outros hosts), ou acrescentar um estimando robusto pré-especificado (por exemplo, mediana com IC não paramétrico, como recomendam Hoefler & Belli, SC'15, para dados não normais), mantendo a média e todos os extremos no relatório. Nenhuma observação é removida em nenhum caso.
+
+## ERRATA: custo por repetição e recomendação de N = 100 — 27/10/2026, 22h BRT
+
+**O que estava errado:** nas duas entradas anteriores, o custo de uma repetição da grade foi estimado pela soma das janelas cronometradas (≈ 1,1 s na Cidia), e o resto da duração do job foi tratado como custo fixo (≈ 882 s). Daí vieram as afirmações de que N = 100 custaria "quase o mesmo tempo por job" e de que a campanha cairia de ≈ 49 h para ≈ 26 h. **Ambas estão erradas.**
+
+**Como foi detectado:** o primeiro job da confirmação N = 100 na Cidia (833676) foi encerrado pelo Slurm no limite de 30 min (sacct TIMEOUT, 00:30:27) com 9.600 linhas, isto é, 60 repetições completas da grade. A primeira medição saiu 36 s após o início do job; as 60 repetições levaram ≈ 1.790 s, cerca de 29,8 s cada. Cada repetição inclui preparação dos buffers, verificação de integridade e sincronização, além da janela cronometrada. No piloto, 36 s + 30 × 29,3 s ≈ 914 s, que é a duração média observada na Cidia.
+
+**Correção:** `analysis/piloto_p20.py` passa a usar custo fixo de 36 s por job (medido no job 833676) e custo por repetição = (duração média − 36 s)/N. Custo por repetição corrigido: Sirius 6,6 s, Lunaris 6,9 s, Poti2 9,5 s, Tupi4 9,3 s, Grace2 11,3 s, Blaise 23,4 s, Saude 27,3 s, Cidia 29,3 s, Draco3 44,1 s, Beagle 60,3 s. Com c_job/c_rep ≈ 1, o custo total é quase proporcional a J × N.
+
+**Custo corrigido da campanha formal** (J mínimo 10; análise `manuscript/etapa3-piloto-p20/analise-20261028T0052Z-custo-corrigido/`):
+
+| Host | N = 30 | N = 50 | N = 100 |
+|---|---|---|---|
+| sirius | J 10 · 0,7 h | J 10 · 1,0 h | J 10 · 1,9 h |
+| poti2 | J 11 · 1,0 h | J 10 · 1,4 h | J 10 · 2,7 h |
+| lunaris | J 16 · 1,1 h | J 14 · 1,5 h | J 13 · 2,6 h |
+| blaise | J 10 · 2,0 h | J 10 · 3,3 h | J 10 · 6,6 h |
+| saude | J 10 · 2,4 h | J 10 · 3,9 h | J 10 · 7,7 h |
+| cidia | J 23 · 5,8 h | J 15 · 6,2 h | J 10 · 8,2 h |
+| grace2 | J 64 · 6,7 h | J 40 · 6,7 h | J 21 · 6,8 h |
+| beagle (J = 13) | J 15 · 7,7 h | J 11 · 9,3 h | J 10 · 16,8 h |
+| draco3 | J 51 · 19,3 h | J 36 · 22,4 h | J 24 · 29,7 h |
+| **Total (9 hosts)** | **≈ 47 h** | **≈ 56 h** | **≈ 83 h** |
+| tupi4 | J 1087 · 95 h | J 655 · 91 h | J 330 · 89 h |
+
+**Interpretação corrigida:** com o custo real, N = 30 (a escolha da Etapa 1) é o mais barato ou empata em todos os hosts. A regra de Kalibera & Jones continua válida, mas com c_job/c_rep ≈ 1 ela não favorece aumentar N: o ganho de precisão por repetição a mais custa o mesmo que o de um job a mais, e mais jobs também cobrem a variação entre alocações. **Recomendação corrigida: manter N = 30 e fixar J por host pela projeção do piloto.** A observação sobre os picos raros do Tupi4 não depende do custo e continua válida.
+
+**Rastreabilidade de jobs encerrados por tempo:** o job 833676 não tinha sido registrado nem empacotado, porque o worker não tratava o SIGTERM que o Slurm envia no limite de tempo (KillWait = 30 s no PCAD). O worker passa a tratar SIGTERM: grava `IDENTIFICACAO.json` com status `TEMPO_ESGOTADO`, número de linhas parciais, pacote `.tar.gz` e linha no registro. O job 833676 foi registrado depois do fato por `scripts/registrar_tempo_esgotado.py`, a partir do sacct, sem alterar os dados medidos (pacote SHA256 `26990caff03d…`). A corrente funcionou como previsto: o sucessor 833677 foi cancelado pelo Slurm (`--kill-on-invalid-dep`).
+
+**Decisão:** a confirmação N = 100 × J = 10 na Cidia fica encerrada como registrada (1 job, TEMPO_ESGOTADO); sua premissa de custo estava errada. Uma nova confirmação, com a recomendação corrigida, deve ser registrada antes da coleta.
