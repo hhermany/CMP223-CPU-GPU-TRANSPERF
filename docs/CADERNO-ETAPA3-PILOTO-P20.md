@@ -217,3 +217,21 @@ Recorte de 28/10/2026 17:22 UTC, 181 jobs, nenhuma falha. Análise: `manuscript/
 | lunaris | 28 | 153/160 | 11,29% | 153/160 | 7 pageable D2H (job 833832) |
 
 **Interpretação permitida:** em Saude e Hype5, a única condição fora da meta pela média está dentro da meta pela mediana por job, o padrão dos picos raros dentro do job, que o estimando secundário foi definido para revelar. No Lunaris, o desvio é de uma alocação inteira (entrada anterior) e afeta os dois estimandos. Nos 5 hosts, 791 das 800 condições atingiram a meta pela média e 793 de 800 pela mediana.
+
+## Campanha formal: 8 hosts completos — 28/10/2026, 23h BRT
+
+Recorte de 29/10/2026 02:22 UTC, 347 jobs, nenhuma falha. Análise: `manuscript/etapa3-formal/analise-parcial-20261029T0222Z/` (job Slurm 834258). Completos: Sirius, Blaise, Saude, Hype5, Poti2, Lunaris, Cidia e Tupi4; em execução: Grace2 (80/115), Beagle (13/19), Draco3 (39/93).
+
+| Host | J | Média: na meta | Maior h_rel (média) | Mediana por job: na meta |
+|---|---:|---:|---:|---:|
+| sirius | 12 | 160/160 | 3,57% | 160/160 |
+| blaise | 13 | 160/160 | 4,80% | 160/160 |
+| poti2 | 25 | 160/160 | 2,81% | 160/160 |
+| cidia | 41 | 160/160 | 4,80% | 160/160 |
+| tupi4 | 51 | 160/160 | 4,89% | 160/160 |
+| saude | 22 | 159/160 | 5,56% | 160/160 |
+| hype5 | 23 | 159/160 | 6,83% | 160/160 |
+| lunaris | 28 | 153/160 | 11,29% | 153/160 |
+| **Total (8 hosts)** | | **1.271/1.280** | | **1.273/1.280** |
+
+**Interpretação permitida:** com N e J fixados antes da coleta, 99,3% das condições atingiram a meta pela média e 99,5% pela mediana por job. Cidia, que no piloto precisava de mais jobs que o planejado no lote J8, atingiu 160/160 com J = 41. As 9 condições fora da meta pela média se dividem em dois casos já descritos: picos raros dentro do job (Saude e Hype5, absorvidos pela mediana) e uma alocação inteira mais lenta no Lunaris (7 condições pageable D2H, job 833832, não absorvidas por nenhum estimando).
