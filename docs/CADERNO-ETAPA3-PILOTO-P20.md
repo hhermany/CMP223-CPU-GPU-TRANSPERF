@@ -296,3 +296,12 @@ Beagle e Saude têm a mesma GPU (GTX 1080 Ti) e diferem cerca de 4 vezes na band
 **Interpretação permitida:** os efeitos de B, M e K são grandes, dependem uns dos outros e se repetem com a mesma forma nos 11 hosts; a escala da banda acompanha a classe de enlace PCIe registrada. Comparações entre hosts continuam sendo de sistemas completos (CPU, chipset, enlace, driver e GPU mudam juntos); a associação com o enlace não isola a causa.
 
 **O que não se pode afirmar:** que o enlace seja a única causa das diferenças de banda; o mecanismo da queda pageable do Lunaris em 4 MiB; resultados para aplicações reais (o workload é o primitivo de cópia).
+
+## Pacotes da entrega da Etapa 2 — 30/10/2026
+
+Tag `etapa2-entrega-20261030` (commit `6ae371e`). A verificação antiga do empacotador exigia `matplotlib`, ausente no PCAD; foi substituída por `scripts/verificar_pacote_etapa2.py`, só com a biblioteca padrão.
+
+- **Pacote principal:** `CMP223-Etapa2-HenriqueHermany-20261030T0332Z.tgz`, 96,6 MB, 2.602 arquivos, SHA256 `733afeed…c2cef6f`. Extração nova: 2.597 hashes conferidos, apresentação íntegra (10 slides, 565 s de notas), metas recalculadas iguais às registradas (1.750 e 1.753 de 1.760), dados da figura de enlace coerentes com a análise, 442 jobs formais completos no registro e totais do caderno corretos.
+- **Pacote de dados brutos:** `CMP223-Etapa2-dados-brutos-20261030T0332Z.tgz`, 321,8 MB, 1.405 arquivos, SHA256 `b8c35eee…6d50963e`: pacotes por job da campanha formal, do piloto, das confirmações e dos testes, com registros. Extração nova: todos os hashes conferidos e a campanha formal reproduzida a partir dos 442 pacotes brutos, com diferença relativa máxima de 4 × 10⁻¹⁶ em 7.040 valores.
+
+Recibos em `manuscript/entrega-etapa2-20261030/`; arquivos no PCAD em `~/cmp223-entregas/`. O pacote de 29/10 (`...20261030T0224Z.tgz`) fica superado. Envio ao Moodle pendente, pelo autor.

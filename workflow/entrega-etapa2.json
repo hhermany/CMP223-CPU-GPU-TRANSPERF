@@ -15,7 +15,7 @@
   },
   "branch": "etapa3",
   "takeover_status": "CONSOLIDATED_AND_PARTIAL_CONTENT_INTEGRATED",
-  "delivery_status": "SCIENTIFIC_AND_PRESENTATION_REVISION_REQUIRED",
+  "delivery_status": "PACKAGES_VALIDATED_AUTHOR_REVIEW_PENDING",
   "formal_campaign_status": "EXECUTED_COMPLETE: CMP223-E3-FORMAL, 442 jobs, 28–29/10/2026 (Etapa 3); 1.750/1.760 condições na meta pela média",
   "formal_approval_is_a_prerequisite_for_partial_delivery": false,
   "human_final_review": "PENDING",
@@ -264,5 +264,24 @@
     "decision": "docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md",
     "analysis": "manuscript/etapa3-formal/analise-final-20261030T0200Z/",
     "notebook": "docs/CADERNO-ETAPA3-PILOTO-P20.md"
+  },
+  "delivery_packages": {
+    "tag": "etapa2-entrega-20261030",
+    "source_commit": "6ae371e7e98cad5d33b18e453ecadb2673310b26",
+    "main": {
+      "file": "CMP223-Etapa2-HenriqueHermany-20261030T0332Z.tgz",
+      "sha256": "733afeed1def1e6ce84f9760f9091859118473a9739ff9dfe793d16d8c2cef6f",
+      "bytes": 96642668,
+      "validation": "PASS (scripts/verificar_pacote_etapa2.py, extração nova)"
+    },
+    "raw_data": {
+      "file": "CMP223-Etapa2-dados-brutos-20261030T0332Z.tgz",
+      "sha256": "b8c35eeefe787114eff6ca22ffe4731f5f4b2d1136f8d229ec1632886d50963e",
+      "bytes": 321796090,
+      "validation": "PASS (hashes + reprodução da campanha formal a partir dos brutos)"
+    },
+    "location": "PCAD ~/cmp223-entregas/",
+    "receipts": "manuscript/entrega-etapa2-20261030/",
+    "superseded": "CMP223-Etapa2-HenriqueHermany-20261030T0224Z.tgz (verificação antiga falhou por falta de matplotlib)"
   }
 }

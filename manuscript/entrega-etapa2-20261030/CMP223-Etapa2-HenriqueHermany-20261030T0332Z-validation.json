@@ -1,0 +1,49 @@
+{
+  "status": "VALIDATED_CANDIDATE_READY_FOR_AUTHOR_REVIEW",
+  "archive": "/home/users/hhermany/cmp223-entregas/CMP223-Etapa2-HenriqueHermany-20261030T0332Z.tgz",
+  "sha256": "733afeed1def1e6ce84f9760f9091859118473a9739ff9dfe793d16d8c2cef6f",
+  "bytes": 96642668,
+  "source_commit": "6ae371e7e98cad5d33b18e453ecadb2673310b26",
+  "archived_files": 2602,
+  "analytical_validation": {
+    "status": "PASS",
+    "scope": "Verificação do pacote extraído com biblioteca padrão; a reprodução a partir dos brutos por job está no pacote de dados (scripts/reproduzir_formal_de_brutos.py)",
+    "checks": {
+      "checksums": {
+        "files": 2601,
+        "mismatches": []
+      },
+      "presentation": {
+        "path": "presentation/etapa2/CMP223-Etapa2-Entrega.pptx",
+        "sha256_ok": true,
+        "zip_ok": true,
+        "slides": 10,
+        "seconds": 565
+      },
+      "formal_targets": {
+        "mean_total": 1750,
+        "median_total": 1753,
+        "cells": 1760,
+        "mean_matches_summary": true,
+        "median_matches_summary": true
+      },
+      "figure_link_data": {
+        "rows": 44,
+        "max_abs_diff_gbps": 0.0004900439070425477
+      },
+      "formal_registry": {
+        "jobs": 442,
+        "complete": 442,
+        "with_archive_sha256": 442
+      },
+      "notebook": {
+        "states_totals": true
+      }
+    }
+  },
+  "human_review": "PENDING",
+  "presentation_rehearsal": "PENDING",
+  "moodle_submission": "NOT_EXECUTED",
+  "formal_campaign_status": "EXECUTED_COMPLETE: CMP223-E3-FORMAL, 442 jobs, 28–29/10/2026 (Etapa 3); 1.750/1.760 condições na meta pela média",
+  "scope": "Stage2 partial delivery; pilot P20 and the Stage3 formal campaign are included and separately identified"
+}
