@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-10-27T00:04:35.814499+00:00",
+  "updated_utc": "2026-10-30T02:40:00+00:00",
   "authority": "Pedido direto de Henrique em 26/10/2026: assumir continuidade, analisar Git, registrar e fazer commits necessários",
   "normative_source": {
     "path": "manuscript/references/Projeto-requisitos.pdf",
@@ -13,10 +13,10 @@
       "6"
     ]
   },
-  "branch": "codex/etapa2-auditoria-2026-10-26",
+  "branch": "etapa3",
   "takeover_status": "CONSOLIDATED_AND_PARTIAL_CONTENT_INTEGRATED",
   "delivery_status": "SCIENTIFIC_AND_PRESENTATION_REVISION_REQUIRED",
-  "formal_campaign_status": "NOT_APPROVED",
+  "formal_campaign_status": "EXECUTED_COMPLETE: CMP223-E3-FORMAL, 442 jobs, 28–29/10/2026 (Etapa 3); 1.750/1.760 condições na meta pela média",
   "formal_approval_is_a_prerequisite_for_partial_delivery": false,
   "human_final_review": "PENDING",
   "requirements": [
@@ -189,7 +189,7 @@
       "evidence": "docs/apresentacao-10min-20261026/pacote.json"
     }
   ],
-  "formal_sample_size_approved": false,
+  "formal_sample_size_approved": true,
   "presentation_rehearsal": "PENDING",
   "superseded_package": {
     "archive": "/Users/hhermany/Documents/ChatGPT/CMP223/entregas/CMP223-Etapa2-revisada-20261026T192553Z.tgz",
@@ -199,7 +199,7 @@
     "archived_files": 2363
   },
   "active_project_contract": "PROJETO.json",
-  "active_presentation": "presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pptx",
+  "active_presentation": "presentation/etapa2/CMP223-Etapa2-Entrega.pptx",
   "sampling_basis": "docs/FUNDAMENTACAO-AMOSTRAGEM.md",
   "prospective_campaign": {
     "protocol": "completion-sync-v3-integrity",
@@ -252,5 +252,17 @@
   "github_default_branch_contains_revision": false,
   "next_delivery_task": "Integrate benchmark performance results, environment/design demonstration and evidence-based per-host Stage3 sampling/cost direction into the ten-slide candidate and narrative.",
   "experimental_decisions": "docs/DECISOES-ANTES-DA-APRESENTACAO-ETAPA2.md",
-  "current_scientific_notebook": "manuscript/base-cientifica-v3-20261026/CADERNO.md"
+  "current_scientific_notebook": "manuscript/base-cientifica-v3-20261026/CADERNO.md",
+  "pilot_p20": {
+    "status": "COMPLETE",
+    "jobs": 220,
+    "analysis": "manuscript/etapa3-piloto-p20/analise-final-20261028/",
+    "confirmation": "manuscript/etapa3-confirmacao/conf-lunaris-n30-j28-20261028/ (159/160)"
+  },
+  "formal_campaign": {
+    "plan": "workflow/campanha-formal-etapa3-20261028.json",
+    "decision": "docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md",
+    "analysis": "manuscript/etapa3-formal/analise-final-20261030T0200Z/",
+    "notebook": "docs/CADERNO-ETAPA3-PILOTO-P20.md"
+  }
 }

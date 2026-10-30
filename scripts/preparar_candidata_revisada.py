@@ -68,7 +68,8 @@ def main():
     result=dict(status='VALIDATED_CANDIDATE_READY_FOR_AUTHOR_REVIEW',archive=str(archive),sha256=sha(archive),bytes=archive.stat().st_size,
         source_commit=commit,archived_files=len(files)+1,analytical_validation=validation,
         human_review='PENDING',presentation_rehearsal='PENDING',moodle_submission='NOT_EXECUTED',
-        formal_authorized=False,scope='Stage2 partial; formal campaign and Stage3 scientific tasks remain separately identified')
+        formal_campaign_status=state['formal_campaign_status'],
+        scope='Stage2 partial delivery; pilot P20 and the Stage3 formal campaign are included and separately identified')
     receipt=out.parent/(out.name+'-validation.json');receipt.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     (out.parent/'ultima-candidata-revisada.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({k:result[k] for k in ['status','archive','sha256','bytes','source_commit','archived_files']},ensure_ascii=False,indent=2))
