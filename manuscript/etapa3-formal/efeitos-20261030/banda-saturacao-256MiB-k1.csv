@@ -1,0 +1,45 @@
+node,gpu,memory,direction,gbps,h_rel
+beagle,GTX 1080 Ti,pinned,D2H,3.41,2e-4
+beagle,GTX 1080 Ti,pageable,D2H,3.09,0.0053
+beagle,GTX 1080 Ti,pinned,H2D,3.18,0.0014
+beagle,GTX 1080 Ti,pageable,H2D,2.8,0.0042
+blaise,Tesla P100,pinned,D2H,11.16,0.001
+blaise,Tesla P100,pageable,D2H,10.95,0.0011
+blaise,Tesla P100,pinned,H2D,10.07,0.0012
+blaise,Tesla P100,pageable,H2D,9.14,0.0122
+cidia,RTX 2080 Ti,pinned,D2H,7.93,1e-4
+cidia,RTX 2080 Ti,pageable,D2H,4.43,8e-4
+cidia,RTX 2080 Ti,pinned,H2D,7.29,6e-4
+cidia,RTX 2080 Ti,pageable,H2D,4.63,8e-4
+draco3,Tesla K20m,pinned,D2H,6.69,2e-4
+draco3,Tesla K20m,pageable,D2H,2.5,6e-4
+draco3,Tesla K20m,pinned,H2D,6.23,0.0011
+draco3,Tesla K20m,pageable,H2D,2.9,5e-4
+grace2,L40S,pinned,D2H,26.31,0
+grace2,L40S,pageable,D2H,10.93,8e-4
+grace2,L40S,pinned,H2D,26.3,3e-4
+grace2,L40S,pageable,H2D,15.33,3e-4
+hype5,Tesla K80,pinned,D2H,10.19,7e-4
+hype5,Tesla K80,pageable,D2H,8.42,0.0022
+hype5,Tesla K80,pinned,H2D,9.08,0.0026
+hype5,Tesla K80,pageable,H2D,8.05,0.0041
+lunaris,RX 7900 XT,pinned,D2H,28.13,1e-4
+lunaris,RX 7900 XT,pageable,D2H,18.7,0.0269
+lunaris,RX 7900 XT,pinned,H2D,27.8,2e-4
+lunaris,RX 7900 XT,pageable,H2D,18.58,0.0228
+poti2,RTX 4070,pinned,D2H,26.31,1e-4
+poti2,RTX 4070,pageable,D2H,14.44,7e-4
+poti2,RTX 4070,pinned,H2D,23.88,1e-4
+poti2,RTX 4070,pageable,H2D,14.93,7e-4
+saude,GTX 1080 Ti,pinned,D2H,13.17,0
+saude,GTX 1080 Ti,pageable,D2H,11.23,9e-4
+saude,GTX 1080 Ti,pinned,H2D,12.01,1e-4
+saude,GTX 1080 Ti,pageable,H2D,8.76,0.005
+sirius,RX 7900 XT,pinned,D2H,25.52,1e-4
+sirius,RX 7900 XT,pageable,D2H,17.33,0.0012
+sirius,RX 7900 XT,pinned,H2D,28.04,3e-4
+sirius,RX 7900 XT,pageable,H2D,18.19,0.0015
+tupi4,RTX 4090,pinned,D2H,26.31,1e-4
+tupi4,RTX 4090,pageable,D2H,14.77,0.001
+tupi4,RTX 4090,pinned,H2D,23.87,1e-4
+tupi4,RTX 4090,pageable,H2D,15.46,0.0012

@@ -1,0 +1,105 @@
+job=834506 node=draco1 commit=887d7b115874bfbdcdda8f2bdd4374209360b74b runtime=/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008
+c4b91c2dc67fd39660d4af09034ea29ca5472325ded38ab650f06319142432a4  manuscript/etapa3-formal/analise-final-20261030T0200Z/condicoes.csv
+47d91fb7a49b94888f45afda198077cc81c5db9996714021d6bec9310379615c  analysis/efeitos_formal.R
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+# A tibble: 44 × 6
+   node    gpu         memory   direction  gbps  h_rel
+   <chr>   <chr>       <fct>    <chr>     <dbl>  <dbl>
+ 1 beagle  GTX 1080 Ti pinned   D2H        3.41 0.0002
+ 2 beagle  GTX 1080 Ti pageable D2H        3.09 0.0053
+ 3 beagle  GTX 1080 Ti pinned   H2D        3.18 0.0014
+ 4 beagle  GTX 1080 Ti pageable H2D        2.8  0.0042
+ 5 blaise  Tesla P100  pinned   D2H       11.2  0.001 
+ 6 blaise  Tesla P100  pageable D2H       11.0  0.0011
+ 7 blaise  Tesla P100  pinned   H2D       10.1  0.0012
+ 8 blaise  Tesla P100  pageable H2D        9.14 0.0122
+ 9 cidia   RTX 2080 Ti pinned   D2H        7.93 0.0001
+10 cidia   RTX 2080 Ti pageable D2H        4.43 0.0008
+11 cidia   RTX 2080 Ti pinned   H2D        7.29 0.0006
+12 cidia   RTX 2080 Ti pageable H2D        4.63 0.0008
+13 draco3  Tesla K20m  pinned   D2H        6.69 0.0002
+14 draco3  Tesla K20m  pageable D2H        2.5  0.0006
+15 draco3  Tesla K20m  pinned   H2D        6.23 0.0011
+16 draco3  Tesla K20m  pageable H2D        2.9  0.0005
+17 grace2  L40S        pinned   D2H       26.3  0     
+18 grace2  L40S        pageable D2H       10.9  0.0008
+19 grace2  L40S        pinned   H2D       26.3  0.0003
+20 grace2  L40S        pageable H2D       15.3  0.0003
+21 hype5   Tesla K80   pinned   D2H       10.2  0.0007
+22 hype5   Tesla K80   pageable D2H        8.42 0.0022
+23 hype5   Tesla K80   pinned   H2D        9.08 0.0026
+24 hype5   Tesla K80   pageable H2D        8.05 0.0041
+25 lunaris RX 7900 XT  pinned   D2H       28.1  0.0001
+26 lunaris RX 7900 XT  pageable D2H       18.7  0.0269
+27 lunaris RX 7900 XT  pinned   H2D       27.8  0.0002
+28 lunaris RX 7900 XT  pageable H2D       18.6  0.0228
+29 poti2   RTX 4070    pinned   D2H       26.3  0.0001
+30 poti2   RTX 4070    pageable D2H       14.4  0.0007
+31 poti2   RTX 4070    pinned   H2D       23.9  0.0001
+32 poti2   RTX 4070    pageable H2D       14.9  0.0007
+33 saude   GTX 1080 Ti pinned   D2H       13.2  0     
+34 saude   GTX 1080 Ti pageable D2H       11.2  0.0009
+35 saude   GTX 1080 Ti pinned   H2D       12.0  0.0001
+36 saude   GTX 1080 Ti pageable H2D        8.76 0.005 
+37 sirius  RX 7900 XT  pinned   D2H       25.5  0.0001
+38 sirius  RX 7900 XT  pageable D2H       17.3  0.0012
+39 sirius  RX 7900 XT  pinned   H2D       28.0  0.0003
+40 sirius  RX 7900 XT  pageable H2D       18.2  0.0015
+41 tupi4   RTX 4090    pinned   D2H       26.3  0.0001
+42 tupi4   RTX 4090    pageable D2H       14.8  0.001 
+43 tupi4   RTX 4090    pinned   H2D       23.9  0.0001
+44 tupi4   RTX 4090    pageable H2D       15.5  0.0012
+# A tibble: 22 × 5
+   node    direction menor_B_pinned_mais_rapi…¹ ganho_max_pinned B_ganho_max_KiB
+   <chr>   <chr>                          <dbl>            <dbl>           <dbl>
+ 1 beagle  D2H                                1             1.78            1024
+ 2 beagle  H2D                               64             1.85            1024
+ 3 blaise  D2H                                1             2.09            1024
+ 4 blaise  H2D                               64             1.69            1024
+ 5 cidia   D2H                                1             2.62             256
+ 6 cidia   H2D                               64             2.42            1024
+ 7 draco3  D2H                                1             2.68           65536
+ 8 draco3  H2D                               64             2.86            1024
+ 9 grace2  D2H                                1             2.85            1024
+10 grace2  H2D                               64             1.82            1024
+11 hype5   D2H                                1             2.28            1024
+12 hype5   H2D                               64             1.61            1024
+13 lunaris D2H                                4             6.25            4096
+14 lunaris H2D                                4             4.53            4096
+15 poti2   D2H                                1             2.69            1024
+16 poti2   H2D                               64             1.6           262144
+17 saude   D2H                                1             2.28            1024
+18 saude   H2D                               64             2.01            1024
+19 sirius  D2H                                1             2.42            4096
+20 sirius  H2D                                1             2.57            4096
+21 tupi4   D2H                                1             2.61            1024
+22 tupi4   H2D                               64             1.54          262144
+# ℹ abbreviated name: ¹​menor_B_pinned_mais_rapido_KiB
+# A tibble: 22 × 5
+   node    memory       k razao_max razao_256MiB
+   <chr>   <fct>    <dbl>     <dbl>        <dbl>
+ 1 beagle  pinned      64      48           1.01
+ 2 beagle  pageable    64      40.7         1.19
+ 3 blaise  pinned      64      52.3         1.03
+ 4 blaise  pageable    64      45.9         1.23
+ 5 cidia   pinned      64      55           1.01
+ 6 cidia   pageable    64      47.6         1.16
+ 7 draco3  pinned      64      54           1.02
+ 8 draco3  pageable    64      45.8         1.12
+ 9 grace2  pinned      64      58           1.06
+10 grace2  pageable    64      53.2         1.16
+11 hype5   pinned      64      56.7         1.03
+12 hype5   pageable    64      51.6         1.23
+13 lunaris pinned      64      93.8         1.06
+14 lunaris pageable    64      70.8         4.03
+15 poti2   pinned      64      59.3         1.02
+16 poti2   pageable    64      51.8         1.15
+17 saude   pinned      64      54.6         1.02
+18 saude   pageable    64      48           1.18
+19 sirius  pinned      64      35.6         1.06
+20 sirius  pageable    64      31.8         1.56
+21 tupi4   pinned      64      58.7         1.02
+22 tupi4   pageable    64      56           1.15
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
