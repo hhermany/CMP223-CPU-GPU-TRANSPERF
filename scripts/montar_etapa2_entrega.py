@@ -427,6 +427,44 @@ NOTES[10] = ['TEMPO SUGERIDO: 50s', 'FALA',
 NOTES[8][2] = NOTES[8][2].replace('A tabela usa a base antiga, com três jobs por host', 'Na base antiga, três jobs por host não bastavam. A tabela')
 
 
+
+# Coerência de 30/10/2026: slides 1, 2 e 8 sem afirmações anteriores à campanha formal.
+EDITS[2] = [('Todas preservadas, com cobertura técnica; 9 modelos de GPU', 'Todas na campanha formal: 442 jobs, 9 modelos'),
+            ('Cobertura técnica do desenho; a precisão estatística é avaliada separadamente.',
+             'Precisão avaliada por host: meta atingida em 1.750 das 1.760 combinações.')]
+NOTES[2] = ['TEMPO SUGERIDO: 55s', 'FALA',
+    'A proposta não foi substituída. As onze configurações, incluindo Draco e Sirius, foram executadas com CUDA nas NVIDIA '
+    'e HIP nas AMD, com as 160 condições do fatorial completo em cada job. Isso já vale para a campanha formal: 442 jobs '
+    'nas onze configurações. Tempo e banda foram conferidos, lembrando que a banda é calculada a partir do mesmo tempo e '
+    'não é uma segunda evidência independente.',
+    '', 'MÉTODO E FONTES',
+    'Proposta: docs/COMPARATIVO-ETAPAS-1-2-3.md e workflow/escopo-etapa2.json. Campanha formal: '
+    'workflow/campanha-formal-etapa3-20261028.json, registro-formal.jsonl e análise em '
+    'manuscript/etapa3-formal/analise-final-20261030T0200Z/. Base histórica v2 (38 campanhas, 153.600 observações) '
+    'preservada em reproducibility/evidence-archives/. Banda decimal: GB/s = B / (T_ms × 10^6). Executar a grade não '
+    'demonstra causalidade nem comparabilidade completa entre arquiteturas.']
+NOTES[1] = ['TEMPO SUGERIDO: 30s', 'FALA', '', '', 'MÉTODO E FONTES',
+    'Etapa 1: PDF/PPTX da tag etapa1-2026-09-10; hashes em workflow/escopo-etapa2.json. B: 1 KiB a 256 MiB, razão 4; '
+    'M: pageable/pinned; D: H2D/D2H; K: 1/4/16/64 chamadas, dividindo o mesmo B. H2D é principal. O serviço é '
+    'transferência RAM/VRAM, sem leitura de arquivos nem aplicação. São onze configurações e nove modelos, preservando '
+    'Draco e Sirius; não há redução para um host por modelo.']
+NOTES[1][2] = ('O estudo mede o custo de transferir dados entre RAM e GPU. A pergunta é como volume, memória do host, direção '
+    'e número de chamadas se associam ao tempo até a conclusão da cópia. Vou mostrar o que se confirmou desde a proposta, '
+    'os resultados da campanha formal, que já foi executada, e onde queremos orientação para a Etapa 3.')
+NOTES[6] = ['TEMPO SUGERIDO: 55s', 'FALA',
+    'Uma dificuldade importante: no teste adversarial, o verificador antigo aceitou as 22 falhas injetadas por backend, e '
+    'o protótipo forte detectou todas. Os controles sem falha passaram. Isso mostra a fraqueza do teste antigo, sem provar '
+    'que as cópias históricas estivessem erradas. A versão v3, com a verificação forte, foi validada com uma matriz maior '
+    'e é a usada no piloto e na campanha formal. A janela medida e o aquecimento foram registrados como realmente são.',
+    '', 'MÉTODO E FONTES',
+    'Jobs 833252 (Cidia, CUDA) e 833253 (Sirius, HIP): comparação entre o verificador antigo e o protótipo, com 22 casos '
+    'adversariais por variante e backend. V3: jobs 833261 e 833262, com 264 casos negativos e 512 observações positivas '
+    'por backend (negativos: 2 aquecimentos × 3 volumes × 2 memórias × 2 direções × 11 combinações de K e falha; '
+    'controles: 4 invocações × 128 linhas). Diagnósticos fora da base de tempos. A janela começa após a sincronização '
+    'prévia e inclui as K cópias bloqueantes e a sincronização final observada pelo host; cinco aquecimentos usam B '
+    'inteiro nas duas direções, com K = 1. Fontes em benchmark/v3; evidência em reproducibility/evidence-archives/v3-start-20261026.tar.gz.']
+
+
 def main(src, figure, out):
     with zipfile.ZipFile(src) as z:
         infos = z.infolist()

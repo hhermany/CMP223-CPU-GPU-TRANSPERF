@@ -1,48 +1,20 @@
-# Continuar o CMP223 sem reiniciar o trabalho
+# Continuar o CMP223 sem reiniciar o trabalho — 30/10/2026
 
-## Passagem solicitada para o Claude
+**Branch vigente: `etapa3`** (contém a Etapa 2 e a Etapa 3 antecipada). Ler, nesta ordem: [README.md](README.md), [docs/INDICE-ETAPA2.md](docs/INDICE-ETAPA2.md) e o fim de [docs/CADERNO-ETAPA3-PILOTO-P20.md](docs/CADERNO-ETAPA3-PILOTO-P20.md). `PROJETO.json` aponta os arquivos ativos.
 
-O autor pediu commit/push do trabalho incompleto e passagem para outro assistente. Ler [HANDOFF-PARA-CLAUDE.md](HANDOFF-PARA-CLAUDE.md) para caminhos exatos das cópias, arquivos versionados, itens ignorados e pendências. A cópia completa atual está neste checkout do Mac; o snapshot experimental PCAD e o checkout antigo do VSCode são versões diferentes. Nenhuma nova campanha ou reconstrução de slides foi iniciada nesta passagem.
+## Estado
 
-## Validação e próxima tarefa vigentes
+- Piloto P20, confirmação no Lunaris e campanha formal (442 jobs) concluídos; nenhuma falha na formal.
+- A retenção de submissões de `workflow/revisao-metodo-v3.json` foi superada: o plano revisto foi implantado e a campanha formal foi autorizada pelo autor em 28/10 (`workflow/liberacao-campanha-formal-etapa3-20261028.json`).
+- A apresentação da Etapa 2 já mostra a campanha formal. O PDF é exportado pelo autor.
 
-Ler [DECISOES-ANTES-DA-APRESENTACAO-ETAPA2.md](docs/DECISOES-ANTES-DA-APRESENTACAO-ETAPA2.md). A identidade dos arquivos exatos da Etapa1 foi reconferida. O novo caderno `manuscript/base-cientifica-v3-20261026/CADERNO.md` contém curvas centrais e800 contrastes pareados das quinze coletas preservadas. O coletor local foi corrigido para metadados do protocolo executado; os quinze manifests antigos e o snapshot PCAD não foram reescritos. A prioridade seguinte é implantar a onda Cidia/Sirius em novo snapshot com plano P20 e duração integral por host, vinculando índices/falhas existentes. Ainda não houve submissão ou nova coleta. Não reconstruir slides/pacotes nem repetir a auditoria histórica em lugar dessa implantação.
+## Pendências
 
-## Parecer vigente: candidata em revisão
+1. Etapa 2: pacote `.tgz` validado (a reexecução antiga exige `matplotlib`, ausente no PCAD) e decisão sobre incluir os dados brutos por job (~314 MB); revisão, ensaio e envio ao Moodle pelo autor até 08/11/2026.
+2. Etapa 3: modelos por regime de B, investigação do job 833832 do Lunaris e relatório final ACM.
 
-Ler primeiro `docs/PARECER-CRITICO-ETAPA2-20261026.md`. A validação técnica anterior não certifica a qualidade acadêmica. A seleção de resultados, demonstração dos métodos e direção N/J da Etapa 3 precisam de revisão. A branch padrão GitHub `main` não contém a revisão; não a considerar entregue apenas por existir no ramo Codex.
+## Regras que continuam valendo
 
-## Entrada atual
+Não rodar benchmark no frontend do PCAD; usar Slurm. Registrar plano e previsão no Git antes de qualquer coleta. Não remover jobs nem observações. Envio ao Moodle e comunicação externa só com pedido específico do autor. O push para o GitHub é feito a partir do PCAD com a chave dedicada.
 
-Ler `PROJETO.json`, este arquivo, `workflow/entrega-etapa2.json`, `docs/COMPARATIVO-ETAPAS-1-2-3.md` e `docs/FUNDAMENTACAO-AMOSTRAGEM.md`. Conferir branch/HEAD/árvore e executar `python3 scripts/verificar_estado_projeto.py --require-clean`. A branch consolidada é `codex/etapa2-auditoria-2026-10-26`. Não sobrescrever checkouts antigos do VSCode/PCAD. Edições, commits/publicação e campanhas estão autorizados; Moodle exige pedido específico.
-
-## Decisão metodológica atual
-
-O autor solicitou justificativa concreta de contagens, N/J e tempo Slurm. O plano científico revisto é `workflow/plano-amostragem-v3-revisado-20261026.json`: **piloto J20/N30**, com orientação de Kalibera/Jones e tolerância explícita para incerteza do desvio, seguido de escolha de N/J pelo custo e precisão antes da campanha final. O teto1,4 é escolha de planejamento declarada, não regra de Jain. O J8 original é proveniência operacional imutável; não encerra o dimensionamento.
-
-**Novas submissões estão retidas** por `workflow/revisao-metodo-v3.json`, também instalado no snapshot PCAD. O dispatcher verifica essa retenção. Não iniciar o coordenador antigo. A próxima ação é implantar o plano revisto em novo snapshot, relacionando os pilotos compatíveis e usando tempo completo por host. Jobs já enviados continuam; consultar a fila antes de qualquer ação. Não modificar arquivos que `source.json` dos jobs ativos verifica.
-
-## O que está concluído
-
-- Etapa1 PDF/PPTX idênticos à tag; o Git inteiro do tar divergia. Inventário/transcrição preservados. Config/entrada atuais incluem as onze configurações; Snakefile/config antigos foram arquivados.
-- Auditoria histórica encerrada:38 campanhas v2/153.600 observações,3.200 médias reconstruídas. Coortes separadas; Draco/Sirius preservados. Brutos no arquivo versionado de 38 campanhas. Não repetir a auditoria sem mudança de input ou pergunta nova.
-- Aulas recebidas e Aula19 estudadas;33 figuras reais por API. Modelos quantitativos:5.760 previsões em jobs retidos, falhas dos modelos globais relatadas. Projeções v2 não são orçamento v3 ou jobs restantes.
-- Diagnóstico legado833252/833253; versão limpa v3 validada833261/Cidia e833262/Sirius:264 casos de falha detectados e512 observações positivas/backend. Não demonstra erro físico histórico. V3 mudou preparação e permanece separado de v2.
-- Deck ativo definido em `PROJETO.json`: **10 slides totais para 10 minutos, sem apêndices**, no modelo mais recente do VS Code (26/10, 10h20). PDF com as mesmas dez páginas; roteiro de 9min20s e cálculos completos nas notas. Versões de 29/13 slides são históricas. Não ampliar o deck por causa de novos detalhes.
-
-## Evidências v3 e execução
-
-Fonte do lote já submetido:commit `3266ab97b5900be84cadc951aaeb2c115c1e99b9`, diretório `/home/users/hhermany/cmp223-v3-campanhas-20261026T200145Z`. N30/warm-up5/grade160; alocação exclusiva, uma CPU permitida registrada/vinculada, clocks observados sem fixação. Há onze plataformas no escopo; o primeiro lote envolve Cidia/Sirius/Saude/Draco3.
-
-- `v3-start-20261026.tar.gz`:validação limpa e três primeiras coletas/14.400 observações; arquivo imutável.
-- `v3-review-20261026.tar.gz`:oito jobs completos/38.400 observações, recorte usado em `manuscript/fundamentacao-20261026/`; tempo e exemplo reproduzíveis por `analysis/fundamentar_campanha.py`.
-- Draco833268:timeout20min, parcial preservada separadamente e fora da amostragem. Retry833275 e segundo índice833277 completaram em22min42s/22min41s, ambos originalmente com teto60min. Dados íntegros no recorte `v3-progress-20261026.tar.gz`,12jobs/57.600 observações. A janela derivada para o próximo Draco é30min; Cidia/Saude/Sirius20/20/10min. Dispatcher lê a tabela por host; a retenção permanece até implantar J20.
-- `workflow/estado-campanhas-v3.json` e consultas datadas são históricos até nova consulta. Recibos e brutos novos devem ir para novo arquivo, sem sobrescrever os anteriores.
-
-## Próximas ações objetivas
-
-1. Consultar squeue/sacct e resultados do lote. Preservar completos e falhas com IDs/hash; não repetir índices automaticamente. Respeitar normal10 tarefas submetidas/5 executando e uma coleta por host.
-2. Implantar o plano J20/N30 revisto em novo snapshot de execução; revisar duração/controles próprios de cada host. Só então retirar a retenção. Não promover J15 pontual,20/48/etc histórico ou J20 piloto à amostra formal.
-3. No piloto fixado, revisar sequência/deriva/dependência e custos; documentar N/J/seed/população antes da campanha separada. Pilotos ficam fora da média final. Fechamento técnico, execução e precisão observada são estados diferentes.
-4. O enunciado não estabelece mínimo numérico de jobs. Isso não certifica a prontidão da parcial: mostrar resultados das métricas principais, métodos aplicados e um caminho viável para a final continua necessário. Os 220 jobs são o orçamento proposto de piloto J20, não a quantidade final suficiente. Recorte final da apresentação: 15 completos/72.000 observações, fila vazia em 26/10 às 19:05 BRT; 205 pilotos ainda por concluir, sujeitos à implantação do plano. Não aguardar a campanha inteira para entregar a parcial.
-5. Pacote da parcial:usar recibo por hash/commit após extração e reexecução. Ensaio/revisão do autor e envio Moodle não foram realizados. A entrega parcial pode relatar honestamente que o dimensionamento final continua em andamento.
+Histórico das passagens anteriores (Codex, 26/10): [HANDOFF-PARA-CLAUDE.md](HANDOFF-PARA-CLAUDE.md) e [docs/HISTORICO-E-ESTADO-ATUAL.md](docs/HISTORICO-E-ESTADO-ATUAL.md).

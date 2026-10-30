@@ -1,55 +1,43 @@
 # CMP223 — Transferências RAM–GPU no PCAD
 
-Estudo de volume B, memória M, direção D e chamadas K no tempo de conclusão de cópias CUDA/HIP. H2D é principal; D2H complementar. Onze configurações e nove modelos de GPU, incluindo Draco3 e Sirius. Não há kernel de aplicação ou leitura de arquivos na janela.
+Trabalho da disciplina CMP223 (Análise de Desempenho de Sistemas Computacionais, PPGC/UFRGS), Henrique Hermany. Microbenchmark CUDA/HIP que mede cópias entre a memória do host (RAM) e a memória da GPU em 11 configurações host/GPU do PCAD.
 
-## Começar e retomar
+## Pergunta do estudo
 
-**[PROJETO.json](PROJETO.json)** é a entrada atual. Ler [CONTINUAR-AQUI.md](CONTINUAR-AQUI.md), conferir branch/HEAD/árvore e executar:
+Como o volume total transferido (B), o tipo de memória do host (M), a direção (D) e o número de chamadas (K) se associam ao tempo observado pelo host até a conclusão da cópia? H2D é o foco; D2H é complementar. O benchmark não executa kernel de aplicação: os resultados descrevem o serviço de transferência medido, não o desempenho isolado do enlace PCIe nem de uma GPU.
 
-```sh
-python3 scripts/verificar_estado_projeto.py --require-clean
-```
+Fatorial de 160 condições: 10 volumes de 1 KiB a 256 MiB; memória pageable ou pinned; H2D e D2H; K = 1, 4, 16 ou 64 chamadas que dividem o mesmo B.
 
-A configuração corrente deriva do escopo das onze plataformas. O Snakefile/config anteriores estão preservados em `workflow/historico/`. Documentos datados e handovers são evidência histórica, não decisões atuais. [Precedência e continuidade](docs/HISTORICO-E-ESTADO-ATUAL.md).
+## Estado em 30/10/2026
 
-## Etapa 2: candidata em revisão
+| Etapa | Situação | Onde |
+|---|---|---|
+| 1 — proposta | Entregue | tag `etapa1-2026-09-10` |
+| 2 — parcial | Pronta para revisão do autor; envio ao Moodle até 08/11/2026 | [apresentação](presentation/etapa2/CMP223-Etapa2-Entrega.pptx), [manuscrito parcial](manuscript/etapa2-parcial.md) |
+| 3 — piloto P20 | Concluído: 220 jobs (11 hosts × 20), N = 30 | [análise final](manuscript/etapa3-piloto-p20/analise-final-20261028/) |
+| 3 — confirmação | Lunaris, 28 jobs novos: 159/160 condições na meta | [confirmação](manuscript/etapa3-confirmacao/conf-lunaris-n30-j28-20261028/) |
+| 3 — campanha formal | **Concluída: 442 jobs, 1.750/1.760 combinações na meta pela média (99,4%), 1.753/1.760 pela mediana por job** | [análise](manuscript/etapa3-formal/analise-final-20261030T0200Z/), [efeitos](manuscript/etapa3-formal/efeitos-20261030/) |
+| 3 — relatório final ACM | A fazer | — |
 
-[**Decisões antes da nova apresentação**](docs/DECISOES-ANTES-DA-APRESENTACAO-ETAPA2.md) é a continuidade vigente: grade mantida, correção dos metadados, análise pareada e próxima onda Cidia/Sirius definida antes de reconstruir os artefatos. O [caderno científico v3](manuscript/base-cientifica-v3-20261026/CADERNO.md) acrescenta curvas de latência/banda, 800 contrastes pareados e diagnóstico de distribuição/ordem dos quinze jobs completos. Não aprova a amostra final. Os arquivos exatos da Etapa1 indicados pelo autor foram reconferidos e são idênticos aos preservados.
+Meta da Etapa 1 (Jain, cap. 13): IC95% com semi-amplitude relativa ≤ 5% por condição, usando a média de cada job como unidade amostral. A campanha formal usou N = 30 repetições e J por host fixado antes da coleta a partir do piloto (de 12 a 115 jobs). Decisão registrada em [docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md](docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md).
 
-[**Parecer crítico vigente**](docs/PARECER-CRITICO-ETAPA2-20261026.md): o pacote passou na conferência técnica, mas a apresentação e o relato precisam demonstrar melhor resultados de desempenho, ambiente/métodos e direção da campanha final. O rótulo anterior de prontidão foi retirado. A revisão está no ramo Codex; a branch padrão `main` ainda não a contém.
+## Principais resultados da campanha formal
 
-### Evolução da proposta
+- **Memória:** pinned compensa a partir de 64 KiB em H2D (ganho de 1,5 a 2,9 vezes); abaixo disso, é ligeiramente mais lento nas GPUs NVIDIA. Interação B × M × D nos 11 hosts.
+- **Fracionamento:** com K = 64, a latência fica de 32 a 94 vezes maior nos volumes pequenos e converge para ≈ 1 em 256 MiB com pinned.
+- **Enlace:** a banda de saturação acompanha a classe de enlace PCIe registrada (Gen4 ×16: 24–28 GB/s; Gen3 ×16: 9–12; Gen2: 3–7). Beagle e Saude têm a mesma GPU e 4 vezes de diferença de banda (Gen2 ×8 contra Gen3 ×16).
+- **Variabilidade:** picos raros dentro do job (absorvidos pela mediana por job) e uma alocação inteira mais lenta no Lunaris (job 833832, pageable D2H), relatada sem remoção.
 
-- [Comparativo completo Etapas 1, 2 e 3](docs/COMPARATIVO-ETAPAS-1-2-3.md).
-- [PowerPoint atual](presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pptx) e [PDF](presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pdf): **10 slides totais, sem apêndices**, para 10 minutos; modelo mais recente do VS Code, tabelas/gráficos editáveis e fontes nas notas.
-- [Guia de defesa](docs/GUIA-DEFESA-ETAPA2.md), [manuscrito](manuscript/etapa2-parcial.md) e [rubrica](docs/MATRIZ-REQUISITOS-ETAPA2.md).
-- [Fundamentação de N/J](docs/FUNDAMENTACAO-AMOSTRAGEM.md), com Jain e Kalibera/Jones, hipóteses e fórmulas.
-- [Caderno visual](manuscript/apresentacao-dados-20261026/CADERNO.md): 33 figuras dos onze jobs suplementares v2, preservando extremos e coortes.
+## Como os dados foram coletados
 
-A base histórica v2 tem 38 campanhas/153.600 observações: 20 principais/89.600, sete pilotos técnicos/11.200 e onze suplementares/52.800. Nenhuma das seis plataformas J3 demonstrou a meta em todas as 160 condições. As projeções históricas não são orçamento v3 ou jobs restantes.
+Cada job é um job Slurm em nó exclusivo, uma GPU, sem execução no frontend. O workload identifica cada job (`results/<host>/<CAMPANHA>_<host>_i<NN>_job<ID>_<início UTC>/`), grava `IDENTIFICACAO.json`, gera `.tar.gz` com `.sha256` e acrescenta uma linha ao registro da campanha, inclusive em falha ou tempo esgotado. Os jobs se encadeiam por dependências do Slurm (`afterok` + `--kill-on-invalid-dep`) e a corrente termina sozinha no J planejado. Scripts: `scripts/executar_piloto_v3.py`, `scripts/rastreio_piloto_v3.py`, `scripts/submeter_piloto_v3.py`, `scripts/estado_piloto_v3.py`.
 
-## Instrumento prospectivo e campanhas por host
+## Onde começar
 
-`benchmark/v3/` contém **completion-sync-v3-integrity**, sem hooks de falha na produção. Mantém K cópias + sincronização final e cinco aquecimentos de B inteiro; modifica padrão/sentinela e escreve H2D PASS após conferir a cópia. A preparação mudou: não agrupar automaticamente v2/v3.
+1. [docs/INDICE-ETAPA2.md](docs/INDICE-ETAPA2.md): índice dos documentos vigentes.
+2. [docs/CADERNO-ETAPA3-PILOTO-P20.md](docs/CADERNO-ETAPA3-PILOTO-P20.md): caderno datado do piloto, das confirmações e da campanha formal, com pergunta, evidência, interpretação permitida e limites de cada passo, inclusive as erratas.
+3. [docs/uso-de-ia.md](docs/uso-de-ia.md): uso de IA, responsabilidades e erros corrigidos.
 
-Validação em CUDA/Cidia 833261 e HIP/Sirius 833262: 264 casos adversariais e 512 observações positivas por backend. Fontes, logs e as primeiras três coletas v3 completas/14.400 observações estão no arquivo versionado `reproducibility/evidence-archives/v3-start-20261026.tar.gz`, com hash e índice em `docs/evolucao-20261026/`. Esse é um recorte histórico; a situação atual do Slurm exige nova consulta.
+## Limites declarados
 
-O plano científico revisto está em `workflow/plano-amostragem-v3-revisado-20261026.json`: piloto J20/N30, com critério explícito para a incerteza do desvio e análise de custo N/J antes da campanha final. O J8 original fica imutável como proveniência dos jobs já submetidos. `workflow/revisao-metodo-v3.json` retém novas submissões até implantar a revisão; jobs já enviados continuam. O dispatcher respeita essa retenção e a QoS normal. [Fundamentação e exemplos](docs/FUNDAMENTACAO-AMOSTRAGEM.md).
-
-Os recortes `v3-review-20261026.tar.gz` (oito jobs) e `v3-progress-20261026.tar.gz` (doze) são históricos. A base atual preservada é `v3-presentation-20261026T2206Z.tar.gz`: quinze jobs/72.000 observações. A contabilidade reconferida em26/10 às20:57BRT está em `docs/validacao-base-20261026/`; fila vazia. Cidia/Saude/Sirius mantêm, no mesmo N30 e política descrita,20/20/10min. Draco completou duas coletas em22min41–42s após o timeout20min; o próximo limite derivado é30min. O dispatcher lê `workflow/janelas-v3-20261026.json`; continua retido até implantação do plano revisto.
-
-## Reexecutar a análise
-
-```sh
-python3 scripts/reproduzir_candidata_etapa2.py --out /tmp/cmp223-reexecucao-nova
-```
-
-Usar destino novo. Dependências diretas: `reproducibility/requirements-apresentacao-dados.txt` (Python observado: 3.9.6, NumPy 2.0.2, Matplotlib 3.9.4). O comando extrai os arquivos versionados, reconstrói 3.200 médias principais, regenera figuras/balanço, confere tabelas numéricas e as duas séries do PPTX ativo (histograma e precisão), tabelas de IC suplementares e evidências/planejamento v3, fundamentação e custos. Não exige Git, GPU, Slurm ou SDK privado dos slides. Não reexecuta todo script R histórico nem repete medições físicas; fontes/ambientes/recibos R são preservados.
-
-Após commit e árvore limpa, `python3 scripts/preparar_candidata_revisada.py` cria `.tgz` com todos os arquivos rastreados e valida os bytes extraídos. O recibo `../entregas/ultima-candidata-revisada.json` identifica hash e commit; o estado aponta à versão correspondente. Runtime e banco Git não são incluídos. Autoria do PPTX usa SDK privado declarado no README da apresentação; os dados podem ser conferidos sem ele.
-
-Uso de IA em [docs/uso-de-ia.md](docs/uso-de-ia.md). Revisão e ensaio do autor pendentes; Moodle não submetido. A entrega parcial e a aprovação da campanha formal são estados distintos.
-
-## Jobs e duração da apresentação
-
-O enunciado não estabelece mínimo numérico de jobs para a parcial. Isso não certifica que esta candidata já demonstre progresso e validação suficientes. O piloto prospectivo é J20/N30 por configuração:220 jobs nas onze. Recorte final:15 completos/72.000 observações, fila vazia;205 pilotos por concluir. O J da campanha final ainda depende de variância/custo. Não confundir projeções históricas v2 com orçamento v3. [Roteiro cronometrado e respostas](docs/GUIA-DEFESA-ETAPA2.md).
+Comparações entre hosts são de sistemas completos (CPU, chipset, enlace, driver e GPU mudam juntos). O enlace e o estado da GPU são lidos antes e depois de cada job, não durante as cópias. ICs são individuais por condição, sem cobertura simultânea. O piloto e as confirmações ficam fora das estimativas formais. Nenhum job ou observação foi removido.

@@ -1,28 +1,40 @@
-# Índice atual da Etapa 2
+# Índice da Etapa 2 (com a Etapa 3 antecipada) — 30/10/2026
 
-**Candidata em revisão:** [parecer crítico](PARECER-CRITICO-ETAPA2-20261026.md). Validação técnica não é aprovação acadêmica; o parecer tem precedência sobre descrições anteriores de prontidão.
+Entrada normativa: [../PROJETO.json](../PROJETO.json). Documentos anteriores a 27/10 são históricos e não têm precedência sobre este índice ([HISTORICO-E-ESTADO-ATUAL.md](HISTORICO-E-ESTADO-ATUAL.md)).
 
-A entrada normativa da cópia atual é `../PROJETO.json`. Documentos datados/decks anteriores são históricos, com evidência ligada aos seus hashes. [Precedência e retomada](HISTORICO-E-ESTADO-ATUAL.md).
+## Apresentar
 
-## Entender e apresentar
+- [Apresentação da Etapa 2](../presentation/etapa2/CMP223-Etapa2-Entrega.pptx): 10 slides, ≈ 9 min 30 s, com notas de fala e fontes por slide. Gerador: `scripts/montar_etapa2_entrega.py`.
+- [Manuscrito parcial](../manuscript/etapa2-parcial.md), seção 12 para o piloto e a campanha formal.
+- [Guia de defesa](GUIA-DEFESA-ETAPA2.md).
 
-- [Comparativo integral Etapas1/2/3](COMPARATIVO-ETAPAS-1-2-3.md).
-- [PowerPoint atual](../presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pptx) e [PDF](../presentation/etapa2/CMP223-Etapa2-Apresentacao-10min.pdf):10 slides totais, sem apêndices; roteiro de 9min20s para apresentação de10min.
-- [Guia de defesa](GUIA-DEFESA-ETAPA2.md) e [fundamentação de N/J](FUNDAMENTACAO-AMOSTRAGEM.md).
-- [Manuscrito](../manuscript/etapa2-parcial.md), [rubrica](MATRIZ-REQUISITOS-ETAPA2.md), [aulas](SINCRONIZACAO-AULAS-2026-10-26.md) e [IA](uso-de-ia.md).
+## Decisões e método
 
-## Evidência e execução
+- [Decisão da campanha formal](DECISAO-CAMPANHA-FORMAL-ETAPA3.md): N = 30, J conservador por host, média principal e mediana por job secundária, fundamentação nas aulas.
+- [Caderno da Etapa 3](CADERNO-ETAPA3-PILOTO-P20.md): todas as decisões e resultados datados, inclusive erratas.
+- [Fundamentação da amostragem](FUNDAMENTACAO-AMOSTRAGEM.md), [comparativo das etapas](COMPARATIVO-ETAPAS-1-2-3.md), [rubrica](MATRIZ-REQUISITOS-ETAPA2.md), [aulas](SINCRONIZACAO-AULAS-2026-10-26.md), [uso de IA](uso-de-ia.md).
 
-- V2:38 campanhas congeladas, caderno de 33 figuras em `manuscript/apresentacao-dados-20261026/`, balanço/modelos em `manuscript/balanco-etapas-20261026/`.
-- V3:fontes limpos em `benchmark/v3/`, plano/snapshot em `workflow/`, validação e primeiras três campanhas preservadas em `reproducibility/evidence-archives/v3-start-20261026.tar.gz`.
-- `docs/apresentacao-10min-20261026/`: modelo, notas, revisão das dez páginas e recibo do pacote extraído. `docs/evolucao-20261026/` e demais recibos datados preservam revisões anteriores.
-- `analysis/dimensionar_v3.py`: quantis t/qui-quadrado testados e projeções por médias de jobs; não aprova formal automaticamente.
-- `pcad/submeter_restante_v3.py`: passagem limitada de submissão no diretório do lote, respeitando a cota e índices já registrados.
+## Planos registrados antes de cada coleta
 
-## Conferir e reconstruir
+| Campanha | Plano | Jobs | Resultado |
+|---|---|---:|---|
+| Piloto P20 | `workflow/piloto-v3-p20-20261027.json` | 220 | J e N necessários por host |
+| Confirmação N = 100 (Cidia) | `workflow/confirmacao-cidia-n100-j10-20261027.json` | 1 | Encerrada por tempo; premissa de custo errada (errata) |
+| Teste de SIGTERM | `workflow/teste-sigterm-lunaris-20261028.json` | 2 | Registro de tempo esgotado corrigido e testado |
+| Confirmação Lunaris | `workflow/confirmacao-lunaris-n30-j28-20261028.json` | 28 | 159/160 condições na meta |
+| Campanha formal | `workflow/campanha-formal-etapa3-20261028.json` | 442 | 1.750/1.760 na meta pela média |
 
-`python3 scripts/verificar_estado_projeto.py --require-clean` confere contrato e fontes atuais. `python3 scripts/reproduzir_candidata_etapa2.py --out DESTINO_NOVO` reconstrói o recorte entregue, incluindo dados iniciais v3, sem Slurm/GPU. Após commit, o empacotador cria o `.tgz` e valida uma extração nova; o recibo identifica exatamente a fonte e o arquivo. Reexecução física, todos os scripts R e SDK privado de autoria do PPTX não são prometidos por esse comando.
+## Resultados e análises
 
-O próximo passo científico é terminar o lote finito por host e fixar N/J da campanha separada. A próxima ação acadêmica da parcial é revisão/ensaio do autor. Nenhum host está declarado cientificamente concluído apenas por terminar jobs; Moodle não submetido.
+- Piloto: `manuscript/etapa3-piloto-p20/analise-final-20261028/` (`analysis/piloto_p20.py`, `analysis/piloto_p20_mediana.py`, `analysis/piloto_p20_custo_n.py`).
+- Campanha formal: `manuscript/etapa3-formal/analise-final-20261030T0200Z/`; efeitos em `manuscript/etapa3-formal/efeitos-20261030/` (`analysis/efeitos_formal.R`, R/ggplot2 no pack Guix 832008).
+- Figuras dos slides: `presentation/etapa2/figuras/`, com os CSVs de dados e os logs Slurm.
+- Base histórica v2 e lote v3 de 26/10: `reproducibility/evidence-archives/`, `manuscript/base-cientifica-v3-20261026/`, `manuscript/apresentacao-dados-20261026/`.
 
-Revisão de duração/modelo e recorte final15 jobs: `apresentacao-10min-20261026/`. Os detalhes metodológicos estão nas notas e nos cadernos, não em slides adicionais.
+## Dados brutos por job
+
+Ficam no PCAD (`~/cmp223-etapa3-piloto-runs/` e `~/cmp223-etapa3-runs/`), um `.tar.gz` por job com `.sha256`. Os registros `registro-*.jsonl` versionados nas pastas de análise identificam cada pacote pelo SHA256.
+
+## Consultar a execução (no PCAD)
+
+`python3 <snapshot>/scripts/estado_piloto_v3.py --root <snapshot>` mostra o estado por host. Todas as campanhas acima estão concluídas.

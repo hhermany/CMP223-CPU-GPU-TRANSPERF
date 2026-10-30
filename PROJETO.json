@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "branch": "codex/etapa2-auditoria-2026-10-26",
-  "read_first": "CONTINUAR-AQUI.md",
+  "branch": "etapa3",
+  "read_first": "README.md",
   "scientific_scope": "workflow/escopo-etapa2.json",
   "delivery_state": "workflow/entrega-etapa2.json",
   "current_config": "workflow/config.yaml",
@@ -22,7 +22,7 @@
     "main_slides": 10,
     "appendix_slides": 0,
     "duration_minutes": 10,
-    "script_seconds": 570,
+    "script_seconds": 565,
     "native_chart_series": 2,
     "chart_data_keys": [
       "draco_sturges",
@@ -43,7 +43,7 @@
       "slurm": "workflow/figura-slide-etapa2.sbatch",
       "input": "manuscript/etapa3-formal/analise-final-20261030T0200Z/condicoes.csv"
     },
-    "sha256": "fbfc5eb34a7020d4e696d3080f2df93d9dffe7ea26bcf8d93981e459d8401858",
+    "sha256": "c2c9b639e5897890017a1dd09149c55b63cc9284f6a34d760e5bf007a1fa4425",
     "jobs_slide_sources": [
       "manuscript/etapa3-piloto-p20/analise-final-20261028/resumo.json",
       "manuscript/etapa3-confirmacao/conf-lunaris-n30-j28-20261028/resumo.json",
@@ -63,10 +63,20 @@
   "historical_records": "docs/HISTORICO-E-ESTADO-ATUAL.md",
   "moodle_submission": "NOT_EXECUTED",
   "scientific_sampling_plan": "workflow/plano-amostragem-v3-revisado-20261026.json",
-  "submission_hold": "workflow/revisao-metodo-v3.json",
+  "submission_hold": "superseded by workflow/liberacao-campanha-formal-etapa3-20261028.json",
   "critical_review": "docs/PARECER-CRITICO-ETAPA2-20261026.md",
-  "scientific_delivery_status": "REVISION_REQUIRED",
+  "scientific_delivery_status": "FORMAL_CAMPAIGN_COMPLETE_AUTHOR_REVIEW_PENDING",
   "experimental_decisions": "docs/DECISOES-ANTES-DA-APRESENTACAO-ETAPA2.md",
   "current_scientific_notebook": "manuscript/base-cientifica-v3-20261026/CADERNO.md",
-  "scientific_validation_evidence": "docs/validacao-base-20261026"
+  "scientific_validation_evidence": "docs/validacao-base-20261026",
+  "formal_campaign": {
+    "plan": "workflow/campanha-formal-etapa3-20261028.json",
+    "decision": "docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md",
+    "analysis": "manuscript/etapa3-formal/analise-final-20261030T0200Z",
+    "effects": "manuscript/etapa3-formal/efeitos-20261030",
+    "jobs": 442,
+    "meeting_target_mean": "1750/1760",
+    "meeting_target_median": "1753/1760"
+  },
+  "notebook": "docs/CADERNO-ETAPA3-PILOTO-P20.md"
 }
