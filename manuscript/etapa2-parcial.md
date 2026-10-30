@@ -4,6 +4,9 @@
 
 # Análise experimental de transferências RAM–GPU: progresso e validação dos métodos
 
+> **Atualização de 30/10/2026:** o piloto P20 e a campanha formal da Etapa 3 foram concluídos (442 jobs; 1.750/1.760 combinações na meta). Ver a [seção 12](#12-piloto-p20-e-campanha-formal-a-etapa-3-antecipada-27-a-30102026); as seções 1 a 11 descrevem o estado até 26/10.
+
+
 Esta parcial retoma a proposta da Etapa 1 e mostra o que foi executado, o que mudou depois dos pilotos e o que ainda precisa ser validado. A base principal revisada reúne 20 jobs e 89.600 medidas em oito nós. Nenhum dos seis nós com replicação entre jobs atinge a meta de semi-amplitude relativa de 5% em todas as 160 condições. Os dez jobs coletados em 25/10 pertencem a uma calibração separada: têm um job por nó e não são resultados finais.
 
 
@@ -313,3 +316,25 @@ A revisão do autor exigiu distinguir160 condições, N observações internas, 
 Oito jobs v3/38.400 observações preservados sustentam um exemplo real: na pior condiçãoCidia, CV8,797% e J3 dão21,85% de semi-amplitude; J15 projeta4,872%, enquanto a sensibilidade dos parâmetros leva a323. Isso expõe a fragilidade do piloto curto, em vez de apresentar um orçamento arbitrário. PrefixosN e duração foram reconstruídos por `analysis/fundamentar_campanha.py`.
 
 N30/160 condições implica4.800 janelas,102.000 chamadas medidas e aproximadamente1,953TiB de payload nas APIs incluindo aquecimento/preparação/check. A duração integral Slurm, compilação e janelas são separadas. Limites por host derivam da duração completa, predição individual condicional e reserva declarada, com timeout preservado como censura. A média/IC v3 e os gráficos históricos seguem o checklist recebido; dados/limites permanecem reais e rastreáveis.
+
+## 12. Piloto P20 e campanha formal: a Etapa 3 antecipada (27 a 30/10/2026)
+
+> As seções 1 a 11 registram o estado até 26/10. Onde houver divergência, esta seção e o caderno `docs/CADERNO-ETAPA3-PILOTO-P20.md` têm precedência.
+
+### Dimensionamento pelo piloto
+
+O piloto P20 rodou 20 jobs de 30 repetições em cada uma das 11 configurações (220 jobs), com o mesmo instrumento v3 e a média de cada job como unidade amostral. Para cada host, o J necessário para IC95% com semi-amplitude relativa ≤ 5% na pior das 160 condições variou de 8 (Sirius, Blaise) a 63 (Grace2); no Tupi4, picos raros dentro do job tornavam a meta da média inviável. As condições críticas são de volume pequeno, com variância quase toda dentro do job e autocorrelação entre repetições próxima de zero. Uma primeira recomendação de N = 100 foi retirada por errata: o custo de cada repetição da grade é de 7 a 60 s conforme o host, e não ≈ 1 s, então aumentar N não reduz o custo total.
+
+Uma confirmação registrada antes da coleta, no Lunaris com N = 30 e J = 28, atingiu a meta em 159 das 160 condições; a exceção, 5,01%, ocorreu na condição que o piloto apontava como a mais difícil.
+
+### Campanha formal
+
+Decisão do autor em 28/10: N = 30; J por host conservador (limite superior 95% do desvio entre jobs), o maior entre o do estimando principal (média das médias de job) e o do secundário (média das medianas de job, robusta a picos raros). Foram 442 jobs, de 12 (Sirius) a 115 (Grace2), sem nenhuma falha. A meta foi atingida em 1.750 das 1.760 combinações host × condição pela média (99,4%) e em 1.753 pela mediana por job (99,6%). Das 10 exceções pela média, 3 são picos raros dentro do job, absorvidos pela mediana, e 7 vêm de um único job do Lunaris (833832), mais lento de 1,9 a 2,7 vezes só em pageable D2H, efeito entre jobs que nenhum estimando absorve. O estado do host registrado antes e depois desse job não o distingue dos outros 27; a causa não foi identificada e o job permanece nos dados.
+
+### Efeitos
+
+Com os dados formais: pinned tem menor latência média em 62 a 80 dos 80 pares por host e compensa a partir de 64 KiB em H2D, com ganho máximo de 1,5 a 2,9 vezes; fracionar o mesmo volume em K = 64 chamadas aumenta a latência de 32 a 94 vezes nos volumes pequenos e quase nada em 256 MiB com pinned; a banda de saturação acompanha a classe de enlace PCIe registrada, inclusive entre hosts com a mesma GPU (Saude 12,0 GB/s em Gen3 ×16; Beagle 3,2 GB/s em Gen2 ×8). As comparações entre hosts são de sistemas completos.
+
+### O que falta para a Etapa 3
+
+Modelos por regime de volume, validados em jobs retidos; investigação do job 833832; e o relatório final ACM. Pontos levados ao professor na apresentação: a adequação da mediana por job como estimando secundário, o tratamento do job anômalo do Lunaris, a normalização das comparações pelo enlace e a abordagem de modelos por regime.
