@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "archive": "/home/users/hhermany/cmp223-entregas/CMP223-Etapa2-dados-brutos-20261030T0332Z.tgz",
+  "sha256": "b8c35eeefe787114eff6ca22ffe4731f5f4b2d1136f8d229ec1632886d50963e",
+  "bytes": 321796090,
+  "files": 1405,
+  "checksum_mismatches": [],
+  "reproduction": {
+    "status": "PASS",
+    "jobs": 442,
+    "archives_bad": [],
+    "csv_bad": [],
+    "cells": 1760,
+    "compared_values": 7040,
+    "max_relative_difference": {
+      "mean_ms": 0.0,
+      "h_rel": 4.286394813402523e-16,
+      "median_ms": 0.0,
+      "h_rel_median": 2.585548018106792e-16
+    },
+    "scope": "Reprodução das médias, medianas e h_rel da campanha formal a partir dos 442 pacotes brutos"
+  },
+  "source_commit": "6ae371e7e98cad5d33b18e453ecadb2673310b26"
+}
