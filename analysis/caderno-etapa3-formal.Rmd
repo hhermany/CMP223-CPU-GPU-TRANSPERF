@@ -1,0 +1,109 @@
+---
+title: "Campanha formal da Etapa 3: precisão e efeitos B × M × D × K"
+subtitle: "CMP223 — Transferências RAM–GPU no PCAD · Henrique Hermany · PPGC/UFRGS"
+date: "Gerado em `r format(Sys.time(), '%d/%m/%Y %H:%M %Z')`"
+output:
+  html_document:
+    toc: true
+    self_contained: true
+params:
+  analise: "manuscript/etapa3-formal/analise-final-20261030T0200Z"
+  figuras: "presentation/etapa2/figuras"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.width = 10, fig.height = 6.5, dpi = 120)
+suppressPackageStartupMessages({library(readr); library(dplyr); library(tidyr); library(ggplot2)})
+tema <- theme_minimal(base_size = 11) + theme(panel.grid.minor = element_blank(), legend.position = "bottom")
+gpu <- c(beagle = "GTX 1080 Ti", saude = "GTX 1080 Ti", cidia = "RTX 2080 Ti", poti2 = "RTX 4070", tupi4 = "RTX 4090",
+         grace2 = "L40S", lunaris = "RX 7900 XT", sirius = "RX 7900 XT", hype5 = "Tesla K80", draco3 = "Tesla K20m", blaise = "Tesla P100")
+```
+
+## Pergunta
+
+Como o volume transferido (B), a memória do host (M, pageable ou pinned), a direção (D, H2D ou D2H) e o número de chamadas (K) se associam ao tempo até a conclusão da cópia, observado pelo host, em 11 configurações do PCAD? E a campanha atingiu a meta de precisão da Etapa 1: IC95% com semi-amplitude relativa ≤ 5% por condição (Jain, cap. 13)?
+
+## Dados e unidade amostral
+
+Campanha `CMP223-E3-FORMAL`: 442 jobs Slurm, N = 30 repetições de cada uma das 160 condições por job, J por host fixado antes da coleta pelo piloto P20 (`workflow/campanha-formal-etapa3-20261028.json`). Cada job resume cada condição pela média e pela mediana das 30 repetições; o IC é o t entre as J médias (ou medianas) de job, com pesos iguais. As repetições não são tratadas como réplicas independentes.
+
+```{r dados}
+cond <- read_csv(file.path(params$analise, "condicoes.csv"), show_col_types = FALSE)
+med <- read_csv(file.path(params$analise, "mediana-condicoes.csv"), show_col_types = FALSE)
+stopifnot(nrow(cond) == 11 * 160, nrow(med) == 11 * 160, all(cond$N == 30))
+cond |> distinct(node, J) |> arrange(J) |> mutate(gpu = gpu[node]) |> knitr::kable(col.names = c("Host", "J (jobs)", "GPU"))
+```
+
+## Precisão: a meta foi atingida?
+
+```{r precisao}
+prec <- cond |> group_by(node) |> summarise(J = first(J), media_na_meta = sum(h_rel <= 0.05), maior_h_media = max(h_rel)) |>
+  left_join(med |> group_by(node) |> summarise(mediana_na_meta = sum(h_rel_median <= 0.05), maior_h_mediana = max(h_rel_median)), by = "node") |>
+  arrange(J)
+knitr::kable(prec |> mutate(across(starts_with("maior"), ~ sprintf("%.2f%%", 100 * .x))),
+             col.names = c("Host", "J", "Na meta (média)", "Maior h (média)", "Na meta (mediana)", "Maior h (mediana)"))
+```
+
+Total: **`r sum(prec$media_na_meta)` de `r 11 * 160`** combinações host × condição na meta pela média e **`r sum(prec$mediana_na_meta)`** pela mediana por job.
+
+```{r fora}
+cond |> filter(h_rel > 0.05) |> transmute(node, B_KiB = bytes / 1024, memory, direction, k, h_rel = sprintf("%.2f%%", 100 * h_rel)) |>
+  knitr::kable(col.names = c("Host", "B (KiB)", "M", "D", "K", "h (média)"))
+```
+
+**Interpretação:** as exceções de Beagle, Saude e Hype5 são condições pequenas que ficam na meta pela mediana: picos raros dentro do job. As sete do Lunaris vêm de um único job (833832) mais lento em pageable D2H, efeito entre jobs que nenhum dos dois estimandos absorve. Nenhum job foi removido.
+
+## Efeito da memória: pinned × pageable
+
+```{r memoria}
+r <- cond |> filter(k == 1) |> select(node, direction, bytes, memory, mean_ms) |>
+  pivot_wider(names_from = memory, values_from = mean_ms) |> mutate(razao = pageable / pinned, host = paste(node, gpu[node]))
+ggplot(r, aes(bytes / 1024, razao, colour = direction)) + geom_hline(yintercept = 1, colour = "grey50") + geom_line() + geom_point(size = 1) +
+  facet_wrap(~host, ncol = 4) + scale_x_log10() + scale_y_log10() +
+  labs(x = "B (KiB, escala log)", y = "latência pageable / pinned", colour = NULL, title = "Acima de 1, pinned é mais rápido (K = 1)") + tema
+r |> group_by(direction) |> summarise(menor_B_com_pinned_mais_rapido_em_todos_os_hosts_KiB = min(bytes[sapply(bytes, function(b) all(razao[bytes == b] > 1))]) / 1024) |>
+  knitr::kable(col.names = c("D", "Menor B em que pinned é mais rápido em todos os hosts (KiB)"))
+```
+
+**Interpretação:** o efeito da memória depende do volume e da direção (interação B × M × D), com a mesma forma nos 11 hosts.
+
+## Efeito de fracionar o volume em K chamadas
+
+```{r k}
+kk <- cond |> group_by(node, memory, direction, bytes) |> mutate(razao = mean_ms / mean_ms[k == 1]) |> ungroup() |> filter(k == 64)
+kk |> group_by(memory, direction) |> summarise(razao_1KiB = sprintf("%.0f a %.0f", min(razao[bytes == 1024]), max(razao[bytes == 1024])),
+                                              razao_256MiB = sprintf("%.2f a %.2f", min(razao[bytes == 268435456]), max(razao[bytes == 268435456])), .groups = "drop") |>
+  knitr::kable(col.names = c("M", "D", "K=64 / K=1 em 1 KiB", "K=64 / K=1 em 256 MiB"))
+```
+
+**Interpretação:** nos volumes pequenos, o custo fixo por chamada domina; nos grandes, fracionar quase não custa com pinned.
+
+## Banda de saturação e enlace PCIe
+
+```{r enlace}
+e <- read_csv(file.path(params$figuras, "enlace-banda-hosts.csv"), show_col_types = FALSE) |> filter(memory == "pinned") |>
+  select(node, gpu, link, direction, gbps) |> pivot_wider(names_from = direction, values_from = gbps) |> arrange(desc(H2D))
+knitr::kable(e, digits = 1, col.names = c("Host", "GPU", "Enlace registrado", "Pinned D2H (GB/s)", "Pinned H2D (GB/s)"))
+```
+
+**Interpretação:** a banda se agrupa pela classe de enlace, inclusive entre hosts com a mesma GPU. O enlace foi lido após cada job e não durante as cópias; CPU, chipset e driver também mudam entre hosts, então a associação não isola a causa.
+
+## Dois tipos de variabilidade
+
+```{r variabilidade, fig.height = 5}
+pk <- read_csv(file.path(params$figuras, "variabilidade-pico.csv"), show_col_types = FALSE) |> transmute(painel = "A. Pico dentro de um job (Hype5, 16 KiB pinned D2H)", x = repeticao, y = relativa)
+lu <- read_csv(file.path(params$figuras, "variabilidade-lunaris.csv"), show_col_types = FALSE) |> transmute(painel = "B. Mediana de cada job (Lunaris, 256 KiB pageable D2H)", x = ordem, y = relativa)
+ggplot(bind_rows(pk, lu), aes(x, y)) + geom_hline(yintercept = 1, colour = "grey60") + geom_point() +
+  facet_wrap(~painel, ncol = 1, scales = "free_x") + scale_y_log10() + labs(x = "repetição (A) · job em ordem de execução (B)", y = "relativo à mediana") + tema
+```
+
+## Limites
+
+ICs individuais por condição, sem cobertura simultânea; condicionais a médias de job aproximadamente independentes e estáveis no período de 28 e 29/10/2026. Comparações entre hosts são de sistemas completos. O workload é o primitivo de cópia, sem aplicação. O piloto e as confirmações não entram nestas estimativas.
+
+## Proveniência
+
+```{r proveniencia}
+tools::md5sum(c(file.path(params$analise, c("condicoes.csv", "mediana-condicoes.csv")), file.path(params$figuras, c("enlace-banda-hosts.csv", "variabilidade-pico.csv", "variabilidade-lunaris.csv"))))
+sessionInfo()
+```

@@ -35,8 +35,9 @@ Cada job é um job Slurm em nó exclusivo, uma GPU, sem execução no frontend. 
 ## Onde começar
 
 1. [docs/INDICE-ETAPA2.md](docs/INDICE-ETAPA2.md): índice dos documentos vigentes.
-2. [docs/CADERNO-ETAPA3-PILOTO-P20.md](docs/CADERNO-ETAPA3-PILOTO-P20.md): caderno datado do piloto, das confirmações e da campanha formal, com pergunta, evidência, interpretação permitida e limites de cada passo, inclusive as erratas.
-3. [docs/uso-de-ia.md](docs/uso-de-ia.md): uso de IA, responsabilidades e erros corrigidos.
+2. [Caderno literário da campanha formal](manuscript/etapa3-formal/caderno/caderno-etapa3-formal.html) (RMarkdown renderizado no R do Guix via Slurm; fonte `analysis/caderno-etapa3-formal.Rmd`): pergunta, código, tabelas, figuras e interpretação.
+3. [docs/CADERNO-ETAPA3-PILOTO-P20.md](docs/CADERNO-ETAPA3-PILOTO-P20.md): caderno datado do piloto, das confirmações e da campanha formal, com pergunta, evidência, interpretação permitida e limites de cada passo, inclusive as erratas.
+4. [docs/uso-de-ia.md](docs/uso-de-ia.md): uso de IA, responsabilidades e erros corrigidos.
 
 ## Limites declarados
 
