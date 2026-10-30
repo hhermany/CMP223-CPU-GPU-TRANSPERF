@@ -44,11 +44,12 @@
       "slurm_job": "833333",
       "input": "manuscript/base-cientifica-v3-20261026/conditions.csv"
     },
-    "sha256": "6b25e74a4f51688146067e4ef3272c67f119a41a50e87a08903c6eab2ce52866",
+    "sha256": "2b27c210ec7caacc6f3c9c7265a3fffecf74af6a91984b3e9f9567603076e7e7",
     "jobs_slide_sources": [
       "manuscript/etapa3-piloto-p20/analise-final-20261028/resumo.json",
       "manuscript/etapa3-confirmacao/conf-lunaris-n30-j28-20261028/resumo.json",
-      "workflow/campanha-formal-etapa3-20261028.json"
+      "workflow/campanha-formal-etapa3-20261028.json",
+      "manuscript/etapa3-formal/analise-final-20261030T0200Z"
     ]
   },
   "comparison": "docs/COMPARATIVO-ETAPAS-1-2-3.md",

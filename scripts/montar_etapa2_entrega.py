@@ -173,6 +173,14 @@ NOTES = {
 PILOT = 'manuscript/etapa3-piloto-p20/analise-final-20261028/resumo.json'
 CONFIRM = 'manuscript/etapa3-confirmacao/conf-lunaris-n30-j28-20261028/resumo.json'
 FORMAL = 'workflow/campanha-formal-etapa3-20261028.json'
+FORMAL_RESULT = 'manuscript/etapa3-formal/analise-final-20261030T0200Z'
+
+
+def formal_result():
+    mean = json.load(open(FORMAL_RESULT + '/resumo.json'))['platforms']
+    median = json.load(open(FORMAL_RESULT + '/mediana-resumo.json'))
+    return (sum(d['conditions_meeting_target'] for d in mean if 'J_needed_worst' in d),
+            sum(d['meta_mediana'] for d in median), 160 * len(median))
 
 
 def jobs_table_values():
@@ -204,12 +212,14 @@ def edit_jobs_table(xml, values):
 
 
 VALUES, CONF, FORMAL_TOTAL = jobs_table_values()
+F_MEAN, F_MEDIAN, F_CELLS = formal_result()
+PCT = ('%.1f' % (100 * F_MEAN / F_CELLS)).replace('.', ',')  # vírgula decimal
 EDITS[8] = [
     ('QUANTOS JOBS?', 'PILOTO E CONFIRMAÇÃO'),
     ('Projeção histórica: ponto de partida, com limites', 'Quantos jobs bastam? Depende do host'),
     ('V2: apenas J3, N30', 'Piloto v3: 220 jobs, N = 30'),
     ('Pior das 160 condições', 'Lunaris, 28 jobs novos: %d/160' % CONF['conditions_meeting_target']),
-    ('Variância ×1,2: sensibilidade', 'Formal: %d jobs em andamento' % FORMAL_TOTAL),
+    ('Variância ×1,2: sensibilidade', 'Formal: %s/%s na meta' % (f'{F_MEAN:,}'.replace(',', '.'), f'{F_CELLS:,}'.replace(',', '.'))),
     ('J final v3 ainda não fechado.', 'N = 30 e J definido por host.'),
     ('* J total condicional, não jobs restantes. — = sem projeção segura. Jain, cap.13; Kalibera/Jones, §9.',
      '* Piloto: J pontual na pior das 160 condições. Formal: σ no limite superior 95%, maior entre média e mediana '
@@ -217,7 +227,7 @@ EDITS[8] = [
 ]
 EDITS[10] = [
     ('Completar piloto por host; fixar N/J, seeds e população', 'Piloto concluído: N = 30 e J por host fixados'),
-    ('Executar campanhas e relatar a precisão alcançada', 'Campanha formal em andamento: %d jobs, 11 hosts' % FORMAL_TOTAL),
+    ('Executar campanhas e relatar a precisão alcançada', 'Formal: %d jobs; %s%% das condições na meta' % (FORMAL_TOTAL, PCT)),
 ]
 NOTES[8] = ['TEMPO SUGERIDO: 80s', 'FALA',
     'A meta da proposta é a de Jain: IC de 95%% com erro de até 5%% da média. O piloto rodou 20 jobs de 30 repetições '
@@ -227,17 +237,22 @@ NOTES[8] = ['TEMPO SUGERIDO: 80s', 'FALA',
     'comprovar o método, rodamos no Lunaris o número formal, 28 jobs, em dados novos, com a previsão registrada antes: '
     'a meta foi atingida em %d das 160 condições, e a exceção ficou em 5,01%%, na condição que o piloto apontava como '
     'a mais difícil. No Tupi4, picos raros tornam a meta da média inviável; por isso a campanha formal também reporta a '
-    'mediana de cada job, definida antes da coleta.' % CONF['conditions_meeting_target'],
+    'mediana de cada job, definida antes da coleta. A campanha formal, com esses números fixados antes, terminou: '
+    '%d jobs, e %d das %d combinações de host e condição atingiram a meta pela média, %d pela mediana.'
+    % (CONF['conditions_meeting_target'], FORMAL_TOTAL, F_MEAN, F_CELLS, F_MEDIAN),
     '', 'MÉTODO E FONTES',
     'Piloto P20: %s (job Slurm 833774), 220 jobs, 26 a 28/10/2026, nenhuma falha. J pontual: menor J com '
     't(0,975; J−1)·CV/√J ≤ 0,05 na pior condição, com o CV entre médias de job. J formal: CV no limite superior 95%% '
     '(qui-quadrado), maior entre o estimando principal (média das médias de job) e o secundário (média das medianas de '
     'job, analysis/piloto_p20_mediana.py, job 833775), em %s. Confirmação: %s, plano registrado antes da coleta '
     '(commit a7b752f), previsão 160/160 e maior h_rel 3,61%%; observado %d/160, maior %.2f%%. Errata de 27/10: o custo por '
-    'repetição é de 7 a 60 s conforme o host, por isso N = 30 é o mais barato. Decisão: docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md.'
-    % (PILOT, FORMAL, CONFIRM, CONF['conditions_meeting_target'], 100 * CONF['max_h_rel'])]
-NOTES[10][2] = (NOTES[10][2] + ' O piloto já fixou N = 30 e o número de jobs de cada host, e a campanha formal da '
-                'Etapa 3 está em execução com esses números.')
+    'repetição é de 7 a 60 s conforme o host, por isso N = 30 é o mais barato. Decisão: docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md. '
+    'Campanha formal: %s (job 834504), nenhuma falha; exceções pela média: 3 condições pequenas de picos raros (Beagle, Saude, '
+    'Hype5), absorvidas pela mediana, e 7 do job 833832 do Lunaris (pageable D2H).'
+    % (PILOT, FORMAL, CONFIRM, CONF['conditions_meeting_target'], 100 * CONF['max_h_rel'], FORMAL_RESULT)]
+NOTES[10][2] = (NOTES[10][2] + ' O piloto fixou N = 30 e o número de jobs de cada host, e a campanha formal da Etapa 3 '
+                'já foi executada com esses números: %s%% das condições na meta pela média. Falta analisar os efeitos e '
+                'escrever o relatório final.' % PCT)
 
 
 def main(src, figure, out):
