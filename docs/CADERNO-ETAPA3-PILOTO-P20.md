@@ -272,3 +272,27 @@ Interpretação permitida: o estado registrado nos instantes antes e depois não
 ## Pacote da entrega da Etapa 2 — 29/10/2026
 
 `scripts/preparar_candidata_revisada.py` gerou `~/cmp223-entregas/CMP223-Etapa2-HenriqueHermany-20261030T0224Z.tgz` (94,8 MB, commit `495b96d`, com SHA256) a partir de todos os arquivos rastreados pelo Git. A verificação por reexecução do pacote extraído **falhou**: `analysis/apresentacao_dados.py` exige `matplotlib`, ausente no Python do PCAD (esses scripts foram executados antes no runtime local do Codex). O pacote não deve ser entregue como validado até essa verificação ser resolvida. Os dados brutos por job do piloto (99 MB), das confirmações (7 MB) e da campanha formal (208 MB) ficam nos diretórios de execução do PCAD; o pacote contém os registros com o SHA256 de cada pacote de job, mas não os pacotes.
+
+## Efeitos B × M × D × K na campanha formal — 29/10/2026
+
+Análise: `analysis/efeitos_formal.R` (R/ggplot2 no pack Guix 832008, job Slurm 834506), a partir de `manuscript/etapa3-formal/analise-final-20261030T0200Z/condicoes.csv` (média entre jobs das médias de job, IC t entre jobs; J por host, N = 30). Saídas em `manuscript/etapa3-formal/efeitos-20261030/`: banda por volume, ganho do pinned, efeito de K e três tabelas.
+
+**1. Banda de saturação (256 MiB, K = 1, pinned) acompanha o enlace PCIe registrado:**
+
+| Enlace registrado (pós-execução, sysfs) | Hosts | Banda pinned H2D / D2H (GB/s) |
+|---|---|---|
+| Gen4 ×16 (16 GT/s) | poti2, tupi4, grace2, lunaris, sirius | 23,9–28,0 / 25,5–28,1 |
+| Gen3 ×16 (8 GT/s) | saude, blaise, hype5 | 9,1–12,0 / 10,2–13,2 |
+| Gen2 ×16 (5 GT/s) | draco3 | 6,2 / 6,7 |
+| Gen2 ×8 (5 GT/s; placa aceita ×16) | beagle | 3,2 / 3,4 |
+| não disponível no sysfs | cidia | 7,3 / 7,9 |
+
+Beagle e Saude têm a mesma GPU (GTX 1080 Ti) e diferem cerca de 4 vezes na banda; o enlace registrado (Gen2 ×8 contra Gen3 ×16) é compatível com essa diferença. O enlace foi lido depois da execução e não foi monitorado durante as cópias.
+
+**2. Memória: pinned compensa a partir de volumes médios, com interação B × M × D.** Com K = 1, a latência pageable/pinned em H2D fica abaixo de 1 até 16 KiB nos hosts NVIDIA (pinned ligeiramente mais lento) e passa de 1 a partir de 64 KiB em todos os hosts; em D2H, pinned é mais rápido desde 1 KiB na maioria dos hosts. O ganho máximo do pinned fica entre 1,5 e 2,9 vezes, perto de 256 KiB a 1 MiB, e diminui nos volumes grandes. Exceção: no Lunaris, o caminho pageable tem uma queda de banda em 4 MiB, e o ganho do pinned chega a 6,3 vezes ali (`pinned-vs-pageable-k1.csv`).
+
+**3. Fracionar o mesmo volume em K chamadas custa caro nos volumes pequenos.** Em H2D, com K = 64, a latência fica de 32 a 94 vezes maior que com K = 1 nos volumes pequenos (custo fixo por chamada), e converge para 1,01–1,06 em 256 MiB com pinned. Com pageable, o custo residual em 256 MiB é maior (1,12–1,56; Lunaris 4,0). Há interação B × K × M (`efeito-k-h2d.csv`).
+
+**Interpretação permitida:** os efeitos de B, M e K são grandes, dependem uns dos outros e se repetem com a mesma forma nos 11 hosts; a escala da banda acompanha a classe de enlace PCIe registrada. Comparações entre hosts continuam sendo de sistemas completos (CPU, chipset, enlace, driver e GPU mudam juntos); a associação com o enlace não isola a causa.
+
+**O que não se pode afirmar:** que o enlace seja a única causa das diferenças de banda; o mecanismo da queda pageable do Lunaris em 4 MiB; resultados para aplicações reais (o workload é o primitivo de cópia).
