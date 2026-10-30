@@ -60,10 +60,12 @@ def main():
                 if m.isdir():dest.mkdir(parents=True,exist_ok=True)
                 elif m.isfile():dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(t.extractfile(m).read())
         extracted=tmp/out.name
-        cmd=[sys.executable,str(extracted/'scripts/reproduzir_candidata_etapa2.py'),'--root',str(extracted),'--out',str(tmp/'replay')]
+        # Verificação com biblioteca padrão (o PCAD não tem matplotlib); a reprodução a partir dos brutos
+        # por job fica no pacote de dados (scripts/empacotar_dados_etapa3.py).
+        cmd=[sys.executable,str(extracted/'scripts/verificar_pacote_etapa2.py'),'--root',str(extracted),'--out',str(tmp/'replay')]
         r=subprocess.run(cmd,capture_output=True,text=True)
         log=out.parent/(out.name+'-validation.log');log.write_text(r.stdout+'\n'+r.stderr)
-        if r.returncode:raise SystemExit('Falha na reexecução do pacote extraído; ver '+str(log))
+        if r.returncode:raise SystemExit('Falha na verificação do pacote extraído; ver '+str(log))
         validation=json.loads((tmp/'replay/validation.json').read_text())
     result=dict(status='VALIDATED_CANDIDATE_READY_FOR_AUTHOR_REVIEW',archive=str(archive),sha256=sha(archive),bytes=archive.stat().st_size,
         source_commit=commit,archived_files=len(files)+1,analytical_validation=validation,
