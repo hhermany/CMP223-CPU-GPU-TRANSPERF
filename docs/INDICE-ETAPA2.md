@@ -27,6 +27,7 @@ Entrada normativa: [../PROJETO.json](../PROJETO.json). Documentos anteriores a 2
 ## Resultados e análises
 
 - Piloto: `manuscript/etapa3-piloto-p20/analise-final-20261028/` (`analysis/piloto_p20.py`, `analysis/piloto_p20_mediana.py`, `analysis/piloto_p20_custo_n.py`).
+- [Caderno literário da campanha formal](../manuscript/etapa3-formal/caderno/caderno-etapa3-formal.html), gerado de `analysis/caderno-etapa3-formal.Rmd` por `workflow/caderno-etapa3-formal.sbatch` (RMarkdown no pack Guix 832008).
 - Campanha formal: `manuscript/etapa3-formal/analise-final-20261030T0200Z/`; efeitos em `manuscript/etapa3-formal/efeitos-20261030/` (`analysis/efeitos_formal.R`, R/ggplot2 no pack Guix 832008).
 - Figuras dos slides: `presentation/etapa2/figuras/`, com os CSVs de dados e os logs Slurm.
 - Base histórica v2 e lote v3 de 26/10: `reproducibility/evidence-archives/`, `manuscript/base-cientifica-v3-20261026/`, `manuscript/apresentacao-dados-20261026/`.
