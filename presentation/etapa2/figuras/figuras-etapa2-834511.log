@@ -1,0 +1,11 @@
+job=834511 node=draco1 commit=b72585c113a5150ad5c7dd9395f050c8df9606d3
+29a13c0d0c6628a46b7f2dc2e78e14705dc131b162e168c4f949e3cd1809b55b  analysis/figuras_etapa2_formal.R
+a62964fa0babae716b9ebea2f278bf8742dc57cff00020e254471cdc1046dc77  presentation/etapa2/figuras/enlace-banda-hosts.csv
+5bdbad2f94629bf7f543ab80e9eb91f8e89e9ef1227e733e0c30f06afc7cb4ff  presentation/etapa2/figuras/variabilidade-lunaris.csv
+47e4ecf07df7f1c823171fc62c989eb5cd571e8cb79fbd38169b327dd8bcf74b  presentation/etapa2/figuras/variabilidade-pico.csv
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+7688573cf652049f28be6d284a177e7ec6ee23f6798268c855291aa4a4c88c5c  presentation/etapa2/figuras/enlace-banda-hosts.png
+8c0d01e7777216a88484ef377db366412cee0bcce123e512bb0585ec9f26f858  presentation/etapa2/figuras/variabilidade-dois-tipos.png

@@ -302,6 +302,131 @@ NOTES[9][5] = ('Figura gerada por analysis/figura_slide_banda_formal.R (R/ggplot
     'formal, por ter o maior J v3; as demais configurações estão em manuscript/etapa3-formal/efeitos-20261030/.' % FORMAL_RESULT)
 
 
+
+# Reestruturação de 30/10/2026: a Etapa 2 apresenta os achados da campanha formal e pede orientação.
+# Saem o histograma v2 da Draco3 (slide 5 de origem) e a precisão v2 (slide 7 de origem); entram
+# "dois tipos de variabilidade" e "a banda acompanha o enlace PCIe", com figuras da campanha formal.
+def picture_slide(xml, rid, descr, pairs, right, foot):
+    """Mantém fundo, subtítulo, título, rodapés, logo e número; troca o resto por figura e textos."""
+    shapes = list(re.finditer(r"<p:(sp|pic|graphicFrame)>.*?</p:\1>", xml, re.S))
+    content = shapes[6:-1]
+    if not content or not re.search(r'<a:t>\d+/10</a:t>', shapes[-1].group(0)):
+        raise SystemExit('picture_slide: estrutura inesperada')
+    emu = 914400
+    new = picture(50, rid, 600075, 1330000, int(7.2 * emu), int(4.5 * emu), descr)
+    new += textbox(51, 7350000, 1500000, 4250000, 3900000, right)
+    new += textbox(52, 600075, 5560000, 10858500, 420000, [(foot, 1250, False, GRAY)])
+    xml = xml[:content[0].start()] + new + xml[content[-1].end():]
+    return replace_texts(xml, pairs, 'picture_slide')
+
+
+ORDER = [1, 2, 3, 9, 4, 7, 5, 6, 8, 10]
+EDITS.pop(5, None); EDITS.pop(7, None)
+EXTRA_SLIDES = {
+    7: ('RfigEnlace', 'presentation/etapa2/figuras/enlace-banda-hosts.png', 'enlace-banda-hosts.png',
+        'Banda pinned H2D em 256 MiB por host, colorida pelo enlace PCIe registrado',
+        [('PRECISÃO E MODELOS', 'RESULTADO NOS 11 HOSTS'),
+         ('N30 e J3 não bastaram para toda a grade', 'A banda acompanha o enlace PCIe, não só a GPU')],
+        [('Mesma GPU, 4× de diferença', 2000, True, INK),
+         ('saude, Gen3 ×16: 12,0 GB/s', 1700, False, INK),
+         ('beagle, Gen2 ×8: 3,2 GB/s', 1700, False, INK),
+         (' ', 900, False, INK),
+         ('Por classe de enlace', 2000, True, INK),
+         ('Gen4 ×16: 24 a 28 GB/s', 1700, False, INK),
+         ('Gen3 ×16: 9 a 12 GB/s', 1700, False, INK),
+         (' ', 900, False, INK),
+         ('Comparar GPUs é comparar sistemas.', 1900, True, RED)],
+        'Campanha formal · pinned H2D, 256 MiB, K = 1 · enlace lido no sysfs após cada job, não monitorado durante as cópias'),
+    5: ('RfigVariab', 'presentation/etapa2/figuras/variabilidade-dois-tipos.png', 'variabilidade-dois-tipos.png',
+        'Pico raro dentro de um job do Hype5 e job inteiro mais lento no Lunaris',
+        [('Um extremo real muda o planejamento', 'Dois tipos de variabilidade: picos e alocações')],
+        [('A. Picos raros dentro do job', 2000, True, INK),
+         ('1 repetição em 30 até 24× a mediana', 1700, False, INK),
+         ('A mediana por job absorve', 1700, False, INK),
+         (' ', 900, False, INK),
+         ('B. Job inteiro diferente', 2000, True, INK),
+         ('Lunaris: 1 job em 28, 2,6× mais lento', 1700, False, INK),
+         ('Só repetir jobs revela', 1700, False, INK),
+         (' ', 900, False, INK),
+         ('Nenhum dado removido.', 1900, True, RED)],
+        'Campanha formal · relativo à mediana do job (A) ou das medianas de job (B) · escala log · jobs 833895 e 833832'),
+}
+NOTES[7] = ['TEMPO SUGERIDO: 55s', 'FALA',
+    'Este é um achado da campanha formal que não estava na proposta. Beagle e Saude têm a mesma GPU, uma GTX 1080 Ti, '
+    'e o Beagle entrega quatro vezes menos banda: 3,2 contra 12 GB/s. O enlace PCIe registrado explica a diferença: o '
+    'Beagle está em Gen2 com 8 vias, o Saude em Gen3 com 16. Nos 11 hosts, a banda de saturação se agrupa pela classe do '
+    'enlace: Gen4 entre 24 e 28 GB/s, Gen3 entre 9 e 12. Por isso, comparar GPUs aqui é comparar sistemas completos.',
+    '', 'MÉTODO E FONTES',
+    'Dados: presentation/etapa2/figuras/enlace-banda-hosts.csv, de analysis/figuras_etapa2_formal.py sobre a campanha '
+    'formal (média entre jobs, J por host, N = 30) e o enlace de pcie_confirmed no manifest de cada host; figura em '
+    'R/ggplot2 no pack Guix 832008 (workflow/figuras-etapa2.sbatch). D2H tem valores semelhantes (tabela '
+    'manuscript/etapa3-formal/efeitos-20261030/banda-saturacao-256MiB-k1.csv). Cidia sem enlace no sysfs. O enlace foi '
+    'lido depois de cada job, não durante as cópias; a associação não isola a causa, porque CPU, chipset e driver também '
+    'mudam entre hosts.']
+NOTES[5] = ['TEMPO SUGERIDO: 55s', 'FALA',
+    'A campanha formal separou dois tipos de variabilidade. No painel A, um pico raro: numa das 30 repetições de um job do '
+    'Hype5, a cópia levou 24 vezes a mediana. Isso puxa a média do job, e é o que a mediana por job, definida antes da '
+    'coleta, absorve: Saude, Hype5 e Beagle perderam uma condição cada pela média e nenhuma pela mediana. No painel B, '
+    'um job inteiro do Lunaris ficou 2,6 vezes mais lento só em pageable D2H. Aí nenhum estimando resolve; é variação '
+    'entre execuções, e só aparece porque repetimos jobs. Nenhum dado foi removido.',
+    '', 'MÉTODO E FONTES',
+    'Dados: presentation/etapa2/figuras/variabilidade-pico.csv (job 833895, 16 KiB pinned D2H K = 1, as 30 repetições '
+    'relativas à mediana do job) e variabilidade-lunaris.csv (28 jobs do Lunaris, 256 KiB pageable D2H K = 1, mediana de '
+    'cada job relativa à mediana das medianas), de analysis/figuras_etapa2_formal.py. Investigação do job 833832: 1.382 '
+    'campos de estado antes e depois sem diferença; causa não identificada (docs/CADERNO-ETAPA3-PILOTO-P20.md). '
+    'O histograma e a ECDF da análise de distribuição da base v2 estão em manuscript/apresentacao-dados-20261026/.']
+
+EDITS[1] = [('ETAPA 2 · RESULTADOS PARCIAIS', 'ETAPA 2 · RESULTADOS E CAMPANHA FORMAL'),
+            ('160 condições por configuração', '160 condições · piloto de 220 jobs · formal de 442')]
+EDITS[3] = [('A validação exigiu corrigir escolhas', 'O que mudou e o que já está cumprido'),
+            ('Meta ainda não atingida em todas as condições; rever N e J', 'Atingida em 1.750/1.760 condições (formal)'),
+            ('Dois modelos globais avaliados em jobs retidos; falhas relevantes', 'Modelos globais falharam; Etapa 3: regimes'),
+            ('Brutos preservados, análise reexecutada e falhas injetadas nas GPUs', 'Verificação forte; cada job empacotado e registrado'),
+            ('Git do tar: README/config antigos divergiam da entrega.', 'Erros corrigidos com errata: custo por repetição, N = 100 retirado.'),
+            ('PDF/PPTX conferem com a tag; PROJETO.json define o estado atual.', 'Planos e previsões no Git antes de cada coleta.'),
+            ('Histórico preservado; entrada única, fontes versionadas e pacote reexecutável.',
+             'Nenhum job removido; falhas e tempo esgotado também registrados.')]
+NOTES[3] = ['TEMPO SUGERIDO: 55s', 'FALA',
+    'Comparando com a proposta: a meta de precisão, IC de 95% com erro de até 5%, que ainda não era atingida na base '
+    'anterior, foi atingida em 1.750 das 1.760 combinações na campanha formal. Os modelos globais falharam e viram tema da '
+    'Etapa 3. A verificação de integridade ficou forte e cada job agora é identificado, empacotado e registrado. Também '
+    'erramos: a primeira conta de custo por repetição estava errada, e a recomendação de 100 repetições foi retirada com '
+    'errata. Cada plano e cada previsão foram registrados no Git antes da coleta.',
+    '', 'MÉTODO E FONTES',
+    'Meta: manuscript/etapa3-formal/analise-final-20261030T0200Z/. Rastreabilidade: scripts/rastreio_piloto_v3.py '
+    '(IDENTIFICACAO.json, .tar.gz + .sha256, registro por campanha) e corrente de dependências do Slurm '
+    '(scripts/submeter_piloto_v3.py). Errata e testes: docs/CADERNO-ETAPA3-PILOTO-P20.md. Planos: '
+    'workflow/piloto-v3-p20-20261027.json, workflow/confirmacao-lunaris-n30-j28-20261028.json, '
+    'workflow/campanha-formal-etapa3-20261028.json. Divergências do Git do tar da Etapa 1 e versões antigas: '
+    'docs/HISTORICO-E-ESTADO-ATUAL.md e workflow/historico/.']
+EDITS[10] = [('O que entregamos e o que falta concluir', 'Adiantado para a Etapa 3 e onde queremos orientação'),
+             ('Etapa 2: evidência já produzida', 'Já feito'),
+             ('Etapa 3: fechamento do estudo', 'Pedimos orientação'),
+             ('Desenho executado; tendências e exceções', 'Formal: 442 jobs; %s%% na meta' % PCT),
+             ('Completar piloto por host; fixar N/J, seeds e população', 'Mediana por job como 2º estimando?'),
+             ('Instrumento corrigido e validado', 'Efeitos B × M × D × K nos 11 hosts'),
+             ('Executar campanhas e relatar a precisão alcançada', 'Lunaris: relatar ou repetir o job?'),
+             ('Modelos globais e limites avaliados', 'Banda explicada pelo enlace PCIe'),
+             ('Estudar regimes/interações e comparar com incerteza', 'Normalizar hosts pelo enlace?'),
+             ('Brutos, código, gráficos e reexecução', 'Cada job: .tar.gz, SHA256, registro'),
+             ('Consolidar recomendações e relatório final ACM', 'Modelos por regime de B: como?'),
+             ('Reprodução: CSVs reais → APIs → tabelas/gráficos; fontes e hashes no Git.',
+              'Etapa 3: modelos por regime, monitoramento durante as cópias e relatório ACM.')]
+NOTES[10] = ['TEMPO SUGERIDO: 50s', 'FALA',
+    'Para fechar: a Etapa 3 já está adiantada. A campanha formal está concluída, com %s%% das condições na meta, os '
+    'efeitos analisados nos 11 hosts, a banda explicada pelo enlace e cada job rastreável. Por isso queremos aproveitar a '
+    'apresentação para pedir orientação em quatro pontos: se a mediana por job é um estimando secundário adequado; se o '
+    'job anômalo do Lunaris deve ser apenas relatado ou também repetido; se faz sentido normalizar as comparações pelo '
+    'enlace PCIe; e qual abordagem de modelos por regime de volume o professor sugere. A IA auxiliou código, análise e '
+    'slides; a interpretação e a defesa são do autor.' % PCT,
+    '', 'MÉTODO E FONTES',
+    'Rubrica: Projeto.pdf §3 (parcial), docs/MATRIZ-REQUISITOS-ETAPA2.md. Campanha formal: '
+    'workflow/campanha-formal-etapa3-20261028.json, decisão em docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md, resultados em '
+    'manuscript/etapa3-formal/. Uso de IA: docs/uso-de-ia.md (ChatGPT/Codex e Claude Code nesta etapa, incluindo erros '
+    'detectados e corrigidos). Nenhuma medição foi sintetizada por IA. Não declara revisão humana concluída nem envio ao Moodle.']
+NOTES[8][2] = NOTES[8][2].replace('A tabela usa a base antiga, com três jobs por host', 'Na base antiga, três jobs por host não bastavam. A tabela')
+
+
 def main(src, figure, out):
     with zipfile.ZipFile(src) as z:
         infos = z.infolist()
@@ -331,6 +456,14 @@ def main(src, figure, out):
         'Target="/ppt/media/banda-h2d-k1-cidia.png" Id="RfigBandaH2D" /></Relationships>'))
     with open(figure, "rb") as f:
         files["ppt/media/banda-h2d-k1-cidia.png"] = f.read()
+    for i, (rid, path, media, descr, pairs, right, foot) in EXTRA_SLIDES.items():
+        n = f'ppt/slides/slide{i}.xml'
+        put(n, picture_slide(get(n), rid, descr, pairs, right, foot))
+        r = f'ppt/slides/_rels/slide{i}.xml.rels'
+        put(r, get(r).replace('</Relationships>', '<Relationship Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
+            f'Target="/ppt/media/{media}" Id="{rid}" /></Relationships>'))
+        with open(path, 'rb') as f:
+            files[f'ppt/media/{media}'] = f.read()
 
     pres = get("ppt/presentation.xml")
     prels = get("ppt/_rels/presentation.xml.rels")

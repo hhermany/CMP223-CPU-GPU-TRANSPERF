@@ -43,12 +43,16 @@
       "slurm": "workflow/figura-slide-etapa2.sbatch",
       "input": "manuscript/etapa3-formal/analise-final-20261030T0200Z/condicoes.csv"
     },
-    "sha256": "9f92dd7b37013e6956dd11d7b2b0d9e58fca65b523510ae196d95ec6b85c2fc0",
+    "sha256": "fbfc5eb34a7020d4e696d3080f2df93d9dffe7ea26bcf8d93981e459d8401858",
     "jobs_slide_sources": [
       "manuscript/etapa3-piloto-p20/analise-final-20261028/resumo.json",
       "manuscript/etapa3-confirmacao/conf-lunaris-n30-j28-20261028/resumo.json",
       "workflow/campanha-formal-etapa3-20261028.json",
       "manuscript/etapa3-formal/analise-final-20261030T0200Z"
+    ],
+    "new_figures": [
+      "presentation/etapa2/figuras/enlace-banda-hosts.png",
+      "presentation/etapa2/figuras/variabilidade-dois-tipos.png"
     ]
   },
   "comparison": "docs/COMPARATIVO-ETAPAS-1-2-3.md",
