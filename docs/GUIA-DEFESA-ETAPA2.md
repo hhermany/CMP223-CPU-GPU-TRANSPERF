@@ -1,91 +1,63 @@
-> Guia da candidata anterior. Consultar primeiro `PARECER-CRITICO-ETAPA2-20261026.md`; não usar o roteiro como aprovação acadêmica.
+# Guia de defesa da Etapa 2 — 30/10/2026
 
-# Roteiro de dez slides para dez minutos
+Apresentação: `presentation/etapa2/CMP223-Etapa2-Entrega.pptx`, 10 slides, ≈ 9 min 25 s (o tempo sugerido de cada slide está nas notas). A fala completa e as fontes de cada número estão nas notas do PPTX; aqui ficam a frase-chave de cada slide e as respostas para as perguntas prováveis.
 
-Arquivos ativos em `PROJETO.json`: PPTX e PDF com **dez slides totais, sem apêndices**. Modelo mais recente do VS Code: 26/10, 10h20. Detalhes completos nas notas do PowerPoint.
+## Roteiro: uma frase por slide
 
-## Resposta direta sobre os jobs
+| # | Slide | Tempo | Frase-chave |
+|---|---|---:|---|
+| 1 | Título | 30 s | "Medimos o custo de copiar dados entre RAM e GPU em 11 configurações; a campanha formal já foi executada." |
+| 2 | Etapa 1 → 2 | 55 s | "A proposta não foi trocada: 11 configurações, 160 condições, e a campanha formal com 442 jobs." |
+| 3 | O que mudou e o que está cumprido | 55 s | "A meta de Jain foi atingida em 1.750 de 1.760 combinações; erramos uma conta e corrigimos com errata." |
+| 4 | Resultado principal | 80 s | "O volume decide se pinned compensa: até 16 KiB não compensa; em 256 MiB dá 1,6 vez mais banda." |
+| 5 | Pinned e fracionamento | 50 s | "Nos 11 hosts, pinned ganha em 62 a 80 de 80 pares e fracionar custa mais em 115 a 120 de 120." |
+| 6 | Banda e enlace PCIe | 55 s | "Mesma GPU, 4 vezes de diferença: comparar GPUs aqui é comparar sistemas." |
+| 7 | Dois tipos de variabilidade | 55 s | "Picos raros dentro do job, que a mediana absorve, e um job inteiro diferente, que só a replicação revela." |
+| 8 | Instrumento | 55 s | "O verificador antigo aceitava cópias omitidas; o v3 detecta todas as falhas injetadas." |
+| 9 | Quantos jobs | 80 s | "A meta é a mesma; o número de jobs depende da variabilidade de cada host: de 12 a 115." |
+| 10 | Adiantado e orientação | 50 s | "A Etapa 3 está adiantada; queremos sua orientação em quatro pontos." |
 
-- **Parcial da Etapa 2:** o enunciado não fixa mínimo de jobs. O parecer crítico posterior retirou a certificação de prontidão; seleção dos resultados, demonstração dos métodos e direção da final exigem revisão.
-- **Piloto v3:** J20/N30 por configuração; 220 jobs nas onze. 15 completos/72.000 observações e fila vazia no recorte de 26/10, 19h05 BRT; 205 por concluir.
-- **Campanha final:** J ainda não fixado. O piloto estima níveis de variação e custo; fixar N/J/seed antes da coleta final, mantendo o piloto fora dessa estimativa.
-- **J históricos por GPU:** projeções condicionais v2, não orçamento v3 ou jobs restantes. Não atribuir20/48/21/28/63/22 a uma regra de Jain.
+## Perguntas prováveis e respostas curtas
 
-## Por que vinte no piloto?
+**Por que 30 repetições por job, e não mais?**
+Porque cada repetição da grade custa de 7 a 60 s conforme o host, quase tanto quanto abrir um job (≈ 36 s). Com esse custo, mais repetições não barateiam a meta, e mais jobs também cobrem a variação entre alocações. Chegamos a propor 100 repetições, com uma conta de custo errada; o primeiro job mostrou o erro, e a proposta foi retirada por errata. Fonte: caderno, "ERRATA: custo por repetição".
 
-Kalibera/Jones(2013),§9.1, orienta iniciar com 20 e usar 30 se possível, sem impor número universal. Aplicamos critério de planejamento declarado: limite superior individual de 95% de σ ≤1,4s, sob normalidade. Menor P=19; arredondamos 20. Em P20, o fator é 1,3704; em P8, 1,797; em P3, 4,415. A tolerância 1,4 é escolha explícita do projeto, não garantia ou lei da literatura. A meta de precisão da média é outro cálculo: h=t×CV_jobs/√J≤5%, por condição, IC95% individual. Aumentar N dentro do mesmo job não substitui replicação entre alocações.
+**Como vocês definiram o número de jobs de cada host?**
+Pela fórmula de Jain para o IC da média, com a média de cada job como unidade: o menor J com t(0,975; J−1) · CV / √J ≤ 5%, na pior das 160 condições. O CV veio do piloto de 20 jobs por host, com o desvio no limite superior de 95%, para levar em conta a incerteza do próprio piloto. Fonte: `docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md`.
 
-Exemplo v3 preservado: Cidia, 1 KiB/pageable/D2H/K1,N30/J3: média 0,007399544ms; desvio entre médias 0,000650954ms; CV 8,7972%; h 21,85%. Mantido esse CV, J15 projeta h 4,872%. A grande sensibilidade com J3 impede tratar 15 como orçamento final. Fonte: `manuscript/fundamentacao-20261026/`.
+**Isso funcionou na prática, ou é só projeção?**
+Funcionou e foi testado duas vezes em dados novos, com a previsão registrada no Git antes de rodar. No Lunaris, 159/160 condições na meta; na campanha formal, 1.750/1.760.
 
-A escolha formal compara J(N)×[custo de início+N×custo da grade], além de distribuição, sequência, dependência e estabilidade. Fontes e pressupostos: `FUNDAMENTACAO-AMOSTRAGEM.md`. Não existe quantidade exata capaz de garantir de antemão o IC futuro em todas as condições.
+**A mediana não é uma escolha feita depois de ver os dados?**
+Não. Ela foi definida antes da coleta formal, como estimando secundário, e a média continua sendo o principal, como na proposta. Os dois são sempre reportados. A mediana é calculada dentro de cada job e o IC continua entre jobs, para não tratar repetições como réplicas independentes. Fonte: decisão de 28/10, commit `bb79474`.
 
-## Roteiro e ritmo
+**Por que não remover o job anômalo do Lunaris?**
+Porque remover dados para atingir a meta é o que a aula de pesquisa reprodutível critica, e o plano proibia isso antes da coleta. Aquele job foi uma alocação real que se comportou diferente; é exatamente a variação que repetir jobs deve revelar. Ele está identificado, investigado e relatado. É uma das perguntas que levamos ao professor.
 
-Não ler as onze linhas da tabela de J. Explicar a amplitude e os cinco casos sem projeção. Não ler as notas técnicas durante a fala. A divisão abaixo soma **9min20s**, com 40s de margem; não é um ensaio humano já realizado.
+**O que causou a lentidão daquele job?**
+Não sabemos. Comparamos 1.382 campos do estado do host antes e depois do job com os outros 27, e nada se destaca. Só o caminho pageable D2H ficou lento, o que sugere algo no host durante o job, mas sem monitoramento contínuo não dá para afirmar.
 
-| Slide | Assunto | Tempo | Acumulado |
-|---|---|---:|---:|
-| 1 | Objeto e escopo | 30s | 0:30 |
-| 2 | Comparativo: execução | 60s | 1:30 |
-| 3 | Comparativo: validação e Git | 55s | 2:25 |
-| 4 | Memória e chamadas | 50s | 3:15 |
-| 5 | Histograma Draco | 55s | 4:10 |
-| 6 | Instrumento e emendas | 55s | 5:05 |
-| 7 | Precisão e modelos | 65s | 6:10 |
-| 8 | J histórico por configuração | 80s | 7:30 |
-| 9 | Piloto, progresso e Slurm | 65s | 8:35 |
-| 10 | Etapa 2 → Etapa 3 | 45s | 9:20 |
+**Por que o Beagle é tão mais lento que o Saude, se a GPU é a mesma?**
+O enlace PCIe registrado é diferente: o Beagle está em Gen2 com 8 vias, o Saude em Gen3 com 16. A banda observada (3,2 contra 12 GB/s) é compatível com essa diferença. O enlace foi lido depois de cada job, não durante as cópias, e CPU e chipset também mudam; por isso falamos em associação, não em causa isolada.
 
-## 1. Objeto e escopo — 30s
+**Pinned é sempre melhor?**
+Não. Até 16 KiB em H2D, pinned é ligeiramente mais lento nas GPUs NVIDIA; a partir de 64 KiB, ganha de 1,5 a 2,9 vezes. Há interação entre volume e memória.
 
-O estudo mede o custo de transferir dados entre RAM e GPU. A pergunta é como volume, memória do host, direção e número de chamadas se associam ao tempo até conclusão. Vou mostrar o que avançou desde a proposta, os limites encontrados e como planejamos a coleta final.
+**Os resultados valem para aplicações reais?**
+Não diretamente. O workload é o primitivo de cópia, sem kernel de aplicação, e mede o tempo até a conclusão observado pelo host. É um limite declarado desde a proposta.
 
-## 2. Comparativo: execução — 60s
+**Os intervalos são simultâneos para as 160 condições?**
+Não. São intervalos individuais por condição. Com 160 condições, algumas fora da meta são esperadas mesmo com o J certo.
 
-A proposta não foi substituída. Executamos as onze configurações, incluindo Draco e Sirius, usando CUDA nas NVIDIA e HIP nas AMD. O cruzamento dos quatro fatores gera 160 condições por configuração. Também conferimos tempo e banda: a banda é calculada a partir do mesmo tempo, portanto não é uma segunda evidência independente.
+**Como alguém refaz o estudo?**
+Cada job gera um `.tar.gz` com o CSV, os metadados e o SHA256, e uma linha no registro da campanha. Os planos, as análises e as figuras estão versionados; as figuras são geradas em R no pack Guix via Slurm. Fonte: `README.md`.
 
-## 3. Comparativo: validação e Git — 55s
+**Qual foi o papel da IA?**
+Auxiliou código, análise, redação e slides; as decisões científicas e a defesa são do autor. Os erros da IA e as correções estão em `docs/uso-de-ia.md`. Nenhuma medição foi sintetizada.
 
-Os resultados obrigaram a rever a suficiência da amostra e a força do teste de integridade. Os modelos quantitativos também foram testados fora dos jobs usados no ajuste. Houve um problema de continuidade: o PDF e os slides entregues coincidiam com a tag, mas partes do Git do tar descreviam desenhos antigos. Corrigimos a entrada atual e arquivamos o histórico para evitar que uma retomada escolha o plano errado.
+## O que pedir ao professor (slide 10)
 
-## 4. Memória e chamadas — 50s
-
-Nas onze campanhas suplementares, pinned apresentou menor média em 61 a 80 dos 80 pares por plataforma. Para o mesmo volume, mais chamadas foram mais lentas em 114 a 120 dos 120 contrastes. Isso sustenta duas tendências descritivas, com exceções. Não permite afirmar que pinned sempre ajuda nem que identificamos isoladamente um efeito causal da GPU.
-
-## 5. Histograma Draco — 55s
-
-Este histograma vem de trinta tempos reais no Draco. Vinte e nove ficam na primeira classe e um chega a aproximadamente 0,601 milissegundo. A média sobe para 0,0826, enquanto a mediana fica em 0,0654. O extremo foi mantido. Ele mostra por que um número arbitrário de repetições pode gerar um planejamento instável; não identificamos a causa desse pico.
-
-## 6. Instrumento e emendas — 55s
-
-No teste adversarial, o verificador antigo aceitou 22 falhas injetadas por backend; o protótipo forte detectou as mesmas 22. Os controles passaram. Isso identifica uma fraqueza do teste, sem provar que as cópias antigas estavam erradas. A versão limpa foi depois validada com uma matriz maior. Também registramos a janela real e o aquecimento real, mantendo os resultados históricos separados da nova preparação.
-
-## 7. Precisão e modelos — 65s
-
-A meta de precisão foi verificada entre médias de jobs. Nenhuma das seis plataformas com três jobs cumpriu as 160 condições; o melhor caso teve 139. N30 significa trinta observações por condição dentro de cada job. J mede alocações. Um job sozinho não estima a variação entre alocações. Os modelos globais também falharam: o linear previu tempos não positivos e o logarítmico teve erros medianos de aproximadamente 54 a 64 por cento.
-
-## 8. J histórico por configuração — 80s
-
-Aqui estão as projeções históricas para as onze configurações. Elas variam de vinte a sessenta e três jobs onde há três alocações comparáveis; nas demais não temos projeção segura. Não são jobs que faltam nem uma garantia. A conta relaciona a dispersão entre médias de jobs, a confiança e o erro de cinco por cento. Usamos a pior condição e uma sensibilidade de variância de vinte por cento. Como o instrumento mudou, esses números precisam ser recalibrados para v3.
-
-## 9. Piloto, progresso e Slurm — 65s
-
-O piloto foi revisto para vinte jobs por configuração, totalizando 220. Esse é o orçamento inicial para estimar variância e custo, não a amostra final suficiente. No recorte há 15 completos, sem jobs restantes na fila. O critério declarado limita o limite superior do desvio a 1,4 vezes o desvio observado, sob normalidade; com vinte jobs ele fica em 1,37. O tempo Slurm considera o job inteiro. Draco completou duas execuções em cerca de 22 minutos e 42 segundos; o próximo limite calculado é 30 minutos. Isso não impede a entrega parcial da Etapa 2.
-
-## 10. Etapa 2 → Etapa 3 — 45s
-
-A Etapa2 entrega resultados preliminares rastreáveis e validação do método, incluindo o que não funcionou. Para a final, falta concluir o piloto, fixar a amostragem antes da campanha, medir por host e avaliar precisão e modelos por regimes. Os dados, fontes e cálculos estão preservados para retomada e reprodução. A IA auxiliou o trabalho; a interpretação e a defesa continuam sendo responsabilidade do autor.
-
-## Perguntas que não podem mudar a conclusão
-
-**As cópias históricas falharam?** Não foi demonstrado. Foi demonstrado que o teste antigo podia aceitar falhas injetadas. Os tempos diagnósticos estão fora do benchmark.
-
-**O que foi corrigido no Draco?** O timeout de 20min foi preservado. Duas tentativas sob teto de 60min completaram em 22min42s/22min41s. O próximo limite calculado é 30min, incluindo duração completa, predição individual de 99%, reserva de 120s e arredondamento de 5min. Não foi ainda validada uma execução sob teto de 30min; fila é prazo de calendário separado.
-
-**Podemos encerrar alguma GPU?** A cobertura técnica existe em todas as onze, mas nenhum host foi declarado cientificamente encerrado por apenas terminar jobs. A suficiência de precisão da campanha final ainda deve ser avaliada.
-
-**Como reproduzir?** Extrair o `.tgz` validado e executar `python3 scripts/reproduzir_candidata_etapa2.py --out DESTINO_NOVO`, com dependências declaradas. Isso confere hashes, 3.200 médias, 33 figuras, tabelas,séries nativas e evidência v3; não repete fisicamente as GPUs nem todos os scripts R históricos.
-
-**Por que só dois gráficos no deck?** Dez minutos exigem uma seleção. Os outros gráficos, ECDFs, sequência e dispersão estão nos cadernos, gerados das observações completas; não foram descartados nem convertidos em apêndices extras.
-
-Referências completas por slide estão em `apresentacao-10min-20261026/notas.json` e nas notas do PPTX. Revisão/ensaio do autor e Moodle continuam identificados separadamente.
+1. A média das medianas por job é um estimando secundário adequado para a Etapa 3?
+2. O job anômalo do Lunaris deve ser só relatado, ou também repetido numa coleta separada?
+3. Faz sentido normalizar as comparações entre hosts pelo enlace PCIe?
+4. Que abordagem de modelos por regime de volume ele sugere?
