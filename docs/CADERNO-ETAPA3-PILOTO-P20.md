@@ -235,3 +235,28 @@ Recorte de 29/10/2026 02:22 UTC, 347 jobs, nenhuma falha. Análise: `manuscript/
 | **Total (8 hosts)** | | **1.271/1.280** | | **1.273/1.280** |
 
 **Interpretação permitida:** com N e J fixados antes da coleta, 99,3% das condições atingiram a meta pela média e 99,5% pela mediana por job. Cidia, que no piloto precisava de mais jobs que o planejado no lote J8, atingiu 160/160 com J = 41. As 9 condições fora da meta pela média se dividem em dois casos já descritos: picos raros dentro do job (Saude e Hype5, absorvidos pela mediana) e uma alocação inteira mais lenta no Lunaris (7 condições pageable D2H, job 833832, não absorvidas por nenhum estimando).
+
+## Campanha formal concluída: 11 hosts, 442 jobs — 29/10/2026
+
+Campanha `CMP223-E3-FORMAL` concluída: 442 de 442 jobs, de 28/10/2026 11:24 UTC a 29/10/2026, nenhuma falha e nenhum tempo esgotado. Cada job tem diretório identificado, `IDENTIFICACAO.json`, pacote `.tar.gz` com SHA256 conferido e linha em `registro-formal.jsonl`. Todas as correntes do Slurm terminaram sozinhas no J planejado. Análise final: `manuscript/etapa3-formal/analise-final-20261030T0200Z/` (job Slurm 834504).
+
+| Host | GPU | J | Média: na meta | Maior h_rel (média) | Mediana por job: na meta |
+|---|---|---:|---:|---:|---:|
+| sirius | RX 7900 XT | 12 | 160/160 | 3,57% | 160/160 |
+| blaise | Tesla P100 | 13 | 160/160 | 4,80% | 160/160 |
+| beagle | GTX 1080 Ti | 19 | 159/160 | 6,59% | 160/160 |
+| saude | GTX 1080 Ti | 22 | 159/160 | 5,56% | 160/160 |
+| hype5 | Tesla K80 | 23 | 159/160 | 6,83% | 160/160 |
+| poti2 | RTX 4070 | 25 | 160/160 | 2,81% | 160/160 |
+| lunaris | RX 7900 XT | 28 | 153/160 | 11,29% | 153/160 |
+| cidia | RTX 2080 Ti | 41 | 160/160 | 4,80% | 160/160 |
+| tupi4 | RTX 4090 | 51 | 160/160 | 4,89% | 160/160 |
+| draco3 | Tesla K20m | 93 | 160/160 | 3,21% | 160/160 |
+| grace2 | L40S | 115 | 160/160 | 1,68% | 160/160 |
+| **Total** | | **442** | **1.750/1.760 (99,4%)** | | **1.753/1.760 (99,6%)** |
+
+**Interpretação permitida:** com N = 30 e J por host fixados antes da coleta a partir do piloto P20, 99,4% das 1.760 combinações host × condição atingiram a meta da Etapa 1 (IC95% com semi-amplitude relativa ≤ 5%, Jain cap. 13) pelo estimando principal e 99,6% pelo secundário. Oito hosts atingiram a meta pela mediana em todas as condições, e sete também pela média. Das 10 exceções pela média, 3 (Beagle, Saude e Hype5, uma condição cada, todas com 16 KiB ou menos) são de picos raros dentro do job, absorvidos pela mediana; as outras 7 são de uma única alocação mais lenta no Lunaris (job 833832, pageable D2H de 256 KiB a 16 MiB), não absorvida por nenhum estimando, porque o efeito é entre jobs. Draco3 e Grace2, que exigiram os maiores J, ficaram com folga (3,21% e 1,68%): o J conservador, dimensionado pelos dois estimandos, foi mais que suficiente para a média nessa sessão.
+
+**O que não se pode afirmar:** que os mesmos J bastem em outras datas (a frequência dos picos variou entre o piloto e a campanha formal); a causa dos picos e da alocação anômala do Lunaris; cobertura simultânea das 160 condições (os ICs são individuais); comparações causais entre GPUs (as configurações mudam CPU, driver, sistema e GPU juntos).
+
+**Próximos passos da Etapa 3:** análise dos efeitos B × M × D × K com os dados formais (curvas, interações, regimes), investigação do job 833832 pelo estado do host registrado, e relatório final ACM.
