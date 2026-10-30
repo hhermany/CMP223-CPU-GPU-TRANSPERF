@@ -260,3 +260,15 @@ Campanha `CMP223-E3-FORMAL` concluída: 442 de 442 jobs, de 28/10/2026 11:24 UTC
 **O que não se pode afirmar:** que os mesmos J bastem em outras datas (a frequência dos picos variou entre o piloto e a campanha formal); a causa dos picos e da alocação anômala do Lunaris; cobertura simultânea das 160 condições (os ICs são individuais); comparações causais entre GPUs (as configurações mudam CPU, driver, sistema e GPU juntos).
 
 **Próximos passos da Etapa 3:** análise dos efeitos B × M × D × K com os dados formais (curvas, interações, regimes), investigação do job 833832 pelo estado do host registrado, e relatório final ACM.
+
+## Investigação do job 833832 (Lunaris) — 29/10/2026
+
+Pergunta: o estado do host registrado antes e depois do job 833832 distingue esse job dos outros 27 jobs formais do Lunaris? Comparados os 1.382 campos de `state-before.json` e `state-after.json` (frequência por CPU, ociosidade, carga, memória, pressão de CPU e de E/S, afinidade, cgroup).
+
+Evidência: frequência da CPU 0, onde o benchmark é fixado, de 4,54 GHz antes e depois, igual aos demais jobs; carga média ≈ 1,0, memória livre ≈ 193 GB e pressão de CPU ≈ 3,5% (avg10), dentro da faixa dos outros jobs. Nenhum campo numérico ficou a mais de 4 desvios da média dos outros jobs; as diferenças de texto são as que variam por natureza (PID, horário, cgroup do job, frequência de núcleos ociosos).
+
+Interpretação permitida: o estado registrado nos instantes antes e depois não explica a lentidão de pageable D2H nesse job. Como não há monitoramento contínuo durante as cópias (limitação declarada), um evento transitório durante o job não seria visível. A causa continua não identificada; o job permanece na análise.
+
+## Pacote da entrega da Etapa 2 — 29/10/2026
+
+`scripts/preparar_candidata_revisada.py` gerou `~/cmp223-entregas/CMP223-Etapa2-HenriqueHermany-20261030T0224Z.tgz` (94,8 MB, commit `495b96d`, com SHA256) a partir de todos os arquivos rastreados pelo Git. A verificação por reexecução do pacote extraído **falhou**: `analysis/apresentacao_dados.py` exige `matplotlib`, ausente no Python do PCAD (esses scripts foram executados antes no runtime local do Codex). O pacote não deve ser entregue como validado até essa verificação ser resolvida. Os dados brutos por job do piloto (99 MB), das confirmações (7 MB) e da campanha formal (208 MB) ficam nos diretórios de execução do PCAD; o pacote contém os registros com o SHA256 de cada pacote de job, mas não os pacotes.
