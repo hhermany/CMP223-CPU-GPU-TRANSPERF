@@ -1,0 +1,9 @@
+job=834507 node=draco1 commit=894181307ac46baa623fbc132f0a0f6dd7cf232f runtime=/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008 profile=gnu/store/hmf0asvwl9pwlmsr2410absk439m42xm-profile
+c4b91c2dc67fd39660d4af09034ea29ca5472325ded38ab650f06319142432a4  manuscript/etapa3-formal/analise-final-20261030T0200Z/condicoes.csv
+c02d3f0a5d2a768bb865f7ff3eb46c76aaf9db6dd23e702d90067787a5ee600b  analysis/figura_slide_banda_formal.R
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+7d96d958b9fa06cb7e16a02e6c94a8576e905843229d8e86d39856d6a71014e9  presentation/etapa2/figuras/banda-h2d-k1-cidia-formal.png
+135db9ce436c3f480b52b1d652d5e26fdc923b2875f8abac5fe02ca94bdbb9d0  presentation/etapa2/figuras/banda-h2d-k1-cidia-formal.csv

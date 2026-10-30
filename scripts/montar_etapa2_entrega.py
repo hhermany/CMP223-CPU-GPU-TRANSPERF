@@ -8,6 +8,7 @@ Usa somente a biblioteca padrão (o frontend do PCAD não tem python-pptx). Edi�
 
 Uso: python3 scripts/montar_etapa2_entrega.py <deck-10min.pptx> <figura.png> <saida.pptx>
 """
+import csv
 import html
 import json
 import re
@@ -77,13 +78,13 @@ def main_result_slide(xml):
         ("≈1,6× mais banda: 7,3 × 4,6 GB/s", 1700, False, INK),
         (" ", 900, False, INK),
         ("Volumes pequenos (até 16 KiB)", 2000, True, INK),
-        ("1 KiB: pinned ≈0,5 µs mais lento", 1700, False, INK),
+        ("1 KiB: pinned ≈0,3 µs mais lento", 1700, False, INK),
         (" ", 900, False, INK),
         ("O efeito da memória depende do volume: interação B × M.", 1900, True, RED),
     ])
     new += textbox(42, 600075, 5560000, 10858500, 420000, [
-        ("Cidia / RTX 2080 Ti · H2D, K = 1 · v3 · 8 jobs × 30 repetições · IC95% entre jobs "
-         "(menor que os marcadores) · fonte: caderno v3", 1250, False, GRAY),
+        ("Cidia / RTX 2080 Ti · H2D, K = 1 · campanha formal: 41 jobs × 30 repetições · IC95% entre jobs "
+         "(menor que os marcadores)", 1250, False, GRAY),
     ])
     xml = xml.replace("\0", new)
     return replace_texts(xml, [("COLETA E TEMPO SLURM", "RESULTADO PRINCIPAL"),
@@ -194,36 +195,39 @@ def jobs_table_values():
     return values, conf, sum(formal.values())
 
 
-def edit_jobs_table(xml, values):
+def edit_jobs_table(xml, values, met):
+    """Coluna 2: J do piloto → J formal; coluna 3 (nova): condições na meta pela média na campanha formal."""
     rows = re.findall(r'<a:tr\b.*?</a:tr>', xml, re.S)
     if len(rows) != 12:
         raise SystemExit('slide8: tabela com %d linhas' % len(rows))
-    xml = xml.replace('<a:gridCol w="5095875"', '<a:gridCol w="4234125"', 1).replace('<a:gridCol w="1238250"', '<a:gridCol w="2100000"', 1)
+    xml = xml.replace('<a:gridCol w="5095875"', '<a:gridCol w="3100000"', 1).replace(
+        '<a:gridCol w="1238250" />', '<a:gridCol w="1800000" /><a:gridCol w="1434125" />', 1)
     for row in rows:
         cells = re.findall(r'<a:tc\b.*?</a:tc>', row, re.S)
         label = ''.join(re.findall(r'<a:t>([^<]*)</a:t>', cells[0]))
         node = label.split(' / ')[0]
-        new = 'Jobs: piloto → formal*' if label == 'Configuração / GPU' else values[node]
+        header = label == 'Configuração / GPU'
         texts = re.findall(r'<a:t>[^<]*</a:t>', cells[1])
         if len(texts) != 1:
             raise SystemExit('slide8: célula inesperada em ' + label)
-        xml = xml.replace(row, row.replace(cells[1], cells[1].replace(texts[0], f'<a:t>{esc(new)}</a:t>')), 1)
+        jobs = cells[1].replace(texts[0], '<a:t>%s</a:t>' % esc('Jobs*' if header else values[node]))
+        meta = cells[1].replace(texts[0], '<a:t>%s</a:t>' % esc('Na meta‡' if header else '%d/160' % met[node]))
+        xml = xml.replace(row, row.replace(cells[1], jobs + meta), 1)
     return xml
-
 
 VALUES, CONF, FORMAL_TOTAL = jobs_table_values()
 F_MEAN, F_MEDIAN, F_CELLS = formal_result()
 PCT = ('%.1f' % (100 * F_MEAN / F_CELLS)).replace('.', ',')  # vírgula decimal
 EDITS[8] = [
-    ('QUANTOS JOBS?', 'PILOTO E CONFIRMAÇÃO'),
+    ('QUANTOS JOBS?', 'PILOTO E CAMPANHA FORMAL'),
     ('Projeção histórica: ponto de partida, com limites', 'Quantos jobs bastam? Depende do host'),
     ('V2: apenas J3, N30', 'Piloto v3: 220 jobs, N = 30'),
     ('Pior das 160 condições', 'Lunaris, 28 jobs novos: %d/160' % CONF['conditions_meeting_target']),
     ('Variância ×1,2: sensibilidade', 'Formal: %s/%s na meta' % (f'{F_MEAN:,}'.replace(',', '.'), f'{F_CELLS:,}'.replace(',', '.'))),
     ('J final v3 ainda não fechado.', 'N = 30 e J definido por host.'),
     ('* J total condicional, não jobs restantes. — = sem projeção segura. Jain, cap.13; Kalibera/Jones, §9.',
-     '* Piloto: J pontual na pior das 160 condições. Formal: σ no limite superior 95%, maior entre média e mediana '
-     'por job. † Média inviável por picos raros; J pela mediana. Jain cap. 13; Kalibera & Jones.'),
+     '* Piloto → formal: J pontual na pior das 160 condições → σ no limite superior 95%, maior entre média e mediana. '
+     '† Média inviável no piloto; J pela mediana. ‡ IC95% ≤ 5% pela média, campanha formal. Jain cap. 13; Kalibera & Jones.'),
 ]
 EDITS[10] = [
     ('Completar piloto por host; fixar N/J, seeds e população', 'Piloto concluído: N = 30 e J por host fixados'),
@@ -255,6 +259,49 @@ NOTES[10][2] = (NOTES[10][2] + ' O piloto fixou N = 30 e o número de jobs de ca
                 'escrever o relatório final.' % PCT)
 
 
+
+# Atualização de 30/10/2026: os slides 4, 5 e 9 passam a apresentar a campanha formal.
+def formal_counts():
+    rows = list(csv.DictReader(open(FORMAL_RESULT + '/condicoes.csv')))
+    by = {(r['node'], int(r['bytes']), r['memory'], r['direction'], int(r['k'])): float(r['mean_ms']) for r in rows}
+    nodes = sorted({r['node'] for r in rows}); sizes = sorted({int(r['bytes']) for r in rows})
+    pin = {n: sum(by[(n, b, 'pinned', d, k)] < by[(n, b, 'pageable', d, k)] for b in sizes for d in ('H2D', 'D2H') for k in (1, 4, 16, 64)) for n in nodes}
+    kk = {n: sum(by[(n, b, m, d, k)] > by[(n, b, m, d, 1)] for b in sizes for m in ('pinned', 'pageable') for d in ('H2D', 'D2H') for k in (4, 16, 64)) for n in nodes}
+    J = {r['node']: int(r['J']) for r in rows}
+    return pin, kk, J
+
+
+F_MET = {d['node']: d['conditions_meeting_target'] for d in json.load(open(FORMAL_RESULT + '/resumo.json'))['platforms'] if 'J_needed_worst' in d}
+PIN, KK, JF = formal_counts()
+EDITS[4] = [
+    ('RESULTADOS PRELIMINARES', 'CAMPANHA FORMAL'),
+    ('61 a 80 dos 80 pares comparáveis', '%d a %d dos 80 pares comparáveis' % (min(PIN.values()), max(PIN.values()))),
+    ('114 a 120 dos 120 contrastes', '%d a %d dos 120 contrastes' % (min(KK.values()), max(KK.values()))),
+    ('11 campanhas suplementares v2 · J1/N30 por configuração · resultados descritivos; exceções preservadas.',
+     '11 configurações · campanha formal: %d a %d jobs × 30 repetições por host · contagens descritivas; exceções preservadas.'
+     % (min(JF.values()), max(JF.values()))),
+]
+NOTES[4] = ['TEMPO SUGERIDO: 50s', 'FALA',
+    'Agora com a campanha formal, que tem de 12 a 115 jobs por host, conforme o piloto. Nas mesmas condições, pinned '
+    'teve menor latência média em %d a %d dos 80 pares por plataforma, e fracionar o mesmo volume em mais chamadas foi '
+    'mais lento em %d a %d dos 120 contrastes. São as mesmas tendências da base anterior, agora com a precisão da campanha '
+    'formal. Pinned não ajuda sempre: nos volumes pequenos em H2D ele é ligeiramente mais lento, como mostra o slide '
+    'anterior.' % (min(PIN.values()), max(PIN.values()), min(KK.values()), max(KK.values())),
+    '', 'MÉTODO E FONTES',
+    'Fonte: %s/condicoes.csv (média entre jobs das médias de job; campanha CMP223-E3-FORMAL, 442 jobs, N = 30; J por host: %s). '
+    '80 pares por host: B10 × D2 × K4, pinned contra pageable; 120 contrastes: B10 × M2 × D2 × 3 níveis de K contra K = 1. '
+    'Contagens descritivas de diferenças de médias, sem teste simultâneo; extremos e exceções preservados. Figuras de efeitos '
+    'por host em manuscript/etapa3-formal/efeitos-20261030/.' % (FORMAL_RESULT, ', '.join('%s %d' % kv for kv in sorted(JF.items())))]
+NOTES[9][2] = NOTES[9][2].replace('em 1 KiB, cerca de meio microssegundo a mais', 'em 1 KiB, cerca de 0,3 microssegundo a mais')
+NOTES[9][5] = ('Figura gerada por analysis/figura_slide_banda_formal.R (R/ggplot2 no pack Guix 832008) via Slurm, com '
+    'workflow/figura-slide-etapa2.sbatch, a partir de %s/condicoes.csv; dados da figura em '
+    'presentation/etapa2/figuras/banda-h2d-k1-cidia-formal.csv. Cidia, campanha formal CMP223-E3-FORMAL, J = 41 jobs, '
+    'N = 30, H2D, K = 1. Banda = B / média da latência, em GB/s decimais. IC95%% t individual entre médias de jobs, '
+    'condicional a médias estáveis e aproximadamente independentes. O mesmo resultado aparecia no lote v3 de 8 jobs '
+    '(manuscript/base-cientifica-v3-20261026/), com os mesmos valores em 256 MiB. A Cidia foi escolhida antes da campanha '
+    'formal, por ter o maior J v3; as demais configurações estão em manuscript/etapa3-formal/efeitos-20261030/.' % FORMAL_RESULT)
+
+
 def main(src, figure, out):
     with zipfile.ZipFile(src) as z:
         infos = z.infolist()
@@ -268,7 +315,7 @@ def main(src, figure, out):
             put(n, replace_texts(s, [(FOOTER_OLD, FOOTER_NEW)], n))
     for i, pairs in EDITS.items():
         put(f"ppt/slides/slide{i}.xml", replace_texts(get(f"ppt/slides/slide{i}.xml"), pairs, f"slide{i}"))
-    put('ppt/slides/slide8.xml', edit_jobs_table(get('ppt/slides/slide8.xml'), VALUES))
+    put('ppt/slides/slide8.xml', edit_jobs_table(get('ppt/slides/slide8.xml'), VALUES, F_MET))
     put("ppt/slides/slide9.xml", main_result_slide(get("ppt/slides/slide9.xml")))
     for i, texts in NOTES.items():
         n = f"ppt/notesSlides/notesSlide{i}.xml"
