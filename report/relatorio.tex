@@ -60,25 +60,70 @@ Cada job grava um diretório identificado por campanha, host, índice, identific
 
 \section{Resultados}
 \subsection{Precisão atingida}
-\acompletar{Tabela de precisão por host (campanha formal): condições na meta pela média e pela mediana, maior h. Totais 1.750/1.760 e 1.753/1.760. Das 10 exceções pela média, 3 são picos raros dentro do job (Beagle, Saude, Hype5) e 7 vêm do job 833832 do Lunaris.}
+Com N e J fixados antes da coleta, a meta foi atingida em 1.750 das 1.760 combinações host $\times$ condição pela média (99,4\%) e em 1.753 pela mediana por job (99,6\%) (Tabela~\ref{tab:precisao}, Figura~\ref{fig:precisao}). Das dez exceções pela média, três são condições de até 16~KiB em que um pico raro dentro de um job eleva a média (Beagle, Saude e Hype5) e que ficam na meta pela mediana; as outras sete vêm de um único job do Lunaris e atingem os dois estimandos (Seção~\ref{sec:variabilidade}).
+
+\begin{table}[t]
+\caption{Precisão atingida na campanha formal: condições com semi-amplitude relativa do IC95\% de até 5\% e maior semi-amplitude, por estimando.}
+\label{tab:precisao}
+\small
+\input{tabelas/precisao.tex}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-precisao.pdf}
+\caption{Semi-amplitude relativa do IC95\% das 160 condições de cada configuração, pelos dois estimandos. A linha tracejada marca a meta de 5\%.}
+\label{fig:precisao}
+\end{figure}
 
 \subsection{Efeitos e alocação de variação}
-O volume responde por 63\% a 90\% da variação do logaritmo da latência (mediana de 82\% entre as configurações), K por 5\% a 24\% (mediana de 11\%) e a interação B $\times$ K por 4\% a 10\%. A memória e suas interações ficam abaixo de 1,4\%, e a direção, abaixo de 0,2\%. A diferença entre jobs explica no máximo 0,006\% e o resíduo, no máximo 0,044\%. \acompletar{Figura de alocação de variação por host.}
+O volume responde por 63\% a 90\% da variação do logaritmo da latência (mediana de 82\% entre as configurações), K por 5\% a 24\% (mediana de 11\%) e a interação B $\times$ K por 4\% a 10\%. A memória e suas interações ficam abaixo de 1,4\%, e a direção, abaixo de 0,2\%. A diferença entre jobs explica no máximo 0,006\% e o resíduo, no máximo 0,044\%. Nas GPUs AMD o peso de K é maior (cerca de 25\%), coerente com o custo fixo por chamada mais alto estimado pelo modelo linear (Figura~\ref{fig:alocacao}).
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-alocacao-variacao.pdf}
+\caption{Alocação da variação do logaritmo da latência no fatorial B $\times$ M $\times$ D $\times$ K, com o job como bloco.}
+\label{fig:alocacao}
+\end{figure}
 
 \subsection{Memória fixada contra paginável}
-Comparações pareadas por job, com IC95\% da razão geométrica: nas nove configurações NVIDIA, a memória fixada é mais rápida em 62 de 80 combinações de B, D e K, e a paginável é mais rápida em H2D com volumes de até 16~KiB, em todos os K; o ganho máximo da fixada fica entre 1,5 e 2,9 vezes. Nas duas GPUs AMD, a memória fixada nunca é mais lenta. \acompletar{Figura da razão pareada por volume.}
+Comparações pareadas por job, com IC95\% da razão geométrica: nas nove configurações NVIDIA, a memória fixada é mais rápida em 62 de 80 combinações de B, D e K, e a paginável é mais rápida em H2D com volumes de até 16~KiB, em todos os K; o ganho máximo da fixada fica entre 1,5 e 2,9 vezes. Nas duas GPUs AMD, a memória fixada nunca é mais lenta. A diferença entre fabricantes nas cópias pequenas H2D é um achado não previsto na proposta; uma explicação plausível é a implementação do driver para cópias pequenas a partir de memória paginável, que não testamos (Figura~\ref{fig:pinned}).
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-pinned-pareado.pdf}
+\caption{Razão geométrica pareada por job entre a latência com memória paginável e com memória fixada, K = 1, com IC95\% (na maior parte dos volumes o intervalo é mais estreito que a linha). Acima de 1, a memória fixada é mais rápida.}
+\label{fig:pinned}
+\end{figure}
 
 \subsection{Fracionamento}
 Em 1.310 das 1.320 comparações pareadas, dividir o mesmo volume em mais chamadas é mais lento. Com K = 64, a latência fica de 31 a 60 vezes maior que com K = 1 em 1~KiB e entre 1,01 e 1,06 vez em 256~MiB com memória fixada.
 
 \subsection{Modelo linear de custo}
-Para cada configuração, memória e direção, ajustamos $t = c_0 + \alpha K + B/\beta$ por mínimos quadrados com erro relativo nos jobs de índice ímpar e avaliamos nos de índice par. Com memória fixada em H2D, o erro relativo mediano nos jobs retidos fica entre 2\% e 5\% nos hosts NVIDIA e em 11\% e 16\% nas GPUs AMD; $\alpha$ fica entre 3 e 19~$\mu$s por chamada. Dois regimes de volume, com o corte escolhido só nos dados de ajuste, reduzem o erro mediano do caminho paginável de cerca de 10\% para 3,5\%.
+Para cada configuração, memória e direção, ajustamos $t = c_0 + \alpha K + B/\beta$ por mínimos quadrados com erro relativo nos jobs de índice ímpar e avaliamos nos de índice par. Com memória fixada em H2D, o erro relativo mediano nos jobs retidos fica entre 2\% e 5\% nos hosts NVIDIA e em 11\% e 16\% nas GPUs AMD; $\alpha$ fica entre 3 e 19~$\mu$s por chamada. Dois regimes de volume, com o corte escolhido só nos dados de ajuste, reduzem o erro mediano do caminho paginável de cerca de 10\% para 3,5\% (Tabela~\ref{tab:modelo}). Nas GPUs AMD o ajuste é ruim, e o $\beta$ estimado para o Lunaris em D2H (31,8~GB/s) passa do que um enlace Gen4 $\times$16 entrega na prática; nessas configurações, $\alpha$ e $\beta$ são parâmetros de um ajuste inadequado, não propriedades físicas.
+
+\begin{table}[t]
+\caption{Modelo $t = c_0 + \alpha K + B/\beta$ com memória fixada: parâmetros ajustados nos jobs de índice ímpar e erro relativo mediano da previsão nos jobs de índice par.}
+\label{tab:modelo}
+\small
+\input{tabelas/modelo.tex}
+\end{table}
 
 \subsection{Banda e enlace PCIe}
-A banda de saturação com memória fixada se agrupa pela classe do enlace registrado: de 24 a 28~GB/s em Gen4 $\times$16, de 9 a 12~GB/s em Gen3 $\times$16, 6,2~GB/s em Gen2 $\times$16 e 3,2~GB/s no Beagle, em Gen2 $\times$8. Beagle e Saude têm a mesma GPU e diferem quatro vezes. \acompletar{Figura de banda por host.}
+A banda de saturação com memória fixada se agrupa pela classe do enlace registrado: de 24 a 28~GB/s em Gen4 $\times$16, de 9 a 12~GB/s em Gen3 $\times$16, 6,2~GB/s em Gen2 $\times$16 e 3,2~GB/s no Beagle, em Gen2 $\times$8. Beagle e Saude têm a mesma GPU e diferem quatro vezes. O enlace foi lido no sysfs depois de cada job; CPU, chipset e driver também mudam entre as configurações, então a associação não isola a causa (Figura~\ref{fig:enlace}).
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-banda-enlace.pdf}
+\caption{Banda com memória fixada em 256~MiB, K = 1, por configuração e classe do enlace PCIe registrado.}
+\label{fig:enlace}
+\end{figure}
 
 \subsection{Variabilidade entre execuções}
-\acompletar{Dois tipos: picos raros dentro do job (até 24 vezes a mediana, absorvidos pela mediana) e alocação inteira mais lenta (job 833832). Resultado do diagnóstico de 40 jobs no Lunaris.}
+\label{sec:variabilidade}
+A campanha formal mostrou dois tipos de variabilidade (Figura~\ref{fig:variabilidade}). No primeiro, uma repetição isolada dentro de um job leva até 24 vezes a mediana daquele job; a média do job sobe, a mediana não. No segundo, um job inteiro do Lunaris (833832) foi de 1,9 a 2,7 vezes mais lento só em pageable D2H de 256~KiB a 16~MiB, com as demais combinações normais; nenhum dos 1.382 campos de estado do host registrados antes e depois do job o distingue dos outros 27. \acompletar{Resultado do diagnóstico de 40 jobs no Lunaris: proporção de jobs anômalos com IC de Wilson e comparação do estado de memória.}
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-variabilidade.pdf}
+\caption{(A) As 30 repetições de uma condição num job do Hype5, relativas à mediana do job. (B) Mediana de cada um dos 28 jobs formais do Lunaris numa condição pageable D2H, relativa à mediana das medianas.}
+\label{fig:variabilidade}
+\end{figure}
 
 \subsection{Replicação temporal}
 \acompletar{Cobertura do intervalo de predição de 95\% por configuração, 5 jobs em 01--02/11/2026.}
@@ -87,16 +132,41 @@ A banda de saturação com memória fixada se agrupa pela classe do enlace regis
 Um medidor independente, que cronometra por eventos da GPU um laço de 50 cópias como o \emph{bandwidthTest}, concorda com o instrumento do estudo nos volumes de 4~MiB ou mais: a razão mediana entre as bandas fica entre 0,99 e 1,01 com memória fixada em todas as configurações NVIDIA já medidas. Nos volumes pequenos, os eventos indicam banda maior, porque não incluem a chamada e a sincronização vistas pelo host; a diferença é maior nas GPUs AMD (2,2 a 2,7 vezes). \acompletar{Configurações restantes.}
 
 \section{Discussão e limitações}
-\acompletar{Interpretação, validade interna e externa: sistemas completos; enlace lido após o job; ICs individuais; janela de datas; workload sem aplicação; causa não identificada da alocação anômala; diferenças entre fabricantes nas cópias pequenas.}
+\paragraph{O que os resultados sustentam.} O custo de uma cópia é bem descrito por um custo fixo por chamada mais um custo proporcional ao volume, com dois regimes no caminho paginável. Por isso o volume domina a variação, o fracionamento custa caro nos volumes pequenos e quase nada nos grandes, e a memória fixada compensa quando o custo do buffer intermediário pesa mais que o da chamada. A precisão planejada pelo piloto foi atingida em dados novos, e a técnica de medição foi confirmada por um método independente nos volumes grandes.
+
+\paragraph{Validade interna.} A unidade de replicação é o job; repetições dentro do job não são tratadas como réplicas. A ordem das condições foi embaralhada a cada repetição. Os planos e as previsões foram registrados em commit antes de cada coleta, e nenhuma observação foi removida. As interpretações das análises exploratórias (modelos, comparações pareadas, alocação de variação) foram escritas depois de ver os resultados. Os intervalos são individuais por condição, sem correção para múltiplas comparações; com 1.760 combinações, algumas fora da meta são esperadas mesmo com o J correto.
+
+\paragraph{Comparações entre configurações.} CPU, chipset, enlace, driver, versão do runtime e GPU mudam juntos entre as onze configurações (Tabela~\ref{tab:ambiente}); diferenças entre elas são de sistemas completos e não de GPUs isoladas. O enlace PCIe e o estado da GPU foram lidos antes e depois de cada job, não durante as cópias. A causa da alocação anômala do Lunaris não foi identificada.
+
+\paragraph{Validade externa.} O workload é a cópia síncrona isolada, sem kernel, sem cópias assíncronas sobrepostas a computação e sem concorrência de outras GPUs; o tempo é o observado pelo host até a conclusão. A campanha formal cobre 28 e 29/10/2026 \acompletar{e a replicação, 01 e 02/11/2026}; outros estados do cluster podem mudar a frequência de picos e de alocações anômalas.
 
 \section{Conclusões e recomendações}
-\acompletar{Recomendações para quem programa (memória fixada a partir de 64 KiB em H2D nas NVIDIA e sempre nas AMD; agrupar cópias pequenas; estimar o custo por $\alpha$ e $\beta$) e para a administração do PCAD (enlace Gen2 $\times$8 do Beagle).}
+O custo das cópias entre RAM e GPU nas onze configurações medidas é dominado pelo volume transferido e pelo número de chamadas; a memória do host muda o custo em até três vezes, com sinal que depende do volume, da direção e do fabricante; e a banda máxima é limitada pela configuração do enlace PCIe de cada sistema. Com o número de execuções dimensionado por um piloto e fixado antes da coleta, a meta de precisão da proposta foi atingida em 99,4\% das combinações.
+
+\paragraph{Para quem programa aplicações com GPU.}
+\begin{enumerate}
+\item Agrupe cópias pequenas: cada chamada custa de 3 a 19~$\mu$s nas configurações medidas, e dividir 1~KiB em 64 chamadas custou de 31 a 60 vezes mais que uma chamada única.
+\item Use memória fixada para transferências a partir de 64~KiB, onde o ganho chegou a 1,5 a 2,9 vezes. Nas GPUs NVIDIA medidas, para cópias H2D de até 16~KiB a memória paginável foi ligeiramente mais rápida; nas AMD medidas, a fixada nunca foi mais lenta.
+\item Estime o custo de uma transferência por $t \approx c_0 + \alpha K + B/\beta$ com os parâmetros da configuração; nas GPUs NVIDIA medidas, esse modelo previu jobs novos com erro mediano de 2\% a 5\% com memória fixada.
+\item Para comparar sistemas, meça a banda na própria configuração: a mesma GPU entregou 3,2 ou 12~GB/s conforme o sistema.
+\end{enumerate}
+
+\paragraph{Para a administração do PCAD.} A GPU do Beagle operava, nos 19 jobs formais, com o enlace em Gen2 $\times$8, e entrega um quarto da banda da mesma GPU no Saude, em Gen3 $\times$16. Vale verificar o slot e a configuração do enlace desse nó. Usuários de nós com várias GPUs também devem registrar o Bus ID da GPU efetivamente usada, como fizemos.
+
+\paragraph{Para a avaliação de desempenho.} Um piloto curto bastou para dimensionar o número de execuções por configuração, e o custo medido de cada repetição mostrou que, aqui, mais execuções valem mais que mais repetições por execução. Registrar plano e previsão antes de cada coleta e empacotar cada execução com hash tornou possível refazer todas as estatísticas a partir das medições originais.
 
 \section*{Reprodutibilidade}
 Repositório \url{https://github.com/hhermany/CMP223-CPU-GPU-TRANSPERF}, branch \texttt{etapa3}. Planos de cada campanha em \texttt{workflow/}, registrados em commit antes da coleta; dados brutos por job com SHA256; análises em \texttt{analysis/} (Python com biblioteca padrão e R/ggplot2 num ambiente Guix fixado, executados via Slurm); cadernos RMarkdown renderizados em \texttt{manuscript/etapa3-formal/}; caderno de decisões datado em \texttt{docs/CADERNO-ETAPA3-PILOTO-P20.md}.
 
 \section*{Uso de ferramentas de IA}
-\acompletar{Declaração nos seis itens da seção 5.3 do enunciado, a partir de docs/uso-de-ia.md.}
+\begin{enumerate}
+\item \emph{Agentes:} ChatGPT/Codex (OpenAI) e Claude Code (Anthropic, modelo Claude Opus 5.5) na Etapa 2 e na Etapa 3; Claude e Perplexity em etapas anteriores, conforme \texttt{docs/uso-de-ia.md}.
+\item \emph{Condições de uso:} autonomia supervisionada. O autor definiu objetivos e tomou as decisões científicas (reaproveitar jobs do lote anterior, J conservador por host, média como estimando principal e mediana por job como secundário, campanhas complementares); os agentes propuseram e executaram código, submissões Slurm e análises, com confirmação do autor antes de cada coleta.
+\item \emph{Dados fornecidos:} o repositório do projeto, os arquivos do enunciado e das aulas, e acesso ao PCAD pela conta do autor. Nenhuma medição foi sintetizada por IA; todos os dados vêm dos jobs Slurm registrados.
+\item \emph{Metodologia:} ciclo de pedido do autor, proposta do agente, execução registrada em commit e conferência dos resultados contra os dados. Planos e previsões foram registrados antes de cada coleta. Erros dos agentes foram detectados por testes e corrigidos com errata no caderno, sem alterar dados: uma estimativa errada do custo por repetição, que levou a recomendar 100 repetições por job (retirada); jobs encerrados por tempo que não ficavam registrados (corrigido e testado); um commit não publicado que impediu uma análise (corrigido).
+\item \emph{Verificação:} reprodução independente das estatísticas da campanha formal a partir dos 442 pacotes brutos (diferença relativa máxima de $4\times10^{-16}$); conferência de cada número dos slides e do relatório contra os arquivos de resultado; validação cruzada do instrumento por outra técnica de medição. \acompletar{Revisão final do autor.}
+\item \emph{Partes produzidas com auxílio de IA:} código de coleta, rastreio, submissão e análise; figuras; cadernos; slides; e o rascunho deste relatório. A interpretação final, a revisão e a defesa são do autor.
+\end{enumerate}
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{referencias}
