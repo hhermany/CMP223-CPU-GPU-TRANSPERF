@@ -20,7 +20,7 @@ gpu <- c(beagle = "GTX 1080 Ti", saude = "GTX 1080 Ti", cidia = "RTX 2080 Ti", p
          grace2 = "L40S", lunaris = "RX 7900 XT", sirius = "RX 7900 XT", hype5 = "Tesla K80", draco3 = "Tesla K20m", blaise = "Tesla P100")
 rot <- function(n) factor(paste(n, gpu[n]), levels = paste(names(gpu), gpu))
 cor_mem <- c(pinned = "#C60000", pageable = "#555555")
-xb <- scale_x_log10(breaks = c(1, 64, 4096, 262144), labels = c("1K", "64K", "4M", "256M"))
+xb <- scale_x_log10(breaks = c(1, 64, 4096, 262144), labels = c("1 KiB", "64 KiB", "4 MiB", "256 MiB"))
 camp <- c(replicacao = "repl-20261101", `validacao-cruzada` = "xval-20261101", `diagnostico-lunaris` = "lundiag-20261101", numa = "numa-20261102")
 snap <- function(c) file.path(params$runs, camp[[c]]); dir_ <- function(c) file.path(params$saida, c)
 tem <- function(c, f) file.exists(file.path(dir_(c), f))
@@ -67,7 +67,7 @@ rc <- read_csv(file.path(dir_("replicacao"), "replicacao-condicoes.csv"), show_c
 ggplot(rc, aes(bytes / 1024, razao, colour = factor(dentro, levels = c(1, 0), labels = c("dentro", "fora")))) +
   geom_hline(yintercept = 1, colour = "grey50") + geom_point(size = 0.8) + facet_wrap(~ rot(node), ncol = 4) + xb +
   scale_colour_manual(values = c(dentro = "#555555", fora = "#C60000"), name = "intervalo de predição 95%", drop = FALSE) +
-  labs(x = "volume B (escala log)", y = "média da replicação / média formal", title = "Replicação temporal por condição") + tema
+  labs(x = "volume B (bytes, escala log)", y = "média da replicação / média formal", title = "Replicação temporal por condição") + tema
 ```
 
 **Interpretação.** _A escrever com os dados finais (a campanha estava em curso quando este caderno foi gerado; ver "Estado das coletas")._
@@ -82,7 +82,7 @@ xr |> mutate(across(starts_with("razao"), ~ round(.x, 3))) |> knitr::kable(capti
 xv <- read_csv(file.path(dir_("validacao-cruzada"), "xval-vs-formal.csv"), show_col_types = FALSE)
 ggplot(xv, aes(bytes / 1024, razao, colour = memory, linetype = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
   geom_line() + facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() + scale_colour_manual(values = cor_mem, name = NULL) +
-  labs(x = "volume B (escala log)", y = "banda por eventos / banda do estudo (log)", linetype = NULL, title = "Validação cruzada por host") + tema
+  labs(x = "volume B (bytes, escala log)", y = "banda por eventos / banda do estudo (log)", linetype = NULL, title = "Validação cruzada por host") + tema
 ```
 
 **Interpretação.** _A escrever com os dados finais. Observação parcial registrada no caderno de 01/11: no Sirius (AMD), a razão fica acima de 1 também com B ≥ 4 MiB._
@@ -124,7 +124,7 @@ nc <- read_csv(file.path(dir_("numa"), "numa-condicoes.csv"), show_col_types = F
 ggplot(nc, aes(bytes / 1024, razao_cpu0_local, colour = memory, linetype = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
   geom_ribbon(aes(ymin = ic95_inf, ymax = ic95_sup, fill = memory, group = interaction(memory, direction)), colour = NA, alpha = 0.2, show.legend = FALSE) +
   geom_line() + facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() + scale_colour_manual(values = cor_mem, name = NULL) +
-  scale_fill_manual(values = cor_mem) + labs(x = "volume B (escala log)", y = "tempo CPU 0 / tempo CPU local (IC95%)", linetype = NULL,
+  scale_fill_manual(values = cor_mem) + labs(x = "volume B (bytes, escala log)", y = "tempo CPU 0 / tempo CPU local (IC95%)", linetype = NULL,
   title = "Efeito da afinidade NUMA, K = 1") + tema
 read_csv(file.path(dir_("numa"), "numa-colocacao.csv"), show_col_types = FALSE) |>
   select(node, job, nivel, cpu_bound, cpu_bound_numa_node, gpu_numa_node, fracao_numa_hit_no_no_da_gpu) |>

@@ -96,6 +96,10 @@ Marcadores `\acompletar{...}` restantes (procurar por `acompletar` no `.tex`):
 
 Pendências do autor no relatório: conferir os dados bibliográficos de `referencias.bib`; confirmar o e-mail (está o do Git, `hhhermany@gmail.com`); revisão de todo o texto.
 
+## 8a. Conformidade com as aulas e guia de clareza
+
+**`docs/CONFORMIDADE-AULAS-20261102.md`**: cada aula do Prof. Lucas → como o projeto atende → ajustes → o que falta e de quem; inclui as regras de clareza e um roteiro de 10 slides para a Etapa 2. Ler antes de escrever relatório ou apresentação.
+
 ## 8b. Controle experimental
 
 Fatores, fatores fixados e parâmetros do ambiente (com o que é e o que não é controlável sem root, e onde cada um está registrado): **`docs/CONTROLE-EXPERIMENTAL.md`** e `workflow/variaveis-experimentais.json`. Projeto experimental gerado por código: `workflow/projeto-experimental-formal-*.csv` (`analysis/projeto_experimental.R`). Caderno único das campanhas complementares: `analysis/caderno-etapa3-complementares.Rmd` (`sbatch workflow/caderno-etapa3-complementares.sbatch`, executa as análises Python e grava em `manuscript/etapa3-formal/`).
