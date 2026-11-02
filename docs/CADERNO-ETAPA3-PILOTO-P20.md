@@ -325,3 +325,15 @@ Recibos em `manuscript/entrega-etapa2-20261030/`; arquivos no PCAD em `~/cmp223-
 **Relatório:** `report/relatorio.tex` no template ACM, com tabelas e figuras geradas por código; marcadores `\acompletar` para o que depende das campanhas em curso. Retomada detalhada em `docs/RETOMADA-ETAPA3-20261101.md`.
 
 **Estado às 22h:** replicação 5/55, diagnóstico 3/40, validação cruzada 18/33; nenhuma falha; poti2 fora do ar.
+
+## Ensaio das análises com dados parciais, desvio no diagnóstico do Lunaris e calibração do Codex — 01/11/2026 22h (02/11 01h UTC)
+
+**Ensaio (job 834841, saída em `~/cmp223-ensaio-parcial-20261102T0105Z`, fora do repositório e sem valor de resultado):** os três scripts de análise das campanhas complementares rodaram sem erro com os dados parciais.
+
+**Problema encontrado no plano do diagnóstico:** a regra registrada (r_j > 1,5) dá 1,26 ao job formal 833832, que motivou o diagnóstico; o plano supunha ≈ 2. Mantida a regra principal; acrescentada a secundária (n_j ≥ 2 condições com razão > 1,5), calibrada só nos dados formais, com 5 de 40 jobs coletados e nenhum anômalo por qualquer das duas. Detalhes em `docs/DESVIO-DIAGNOSTICO-LUNARIS-20261102.md`.
+
+**Achado descritivo nos dados formais:** a lentidão do 833832 depende do tamanho de cada cópia (B/K), não do volume B: 2,2 a 2,7 vezes com cópias de 256 KiB, 1,9 com 64 KiB, 1,25 com 16 KiB e nenhuma com 1 MiB ou mais. **Interpretação permitida:** o efeito está ligado ao tamanho da chamada individual no caminho pageable D2H. **Não se pode afirmar:** o mecanismo (a hipótese do buffer intermediário do driver continua não medida).
+
+**Observação parcial da validação cruzada (J = 3, não conclusiva):** o Sirius, com a mesma GPU do Lunaris (RX 7900 XT) e outra CPU, é o único host em que a banda por eventos fica acima da do estudo também com B ≥ 4 MiB (razão mediana 1,10 pinned D2H; 1,13 a 1,16 pageable); no Lunaris fica entre 1,007 e 1,02. Será relatado quando a campanha terminar.
+
+**Calibração do Codex de 27/10 (descoberta agora):** entre 06:33 e 07:24 BRT de 27/10, o Codex submeteu jobs `cmp223-v3-cal-*` a partir de `~/cmp223-preflight-819298/` (commit `a18f5d9`). Dez terminaram com 4.800 linhas (160 condições × N = 30): Cidia 833387, 833391, 833395; Sirius 833388, 833392, 833396; Saude 833389, 833393; Draco3 833390, 833394. Usam os mesmos fontes de medição por SHA256 (CUDA `ecf6d4…`, HIP `0464fa…`). Outros dez pararam na compilação, sem dados. **Decisão:** preservados em `reproducibility/evidence-archives/codex-calibracao-v3-20261027.tar.gz` (SHA256 `a68deead…69e34`, 20 diretórios) e **fora de todas as análises**, porque não constavam de nenhum plano registrado e foram coletados com outro worker. Não alteram o piloto P20 (que reaproveitou só os 15 jobs de 26/10) nem a campanha formal.
