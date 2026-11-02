@@ -1,0 +1,103 @@
+% Relatório final do CMP223 (Etapa 3) no template ACM, Primary Article Template 2.14, formato acmsmall.
+% Compilar no Overleaf (a classe acmart já está disponível) ou com o pacote do template da ACM.
+% Figuras e tabelas são geradas por código: analysis/figuras_relatorio.R e analysis/tabela_ambiente.py.
+\documentclass[acmsmall,nonacm]{acmart}
+\usepackage[portuguese]{babel}
+\usepackage{booktabs}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\newcommand{\acompletar}[1]{\textcolor{red}{[A COMPLETAR: #1]}}
+
+\title{Custo de transferências entre RAM e GPU: um estudo experimental em onze configurações do PCAD}
+\author{Henrique Hermany}
+\affiliation{\institution{PPGC, Instituto de Informática, UFRGS}\city{Porto Alegre}\country{Brasil}}
+\email{hhhermany@gmail.com}
+
+\begin{abstract}
+Cópias entre a memória do host e a memória da GPU são parte do custo de qualquer aplicação acelerada. Medimos o tempo até a conclusão dessas cópias, observado pelo host, em onze configurações host/GPU do Parque Computacional de Alto Desempenho (PCAD) da UFRGS, num fatorial completo de 160 condições: volume transferido de 1~KiB a 256~MiB, memória do host paginável ou fixada (\emph{pinned}), direção (H2D, D2H) e número de chamadas K em que o mesmo volume é dividido. O número de execuções independentes (jobs) por configuração foi dimensionado por um piloto de 220 jobs e fixado antes da coleta formal de 442 jobs; a meta de precisão da proposta, IC95\% com semi-amplitude relativa de até 5\%, foi atingida em 1.750 das 1.760 combinações host $\times$ condição. O volume explica cerca de 82\% da variação do logaritmo da latência e o fracionamento cerca de 11\%; um modelo linear $t = c_0 + \alpha K + B/\beta$ prevê jobs não usados no ajuste com erro mediano de 2\% a 5\% nos hosts NVIDIA com memória fixada. A memória fixada só compensa a partir de 64~KiB em H2D nas GPUs NVIDIA, com ganho de 1,5 a 2,9 vezes, e a banda de saturação acompanha a classe do enlace PCIe registrado: duas configurações com a mesma GPU diferem quatro vezes. Uma técnica de medição independente, por eventos da GPU, concorda com o instrumento em menos de 1\% nos volumes grandes. Dados brutos, código, planos registrados antes de cada coleta e cadernos executáveis permitem refazer todas as estatísticas a partir das medições originais.
+\end{abstract}
+
+\keywords{análise de desempenho, GPU, PCIe, memória fixada, projeto de experimentos, reprodutibilidade}
+
+\begin{document}
+\maketitle
+
+\section{Introdução}
+Uma aplicação que usa uma GPU discreta precisa mover dados entre a memória principal e a memória do dispositivo, em geral pelo barramento PCIe. Esse custo pode dominar o tempo de execução e mudar a conclusão sobre qual processador é mais rápido~\cite{gregg2011}. Os guias dos fabricantes recomendam reduzir o número de transferências, agrupar cópias pequenas e usar memória do host fixada (\emph{pinned}), que permite cópias por DMA sem um buffer intermediário~\cite{nvidia-bestpractices}. Essas recomendações são qualitativas: quanto custa cada cópia, a partir de que volume a memória fixada compensa, quanto custa dividir um volume em várias chamadas e quanto isso varia entre sistemas são perguntas empíricas.
+
+Este trabalho mede o serviço de transferência RAM$\leftrightarrow$GPU em onze configurações do PCAD, com nove modelos de GPU de duas fabricantes, e responde: \emph{como o volume total transferido (B), o tipo de memória do host (M), a direção (D) e o número de chamadas (K) se associam ao tempo até a conclusão da cópia, observado pelo host?} As contribuições são: (i) um fatorial completo de 160 condições medido em onze configurações, com precisão dimensionada por configuração e verificada em dados novos; (ii) a quantificação dos efeitos, das interações e da variação entre execuções por alocação de variação, modelos lineares e comparações pareadas; (iii) a observação de que a banda acompanha o enlace PCIe da configuração, e não só a GPU; (iv) um fluxo de coleta e análise em que cada número pode ser refeito a partir das medições originais.
+
+\section{Trabalhos relacionados}
+O SHOC~\cite{danalis2010} inclui um teste de banda do barramento que mede cópias entre host e dispositivo para vários tamanhos, e o \emph{bandwidthTest} distribuído com o CUDA mede a banda por eventos da GPU em torno de um laço de cópias. Esses testes reportam um número de banda por tamanho e não dimensionam a precisão nem separam a variação entre execuções. Gregg e Hazelwood~\cite{gregg2011} mostram que ignorar a transferência distorce comparações entre CPU e GPU. Na metodologia, seguimos Jain~\cite{jain1991} para intervalos de confiança, comparação de alternativas, projeto fatorial e alocação de variação; Kalibera e Jones~\cite{kalibera2013} para experimentos em níveis (repetições dentro de execuções e execuções repetidas) dimensionados por um experimento inicial; e Hoefler e Belli~\cite{hoefler2015} para relatar variabilidade e usar estatísticas robustas quando há caudas pesadas. As práticas de controle experimental em HPC seguem Pinto, Nesi e Schnorr~\cite{pinto2020controle}.
+
+\section{Objeto, ambiente e métricas}
+\subsection{Objeto e métrica}
+O objeto é o serviço de cópia síncrona entre a memória do host e a da GPU, em CUDA (NVIDIA) e HIP (AMD), sem kernel de aplicação. A resposta é o tempo, em milissegundos, medido pelo relógio monotônico do host (\texttt{std::chrono::steady\_clock}) desde depois de uma sincronização prévia até o fim de uma sincronização final, cobrindo as K cópias que dividem o volume B. A banda efetiva é $B/t$ em GB/s decimais, uma transformação do mesmo tempo. Alocação, inicialização, aquecimento e verificação de integridade ficam fora da janela.
+
+\subsection{Ambiente}
+A Tabela~\ref{tab:ambiente} resume as onze configurações, a partir dos registros de cada job. Todas as coletas foram jobs Slurm com nó exclusivo, uma GPU e uma CPU fixada; nenhuma execução usou o nó de acesso. As configurações diferem em CPU, enlace, driver, versão do runtime e GPU ao mesmo tempo; por isso, comparações entre elas são comparações de sistemas completos.
+
+\begin{table}[t]
+\caption{Configurações medidas. Enlace PCIe da GPU medida, lido do sysfs após cada job.}
+\label{tab:ambiente}
+\scriptsize
+\input{tabelas/ambiente.tex}
+\end{table}
+
+\section{Projeto experimental}
+\subsection{Fatores e ordem}
+Fatorial completo: B com 10 níveis (1~KiB a 256~MiB, razão 4), M com 2 (paginável, fixada), D com 2 (H2D, D2H) e K com 4 (1, 4, 16, 64), totalizando 160 condições. K divide o mesmo B. Cada job mede as 160 condições N = 30 vezes, numa ordem embaralhada a cada repetição por semente registrada, depois de cinco aquecimentos por condição.
+
+\subsection{Unidade amostral e meta de precisão}
+A unidade amostral é o job (uma alocação): as 30 repetições de uma condição dentro de um job não são réplicas independentes. O estimando principal é a média, entre jobs com pesos iguais, das médias de cada job; o secundário, definido antes da coleta formal, é a média entre jobs das medianas de cada job, robusta a picos raros dentro do job. A meta da proposta é IC95\% individual por condição com semi-amplitude relativa $h = t_{0,975;J-1}\, s/(\sqrt{J}\,\bar{x}) \le 5\%$~\cite{jain1991}.
+
+\subsection{Dimensionamento e campanhas}
+Um piloto de 20 jobs por configuração (220 jobs) estimou o desvio entre médias de job em cada condição. Como o custo de uma repetição da grade é comparável ao custo fixo de um job, aumentar N não reduz o custo total~\cite{kalibera2013}; mantivemos N = 30 e fixamos, por configuração, o menor J que atinge a meta na pior das 160 condições usando o limite superior de 95\% do desvio, o maior entre os dois estimandos (de 12 a 115 jobs). Uma confirmação em dados novos no Lunaris, com previsão registrada antes, atingiu a meta em 159 de 160 condições. A campanha formal teve 442 jobs. Depois dela, três campanhas complementares, também registradas antes: replicação temporal (5 jobs por configuração, dias depois), validação cruzada com outra técnica de medição e diagnóstico de uma alocação anômala.
+
+\subsection{Rastreabilidade}
+Cada job grava um diretório identificado por campanha, host, índice, identificador Slurm e horário UTC, um arquivo de identificação com sementes e hashes, um pacote \texttt{.tar.gz} com SHA256 e uma linha no registro da campanha, inclusive em falha ou tempo esgotado. Os jobs de cada configuração se encadeiam por dependências do Slurm e a corrente termina no J planejado.
+
+\section{Resultados}
+\subsection{Precisão atingida}
+\acompletar{Tabela de precisão por host (campanha formal): condições na meta pela média e pela mediana, maior h. Totais 1.750/1.760 e 1.753/1.760. Das 10 exceções pela média, 3 são picos raros dentro do job (Beagle, Saude, Hype5) e 7 vêm do job 833832 do Lunaris.}
+
+\subsection{Efeitos e alocação de variação}
+O volume responde por 63\% a 90\% da variação do logaritmo da latência (mediana de 82\% entre as configurações), K por 5\% a 24\% (mediana de 11\%) e a interação B $\times$ K por 4\% a 10\%. A memória e suas interações ficam abaixo de 1,4\%, e a direção, abaixo de 0,2\%. A diferença entre jobs explica no máximo 0,006\% e o resíduo, no máximo 0,044\%. \acompletar{Figura de alocação de variação por host.}
+
+\subsection{Memória fixada contra paginável}
+Comparações pareadas por job, com IC95\% da razão geométrica: nas nove configurações NVIDIA, a memória fixada é mais rápida em 62 de 80 combinações de B, D e K, e a paginável é mais rápida em H2D com volumes de até 16~KiB, em todos os K; o ganho máximo da fixada fica entre 1,5 e 2,9 vezes. Nas duas GPUs AMD, a memória fixada nunca é mais lenta. \acompletar{Figura da razão pareada por volume.}
+
+\subsection{Fracionamento}
+Em 1.310 das 1.320 comparações pareadas, dividir o mesmo volume em mais chamadas é mais lento. Com K = 64, a latência fica de 31 a 60 vezes maior que com K = 1 em 1~KiB e entre 1,01 e 1,06 vez em 256~MiB com memória fixada.
+
+\subsection{Modelo linear de custo}
+Para cada configuração, memória e direção, ajustamos $t = c_0 + \alpha K + B/\beta$ por mínimos quadrados com erro relativo nos jobs de índice ímpar e avaliamos nos de índice par. Com memória fixada em H2D, o erro relativo mediano nos jobs retidos fica entre 2\% e 5\% nos hosts NVIDIA e em 11\% e 16\% nas GPUs AMD; $\alpha$ fica entre 3 e 19~$\mu$s por chamada. Dois regimes de volume, com o corte escolhido só nos dados de ajuste, reduzem o erro mediano do caminho paginável de cerca de 10\% para 3,5\%.
+
+\subsection{Banda e enlace PCIe}
+A banda de saturação com memória fixada se agrupa pela classe do enlace registrado: de 24 a 28~GB/s em Gen4 $\times$16, de 9 a 12~GB/s em Gen3 $\times$16, 6,2~GB/s em Gen2 $\times$16 e 3,2~GB/s no Beagle, em Gen2 $\times$8. Beagle e Saude têm a mesma GPU e diferem quatro vezes. \acompletar{Figura de banda por host.}
+
+\subsection{Variabilidade entre execuções}
+\acompletar{Dois tipos: picos raros dentro do job (até 24 vezes a mediana, absorvidos pela mediana) e alocação inteira mais lenta (job 833832). Resultado do diagnóstico de 40 jobs no Lunaris.}
+
+\subsection{Replicação temporal}
+\acompletar{Cobertura do intervalo de predição de 95\% por configuração, 5 jobs em 01--02/11/2026.}
+
+\subsection{Validação cruzada do instrumento}
+Um medidor independente, que cronometra por eventos da GPU um laço de 50 cópias como o \emph{bandwidthTest}, concorda com o instrumento do estudo nos volumes de 4~MiB ou mais: a razão mediana entre as bandas fica entre 0,99 e 1,01 com memória fixada em todas as configurações NVIDIA já medidas. Nos volumes pequenos, os eventos indicam banda maior, porque não incluem a chamada e a sincronização vistas pelo host; a diferença é maior nas GPUs AMD (2,2 a 2,7 vezes). \acompletar{Configurações restantes.}
+
+\section{Discussão e limitações}
+\acompletar{Interpretação, validade interna e externa: sistemas completos; enlace lido após o job; ICs individuais; janela de datas; workload sem aplicação; causa não identificada da alocação anômala; diferenças entre fabricantes nas cópias pequenas.}
+
+\section{Conclusões e recomendações}
+\acompletar{Recomendações para quem programa (memória fixada a partir de 64 KiB em H2D nas NVIDIA e sempre nas AMD; agrupar cópias pequenas; estimar o custo por $\alpha$ e $\beta$) e para a administração do PCAD (enlace Gen2 $\times$8 do Beagle).}
+
+\section*{Reprodutibilidade}
+Repositório \url{https://github.com/hhermany/CMP223-CPU-GPU-TRANSPERF}, branch \texttt{etapa3}. Planos de cada campanha em \texttt{workflow/}, registrados em commit antes da coleta; dados brutos por job com SHA256; análises em \texttt{analysis/} (Python com biblioteca padrão e R/ggplot2 num ambiente Guix fixado, executados via Slurm); cadernos RMarkdown renderizados em \texttt{manuscript/etapa3-formal/}; caderno de decisões datado em \texttt{docs/CADERNO-ETAPA3-PILOTO-P20.md}.
+
+\section*{Uso de ferramentas de IA}
+\acompletar{Declaração nos seis itens da seção 5.3 do enunciado, a partir de docs/uso-de-ia.md.}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{referencias}
+\end{document}
