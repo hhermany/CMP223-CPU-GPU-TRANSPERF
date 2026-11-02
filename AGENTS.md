@@ -1,3 +1,9 @@
+# Leia primeiro
+
+**Estado atual e retomada: `docs/RETOMADA-ETAPA3-20261101.md`, branch `etapa3`.** O texto abaixo é o guia do Codex de 26/10/2026, mantido como histórico; onde divergir do RETOMADA e do caderno datado (`docs/CADERNO-ETAPA3-PILOTO-P20.md`), valem estes.
+
+---
+
 # Continuidade verificável do CMP223
 
 ## Objetivo vigente
