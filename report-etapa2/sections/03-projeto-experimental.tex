@@ -1,0 +1,6 @@
+\section{Projeto experimental}
+
+Fatorial completo: B com 10 níveis (1~KiB a 256~MiB, razão 4), M com 2 (paginável, fixada), D com 2 (H2D, D2H) e K com 4 (1, 4, 16, 64): 160 condições. K divide o mesmo B. Cada job mede as 160 condições 30 vezes, numa ordem embaralhada a cada repetição por semente registrada, depois de cinco aquecimentos por condição. A tabela do projeto é gerada por código, e a ordem e as sementes de cada job ficam no registro da campanha.
+
+A meta de precisão é a da proposta: semi-amplitude do IC95\% de até 5\% da média, por condição e por configuração~\cite{jain1991}. O número de jobs por configuração vem do piloto: com a variação entre jobs medida no piloto, calculamos o menor número de jobs que atinge a meta na maioria das condições.
+\acompletar{Número de jobs por configuração na campanha formal (Tabela do dimensionamento).}

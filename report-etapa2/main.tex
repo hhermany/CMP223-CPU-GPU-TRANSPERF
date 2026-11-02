@@ -1,0 +1,56 @@
+% CMP223, Etapa 2 (entrega parcial): progresso e validação dos métodos.
+% Mesmo modelo da Etapa 1: ACM Primary Article Template v2.14, acmsmall, nonacm (acmart.cls e
+% ACM-Reference-Format.bst copiados da tag etapa1-2026-09-10). Uma seção por arquivo em sections/.
+% Tabelas, figuras e referências vêm de ../report/ (Etapa 3) no repositório; no pacote do Overleaf
+% (scripts/empacotar_overleaf.py) elas vão para tabelas/, figuras/ e referencias.bib na raiz.
+% Compilar no Overleaf: pdfLaTeX + BibTeX.
+\documentclass[acmsmall,nonacm]{acmart}
+
+\usepackage[brazilian]{babel}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{placeins}
+
+\makeatletter
+\def\input@path{{./}{../report/}}
+\makeatother
+\graphicspath{{./}{../report/}}
+\newcommand{\acompletar}[1]{\textcolor{red}{[A COMPLETAR: #1]}}
+
+\setcopyright{none}
+\settopmatter{printacmref=false,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\title{Medição Experimental do Custo de Transferência de Dados entre RAM e GPURAM --- Etapa 2: progresso e validação dos métodos}
+
+\author{Henrique Hermany}
+\affiliation{%
+  \institution{PPGC, Instituto de Informática, UFRGS}
+  \city{Porto Alegre}
+  \state{RS}
+  \country{Brasil}}
+\email{hhhermany@gmail.com}
+\renewcommand{\shortauthors}{Hermany}
+
+\raggedbottom
+\begin{document}
+
+\input{sections/00-resumo}
+
+\keywords{GPU, PCI Express, transferência de memória, H2D, D2H, medição de desempenho, projeto de experimentos}
+
+\maketitle
+
+\input{sections/01-objeto-e-mudancas}
+\input{sections/02-ambiente}
+\input{sections/03-projeto-experimental}
+\input{sections/04-resultados-preliminares}
+\input{sections/05-dificuldades}
+\input{sections/06-reprodutibilidade}
+\input{sections/07-avaliacao-das-escolhas}
+\input{sections/08-uso-de-ia}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{referencias}
+
+\end{document}

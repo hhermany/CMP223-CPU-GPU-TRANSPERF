@@ -1,0 +1,24 @@
+\begin{table}[H]
+\caption{Parâmetros de entrada e de sistema relevantes ao caminho H2D/D2H.}
+\label{tab:controles}
+\centering
+\scriptsize
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{0.17\columnwidth}
+                               >{\raggedright\arraybackslash}p{0.25\columnwidth}
+                               >{\raggedright\arraybackslash}p{0.18\columnwidth}
+                               >{\raggedright\arraybackslash}X}
+\toprule
+Tipo & Parâmetro & Tratamento & Registro/razão \\
+\midrule
+Entrada & $B$, $M$, $D$, $K$ & fatores primários & níveis da Tab.~\ref{tab:fatores} \\
+Entrada & ordem; seed; warm-up & controlados & ordem conjunta randomizada; seed registrada; 5 aquecimentos \\
+Sistema & plataforma/GPU/backend & observado/comparado & modelo, UUID/Bus ID, CUDA/HIP \\
+Sistema & PCIe gen./largura & observado & nominal + estado negociado da GPU usada \\
+Sistema & CPU, SMT, NUMA & observado & \texttt{lscpu}/\texttt{numactl}; afinidade concedida pelo Slurm \\
+Sistema & GPU térmica/energia & observado se exposto & P-state, temperatura, clocks/potência \\
+Sistema & driver/runtime/toolchain & observado & versões preservadas \\
+Sistema & memória/swap do host & observado & contexto de pressão de memória \\
+Sistema & topologia física/ASPM/concorrência externa & limitação se invisível & não inferidos sem observabilidade administrativa \\
+\bottomrule
+\end{tabularx}
+\end{table}

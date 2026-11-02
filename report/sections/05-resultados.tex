@@ -1,0 +1,101 @@
+\section{Resultados}
+\subsection{Banda pelo volume}
+A Figura~\ref{fig:banda} é o resultado central: a banda efetiva cresce com o volume até saturar, porque o custo fixo de cada chamada deixa de pesar. Com memória fixada, o primeiro volume medido com metade da banda de saturação é 64 ou 256~KiB nas NVIDIA, e 1 ou 4~MiB nas GPUs AMD, que têm custo fixo por chamada maior. A saturação com memória fixada vai de 3,2~GB/s (Beagle) a 28~GB/s (Lunaris e Sirius) e acompanha o enlace PCIe (Seção~\ref{sec:enlace}). Com memória paginável, a banda fica abaixo em quase todos os hosts e, em H2D, cai depois de um máximo intermediário em Poti2, Tupi4 e Grace2 (de cerca de 20 para 15~GB/s), o que motiva o modelo de dois regimes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/fig-banda-volume.pdf}
+\caption{Banda efetiva B/t pelo volume, com K = 1, média da campanha formal e IC95\% (faixa, em geral mais estreita que a linha). Mesma escala em todos os painéis, a partir de 0; eixo x em escala log porque B cresce 4 vezes de um nível ao seguinte.}
+\label{fig:banda}
+\end{figure}
+
+\subsection{Precisão atingida}
+Com N e J fixados antes da coleta, a meta foi atingida em 1.750 das 1.760 combinações host $\times$ condição pela média (99,4\%) e em 1.753 pela mediana por job (99,6\%) (Tabela~\ref{tab:precisao}, Figura~\ref{fig:precisao}). Das dez exceções pela média, três são condições de até 16~KiB em que um pico raro dentro de um job eleva a média (Beagle, Saude e Hype5) e que ficam na meta pela mediana; as outras sete vêm de um único job do Lunaris e atingem os dois estimandos (Seção~\ref{sec:variabilidade}).
+
+\begin{table}[t]
+\caption{Precisão atingida na campanha formal: condições com semi-amplitude relativa do IC95\% de até 5\% e maior semi-amplitude, por estimando.}
+\label{tab:precisao}
+\small
+\input{tabelas/precisao.tex}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-precisao.pdf}
+\caption{Semi-amplitude relativa do IC95\% das 160 condições de cada configuração, pelos dois estimandos. A linha tracejada marca a meta de 5\%. Eixo x em escala log porque os valores vão de 0,001\% a 10\%.}
+\label{fig:precisao}
+\end{figure}
+
+\subsection{Efeitos e alocação de variação}
+O volume responde por 63\% a 90\% da variação do logaritmo da latência (mediana de 82\% entre as configurações), K por 5\% a 24\% (mediana de 11\%) e a interação B $\times$ K por 4\% a 10\%. A memória e suas interações ficam abaixo de 1,4\%, e a direção, abaixo de 0,2\%. A diferença entre jobs explica no máximo 0,006\% e o resíduo, no máximo 0,044\%. Nas GPUs AMD o peso de K é maior (cerca de 25\%), coerente com o custo fixo por chamada mais alto estimado pelo modelo linear (Figura~\ref{fig:alocacao}).
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-alocacao-variacao.pdf}
+\caption{Alocação da variação do logaritmo da latência no fatorial B $\times$ M $\times$ D $\times$ K, com o job como bloco.}
+\label{fig:alocacao}
+\end{figure}
+
+\subsection{Memória fixada contra paginável}
+Comparações pareadas por job, com IC95\% da razão geométrica (a média geométrica de razões dá a mesma conclusão qualquer que seja a alternativa usada como referência, o que a média aritmética não garante): nas nove configurações NVIDIA, a memória fixada é mais rápida em 62 de 80 combinações de B, D e K, e a paginável é mais rápida em H2D com volumes de até 16~KiB, em todos os K; o ganho máximo da fixada fica entre 1,5 e 2,9 vezes. Nas duas GPUs AMD, a memória fixada nunca é mais lenta. O resultado nas NVIDIA refuta H2 na forma geral. A diferença entre fabricantes nas cópias pequenas H2D é um achado não previsto na proposta; uma explicação plausível é a implementação do driver para cópias pequenas a partir de memória paginável, que não testamos (Figura~\ref{fig:pinned}).
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-pinned-pareado.pdf}
+\caption{Razão geométrica pareada por job entre a latência com memória paginável e com memória fixada, K = 1, com IC95\% (na maior parte dos volumes o intervalo é mais estreito que a linha). Acima de 1, a memória fixada é mais rápida. Eixos em escala log: em x, B cresce 4 vezes por nível; em y, razões de 2 e de 1/2 ficam à mesma distância de 1.}
+\label{fig:pinned}
+\end{figure}
+
+\subsection{Fracionamento}
+Em 1.310 das 1.320 comparações pareadas, dividir o mesmo volume em mais chamadas é mais lento. Com K = 64, a latência fica de 31 a 60 vezes maior que com K = 1 em 1~KiB e entre 1,01 e 1,06 vez em 256~MiB com memória fixada.
+
+\subsection{Modelo linear de custo}
+Para cada configuração, memória e direção, ajustamos $t = c_0 + \alpha K + B/\beta$ por mínimos quadrados com erro relativo nos jobs de índice ímpar e avaliamos nos de índice par. Com memória fixada em H2D, o erro relativo mediano nos jobs retidos fica entre 2\% e 5\% nos hosts NVIDIA e em 11\% e 16\% nas GPUs AMD; $\alpha$ fica entre 3 e 19~$\mu$s por chamada. Dois regimes de volume, com o corte escolhido só nos dados de ajuste, reduzem o erro mediano do caminho paginável de cerca de 10\% para 3,5\% (Tabela~\ref{tab:modelo}). Nas GPUs AMD o ajuste é ruim, e o $\beta$ estimado para o Lunaris em D2H (31,8~GB/s) passa do que um enlace Gen4 $\times$16 entrega na prática; nessas configurações, $\alpha$ e $\beta$ são parâmetros de um ajuste inadequado, não propriedades físicas. O diagnóstico dos resíduos (resíduo padronizado contra o previsto e quantil-quantil normal, no caderno de modelos) mostra resíduos agrupados por condição e caudas mais pesadas que a normal: o erro vem da forma do modelo, não de ruído entre jobs. Por isso a qualidade do modelo é julgada pelo erro de previsão nos jobs retidos, e não pelos intervalos de $\alpha$ e $\beta$ do ajuste, que supõem erros independentes e normais.
+
+\begin{table}[t]
+\caption{Modelo $t = c_0 + \alpha K + B/\beta$ com memória fixada: parâmetros ajustados nos jobs de índice ímpar e erro relativo mediano da previsão nos jobs de índice par.}
+\label{tab:modelo}
+\small
+\input{tabelas/modelo.tex}
+\end{table}
+
+\subsection{Banda e enlace PCIe}\label{sec:enlace}
+A banda de saturação com memória fixada se agrupa pela classe do enlace registrado: de 24 a 28~GB/s em Gen4 $\times$16, de 9 a 12~GB/s em Gen3 $\times$16, 6,2~GB/s em Gen2 $\times$16 e 3,2~GB/s no Beagle, em Gen2 $\times$8. Beagle e Saude têm a mesma GPU e diferem quatro vezes. O enlace foi lido no sysfs depois de cada job; CPU, chipset e driver também mudam entre as configurações, então a associação não isola a causa (Figura~\ref{fig:enlace}).
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-banda-enlace.pdf}
+\caption{Banda com memória fixada em 256~MiB, K = 1, por configuração e classe do enlace PCIe registrado.}
+\label{fig:enlace}
+\end{figure}
+
+\subsection{Variabilidade entre execuções}
+A Figura~\ref{fig:distribuicao} mostra a distribuição das repetições dentro do job e das médias de job entre jobs, relativas à mediana. Nas duas, a maior parte fica a até 1\% da mediana, com assimetria à direita: de 0,11\% a 0,33\% das repetições passam de 1,5 vez a mediana do job. Esses picos raros puxam a média do job, em mediana, 0,3\% acima da mediana (no máximo 6\%), e são o motivo de a média das medianas por job ser o estimando secundário.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/fig-distribuicao.pdf}
+\caption{Histograma, em probabilidade por classe de cerca de 0,5\%, do tempo relativo à mediana: repetições dentro do job (vermelho) e médias de job entre jobs (preto), todas as 160 condições de cada configuração. As classes extremas acumulam valores abaixo de 0,95 e acima de 1,10; a fração acima de 1,5 está em cada painel.}
+\label{fig:distribuicao}
+\end{figure}
+
+\label{sec:variabilidade}
+A campanha formal mostrou dois tipos de variabilidade (Figura~\ref{fig:variabilidade}). No primeiro, uma repetição isolada dentro de um job leva até 24 vezes a mediana daquele job; a média do job sobe, a mediana não. No segundo, um job inteiro do Lunaris (833832) foi de 1,9 a 2,7 vezes mais lento só em pageable D2H de 256~KiB a 16~MiB, com as demais combinações normais. O efeito depende do tamanho de cada cópia (B/K), não do volume: 2,2 a 2,7 vezes com cópias de 256~KiB, 1,9 com 64~KiB, 1,25 com 16~KiB e nenhum com 1~MiB ou mais. Nenhum dos 1.382 campos de estado do host registrados antes e depois do job o distingue dos outros 27. Para estimar a frequência desse caso, um diagnóstico registrado antes da coleta mediu 40 jobs novos no Lunaris em 02/11/2026, com o estado de memória do host lido antes e depois de cada um. Nenhum repetiu a lentidão (0 de 40; IC95\% de Wilson de 0 a 8,8\%), nem pela regra registrada no plano nem por uma regra secundária, declarada como desvio antes do fim da coleta porque a primeira não detectava o próprio job 833832. Um job teve uma única condição 1,75 vez mais lenta, com cópias de 4~MiB, padrão diferente do 833832. Sem alocação lenta no diagnóstico, o estado de memória não pôde ser comparado: a causa segue desconhecida, e a frequência é baixa, de no máximo cerca de 9\% das alocações, com 95\% de confiança. Os 40 jobs, com o mesmo protocolo da campanha formal, funcionam também como uma repetição dela no Lunaris: atingem a meta de precisão em 158 das 160 condições pela média; as duas exceções vêm do pico isolado de um único job. Repetir a campanha para substituir a formal descartaria dados desfavoráveis; a formal é mantida como está.
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-variabilidade.pdf}
+\caption{(A) As 30 repetições de uma condição num job do Hype5, relativas à mediana do job. (B) Mediana de cada um dos 28 jobs formais do Lunaris numa condição pageable D2H, relativa à mediana das medianas.}
+\label{fig:variabilidade}
+\end{figure}
+
+\subsection{Campanhas complementares}
+Depois da campanha formal, quatro campanhas com plano e regra de decisão registrados antes da coleta testaram a estabilidade dos resultados, o instrumento e duas fontes de variação do ambiente (Tabela~\ref{tab:complementares}).
+
+\begin{table*}[t]
+\caption{Campanhas complementares: pergunta, jobs completos sobre os planejados, regra registrada antes da coleta e resultado.}
+\label{tab:complementares}
+\scriptsize
+\input{tabelas/complementares.tex}
+\end{table*}
+
+\subsection{Replicação temporal}
+Cinco jobs novos por configuração, medidos em 01 e 02/11/2026, alguns dias depois da campanha formal, foram comparados com o intervalo de predição de 95\% da formal, pela regra registrada antes da coleta. Se nada mudou entre as datas, cerca de 95\% das 160 condições devem cair dentro do intervalo; abaixo de 85\% indicaria mudança. Nas nove configurações já completas, a cobertura pela média ficou entre 89,4\% e 97,5\%, e a razão mediana entre as médias novas e as da formal, entre 0,999 e 1,000; numa condição isolada, a razão foi de 0,94 a 1,11. Nenhuma configuração mostrou mudança entre as datas. Pela mediana dos jobs, que não é o estimando da regra, a cobertura do Tupi4 foi de 83\%, com razões de 0,96 a 1,03. \acompletar{Hype5 e Poti2.}
+
+\subsection{Validação cruzada do instrumento}
+Um medidor independente, que cronometra por eventos da GPU um laço de 50 cópias como o \emph{bandwidthTest}, foi comparado com o instrumento do estudo. Nos volumes de 4~MiB ou mais, com memória fixada, a razão mediana entre as bandas fica entre 0,98 e 1,01 nas configurações NVIDIA já medidas (a maior diferença, 2,2\%, no Blaise em D2H) e entre 1,01 e 1,10 nas AMD (a maior, no Sirius em D2H). Com memória paginável, a dispersão é maior: de 0,92 a 1,16. Nos volumes pequenos, os eventos indicam banda maior, porque não incluem a chamada e a sincronização vistas pelo host; a diferença é maior nas GPUs AMD (2,2 a 2,7 vezes). \acompletar{Hype5 e Poti2.}

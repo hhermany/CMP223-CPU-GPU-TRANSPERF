@@ -1,0 +1,15 @@
+\section{Objeto, ambiente e métricas}
+\subsection{Objeto e métrica}
+O objeto é o serviço de cópia síncrona entre a memória do host e a da GPU, em CUDA (NVIDIA) e HIP (AMD), sem kernel de aplicação. A resposta é o tempo, em milissegundos, medido pelo relógio monotônico do host (\texttt{std::chrono::steady\_clock}) desde depois de uma sincronização prévia até o fim de uma sincronização final, cobrindo as K cópias que dividem o volume B. A banda efetiva é $B/t$ em GB/s decimais, uma transformação do mesmo tempo. Alocação, inicialização, aquecimento e verificação de integridade ficam fora da janela. O workload é um programa sintético~\cite{jain1991}: um laço que exercita só o serviço de cópia, repetível e controlável; representa esse primitivo, não uma aplicação.
+
+As métricas cobrem os três resultados possíveis de um serviço~\cite{jain1991}. \emph{Feito corretamente:} tempo (menor é melhor) e banda (maior é melhor); a banda é $B/t$, uma transformação do mesmo tempo, não uma segunda medição. \emph{Feito incorretamente:} o conteúdo de cada cópia é conferido fora da janela; as 2.121.600 medições formais (45 milhões de cópias) passaram na conferência. \emph{Não feito:} nenhum dos 442 jobs formais falhou ou esgotou o tempo; o nó Poti2 ficou indisponível a partir de 29/10/2026 e não participou das campanhas complementares.
+
+\subsection{Ambiente}\label{sec:ambiente}
+A Tabela~\ref{tab:ambiente} resume as onze configurações, a partir dos registros de cada job. Todas as coletas foram jobs Slurm com nó exclusivo, uma GPU e uma CPU fixada; nenhuma execução usou o nó de acesso. A CPU fixada foi a primeira permitida, a CPU 0, no nó NUMA 0. Em cidia, hype5, draco3 e grace2 a GPU está ligada ao outro soquete (nó NUMA 1, coluna NUMA da Tabela~\ref{tab:ambiente}); nesses hosts as cópias atravessam a ligação entre soquetes. O efeito dessa escolha foi medido à parte: \acompletar{resultado do experimento de afinidade NUMA (40 jobs, 02/11/2026).} Sem acesso administrativo aos nós, frequência e turbo da CPU, SMT e clocks da GPU não foram fixados; foram lidos antes e depois de cada job e não variaram entre os jobs de um mesmo host: governor \emph{performance}, turbo e SMT ativos (exceto no Grace2), GPU NVIDIA em modo de persistência e P0 (lista completa em \texttt{docs/CONTROLE-EXPERIMENTAL.md}). As configurações diferem em CPU, enlace, driver, versão do runtime e GPU ao mesmo tempo; por isso, comparações entre elas são comparações de sistemas completos.
+
+\begin{table}[t]
+\caption{Configurações medidas. Enlace PCIe da GPU medida, lido do sysfs (ou, na Cidia, do nvidia-smi) após o job, com o máximo entre parênteses quando difere. NUMA: nó da GPU nos hosts com dois soquetes; a medição usou a CPU 0, no nó 0.}
+\label{tab:ambiente}
+\scriptsize
+\input{tabelas/ambiente.tex}
+\end{table}
