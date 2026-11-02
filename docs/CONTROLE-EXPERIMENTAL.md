@@ -83,6 +83,8 @@ Valores lidos antes de cada job (`state-before.json`, `gpu_identity.txt`), resum
 - `campaigns/<id>/manifest.json`, `state-before.json`, `state-after.json`: ambiente lido antes e depois.
 - `campaigns/<id>/gpu_identity.txt`, `pcie_query.txt`, `gpu_topology.txt`, `pci_devices.txt`, `numa.txt`, `cpu_topology.txt`, `memory.txt`, `uname.txt`, `nvcc_version.txt`/`hipcc_version.txt`, `native-linked-libraries.txt`, `slurm_environment.txt`.
 - Campanhas com `diagnostics: true`: `diag-before.json` e `diag-after.json`.
+- Dentro do pacote de cada job: `compile.stdout/.stderr`, `collect.stdout/.stderr`, `benchmark.stderr`, `*.command.json` (comando, código de retorno, duração) e o `.stderr` de cada coleta de ambiente.
+- Fora do pacote (escritos pelo Slurm depois do job): `logs/<host>-<job>_<índice>.out/.err` e `logs/corrente-<host>.log` (submissões encadeadas). Arquivados em `reproducibility/evidence-archives/logs-slurm-todas-campanhas-20261102.tar.gz` (+ `.sha256` e inventário CSV com SHA256 de cada arquivo). Em 02/11/2026: 1.582 arquivos; só 3 `.err` não vazios, os três eventos conhecidos (tempo esgotado da confirmação N = 100 na Cidia e os dois testes de SIGTERM no Lunaris). **Reempacotar ao fim das campanhas em curso.**
 
 ## 7. Como regenerar
 

@@ -72,7 +72,7 @@ python3 analysis/diagnostico_lunaris.py --diag $R/lundiag-20261101 --formal $F/m
 sbatch workflow/figuras-relatorio.sbatch     # regera as figuras do relatório, incluindo replicação e validação cruzada
 ```
 
-Depois: copiar os registros (`registro-*.jsonl`) de cada snapshot para a pasta de resultado correspondente, gerar `SHA256SUMS`, registrar no caderno (pergunta, evidência, interpretação permitida, limites, decisão) e preencher o relatório. Os scripts de análise foram escritos e commitados **antes** dos resultados, com as regras dos planos.
+Depois: reempacotar os logs do Slurm de todas as campanhas (como em `reproducibility/evidence-archives/logs-slurm-todas-campanhas-20261102.*`, que não estavam no pacote de dados da Etapa 2), copiar os registros (`registro-*.jsonl`) de cada snapshot para a pasta de resultado correspondente, gerar `SHA256SUMS`, registrar no caderno (pergunta, evidência, interpretação permitida, limites, decisão) e preencher o relatório. Os scripts de análise foram escritos e commitados **antes** dos resultados, com as regras dos planos.
 
 ## 7. Análises já feitas (dados formais)
 
