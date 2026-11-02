@@ -38,6 +38,7 @@ Nó bali2 sem o ambiente Guix & Falha ao iniciar & Excluído de todas as submiss
 CPU 0 fixa, com a GPU no outro soquete em 4 hosts & Cópias atravessando a ligação entre soquetes & Experimento registrado: efeito de 8\% no Cidia, 0,5\% no Draco3 e 1,4\% no Grace2. \\
 Um job do Lunaris (833832) até 2,7 vezes mais lento & Sete condições fora da meta & Mantido nos dados; diagnóstico de 40 jobs: 0 casos (IC95\% 0 a 8,8\%). A regra registrada não detectava o próprio caso; regra secundária declarada como desvio. \\
 Cidia a 7,3~GB/s em Gen3 $\times$16 & Banda 39\% abaixo do par & Diagnóstico registrado: descartados defeito de placa, queda e erros do enlace; causa em aberto. \\
+Configuração de PCIe invisível sem acesso administrativo & \texttt{lspci -vvv} responde \emph{access denied}: MaxPayload e MaxReadReq não podem ser lidos & Registrado como limite da investigação do Cidia; leitura a pedir aos administradores do PCAD, a título informativo. \\
 Logs do Slurm fora do pacote de cada job & Lacuna de rastreabilidade & Arquivados com inventário: 1.582 arquivos, 3 com erro, todos eventos já registrados. \\
 Sem acesso administrativo aos nós & Frequência, turbo e clocks não fixados & Lidos antes e depois de cada job; não variaram dentro de cada host. \\
 Texto com afirmação acima dos dados (``menos de 1\%'') & Conclusão exagerada & Achado ao gerar a tabela a partir dos dados; corrigido para 2,2\% (Blaise). \\
@@ -58,4 +59,4 @@ Texto com afirmação acima dos dados (``menos de 1\%'') & Conclusão exagerada 
 \acompletar{Avaliação do autor: o que aprendeu com as medições e o que faria diferente.}
 
 \subsection{O que falta para a entrega final}
-Terminar as campanhas complementares no Hype5 (nó ocupado por outro usuário) e no Poti2 (fora do ar desde 29/10/2026; se não voltar, será relatado como indisponível), completar o estado do IOMMU nos hosts restantes, publicar dados e código com DOI e revisar o texto.
+Terminar as campanhas complementares no Hype5 (nó ocupado por outro usuário) e no Poti2 (fora do ar desde 29/10/2026; se não voltar, será relatado como indisponível), completar o estado do IOMMU nos hosts restantes, pedir aos administradores do PCAD a leitura do \texttt{lspci -vvv} da GPU e da porta raiz do Cidia (informativo; não bloqueia a entrega), publicar dados e código com DOI e revisar o texto.
