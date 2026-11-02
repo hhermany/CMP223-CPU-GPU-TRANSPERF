@@ -399,3 +399,7 @@ Recibos em `manuscript/entrega-etapa2-20261030/`; arquivos no PCAD em `~/cmp223-
 **Interpretação permitida:** a alocação lenta é rara, no máximo cerca de 9% das alocações com 95% de confiança. **Não se pode afirmar:** a causa; sem alocação lenta no diagnóstico, a comparação do estado de memória (vmstat, buddyinfo, numastat) prevista no plano não tem grupo de comparação.
 
 **Decisão:** relatar como está, sem nova coleta; o relatório traz o resultado na seção de variabilidade.
+
+## Bibliografia conferida — 02/11/2026
+
+As sete referências de `report/referencias.bib` foram conferidas em fontes externas. **Erro corrigido:** o título do capítulo do ERAD-RS 2020 era "Controle Experimental em Computação de Alto Desempenho"; o correto é "Boas Práticas para Experimentos Computacionais de Alto Desempenho" (Minicursos da XX ERAD-RS, SBC, p. 1–19). Acrescentados DOI (Kalibera e Jones; Hoefler e Belli; Danalis et al.), páginas e local. Sem DOI onde a fonte não o confirmou (Gregg e Hazelwood; ERAD). Falta o autor compilar no Overleaf.
