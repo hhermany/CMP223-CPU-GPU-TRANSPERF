@@ -96,6 +96,10 @@ Marcadores `\acompletar{...}` restantes (procurar por `acompletar` no `.tex`):
 
 Pendências do autor no relatório: conferir os dados bibliográficos de `referencias.bib`; confirmar o e-mail (está o do Git, `hhhermany@gmail.com`); revisão de todo o texto.
 
+## 7a. Identificadores de commits antigos
+
+Em 02/11/2026 o histórico foi revisado (autor padronizado como Henrique Hermany <hhhermany@gmail.com>; nenhum dado, código ou data alterado). Identificadores de commit citados em documentos e dados anteriores a essa data são os antigos: use `reproducibility/historico-git/mapa-commits-20261102.csv` para achar o correspondente atual. Todo commit deve usar **apenas** `hhhermany@gmail.com`.
+
 ## 7b. Integridade e pontas soltas
 
 **`docs/INVENTARIO-INTEGRIDADE-20261102.md`**: onde está cada coisa (Git, PCAD, Mac), por que algo fica fora do Git, SHA256 das aulas e a lista de pontas soltas com responsável. Dados brutos de todas as campanhas em `dados/campanhas/` (verificar: `python3 scripts/verificar_dados_git.py .`; atualizar: `bash scripts/sincronizar_dados_git.sh`). Zenodo: `sbatch scripts/preparar_zenodo.sbatch <tag>` depois das campanhas.
