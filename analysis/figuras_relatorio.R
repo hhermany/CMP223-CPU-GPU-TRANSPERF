@@ -8,7 +8,7 @@ gpu <- c(beagle = "GTX 1080 Ti", saude = "GTX 1080 Ti", cidia = "RTX 2080 Ti", p
          grace2 = "L40S", lunaris = "RX 7900 XT", sirius = "RX 7900 XT", hype5 = "Tesla K80", draco3 = "Tesla K20m", blaise = "Tesla P100")
 rot <- function(n) factor(paste0(n, " · ", gpu[n]), levels = paste0(names(gpu), " · ", gpu))
 cor_mem <- c(pinned = "#C60000", pageable = "#555555")
-lab_b <- c(`1` = "1K", `64` = "64K", `4096` = "4M", `262144` = "256M")
+lab_b <- c(`1` = "1 KiB", `64` = "64 KiB", `4096` = "4 MiB", `262144` = "256 MiB")
 xb <- scale_x_log10(breaks = as.numeric(names(lab_b)), labels = lab_b)
 tema <- theme_minimal(base_size = 9) + theme(panel.grid.minor = element_blank(), legend.position = "bottom",
                                              strip.text = element_text(size = 8), plot.title = element_blank(),
@@ -26,7 +26,7 @@ p0 <- ggplot(cu, aes(bytes / 1024, gbps, colour = memory, linetype = direction))
   geom_ribbon(aes(ymin = lo, ymax = hi, fill = memory, group = interaction(memory, direction)), colour = NA, alpha = 0.3, show.legend = FALSE) +
   geom_line() + geom_point(size = 0.5) + facet_wrap(~ rot(node), ncol = 4) + xb + expand_limits(y = 0) +
   scale_colour_manual(values = cor_mem, name = NULL) + scale_fill_manual(values = cor_mem) +
-  labs(x = "volume B (escala log)", y = "banda efetiva B / t (GB/s), K = 1, IC95%", linetype = NULL) + tema
+  labs(x = "volume B (bytes, escala log)", y = "banda efetiva B / t (GB/s), K = 1, IC95%", linetype = NULL) + tema
 salva(p0, "fig-banda-volume.pdf", h = 5.4)
 
 # 1. Precisão: h de cada uma das 160 condições por host, média e mediana por job.
@@ -56,13 +56,14 @@ pp <- read_csv(file.path(M, "pinned-vs-pageable-pareado.csv"), show_col_types = 
 p3 <- ggplot(pp, aes(bytes / 1024, razao, linetype = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
   geom_ribbon(aes(ymin = lo, ymax = hi, group = direction), fill = "#C60000", alpha = 0.25, show.legend = FALSE) + geom_line(colour = "#C60000") +
   facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() +
-  labs(x = "volume B (escala log)", y = "latência pageable / pinned (razão geométrica pareada, IC95%)", linetype = NULL) + tema
+  labs(x = "volume B (bytes, escala log)", y = "latência pageable / pinned (razão geométrica pareada, IC95%)", linetype = NULL) + tema
 salva(p3, "fig-pinned-pareado.pdf", h = 5.2)
 
 # 4. Banda de saturação pinned por host e enlace.
 # Enlace da tabela de ambiente (fonte única); eixo x a partir de 0 (banda é razão); IC95% menor que o símbolo.
 en <- cu |> filter(memory == "pinned", bytes == 268435456) |> left_join(amb, by = "node")
-p4 <- ggplot(en, aes(gbps, rot(node), colour = link, shape = direction)) + geom_point(size = 2.4) + expand_limits(x = 0) +
+en <- en |> mutate(rotulo = reorder(factor(paste0(as.character(rot(node)), " · ", link)), as.integer(rot(node))))
+p4 <- ggplot(en, aes(gbps, rotulo, colour = link, shape = direction)) + geom_point(size = 2.4) + expand_limits(x = 0) +
   scale_colour_manual(values = c("Gen4 ×16" = "#C60000", "Gen3 ×16" = "#f4a261", "Gen2 ×16" = "#1f78b4", "Gen2 ×8" = "#1E1E1E"), name = "enlace") +
   labs(x = "banda pinned em 256 MiB, K = 1 (GB/s); IC95% menor que o símbolo", y = NULL, shape = NULL) + tema
 salva(p4, "fig-banda-enlace.pdf", h = 3.6)
@@ -113,7 +114,7 @@ if (file.exists(np)) {
   p9 <- ggplot(n, aes(bytes / 1024, razao_cpu0_local, colour = memory, linetype = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
     geom_ribbon(aes(ymin = ic95_inf, ymax = ic95_sup, fill = memory, group = interaction(memory, direction)), colour = NA, alpha = 0.2, show.legend = FALSE) +
     geom_line() + facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() + scale_colour_manual(values = cor_mem, name = NULL) + scale_fill_manual(values = cor_mem) +
-    labs(x = "volume B (escala log)", y = "tempo com CPU 0 / tempo com CPU no nó da GPU (IC95%)", linetype = NULL) + tema
+    labs(x = "volume B (bytes, escala log)", y = "tempo com CPU 0 / tempo com CPU no nó da GPU (IC95%)", linetype = NULL) + tema
   salva(p9, "fig-numa.pdf", h = 2.8)
 }
 rp <- file.path(F, "replicacao/replicacao-condicoes.csv")
@@ -122,7 +123,7 @@ if (file.exists(rp)) {
   p7 <- ggplot(r, aes(bytes / 1024, razao, colour = factor(dentro, labels = c("fora", "dentro")[sort(unique(r$dentro)) + 1]))) +
     geom_hline(yintercept = 1, colour = "grey50") + geom_point(size = 0.7) + facet_wrap(~ rot(node), ncol = 4) + xb +
     scale_colour_manual(values = c(dentro = "#555555", fora = "#C60000"), name = "intervalo de predição 95%") +
-    labs(x = "volume B (escala log)", y = "média da replicação / média formal") + tema
+    labs(x = "volume B (bytes, escala log)", y = "média da replicação / média formal") + tema
   salva(p7, "fig-replicacao.pdf", h = 5.2)
 }
 xp <- file.path(F, "validacao-cruzada/xval-vs-formal.csv")
@@ -130,7 +131,7 @@ if (file.exists(xp)) {
   x <- read_csv(xp, show_col_types = FALSE)
   p8 <- ggplot(x, aes(bytes / 1024, razao, colour = memory, linetype = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
     geom_line() + facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() + scale_colour_manual(values = cor_mem, name = NULL) +
-    labs(x = "volume B (escala log)", y = "banda por eventos da GPU / banda do estudo", linetype = NULL) + tema
+    labs(x = "volume B (bytes, escala log)", y = "banda por eventos da GPU / banda do estudo", linetype = NULL) + tema
   salva(p8, "fig-validacao-cruzada.pdf", h = 5.2)
 }
 writeLines(sort(list.files(out, pattern = "pdf$")))
