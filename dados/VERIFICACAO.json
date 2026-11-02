@@ -38,11 +38,11 @@
    "problemas": []
   },
   "numa-20261102": {
-   "registro": 25,
+   "registro": 30,
    "status": {
-    "COMPLETO": 25
+    "COMPLETO": 30
    },
-   "pacotes": 25,
+   "pacotes": 30,
    "pacotes_sem_registro": [],
    "problemas": []
   },
