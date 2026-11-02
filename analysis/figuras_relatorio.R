@@ -14,7 +14,12 @@ tema <- theme_minimal(base_size = 9) + theme(panel.grid.minor = element_blank(),
                                              strip.text = element_text(size = 8), plot.title = element_blank(),
                                              panel.spacing.x = unit(1.1, "lines"))
 num <- function(x) sub("\\.?0+$", "", format(x, big.mark = ".", decimal.mark = ",", scientific = FALSE, trim = TRUE, drop0trailing = TRUE))
-salva <- function(p, nome, w = 7, h = 4.6) ggsave(file.path(out, nome), p, width = w, height = h, device = cairo_pdf)
+# PDF vetorial para o relatório e PNG (200 dpi) para os slides, em <saída>/png/.
+dir.create(file.path(out, "png"), showWarnings = FALSE)
+salva <- function(p, nome, w = 7, h = 4.6) {
+  ggsave(file.path(out, nome), p, width = w, height = h, device = cairo_pdf)
+  ggsave(file.path(out, "png", sub("pdf$", "png", nome)), p, width = w, height = h, dpi = 200, bg = "white")
+}
 
 cond <- read_csv(file.path(A, "condicoes.csv"), show_col_types = FALSE)
 amb <- read_csv(file.path(F, "ambiente/ambiente-hosts.csv"), show_col_types = FALSE) |> transmute(node = host, link = enlace)

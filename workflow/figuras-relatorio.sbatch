@@ -17,4 +17,4 @@ PROFILE=$(readlink "$RUNTIME/bin" | sed "s#/bin\$##")
 echo "job=$SLURM_JOB_ID node=$(hostname) commit=$(git rev-parse HEAD)"
 env -i HOME="$HOME" PATH="$RUNTIME/bin:/usr/bin:/bin" R_LIBS_SITE="/$PROFILE/site-library" LC_ALL=C.UTF-8 LANG=C.UTF-8 \
   unshare --user --map-root-user --mount sh -c "mount --make-rprivate / && mount --bind \"$RUNTIME/gnu/store\" /gnu/store && exec Rscript --vanilla analysis/figuras_relatorio.R $OUT"
-(cd $OUT && sha256sum *.pdf > SHA256SUMS)
+(cd $OUT && sha256sum *.pdf png/*.png > SHA256SUMS)
