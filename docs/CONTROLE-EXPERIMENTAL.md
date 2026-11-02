@@ -95,3 +95,13 @@ sbatch --qos=medium --partition=shared --exclude=bali2 --wrap "python3 analysis/
 sbatch workflow/rscript-guix.sbatch analysis/projeto_experimental.R workflow/campanha-formal-etapa3-20261028.json workflow $R/formal-20261028/registro-*.jsonl
 sbatch --qos=medium --partition=shared --exclude=bali2 --wrap "python3 analysis/tabela_ambiente.py --formal $R/formal-20261028 --csv manuscript/etapa3-formal/ambiente/ambiente-hosts.csv --tex report/tabelas/ambiente.tex"
 ```
+
+## Não observável sem acesso administrativo (registrado em 02/11/2026)
+
+| Item | Por que importa | Situação |
+|---|---|---|
+| MaxPayload e MaxReadReq do PCIe (GPU e porta raiz) | Podem limitar a banda de DMA | `lspci -vvv` como usuário responde `Capabilities: <access denied>` (diagnóstico do Cidia) |
+| Modo do IOMMU na BIOS | Tradução DMA (`DMA-FQ`) pode custar banda | Só o tipo do grupo é legível em `/sys`; ativo em Beagle, Draco3, Cidia, Lunaris e Sirius |
+| Frequência do *uncore* | Afeta a vazão de E/S nos Xeon | Exige MSR (root) |
+
+Tratamento: registrado como limite; pedido de leitura aos administradores do PCAD, a título informativo.

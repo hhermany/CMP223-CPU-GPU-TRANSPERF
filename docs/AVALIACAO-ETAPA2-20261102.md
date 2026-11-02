@@ -137,7 +137,7 @@ cinza), o IC95% visível e a escala log justificada na legenda.
 
 | Pergunta | O que falta |
 |---|---|
-| Por que o Cidia entrega 46% do nominal? | `lspci -vvv` da GPU e da porta raiz pelos administradores; IOMMU nos hosts restantes |
+| Por que o Cidia entrega 46% do nominal? | Como usuário, `lspci -vvv` responde `Capabilities: <access denied>`: MaxPayload e MaxReadReq só um administrador lê. Pedir aos administradores do PCAD, talvez via professor (informativo; não bloqueia a entrega). Completar o IOMMU nos hosts restantes. |
 | Por que a paginável das AMD cai em 4 MiB? | Não medido. Provavelmente uma troca de estratégia do driver nesse volume [PROVÁVEL] |
 | Por que o job 833832 do Lunaris foi lento? | Não reapareceu em 40 jobs; a causa não foi identificada |
 | A deriva do Beagle (até −5,5% em 9 h) é do host? | Pequena; relatar como limitação |

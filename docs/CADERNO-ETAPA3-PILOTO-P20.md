@@ -450,3 +450,10 @@ commit final.
 **Ocorrência:** a GPU 2 do Saude (0a:00.0, fora da reserva) não respondeu no diagnóstico; job cancelado, registrado.
 
 **Avaliação completa:** `docs/AVALIACAO-ETAPA2-20261102.md`.
+
+## Limite da investigação do Cidia: configuração de PCIe só para administradores — 02/11/2026
+
+**Fato:** como usuário comum, `lspci -vvv` responde `Capabilities: <access denied>` para a GPU e a porta raiz
+(`dados/diagnosticos/cidia-banda-20261102/*/lspci-gpu*.txt`). MaxPayload e MaxReadReq, candidatos a explicar os 46% do
+nominal, não podem ser lidos. **Decisão do autor:** mencionar no relatório, na seção de andamento, nas anotações e na
+apresentação, a título informativo; depois avaliar com o professor um pedido aos administradores do PCAD.
