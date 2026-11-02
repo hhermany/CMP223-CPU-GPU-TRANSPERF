@@ -1,0 +1,2 @@
+node0 Node 0 MemTotal:       196727852 kB
+node1 Node 1 MemTotal:       132069096 kB

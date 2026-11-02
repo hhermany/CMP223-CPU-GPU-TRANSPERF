@@ -1,0 +1,13 @@
+dispositivo=/sys/devices/pci0000:ae/0000:ae:00.0/0000:af:00.0
+current_link_speed=2.5 GT/s PCIe
+current_link_width=16
+max_link_speed=8.0 GT/s PCIe
+max_link_width=16
+numa_node=1
+iommu_group=../../../../kernel/iommu_groups/8
+iommu_tipo=DMA-FQ
+porta_raiz=/sys/devices/pci0000:ae/0000:ae:00.0
+raiz_current_link_speed=2.5 GT/s PCIe
+raiz_current_link_width=16
+raiz_max_link_speed=8.0 GT/s PCIe
+raiz_max_link_width=16

@@ -1,12 +1,48 @@
 \section{Resultados}
-\subsection{Banda pelo volume}
-A Figura~\ref{fig:banda} é o resultado central: a banda efetiva cresce com o volume até saturar, porque o custo fixo de cada chamada deixa de pesar. Com memória fixada, o primeiro volume medido com metade da banda de saturação é 64 ou 256~KiB nas NVIDIA, e 1 ou 4~MiB nas GPUs AMD, que têm custo fixo por chamada maior. A saturação com memória fixada vai de 3,2~GB/s (Beagle) a 28~GB/s (Lunaris e Sirius) e acompanha o enlace PCIe (Seção~\ref{sec:enlace}). Com memória paginável, a banda fica abaixo em quase todos os hosts e, em H2D, cai depois de um máximo intermediário em Poti2, Tupi4 e Grace2 (de cerca de 20 para 15~GB/s), o que motiva o modelo de dois regimes.
+\subsection{Resposta à pergunta}\label{sec:resposta}
+A Tabela~\ref{tab:resposta} responde à pergunta do estudo fator por fator; as subseções seguintes trazem a evidência de cada linha. A Tabela~\ref{tab:ficha} resume o que cada configuração entrega.
+
+\begin{table*}[t]
+\caption{Como cada fator se associa ao tempo da cópia, nas onze configurações. Razões de tempo pareadas por job, IC95\%; banda com K = 1.}
+\label{tab:resposta}
+\small
+\begin{tabular}{p{2.3cm}p{8.2cm}p{4.2cm}}
+\toprule
+Fator & Efeito medido & Quando importa \\
+\midrule
+Volume (B) & Explica 63\% a 90\% da variação do logaritmo do tempo (mediana 82\%). O tempo segue $c_0 + \alpha + B/\beta$: a banda chega à metade do máximo em $n_{1/2} = (c_0+\alpha)\,\beta$, de 27~KiB (Beagle) a 1,1~MiB (Sirius). & Sempre; abaixo de $n_{1/2}$ domina o custo fixo, acima, o enlace. \\
+Chamadas (K) & Cada chamada a mais custa $\alpha$ = 3,4 a 18,9~$\mu$s. Dividir 1~KiB em 64 chamadas multiplica o tempo por 31 a 60; dividir 256~MiB, por 1,01 a 1,06. & Quando cada chamada (B/K) fica abaixo de $n_{1/2}$. \\
+Memória (M) & Fixada até 2,9 vezes mais rápida nas NVIDIA e até 6,2 nas AMD (em 4~MiB). Nas NVIDIA, a paginável é 3\% a 13\% mais rápida em H2D até 16~KiB. Em 256~MiB, o ganho da fixada vai de 1,02 (Blaise, D2H) a 2,7 vezes (Draco3, D2H). & A partir de 64~KiB; nos volumes grandes, depende do host. \\
+Direção (D) & Menos de 0,2\% da variação. Com memória fixada, D2H é 7\% a 10\% mais rápido nas NVIDIA, salvo Grace2. Com paginável, D2H chega a ser 1,75 vez mais lento (Grace2). & Volumes grandes, memória paginável. \\
+Sistema contra GPU & A banda máxima segue o enlace: de 3,2 (Gen2 $\times$8) a 28~GB/s (Gen4 $\times$16). A mesma GPU entrega 3,2 ou 12,0~GB/s; GPUs diferentes no mesmo enlace, 23,9 a 26,3~GB/s; o mesmo chip (AD102) leva 3,7 ou 8,4~$\mu$s por cópia de 1~KiB conforme o host. & Sempre: banda e custo por chamada são do sistema, não só da GPU. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Ficha de cada configuração (campanha formal, K = 1): tempo de uma cópia H2D de 1~KiB com memória fixada, custo por chamada $\alpha$ do modelo, banda em 256~MiB e volume de meia banda H2D previsto pelo modelo, $(c_0+\alpha)\beta$, e observado (interpolado entre os níveis medidos).}
+\label{tab:ficha}
+\small
+\input{tabelas/ficha.tex}
+\end{table*}
+
+\subsection{Banda pelo volume e onde ela satura}
+A Figura~\ref{fig:banda} mostra a banda efetiva pelo volume: ela cresce até saturar, porque o custo fixo de cada chamada deixa de pesar. A saturação com memória fixada vai de 3,2~GB/s (Beagle) a 28~GB/s (Lunaris e Sirius) e acompanha o enlace PCIe (Seção~\ref{sec:enlace}). Com memória paginável, a banda fica abaixo em quase todos os hosts e, em H2D, cai depois de um máximo intermediário em Poti2, Tupi4 e Grace2 (de cerca de 20 para 15~GB/s), o que motiva o modelo de dois regimes.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figuras/fig-banda-volume.pdf}
 \caption{Banda efetiva B/t pelo volume, com K = 1, média da campanha formal e IC95\% (faixa, em geral mais estreita que a linha). Mesma escala em todos os painéis, a partir de 0; eixo x em escala log porque B cresce 4 vezes de um nível ao seguinte.}
 \label{fig:banda}
+\end{figure}
+
+O ponto em que a banda satura é previsto pelo modelo de custo (Seção~\ref{sec:modelo}). Se $t = c_0 + \alpha + B/\beta$, a banda $B/t$ chega à metade de $\beta$ quando $B/\beta = c_0 + \alpha$, isto é, em $n_{1/2} = (c_0+\alpha)\,\beta$: o volume em que o tempo de transmissão iguala o custo fixo. Com os parâmetros ajustados, $n_{1/2}$ vai de 27~KiB (Beagle) a 1,1~MiB (Sirius) e coincide com o volume de meia banda observado nas médias formais: a razão entre os dois fica entre 0,89 e 1,25 em 20 dos 22 casos (host $\times$ direção, memória fixada); as exceções são as duas AMD em D2H (0,62 e 0,79), onde o modelo ajusta mal. Em escala adimensional, $u = B/n_{1/2}$, o modelo prevê a mesma curva $u/(1+u)$ para todos os hosts, e as medições caem sobre ela (Figura~\ref{fig:meia}). Assim, dois números por configuração, o custo fixo e a banda do enlace, dizem a partir de que volume uma cópia aproveita o enlace: com custo fixo maior (AMD, 17 a 19~$\mu$s) ou enlace mais rápido, é preciso um volume maior.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/fig-meia-banda.pdf}
+\caption{Banda medida, dividida pela banda $\beta$ do modelo, contra o volume dividido pelo volume de meia banda previsto, $n_{1/2} = (c_0+\alpha)\beta$; memória fixada, K = 1, os onze hosts. A linha é $u/(1+u)$, a previsão do modelo para qualquer host; a linha tracejada marca $B = n_{1/2}$.}
+\label{fig:meia}
 \end{figure}
 
 \subsection{Precisão atingida}
@@ -35,18 +71,33 @@ O volume responde por 63\% a 90\% da variação do logaritmo da latência (media
 \end{figure}
 
 \subsection{Memória fixada contra paginável}
-Comparações pareadas por job, com IC95\% da razão geométrica (a média geométrica de razões dá a mesma conclusão qualquer que seja a alternativa usada como referência, o que a média aritmética não garante): nas nove configurações NVIDIA, a memória fixada é mais rápida em 62 de 80 combinações de B, D e K, e a paginável é mais rápida em H2D com volumes de até 16~KiB, em todos os K; o ganho máximo da fixada fica entre 1,5 e 2,9 vezes. Nas duas GPUs AMD, a memória fixada nunca é mais lenta. O resultado nas NVIDIA refuta H2 na forma geral. A diferença entre fabricantes nas cópias pequenas H2D é um achado não previsto na proposta; uma explicação plausível é a implementação do driver para cópias pequenas a partir de memória paginável, que não testamos (Figura~\ref{fig:pinned}).
+Comparações pareadas por job, com IC95\% da razão geométrica (a média geométrica de razões dá a mesma conclusão qualquer que seja a alternativa usada como referência, o que a média aritmética não garante), estão na Figura~\ref{fig:pinned}. Três padrões aparecem. (i) Nas nove configurações NVIDIA, a memória paginável é 3\% a 13\% mais rápida em H2D com volumes de até 16~KiB (26 das 27 combinações com K = 1; no Cidia em 16~KiB não há diferença detectável), e a fixada é mais rápida em todas as demais; o resultado refuta H2 na forma geral. Nas duas AMD, a fixada nunca é mais lenta. (ii) O maior ganho da fixada está nos volumes intermediários: nas NVIDIA, o máximo de cada host fica entre 1,5 e 2,9 vezes em H2D e entre 1,8 e 2,9 em D2H, em geral entre 256~KiB e 1~MiB; e 4,5 (H2D) e 6,2 vezes (D2H) no Lunaris e 2,4 a 2,6 vezes no Sirius em 4~MiB, um volume em que a paginável das AMD tem uma queda localizada. (iii) Nos volumes grandes, o ganho depende do host, não da GPU: em 256~MiB vai de 1,10 (Blaise) a 2,15 vezes (Draco3) em H2D e de 1,02 (Blaise) a 2,67 vezes (Draco3) em D2H. Com memória paginável, o driver copia os dados por um buffer intermediário fixado~\cite{nvidia-bestpractices}; essa cópia é feita pela CPU, o que é coerente com o ganho depender do host (o Blaise tem um Xeon E5-2699 v4, e o Draco3, um E5-2640 v2, duas gerações mais antigo), mas a velocidade dessa cópia não foi medida. A diferença entre fabricantes nas cópias pequenas H2D é um achado não previsto na proposta; uma explicação plausível é a implementação do driver para cópias pequenas a partir de memória paginável, que não testamos.
 
 \begin{figure}[t]
-\includegraphics[width=\linewidth]{figuras/fig-pinned-pareado.pdf}
-\caption{Razão geométrica pareada por job entre a latência com memória paginável e com memória fixada, K = 1, com IC95\% (na maior parte dos volumes o intervalo é mais estreito que a linha). Acima de 1, a memória fixada é mais rápida. Eixos em escala log: em x, B cresce 4 vezes por nível; em y, razões de 2 e de 1/2 ficam à mesma distância de 1.}
+\includegraphics[width=\linewidth]{figuras/fig-pinned-mapa.pdf}
+\caption{Razão geométrica pareada por job entre o tempo com memória paginável e com memória fixada, K = 1. Acima de 1 (vermelho), a fixada é mais rápida; ``='' indica IC95\% que inclui 1. Cores em escala log, de 1/6,5 a 6,5.}
 \label{fig:pinned}
 \end{figure}
 
 \subsection{Fracionamento}
-Em 1.310 das 1.320 comparações pareadas, dividir o mesmo volume em mais chamadas é mais lento. Com K = 64, a latência fica de 31 a 60 vezes maior que com K = 1 em 1~KiB e entre 1,01 e 1,06 vez em 256~MiB com memória fixada.
+Em 1.310 das 1.320 comparações pareadas, dividir o mesmo volume em mais chamadas é mais lento. Com K = 64, a latência fica de 31 a 60 vezes maior que com K = 1 em 1~KiB e entre 1,01 e 1,06 vez em 256~MiB com memória fixada. O modelo de custo prevê a razão $t(K)/t(1) = (c_0 + \alpha K + B/\beta)/(c_0 + \alpha + B/\beta)$, que acompanha as medições nas NVIDIA em todos os volumes (Figura~\ref{fig:frac}): o fracionamento custa caro enquanto cada chamada tem menos que $n_{1/2}$ e quase nada depois. Nas AMD, uma cópia isolada de 1~KiB leva cerca de 40~$\mu$s, perto do dobro do custo de cada chamada adicional (17 a 19~$\mu$s); no Lunaris o ajuste não capta essa diferença e superestima o custo de fracionar volumes pequenos (prevê 63 vezes com K = 64; o medido é 33).
 
-\subsection{Modelo linear de custo}
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-fracionamento.pdf}
+\caption{Tempo com K chamadas dividido pelo tempo com uma, para o mesmo volume total; memória fixada, H2D. Pontos: razão geométrica pareada por job, com IC95\% (em geral menor que o ponto). Linhas: previsão do modelo $t = c_0 + \alpha K + B/\beta$. Eixos em escala log.}
+\label{fig:frac}
+\end{figure}
+
+\subsection{Direção}
+A direção responde por menos de 0,2\% da variação, mas tem efeito sistemático nos volumes grandes (Figura~\ref{fig:direcao}). Com memória fixada, D2H é 7\% a 10\% mais rápido que H2D nas oito configurações NVIDIA x86 (razão mediana dos tempos de 0,90 a 0,93 para B $\ge$ 4~MiB); no Grace2 as duas direções empatam (1,01), no Lunaris D2H é 20\% mais rápido e no Sirius, 6\% mais lento. Com memória paginável, a direção depende do host: D2H é 1,75 vez mais lento no Grace2 e 1,3 vez no Poti2 e no Tupi4, e 18\% mais rápido no Saude. Quem move dados nos dois sentidos com memória paginável não deve supor custos simétricos.
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-direcao.pdf}
+\caption{Tempo D2H dividido pelo tempo H2D, pareado por job, K = 1, IC95\% (faixa). Abaixo de 1, D2H é mais rápido. Eixos em escala log.}
+\label{fig:direcao}
+\end{figure}
+
+\subsection{Modelo linear de custo}\label{sec:modelo}
 Para cada configuração, memória e direção, ajustamos $t = c_0 + \alpha K + B/\beta$ por mínimos quadrados com erro relativo nos jobs de índice ímpar e avaliamos nos de índice par. Com memória fixada em H2D, o erro relativo mediano nos jobs retidos fica entre 2\% e 5\% nos hosts NVIDIA e em 11\% e 16\% nas GPUs AMD; $\alpha$ fica entre 3 e 19~$\mu$s por chamada. Dois regimes de volume, com o corte escolhido só nos dados de ajuste, reduzem o erro mediano do caminho paginável de cerca de 10\% para 3,5\% (Tabela~\ref{tab:modelo}). Nas GPUs AMD o ajuste é ruim, e o $\beta$ estimado para o Lunaris em D2H (31,8~GB/s) passa do que um enlace Gen4 $\times$16 entrega na prática; nessas configurações, $\alpha$ e $\beta$ são parâmetros de um ajuste inadequado, não propriedades físicas. O diagnóstico dos resíduos (resíduo padronizado contra o previsto e quantil-quantil normal, no caderno de modelos) mostra resíduos agrupados por condição e caudas mais pesadas que a normal: o erro vem da forma do modelo, não de ruído entre jobs. Por isso a qualidade do modelo é julgada pelo erro de previsão nos jobs retidos, e não pelos intervalos de $\alpha$ e $\beta$ do ajuste, que supõem erros independentes e normais.
 
 \begin{table}[t]
@@ -56,14 +107,22 @@ Para cada configuração, memória e direção, ajustamos $t = c_0 + \alpha K + 
 \input{tabelas/modelo.tex}
 \end{table}
 
-\subsection{Banda e enlace PCIe}\label{sec:enlace}
-A banda de saturação com memória fixada se agrupa pela classe do enlace registrado: de 24 a 28~GB/s em Gen4 $\times$16, de 9 a 12~GB/s em Gen3 $\times$16, 6,2~GB/s em Gen2 $\times$16 e 3,2~GB/s no Beagle, em Gen2 $\times$8. Beagle e Saude têm a mesma GPU e diferem quatro vezes. O enlace foi lido no sysfs depois de cada job; CPU, chipset e driver também mudam entre as configurações, então a associação não isola a causa (Figura~\ref{fig:enlace}).
+\subsection{O sistema importa mais que a GPU}\label{sec:enlace}
+A banda de saturação com memória fixada se agrupa pela classe do enlace registrado: de 24 a 28~GB/s em Gen4 $\times$16, de 9 a 12~GB/s em Gen3 $\times$16 (7,3 no Cidia, discutido abaixo), 6,2~GB/s em Gen2 $\times$16 e 3,2~GB/s no Beagle, em Gen2 $\times$8 (Figura~\ref{fig:enlace}). Três comparações separam a GPU do sistema (Figura~\ref{fig:mesmagpu}). (A) A mesma GPU, GTX 1080 Ti, entrega 3,2~GB/s no Beagle (Gen2 $\times$8) e 12,0~GB/s no Saude (Gen3 $\times$16). (B) A mesma GPU, RX 7900 XT, no mesmo enlace, chega a 27,8 e 28,0~GB/s no Lunaris e no Sirius, com CPUs diferentes. (C) GPUs diferentes no mesmo enlace Gen4 $\times$16 entregam 23,9 (RTX 4070 e RTX 4090) e 26,3~GB/s (L40S); a RTX 4070 e a RTX 4090 são indistinguíveis também no custo de uma cópia de 1~KiB (3,6 e 3,7~$\mu$s). A RTX 4090 e a L40S usam o mesmo chip (AD102), mas a cópia de 1~KiB leva 3,7~$\mu$s no Tupi4 (Intel Core i9) e 8,4~$\mu$s no Grace2 (CPU Arm Neoverse V2): o custo por chamada também depende do host. Como CPU, chipset, driver e versão do runtime mudam junto com o enlace, essas comparações associam a banda ao sistema, sem isolar uma causa única.
 
 \begin{figure}[t]
 \includegraphics[width=\linewidth]{figuras/fig-banda-enlace.pdf}
 \caption{Banda com memória fixada em 256~MiB, K = 1, por configuração e classe do enlace PCIe registrado.}
 \label{fig:enlace}
 \end{figure}
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-mesma-gpu.pdf}
+\caption{Banda H2D com memória fixada pelo volume, K = 1, IC95\% (faixa): (A) a mesma GPU em enlaces diferentes; (B) a mesma GPU no mesmo enlace; (C) GPUs diferentes no mesmo enlace.}
+\label{fig:mesmagpu}
+\end{figure}
+
+\paragraph{O caso do Cidia.} O Cidia tem enlace Gen3 $\times$16, mas satura em 7,3~GB/s, 39\% abaixo do Saude, também Gen3 $\times$16. Um benchmark serve para encontrar diferenças assim, que nenhuma especificação revela; investigamos com hipóteses registradas antes da coleta (\texttt{diagnosticos/cidia-banda-20261102/}). A GPU está ligada direto à porta raiz da CPU, sem switch PCIe. No diagnóstico, as duas GPUs do Cidia, em portas raiz diferentes, entregaram a mesma banda (7,29 e 7,28~GB/s), o que descarta defeito de uma placa ou de um slot; as 638 amostras do enlace durante as cópias deram Gen3 $\times$16, o que descarta queda do enlace; o contador de retransmissões do PCIe ficou em zero; e a CPU no nó NUMA da GPU elevou a banda só para 7,9~GB/s. O IOMMU traduz os acessos DMA da GPU no Cidia e não no Saude, mas também está ativo no Beagle, no Draco3, no Lunaris e no Sirius, que atingem o teto da sua classe; por isso é improvável que seja a causa sozinho. \acompletar{IOMMU nos hosts Gen3 restantes (Blaise, Hype5) e Gen4 (Tupi4, Grace2).} Restam a plataforma (CPU Xeon Silver 4208 e sua configuração de PCIe, como o tamanho máximo de pacote, que só um administrador consegue ler) e o modelo da GPU: o Cidia é o único host com essa CPU e com RTX 2080 Ti, então as duas não podem ser separadas no PCAD. A memória paginável também é lenta no Cidia (4,6~GB/s contra 8,9 no Saude).
 
 \subsection{Variabilidade entre execuções}
 A Figura~\ref{fig:distribuicao} mostra a distribuição das repetições dentro do job e das médias de job entre jobs, relativas à mediana. Nas duas, a maior parte fica a até 1\% da mediana, com assimetria à direita: de 0,11\% a 0,33\% das repetições passam de 1,5 vez a mediana do job. Esses picos raros puxam a média do job, em mediana, 0,3\% acima da mediana (no máximo 6\%), e são o motivo de a média das medianas por job ser o estimando secundário.

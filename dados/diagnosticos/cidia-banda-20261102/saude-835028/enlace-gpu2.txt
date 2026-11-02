@@ -1,0 +1,13 @@
+dispositivo=/sys/devices/pci0000:00/0000:00:02.0/0000:07:00.0/0000:08:08.0/0000:0a:00.0
+current_link_speed=2.5 GT/s PCIe
+current_link_width=16
+max_link_speed=8.0 GT/s PCIe
+max_link_width=16
+numa_node=0
+iommu_group=
+iommu_tipo=cat: '/sys/devices/pci0000:00/0000:00:02.0/0000:07:00.0/0000:08:08.0/0000:0a:00.0/iommu_group/type': No such file or directory
+porta_raiz=/sys/devices/pci0000:00/0000:00:02.0/0000:07:00.0/0000:08:08.0
+raiz_current_link_speed=2.5 GT/s PCIe
+raiz_current_link_width=16
+raiz_max_link_speed=8.0 GT/s PCIe
+raiz_max_link_width=16

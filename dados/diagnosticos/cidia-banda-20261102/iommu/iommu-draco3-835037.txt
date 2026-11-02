@@ -1,0 +1,6 @@
+host=draco3 inicio=2026-11-02T16:02:36Z
+cmdline=BOOT_IMAGE=/boot/vmlinuz-6.1.0-45-amd64 root=UUID=ef1ca5bc-2000-42f6-b537-05d2ea4f64d4 ro quiet intel_pstate=disable
+iommu_grupos=73
+iommu_unidades=dmar0 dmar1 
+gpu=0000:0b:00.0 vendor=0x102b grupo=27 tipo=DMA-FQ enlace_max= x
+gpu=0000:42:00.0 vendor=0x10de grupo=6 tipo=DMA-FQ enlace_max=5.0 GT/s PCIe x16
