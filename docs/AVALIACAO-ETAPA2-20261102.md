@@ -7,7 +7,7 @@ Graus de confiança: **[CERTEZA]** conferido nos dados; **[PROVÁVEL]** deduçã
 
 1. O tempo de uma cópia é **custo fixo por chamada + volume / banda do enlace**. Com esses dois números, o modelo
    prevê onde a banda chega à metade do máximo, n½ = (c0 + α)·β: de 27 KiB (Beagle) a 1,1 MiB (Sirius). O observado
-   fica a menos de 25% do previsto em 20 dos 22 casos. As exceções são as AMD em D2H. [CERTEZA]
+   fica entre 0,79 e 1,25 vez o previsto em 21 dos 22 casos. A exceção é o Lunaris em D2H (0,62). [CERTEZA]
    `manuscript/etapa3-formal/resposta/meia-banda.csv`, `report/figuras/fig-meia-banda.pdf`
 2. **O sistema importa mais que a GPU.** A mesma GTX 1080 Ti entrega 3,2 ou 12,0 GB/s (Beagle, Saude). RTX 4070,
    RTX 4090 e L40S, no mesmo Gen4 ×16, entregam 23,9 a 26,3 GB/s. O mesmo chip AD102 leva 3,7 µs (Tupi4) ou 8,4 µs

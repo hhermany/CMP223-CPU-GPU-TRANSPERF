@@ -7,7 +7,7 @@ output:
     toc: true
     self_contained: true
 params:
-  runs: "/home/users/hhermany/cmp223-etapa3-runs"
+  runs: "dados/campanhas"
   saida: !r Sys.getenv("CMP223_SAIDA", "manuscript/etapa3-formal")
   executar_python: true
 ---

@@ -437,7 +437,7 @@ o Cidia e avaliar todas as saídas.
 
 **Feito:** `analysis/resposta_pergunta.py` gera a ficha por configuração, a meia banda prevista contra a observada, o
 fracionamento observado contra o modelo e a direção pareada. O volume de meia banda previsto, n½ = (c0 + α)·β, fica a
-menos de 25% do observado em 20 dos 22 casos (as exceções são as AMD em D2H). Diagnóstico do Cidia com plano
+entre 0,79 e 1,25 vez o observado em 21 dos 22 casos (a exceção é o Lunaris em D2H, 0,62; corrigido depois de o caderno R contar 21, e não 20, como estava escrito). Diagnóstico do Cidia com plano
 registrado antes (`diagnosticos/cidia-banda-20261102/PLANO.md`, `RESULTADO.md`): descartados defeito de placa ou slot,
 queda e erros do enlace; a afinidade explica 8%; o IOMMU está associado, mas também ativo em hosts que entregam 78% a
 89% do nominal; a causa está em aberto.
