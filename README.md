@@ -48,3 +48,7 @@ Comparações entre hosts são de sistemas completos (CPU, chipset, enlace, driv
 ## Licença, citação e dados
 
 Código: MIT (`LICENSE`). Dados, figuras e textos: CC BY 4.0 (`LICENSE-DADOS.md`). Como citar: `CITATION.cff`. Dados brutos por job de todas as campanhas da Etapa 3 em `dados/campanhas/` (conferência: `python3 scripts/verificar_dados_git.py .`). Onde está cada artefato: `docs/INVENTARIO-INTEGRIDADE-20261102.md`.
+
+## Como reproduzir os resultados (companion)
+
+No PCAD, na raiz do repositório: `sbatch scripts/reconstruir_resultados.sbatch`. Numa cópia limpa do commit atual, o script confere a integridade dos dados brutos (`dados/campanhas/`), refaz as médias por job, a precisão, o ambiente, a distribuição, os efeitos, os cadernos RMarkdown, o projeto experimental, o diagnóstico do Lunaris, as tabelas e as figuras do relatório (R no pack Guix descrito em `reproducibility/guix-pack-832008/`), e compara cada arquivo com a versão do Git. Última execução: `reproducibility/reconstrucao/RELATORIO-834999.txt` (38 arquivos idênticos byte a byte; 1 com diferença só de metadados).

@@ -1,0 +1,24 @@
+commit=955ad3ec7292bd525abdc30cb5dfae8fc6c57f5b no=draco1 inicio=2026-11-02T10:52:08Z
+== 10:52:08 1 integridade dos dados brutos
+OK
+== 10:52:14 2 médias por job
+manuscript/etapa3-formal/medias-por-job/medias-por-job-formal.csv 70720 linhas
+== 10:52:40 3 precisão (média e mediana)
+== 10:55:40 4 ambiente
+== 10:55:41 5 distribuição e controles
+== 10:56:28 6 dados das figuras da Etapa 2
+== 10:56:56 7 efeitos
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+== 10:57:05 8 caderno de modelos
+== 10:57:43 9 caderno da campanha formal
+== 10:57:50 10 projeto experimental
+== 10:57:52 11 diagnóstico do Lunaris
+== 10:57:55 12 tabelas do relatório
+== 10:58:01 13 figuras do relatório
+== 10:58:12 14 comparação com o Git
+idênticos: 38
+diferentes: 1
+DIFERENTE  manuscript/etapa3-formal/analise-final-20261030T0200Z/resumo.json
