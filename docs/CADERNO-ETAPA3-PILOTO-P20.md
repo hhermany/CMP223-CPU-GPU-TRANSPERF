@@ -379,3 +379,9 @@ Recibos em `manuscript/entrega-etapa2-20261030/`; arquivos no PCAD em `~/cmp223-
 **Primeiro job NUMA concluído (Cidia, índice 1, nível `cpu0`):** `result.json` registra `cpu_bound` 0, nó da CPU 0, nó da GPU 1, 4.800 linhas: o worker grava a afinidade como planejado. Sem resultado ainda: 1 de 40 jobs.
 
 **Resumo do dia para o orientador (convenção da aula de literate programming, a partir de hoje):** medimos de fato a aleatorização e o ambiente da campanha formal, achamos que a CPU usada estava no nó NUMA oposto ao da GPU em 4 hosts e iniciamos um experimento de 40 jobs para medir o efeito, com previsão registrada antes; revisamos relatório e figuras pelos critérios das aulas. Difícil: separar o que é conclusão causal (fatores sorteados) do que é comparação entre sistemas. Próximo passo: concluir as quatro campanhas complementares e escrever as interpretações no caderno das complementares.
+
+## Logs do Slurm arquivados e resposta sobre refazer jobs — 02/11/2026
+
+**Lacuna encontrada:** os `.out/.err` do Slurm de cada job, escritos fora do pacote do job, não estavam no pacote de dados da Etapa 2 nem no Git. Foram arquivados em `reproducibility/evidence-archives/logs-slurm-todas-campanhas-20261102.tar.gz` (SHA256 `6edcb96d…456d1c`, com inventário CSV por arquivo). São 1.582 arquivos; só 3 `.err` não estão vazios, e os três são eventos já registrados (tempo esgotado da confirmação N = 100 e os dois testes de SIGTERM). Os 442 jobs formais têm identificação, pacote com SHA256, entrada no registro e `.out/.err`.
+
+**É preciso refazer jobs?** Não. A campanha formal está completa e rastreável, e a afinidade NUMA é uma condição do ambiente, registrada e medida à parte. Os 15 jobs v3 de 26/10 reaproveitados no piloto têm pacote com horário, mas não têm o `IDENTIFICACAO.json` do formato novo (205 de 220 no piloto). A decisão do autor de 26/10 foi reaproveitá-los e refazê-los só se sobrar tempo; eles não entram na campanha formal.
