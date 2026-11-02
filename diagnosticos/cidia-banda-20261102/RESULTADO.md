@@ -36,7 +36,7 @@ host do PCAD com RTX 2080 Ti e com Xeon Silver 4208. Modelo da GPU e plataforma 
 
 | Host | Classe do enlace (nominal) | Banda fixada H2D, 256 MiB (formal) | % do nominal | IOMMU da GPU |
 |---|---|---:|---:|---|
-| Beagle | Gen2 ×8 (4,0) | 3,2 | 80% | DMA-FQ |
+| Beagle | Gen2 ×8 (4,0) | 3,2 | 79% | DMA-FQ |
 | Draco3 | Gen2 ×16 (8,0) | 6,2 | 78% | DMA-FQ |
 | Cidia | Gen3 ×16 (15,75) | 7,3 | 46% | DMA-FQ |
 | Lunaris | Gen4 ×16 (31,5) | 27,8 | 88% | DMA-FQ (IOMMU AMD) |

@@ -24,6 +24,8 @@ ORDEM = ['beagle', 'saude', 'cidia', 'poti2', 'tupi4', 'grace2', 'lunaris', 'sir
 GPU = dict(beagle='GTX 1080 Ti', saude='GTX 1080 Ti', cidia='RTX 2080 Ti', poti2='RTX 4070', tupi4='RTX 4090', grace2='L40S',
            lunaris='RX 7900 XT', sirius='RX 7900 XT', hype5='Tesla K80', draco3='Tesla K20m', blaise='Tesla P100')
 MAXB = 268435456
+# Banda nominal do enlace (GB/s): taxa por via × vias × codificação (8b/10b em Gen2; 128b/130b em Gen3 e Gen4) / 8
+NOMINAL = {'Gen2 ×8': 4.0, 'Gen2 ×16': 8.0, 'Gen3 ×16': 15.75, 'Gen4 ×16': 31.5}
 
 
 def ler(f):
@@ -93,7 +95,7 @@ for h in ORDEM:
     mh = next(x for x in meia if x['node'] == h and x['direction'] == 'H2D')
     ficha.append(dict(node=h, gpu=GPU[h], enlace=amb[h]['enlace'], cpu=amb[h]['cpu'],
                       t_1KiB_us=round(t(h, 1024, 'pinned', 'H2D') * 1e6, 1), alpha_us=mh['alpha_us'],
-                      pinned_H2D=round(bw(h, MAXB, 'pinned', 'H2D'), 1), pinned_D2H=round(bw(h, MAXB, 'pinned', 'D2H'), 1),
+                      pinned_H2D=round(bw(h, MAXB, 'pinned', 'H2D'), 1), pct_nominal_H2D=round(100 * bw(h, MAXB, 'pinned', 'H2D') / NOMINAL[amb[h]['enlace']]), pinned_D2H=round(bw(h, MAXB, 'pinned', 'D2H'), 1),
                       pageable_H2D=round(bw(h, MAXB, 'pageable', 'H2D'), 1), pageable_D2H=round(bw(h, MAXB, 'pageable', 'D2H'), 1),
                       pageable_sobre_pinned_min=round(min(bw(h, MAXB, 'pageable', d) / bw(h, MAXB, 'pinned', d) for d in ('H2D', 'D2H')), 2),
                       n_meia_prev_KiB=mh['n_meia_previsto_KiB'], n_meia_obs_KiB=mh['n_meia_observado_KiB'],
@@ -104,12 +106,13 @@ TIMES = r'$\times$'
 br = lambda x, d=1: f'{float(x):.{d}f}'.replace('.', ',')
 kib = lambda x: f'{int(x) // 1024}~MiB' if int(x) >= 1024 else f'{int(x)}~KiB'
 L = ['% Gerado por analysis/resposta_pergunta.py a partir dos resultados formais e do modelo (manuscript/etapa3-formal).',
+     '% Entre parênteses, a banda H2D fixada em 256 MiB como fração da banda nominal do enlace.',
      r'\begin{tabular}{lllrrrrrrrr}', r'\toprule',
-     r'Host & GPU & Enlace & 1~KiB & $\alpha$ & \multicolumn{2}{c}{Fixada (GB/s)} & \multicolumn{2}{c}{Paginável (GB/s)} & \multicolumn{2}{c}{Meia banda (KiB)} \\',
+     r'Host & GPU & Enlace (\% nominal) & 1~KiB & $\alpha$ & \multicolumn{2}{c}{Fixada (GB/s)} & \multicolumn{2}{c}{Paginável (GB/s)} & \multicolumn{2}{c}{Meia banda (KiB)} \\',
      r'\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}',
      r' & & & ($\mu$s) & ($\mu$s) & H2D & D2H & H2D & D2H & prevista & observada \\', r'\midrule']
 for f in ficha:
-    enl = f['enlace'].replace('×', TIMES)
+    enl = f['enlace'].replace('×', TIMES) + f" ({f['pct_nominal_H2D']}\\%)"
     L.append(f"{f['node']} & {f['gpu']} & {enl} & {br(f['t_1KiB_us'])} & {br(f['alpha_us'])} & {br(f['pinned_H2D'])} & {br(f['pinned_D2H'])} & "
              f"{br(f['pageable_H2D'])} & {br(f['pageable_D2H'])} & {br(f['n_meia_prev_KiB'], 0)} & {br(f['n_meia_obs_KiB'], 0)} \\\\")
 L += [r'\bottomrule', r'\end{tabular}']

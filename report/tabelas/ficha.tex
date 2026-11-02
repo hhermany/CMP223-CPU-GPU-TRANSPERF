@@ -1,20 +1,21 @@
 % Gerado por analysis/resposta_pergunta.py a partir dos resultados formais e do modelo (manuscript/etapa3-formal).
+% Entre parênteses, a banda H2D fixada em 256 MiB como fração da banda nominal do enlace.
 \begin{tabular}{lllrrrrrrrr}
 \toprule
-Host & GPU & Enlace & 1~KiB & $\alpha$ & \multicolumn{2}{c}{Fixada (GB/s)} & \multicolumn{2}{c}{Paginável (GB/s)} & \multicolumn{2}{c}{Meia banda (KiB)} \\
+Host & GPU & Enlace (\% nominal) & 1~KiB & $\alpha$ & \multicolumn{2}{c}{Fixada (GB/s)} & \multicolumn{2}{c}{Paginável (GB/s)} & \multicolumn{2}{c}{Meia banda (KiB)} \\
 \cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
  & & & ($\mu$s) & ($\mu$s) & H2D & D2H & H2D & D2H & prevista & observada \\
 \midrule
-beagle & GTX 1080 Ti & Gen2 $\times$8 & 8,3 & 6,7 & 3,2 & 3,4 & 2,8 & 3,1 & 27 & 34 \\
-saude & GTX 1080 Ti & Gen3 $\times$16 & 7,0 & 6,3 & 12,0 & 13,2 & 8,8 & 11,2 & 88 & 91 \\
-cidia & RTX 2080 Ti & Gen3 $\times$16 & 5,8 & 5,4 & 7,3 & 7,9 & 4,6 & 4,4 & 45 & 46 \\
-poti2 & RTX 4070 & Gen4 $\times$16 & 3,6 & 3,4 & 23,9 & 26,3 & 14,9 & 14,4 & 86 & 98 \\
-tupi4 & RTX 4090 & Gen4 $\times$16 & 3,7 & 3,5 & 23,9 & 26,3 & 15,5 & 14,8 & 88 & 99 \\
-grace2 & L40S & Gen4 $\times$16 & 8,4 & 8,2 & 26,3 & 26,3 & 15,3 & 10,9 & 228 & 227 \\
-lunaris & RX 7900 XT & Gen4 $\times$16 & 42,3 & 18,9 & 27,8 & 28,1 & 18,6 & 18,7 & 504 & 578 \\
-sirius & RX 7900 XT & Gen4 $\times$16 & 40,4 & 16,8 & 28,0 & 25,5 & 18,2 & 17,3 & 1089 & 1095 \\
-hype5 & Tesla K80 & Gen3 $\times$16 & 9,8 & 9,2 & 9,1 & 10,2 & 8,1 & 8,4 & 89 & 93 \\
-draco3 & Tesla K20m & Gen2 $\times$16 & 11,7 & 11,3 & 6,2 & 6,7 & 2,9 & 2,5 & 77 & 76 \\
-blaise & Tesla P100 & Gen3 $\times$16 & 9,6 & 8,2 & 10,1 & 11,2 & 9,1 & 11,0 & 99 & 88 \\
+beagle & GTX 1080 Ti & Gen2 $\times$8 (79\%) & 8,3 & 6,7 & 3,2 & 3,4 & 2,8 & 3,1 & 27 & 34 \\
+saude & GTX 1080 Ti & Gen3 $\times$16 (76\%) & 7,0 & 6,3 & 12,0 & 13,2 & 8,8 & 11,2 & 88 & 91 \\
+cidia & RTX 2080 Ti & Gen3 $\times$16 (46\%) & 5,8 & 5,4 & 7,3 & 7,9 & 4,6 & 4,4 & 45 & 46 \\
+poti2 & RTX 4070 & Gen4 $\times$16 (76\%) & 3,6 & 3,4 & 23,9 & 26,3 & 14,9 & 14,4 & 86 & 98 \\
+tupi4 & RTX 4090 & Gen4 $\times$16 (76\%) & 3,7 & 3,5 & 23,9 & 26,3 & 15,5 & 14,8 & 88 & 99 \\
+grace2 & L40S & Gen4 $\times$16 (83\%) & 8,4 & 8,2 & 26,3 & 26,3 & 15,3 & 10,9 & 228 & 227 \\
+lunaris & RX 7900 XT & Gen4 $\times$16 (88\%) & 42,3 & 18,9 & 27,8 & 28,1 & 18,6 & 18,7 & 504 & 578 \\
+sirius & RX 7900 XT & Gen4 $\times$16 (89\%) & 40,4 & 16,8 & 28,0 & 25,5 & 18,2 & 17,3 & 1089 & 1095 \\
+hype5 & Tesla K80 & Gen3 $\times$16 (58\%) & 9,8 & 9,2 & 9,1 & 10,2 & 8,1 & 8,4 & 89 & 93 \\
+draco3 & Tesla K20m & Gen2 $\times$16 (78\%) & 11,7 & 11,3 & 6,2 & 6,7 & 2,9 & 2,5 & 77 & 76 \\
+blaise & Tesla P100 & Gen3 $\times$16 (64\%) & 9,6 & 8,2 & 10,1 & 11,2 & 9,1 & 11,0 & 99 & 88 \\
 \bottomrule
 \end{tabular}
