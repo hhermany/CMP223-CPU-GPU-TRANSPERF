@@ -107,7 +107,7 @@ ggplot(pc, aes(copia_bytes / 1024, razao_mediana, group = paste(origem, job), co
        title = "Lunaris, pageable D2H de 256 KiB a 16 MiB: razão por tamanho de cada cópia") + tema
 ```
 
-**Interpretação.** _A escrever com os dados finais._ Fato já estabelecido nos dados formais: a lentidão do 833832 depende do tamanho de cada cópia (2,2 a 2,7 vezes com 256 KiB, 1,9 com 64 KiB, 1,25 com 16 KiB, nenhuma com 1 MiB ou mais).
+**Interpretação (escrita depois de ver os dados finais, 02/11/2026).** Nenhum dos 40 jobs do diagnóstico repetiu a lentidão do 833832, pelas duas regras (0 de 40; IC95% de Wilson de 0 a 8,8%). O maior desvio foi um único pico de 1,75 vez numa condição com cópias de 4 MiB (job 834927), padrão diferente do 833832. **Pode-se afirmar:** a alocação lenta é rara, com frequência de no máximo cerca de 9% das alocações (95% de confiança). **Não se pode afirmar:** a causa, porque sem nenhum job lento no diagnóstico o estado de memória não pôde ser comparado. Fato já estabelecido nos dados formais: a lentidão do 833832 depende do tamanho de cada cópia (2,2 a 2,7 vezes com 256 KiB, 1,9 com 64 KiB, 1,25 com 16 KiB, nenhuma com 1 MiB ou mais).
 
 ## 4. Afinidade NUMA (CMP223-E3-NUMA)
 

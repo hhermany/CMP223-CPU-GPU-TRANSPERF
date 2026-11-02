@@ -29,20 +29,20 @@
    "problemas": []
   },
   "lundiag-20261101": {
-   "registro": 27,
+   "registro": 40,
    "status": {
-    "COMPLETO": 27
+    "COMPLETO": 40
    },
-   "pacotes": 27,
+   "pacotes": 40,
    "pacotes_sem_registro": [],
    "problemas": []
   },
   "numa-20261102": {
-   "registro": 4,
+   "registro": 13,
    "status": {
-    "COMPLETO": 4
+    "COMPLETO": 13
    },
-   "pacotes": 4,
+   "pacotes": 13,
    "pacotes_sem_registro": [],
    "problemas": []
   },
@@ -56,11 +56,11 @@
    "problemas": []
   },
   "repl-20261101": {
-   "registro": 33,
+   "registro": 35,
    "status": {
-    "COMPLETO": 33
+    "COMPLETO": 35
    },
-   "pacotes": 33,
+   "pacotes": 35,
    "pacotes_sem_registro": [],
    "problemas": []
   },
