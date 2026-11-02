@@ -357,3 +357,17 @@ Recibos em `manuscript/entrega-etapa2-20261030/`; arquivos no PCAD em `~/cmp223-
 - Cidia aparecia com enlace "não disponível": o sysfs não foi lido, mas o nvidia-smi registrou Gen3 ×16 (atual e máximo) na GPU medida (AF:00.0). A outra GPU da Cidia, ociosa, aparece em Gen1 com máximo Gen3: a velocidade lida fora das cópias pode ser menor que a usada. A tabela passa a mostrar o máximo e o nó NUMA da GPU.
 - Variabilidade: cada painel passa a dizer o que é o eixo x.
 - Caderno de modelos sem diagnóstico de resíduos (Jain, cap. 14): acrescentado (resíduo padronizado × previsto e QQ normal, H2D, jobs de ajuste), com interpretação escrita depois de ver os gráficos.
+
+## Projeto gerado por código, aleatorização verificada, distribuição das repetições e controle do ambiente — 02/11/2026
+
+**Pedido do autor:** registrar de forma organizada o controle das variáveis (sem root no PCAD, conhecer o que afeta o ambiente), o histograma das repetições, a tabela do projeto experimental gerada por código e um caderno RMarkdown para as campanhas complementares.
+
+**Evidência:**
+- `analysis/projeto_experimental.R` (job 834896): fatorial 160 condições com `expand.grid` (o `DoE.base` do exemplo do ERAD não está no pack Guix e nada se instala no PCAD) e 442 jobs com semente; conferido contra o registro: 442 de 442 realizados, sementes iguais ao plano.
+- `analysis/repeticoes_formal.py` (jobs 834895 e 834903): as 13.260 repetições dos 442 jobs são permutações válidas de 1..160, todas distintas. Posição na ordem: efeito médio menor que 1%; número da repetição: até 2% (Draco3 com leve aquecimento nas primeiras repetições, 0,8% → 0,2%). De 0,11% a 0,33% das repetições passam de 1,5× a mediana do job; a média do job fica 0,3% acima da mediana em mediana (máximo 6%).
+- Controles lidos (sem alterar) em todos os jobs: governor performance (Beagle não expõe), turbo e SMT ligados (exceto Grace2), NUMA balancing ligado em beagle, blaise, cidia, draco3 e grace2, THP always, ASPM default, GPU NVIDIA com persistência e P0. Nenhum valor variou entre jobs de um mesmo host.
+- Primeira versão do histograma com classes de 0,02 em log10 (±4,7%) punha quase tudo em duas classes, sem forma nem cauda; refeita com classes de ~0,5% (`fig-distribuicao.pdf`).
+
+**Interpretação permitida:** a aleatorização planejada foi de fato executada; o ambiente foi estável dentro de cada host durante a campanha; picos raros dentro do job justificam a mediana por job como estimando secundário. **Não se pode afirmar** que turbo, SMT ou NUMA balancing não afetam os tempos: não foram variados (exceto a afinidade NUMA, em teste).
+
+**Organização:** `docs/CONTROLE-EXPERIMENTAL.md` e `workflow/variaveis-experimentais.json` reúnem variáveis de resposta, fatores, fatores fixados e parâmetros do ambiente, com o registro de cada um. Caderno único das campanhas complementares: `analysis/caderno-etapa3-complementares.Rmd`, ensaiado com dados parciais (job 834900, saída fora do repositório); as interpretações serão escritas com os dados finais.

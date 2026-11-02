@@ -1,0 +1,13 @@
+job=834904 node=draco1 commit=8e2d1481ca1fe6f8aea802c4671cc7854816082c
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+fig-alocacao-variacao.pdf
+fig-banda-enlace.pdf
+fig-banda-volume.pdf
+fig-distribuicao.pdf
+fig-modelo-erro.pdf
+fig-pinned-pareado.pdf
+fig-precisao.pdf
+fig-variabilidade.pdf
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory

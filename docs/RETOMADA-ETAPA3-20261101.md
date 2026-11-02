@@ -96,6 +96,10 @@ Marcadores `\acompletar{...}` restantes (procurar por `acompletar` no `.tex`):
 
 Pendências do autor no relatório: conferir os dados bibliográficos de `referencias.bib`; confirmar o e-mail (está o do Git, `hhhermany@gmail.com`); revisão de todo o texto.
 
+## 8b. Controle experimental
+
+Fatores, fatores fixados e parâmetros do ambiente (com o que é e o que não é controlável sem root, e onde cada um está registrado): **`docs/CONTROLE-EXPERIMENTAL.md`** e `workflow/variaveis-experimentais.json`. Projeto experimental gerado por código: `workflow/projeto-experimental-formal-*.csv` (`analysis/projeto_experimental.R`). Caderno único das campanhas complementares: `analysis/caderno-etapa3-complementares.Rmd` (`sbatch workflow/caderno-etapa3-complementares.sbatch`, executa as análises Python e grava em `manuscript/etapa3-formal/`).
+
 ## 9. Pendências e riscos
 
 - **Branch do Codex com trabalho paralelo não mesclado** (`a18f5d9`, 26/10 22:58 a 27/10 06:53; 7 commits, 881 arquivos, quase todos `workflow/state-*.json` do coordenador antigo). A calibração foi de fato submetida: 10 jobs completos de 27/10, já preservados em `reproducibility/evidence-archives/codex-calibracao-v3-20261027.tar.gz` e fora das análises (caderno, entrada de 01/11 22h). A deck de entrega que ela mescla já está na `etapa3`. Recomendação: não mesclar; no máximo aproveitar a correção de `verificar_estado_projeto.py` (`17e0312`) se esse script voltar a ser usado. Decisão do autor.
