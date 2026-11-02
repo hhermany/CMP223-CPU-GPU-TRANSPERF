@@ -68,4 +68,5 @@ ae3a929db4a4ca780ac96a2ac48ad7db52b4c9ddc8e47c929c26719488905a0e  lecture_reprod
 | 6 | Pacote da Etapa 2 de 30/10 não contém os ajustes de 01–02/11 nem os logs do Slurm | Agente refaz quando a Etapa 2 for fechada | antes de 08/11 |
 | 7 | Compilar no Overleaf, conferir bibliografia e e-mail do relatório | Autor | antes da entrega final |
 | 8 | Poti2 fora do ar desde 29/10 | Relatar campanhas complementares sem ele se não voltar | — |
+| 11 | Proteção contra apagamento: regras do GitHub (impedir exclusão e *force push* das branches e tags de entrega), Zenodo (cópia imutável com DOI), Software Heritage (arquivo permanente de repositórios públicos), cópias completas no PCAD e no Mac | Autor configura as regras no GitHub; agente prepara o Zenodo | com a publicação |
 | 9 | Branch `codex/etapa2-auditoria-2026-10-26` não mesclada | Decisão registrada: não mesclar; conteúdo útil já preservado | — |
