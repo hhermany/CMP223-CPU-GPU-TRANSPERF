@@ -97,9 +97,10 @@ Pendências do autor no relatório: conferir os dados bibliográficos de `refere
 
 ## 9. Pendências e riscos
 
-- **Branch do Codex com trabalho paralelo não mesclado** (`a18f5d9`, 26/10 22:58 a 27/10 06:53): "Organiza dados locais pendentes", "Mescla etapa2-entrega", correção do `verificar_estado_projeto.py` para PDF nulo, e "Libera hold v3 após validação de protocolo e inicia calibração em 5 hosts". A `etapa3` não contém esses commits. Antes de mesclar, comparar com `git log etapa3..origin/codex/etapa2-auditoria-2026-10-26` e verificar se alguma calibração foi de fato submetida no PCAD nessa madrugada e onde ficaram os dados. Decisão do autor.
+- **Branch do Codex com trabalho paralelo não mesclado** (`a18f5d9`, 26/10 22:58 a 27/10 06:53; 7 commits, 881 arquivos, quase todos `workflow/state-*.json` do coordenador antigo). A calibração foi de fato submetida: 10 jobs completos de 27/10, já preservados em `reproducibility/evidence-archives/codex-calibracao-v3-20261027.tar.gz` e fora das análises (caderno, entrada de 01/11 22h). A deck de entrega que ela mescla já está na `etapa3`. Recomendação: não mesclar; no máximo aproveitar a correção de `verificar_estado_projeto.py` (`17e0312`) se esse script voltar a ser usado. Decisão do autor.
 - Etapa 2: envio ao Moodle até 08/11/2026 pelo autor; ensaio com `docs/GUIA-DEFESA-ETAPA2.md`.
-- Causa da alocação anômala do Lunaris (job 833832) ainda não identificada; o diagnóstico em curso estima a frequência e registra o estado de memória.
+- Causa da alocação anômala do Lunaris (job 833832) ainda não identificada; o diagnóstico em curso estima a frequência e registra o estado de memória. A regra do plano não detecta o 833832; relatar as duas regras (principal e secundária, `docs/DESVIO-DIAGNOSTICO-LUNARIS-20261102.md`) e a tabela por tamanho de cópia.
+- Ensaio das três análises com dados parciais feito em 02/11 01h UTC (job 834841): rodam sem erro. Na validação cruzada, o Sirius (AMD) diverge também nos volumes grandes; o texto do relatório, que fala das NVIDIA, precisa de uma frase sobre as AMD quando a campanha terminar.
 - poti2 fora do ar em 01/11; se não voltar, relatar a replicação e a validação cruzada sem ele.
 
 ## 10. Regras que continuam valendo

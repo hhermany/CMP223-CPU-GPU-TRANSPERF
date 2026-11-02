@@ -117,7 +117,7 @@ A banda de saturação com memória fixada se agrupa pela classe do enlace regis
 
 \subsection{Variabilidade entre execuções}
 \label{sec:variabilidade}
-A campanha formal mostrou dois tipos de variabilidade (Figura~\ref{fig:variabilidade}). No primeiro, uma repetição isolada dentro de um job leva até 24 vezes a mediana daquele job; a média do job sobe, a mediana não. No segundo, um job inteiro do Lunaris (833832) foi de 1,9 a 2,7 vezes mais lento só em pageable D2H de 256~KiB a 16~MiB, com as demais combinações normais; nenhum dos 1.382 campos de estado do host registrados antes e depois do job o distingue dos outros 27. \acompletar{Resultado do diagnóstico de 40 jobs no Lunaris: proporção de jobs anômalos com IC de Wilson e comparação do estado de memória.}
+A campanha formal mostrou dois tipos de variabilidade (Figura~\ref{fig:variabilidade}). No primeiro, uma repetição isolada dentro de um job leva até 24 vezes a mediana daquele job; a média do job sobe, a mediana não. No segundo, um job inteiro do Lunaris (833832) foi de 1,9 a 2,7 vezes mais lento só em pageable D2H de 256~KiB a 16~MiB, com as demais combinações normais. O efeito depende do tamanho de cada cópia (B/K), não do volume: 2,2 a 2,7 vezes com cópias de 256~KiB, 1,9 com 64~KiB, 1,25 com 16~KiB e nenhum com 1~MiB ou mais. Nenhum dos 1.382 campos de estado do host registrados antes e depois do job o distingue dos outros 27. \acompletar{Resultado do diagnóstico de 40 jobs no Lunaris: proporção de jobs anômalos com IC de Wilson e comparação do estado de memória.}
 
 \begin{figure}[t]
 \includegraphics[width=\linewidth]{figuras/fig-variabilidade.pdf}
