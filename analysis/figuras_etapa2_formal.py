@@ -24,7 +24,17 @@ GPU = dict(beagle='GTX 1080 Ti', saude='GTX 1080 Ti', cidia='RTX 2080 Ti', poti2
 
 
 def link(root, node):
-    m = json.load(open(sorted(glob.glob(f'{root}/results/{node}/*/campaigns/*/manifest.json'))[0]))
+    achados = sorted(glob.glob(f'{root}/results/{node}/*/campaigns/*/manifest.json'))
+    if achados:
+        m = json.load(open(achados[0]))
+    else:  # dados versionados no Git: primeiro pacote do host, na mesma ordem dos diretórios
+        import hashlib, tarfile
+        pacote = sorted(glob.glob(f'{root}/archives/{node}/*.tar.gz'))[0]
+        if hashlib.sha256(Path(pacote).read_bytes()).hexdigest() != Path(pacote + '.sha256').read_text().split()[0]:
+            raise SystemExit('pacote diverge do .sha256: ' + pacote)
+        with tarfile.open(pacote) as t:
+            x = [i for i in t.getmembers() if i.isfile() and '/campaigns/' in i.name and i.name.endswith('/manifest.json')][0]
+            m = json.loads(t.extractfile(x).read())
     c = (m.get('pcie_confirmed') or [{}])[0]
     if 'current_link_speed' not in c:
         return 'não disponível'
