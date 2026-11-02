@@ -1,0 +1,11 @@
+\section{Técnica e instrumento de medição}
+
+A técnica escolhida é \textbf{medição em sistema real}. O objeto existe, pode ser instrumentado e a pergunta trata do custo efetivamente observado da transferência RAM$\rightarrow$GPURAM; a medição direta é, portanto, adequada ao problema \cite{jain1991}.
+
+O instrumento é um microbenchmark próprio que transfere um volume total conhecido $B$ por chamadas bloqueantes CUDA ou HIP. A simplicidade do instrumento é deliberada: computação, alocação, inicialização, aquecimento e validação permanecem fora da janela cronometrada. A faixa de 1~KiB a 256~MiB cobre várias ordens de grandeza, permitindo observar a transição entre regiões dominadas por overhead e por transferência sustentada \cite{nvidiaBestPractices,nvidiaTransferBlog,werkhoven2014}.
+
+O modo da memória host é controlado pelo benchmark. Em NVIDIA, o nível \emph{pinned} usa \texttt{cudaMallocHost} e o nível \emph{pageable} usa alocação convencional; no dispositivo usa-se \texttt{cudaMalloc}. Em AMD, os correspondentes são \texttt{hipHostMalloc}, alocação convencional e \texttt{hipMalloc}. As cópias usam \texttt{cudaMemcpy} ou \texttt{hipMemcpy}, com direção selecionada explicitamente pelo protocolo \cite{nvidiaBestPractices,amdHipHostMemory,pearson2019}.
+
+A granularidade $K$ controla quantas chamadas são usadas para mover o mesmo volume total $B$: cada condição executa $K$ cópias de aproximadamente $B/K$ bytes, preservando $B$ constante. Esse fator permite quantificar o custo fixo acumulado por chamada, coerente com modelos de transferência que separam latência/overhead de custo proporcional ao volume \cite{werkhoven2014,hockney1994}. Antes da janela medida o dispositivo é sincronizado; o campo \texttt{elapsed\_ms} representa o tempo de parede observado pela thread host para completar as $K$ chamadas da condição.
+
+Smoke tests, pilotos e campanhas de validação verificam o instrumento, a observabilidade da plataforma e a variabilidade necessária ao dimensionamento das replicações; não constituem resultados da campanha principal.

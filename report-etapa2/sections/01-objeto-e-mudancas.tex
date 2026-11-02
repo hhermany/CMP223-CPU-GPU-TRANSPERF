@@ -1,0 +1,11 @@
+\section{Objeto e o que mudou desde a proposta}
+
+O objeto continua o mesmo da Etapa 1: o serviço de cópia síncrona entre a memória do host e a da GPU, em CUDA (NVIDIA) e HIP (AMD), sem kernel de aplicação na janela medida. A pergunta também: como o volume total (B), o tipo de memória do host (M), a direção (D) e o número de chamadas em que o volume é dividido (K) se associam ao tempo até a conclusão da cópia, visto pelo host?
+
+O que mudou, e por quê:
+\begin{itemize}
+\item \textbf{Número de execuções.} A proposta previa dimensionar as execuções por um piloto. Os primeiros pilotos, com 3 execuções por configuração, não atingiram a meta de precisão; um piloto maior (20 execuções por configuração, 220 no total) foi usado para calcular, por configuração, quantas execuções a campanha formal precisava.
+\item \textbf{Unidade amostral.} A execução (job Slurm) é a unidade amostral: as 30 repetições dentro de um job não são independentes entre si, e o intervalo de confiança é calculado entre jobs~\cite{jain1991,kalibera2013}.
+\item \textbf{Campanhas complementares.} Depois da formal, quatro campanhas pequenas, com plano e previsão registrados antes da coleta: replicação em outra data, validação por outro medidor, diagnóstico de uma alocação lenta no Lunaris e afinidade NUMA.
+\end{itemize}
+\acompletar{Revisão do autor: outras mudanças em relação à proposta que queira destacar.}

@@ -1,0 +1,5 @@
+\section{Reprodutibilidade e ciência de dados}
+
+Código, planos, dados brutos de cada job (com SHA256), registros das campanhas e análises estão num repositório Git. O ambiente de análise é um pacote Guix com versões fixadas (R, tidyverse, RMarkdown). As análises leem os dados brutos no formato \emph{tidy} e geram tabelas e figuras por código (\texttt{dplyr}, \texttt{ggplot2}); cadernos RMarkdown juntam código, saída e interpretação. Um script reconstrói, a partir dos dados brutos versionados, todas as tabelas e figuras e compara com as do Git: na última execução, 38 arquivos ficaram idênticos e um diferiu só na data de geração.
+
+Antes de cada coleta, o plano, a previsão e a regra de decisão foram registrados em commit, como recomendado nas aulas e em Pinto, Nesi e Schnorr~\cite{pinto2020controle}.

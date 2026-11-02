@@ -1,0 +1,21 @@
+\begin{table}[H]
+\caption{Métricas de desempenho.}
+\label{tab:metricas}
+\centering
+\scriptsize
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{0.18\columnwidth}
+                               >{\raggedright\arraybackslash}p{0.18\columnwidth}
+                               >{\centering\arraybackslash}p{0.09\columnwidth}
+                               >{\raggedright\arraybackslash}p{0.17\columnwidth}
+                               >{\raggedright\arraybackslash}X}
+\toprule
+Métrica & Classe & Util. & Escopo & Obtenção \\
+\midrule
+$T_{\mathrm{H2D}}$ & Responsividade & LB & principal & tempo RAM$\rightarrow$GPURAM; ms \\
+$BW_{\mathrm{H2D}}$ & Produtividade & HB & principal & Eq.~\ref{eq:bw}; GB/s \\
+$\eta_{\mathrm{link,H2D}}$ & Eficiência & HB & principal & Eq.~\ref{eq:eff}; \% \\
+$T_{\mathrm{D2H}}$ & Responsividade & LB & complementar & tempo GPURAM$\rightarrow$RAM; ms \\
+$BW_{\mathrm{D2H}}$ & Produtividade & HB & complementar & Eq.~\ref{eq:bw}; GB/s \\
+\bottomrule
+\end{tabularx}
+\end{table}

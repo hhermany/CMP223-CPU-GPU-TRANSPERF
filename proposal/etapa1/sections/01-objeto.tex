@@ -1,0 +1,16 @@
+\section{Problema, objetivo e limites do sistema}
+
+GPUs discretas mantêm memória própria. Assim, dados residentes na RAM precisam atravessar o caminho host--dispositivo para chegar à GPURAM. Essa movimentação tem custo mensurável, e a taxa obtida por uma operação de cópia não é determinada apenas pela capacidade nominal do enlace PCIe \cite{nvidiaBestPractices,nvidiaTransferBlog,amdHipHostMemory}.
+
+\textbf{Problema:} a capacidade nominal do enlace PCIe não determina o custo efetivamente observado de uma transferência RAM$\rightarrow$GPURAM. Nas plataformas do PCAD, é necessário medir como o tempo e o throughput efetivo de H2D variam com o volume transferido e com condições do próprio mecanismo de transferência.
+
+\textbf{Objetivo:} medir e caracterizar, por microbenchmark, o tempo e o throughput efetivo de transferências H2D, variando sistematicamente tamanho do buffer, modo da memória host e granularidade das cópias. A direção inversa (D2H) será medida no mesmo desenho para quantificar assimetrias do caminho. As plataformas GPU/PCIe disponíveis serão comparadas como sistemas completos, usando capacidade nominal e estado observado do enlace para contextualizar os resultados.
+
+A pergunta de pesquisa é:
+\begin{quote}
+\textbf{Como o custo da transferência RAM$\rightarrow$GPURAM varia com o tamanho do buffer, o modo da memória host e a granularidade das cópias nas plataformas do PCAD, e como esse comportamento se compara à direção inversa?}
+\end{quote}
+
+Neste trabalho, \emph{custo} significa o tempo observado da transferência e o throughput efetivo derivado desse tempo. O sistema medido começa com buffers já alocados, inclui exclusivamente as chamadas bloqueantes necessárias para transferir o volume total definido por $B$ e termina quando a última chamada retorna. Alocação, inicialização, aquecimento, validação e kernels computacionais ficam fora da janela cronometrada. Portanto, o objeto é o serviço de transferência entre RAM e GPURAM, com H2D como foco principal, e não o desempenho fim a fim de uma aplicação.
+
+O protocolo classifica cada tentativa como concluída corretamente, concluída com erro detectável de integridade ou não concluída. Essa classificação define quais observações podem alimentar as métricas de desempenho, conforme a Seção~\ref{sec:metricas}.
