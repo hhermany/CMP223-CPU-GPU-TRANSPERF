@@ -1,0 +1,90 @@
+# Figuras do relatório final (PDF vetorial), a partir dos resultados versionados. Mesma paleta e convenções
+# em todas: pinned em vermelho, pageable em cinza; H2D linha cheia, D2H tracejada; IC95% sempre visível.
+# Uso: Rscript --vanilla analysis/figuras_relatorio.R <diretório de saída>
+suppressPackageStartupMessages({library(readr); library(dplyr); library(tidyr); library(ggplot2)})
+out <- commandArgs(trailingOnly = TRUE)[1]; stopifnot(!is.na(out)); dir.create(out, showWarnings = FALSE, recursive = TRUE)
+F <- "manuscript/etapa3-formal"; A <- file.path(F, "analise-final-20261030T0200Z"); M <- file.path(F, "modelos")
+gpu <- c(beagle = "GTX 1080 Ti", saude = "GTX 1080 Ti", cidia = "RTX 2080 Ti", poti2 = "RTX 4070", tupi4 = "RTX 4090",
+         grace2 = "L40S", lunaris = "RX 7900 XT", sirius = "RX 7900 XT", hype5 = "Tesla K80", draco3 = "Tesla K20m", blaise = "Tesla P100")
+rot <- function(n) factor(paste0(n, " · ", gpu[n]), levels = paste0(names(gpu), " · ", gpu))
+cor_mem <- c(pinned = "#C60000", pageable = "#555555")
+lab_b <- c(`1` = "1K", `64` = "64K", `4096` = "4M", `262144` = "256M")
+xb <- scale_x_log10(breaks = as.numeric(names(lab_b)), labels = lab_b)
+tema <- theme_minimal(base_size = 9) + theme(panel.grid.minor = element_blank(), legend.position = "bottom",
+                                             strip.text = element_text(size = 8), plot.title = element_blank(),
+                                             panel.spacing.x = unit(1.1, "lines"))
+num <- function(x) sub("\\.?0+$", "", format(x, big.mark = ".", decimal.mark = ",", scientific = FALSE, trim = TRUE, drop0trailing = TRUE))
+salva <- function(p, nome, w = 7, h = 4.6) ggsave(file.path(out, nome), p, width = w, height = h, device = cairo_pdf)
+
+# 1. Precisão: h de cada uma das 160 condições por host, média e mediana por job.
+cond <- read_csv(file.path(A, "condicoes.csv"), show_col_types = FALSE)
+med <- read_csv(file.path(A, "mediana-condicoes.csv"), show_col_types = FALSE)
+pr <- bind_rows(transmute(cond, node, h = h_rel, estimando = "média"), transmute(med, node, h = h_rel_median, estimando = "mediana por job"))
+p1 <- ggplot(pr, aes(100 * h, rot(node), colour = estimando)) + geom_vline(xintercept = 5, colour = "#C60000", linetype = 2) +
+  geom_jitter(height = 0.18, width = 0, size = 0.6, alpha = 0.6) +
+  scale_x_log10(breaks = c(0.001, 0.01, 0.1, 1, 5, 10), labels = function(x) format(x, decimal.mark = ",", scientific = FALSE, drop0trailing = TRUE, trim = TRUE)) +
+  scale_colour_manual(values = c(`média` = "#1E1E1E", `mediana por job` = "#1f78b4"), name = NULL) +
+  labs(x = "semi-amplitude relativa do IC95% (%, escala log); meta: 5%", y = NULL) + tema
+salva(p1, "fig-precisao.pdf", h = 4)
+
+# 2. Alocação de variação por host.
+av <- read_csv(file.path(M, "alocacao-variacao.csv"), show_col_types = FALSE) |>
+  mutate(grupo = case_when(termo == "bytes" ~ "B", termo == "k" ~ "K", termo == "bytes:k" ~ "B × K",
+                           grepl("memory", termo) ~ "M e interações", grepl("direction", termo) ~ "D e interações",
+                           TRUE ~ "job + resíduo")) |>
+  group_by(node, grupo) |> summarise(pct = sum(pct), .groups = "drop") |>
+  mutate(grupo = factor(grupo, levels = c("B", "K", "B × K", "M e interações", "D e interações", "job + resíduo")))
+p2 <- ggplot(av, aes(pct, rot(node), fill = grupo)) + geom_col(width = 0.7) +
+  scale_fill_manual(values = c("#1E1E1E", "#C60000", "#e76f51", "#8d99ae", "#bbbbbb", "#f4a261"), name = NULL) +
+  labs(x = "% da variação do log da latência", y = NULL) + tema
+salva(p2, "fig-alocacao-variacao.pdf", h = 3.8)
+
+# 3. Pinned × pageable, comparação pareada com IC95%, K = 1.
+pp <- read_csv(file.path(M, "pinned-vs-pageable-pareado.csv"), show_col_types = FALSE) |> filter(k == 1)
+p3 <- ggplot(pp, aes(bytes / 1024, razao, linetype = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
+  geom_ribbon(aes(ymin = lo, ymax = hi, group = direction), fill = "#C60000", alpha = 0.25, show.legend = FALSE) + geom_line(colour = "#C60000") +
+  facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() +
+  labs(x = "volume B (escala log)", y = "latência pageable / pinned (razão geométrica pareada, IC95%)", linetype = NULL) + tema
+salva(p3, "fig-pinned-pareado.pdf", h = 5.2)
+
+# 4. Banda de saturação pinned por host e enlace.
+en <- read_csv("presentation/etapa2/figuras/enlace-banda-hosts.csv", show_col_types = FALSE) |> filter(memory == "pinned")
+p4 <- ggplot(en, aes(gbps, rot(node), colour = link, shape = direction)) + geom_point(size = 2.4) +
+  scale_colour_manual(values = c("Gen4 ×16" = "#C60000", "Gen3 ×16" = "#e76f51", "Gen2 ×16" = "#8d99ae", "Gen2 ×8" = "#1E1E1E", "não disponível" = "#bbbbbb"), name = "enlace") +
+  labs(x = "banda pinned em 256 MiB, K = 1 (GB/s)", y = NULL, shape = NULL) + tema
+salva(p4, "fig-banda-enlace.pdf", h = 3.6)
+
+# 5. Modelo linear: erro de previsão nos jobs retidos, por regime de volume (pinned e pageable, H2D).
+ab <- read_csv(file.path(M, "modelo-alfa-beta.csv"), show_col_types = FALSE)
+p5 <- ggplot(ab, aes(100 * erro_mediano, rot(node), colour = memory, shape = direction)) +
+  geom_point(size = 2.2) + scale_colour_manual(values = cor_mem, name = NULL) + scale_x_log10() +
+  labs(x = "erro relativo mediano da previsão nos jobs retidos (%, escala log)", y = NULL, shape = NULL) + tema
+salva(p5, "fig-modelo-erro.pdf", h = 3.6)
+
+# 6. Dois tipos de variabilidade.
+pk <- read_csv("presentation/etapa2/figuras/variabilidade-pico.csv", show_col_types = FALSE) |> transmute(painel = "A. pico dentro de um job (Hype5, 16 KiB pinned D2H)", x = repeticao, y = relativa)
+lu <- read_csv("presentation/etapa2/figuras/variabilidade-lunaris.csv", show_col_types = FALSE) |> transmute(painel = "B. mediana de cada job (Lunaris, 256 KiB pageable D2H)", x = ordem, y = relativa)
+p6 <- ggplot(bind_rows(pk, lu), aes(x, y)) + geom_hline(yintercept = 1, colour = "grey60") + geom_point(size = 1.2) +
+  facet_wrap(~ painel, ncol = 1, scales = "free_x") + scale_y_log10() +
+  labs(x = "A: repetição · B: job em ordem de execução", y = "relativo à mediana") + tema
+salva(p6, "fig-variabilidade.pdf", h = 3.6)
+
+# 7 e 8. Replicação e validação cruzada, quando os resultados existirem.
+rp <- file.path(F, "replicacao/replicacao-condicoes.csv")
+if (file.exists(rp)) {
+  r <- read_csv(rp, show_col_types = FALSE) |> filter(estimando == "media")
+  p7 <- ggplot(r, aes(bytes / 1024, razao, colour = factor(dentro, labels = c("fora", "dentro")[sort(unique(r$dentro)) + 1]))) +
+    geom_hline(yintercept = 1, colour = "grey50") + geom_point(size = 0.7) + facet_wrap(~ rot(node), ncol = 4) + xb +
+    scale_colour_manual(values = c(dentro = "#555555", fora = "#C60000"), name = "intervalo de predição 95%") +
+    labs(x = "volume B (escala log)", y = "média da replicação / média formal") + tema
+  salva(p7, "fig-replicacao.pdf", h = 5.2)
+}
+xp <- file.path(F, "validacao-cruzada/xval-vs-formal.csv")
+if (file.exists(xp)) {
+  x <- read_csv(xp, show_col_types = FALSE)
+  p8 <- ggplot(x, aes(bytes / 1024, razao, colour = memory, linetype = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
+    geom_line() + facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() + scale_colour_manual(values = cor_mem, name = NULL) +
+    labs(x = "volume B (escala log)", y = "banda por eventos da GPU / banda do estudo", linetype = NULL) + tema
+  salva(p8, "fig-validacao-cruzada.pdf", h = 5.2)
+}
+writeLines(sort(list.files(out, pattern = "pdf$")))
