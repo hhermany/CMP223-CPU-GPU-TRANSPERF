@@ -12,7 +12,7 @@
   "condicoes": 160
  },
  "numa": {
-  "feitos": 25,
+  "feitos": 30,
   "planejados": 40,
   "hosts_completos": {
    "cidia": {
@@ -24,6 +24,12 @@
    "draco3": {
     "razao": 1.0052280051270142,
     "ic_exclui_1": 11,
+    "condicoes": 32,
+    "relevante": false
+   },
+   "grace2": {
+    "razao": 1.0140463775144783,
+    "ic_exclui_1": 31,
     "condicoes": 32,
     "relevante": false
    }
