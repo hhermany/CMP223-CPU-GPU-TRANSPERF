@@ -108,13 +108,7 @@ Para cada configuração, memória e direção, ajustamos $t = c_0 + \alpha K + 
 \end{table}
 
 \subsection{O sistema importa mais que a GPU}\label{sec:enlace}
-A banda de saturação com memória fixada se agrupa pela classe do enlace registrado: de 24 a 28~GB/s em Gen4 $\times$16, de 9 a 12~GB/s em Gen3 $\times$16 (7,3 no Cidia, discutido abaixo), 6,2~GB/s em Gen2 $\times$16 e 3,2~GB/s no Beagle, em Gen2 $\times$8 (Figura~\ref{fig:enlace}). Como fração da banda nominal do enlace, os hosts Gen2 e Gen4 ficam entre 76\% e 89\%; em Gen3 $\times$16, só o Saude chega a 76\%, e Blaise (64\%), Hype5 (58\%) e Cidia (46\%) ficam abaixo (Tabela~\ref{tab:ficha}). Três comparações separam a GPU do sistema (Figura~\ref{fig:mesmagpu}). (A) A mesma GPU, GTX 1080 Ti, entrega 3,2~GB/s no Beagle (Gen2 $\times$8) e 12,0~GB/s no Saude (Gen3 $\times$16). (B) A mesma GPU, RX 7900 XT, no mesmo enlace, chega a 27,8 e 28,0~GB/s no Lunaris e no Sirius, com CPUs diferentes. (C) GPUs diferentes no mesmo enlace Gen4 $\times$16 entregam 23,9 (RTX 4070 e RTX 4090) e 26,3~GB/s (L40S); a RTX 4070 e a RTX 4090 são indistinguíveis também no custo de uma cópia de 1~KiB (3,6 e 3,7~$\mu$s). A RTX 4090 e a L40S usam o mesmo chip (AD102), mas a cópia de 1~KiB leva 3,7~$\mu$s no Tupi4 (Intel Core i9) e 8,4~$\mu$s no Grace2 (CPU Arm Neoverse V2): o custo por chamada também depende do host. Como CPU, chipset, driver e versão do runtime mudam junto com o enlace, essas comparações associam a banda ao sistema, sem isolar uma causa única.
-
-\begin{figure}[t]
-\includegraphics[width=\linewidth]{figuras/fig-banda-enlace.pdf}
-\caption{Banda com memória fixada em 256~MiB, K = 1, por configuração e classe do enlace PCIe registrado.}
-\label{fig:enlace}
-\end{figure}
+A banda de saturação com memória fixada se agrupa pela classe do enlace registrado: de 24 a 28~GB/s em Gen4 $\times$16, de 9 a 12~GB/s em Gen3 $\times$16 (7,3 no Cidia, discutido abaixo), 6,2~GB/s em Gen2 $\times$16 e 3,2~GB/s no Beagle, em Gen2 $\times$8. Como fração da banda nominal do enlace, os hosts Gen2 e Gen4 ficam entre 76\% e 89\%; em Gen3 $\times$16, só o Saude chega a 76\%, e Blaise (64\%), Hype5 (58\%) e Cidia (46\%) ficam abaixo (Tabela~\ref{tab:ficha}). Três comparações separam a GPU do sistema (Figura~\ref{fig:mesmagpu}). (A) A mesma GPU, GTX 1080 Ti, entrega 3,2~GB/s no Beagle (Gen2 $\times$8) e 12,0~GB/s no Saude (Gen3 $\times$16). (B) A mesma GPU, RX 7900 XT, no mesmo enlace, chega a 27,8 e 28,0~GB/s no Lunaris e no Sirius, com CPUs diferentes. (C) GPUs diferentes no mesmo enlace Gen4 $\times$16 entregam 23,9 (RTX 4070 e RTX 4090) e 26,3~GB/s (L40S); a RTX 4070 e a RTX 4090 são indistinguíveis também no custo de uma cópia de 1~KiB (3,6 e 3,7~$\mu$s). A RTX 4090 e a L40S usam o mesmo chip (AD102), mas a cópia de 1~KiB leva 3,7~$\mu$s no Tupi4 (Intel Core i9) e 8,4~$\mu$s no Grace2 (CPU Arm Neoverse V2): o custo por chamada também depende do host. Como CPU, chipset, driver e versão do runtime mudam junto com o enlace, essas comparações associam a banda ao sistema, sem isolar uma causa única.
 
 \begin{figure}[t]
 \includegraphics[width=\linewidth]{figuras/fig-mesma-gpu.pdf}
@@ -154,13 +148,7 @@ Depois da campanha formal, quatro campanhas com plano e regra de decisão regist
 \end{table*}
 
 \subsection{Replicação temporal}
-Cinco jobs novos por configuração, medidos em 01 e 02/11/2026, alguns dias depois da campanha formal, foram comparados com o intervalo de predição de 95\% da formal, pela regra registrada antes da coleta. Se nada mudou entre as datas, cerca de 95\% das 160 condições devem cair dentro do intervalo; abaixo de 85\% indicaria mudança. Nas nove configurações já completas, a cobertura pela média ficou entre 89,4\% e 97,5\%, e a razão mediana entre as médias novas e as da formal, entre 0,999 e 1,000; numa condição isolada, a razão foi de 0,94 a 1,11 (Figura~\ref{fig:replicacao}). Nenhuma configuração mostrou mudança entre as datas. Pela mediana dos jobs, que não é o estimando da regra, a cobertura do Tupi4 foi de 83\%, com razões de 0,96 a 1,03. \acompletar{Hype5 e Poti2.}
-
-\begin{figure}[t]
-\includegraphics[width=\linewidth]{figuras/fig-replicacao.pdf}
-\caption{Média de cada condição na replicação (5 jobs, 01 e 02/11/2026) dividida pela média formal; em vermelho, as condições fora do intervalo de predição de 95\% da formal.}
-\label{fig:replicacao}
-\end{figure}
+Cinco jobs novos por configuração, medidos em 01 e 02/11/2026, alguns dias depois da campanha formal, foram comparados com o intervalo de predição de 95\% da formal, pela regra registrada antes da coleta. Se nada mudou entre as datas, cerca de 95\% das 160 condições devem cair dentro do intervalo; abaixo de 85\% indicaria mudança. Nas nove configurações já completas, a cobertura pela média ficou entre 89,4\% e 97,5\%, e a razão mediana entre as médias novas e as da formal, entre 0,999 e 1,000; numa condição isolada, a razão foi de 0,94 a 1,11. Nenhuma configuração mostrou mudança entre as datas. Pela mediana dos jobs, que não é o estimando da regra, a cobertura do Tupi4 foi de 83\%, com razões de 0,96 a 1,03. \acompletar{Hype5 e Poti2.}
 
 \subsection{Validação cruzada do instrumento}
 Um medidor independente, que cronometra por eventos da GPU um laço de 50 cópias como o \emph{bandwidthTest}, foi comparado com o instrumento do estudo. Nos volumes de 4~MiB ou mais, com memória fixada, a razão mediana entre as bandas fica entre 0,98 e 1,01 nas configurações NVIDIA já medidas (a maior diferença, 2,2\%, no Blaise em D2H) e entre 1,01 e 1,10 nas AMD (a maior, no Sirius em D2H). Com memória paginável, a dispersão é maior: de 0,92 a 1,16. Nos volumes pequenos, os eventos indicam banda maior, porque não incluem a chamada e a sincronização vistas pelo host; a diferença é maior nas GPUs AMD (2,2 a 2,7 vezes) (Figura~\ref{fig:xval}). \acompletar{Hype5 e Poti2.}
