@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-02",
+  "submissions_allowed": true,
+  "formal_campaign_hold": true,
+  "authority": "Pedido de Henrique em 02/11/2026: revisão crítica e coletas adicionais liberadas para validar o método",
+  "plan": "workflow/numa-afinidade-20261102.json",
+  "scope": "Libera só os 40 jobs de afinidade NUMA (10 em cada um de cidia, hype5, draco3 e grace2)."
+}

@@ -1,0 +1,152 @@
+{
+ "schema_version": 1,
+ "phase": "numa",
+ "formal_authorized": false,
+ "diagnostics": true,
+ "campaign": "CMP223-E3-NUMA",
+ "title": "Afinidade NUMA: CPU no nó da GPU contra CPU 0, 10 jobs por host nos 4 hosts com GPU no nó 1",
+ "label_prefix": "numa",
+ "job_prefix": "cmp223-n-",
+ "registry": "registro-numa.jsonl",
+ "authority": "Pedido de Henrique em 02/11/2026: revisão crítica pelos critérios da disciplina (ERAD 2020: detectar a configuração NUMA e fixar uma política)",
+ "question": "A CPU do processo de medição no nó NUMA da GPU muda o tempo de cópia, em relação à CPU 0 usada até a campanha formal, nos hosts em que a GPU está no nó NUMA 1?",
+ "motivation": "Na campanha formal o worker fixou o processo na primeira CPU permitida (CPU 0, nó NUMA 0). Em cidia, hype5, draco3 e grace2 a GPU está no nó NUMA 1; os buffers do host ficaram, provavelmente, no nó 0, e as cópias atravessaram a ligação entre sockets.",
+ "protocol": "completion-sync-v3-integrity",
+ "N": 30,
+ "warmup": 5,
+ "B_bytes": [
+  1024,
+  4096,
+  16384,
+  65536,
+  262144,
+  1048576,
+  4194304,
+  16777216,
+  67108864,
+  268435456
+ ],
+ "controls": {
+  "allocation": "nó exclusivo, uma GPU, um job por vez por plataforma",
+  "cpu": "fator do experimento: CPU no nó NUMA da GPU (local) ou CPU 0 (cpu0), conferido em /sys e registrado no result.json",
+  "clock_and_power": "observados antes/depois; sem fixar clocks ou potência",
+  "trace": "off",
+  "independence": "não decorre dos IDs de job; inspecionar ordem e deriva temporal"
+ },
+ "platforms": {
+  "cidia": {
+   "partition": "cidia",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 1,
+   "gpu_bus_id": "0000:af:00.0",
+   "gpu_numa_node": 1
+  },
+  "hype5": {
+   "partition": "hype",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 10,
+   "gpu_bus_id": "0000:83:00.0",
+   "gpu_numa_node": 1
+  },
+  "draco3": {
+   "partition": "shared",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 4,
+   "gpu_bus_id": "0000:42:00.0",
+   "gpu_numa_node": 1
+  },
+  "grace2": {
+   "partition": "grace",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 8,
+   "gpu_bus_id": "0012:01:00.0",
+   "gpu_numa_node": 1
+  }
+ },
+ "validation_snapshot": "/home/users/hhermany/cmp223-etapa3-piloto-runs/p20-20261027",
+ "J_per_platform": {
+  "cidia": 10,
+  "hype5": 10,
+  "draco3": 10,
+  "grace2": 10
+ },
+ "numa_design": {
+  "factor": "afinidade da CPU do processo de medição",
+  "levels": {
+   "cidia": [
+    "cpu0",
+    "local",
+    "local",
+    "cpu0",
+    "local",
+    "cpu0",
+    "cpu0",
+    "cpu0",
+    "local",
+    "local"
+   ],
+   "hype5": [
+    "local",
+    "local",
+    "cpu0",
+    "local",
+    "local",
+    "cpu0",
+    "cpu0",
+    "cpu0",
+    "cpu0",
+    "local"
+   ],
+   "draco3": [
+    "cpu0",
+    "local",
+    "cpu0",
+    "cpu0",
+    "local",
+    "cpu0",
+    "cpu0",
+    "local",
+    "local",
+    "local"
+   ],
+   "grace2": [
+    "local",
+    "local",
+    "local",
+    "cpu0",
+    "cpu0",
+    "cpu0",
+    "cpu0",
+    "cpu0",
+    "local",
+    "local"
+   ]
+  },
+  "seed": 20261102,
+  "generator": "scripts/gerar_projeto_numa.py: random.Random(seed + seed_group).shuffle de 5 local + 5 cpu0 por host",
+  "table": "workflow/numa-afinidade-20261102-projeto.csv"
+ },
+ "seed_base": 3210000,
+ "seed_rule": "seed_base + índice + 100*seed_group; faixa distinta de todas as campanhas anteriores",
+ "prediction_registered_before_collection": {
+  "expected": "Direção esperada, sem valor numérico: nos três hosts Intel de dois sockets (cidia, hype5, draco3), tempo igual ou menor com a CPU no nó da GPU, com efeito maior em memória fixada e volumes grandes, porque o DMA da GPU lê e grava a memória do host pelo socket a que a GPU está ligada; no grace2 (Grace, ligação NVLink-C2C entre os chips), efeito menor.",
+  "decision_rule": "Efeito relevante num host se a razão geométrica mediana tempo(cpu0)/tempo(local) nas condições pinned com B >= 4 MiB for > 1,05 ou < 0,95 e o IC95% excluir 1 na maioria dessas condições. Com 160 condições por host, cerca de 8 ICs devem excluir 1 só por acaso; relatar a contagem, não condições isoladas.",
+  "consequence": "A campanha formal não é refeita nem corrigida. Se o efeito for relevante, o relatório declara a afinidade como fator do ambiente, limita as comparações entre hosts que a envolvem e recomenda a afinidade local."
+ },
+ "evaluation": "analysis/numa_afinidade.py: razão geométrica e IC95% de Welch sobre o log das médias de job, por host e condição; resumo por host, M, D e faixa de B; conferência da colocação da memória pela diferença de numa_hit por nó (numastat) antes/depois de cada job. Sem remover jobs.",
+ "walltime": {
+  "seconds_by_node": {
+   "cidia": 1500,
+   "hype5": 1500,
+   "draco3": 2100,
+   "grace2": 900
+  },
+  "reason": "Mesmos tetos da campanha formal",
+  "timeouts": "TEMPO_ESGOTADO registrado; não conta como completo"
+ },
+ "stop_rule": "J = 10 por host; sem parada antecipada"
+}
