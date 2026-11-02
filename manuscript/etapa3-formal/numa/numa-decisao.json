@@ -1,0 +1,32 @@
+{
+  "cidia": {
+    "razao_mediana_pinned_ge_4MiB": 1.082920648151041,
+    "ic_exclui_1": 32,
+    "condicoes": 32,
+    "relevante": true,
+    "J": {
+      "cpu0": 5,
+      "local": 5
+    }
+  },
+  "draco3": {
+    "razao_mediana_pinned_ge_4MiB": 1.0052280051270142,
+    "ic_exclui_1": 11,
+    "condicoes": 32,
+    "relevante": false,
+    "J": {
+      "cpu0": 5,
+      "local": 5
+    }
+  },
+  "grace2": {
+    "razao_mediana_pinned_ge_4MiB": 1.0140463775144783,
+    "ic_exclui_1": 31,
+    "condicoes": 32,
+    "relevante": false,
+    "J": {
+      "local": 5,
+      "cpu0": 5
+    }
+  }
+}

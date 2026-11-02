@@ -7,7 +7,7 @@ O custo das cópias entre RAM e GPU nas onze configurações medidas é dominado
 \item Agrupe cópias pequenas: cada chamada custa de 3 a 19~$\mu$s nas configurações medidas, e dividir 1~KiB em 64 chamadas custou de 31 a 60 vezes mais que uma chamada única.
 \item Use memória fixada para transferências a partir de 64~KiB, onde o ganho chegou a 1,5 a 2,9 vezes. Nas GPUs NVIDIA medidas, para cópias H2D de até 16~KiB a memória paginável foi ligeiramente mais rápida; nas AMD medidas, a fixada nunca foi mais lenta.
 \item Estime o custo de uma transferência por $t \approx c_0 + \alpha K + B/\beta$ com os parâmetros da configuração; nas GPUs NVIDIA medidas, esse modelo previu jobs novos com erro mediano de 2\% a 5\% com memória fixada.
-\item Com memória paginável, não suponha custos iguais nas duas direções: D2H chegou a ser 1,75 vez mais lento que H2D.
+\item Com memória paginável, não suponha custos iguais nas duas direções, e fixe a CPU no nó NUMA da GPU: no Grace2, a cópia paginável D2H ficou 2,2 vezes mais rápida com a CPU local do que com a CPU 0.
 \item Para comparar sistemas, meça a banda na própria configuração: a mesma GPU entregou 3,2 ou 12~GB/s conforme o sistema, e um host Gen3 $\times$16 entregou 39\% menos que outro.
 \end{enumerate}
 
