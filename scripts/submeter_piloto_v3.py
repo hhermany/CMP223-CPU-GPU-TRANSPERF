@@ -84,11 +84,12 @@ def submit(a, root):
         raise SystemExit('Liberação ausente')
     plan_path = root/campaign['plan']
     plan = json.loads(plan_path.read_text())
+    worker = plan.get('worker', 'scripts/executar_piloto_v3.py')
     if plan['phase'] == 'formal':
         if not (plan.get('formal_authorized') and release.get('formal_authorized_by_author')):
             raise SystemExit('Campanha formal sem autorização explícita do autor na liberação')
     else:
-        assert plan['phase'] in ('pilot_p20', 'confirmation') and not plan['formal_authorized'] and release.get('formal_campaign_hold')
+        assert plan['phase'] in ('pilot_p20', 'confirmation', 'replication', 'diagnostic', 'crossvalidation') and not plan['formal_authorized'] and release.get('formal_campaign_hold')
     J_of = (lambda n: plan['J_per_platform'][n]) if isinstance(plan['J_per_platform'], dict) else (lambda n: plan['J_per_platform'])
     prefix = plan.get('job_prefix', 'cmp223-p20-')
     source = plan['walltime'].get('measured_source')
@@ -115,7 +116,7 @@ def submit(a, root):
         log = root/'logs'/('corrente-' + node + '.log')
         wrap = ('python3 ' + str(root/'scripts/submeter_piloto_v3.py') + ' --root ' + str(root) + ' --node ' + node
                 + ' --successor-of $SLURM_JOB_ID --index $SLURM_ARRAY_TASK_ID >> ' + str(log) + ' 2>&1; '
-                + 'exec python3 ' + str(root/'scripts/executar_piloto_v3.py') + ' --plan ' + str(plan_path) + ' --node ' + node)
+                + 'exec python3 ' + str(root/worker) + ' --plan ' + str(plan_path) + ' --node ' + node)
         cmd = ['sbatch', '--parsable', '--qos=' + QOS, '--partition=' + cfg['partition'], '--nodelist=' + node,
                '--nodes=1', '--ntasks=1', '--cpus-per-task=1', '--gres=gpu:1', '--exclusive', '--mem=4G',
                '--time=' + hms(seconds), '--array=' + str(index), '--job-name=' + prefix + node,
