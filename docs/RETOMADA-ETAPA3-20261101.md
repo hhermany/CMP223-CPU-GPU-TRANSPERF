@@ -7,6 +7,7 @@ Documento para que outra IA, outro chat ou o próprio autor retome o trabalho se
 - **Decisão do autor:** a entrega da Etapa 2 é o relatório da Etapa 3 em rascunho avançado, mais a seção de andamento
   (`report-etapa2/main.tex` usa as seções de `report/sections/` e acrescenta `sections/10-andamento.tex`).
   Texto pronto até quinta, 05/11; sexta, 06/11, revisão do autor e ensaio; Moodle até 08/11, 23h59, pelo autor.
+- **Outra IA no Mac (slides etc.):** `docs/PASSAGEM-OUTRA-IA-20261102.md`; figuras PNG em `report/figuras/png/`; roteiro em `presentation/etapa2-final/ROTEIRO.md`.
 - **Ponto de entrada para escrever:** `docs/AVALIACAO-ETAPA2-20261102.md` (resposta em 5 frases, testes, traces,
   erros, figuras, lições, perguntas em aberto).
 - **Novo hoje:** `analysis/resposta_pergunta.py` (ficha, meia banda, fracionamento, direção); 5 figuras novas e 3 das
