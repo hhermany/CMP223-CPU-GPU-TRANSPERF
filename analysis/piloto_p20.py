@@ -17,6 +17,8 @@ Uso: piloto_p20.py <snapshot P20> <diretório de saída>
 import csv
 from datetime import datetime
 import hashlib
+import io
+import tarfile
 import json
 import math
 from pathlib import Path
@@ -126,11 +128,20 @@ def load(root):
             continue
         base = Path(e['prior_snapshot']) if e.get('prior_snapshot') else root
         path = base/e['csv']
-        if sha(path) != e['csv_sha256']:
+        if path.exists():
+            dados = path.read_bytes()
+        else:  # dados versionados no Git: só o pacote do job (dados/campanhas/<campanha>/archives)
+            pacote = root/e['archive']
+            if hashlib.sha256(pacote.read_bytes()).hexdigest() != e['archive_sha256']:
+                raise SystemExit('pacote diverge do registro: ' + str(pacote))
+            with tarfile.open(pacote) as t:
+                m = [x for x in t.getmembers() if x.isfile() and x.name.endswith('/transfer.csv')]
+                dados = t.extractfile(m[0]).read()
+        if hashlib.sha256(dados).hexdigest() != e['csv_sha256']:
             raise SystemExit('CSV diverge do registro: ' + str(path))
         cells = {}
         timed_ms = 0.0
-        for r in csv.DictReader(path.open()):
+        for r in csv.DictReader(io.StringIO(dados.decode())):
             key = (int(r['bytes']), r['host_memory'], r['direction'], int(r['k']))
             cells.setdefault(key, {})[int(r['repetition'])] = float(r['elapsed_ms'])
             timed_ms += float(r['elapsed_ms'])
