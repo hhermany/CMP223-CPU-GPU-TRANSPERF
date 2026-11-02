@@ -1,0 +1,4 @@
+g=0 c=0 status=0
+g=0 c=8 status=0
+g=1 c=0 status=0
+g=1 c=8 status=0

@@ -1,0 +1,7 @@
+host=beagle inicio=2026-11-02T16:02:35Z
+cmdline=BOOT_IMAGE=/boot/vmlinuz-6.1.0-45-amd64 root=UUID=71a2a394-7986-4267-b3ba-d31a6e67fc1f ro quiet intel_pstate=disable
+iommu_grupos=79
+iommu_unidades=dmar0 dmar1 
+gpu=0000:05:00.0 vendor=0x10de grupo=27 tipo=DMA-FQ enlace_max=5.0 GT/s PCIe x16
+gpu=0000:0c:00.0 vendor=0x102b grupo=29 tipo=DMA-FQ enlace_max= x
+gpu=0000:42:00.0 vendor=0x10de grupo=6 tipo=DMA-FQ enlace_max=5.0 GT/s PCIe x16

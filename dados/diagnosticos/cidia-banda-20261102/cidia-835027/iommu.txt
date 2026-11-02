@@ -1,0 +1,8 @@
+total 0
+drwxr-xr-x  2 root root 0 Nov  2 13:00 .
+drwxr-xr-x 60 root root 0 May  2  2026 ..
+lrwxrwxrwx  1 root root 0 Nov  2 13:00 dmar0 -> ../../devices/virtual/iommu/dmar0
+lrwxrwxrwx  1 root root 0 Nov  2 13:00 dmar2 -> ../../devices/virtual/iommu/dmar2
+lrwxrwxrwx  1 root root 0 Nov  2 13:00 dmar3 -> ../../devices/virtual/iommu/dmar3
+lrwxrwxrwx  1 root root 0 Nov  2 13:00 dmar6 -> ../../devices/virtual/iommu/dmar6
+lrwxrwxrwx  1 root root 0 Nov  2 13:00 dmar7 -> ../../devices/virtual/iommu/dmar7

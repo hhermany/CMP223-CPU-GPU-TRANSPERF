@@ -1,0 +1,2 @@
+cat: '/sys/devices/pci0000:00/0000:00:1c.5/0000:03:00.0/0000:04:00.0/max_link_speed': No such file or directory
+cat: '/sys/devices/pci0000:00/0000:00:1c.5/0000:03:00.0/0000:04:00.0/max_link_width': No such file or directory

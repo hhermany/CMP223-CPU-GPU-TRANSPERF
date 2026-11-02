@@ -134,4 +134,64 @@ if (file.exists(xp)) {
     labs(x = "volume B (bytes, escala log)", y = "banda por eventos da GPU / banda do estudo", linetype = NULL) + tema
   salva(p8, "fig-validacao-cruzada.pdf", h = 5.2)
 }
+# 11 a 15. Resposta à pergunta (analysis/resposta_pergunta.py, manuscript/etapa3-formal/resposta).
+R <- file.path(F, "resposta")
+fab <- function(n) ifelse(n %in% c("lunaris", "sirius"), "AMD", "NVIDIA")
+if (dir.exists(R)) {
+  # 11. Onde a banda satura: com u = B / n½ e n½ = (c0 + α)·β, o modelo prevê banda/β = u / (1 + u) para qualquer host.
+  co <- read_csv(file.path(R, "colapso.csv"), show_col_types = FALSE) |> mutate(fabricante = fab(node))
+  cu11 <- tibble(u = 10^seq(-3, 3.5, length.out = 200)) |> mutate(y = u / (1 + u))
+  p11 <- ggplot(co, aes(u, banda_sobre_beta)) + geom_vline(xintercept = 1, colour = "grey70", linetype = 2) +
+    geom_line(data = cu11, aes(u, y), colour = "#1E1E1E") +
+    geom_point(aes(colour = fabricante, shape = direction), size = 1.3, alpha = 0.8) +
+    scale_x_log10(breaks = 10^(-3:3), labels = c("0,001", "0,01", "0,1", "1", "10", "100", "1000")) +
+    scale_colour_manual(values = c(NVIDIA = "#C60000", AMD = "#1f78b4"), name = NULL) +
+    labs(x = expression("B / " * n[1/2] * ",  com " * n[1/2] == (c[0] + alpha) %.% beta * "  (escala log)"),
+         y = expression("banda medida / " * beta), shape = NULL) + tema
+  salva(p11, "fig-meia-banda.pdf", h = 3.4)
+
+  # 12. Mesma GPU em sistemas diferentes, e GPUs diferentes no mesmo enlace. Memória fixada, K = 1, IC95%.
+  grupos <- tibble(node = c("beagle", "saude", "lunaris", "sirius", "poti2", "tupi4", "grace2"),
+                   painel = c(rep("A. GTX 1080 Ti, enlaces diferentes", 2), rep("B. RX 7900 XT, mesmo enlace", 2),
+                              rep("C. Gen4 ×16, GPUs diferentes", 3)))
+  mg <- cu |> filter(memory == "pinned", direction == "H2D") |> inner_join(grupos, by = "node") |>
+    left_join(amb, by = "node") |> mutate(rotulo = paste0(node, " · ", gpu[node], " · ", link))
+  p12 <- ggplot(mg, aes(bytes / 1024, gbps, colour = rotulo)) +
+    geom_ribbon(aes(ymin = lo, ymax = hi, fill = rotulo), colour = NA, alpha = 0.3, show.legend = FALSE) +
+    geom_line() + geom_point(size = 0.7) + facet_wrap(~ painel, ncol = 3) + xb + expand_limits(y = 0) +
+    scale_colour_manual(values = c("#1E1E1E", "#C60000", "#1f78b4", "#e76f51", "#2a9d8f", "#8d99ae", "#f4a261"), name = NULL) +
+    scale_fill_manual(values = c("#1E1E1E", "#C60000", "#1f78b4", "#e76f51", "#2a9d8f", "#8d99ae", "#f4a261")) +
+    guides(colour = guide_legend(ncol = 2)) +
+    labs(x = "volume B (bytes, escala log)", y = "banda H2D fixada (GB/s)") + tema
+  salva(p12, "fig-mesma-gpu.pdf", h = 3.8)
+
+  # 13. Fracionamento: t(K) / t(1) pareado por job (pontos, IC95%) e previsto pelo modelo (linha). Memória fixada, H2D.
+  fr <- read_csv(file.path(R, "fracionamento.csv"), show_col_types = FALSE) |> filter(direction == "H2D") |> mutate(K = factor(k))
+  p13 <- ggplot(fr, aes(bytes / 1024, razao, colour = K)) + geom_hline(yintercept = 1, colour = "grey60") +
+    geom_line(aes(y = previsto)) + geom_pointrange(aes(ymin = lo, ymax = hi), size = 0.12) +
+    facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10(breaks = c(1, 2, 5, 10, 20, 50)) +
+    scale_colour_manual(values = c(`4` = "#f4a261", `16` = "#e76f51", `64` = "#C60000"), name = "K") +
+    labs(x = "volume total B (bytes, escala log)", y = "tempo com K chamadas / tempo com 1 (escala log)") + tema
+  salva(p13, "fig-fracionamento.pdf", h = 5.2)
+
+  # 14. Direção: t(D2H) / t(H2D) pareado por job, K = 1, IC95%. Abaixo de 1, D2H é mais rápido.
+  di <- read_csv(file.path(R, "direcao.csv"), show_col_types = FALSE)
+  p14 <- ggplot(di, aes(bytes / 1024, razao_t_D2H_H2D, colour = memory)) + geom_hline(yintercept = 1, colour = "grey60") +
+    geom_ribbon(aes(ymin = lo, ymax = hi, fill = memory), colour = NA, alpha = 0.25, show.legend = FALSE) + geom_line() +
+    facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() + scale_colour_manual(values = cor_mem, name = NULL) + scale_fill_manual(values = cor_mem) +
+    labs(x = "volume B (bytes, escala log)", y = "tempo D2H / tempo H2D (pareado por job, IC95%)") + tema
+  salva(p14, "fig-direcao.pdf", h = 5.2)
+
+  # 15. Mapa do ganho da memória fixada: razão pareada pageable / pinned, K = 1. Vermelho: fixada mais rápida.
+  mp <- pp |> mutate(B = factor(ifelse(bytes >= 1048576, paste0(bytes / 1048576, " MiB"), paste0(bytes / 1024, " KiB")),
+                                levels = c(paste0(c(1, 4, 16, 64, 256), " KiB"), paste0(c(1, 4, 16, 64, 256), " MiB"))),
+                     sig = !(lo <= 1 & hi >= 1),
+                     txt = ifelse(sig, format(round(razao, 1), decimal.mark = ",", nsmall = 1), "="))
+  p15 <- ggplot(mp, aes(B, rot(node), fill = log2(razao))) + geom_tile(colour = "white") +
+    geom_text(aes(label = txt), size = 1.9) + facet_wrap(~ direction, ncol = 2) +
+    scale_fill_gradient2(low = "#555555", mid = "white", high = "#C60000", midpoint = 0, limits = c(-2.7, 2.7), oob = scales::squish,
+                         breaks = log2(c(1/4, 1/2, 1, 2, 4)), labels = c("1/4", "1/2", "1", "2", "4"), name = "tempo paginável / fixada") +
+    labs(x = "volume B, K = 1", y = NULL) + tema + theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank())
+  salva(p15, "fig-pinned-mapa.pdf", h = 3.6)
+}
 writeLines(sort(list.files(out, pattern = "pdf$")))

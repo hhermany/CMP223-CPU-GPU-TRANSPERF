@@ -1,0 +1,1 @@
+job cancelado pelo autor em 2026-11-02T16:16:20Z: GPU 2 (0000:0A:00.0) sem saída por mais de 13 min; nvidia-smi relatou [Unknown Error] em clocks.sm

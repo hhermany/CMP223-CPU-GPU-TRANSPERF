@@ -1,0 +1,5 @@
+host=sirius inicio=2026-11-02T16:02:35Z
+cmdline=BOOT_IMAGE=/boot/vmlinuz-6.1.0-45-amd64 root=UUID=440e8588-aa98-40ab-8083-c358ed36aad8 ro quiet intel_pstate=disable
+iommu_grupos=32
+iommu_unidades=ivhd0 
+gpu=0000:0b:00.0 vendor=0x1002 grupo=25 tipo=DMA-FQ enlace_max=16.0 GT/s PCIe x16
