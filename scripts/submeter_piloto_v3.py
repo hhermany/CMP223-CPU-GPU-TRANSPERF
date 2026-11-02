@@ -89,7 +89,7 @@ def submit(a, root):
         if not (plan.get('formal_authorized') and release.get('formal_authorized_by_author')):
             raise SystemExit('Campanha formal sem autorização explícita do autor na liberação')
     else:
-        assert plan['phase'] in ('pilot_p20', 'confirmation', 'replication', 'diagnostic', 'crossvalidation') and not plan['formal_authorized'] and release.get('formal_campaign_hold')
+        assert plan['phase'] in ('pilot_p20', 'confirmation', 'replication', 'diagnostic', 'crossvalidation', 'numa') and not plan['formal_authorized'] and release.get('formal_campaign_hold')
     J_of = (lambda n: plan['J_per_platform'][n]) if isinstance(plan['J_per_platform'], dict) else (lambda n: plan['J_per_platform'])
     prefix = plan.get('job_prefix', 'cmp223-p20-')
     source = plan['walltime'].get('measured_source')

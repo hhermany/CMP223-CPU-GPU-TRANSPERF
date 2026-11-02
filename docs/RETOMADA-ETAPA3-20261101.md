@@ -45,6 +45,7 @@ Decisões do autor (registradas em `docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md` e no
 | **Formal** | `workflow/campanha-formal-etapa3-20261028.json` | `~/cmp223-etapa3-runs/formal-20261028` | 442 | concluída, sem falhas | `manuscript/etapa3-formal/` |
 | Replicação temporal | `workflow/replicacao-temporal-20261101.json` | `~/cmp223-etapa3-runs/repl-20261101` | 55 | **rodando** (5/55) | — |
 | Diagnóstico Lunaris | `workflow/diagnostico-lunaris-20261101.json` | `~/cmp223-etapa3-runs/lundiag-20261101` | 40 | **rodando** (3/40) | — |
+| Afinidade NUMA | `workflow/numa-afinidade-20261102.json` (projeto gerado por `scripts/gerar_projeto_numa.py`) | `~/cmp223-etapa3-runs/numa-20261102` | 40 | submetida em 02/11 | — (análise: `analysis/numa_afinidade.py --numa <snapshot> --plan workflow/numa-afinidade-20261102.json --out manuscript/etapa3-formal/numa`) |
 | Validação cruzada | `workflow/validacao-cruzada-20261101.json` | `~/cmp223-etapa3-runs/xval-20261101` | 33 | **rodando** (18/33: 6 hosts completos) | parcial: concordância de 0,1–0,7% em ≥ 4 MiB pinned nas NVIDIA |
 
 Em 01/11 22h: `poti2` estava fora do ar ("Node unexpectedly rebooted"), então seus jobs de replicação e validação cruzada ficam na fila até o nó voltar; tupi4, grace2, blaise e hype5 estavam ocupados por outros usuários (liberação prevista em 7 h, 8 h, 18 h e 21 h).
@@ -98,6 +99,7 @@ Pendências do autor no relatório: conferir os dados bibliográficos de `refere
 ## 9. Pendências e riscos
 
 - **Branch do Codex com trabalho paralelo não mesclado** (`a18f5d9`, 26/10 22:58 a 27/10 06:53; 7 commits, 881 arquivos, quase todos `workflow/state-*.json` do coordenador antigo). A calibração foi de fato submetida: 10 jobs completos de 27/10, já preservados em `reproducibility/evidence-archives/codex-calibracao-v3-20261027.tar.gz` e fora das análises (caderno, entrada de 01/11 22h). A deck de entrega que ela mescla já está na `etapa3`. Recomendação: não mesclar; no máximo aproveitar a correção de `verificar_estado_projeto.py` (`17e0312`) se esse script voltar a ser usado. Decisão do autor.
+- **Afinidade NUMA (02/11):** em cidia, hype5, draco3 e grace2 a GPU está no nó NUMA 1 e a campanha formal mediu com a CPU 0 (nó 0). Experimento CMP223-E3-NUMA em curso; o relatório precisa de um parágrafo em Ambiente/Limitações com o resultado, qualquer que seja.
 - Etapa 2: envio ao Moodle até 08/11/2026 pelo autor; ensaio com `docs/GUIA-DEFESA-ETAPA2.md`.
 - Causa da alocação anômala do Lunaris (job 833832) ainda não identificada; o diagnóstico em curso estima a frequência e registra o estado de memória. A regra do plano não detecta o 833832; relatar as duas regras (principal e secundária, `docs/DESVIO-DIAGNOSTICO-LUNARIS-20261102.md`) e a tabela por tamanho de cópia.
 - Ensaio das três análises com dados parciais feito em 02/11 01h UTC (job 834841): rodam sem erro. Na validação cruzada, o Sirius (AMD) diverge também nos volumes grandes; o texto do relatório, que fala das NVIDIA, precisa de uma frase sobre as AMD quando a campanha terminar.

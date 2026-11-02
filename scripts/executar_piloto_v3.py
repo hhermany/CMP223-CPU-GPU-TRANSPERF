@@ -49,6 +49,37 @@ def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def cpulist(text):
+    out=set()
+    for part in text.strip().split(','):
+        if part:
+            lo,_,hi=part.partition('-');out.update(range(int(lo),int(hi or lo)+1))
+    return out
+
+
+def numa_node_of(cpu):
+    import glob
+    for d in sorted(glob.glob('/sys/devices/system/node/node[0-9]*')):
+        if cpu in cpulist(Path(d,'cpulist').read_text()):return int(d.rsplit('node',1)[1])
+    return None
+
+
+def choose_cpu(plan,cfg,node,index,allowed):
+    """CPU do processo de medição. Sem numa_design: a primeira CPU permitida (como até a campanha formal).
+    Com numa_design (CMP223-E3-NUMA): 'cpu0' = a primeira permitida; 'local' = a primeira permitida no nó
+    NUMA da GPU, conferido em /sys contra o plano."""
+    design=plan.get('numa_design')
+    if not design:return allowed[0],None,None
+    level=design['levels'][node][index-1]
+    gpu_node=int(Path('/sys/bus/pci/devices',cfg['gpu_bus_id'],'numa_node').read_text())
+    if gpu_node!=cfg['gpu_numa_node']:raise ValueError('GPU NUMA node differs from plan')
+    if level=='cpu0':return allowed[0],level,gpu_node
+    if level!='local':raise ValueError('Unknown NUMA level: '+level)
+    local=sorted(cpulist(Path(f'/sys/devices/system/node/node{gpu_node}/cpulist').read_text())&set(allowed))
+    if not local:raise ValueError('No allowed CPU on the GPU NUMA node')
+    return local[0],level,gpu_node
+
+
 def main():
     started=datetime.now(timezone.utc)
     p=argparse.ArgumentParser(description=__doc__)
@@ -65,7 +96,7 @@ def main():
     plan=json.loads(a.plan.read_text());cfg=plan['platforms'][a.node]
     index=int(os.environ['SLURM_ARRAY_TASK_ID'])
     J_target=plan['J_per_platform'][a.node] if isinstance(plan['J_per_platform'],dict) else plan['J_per_platform']
-    if plan['phase'] not in ('pilot_p20','confirmation','formal','replication','diagnostic') or not 1<=index<=J_target:
+    if plan['phase'] not in ('pilot_p20','confirmation','formal','replication','diagnostic','numa') or not 1<=index<=J_target:
         raise ValueError('This worker only executes a fixed P20 pilot, confirmation or formal plan')
     if plan['phase']=='formal' and not plan.get('formal_authorized'):
         raise ValueError('Formal plan without explicit authorization')
@@ -125,7 +156,8 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
     if cfg['backend']=='cuda' and Path('/usr/bin/g++-11').exists():cmd.extend(['-ccbin','/usr/bin/g++-11'])
     run(cmd,'compile')
     # Bind within the CPU allocation and record it. No global clocks/sysctls.
-    allowed=sorted(os.sched_getaffinity(0));os.sched_setaffinity(0,{allowed[0]})
+    allowed=sorted(os.sched_getaffinity(0))
+    bound,numa_level,gpu_node=choose_cpu(plan,cfg,a.node,index,allowed);os.sched_setaffinity(0,{bound})
     for key in ['CMP223_TRACE','CMP223_DIAGNOSTIC_SAMPLING','CMP223_TEST_FAULT','CMP223_TEST_DIRECTION']:
         os.environ.pop(key,None)
     cmd=[sys.executable,str(root/'scripts/coletar_campanha.py'),'--project-root',str(out),
@@ -152,7 +184,8 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
         protocol=plan['protocol'],source_commit=metadata['commit'],source_sha256=sha(source),
         binary_sha256=sha(binary),csv=str(campaigns[0].relative_to(root)),csv_sha256=sha(campaigns[0]),
         seed=plan['seed_base']+index+100*cfg['seed_group'],
-        cpu_allowed_before=allowed,cpu_bound=allowed[0],completed_utc=datetime.now(timezone.utc).isoformat(),
+        cpu_allowed_before=allowed,cpu_bound=bound,cpu_bound_numa_node=numa_node_of(bound),gpu_numa_node=gpu_node,
+        numa_level=numa_level,completed_utc=datetime.now(timezone.utc).isoformat(),
         controls=plan['controls'],formal_authorized=plan['phase']=='formal')
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
