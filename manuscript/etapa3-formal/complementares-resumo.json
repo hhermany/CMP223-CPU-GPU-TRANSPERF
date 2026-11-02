@@ -31,10 +31,259 @@
  },
  "repl": {
   "feitos": 45,
-  "planejados": 55
+  "planejados": 55,
+  "hosts_planejados": 11,
+  "hosts_completos": {
+   "beagle": {
+    "cobertura": 0.90625,
+    "razao_mediana": 1.000276087650181,
+    "razao_min": 0.9691535224493109,
+    "razao_max": 1.0224580231667373,
+    "fracao_acima": 0.54375,
+    "cobertura_mediana": 0.89375
+   },
+   "blaise": {
+    "cobertura": 0.94375,
+    "razao_mediana": 0.9990687382282136,
+    "razao_min": 0.9798798583224516,
+    "razao_max": 1.0188861533001623,
+    "fracao_acima": 0.39375,
+    "cobertura_mediana": 0.94375
+   },
+   "cidia": {
+    "cobertura": 0.925,
+    "razao_mediana": 1.0000080535377833,
+    "razao_min": 0.9671834350057682,
+    "razao_max": 1.0370962470149445,
+    "fracao_acima": 0.50625,
+    "cobertura_mediana": 0.9625
+   },
+   "draco3": {
+    "cobertura": 0.975,
+    "razao_mediana": 0.9991098849950901,
+    "razao_min": 0.9492541402947802,
+    "razao_max": 1.1090974527457484,
+    "fracao_acima": 0.33125,
+    "cobertura_mediana": 0.99375
+   },
+   "grace2": {
+    "cobertura": 0.89375,
+    "razao_mediana": 1.0004431006073167,
+    "razao_min": 0.9876124540568924,
+    "razao_max": 1.033218606349729,
+    "fracao_acima": 0.575,
+    "cobertura_mediana": 0.925
+   },
+   "lunaris": {
+    "cobertura": 0.925,
+    "razao_mediana": 0.9999782067892931,
+    "razao_min": 0.9359354946225207,
+    "razao_max": 1.1027742169609376,
+    "fracao_acima": 0.49375,
+    "cobertura_mediana": 0.95625
+   },
+   "saude": {
+    "cobertura": 0.9625,
+    "razao_mediana": 0.9996546921580044,
+    "razao_min": 0.9698813399952905,
+    "razao_max": 1.046369441251302,
+    "fracao_acima": 0.36875,
+    "cobertura_mediana": 0.9875
+   },
+   "sirius": {
+    "cobertura": 0.95,
+    "razao_mediana": 1.0004990861851375,
+    "razao_min": 0.9890775738392322,
+    "razao_max": 1.044873852545739,
+    "fracao_acima": 0.5875,
+    "cobertura_mediana": 0.95
+   },
+   "tupi4": {
+    "cobertura": 0.90625,
+    "razao_mediana": 0.9994437619067436,
+    "razao_min": 0.9506624065000917,
+    "razao_max": 1.0293237407239406,
+    "fracao_acima": 0.44375,
+    "cobertura_mediana": 0.83125
+   }
+  }
  },
  "xval": {
   "feitos": 27,
-  "planejados": 33
+  "planejados": 33,
+  "hosts_planejados": 11,
+  "hosts_completos": {
+   "beagle": {
+    "backend": "cuda",
+    "pinned H2D": {
+     "grande": 0.9995123785207309,
+     "pequeno": 0.7574524839181285
+    },
+    "pinned D2H": {
+     "grande": 1.0016839283361187,
+     "pequeno": 1.218107850975706
+    },
+    "pageable H2D": {
+     "grande": 0.9939294068378974,
+     "pequeno": 1.289457757195724
+    },
+    "pageable D2H": {
+     "grande": 1.0072508982106223,
+     "pequeno": 1.1887755894359924
+    }
+   },
+   "blaise": {
+    "backend": "cuda",
+    "pinned H2D": {
+     "grande": 0.9995776645251615,
+     "pequeno": 1.0937774627704326
+    },
+    "pinned D2H": {
+     "grande": 0.9776125740435422,
+     "pequeno": 1.323706602427217
+    },
+    "pageable H2D": {
+     "grande": 1.0062534397276437,
+     "pequeno": 1.3074610711263022
+    },
+    "pageable D2H": {
+     "grande": 1.0621413498288703,
+     "pequeno": 1.3006285747896638
+    }
+   },
+   "cidia": {
+    "backend": "cuda",
+    "pinned H2D": {
+     "grande": 0.9971520902107925,
+     "pequeno": 0.9510797382082061
+    },
+    "pinned D2H": {
+     "grande": 1.0000212877521273,
+     "pequeno": 1.1912609536267784
+    },
+    "pageable H2D": {
+     "grande": 1.0025926861112813,
+     "pequeno": 1.2140614292772909
+    },
+    "pageable D2H": {
+     "grande": 0.9929584482359598,
+     "pequeno": 1.1552561510850694
+    }
+   },
+   "draco3": {
+    "backend": "cuda",
+    "pinned H2D": {
+     "grande": 0.9985461966556892,
+     "pequeno": 1.0900522712384257
+    },
+    "pinned D2H": {
+     "grande": 1.0030400149739966,
+     "pequeno": 1.2303601973152116
+    },
+    "pageable H2D": {
+     "grande": 1.0048067620078793,
+     "pequeno": 1.2895654973684147
+    },
+    "pageable D2H": {
+     "grande": 0.9572615698838541,
+     "pequeno": 1.1314018548187583
+    }
+   },
+   "grace2": {
+    "backend": "cuda",
+    "pinned H2D": {
+     "grande": 1.0066092144172654,
+     "pequeno": 0.9827210511361384
+    },
+    "pinned D2H": {
+     "grande": 1.0024064195692652,
+     "pequeno": 1.1361950493081974
+    },
+    "pageable H2D": {
+     "grande": 0.9178551555120458,
+     "pequeno": 1.0834048234355422
+    },
+    "pageable D2H": {
+     "grande": 1.017877723093938,
+     "pequeno": 1.0901218163859698
+    }
+   },
+   "lunaris": {
+    "backend": "hip",
+    "pinned H2D": {
+     "grande": 1.0074079692782751,
+     "pequeno": 2.156898747481089
+    },
+    "pinned D2H": {
+     "grande": 1.006855356429885,
+     "pequeno": 2.436877998657614
+    },
+    "pageable H2D": {
+     "grande": 1.0202769737330852,
+     "pequeno": 2.2767633669561476
+    },
+    "pageable D2H": {
+     "grande": 1.0075813865162768,
+     "pequeno": 2.3164429485432945
+    }
+   },
+   "saude": {
+    "backend": "cuda",
+    "pinned H2D": {
+     "grande": 1.0020204817348326,
+     "pequeno": 1.0528095852975556
+    },
+    "pinned D2H": {
+     "grande": 1.0020045742350456,
+     "pequeno": 1.220189847575733
+    },
+    "pageable H2D": {
+     "grande": 1.007194857660033,
+     "pequeno": 1.2888317480333116
+    },
+    "pageable D2H": {
+     "grande": 1.0537304326908314,
+     "pequeno": 1.2503501997738617
+    }
+   },
+   "sirius": {
+    "backend": "hip",
+    "pinned H2D": {
+     "grande": 1.005915421147767,
+     "pequeno": 2.1898516808593746
+    },
+    "pinned D2H": {
+     "grande": 1.0955392948588973,
+     "pequeno": 2.7070041330197934
+    },
+    "pageable H2D": {
+     "grande": 1.1310277479782858,
+     "pequeno": 2.3770768364257813
+    },
+    "pageable D2H": {
+     "grande": 1.1626677376505503,
+     "pequeno": 2.4707913818323206
+    }
+   },
+   "tupi4": {
+    "backend": "cuda",
+    "pinned H2D": {
+     "grande": 1.0015379989762339,
+     "pequeno": 0.9705257142145158
+    },
+    "pinned D2H": {
+     "grande": 1.005329217806444,
+     "pequeno": 1.0715306398003472
+    },
+    "pageable H2D": {
+     "grande": 1.0123412036694985,
+     "pequeno": 1.124799409115009
+    },
+    "pageable D2H": {
+     "grande": 1.028618732035306,
+     "pequeno": 1.099202373076023
+    }
+   }
+  }
  }
 }
