@@ -140,13 +140,23 @@ A Figura~\ref{fig:distribuicao} mostra a distribuição das repetições dentro 
 \end{figure}
 
 \label{sec:variabilidade}
-A campanha formal mostrou dois tipos de variabilidade (Figura~\ref{fig:variabilidade}). No primeiro, uma repetição isolada dentro de um job leva até 24 vezes a mediana daquele job; a média do job sobe, a mediana não. No segundo, um job inteiro do Lunaris (833832) foi de 1,9 a 2,7 vezes mais lento só em pageable D2H de 256~KiB a 16~MiB, com as demais combinações normais. O efeito depende do tamanho de cada cópia (B/K), não do volume: 2,2 a 2,7 vezes com cópias de 256~KiB, 1,9 com 64~KiB, 1,25 com 16~KiB e nenhum com 1~MiB ou mais. Nenhum dos 1.382 campos de estado do host registrados antes e depois do job o distingue dos outros 27. Para estimar a frequência desse caso, um diagnóstico registrado antes da coleta mediu 40 jobs novos no Lunaris em 02/11/2026, com o estado de memória do host lido antes e depois de cada um. Nenhum repetiu a lentidão (0 de 40; IC95\% de Wilson de 0 a 8,8\%), nem pela regra registrada no plano nem por uma regra secundária, declarada como desvio antes do fim da coleta porque a primeira não detectava o próprio job 833832. Um job teve uma única condição 1,75 vez mais lenta, com cópias de 4~MiB, padrão diferente do 833832. Sem alocação lenta no diagnóstico, o estado de memória não pôde ser comparado: a causa segue desconhecida, e a frequência é baixa, de no máximo cerca de 9\% das alocações, com 95\% de confiança.
+A campanha formal mostrou dois tipos de variabilidade (Figura~\ref{fig:variabilidade}). No primeiro, uma repetição isolada dentro de um job leva até 24 vezes a mediana daquele job; a média do job sobe, a mediana não. No segundo, um job inteiro do Lunaris (833832) foi de 1,9 a 2,7 vezes mais lento só em pageable D2H de 256~KiB a 16~MiB, com as demais combinações normais. O efeito depende do tamanho de cada cópia (B/K), não do volume: 2,2 a 2,7 vezes com cópias de 256~KiB, 1,9 com 64~KiB, 1,25 com 16~KiB e nenhum com 1~MiB ou mais. Nenhum dos 1.382 campos de estado do host registrados antes e depois do job o distingue dos outros 27. Para estimar a frequência desse caso, um diagnóstico registrado antes da coleta mediu 40 jobs novos no Lunaris em 02/11/2026, com o estado de memória do host lido antes e depois de cada um. Nenhum repetiu a lentidão (0 de 40; IC95\% de Wilson de 0 a 8,8\%), nem pela regra registrada no plano nem por uma regra secundária, declarada como desvio antes do fim da coleta porque a primeira não detectava o próprio job 833832. Um job teve uma única condição 1,75 vez mais lenta, com cópias de 4~MiB, padrão diferente do 833832. Sem alocação lenta no diagnóstico, o estado de memória não pôde ser comparado: a causa segue desconhecida, e a frequência é baixa, de no máximo cerca de 9\% das alocações, com 95\% de confiança. Os 40 jobs, com o mesmo protocolo da campanha formal, funcionam também como uma repetição dela no Lunaris: atingem a meta de precisão em 158 das 160 condições pela média; as duas exceções vêm do pico isolado de um único job. Repetir a campanha para substituir a formal descartaria dados desfavoráveis; a formal é mantida como está.
 
 \begin{figure}[t]
 \includegraphics[width=\linewidth]{figuras/fig-variabilidade.pdf}
 \caption{(A) As 30 repetições de uma condição num job do Hype5, relativas à mediana do job. (B) Mediana de cada um dos 28 jobs formais do Lunaris numa condição pageable D2H, relativa à mediana das medianas.}
 \label{fig:variabilidade}
 \end{figure}
+
+\subsection{Campanhas complementares}
+Depois da campanha formal, quatro campanhas com plano e regra de decisão registrados antes da coleta testaram a estabilidade dos resultados, o instrumento e duas fontes de variação do ambiente (Tabela~\ref{tab:complementares}).
+
+\begin{table*}[t]
+\caption{Campanhas complementares: pergunta, jobs completos sobre os planejados, regra registrada antes da coleta e resultado.}
+\label{tab:complementares}
+\scriptsize
+\input{tabelas/complementares.tex}
+\end{table*}
 
 \subsection{Replicação temporal}
 \acompletar{Cobertura do intervalo de predição de 95\% por configuração, 5 jobs em 01--02/11/2026.}

@@ -413,3 +413,15 @@ Resultado por host, permitido pelo plano (análise por host); Draco3, Grace2 e H
 **Previsão específica refutada:** tínhamos previsto que, se a afinidade explicasse a saturação baixa da Cidia (7,3 GB/s em Gen3 ×16, contra 12,0 no Saude), a Cidia com CPU local chegaria perto de 12 GB/s. Chegou a 7,9. A afinidade explica cerca de 8%, não a diferença para o Saude, que segue sem explicação.
 
 **Interpretação permitida:** na Cidia, rodar o processo no nó NUMA da GPU reduz o tempo de cópia em cerca de 8% com memória fixada e volumes grandes; a campanha formal, feita com a CPU 0, mede essa configuração cerca de 8% mais lenta do que ela pode ser. **Não se pode afirmar:** o tamanho do efeito nos outros três hosts (em coleta) nem a causa da saturação baixa da Cidia.
+
+## Repetir a campanha formal no Lunaris? Decisão — 02/11/2026
+
+**Pergunta do autor:** repetir a campanha formal no host que teve a alocação anômala (Lunaris), aproveitando os nós livres?
+
+**Evidência:** os 40 jobs do diagnóstico usam exatamente o protocolo da formal (mesma fonte de medição, N = 30, 5 aquecimentos, 160 condições, mesma configuração do host); são, na prática, uma repetição com mais jobs que a formal (40 contra 28). Por conta própria, atingem a meta de precisão em 158/160 condições pela média e 156/160 pela mediana; o pior caso (7,1%) é a condição pageable D2H de 16 MiB com K = 4, levada pelo pico isolado do job 834927.
+
+**Decisão:** não repetir. (1) A repetição já existe. (2) Repetir para substituir a formal seria descartar dados desfavoráveis e parar quando o resultado agrada, o que as aulas e Jain vedam; a formal fica como está. (3) A repetição mostra que eventos raros e isolados também aparecem em outra amostra: a meta é individual por condição, e algumas condições fora dela são esperadas em 160. Afinidade NUMA: decidir sobre uma nova campanha nos 4 hosts só depois do resultado dos 4 (Cidia: 8%); o custo seria alto (Draco3 93 jobs, Grace2 115).
+
+**Tabela das campanhas complementares** no relatório (`report/tabelas/complementares.tex`), gerada por `analysis/tabela_complementares.py` a partir de `dados/campanhas/`.
+
+**Afinidade NUMA, Draco3 completo (10 de 10), 02/11/2026:** razão mediana CPU 0 / CPU local em pinned com B ≥ 4 MiB = 1,005, IC excluindo 1 em 11 de 32 condições → **não relevante** pela regra registrada. A previsão (CPU local mais rápida nos três hosts Intel de dois soquetes) falhou no Draco3. **Interpretação permitida:** no Draco3, a CPU 0 não prejudica as cópias; o efeito da Cidia (8%) não é geral entre os hosts de dois soquetes. **Não se pode afirmar** por que difere (as plataformas diferem em CPU, ligação entre soquetes, enlace e GPU).
