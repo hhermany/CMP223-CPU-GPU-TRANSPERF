@@ -15,7 +15,7 @@
 set -euo pipefail
 C=$(git rev-parse --short HEAD); T=$(date -u +%Y%m%dT%H%MZ); N=CMP223-Etapa2-HenriqueHermany-$T-$C
 OUT=$HOME/cmp223-entregas/etapa2-final-$T-$C; mkdir -p "$OUT"
-W=$(mktemp -d -p "$HOME" cmp223-tmp-XXXX); V=$(mktemp -d -p "$HOME" cmp223-tmp-XXXX); trap 'rm -rf "$W" "$V"' EXIT
+W=$(mktemp -d -p "$HOME" cmp223-pacote-e2-XXXX); V=$(mktemp -d -p "$HOME" cmp223-pacote-e2-XXXX); trap 'rm -rf "$W" "$V"' EXIT
 echo "commit=$(git rev-parse HEAD) no=$(hostname) inicio=$(date -u +%FT%TZ)"
 git archive --format=tar --prefix=$N/ HEAD | tar -x -C "$W"
 (cd "$W/$N" && find . -type f | LC_ALL=C sort | xargs -d '\n' sha256sum) > "$OUT/$N-inventario.sha256"
