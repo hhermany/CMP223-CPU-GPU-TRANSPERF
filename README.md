@@ -8,7 +8,7 @@ Como o volume total transferido (B), o tipo de memória do host (M), a direção
 
 Fatorial de 160 condições: 10 volumes de 1 KiB a 256 MiB; memória pageable ou pinned; H2D e D2H; K = 1, 4, 16 ou 64 chamadas que dividem o mesmo B.
 
-## Estado em 30/10/2026
+## Estado em 01/11/2026
 
 | Etapa | Situação | Onde |
 |---|---|---|
@@ -17,7 +17,8 @@ Fatorial de 160 condições: 10 volumes de 1 KiB a 256 MiB; memória pageable ou
 | 3 — piloto P20 | Concluído: 220 jobs (11 hosts × 20), N = 30 | [análise final](manuscript/etapa3-piloto-p20/analise-final-20261028/) |
 | 3 — confirmação | Lunaris, 28 jobs novos: 159/160 condições na meta | [confirmação](manuscript/etapa3-confirmacao/conf-lunaris-n30-j28-20261028/) |
 | 3 — campanha formal | **Concluída: 442 jobs, 1.750/1.760 combinações na meta pela média (99,4%), 1.753/1.760 pela mediana por job** | [análise](manuscript/etapa3-formal/analise-final-20261030T0200Z/), [efeitos](manuscript/etapa3-formal/efeitos-20261030/) |
-| 3 — relatório final ACM | A fazer | — |
+| 3 — complementares (01/11) | Replicação temporal, diagnóstico do Lunaris e validação cruzada em andamento | [retomada](docs/RETOMADA-ETAPA3-20261101.md) |
+| 3 — relatório final ACM | Rascunho em `report/relatorio.tex`, marcadores para as campanhas em curso | [report/](report/) |
 
 Meta da Etapa 1 (Jain, cap. 13): IC95% com semi-amplitude relativa ≤ 5% por condição, usando a média de cada job como unidade amostral. A campanha formal usou N = 30 repetições e J por host fixado antes da coleta a partir do piloto (de 12 a 115 jobs). Decisão registrada em [docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md](docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md).
 
@@ -34,6 +35,7 @@ Cada job é um job Slurm em nó exclusivo, uma GPU, sem execução no frontend. 
 
 ## Onde começar
 
+0. [docs/RETOMADA-ETAPA3-20261101.md](docs/RETOMADA-ETAPA3-20261101.md): retomada detalhada para outra IA, outro chat ou o autor.
 1. [docs/INDICE-ETAPA2.md](docs/INDICE-ETAPA2.md): índice dos documentos vigentes.
 2. [Caderno literário da campanha formal](manuscript/etapa3-formal/caderno/caderno-etapa3-formal.html) (RMarkdown renderizado no R do Guix via Slurm; fonte `analysis/caderno-etapa3-formal.Rmd`): pergunta, código, tabelas, figuras e interpretação.
 3. [docs/CADERNO-ETAPA3-PILOTO-P20.md](docs/CADERNO-ETAPA3-PILOTO-P20.md): caderno datado do piloto, das confirmações e da campanha formal, com pergunta, evidência, interpretação permitida e limites de cada passo, inclusive as erratas.

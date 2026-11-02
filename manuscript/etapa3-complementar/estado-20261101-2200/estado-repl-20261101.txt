@@ -1,0 +1,12 @@
+cidia      1/5   CORRENTE: i2 rodando (0:31), i3 na fila
+sirius     3/5   CORRENTE: i4 rodando (3:55), i5 na fila
+saude      1/5   CORRENTE: i2 rodando (1:32), i3 na fila
+draco3     0/5   CORRENTE: i1 rodando (15:46), i2 na fila
+beagle     0/5   CORRENTE: i1 rodando (15:46), i2 na fila
+poti2      0/5   AGUARDANDO NÓ: i1 (ReqNodeNotAvail, UnavailableNodes:poti2)
+tupi4      0/5   AGUARDANDO NÓ: i1 (Resources)
+grace2     0/5   AGUARDANDO NÓ: i1 (Resources)
+lunaris    1/5   CORRENTE: i2 rodando (1:22), i3 na fila
+hype5      0/5   AGUARDANDO NÓ: i1 (Resources)
+blaise     0/5   AGUARDANDO NÓ: i1 (Resources)
+total    6/55

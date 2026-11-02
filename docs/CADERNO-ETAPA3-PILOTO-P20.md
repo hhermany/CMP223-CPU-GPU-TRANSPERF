@@ -305,3 +305,23 @@ Tag `etapa2-entrega-20261030` (commit `6ae371e`). A verificação antiga do empa
 - **Pacote de dados brutos:** `CMP223-Etapa2-dados-brutos-20261030T0332Z.tgz`, 321,8 MB, 1.405 arquivos, SHA256 `b8c35eee…6d50963e`: pacotes por job da campanha formal, do piloto, das confirmações e dos testes, com registros. Extração nova: todos os hashes conferidos e a campanha formal reproduzida a partir dos 442 pacotes brutos, com diferença relativa máxima de 4 × 10⁻¹⁶ em 7.040 valores.
 
 Recibos em `manuscript/entrega-etapa2-20261030/`; arquivos no PCAD em `~/cmp223-entregas/`. O pacote de 29/10 (`...20261030T0224Z.tgz`) fica superado. Envio ao Moodle pendente, pelo autor.
+
+## Etapa 3 adiantada: análises formais, campanhas complementares e relatório — 01/11/2026
+
+**Pedido do autor:** adiantar a Etapa 3 de forma exemplar; liberadas novas coletas no PCAD (replicação, validação cruzada e investigação da anomalia do Lunaris).
+
+**Análises com os dados formais (sem nova coleta):**
+- `analysis/tabela_jobs.py`: média e mediana de cada job em cada condição a partir dos 442 pacotes brutos (70.720 linhas, hashes conferidos).
+- `analysis/caderno-etapa3-modelos.Rmd` (R no pack Guix, jobs 834801/834803): modelo t = c₀ + α·K + B/β ajustado nos jobs ímpares e avaliado nos pares; comparações pareadas por job com IC95%; alocação de variação do fatorial. Resultados e interpretação no próprio caderno (`manuscript/etapa3-formal/modelos/`). As interpretações foram escritas depois de ver os resultados; a primeira versão do texto da ANOVA foi escrita antes e conferida contra os números.
+- `analysis/tabela_ambiente.py`: CPU, memória, driver, runtime, kernel, Bus ID e enlace por host, dos registros dos jobs. Grace2 tem CPU ARM (Neoverse-V2); CUDA de 11.8 a 13.1 e drivers de 450 a 590 entre hosts.
+
+**Campanhas registradas antes da coleta (commit `3be9bc7`):**
+- Replicação temporal `CMP223-E3-REPL`: 5 jobs por host; critério: cobertura do intervalo de predição de 95% derivado da formal.
+- Diagnóstico `CMP223-E3-LUNDIAG`: 40 jobs no Lunaris com estado de memória do host antes e depois da coleta; regra de job anômalo r_j > 1,5 fixada antes.
+- Validação cruzada `CMP223-E3-XVAL`: medidor por eventos da GPU (`benchmark/xval/`, método do bandwidthTest da NVIDIA), 3 jobs por host. Os nós não têm bandwidthTest nem rocm-bandwidth-test; o medidor foi escrito para o estudo. O teste de fumaça (jobs 834778/834779) foi visto antes do registro; por isso a comparação é descritiva, sem critério de aprovação.
+
+**Resultado parcial da validação cruzada (6 hosts completos):** nos volumes ≥ 4 MiB com memória fixada, a razão mediana entre a banda por eventos e a banda do estudo fica entre 0,993 e 1,007 nos hosts NVIDIA medidos; nos volumes ≤ 16 KiB, os eventos indicam banda maior (1,1 a 1,3 vez nas NVIDIA, 2,2 a 2,7 vezes nas AMD), porque não incluem a chamada e a sincronização vistas pelo host.
+
+**Relatório:** `report/relatorio.tex` no template ACM, com tabelas e figuras geradas por código; marcadores `\acompletar` para o que depende das campanhas em curso. Retomada detalhada em `docs/RETOMADA-ETAPA3-20261101.md`.
+
+**Estado às 22h:** replicação 5/55, diagnóstico 3/40, validação cruzada 18/33; nenhuma falha; poti2 fora do ar.
