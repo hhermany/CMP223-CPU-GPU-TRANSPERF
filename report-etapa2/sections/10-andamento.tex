@@ -56,7 +56,12 @@ Texto com afirmação acima dos dados (``menos de 1\%'') & Conclusão exagerada 
 \item \textbf{Controle.} Fixar a primeira CPU permitida foi uma escolha ruim em 4 hosts; o certo é fixar uma CPU do nó NUMA da GPU, lido em \texttt{/sys}.
 \item \textbf{Workload.} A cópia síncrona isolada responde à pergunta, mas não cobre cópias assíncronas sobrepostas a computação.
 \end{itemize}
-\acompletar{Avaliação do autor: o que aprendeu com as medições e o que faria diferente.}
+\paragraph{O que as medições me ensinaram.}
+\rascunho{Comecei achando que a GPU definiria o custo da cópia e que a memória fixada seria sempre melhor. Os dados mostraram outra coisa: a mesma placa entregou quatro vezes mais banda em outro servidor, e em cópias H2D pequenas a memória paginável foi mais rápida nas NVIDIA. Aprendi que um benchmark mede o sistema inteiro (enlace, CPU, driver e até o soquete em que a CPU está) e que comparar GPUs exige dizer em que máquina elas estão.
+
+Sobre o método, três coisas mudaram meu modo de trabalhar. O piloto: dimensionar o número de execuções com dados, e não por costume, permitiu atingir a meta em 99,4\% das combinações; e a errata do custo mostrou que o piloto só ajuda se o custo for medido como ele é. Registrar a previsão antes de medir: duas previsões falharam (a CPU local levaria o Cidia a 12~GB/s; a regra do Lunaris detectaria o job lento), e essas falhas renderam mais que os acertos, porque levaram ao diagnóstico do Cidia e a uma regra melhor. Olhar as figuras antes de escrever: o efeito da afinidade no Grace2 só apareceu numa figura.
+
+O que eu faria diferente: fixar a CPU no nó NUMA da GPU desde o início; usar níveis de volume mais finos entre 16~KiB e 4~MiB, onde a banda muda de regime; medir a cópia pela CPU junto com a transferência; e pedir cedo aos administradores a configuração de PCIe dos nós.}
 
 \subsection{O que falta para a entrega final}
 Terminar as campanhas complementares no Hype5 (nó ocupado por outro usuário) e no Poti2 (fora do ar desde 29/10/2026; se não voltar, será relatado como indisponível), completar o estado do IOMMU nos hosts restantes, pedir aos administradores do PCAD a leitura do \texttt{lspci -vvv} da GPU e da porta raiz do Cidia (informativo; não bloqueia a entrega), publicar dados e código com DOI e revisar o texto.
