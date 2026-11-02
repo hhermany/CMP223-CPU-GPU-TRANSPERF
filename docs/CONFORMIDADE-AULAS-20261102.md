@@ -22,8 +22,8 @@ Fontes das aulas (PDFs do autor, fora do Git, em `~/Downloads/CMP223 - Aulas/`):
 | Dados brutos + metadados, não só estatísticas | Pacote `.tar.gz` por job com SHA256 e registro [CERTEZA] | — | — |
 | CI e variabilidade sempre visíveis; não remover pontos | IC95% em todas as figuras de média; nenhum job removido [CERTEZA] | — | — |
 | Justificar escala log ("como ficaria sem log?") | — | Legendas das figuras justificam cada eixo log [CERTEZA] | — |
-| Compartilhar dados, scripts e figuras sob CC-BY | Repositório público; **sem arquivo de licença** [CERTEZA] | Pendência marcada no relatório | **Autor:** licença é só um arquivo `LICENSE` dizendo quem pode reusar e como citar; é recomendação da aula, não requisito encontrado no enunciado [PROVÁVEL]. Sugestão: CC-BY 4.0 para dados e figuras, MIT para código |
-| Arquivo permanente (Zenodo / Software Heritage) | Não feito [CERTEZA]; os pacotes da Etapa 2 (código e dados brutos, com SHA256) existem para envio | — | **Autor:** confirmar com o professor onde hospedar (o autor relata recomendação de um ambiente da UFRGS); nada registrado no repositório torna o Zenodo obrigatório |
+| Compartilhar dados, scripts e figuras sob CC-BY | Repositório **privado** [CERTEZA: corrigido em 02/11; antes estava escrito "público", erro do agente]; licenças adicionadas em 02/11: MIT (código), CC BY 4.0 (dados, figuras, textos) | `LICENSE`, `LICENSE-DADOS.md`, `CITATION.cff` | **Autor:** tornar o repositório público ou convidar o professor |
+| Arquivo permanente (Zenodo / Software Heritage) | Autor aprovou Zenodo em 02/11; metadados em `.zenodo.json`, montagem em `scripts/preparar_zenodo.sbatch` | Preparado | **Autor:** confirmar com o professor onde hospedar (o autor relata recomendação de um ambiente da UFRGS); nada registrado no repositório torna o Zenodo obrigatório |
 | Declaração de reprodutibilidade no fim do artigo | Seção "Reprodutibilidade" no relatório [CERTEZA] | Aponta também `docs/CONTROLE-EXPERIMENTAL.md` | — |
 
 ## 3. Aula 02 — erros comuns e os 5 passos

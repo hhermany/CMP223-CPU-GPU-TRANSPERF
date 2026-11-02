@@ -1,0 +1,16 @@
+{
+  "commit": "2872c6791364dcae78cdcf07fe8e08ec1f1d7095",
+  "branch": "etapa3-piloto",
+  "files": {
+    "benchmark/v3/gpu_transfer_benchmark.cu": "ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6",
+    "benchmark/v3/gpu_transfer_benchmark_hip.cpp": "0464fad00c2e3183020180e41d724f02a621ea0c7f2c3eed2c2b139842b3f604",
+    "benchmark/v3/README.md": "d1d99fd2c24e27b7db390649ce39bfec51cb0bbe2e3dd1ac1906694dca1d4d16",
+    "scripts/executar_piloto_v3.py": "6ea8a3896d7137d0734faf68d2d2da2f5b2ae2724077417ae2cc0451054c47ce",
+    "scripts/rastreio_piloto_v3.py": "8b68adb9bd62bf3621fde621b74e5c4697aeb8af1e1d4146cc853f979139f06e",
+    "scripts/coletar_campanha.py": "75bee41d851c39d292da6f29c5eee7c5170da5e16f6fa94c78e9bacebcedd092",
+    "scripts/submeter_piloto_v3.py": "97c2cc19e5b58b9ee8b82d4cbca444c0c1712414b3045141d096e91d937c71a7",
+    "scripts/estado_piloto_v3.py": "dbafd52f76f740dbad9de8548320381b535059239cea309c7c347b977c2a03c4",
+    "workflow/confirmacao-cidia-n100-j10-20261027.json": "7a4ce1b32a5901c9b61b7d84e68fef1b63f64a32c498447bd78a1fb9c19e6fac",
+    "workflow/liberacao-confirmacao-cidia-20261027.json": "e016711d4f2f18cd50ffc5f12709425ffab81ff98171522dc8a38fd35651579e"
+  }
+}

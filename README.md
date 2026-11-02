@@ -44,3 +44,7 @@ Cada job é um job Slurm em nó exclusivo, uma GPU, sem execução no frontend. 
 ## Limites declarados
 
 Comparações entre hosts são de sistemas completos (CPU, chipset, enlace, driver e GPU mudam juntos). O enlace e o estado da GPU são lidos antes e depois de cada job, não durante as cópias. ICs são individuais por condição, sem cobertura simultânea. O piloto e as confirmações ficam fora das estimativas formais. Nenhum job ou observação foi removido.
+
+## Licença, citação e dados
+
+Código: MIT (`LICENSE`). Dados, figuras e textos: CC BY 4.0 (`LICENSE-DADOS.md`). Como citar: `CITATION.cff`. Dados brutos por job de todas as campanhas da Etapa 3 em `dados/campanhas/` (conferência: `python3 scripts/verificar_dados_git.py .`). Onde está cada artefato: `docs/INVENTARIO-INTEGRIDADE-20261102.md`.

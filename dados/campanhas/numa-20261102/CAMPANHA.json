@@ -1,0 +1,32 @@
+{
+  "campaign": "CMP223-E3-NUMA",
+  "title": "Afinidade NUMA: CPU no nó da GPU contra CPU 0, 10 jobs por host nos 4 hosts com GPU no nó 1",
+  "created_utc": "2026-11-02T01:36:44.396288+00:00",
+  "snapshot": "/home/users/hhermany/cmp223-etapa3-runs/numa-20261102",
+  "source_commit": "96ae5999f9cb7beee72a7f0a60802b97287520eb",
+  "source_branch": "etapa3",
+  "plan": "workflow/numa-afinidade-20261102.json",
+  "plan_sha256": "15dc10eac6f969305562d178810dd01c9ab433b7222f3bf04c030abe7820b3d7",
+  "release": "workflow/liberacao-numa-afinidade-20261102.json",
+  "platforms": [
+    "cidia",
+    "draco3",
+    "grace2",
+    "hype5"
+  ],
+  "J_per_platform": {
+    "cidia": 10,
+    "hype5": 10,
+    "draco3": 10,
+    "grace2": 10
+  },
+  "N": 30,
+  "prior_jobs": null,
+  "registry": "registro-numa.jsonl",
+  "layout": {
+    "job_directory": "results/<host>/CMP223-E3-NUMA_<host>_i<NN>_job<SLURM_JOB_ID>_<inicio UTC>/",
+    "identification": "IDENTIFICACAO.json em cada diretório de job",
+    "archive": "archives/<host>/<nome do diretório>.tar.gz + .sha256",
+    "registry": "uma linha JSON por job, inclusive falhas, com SHA256 do pacote e do CSV"
+  }
+}

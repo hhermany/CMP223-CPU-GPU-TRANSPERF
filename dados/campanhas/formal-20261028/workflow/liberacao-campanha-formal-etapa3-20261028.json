@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "submissions_allowed": true,
+  "formal_campaign_hold": false,
+  "formal_authorized_by_author": "Henrique Hermany, 28/10/2026: J conservador por host; média principal e média das medianas por job secundária; iniciar a campanha formal da Etapa 3",
+  "plan": "workflow/campanha-formal-etapa3-20261028.json",
+  "decision_record": "docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md",
+  "supersedes_hold": "workflow/revisao-metodo-v3.json (o plano revisto foi implantado; piloto P20 concluído)",
+  "scope": "Libera os jobs da campanha formal definidos no plano. N, J, sementes e estimandos fixados antes da coleta."
+}

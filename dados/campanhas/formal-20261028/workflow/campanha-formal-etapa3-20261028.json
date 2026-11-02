@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "phase": "formal",
+  "formal_authorized": true,
+  "campaign": "CMP223-E3-FORMAL",
+  "title": "Campanha formal da Etapa 3: 11 configurações, N = 30, J por host",
+  "label_prefix": "formal",
+  "job_prefix": "cmp223-f-",
+  "registry": "registro-formal.jsonl",
+  "protocol": "completion-sync-v3-integrity",
+  "authority": "Decisão de Henrique em 28/10/2026: J conservador por host; média como estimando principal e média das medianas por job como secundário; iniciar a campanha formal da Etapa 3",
+  "decision_record": "docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md",
+  "question": "Para cada configuração e cada uma das 160 condições B × M × D × K, qual é a latência média até a conclusão da cópia, com IC95% de semi-amplitude relativa ≤ 5% (meta da Etapa 1, Jain cap. 13)?",
+  "N": 30,
+  "warmup": 5,
+  "B_bytes": [
+    1024,
+    4096,
+    16384,
+    65536,
+    262144,
+    1048576,
+    4194304,
+    16777216,
+    67108864,
+    268435456
+  ],
+  "controls": {
+    "allocation": "nó exclusivo, uma GPU, um job por vez por plataforma",
+    "cpu": "uma CPU permitida registrada e fixada; proximidade com a GPU não é afirmada",
+    "clock_and_power": "observados antes/depois; sem fixar clocks ou potência",
+    "trace": "off",
+    "independence": "não decorre dos IDs de job; inspecionar ordem e deriva temporal"
+  },
+  "seed_base": 2910000,
+  "seed_rule": "seed_base + índice + 100*seed_group; faixa distinta do piloto (2610000), das confirmações (2710000, 2720000) e do teste (2810000)",
+  "J_per_platform": {
+    "sirius": 12,
+    "blaise": 13,
+    "beagle": 19,
+    "saude": 22,
+    "hype5": 23,
+    "poti2": 25,
+    "lunaris": 28,
+    "cidia": 41,
+    "tupi4": 51,
+    "draco3": 93,
+    "grace2": 115
+  },
+  "J_rule": "Por host, o maior entre o J conservador do estimando principal e o do secundário, na pior das 160 condições: menor J com t(0,975; J−1)·CV_sup/√J ≤ 0,05, com CV_sup do desvio entre jobs no limite superior 95% (qui-quadrado) estimado no piloto P20 (manuscript/etapa3-piloto-p20/analise-final-20261028/). Tupi4: a meta da média é inviável (J > 2000); J definido pelo estimando secundário.",
+  "estimands": {
+    "primary": "Média entre jobs, com pesos iguais, das médias das N repetições de cada job, por condição e host; IC t de Jain entre as J médias de job",
+    "secondary": "Média entre jobs, com pesos iguais, das medianas das N repetições de cada job, por condição e host; mesmo IC t entre as J medianas de job. Não é a mediana das J × N observações juntas (pseudorreplicação)",
+    "target": "semi-amplitude relativa ≤ 5% do IC95% individual por condição, para os dois estimandos; relatar a precisão atingida em todas as condições, inclusive as que não cumprirem a meta",
+    "bandwidth": "B / estimando de latência, em GB/s decimais, como transformação; não é evidência independente"
+  },
+  "analysis": "analysis/piloto_p20.py e analysis/piloto_p20_mediana.py sobre este snapshot; nenhum job ou observação removido; extremos relatados",
+  "pilot_excluded": "Os 220 jobs do piloto P20 e as confirmações ficam fora das estimativas da campanha formal",
+  "walltime": {
+    "seconds_by_node": {
+      "beagle": 2700,
+      "blaise": 1200,
+      "cidia": 1500,
+      "draco3": 2100,
+      "grace2": 900,
+      "hype5": 1500,
+      "lunaris": 600,
+      "poti2": 600,
+      "saude": 1500,
+      "sirius": 600,
+      "tupi4": 600
+    },
+    "reason": "Máximo observado no piloto × 1,3 + 120 s, arredondado a 5 min, entre 10 min e 2 h (QoS short)",
+    "timeouts": "TEMPO_ESGOTADO identificado, empacotado e registrado; não conta como job completo"
+  },
+  "stop_rule": "J fixado por host antes da coleta; sem parada antecipada por IC e sem jobs extras para atingir a meta. Falha ou tempo esgotado interrompe o host até revisão; um índice só é reexecutado após revisão registrada no caderno.",
+  "validation_snapshot": "/home/users/hhermany/cmp223-etapa3-piloto-runs/p20-20261027",
+  "platforms": {
+    "cidia": {
+      "partition": "cidia",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 1
+    },
+    "sirius": {
+      "partition": "sirius",
+      "backend": "hip",
+      "validation_node": "sirius",
+      "seed_group": 2
+    },
+    "saude": {
+      "partition": "saude",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 3
+    },
+    "draco3": {
+      "partition": "shared",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 4
+    },
+    "beagle": {
+      "partition": "beagle",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 5
+    },
+    "poti2": {
+      "partition": "poti",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 6
+    },
+    "tupi4": {
+      "partition": "tupi",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 7
+    },
+    "grace2": {
+      "partition": "grace",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 8
+    },
+    "lunaris": {
+      "partition": "lunaris",
+      "backend": "hip",
+      "validation_node": "sirius",
+      "seed_group": 9
+    },
+    "hype5": {
+      "partition": "hype",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 10
+    },
+    "blaise": {
+      "partition": "blaise",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 11
+    }
+  }
+}

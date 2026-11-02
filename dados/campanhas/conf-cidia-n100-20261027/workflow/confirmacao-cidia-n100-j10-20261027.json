@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "phase": "confirmation",
+  "campaign": "CMP223-E3-CONF",
+  "title": "Confirmação na Cidia da configuração recomendada pelo piloto P20: N = 100, J = 10",
+  "label_prefix": "conf",
+  "job_prefix": "cmp223-conf-",
+  "registry": "registro-conf.jsonl",
+  "protocol": "completion-sync-v3-integrity",
+  "authority": "Pedido de Henrique em 27/10/2026: comprovar antes da Etapa 3, em um host, a quantidade de jobs e repetições indicada pelo piloto",
+  "question": "Com N = 100 repetições por condição e J = 10 jobs, a Cidia atinge IC95% com semi-amplitude relativa ≤ 5% (meta da Etapa 1, Jain cap. 13) nas 160 condições?",
+  "design_basis": {
+    "pilot_analysis": "manuscript/etapa3-piloto-p20/analise-20261027T2359Z/condicoes.csv",
+    "rule": "Kalibera & Jones (2013): número de repetições por nível pelos componentes de variância e custos estimados no experimento inicial (piloto P20)",
+    "pilot_evidence": "Cidia J = 20, N = 30: variância nas condições críticas quase toda dentro do job; autocorrelação lag-1 mediana −0,02; custo fixo ≈ 882 s por job e ≈ 1,09 s por repetição da grade"
+  },
+  "prediction_registered_before_collection": {
+    "conditions_meeting_target": 160,
+    "max_h_rel": 0.0462,
+    "closest_conditions": [
+      [
+        "16 KiB",
+        "pageable",
+        "D2H",
+        "K1",
+        0.0462
+      ],
+      [
+        "4 KiB",
+        "pageable",
+        "H2D",
+        "K4",
+        0.0452
+      ]
+    ],
+    "method": "h_rel = t(0,975; 9) · √(σ²_entre + σ²_dentro/100) / √10 / média, com os componentes estimados no piloto (estimativas pontuais)",
+    "caveat": "Projeção por estimativas pontuais: condições perto de 5% podem ficar ligeiramente acima por variação amostral; o resultado é relatado como sair"
+  },
+  "evaluation": "Ao fim dos 10 jobs, calcular h_rel por condição com as 10 médias de jobs (analysis/piloto_p20.py sobre este snapshot) e comparar com a previsão: número de condições na meta, maior h_rel e condições acima de 5%. Sem parada antecipada, sem remover extremos, sem jobs extras para atingir a meta. Estes dados não entram na estimativa do piloto nem na campanha formal.",
+  "J_per_platform": 10,
+  "N": 100,
+  "warmup": 5,
+  "seed_base": 2710000,
+  "seed_rule": "seed_base + índice + 100*seed_group; faixa distinta do piloto (2610000)",
+  "B_bytes": [
+    1024,
+    4096,
+    16384,
+    65536,
+    262144,
+    1048576,
+    4194304,
+    16777216,
+    67108864,
+    268435456
+  ],
+  "controls": {
+    "allocation": "nó exclusivo, uma GPU, um job por vez por plataforma",
+    "cpu": "uma CPU permitida registrada e fixada; proximidade com a GPU não é afirmada",
+    "clock_and_power": "observados antes/depois; sem fixar clocks ou potência",
+    "trace": "off",
+    "independence": "não decorre dos IDs de job; inspecionar ordem e deriva temporal"
+  },
+  "walltime": {
+    "seconds_by_node": {
+      "cidia": 1800
+    },
+    "reason": "previsto ≈ 991 s por job (882 s fixos + 100 × 1,09 s); teto de 30 min",
+    "timeouts": "preservados como censura; não contam como jobs completos"
+  },
+  "stop_rule": "Termina em J = 10; sem parada antecipada. Falha interrompe até revisão.",
+  "formal_authorized": false,
+  "validation_snapshot": "/home/users/hhermany/cmp223-etapa3-piloto-runs/p20-20261027",
+  "platforms": {
+    "cidia": {
+      "partition": "cidia",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 1
+    }
+  }
+}

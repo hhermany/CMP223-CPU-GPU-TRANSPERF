@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-01",
+  "submissions_allowed": true,
+  "formal_campaign_hold": true,
+  "authority": "Pedido de Henrique em 01/11/2026: adiantar a Etapa 3 com replicação, validação cruzada e diagnóstico do Lunaris",
+  "plan": "workflow/validacao-cruzada-20261101.json",
+  "scope": "Libera só os 33 jobs de validação cruzada."
+}

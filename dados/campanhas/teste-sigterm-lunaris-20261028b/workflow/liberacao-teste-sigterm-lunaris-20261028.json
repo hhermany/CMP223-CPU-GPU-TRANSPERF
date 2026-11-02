@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "submissions_allowed": true,
+  "formal_campaign_hold": true,
+  "plan": "workflow/teste-sigterm-lunaris-20261028.json",
+  "scope": "Um job de teste de software no Lunaris."
+}

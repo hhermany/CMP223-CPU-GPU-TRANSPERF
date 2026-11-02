@@ -1,0 +1,24 @@
+{
+  "campaign": "CMP223-E3-LUNDIAG",
+  "title": "Diagnóstico da alocação anômala do Lunaris: 40 jobs com registro do estado de memória do host",
+  "created_utc": "2026-11-02T00:37:25.874301+00:00",
+  "snapshot": "/home/users/hhermany/cmp223-etapa3-runs/lundiag-20261101",
+  "source_commit": "3be9bc71702d72f0c91181e377c3f8317475d8c3",
+  "source_branch": "etapa3",
+  "plan": "workflow/diagnostico-lunaris-20261101.json",
+  "plan_sha256": "ac715065200a8f590a142a63fd04d4f4379af2008ee8c8b793474ec7489c35ac",
+  "release": "workflow/liberacao-diagnostico-lunaris-20261101.json",
+  "platforms": [
+    "lunaris"
+  ],
+  "J_per_platform": 40,
+  "N": 30,
+  "prior_jobs": null,
+  "registry": "registro-lundiag.jsonl",
+  "layout": {
+    "job_directory": "results/<host>/CMP223-E3-LUNDIAG_<host>_i<NN>_job<SLURM_JOB_ID>_<inicio UTC>/",
+    "identification": "IDENTIFICACAO.json em cada diretório de job",
+    "archive": "archives/<host>/<nome do diretório>.tar.gz + .sha256",
+    "registry": "uma linha JSON por job, inclusive falhas, com SHA256 do pacote e do CSV"
+  }
+}

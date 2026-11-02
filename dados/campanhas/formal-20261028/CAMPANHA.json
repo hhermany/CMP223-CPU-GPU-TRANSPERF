@@ -1,0 +1,46 @@
+{
+  "campaign": "CMP223-E3-FORMAL",
+  "title": "Campanha formal da Etapa 3: 11 configurações, N = 30, J por host",
+  "created_utc": "2026-10-28T11:24:43.791292+00:00",
+  "snapshot": "/home/users/hhermany/cmp223-etapa3-runs/formal-20261028",
+  "source_commit": "bb79474913291b65271e25a3dce985f2015bf603",
+  "source_branch": "etapa3",
+  "plan": "workflow/campanha-formal-etapa3-20261028.json",
+  "plan_sha256": "28bcbf19cc2a3e870ac2f5720ee00b172fd72a6ec9fd05985eab73dbb7e2d339",
+  "release": "workflow/liberacao-campanha-formal-etapa3-20261028.json",
+  "platforms": [
+    "beagle",
+    "blaise",
+    "cidia",
+    "draco3",
+    "grace2",
+    "hype5",
+    "lunaris",
+    "poti2",
+    "saude",
+    "sirius",
+    "tupi4"
+  ],
+  "J_per_platform": {
+    "sirius": 12,
+    "blaise": 13,
+    "beagle": 19,
+    "saude": 22,
+    "hype5": 23,
+    "poti2": 25,
+    "lunaris": 28,
+    "cidia": 41,
+    "tupi4": 51,
+    "draco3": 93,
+    "grace2": 115
+  },
+  "N": 30,
+  "prior_jobs": null,
+  "registry": "registro-formal.jsonl",
+  "layout": {
+    "job_directory": "results/<host>/CMP223-E3-FORMAL_<host>_i<NN>_job<SLURM_JOB_ID>_<inicio UTC>/",
+    "identification": "IDENTIFICACAO.json em cada diretório de job",
+    "archive": "archives/<host>/<nome do diretório>.tar.gz + .sha256",
+    "registry": "uma linha JSON por job, inclusive falhas, com SHA256 do pacote e do CSV"
+  }
+}

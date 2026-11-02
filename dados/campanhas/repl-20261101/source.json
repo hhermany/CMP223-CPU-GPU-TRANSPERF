@@ -1,0 +1,16 @@
+{
+  "commit": "3be9bc71702d72f0c91181e377c3f8317475d8c3",
+  "branch": "etapa3",
+  "files": {
+    "benchmark/v3/gpu_transfer_benchmark.cu": "ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6",
+    "benchmark/v3/gpu_transfer_benchmark_hip.cpp": "0464fad00c2e3183020180e41d724f02a621ea0c7f2c3eed2c2b139842b3f604",
+    "benchmark/v3/README.md": "d1d99fd2c24e27b7db390649ce39bfec51cb0bbe2e3dd1ac1906694dca1d4d16",
+    "scripts/executar_piloto_v3.py": "b9219dd6d55926f926778e5f98ee7a3daed97162de2897928d36de6a6232b9ca",
+    "scripts/rastreio_piloto_v3.py": "8b68adb9bd62bf3621fde621b74e5c4697aeb8af1e1d4146cc853f979139f06e",
+    "scripts/coletar_campanha.py": "75bee41d851c39d292da6f29c5eee7c5170da5e16f6fa94c78e9bacebcedd092",
+    "scripts/submeter_piloto_v3.py": "1c18551b1a1de6591aa09dfb2188c9d62727ea435a0dc3d5a4db7277a0ba0bee",
+    "scripts/estado_piloto_v3.py": "4e99febf43d46d6030ab2b2149688ff9656d60de87941c37cacedd725e1e70b8",
+    "workflow/replicacao-temporal-20261101.json": "1ce47ea9aca40d76f3e54063f7c0e3e55c09865993e5fbdf85015ae28b0708bf",
+    "workflow/liberacao-replicacao-temporal-20261101.json": "19ed06082699bbc266fcc325dcff213cd1c2c6ebde94ed7707ead819cd9cfad0"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "phase": "confirmation",
+  "protocol": "completion-sync-v3-integrity",
+  "warmup": 5,
+  "B_bytes": [
+    1024,
+    4096,
+    16384,
+    65536,
+    262144,
+    1048576,
+    4194304,
+    16777216,
+    67108864,
+    268435456
+  ],
+  "controls": {
+    "allocation": "nó exclusivo, uma GPU, um job por vez por plataforma",
+    "cpu": "uma CPU permitida registrada e fixada; proximidade com a GPU não é afirmada",
+    "clock_and_power": "observados antes/depois; sem fixar clocks ou potência",
+    "trace": "off",
+    "independence": "não decorre dos IDs de job; inspecionar ordem e deriva temporal"
+  },
+  "formal_authorized": false,
+  "validation_snapshot": "/home/users/hhermany/cmp223-etapa3-piloto-runs/p20-20261027",
+  "platforms": {
+    "lunaris": {
+      "partition": "lunaris",
+      "backend": "hip",
+      "validation_node": "sirius",
+      "seed_group": 9
+    }
+  },
+  "campaign": "CMP223-E3-CONF-LUNARIS",
+  "title": "Confirmação no Lunaris da recomendação corrigida do piloto P20: N = 30, J = 28",
+  "label_prefix": "conf",
+  "job_prefix": "cmp223-confl-",
+  "registry": "registro-conf.jsonl",
+  "authority": "Pedido de Henrique em 27/10/2026: comprovar antes da Etapa 3, em um host, a quantidade de jobs e repetições indicada pelo piloto",
+  "question": "Com N = 30 repetições por condição e J = 28 jobs, o Lunaris atinge IC95% com semi-amplitude relativa ≤ 5% (meta da Etapa 1, Jain cap. 13) nas 160 condições?",
+  "design_basis": {
+    "pilot_analysis": "manuscript/etapa3-piloto-p20/analise-20261028T0052Z-custo-corrigido/condicoes.csv",
+    "rule": "Menor J com t(0,975; J−1)·CV/√J ≤ 0,05 na pior condição; J = 28 usa o limite superior 95% do desvio entre jobs (o J pontual é 16)",
+    "why_N30": "Com o custo corrigido (36 s fixos e 6,9 s por repetição no Lunaris), N = 30 é o mais barato; ver a errata de 27/10/2026",
+    "why_lunaris": "Nó livre, jobs de ≈ 4 min e uma condição que exige J > 10; confirmação em ≈ 2 h"
+  },
+  "prediction_registered_before_collection": {
+    "conditions_meeting_target": 160,
+    "max_h_rel": 0.0361,
+    "closest_conditions": [
+      [
+        "64 KiB",
+        "pageable",
+        "H2D",
+        "K1",
+        0.0361
+      ],
+      [
+        "64 KiB",
+        "pinned",
+        "D2H",
+        "K1",
+        0.0354
+      ]
+    ],
+    "method": "h_rel = t(0,975; 27) · s(médias de jobs do piloto) / √28 / média, por condição",
+    "caveat": "A previsão usa o desvio do piloto; o resultado é relatado como sair"
+  },
+  "evaluation": "Ao fim dos 28 jobs, calcular h_rel por condição com as 28 médias de jobs (analysis/piloto_p20.py sobre este snapshot) e comparar com a previsão. Sem parada antecipada, sem remover extremos, sem jobs extras. Dados fora do piloto e da campanha formal.",
+  "J_per_platform": 28,
+  "N": 30,
+  "seed_base": 2720000,
+  "seed_rule": "seed_base + índice + 100*seed_group; faixa distinta do piloto e da confirmação na Cidia",
+  "walltime": {
+    "seconds_by_node": {
+      "lunaris": 600
+    },
+    "reason": "piloto: 244 s em média por job no Lunaris (20 jobs); teto de 10 min",
+    "timeouts": "TEMPO_ESGOTADO identificado, empacotado e registrado; não conta como job completo"
+  },
+  "stop_rule": "Termina em J = 28; sem parada antecipada. Falha ou tempo esgotado interrompe até revisão."
+}

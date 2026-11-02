@@ -1,0 +1,46 @@
+{
+  "campaign": "CMP223-E3-XVAL",
+  "title": "Validação cruzada do instrumento: banda por eventos da GPU (método do bandwidthTest), 3 jobs por host",
+  "created_utc": "2026-11-02T00:37:25.665530+00:00",
+  "snapshot": "/home/users/hhermany/cmp223-etapa3-runs/xval-20261101",
+  "source_commit": "3be9bc71702d72f0c91181e377c3f8317475d8c3",
+  "source_branch": "etapa3",
+  "plan": "workflow/validacao-cruzada-20261101.json",
+  "plan_sha256": "ddb245f47edc606379381426cfc7b12122d4b28e8d206131fb2552419311d956",
+  "release": "workflow/liberacao-validacao-cruzada-20261101.json",
+  "platforms": [
+    "beagle",
+    "blaise",
+    "cidia",
+    "draco3",
+    "grace2",
+    "hype5",
+    "lunaris",
+    "poti2",
+    "saude",
+    "sirius",
+    "tupi4"
+  ],
+  "J_per_platform": {
+    "cidia": 3,
+    "sirius": 3,
+    "saude": 3,
+    "draco3": 3,
+    "beagle": 3,
+    "poti2": 3,
+    "tupi4": 3,
+    "grace2": 3,
+    "lunaris": 3,
+    "hype5": 3,
+    "blaise": 3
+  },
+  "N": 30,
+  "prior_jobs": null,
+  "registry": "registro-xval.jsonl",
+  "layout": {
+    "job_directory": "results/<host>/CMP223-E3-XVAL_<host>_i<NN>_job<SLURM_JOB_ID>_<inicio UTC>/",
+    "identification": "IDENTIFICACAO.json em cada diretório de job",
+    "archive": "archives/<host>/<nome do diretório>.tar.gz + .sha256",
+    "registry": "uma linha JSON por job, inclusive falhas, com SHA256 do pacote e do CSV"
+  }
+}
