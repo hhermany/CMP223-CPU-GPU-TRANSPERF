@@ -1,0 +1,12 @@
+cidia      3/3   COMPLETO
+sirius     3/3   COMPLETO
+saude      3/3   COMPLETO
+draco3     3/3   COMPLETO
+beagle     3/3   COMPLETO
+poti2      0/3   PARADO: retomar com submeter_piloto_v3.py --root /home/users/hhermany/cmp223-etapa3-runs/xval-20261101
+tupi4      0/3   AGUARDANDO NÓ: i1 (ReqNodeNotAvail, UnavailableNodes:tupi4)
+grace2     0/3   AGUARDANDO NÓ: i1 (ReqNodeNotAvail, UnavailableNodes:grace2)
+lunaris    3/3   COMPLETO
+hype5      0/3   AGUARDANDO NÓ: i1 (ReqNodeNotAvail, UnavailableNodes:hype5)
+blaise     0/3   AGUARDANDO NÓ: i1 (Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions)
+total    18/33
