@@ -29,3 +29,15 @@ MaxPayload/MaxReadReq (espaço de configuração estendido) nem desligar o IOMMU
   descartadas; não é testável sem outra plataforma igual.
 
 **Regra de relato.** Relatar as hipóteses descartadas e as compatíveis, sem afirmar causa além do que os dados mostram.
+
+## Extensão registrada antes da coleta (02/11/2026, depois de ver só o estado do Cidia e do Saude, sem as medições)
+
+**Visto até aqui:** no Cidia o IOMMU está ativo e a GPU está num grupo do tipo `DMA-FQ` (DMA traduzido); no Saude não
+há grupos IOMMU. A linha de boot é igual nos dois (sem `intel_iommu`/`iommu=pt`).
+
+**Teste entre hosts (H4b).** Ler o mesmo estado (grupos IOMMU, tipo do grupo da GPU, linha de boot) em todos os hosts
+disponíveis, com `estado-iommu.sbatch` (um job curto por host, sem medição). **Previsão:** se a tradução DMA reduz a
+banda, os hosts com GPU em grupo `DMA`/`DMA-FQ` ficam abaixo dos pares da mesma classe de enlace na campanha formal
+(Gen3 ×16: Saude 12,0; Blaise 10,1; Hype5 9,1; Cidia 7,3 GB/s, H2D fixada em 256 MiB; Gen4 ×16: 23,9 a 28,0 GB/s).
+Se um host com tradução DMA ficar no topo da classe, ou um sem tradução ficar no fundo, H4 perde força. Continua sendo
+associação: sem desligar o IOMMU (exige administrador), a causa não fica provada.

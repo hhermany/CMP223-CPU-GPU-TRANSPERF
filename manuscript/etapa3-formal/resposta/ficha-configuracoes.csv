@@ -1,0 +1,12 @@
+node,gpu,enlace,cpu,t_1KiB_us,alpha_us,pinned_H2D,pinned_D2H,pageable_H2D,pageable_D2H,pageable_sobre_pinned_min,n_meia_prev_KiB,n_meia_obs_KiB,pinned_compensa_H2D_desde_KiB
+beagle,GTX 1080 Ti,Gen2 ×8,Intel Xeon E5-2650 0,8.3,6.71,3.2,3.4,2.8,3.1,0.88,26.8,33.5,64
+saude,GTX 1080 Ti,Gen3 ×16,Intel Xeon E5-2620 v4,7.0,6.34,12.0,13.2,8.8,11.2,0.73,87.8,90.6,64
+cidia,RTX 2080 Ti,Gen3 ×16,Intel Xeon Silver 4208,5.8,5.39,7.3,7.9,4.6,4.4,0.56,44.7,46.3,64
+poti2,RTX 4070,Gen4 ×16,Intel Core i7-14700KF,3.6,3.44,23.9,26.3,14.9,14.4,0.55,86.5,98.3,64
+tupi4,RTX 4090,Gen4 ×16,Intel Core i9-14900KF,3.7,3.54,23.9,26.3,15.5,14.8,0.56,87.9,99.3,64
+grace2,L40S,Gen4 ×16,Neoverse-V2,8.4,8.21,26.3,26.3,15.3,10.9,0.42,228.2,226.7,64
+lunaris,RX 7900 XT,Gen4 ×16,AMD Ryzen Threadripper PRO 5965WX 24-Cores,42.3,18.87,27.8,28.1,18.6,18.7,0.66,504.4,577.5,16
+sirius,RX 7900 XT,Gen4 ×16,AMD Ryzen 9 3950X 16-Core,40.4,16.76,28.0,25.5,18.2,17.3,0.65,1089.3,1094.7,1
+hype5,Tesla K80,Gen3 ×16,Intel Xeon E5-2650 v3,9.8,9.19,9.1,10.2,8.1,8.4,0.83,88.9,93.4,64
+draco3,Tesla K20m,Gen2 ×16,Intel Xeon E5-2640 v2,11.7,11.27,6.2,6.7,2.9,2.5,0.37,76.6,75.7,64
+blaise,Tesla P100,Gen3 ×16,Intel Xeon E5-2699 v4,9.6,8.18,10.1,11.2,9.1,11.0,0.91,98.6,88.0,64
