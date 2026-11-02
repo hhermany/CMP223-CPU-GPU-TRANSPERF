@@ -1,0 +1,172 @@
+---
+title: "Campanha formal: modelos lineares, comparação de alternativas e alocação de variação"
+subtitle: "CMP223 — Transferências RAM–GPU no PCAD · Henrique Hermany · PPGC/UFRGS"
+date: "Gerado em `r format(Sys.time(), '%d/%m/%Y %H:%M %Z')`"
+output:
+  html_document:
+    toc: true
+    self_contained: true
+params:
+  tabela: "manuscript/etapa3-formal/medias-por-job/medias-por-job-formal.csv"
+  enlace: "presentation/etapa2/figuras/enlace-banda-hosts.csv"
+  saida: "manuscript/etapa3-formal/modelos"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.width = 10, fig.height = 6.5, dpi = 120)
+suppressPackageStartupMessages({library(readr); library(dplyr); library(tidyr); library(ggplot2)})
+tema <- theme_minimal(base_size = 11) + theme(panel.grid.minor = element_blank(), legend.position = "bottom")
+gpu <- c(beagle = "GTX 1080 Ti", saude = "GTX 1080 Ti", cidia = "RTX 2080 Ti", poti2 = "RTX 4070", tupi4 = "RTX 4090",
+         grace2 = "L40S", lunaris = "RX 7900 XT", sirius = "RX 7900 XT", hype5 = "Tesla K80", draco3 = "Tesla K20m", blaise = "Tesla P100")
+dir.create(params$saida, showWarnings = FALSE, recursive = TRUE)
+salvar <- function(df, nome) write_csv(df, file.path(params$saida, nome))
+```
+
+## Dados
+
+Média de cada job em cada condição, extraída dos 442 pacotes brutos da campanha formal (`analysis/tabela_jobs.py`, SHA256 de cada pacote e CSV conferidos). O job é a unidade amostral: as 30 repetições de uma condição dentro de um job não são réplicas independentes.
+
+```{r dados}
+d <- read_csv(params$tabela, show_col_types = FALSE) |> mutate(host = factor(node, levels = names(gpu)))
+stopifnot(nrow(d) == 442 * 160)
+d |> count(node, name = "linhas") |> mutate(jobs = linhas / 160) |> knitr::kable()
+```
+
+## 1. Modelo linear de custo: t = c₀ + α·K + B/β
+
+O modelo clássico de transferência separa um custo fixo por chamada (α, latência) e um custo proporcional ao volume (1/β, inverso da banda): com K chamadas que dividem o mesmo B, t = c₀ + α·K + B/β. É linear nos parâmetros. Para cada host, memória e direção, ajustamos por mínimos quadrados ponderados com peso 1/t² (erro relativo, porque t vai de microssegundos a dezenas de milissegundos), **nos jobs de índice ímpar**, e avaliamos a previsão da média das condições **nos jobs de índice par**, que o ajuste não viu.
+
+```{r modelo-ab}
+d <- d |> mutate(treino = index %% 2 == 1)
+ajusta <- function(df) lm(mean_ms ~ k + bytes, data = df, weights = 1 / mean_ms^2)
+erro_teste <- function(fit, teste) {
+  tab <- teste |> group_by(bytes, k) |> summarise(obs = mean(mean_ms), .groups = "drop")
+  tab$pred <- predict(fit, newdata = tab)
+  tab |> mutate(rel = (pred - obs) / obs)
+}
+ab <- d |> group_by(node, memory, direction) |> group_modify(function(g, key) {
+  fit <- ajusta(filter(g, treino)); e <- erro_teste(fit, filter(g, !treino)); ci <- confint(fit)
+  tibble(c0_us = 1000 * coef(fit)[1], alpha_us = 1000 * coef(fit)[["k"]],
+         alpha_lo = 1000 * ci["k", 1], alpha_hi = 1000 * ci["k", 2],
+         beta_GBps = 1 / (coef(fit)[["bytes"]] * 1e6), beta_lo = 1 / (ci["bytes", 2] * 1e6), beta_hi = 1 / (ci["bytes", 1] * 1e6),
+         erro_mediano = median(abs(e$rel)), erro_p90 = quantile(abs(e$rel), 0.9), erro_max = max(abs(e$rel)))
+}) |> ungroup()
+salvar(ab, "modelo-alfa-beta.csv")
+ab |> filter(direction == "H2D") |> mutate(across(c(c0_us, alpha_us, beta_GBps), ~ round(.x, 2)), across(starts_with("erro"), ~ sprintf("%.1f%%", 100 * .x))) |>
+  select(node, memory, c0_us, alpha_us, beta_GBps, erro_mediano, erro_p90, erro_max) |> knitr::kable(caption = "H2D: parâmetros (ajuste nos jobs ímpares) e erro relativo da previsão nos jobs pares")
+```
+
+**Interpretação (escrita depois de ver os resultados).** Com memória pinned em H2D, o modelo de um regime prevê os jobs retidos com erro relativo mediano de 2% a 5% nos hosts NVIDIA. Nas GPUs AMD o erro é maior (Sirius 11%, Lunaris 16%): o custo fixo por cópia é mais alto e o comportamento com o volume não segue uma reta só. O β estimado reproduz a banda de saturação medida e se agrupa pela classe de enlace PCIe (figura abaixo); o α, de 3 a 19 µs por chamada, é o custo que torna caro fracionar volumes pequenos.
+
+```{r beta-enlace, fig.height = 5}
+en <- read_csv(params$enlace, show_col_types = FALSE) |> distinct(node, link)
+ab |> filter(memory == "pinned") |> left_join(en, by = "node") |>
+  ggplot(aes(beta_GBps, reorder(paste(node, gpu[node]), beta_GBps), colour = link, shape = direction)) +
+  geom_point(size = 3) + geom_errorbarh(aes(xmin = beta_lo, xmax = beta_hi), height = 0.2) +
+  labs(x = "β estimado, pinned (GB/s), IC95% do ajuste", y = NULL, colour = "Enlace PCIe", shape = NULL,
+       title = "Banda assintótica β do modelo linear, por host") + tema
+```
+
+**Erro por regime de volume.** Onde o modelo de um só regime erra mais:
+
+```{r erro-regime}
+erros1 <- d |> group_by(node, memory, direction) |> group_modify(function(g, key) erro_teste(ajusta(filter(g, treino)), filter(g, !treino))) |> ungroup()
+ggplot(erros1 |> filter(k == 1), aes(bytes / 1024, 100 * rel, colour = memory)) + geom_hline(yintercept = 0, colour = "grey50") +
+  geom_line(aes(linetype = direction)) + facet_wrap(~ paste(node, gpu[node]), ncol = 4) + scale_x_log10() +
+  labs(x = "B (KiB, escala log)", y = "erro relativo da previsão (%)", colour = NULL, linetype = NULL,
+       title = "Modelo de um regime: erro nos jobs retidos, K = 1") + tema
+```
+
+### Modelo de dois regimes
+
+O caminho pageable muda de comportamento com o volume (cópia por buffer intermediário). Testamos dois regimes: o mesmo modelo ajustado separadamente abaixo e a partir de um volume de corte B*. **B* é escolhido só nos jobs de ajuste** (menor erro relativo mediano no próprio ajuste, entre os 8 cortes possíveis); a avaliação continua nos jobs retidos.
+
+```{r dois-regimes}
+dois <- d |> group_by(node, memory, direction) |> group_modify(function(g, key) {
+  tr <- filter(g, treino); te <- filter(g, !treino); cortes <- sort(unique(g$bytes))[3:10]
+  erro_corte <- sapply(cortes, function(b) {
+    e1 <- erro_teste(ajusta(filter(tr, bytes < b)), filter(tr, bytes < b)); e2 <- erro_teste(ajusta(filter(tr, bytes >= b)), filter(tr, bytes >= b))
+    median(abs(c(e1$rel, e2$rel))) })
+  b <- cortes[which.min(erro_corte)]
+  e <- bind_rows(erro_teste(ajusta(filter(tr, bytes < b)), filter(te, bytes < b)), erro_teste(ajusta(filter(tr, bytes >= b)), filter(te, bytes >= b)))
+  tibble(corte_KiB = b / 1024, erro_mediano_2r = median(abs(e$rel)), erro_p90_2r = quantile(abs(e$rel), 0.9), erro_max_2r = max(abs(e$rel)))
+}) |> ungroup() |> left_join(select(ab, node, memory, direction, erro_mediano, erro_p90, erro_max), by = c("node", "memory", "direction"))
+salvar(dois, "modelo-dois-regimes.csv")
+dois |> group_by(memory, direction) |> summarise(
+  `1 regime: mediana do erro mediano` = sprintf("%.1f%%", 100 * median(erro_mediano)), `2 regimes` = sprintf("%.1f%%", 100 * median(erro_mediano_2r)),
+  `1 regime: pior p90` = sprintf("%.1f%%", 100 * max(erro_p90)), `2 regimes: pior p90` = sprintf("%.1f%%", 100 * max(erro_p90_2r)), .groups = "drop") |>
+  knitr::kable(caption = "Erro relativo da previsão nos jobs retidos, resumido sobre os 11 hosts")
+```
+
+**Interpretação.** Dois regimes reduzem o erro mediano sobretudo no caminho pageable (de cerca de 10–11% para 3,5%), o que é coerente com a mudança de comportamento do pageable com o volume. O pior percentil 90 continua alto em alguns hosts (Lunaris e Draco3), onde o pageable tem quedas que dois regimes não descrevem. Os cortes escolhidos variam entre hosts; não há um volume de transição universal.
+
+## 2. Comparação de alternativas com IC: pinned × pageable e K × K = 1
+
+Comparação pareada por job (Jain, cap. 13, observações pareadas): em cada job, as duas alternativas foram medidas na mesma alocação. Usamos o log da razão das médias do job; a média entre jobs e seu IC t viram uma razão geométrica com IC95%.
+
+```{r pareada}
+par_ic <- function(x) { J <- length(x); m <- mean(x); h <- qt(0.975, J - 1) * sd(x) / sqrt(J); c(exp(m), exp(m - h), exp(m + h)) }
+pp <- d |> select(node, job, bytes, direction, k, memory, mean_ms) |> pivot_wider(names_from = memory, values_from = mean_ms) |>
+  mutate(lr = log(pageable / pinned)) |> group_by(node, direction, k, bytes) |>
+  summarise(J = n(), razao = par_ic(lr)[1], lo = par_ic(lr)[2], hi = par_ic(lr)[3], .groups = "drop") |>
+  mutate(veredito = case_when(lo > 1 ~ "pinned mais rápido", hi < 1 ~ "pageable mais rápido", TRUE ~ "sem diferença detectável"))
+salvar(pp, "pinned-vs-pageable-pareado.csv")
+pp |> count(node, veredito) |> pivot_wider(names_from = veredito, values_from = n, values_fill = 0) |> knitr::kable(caption = "Das 80 comparações por host (10 B × 2 D × 4 K)")
+```
+
+```{r pareada-fig}
+ggplot(pp |> filter(k == 1), aes(bytes / 1024, razao, colour = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
+  geom_ribbon(aes(ymin = lo, ymax = hi, fill = direction), alpha = 0.25, colour = NA) + geom_line() +
+  facet_wrap(~ paste(node, gpu[node]), ncol = 4) + scale_x_log10() + scale_y_log10() +
+  labs(x = "B (KiB, escala log)", y = "latência pageable / pinned (razão geométrica, IC95%)", colour = NULL, fill = NULL,
+       title = "Pinned × pageable, K = 1: acima de 1, pinned é mais rápido") + tema
+```
+
+```{r cruzamento}
+cruz <- pp |> filter(k == 1) |> group_by(node, direction) |> arrange(bytes) |>
+  summarise(`menor B com pinned mais rápido (KiB)` = suppressWarnings(min(bytes[veredito == "pinned mais rápido"] / 1024)),
+            `B com pageable mais rápido (KiB)` = paste(bytes[veredito == "pageable mais rápido"] / 1024, collapse = " "), .groups = "drop")
+salvar(cruz, "cruzamento-pinned.csv"); knitr::kable(cruz)
+```
+
+**Interpretação.** Nos 9 hosts NVIDIA o padrão é o mesmo: pinned é mais rápido em 62 de 80 comparações, e pageable é mais rápido em H2D com volumes de até 16 KiB (em todos os K), com IC95% excluindo a igualdade. Nas duas GPUs AMD, pinned nunca é mais lento: Sirius 80/80; Lunaris 74/80 e 6 sem diferença detectável. A diferença entre fabricantes nas cópias pequenas H2D é um achado novo; a causa provável está na implementação do driver para cópias pageable pequenas, mas isso não foi testado.
+
+```{r k-pareado}
+kk <- d |> select(node, job, bytes, memory, direction, k, mean_ms) |> group_by(node, job, bytes, memory, direction) |>
+  mutate(lr = log(mean_ms / mean_ms[k == 1])) |> ungroup() |> filter(k > 1) |> group_by(node, memory, direction, k, bytes) |>
+  summarise(razao = par_ic(lr)[1], lo = par_ic(lr)[2], hi = par_ic(lr)[3], .groups = "drop") |>
+  mutate(veredito = case_when(lo > 1 ~ "K maior mais lento", hi < 1 ~ "K maior mais rápido", TRUE ~ "sem diferença detectável"))
+salvar(kk, "k-vs-k1-pareado.csv")
+kk |> count(node, veredito) |> pivot_wider(names_from = veredito, values_from = n, values_fill = 0) |> knitr::kable(caption = "Das 120 comparações por host")
+```
+
+## 3. Alocação de variação no fatorial (ANOVA)
+
+Para cada host, o log da média de cada job em cada condição é decomposto pelo fatorial completo B × M × D × K mais o job (alocação) como bloco, como na alocação de variação de Jain para projetos fatoriais. O desenho é balanceado (cada job mede as 160 condições), então as somas de quadrados são únicas. O resíduo é a interação job × condição.
+
+```{r anova}
+av <- d |> group_by(node) |> group_modify(function(g, key) {
+  g <- g |> mutate(across(c(bytes, k, job), factor))
+  a <- anova(lm(log(mean_ms) ~ job + bytes * memory * direction * k, data = g))
+  tibble(termo = trimws(rownames(a)), ss = a[["Sum Sq"]]) |> mutate(pct = 100 * ss / sum(ss))
+}) |> ungroup()
+salvar(av, "alocacao-variacao.csv")
+av |> mutate(termo = recode(termo, bytes = "B", memory = "M", direction = "D", k = "K", job = "job (alocação)", Residuals = "resíduo") |>
+               gsub(pattern = "bytes", replacement = "B") |> gsub(pattern = "memory", replacement = "M") |> gsub(pattern = "direction", replacement = "D") |>
+               gsub(pattern = ":k", replacement = ":K") |> gsub(pattern = "^k:", replacement = "K:")) |>
+  group_by(termo) |> summarise(`% mediana entre hosts` = round(median(pct), 3), `% mínimo` = round(min(pct), 3), `% máximo` = round(max(pct), 3)) |>
+  arrange(desc(`% mediana entre hosts`)) |> head(12) |> knitr::kable(caption = "Porcentagem da variação total do log da latência")
+```
+
+**Interpretação.** O volume B responde por 63% a 90% da variação do log da latência (mediana de 82% entre os hosts), o número de chamadas K por 5% a 24% (mediana de 11%) e a interação B × K por 4% a 10%: o custo fixo por chamada pesa mais nos volumes pequenos. A memória e suas interações com B ficam abaixo de 1,4%, e a direção, abaixo de 0,2%. O job (alocação) explica no máximo 0,006% e o resíduo, no máximo 0,044%; o maior resíduo é o do Lunaris, coerente com a alocação anômala do job 833832. Em escala log, as diferenças entre alocações são pequenas diante dos efeitos dos fatores, embora possam levar uma condição pequena para fora da meta de precisão.
+
+## Limites
+
+Os parâmetros α e β descrevem o serviço observado pelo host até a conclusão, não o hardware isoladamente. O IC dos parâmetros vem do ajuste com as médias de job do treino, sem modelar a dependência entre condições do mesmo job. As interpretações foram escritas depois de ver os resultados e são descritivas; o único teste com previsão registrada antes é o da campanha formal. As comparações pareadas são individuais por condição, sem correção para múltiplas comparações. A ANOVA usa o log da latência; as porcentagens se referem a essa escala.
+
+## Proveniência
+
+```{r proveniencia}
+tools::md5sum(c(params$tabela, params$enlace))
+sessionInfo()
+```

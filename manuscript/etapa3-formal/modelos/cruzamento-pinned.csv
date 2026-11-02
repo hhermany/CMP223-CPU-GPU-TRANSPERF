@@ -1,0 +1,23 @@
+node,direction,menor B com pinned mais rápido (KiB),B com pageable mais rápido (KiB)
+beagle,D2H,1,
+beagle,H2D,64,1 4 16
+blaise,D2H,1,
+blaise,H2D,64,1 4 16
+cidia,D2H,1,
+cidia,H2D,64,1 4
+draco3,D2H,1,
+draco3,H2D,64,1 4 16
+grace2,D2H,1,
+grace2,H2D,64,1 4 16
+hype5,D2H,1,
+hype5,H2D,64,1 4 16
+lunaris,D2H,16,
+lunaris,H2D,16,
+poti2,D2H,1,
+poti2,H2D,64,1 4 16
+saude,D2H,1,
+saude,H2D,64,1 4 16
+sirius,D2H,1,
+sirius,H2D,1,
+tupi4,D2H,1,
+tupi4,H2D,64,1 4 16
