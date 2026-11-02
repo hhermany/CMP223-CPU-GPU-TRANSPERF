@@ -1,0 +1,40 @@
+{
+ "lundiag": {
+  "feitos": 40,
+  "planejados": 40,
+  "anomalos": 0,
+  "anomalos_secundaria": 0,
+  "wilson95": [
+   0.0,
+   0.08762160119728664
+  ],
+  "precisao_na_meta": 158,
+  "condicoes": 160
+ },
+ "numa": {
+  "feitos": 25,
+  "planejados": 40,
+  "hosts_completos": {
+   "cidia": {
+    "razao": 1.082920648151041,
+    "ic_exclui_1": 32,
+    "condicoes": 32,
+    "relevante": true
+   },
+   "draco3": {
+    "razao": 1.0052280051270142,
+    "ic_exclui_1": 11,
+    "condicoes": 32,
+    "relevante": false
+   }
+  }
+ },
+ "repl": {
+  "feitos": 45,
+  "planejados": 55
+ },
+ "xval": {
+  "feitos": 27,
+  "planejados": 33
+ }
+}
