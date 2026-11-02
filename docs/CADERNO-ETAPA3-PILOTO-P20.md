@@ -403,3 +403,13 @@ Recibos em `manuscript/entrega-etapa2-20261030/`; arquivos no PCAD em `~/cmp223-
 ## Bibliografia conferida — 02/11/2026
 
 As sete referências de `report/referencias.bib` foram conferidas em fontes externas. **Erro corrigido:** o título do capítulo do ERAD-RS 2020 era "Controle Experimental em Computação de Alto Desempenho"; o correto é "Boas Práticas para Experimentos Computacionais de Alto Desempenho" (Minicursos da XX ERAD-RS, SBC, p. 1–19). Acrescentados DOI (Kalibera e Jones; Hoefler e Belli; Danalis et al.), páginas e local. Sem DOI onde a fonte não o confirmou (Gregg e Hazelwood; ERAD). Falta o autor compilar no Overleaf.
+
+## Afinidade NUMA: Cidia completa (10 de 10 jobs) — 02/11/2026
+
+Resultado por host, permitido pelo plano (análise por host); Draco3, Grace2 e Hype5 ainda em coleta. Saída provisória fora do repositório (`~/cmp223-numa-cidia-parcial`); a oficial será gerada ao fim da campanha.
+
+**Evidência:** regra de decisão registrada: razão mediana tempo(CPU 0)/tempo(CPU local) nas condições pinned com B ≥ 4 MiB = **1,083**, com o IC95% excluindo 1 em **32 de 32** condições → efeito **relevante** pela regra (> 1,05 e maioria dos IC). Direção a prevista: CPU no nó da GPU mais rápida. Em todas as faixas de volume, memória e direção, a razão mediana fica entre 1,01 e 1,11, sem nenhum IC abaixo de 1. Banda em 256 MiB, K = 1: pinned H2D 7,28 → 7,90 GB/s; pinned D2H 7,93 → 8,55 GB/s; pageable H2D sem diferença (1,002). **Conferência da colocação da memória:** nos jobs com CPU local, 99% das alocações (numa_hit) ocorreram no nó da GPU; com CPU 0, 2%: a memória acompanhou a CPU, como suposto.
+
+**Previsão específica refutada:** tínhamos previsto que, se a afinidade explicasse a saturação baixa da Cidia (7,3 GB/s em Gen3 ×16, contra 12,0 no Saude), a Cidia com CPU local chegaria perto de 12 GB/s. Chegou a 7,9. A afinidade explica cerca de 8%, não a diferença para o Saude, que segue sem explicação.
+
+**Interpretação permitida:** na Cidia, rodar o processo no nó NUMA da GPU reduz o tempo de cópia em cerca de 8% com memória fixada e volumes grandes; a campanha formal, feita com a CPU 0, mede essa configuração cerca de 8% mais lenta do que ela pode ser. **Não se pode afirmar:** o tamanho do efeito nos outros três hosts (em coleta) nem a causa da saturação baixa da Cidia.
