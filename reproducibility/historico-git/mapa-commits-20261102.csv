@@ -1,0 +1,186 @@
+commit_antigo,commit_novo,conteudo_identico,arquivos_revisados,data_autor,data_registro,assunto_novo
+1a0a7a022ae58aa3c844ade99d2c7216a6362013,1a0a7a022ae58aa3c844ade99d2c7216a6362013,1,,1788492303 +0000,1788492303 +0000,etapa 1: estruturar experimento RAM GPU reprodutivel
+53318b60a9ed3a746eefd26363b1f1f9a2d6c3ad,53318b60a9ed3a746eefd26363b1f1f9a2d6c3ad,1,,1788495781 +0000,1788495781 +0000,refine RAM to GPU transfer experiment and provenance
+b99f13dc92fa696320c90cb1c9b0a6186f9c4b39,b99f13dc92fa696320c90cb1c9b0a6186f9c4b39,1,,1788498252 +0000,1788498252 +0000,corrigir escopo e protocolo de transferencias RAM GPU
+85cc45e3bfe7d3b8f699047812c7ddbf3092d8b6,85cc45e3bfe7d3b8f699047812c7ddbf3092d8b6,1,,1788499794 +0000,1788499794 +0000,Correções metodológicas: verificação H2D completa + proveniência automática + docs
+d044f13309d63f872a1dd67abf4e91a4097ce653,d044f13309d63f872a1dd67abf4e91a4097ce653,1,,1788499850 +0000,1788499850 +0000,corrigir verificação H2D pós-medição; capturar git_revision automaticamente; registrar plano de máqu
+d77b1626eaef53bc3e1833b6c580f023bd344f0e,d77b1626eaef53bc3e1833b6c580f023bd344f0e,1,,1788499947 +0000,1788499947 +0000,atualizar proposal com correções metodológicas de 04 de setembro
+b829d66177364f25b3729700de52501bea8b3937,b829d66177364f25b3729700de52501bea8b3937,1,,1788579177 -0300,1788579177 -0300,document PCAD Guix CUDA smoke test
+4958406c97ac0b0009eae8af74ef707e4eb33f82,0225ca2debeeb6dfe48a12b18704523050616112,1,,1788585845 +0000,1788585845 +0000,"docs: fix PCAD README (Nix→Guix), preserve Guix provenance in collector, add integration plan"
+7b6428a06284ee9ebab93264f949ab204108b098,84ef950f57531f7c3baf038da29517e58c9aea26,1,,1788587487 +0000,1788587487 +0000,"pcad: reescrever orquestrador com integracao Guix-CUDA-Slurm, preflight e proveniencia"
+a3b661cc4a2dbc430af47d0269bec58838caf9cc,e9940e4e0071077cf9210104bd674a72c6c1cbca,1,,1788725116 -0300,1788725116 -0300,Merge pull request #1 from hhermany/pcad-guix-slurm-automation
+c9b00c71b07f8fbeff826a285001c230409e9b9c,f941b45d8fac5cb7afa882061799f36bdea8d917,1,,1788725800 -0300,1788725800 -0300,results: add PCAD poti4 pilot summary
+13b164fbd49e8cab238913890f2c72abc53aec9f,ff1cc2d4aefbe606ea01d97588dd317af21874d4,1,,1789095380 -0300,1789095380 -0300,docs: add etapa 1 proposal and presentation
+3be391ffc7fdfbc948c7a4dcb99f41b6f10a9d60,f558f9e395c8addbe77d640e1cc69a663e7fadf6,1,,1788727988 +0000,1788727988 +0000,"docs: adicionar fundamentacao oficial, referencias e checklist pre-campanha"
+15ef2234bf7384b5cde9e5993fe8e055d3eecae1,ba485ab88cfc48d5f4de9bbc691d098374eae621,1,,1788730549 +0000,1788730549 +0000,"docs: corrigir justificativa de n=30 (Georges+Hoefler), remover alegacao SHOC, corrigir nome do scri"
+8dadcc83ac867ecc09e0e7dff8ef5977cacb1fcf,168b944db76091924e891489110bf56b1506d890,1,,1788730995 -0300,1788731190 -0300,fix: adicionar -allow-unsupported-compiler para CUDA 12.4 com GCC > 11
+7b0e92a93d9948d6e89af793eb512fb2e27c1acc,043e8663921b4dfd6eee9bc1d6ef819e1aec2cec,1,,1788732437 -0300,1788732437 -0300,campaigns: recuperar evidencia bruta do piloto poti4 (job 819536)
+c4ea6b9d4008ea9874d21059ad7c95c9736f682a,dd07d819b099d647e4bd6ba4b895c73a2dd3cdb8,1,,1788732882 -0300,1788732882 -0300,fix: copiar binario ja compilado do Sisyphus em vez de compilar no node
+ef2fc38f2935d681f815645f5c167e18b358de08,1d304a08f98328de30f6ad4afd1c735e750b1f19,1,,1788733067 -0300,1788733067 -0300,fix: copiar binario compilado do Sisyphus
+ab2d6d52301b71a1c573d4110aed5fda2613823d,436eda0bd85ab4405a45716706e500779cf3cfcb,1,,1788737602 -0300,1788737602 -0300,fix: versionar jobs/*.slurm (estava bloqueado por .gitignore); corrige compilacao CUDA (GCC11/Guix) 
+59fb713928189f0faffb09aef8c1d38d7f1a4e71,666fae1a21e9bdaed36ad7a95fd71af1f725255e,1,,1788738073 -0300,1788738073 -0300,fix(slurm): detectar nvcc dinamicamente via PATH em vez de CUDA_HOME fixo (cada maquina do lab tem v
+163a3d61fbcc94a891090db3088b35a69a361157,69bd84ba8ef738e9a9556eef094abb8746900cbe,1,,1788738816 -0300,1788738816 -0300,fix(slurm): capturar benchmark.stderr no log e copiar resultados parciais mesmo quando a coleta falh
+33f61ea994a4a9877a89a66da09ef6abe45c4ec2,2e6c8d632b101f32c002bc589978de69722a6964,1,,1788740256 -0300,1788740256 -0300,"fix(slurm): compilar com g++-11 nativo em vez de Guix (Guix linka contra sua propria glibc, causando"
+bcde1d22070addb324937b569d88b6fbe3e41c28,1461037506f40e48f0ffc20d5bebfa171e846c5c,1,,1788741074 -0300,1788741074 -0300,fix(slurm): capturar git commit/branch/dirty dinamicamente do PROJECT_ROOT (auto-deteccao do coletor
+e948b9d95d00c649e19c6b86ada2c68bc2fe78f4,bceacbf865f065dd50322b6623e141309f57c48e,1,,1788741518 -0300,1788741518 -0300,"campaigns: adicionar campanha formal n=30 no beagle (GTX 1080 Ti, job 819583)"
+d67edb5ef77ef7c4264aded9787540db2d0e35c1,8a50eb9cc76b1a95cc8085b88104c7370e4c96c7,1,,1788741747 -0300,1788741747 -0300,refactor(slurm): generalizar script formal (remover partition/job-name fixos) para reutilizar em qua
+a2a14d38895a08c1939d5b34f063488091ac3a1a,b66d494139293af13034c7cc8ebd2464bdfd23ae,1,,1788745408 -0300,1788745408 -0300,"campaigns: adicionar campanha formal n=30 no poti2 (RTX 4070, job 819587)"
+c2201660a1e7dc8170f7a9fdd4bfaa677a12e601,02b853bbbfe04fd259d0dd7098f549da86336ba6,1,,1788745671 -0300,1788745671 -0300,"campaigns: adicionar campanha formal n=30 no cidia (RTX 2080 Ti, job 819588)"
+108edd8bf9ef05f08fdb0a060e5721e5de1633f4,8ae3e2f75875bb6e8c48dec6995aec7a56d4345e,1,,1788746584 -0300,1788746584 -0300,fix(coletor): tratar OSError ao executar comandos auxiliares (evita perder campanha inteira por 'Exe
+80834f8bcaa0bc5d437ca496b06f7ec91ee805b6,025eecd3f18e522fafe52e6c6da784d742407c75,1,,1788746700 -0300,1788746700 -0300,"campaigns: adicionar campanhas formais n=30 no tupi3 (RTX 4090) e grace1 (L40S, ARM), completando as"
+77d4b04d9fafac1313412790ca3b31c893b79557,a2bba44b497f882403634f9bba47d8b4dd527059,1,,1788747692 -0300,1788747692 -0300,analysis: adicionar script de analise e resultados comparativos das 5 maquinas (correlacao com link 
+63c8ba515e1b49a42ba1fb57f28e6b3608d6d848,a874424c4ad14f29f7796954428d7c9172751816,1,,1788757090 -0300,1788757090 -0300,"Adiciona extensao AMD/ROCm com deteccao automatica de acelerador, corrige bug de extensao de arquivo"
+6eb0c98aa2782f857182d01ba438b508d051ecf7,b5696a57181e00657102e310fd878f2fdffc17c4,1,,1788758551 -0300,1788758551 -0300,"Adiciona inventario de maquinas AMD/Tesla, identificacao de GPU no log do job, e captura de ASPM/per"
+d61bd1cbe81c994fa5d6ccdf1d83ed42ac5d232b,409971cb4548bdad2ceb1245c28fd802fe1c37a0,1,,1788759574 -0300,1788759574 -0300,"Corrige achados do smoke test real em lunaris: bug de case-sensitivity no rocm-smi, captura de PCIe "
+4fdfed5e175aa320950212dcd46713e090d5ba2a,0ccf3547f624865cb2fdc47873d4bd307ed06c82,1,,1788796475 -0300,1788796475 -0300,"Corrige metodologia de N: verificacao de precisao real (IC95%) por maquina, corrige alegacao de marg"
+11adab41be65720f6264febea223a0830391824a,d6e395f4c839a70ce487f73316a4dfc30d9a1b1c,1,,1788798849 -0300,1788798849 -0300,"Integra campanha formal AMD (lunaris, N=50) na analise: resultado real 19/20 dentro da meta de preci"
+c5e15fccfc0b89a8d0b8f937680bcf94094b46b7,2affc15511b976426515a9c6600deeef6a00a8fb,1,,1788805774 -0300,1788805774 -0300,"Adiciona campanhas formais Tesla (hype5/K80 N=50, draco1/K20m N=60)"
+d2ae9587114d4adbf97215e2f9e2d1a799cb30d6,d24e163074b93fb89ba1cad183e0ee06c53c0a6f,1,,1788807955 -0300,1788807955 -0300,docs: confirmar cobertura completa dos modelos de GPU do PCAD
+8ac548aa1f73b89372d9da0708c855893d4233e9,5d83d128885084dc55dbcfb76ff5e10947745bce,1,,1788809146 -0300,1788809146 -0300,docs: registrar geracao/lanes PCIe e throughput nominal por fabricante
+ff482b4b63a54c021b767e073d8c02546febaae8,e1922466e8b6f4bf6fb623eccf8222cff830a2b1,1,,1788894608 -0300,1788894608 -0300,"docs: reclassifica ""campanha formal"" como ""campanha de validação"", corrige checklist de pré-campanha"
+e9d73cc21dc47b660fc26e6573cd864fd1b1bce9,e68f5f266c76779f5f65b0f9fafd0236a8f06af4,1,,1788895667 -0300,1788895667 -0300,"fix: corrige script de backfill do pcie_confirmed (v2, sem leitura de sysfs a frio) e homogeneiza as"
+3ed616f6db958930d8d87fe89a738425bf412917,7dd7a16f9243d99174cdd6da40a00ca9544cc1b6,1,,1788897490 -0300,1788897490 -0300,"feat: adiciona orquestracao Snakemake do pipeline (preflight, piloto, dimensionar N, campanha, valid"
+262e168a63f352ece20ec8c841bebc8a9d4f4a4b,baa32af7f3a061a0385ffc8ae99d05f49fa7f46b,1,,1788898038 -0300,1788898038 -0300,fix: adiciona --exclusive aos jobs Slurm e documenta a lacuna de isolamento em cidia/shared
+d09b97de626b33116ff94b83174f0dbf3e5f3788,643d2e53d2b28ce25f29ebb3bf00419f94023044,1,,1788911738 -0300,1788911738 -0300,docs: registra N=40 para blaise a partir do piloto real e atualiza documentacao desatualizada
+a6d3b5512e6d2fd30b171bcf53b97ecba768383e,ee3ea4a1a0d783708110b639bde0e44f510e562b,1,,1788914288 -0300,1788914288 -0300,chore: ignora .slurm gerados por campanha e limpa arquivos soltos nao versionados
+2a812698fb63f71104ffa05feffe9eb5014c3b67,f547f473ffdd59e2353054f136cef3e1774ddbae,1,,1788914928 -0300,1788914928 -0300,docs: completa a tabela de estrutura do README com pastas reais que faltavam
+bfe598e7d62afdf71c899967bd4f6942901e6013,d4bd010cbea709b915cd13927f08bde0ad58f8bb,1,,1788917241 -0300,1788917241 -0300,docs: firma H2D como objeto principal e D2H como complementar; atualiza PCIe confirmado do blaise
+e6856b13f98a8212d20f1277458fca53b503646e,e0e2be62f1d845d1fee1b446b0c4071479d9dfd9,1,,1788925900 -0300,1788926301 -0300,"docs: remove referências desatualizadas (Prof. Lucas, AMD, blaise) e sincroniza classificação de mét"
+a977a4aef160d53497d9641e87eea02eebb443c0,3018b2d0dcefdd01f63dd24a6a7d6b04bce97a39,1,,1788927692 -0300,1788927692 -0300,proposal: integra fonte LaTeX completa e PDF final da Proposta V11
+d345c62c985da24de4f783f94109031abc447c7b,691f8c9b7f8d19e826c49ef7ff0cc1f534945626,1,,1788928681 -0300,1788928681 -0300,proposal: atualiza PDF final para REV1 (tabela de memoria das GPUs)
+10e9f7ef98394a25f2f62bcdb0120586b5af1b3b,95a4ac658cf112bcc59b9436c2af86808378fcfa,1,,1788998185 -0300,1788998185 -0300,Implementa desenho fatorial B×M×D×K completo (rodadas 12-16)
+68bf530f1d1292d68008fbc6f53e1f3fdcaddf68,7b7d437de888cc74b5785ca368d288850663d469,1,,1789000018 -0300,1789000018 -0300,Atualiza docs de metodologia para o desenho B×M×D×K e fecha referências
+57d5bdd148d20625f831f5e4f303f4100226c820,b07224cf04e42ca117bfb0f615d8ac6d7b1fb0e2,1,,1789000282 -0300,1789000282 -0300,Adiciona varredura de PCIe por node e campanha de validação do blaise
+d9495b62fd6a31a7f0c60f73f7dc512b689936dd,449608b50feb2ab6d888aba42a9dc20ea56d7ea1,1,,1789011207 -0300,1789011207 -0300,Randomiza direção H2D/D2H junto com B/M/K e fecha notação N/C/n_c
+a02d0557d48db9790cd026fe22364da582553a54,488f4b220d96f441d25f08653d597707d357dbd5,1,,1789012564 -0300,1789012564 -0300,"Documenta smoke tests de hardware real da rodada 18+19 (poti4, lunaris)"
+4f8df0a9feca56bd5195bf622e3106313f96f5c0,8ce4edfbedf2a18a3d93b3f9ec4ab90a648b9096,1,,1789048455 -0300,1789048455 -0300,"Versiona resultados do sweep de PCIe para blaise, cidia, poti1 e poti3"
+207f02dbbf49e38ab83362644bd6f631d4c44376,c1a58963604066dc7a3e9aeb039e33da296a5b91,1,,1789096509 -0300,1789096509 -0300,Adiciona PDF final e slides da Etapa 1 (Proposta) ao diretorio versionado
+17fd634a6f2cecbebd4ca5cbf2bb28370c0d2345,a30be1700ad5cee0960bdebedf211b7af279f146,1,,1789097154 -0300,1789097154 -0300,Remove proposal/CMP223-Etapa1-Proposta-v11.pdf (versao antiga)
+8dfa1eb28f35bc106793650e652b050f734a3db9,41c01821509145925752df48b871cd6bc9b757f4,1,,1792853283 -0300,1792853283 -0300,feat: consolidate etapa 2 experimental framework and preliminary deliverables
+c01f900d255308b17944c71c21f34e6be56f5b4a,576d0e7227452fe011627c44303f3318dadd5759,1,,1792854827 -0300,1792854827 -0300,docs: preserve continuation context and reconcile completed pilot evidence
+58335464daf36e9b0c2b568dd5646211440b7b74,c6a98ee8dc74b20d90bd05c3c9ea6414144f3424,1,,1792857500 -0300,1792857500 -0300,science: review pilot precision and models; preregister fixed calibration
+65727829b6dda03797de61531a20ffe79d31bccf,8db303bc7095edd133074e63891e6ed40e379a3d,1,,1792858674 -0300,1792858674 -0300,fix: stage clock probe before collection and preserve failed calibration
+92416c31fd486ddd93d6ae5939562c6365639f32,34e12ed18b8f46e0dee66f9b6b18b98cf1e6c6b4,1,,1792859552 -0300,1792859552 -0300,fix: resume fixed calibration through live scheduler state
+e5454849d49a424953a6e0ee870c046eb57b4d56,6dfd51d8ef677e992423384aaf7dd985e681d80e,1,,1792859881 -0300,1792859881 -0300,docs: record resumed calibration and first validated battery
+915fdc36cbc5b302aab2f1f7444ec7e3cd73bcea,6bcbd5d060d32fc1e1ba0464d5eccdc5910c23b0,1,,1792869315 -0300,1792869315 -0300,Atualiza relatório com revisão científica de 24/10
+48d71f6d79f294aafb8d10052db579da63806182,b135cc9ab0d4904a56c2388639b4b16160c11d50,1,,1792869488 -0300,1792869488 -0300,Protege pacote contra artefatos operacionais sem rastreamento
+4688fc33c3caffaee694823759bcd331536d1902,d9582bb187c373e2ecfa27126fedf246c63fd867,1,,1792870884 -0300,1792870884 -0300,docs: atualiza estado da calibracao da etapa 2
+c36d25d80074a397682b46fa702c04af52b28dd6,01c489118a5f205e20799dd02278efd171bf12af,1,,1792871623 -0300,1792871623 -0300,docs: alinha preparo da etapa 2 a rubrica Moodle
+1666eaa960b275fabf483ccd2d7bb84ceddf9949,4216d39ec441143dce8f547b19331e94a4b79d2c,1,,1792872248 -0300,1792872248 -0300,presentation: atualiza dados e roteiro da etapa 2
+a71942c584dd837ad416239919b425590370ae35,b0506d3108d1e19e71a6c63546891357ec7b9337,1,,1792887787 -0300,1792887787 -0300,docs: confirma prazo da etapa 2 no Moodle
+c3802ec822e48684b656cb0c331c5ccb87324a38,1f9c148b9a5557853357ead10af239afb6bc7d5b,1,,1792888954 -0300,1792888954 -0300,docs: registra estado atual da calibracao no PCAD
+7614c4be1497bf031d4964aafee3de14438b1f83,934d13c4a788f93367818350ea87dd0b22e8942f,1,,1792894382 -0300,1792894382 -0300,etapa2: preparar pacote parcial revisavel
+4fc2833b71d453a82a150b7211f8018176f0fe23,bdf77f891548c1e57c8d296e08822427cc10fe5b,1,,1792894510 -0300,1792894510 -0300,docs: registra validacao do pacote etapa2
+51a0d0b9352b89a92181094c8ab8f789d3b5df2a,fabebf116f48b0628fce07a60407c22e65bc54a9,1,,1792896385 -0300,1792896385 -0300,docs: reconcile stage 1 history and PCAD status
+36b6eb1788a0908d417164a07a9fcf5863935109,367dbf791d4977e22b85af0ed0a64ac1bfd2b69a,1,,1792896560 -0300,1792896560 -0300,docs: register refreshed package validation
+13e77f609bb9dbd61514a4e5aab4cea1fac62014,6cb9fa144950caae4186ce2423415e89cf2342bc,1,,1792901094 -0300,1792901094 -0300,feat: incorporar calibracao auditada na etapa 2
+9edf341f442ec7c73f261f09a86bc03faa0adf50,f1e81ffc3a2e0db8f20f6a065a2d3e458da62b31,1,,1792901329 -0300,1792901329 -0300,fix: atualizar resumo do pacote da etapa2
+fd754789b57b160b159424ca3d55036169671ed8,02f8f6063892527c6b92a282236334348984422c,1,,1792901415 -0300,1792901415 -0300,docs: registrar validacao final do pacote etapa2
+24941aac46ee5eb74d6f92a98945b688732bd0e5,9c3110d8c5a2fffaf452d28d4a05fce38b3f3711,1,,1792919022 -0300,1792919022 -0300,audit: registrar pos-checks H2D da calibracao
+82dc86b33d871552cffa16209526db8a62b87337,f5aeeea0f2a390f19b074069f3b0c26b50e60373,1,,1792919772 -0300,1792919772 -0300,audit: revisar ordem e estabilidade da calibracao
+87636cc271b5c383d6649cdbe3275c147c9ae33b,43149d384ee0d7b093302de75cc18e6c796dfdf4,1,,1792920000 -0300,1792920000 -0300,docs: atualizar estado do pacote e pendencias da etapa 2
+723147b5ae2ed9f65518b207663d96924c30aec0,85cffb89c8d4023b01bc90dfb55657968b9986e0,1,,1792935581 -0300,1792935581 -0300,analysis: ampliar contraste pinned-pageable da calibracao
+ea5c26d347a23797c6c878773fd0c42651181690,354f138f5680dee71d6bdf15d363cbecc455b1cf,1,,1792935757 -0300,1792935757 -0300,docs: registrar contraste integral e pacote de etapa 2
+bdea814d66dee76324ce81e0d057a64761390b3e,e78a80a765c6202d377011007df5539ad9cfcfb5,1,,1792941188 -0300,1792941188 -0300,Complete scientific review and stage two preparation
+709c201818d6865c590cf9a63c1af147151f45b4,4ba7281068f2df71256f19ff10106fa1d3af65b3,1,,1792941423 -0300,1792941423 -0300,Record validated stage two preparation
+f591c289e12e20469ea7cc7ebc52a18f8028c666,89b0bbeeee7bc8c696ff85b46e8e0326f2aba3dc,1,,1792941643 -0300,1792941643 -0300,Finalize stage two validation status
+a9fcbdfee795710c02b8195a076c8481b6df6831,dbe33b20c65d168dfde35f651655321d52686687,1,,1792943448 -0300,1792943448 -0300,Align stage two review with course materials
+0bd408b0fe3cbe9d49f28ed27d36655b44e0bada,5aa7883bf279383384a6f369a04d0de315de1bf5,1,,1792943827 -0300,1792943827 -0300,Record extracted validation of stage two bundle
+333c9ced20afbee98cfed04102bc7d2ab042bd62,f5e444dff69065f8c8f24f5f61701a2cfc9c6a10,1,,1792944498 -0300,1792944498 -0300,Refresh calibration status and bundle snapshot
+0385ac809d1cf81d7ebf40e01e65eb5e48e085da,5490bf3855108e7abf99c8f836dac1c647bff78d,1,,1792944711 -0300,1792944711 -0300,Record current stage two bundle validation
+e28a89e45e7a423a3c7711306c0aece637c18e58,be9b0580503a4804584f0d1f7876fa6e531214f8,1,,1792949278 -0300,1792949278 -0300,Atualiza evidencias e entregaveis da Etapa 2
+2131850f702415605b26247bd585e49ff306bb55,2e0aceb1977b8e58a60a4691f8762db3962d0db1,1,,1792949674 -0300,1792949674 -0300,Registra validacao da preparacao da Etapa 2
+9b0bef0a989d399e9620fbafb824ea2306c04675,269dfb09251498ec5e88561f61b69e7dccf1ffc5,1,,1792958302 -0300,1792958302 -0300,Finalize Etapa 2 partial review and deck
+783d815a8205cbb624f3fde3a4ca67e5f6eef4ef,d3986cf4cc893267cc0bdc8c09160b41b9ce231d,1,,1792958913 -0300,1792958913 -0300,Record Etapa 2 package validation
+b7751bab1d4a70e7857e83f3e1604345d1a05a01,10a5a83afd8cf1cfeac00768665876ceceaba36d,1,,1792965455 -0300,1792965455 -0300,Refine Etapa 2 evidence and presentation
+57bff386f2068db3d112e464fd2a48686909bcfd,b35db370fbd201fe697b48b2506769495ccd1236,1,,1792965663 -0300,1792965663 -0300,Record Etapa 2 package validation
+4daf32be465d69a65999064579d9319a36280020,4fd6b86274de6237047d9674daee81ca3f35213c,1,,1792987682 -0300,1792987682 -0300,Audit Stage 1 coverage and clarify Etapa 2 evidence
+40280cc304e29d32db413550a4c77fbb8ae04b1d,7f36c4b9255bedb7da9ed8c2658fa29156ac7b39,1,,1792987863 -0300,1792987863 -0300,Record validated Etapa 2 preparation package
+8666513824685aa61daf32bab8ff86ea49f022f1,74d187c2dc67320421cb9c59d48ea07e32f6a06f,1,,1792989218 -0300,1792989218 -0300,Clarify Stage 2 replication status and candidate deck
+822ce6c2d70da196cf2e7403f138dd5a1d5a3388,dc60c90facbe49b8d7eff11e752361d5acf7ae8b,1,,1792989416 -0300,1792989416 -0300,Record Stage 2 candidate package validation
+3b744cd14214c6b38b83bbe71c7472f2275e76cc,04b9c8f7284377d9583b5a75d86ed737fe33c8a7,1,,1793018134 -0300,1793018134 -0300,Corrige contexto de GPUs e cobertura da Etapa 2
+fc306047eec6e8edbf6d54311a15262aa603d94b,edf3fae38a9b503c188274bfe07c544d4e637f60,1,,1793025665 -0300,1793025665 -0300,"Preserva auditoria da Etapa 2, dados K20m e escopo das onze plataformas"
+fbe59108ef6d6baacaf6325d2c49503c8f010838,8592142afb2ebd8ed1aefb6efe1f2a875ea7aea2,1,,1793021341 -0300,1793021341 -0300,Executa calibracao K20m em shared e incorpora resultados da Etapa 2
+2592e727d043d320085ec7112c6111a402636c4b,89b0b3870a385b356497592c7875d6cf4fa89441,1,,1793021818 -0300,1793021818 -0300,Registra pendencia de publicacao Git sem repetir experimentos
+90316d783316848f5ed80ac635ccd3b5e6719e36,4e722c640f4b00269d9a589c254e7bb010a91565,1,,1793022596 -0300,1793022596 -0300,Documenta encerramento SSH que bloqueia publicacao do branch
+e6b9407cdbabae0d8df63a89f2dd2555587f67ad,de99cb8679a9bbd922a211393adc1cca9f4c11c2,1,,1793025113 -0300,1793025113 -0300,Registra publicacao confirmada pelo PCAD e encerra pendencia de acesso
+78027386048b18227f34c29998de49fe8e2645a9,2d0664bf4bbbf9f1c1cf2c353bd46ca2843006af,1,,1793025722 -0300,1793025722 -0300,Integra a continuidade publicada no GitHub à revisão auditada da Etapa 2
+2f3ca52cb9484043fc06d0700a108fc8d759d3e4,2ae5ec51aa42c16170448b697b4adc5bfa6cbab8,1,,1792868507 -0300,1792868507 -0300,Atualiza reviso e pacote seletivo da etapa 2
+6ad97ac4e23f396030df6f3136b899d7754c7843,973bb55f379bb88fc708ef28523677c195a01ff8,1,,1793025928 -0300,1793025928 -0300,Reconcilia o ramo legado do PCAD preservando o manuscrito e empacotador atuais
+0bf60cb6cb103204c60ca688ce32fe32923ec31c,12e33f1d222c39f3521a406f527e0b678c2a2c6f,1,,1793026634 -0300,1793026634 -0300,"Assume continuidade da Etapa 2 com rubrica, base técnica e coortes verificáveis"
+6a789c9f2a30cfe79a410ba8b5e5482b63880647,14df33ae8d19465f73c1c49873f07d4d9db6bd89,1,,1793030679 -0300,1793030679 -0300,Aplica aulas e Aula 19 a figuras rastreaveis das onze plataformas
+673dc80db2d4084ef5d5a7146917fa60db40c663,6837957c19106952a76c2aef8ecbba0fa32b4da5,1,,1793042745 -0300,1793042745 -0300,"Consolida parcial: proposta, evidencias GPU, modelos e apresentacao revisada"
+48a08200c76e589382643f58f77a62c320e1f8e4,d01741b14bcde9ca1db6d902db88252b14fb215f,1,,1793042900 -0300,1793042900 -0300,Registra pacote da Etapa 2 validado por extracao e reexecucao
+863536540d5b0906af5e94bebb229f5871fd6de1,c646e18ddd5737e327dfeaa228c7340c9f2a179d,1,,1793044514 -0300,1793044514 -0300,Adiciona protocolo v3 limpo e validacao adversarial nas duas direcoes
+3266ab97b5900be84cadc951aaeb2c115c1e99b9,6be141ec993099a7db62d4811f8f1ab41422c7ce,1,,1793044832 -0300,1793044857 -0300,Fixa lote finito v3 por host e criterio separado para campanha formal
+d3ce02da6c635f529e504e702eb10df84ccf2b1f,4951acceff654990dea7637c045697a977a01560,1,,1793050184 -0300,1793050184 -0300,Fundamenta amostragem e custo Slurm e revisa apresentacao da Etapa 2
+8ae37d24ade9d4eaacda2ca57f805a424c4d638e,974261403c36906942f5b687312c534f47240995,1,,1793050422 -0300,1793050422 -0300,Registra pacote parcial extraido e validado por hash
+62cb054b938a542875d2639ff1d89529241a8e5d,212d440c4707db69f3622cdf23991133e9181db9,1,,1793053183 -0300,1793053183 -0300,Concluir apresentação da Etapa 2 em dez slides no modelo original
+d50bcc6f68f4bcc1a9d6c0d5df28fa624991db43,4616fb939ba1e2d56f86eeb447ff03b7af184996,1,,1793053209 -0300,1793053209 -0300,Preservar PDFs e apresentações como artefatos binários
+77d4908573f96bd46a01f77e62781d9bb7907163,eee7e763e562c7ca512f46f4d3e0f0f42ee992e2,1,,1793053297 -0300,1793053297 -0300,Registrar pacote de dez slides extraído e reexecutado
+49c2913424a7a16294f4ae2c7607480da809eb5e,61eefe1001adc25d30108ceef7d9c7ae123c4d2a,1,,1793058113 -0300,1793058113 -0300,Reavaliar aderência acadêmica e analisar os quinze jobs v3
+c9a994b345ced33c881d787d44ab2c782f5921d2,560f5fb02720c253284e85e8518041a45e375905,1,,1793059754 -0300,1793059754 -0300,Valida base experimental v3 e define correcoes antes da apresentacao
+894a5c1427a9a4c46fb9da85a65027858e64b023,b7721cf01114276cfc006fefc233d5d19221c664,1,,1793060824 -0300,1793060824 -0300,Registra passagem para Claude e preserva logs Slurm
+2da0e20769ed4786c09e30c35e93a6a46b873a8b,559d7633a67b06f5ae1c241243cb102d52274294,1,,1793066289 -0300,1793066289 -0300,"Organiza dados locais pendentes: workflow, campaigns e scripts de apoio"
+6f059cefca0ca80c484c0f9a982c3e095c0e3a9f,da242e4e8b567fc2e3450006eeb4132efd3d3abd,1,,1793067711 -0300,1793067711 -0300,Registra limpeza de branches em CONTINUAR-AQUI.md
+8d846b35911af4b2a7e0016f33bf92c28e6f1910,663a9d62d035a406b8426cd46b1cdc764b86ca25,1,,1793065857 -0300,1793065857 -0300,Monta deck de entrega da Etapa 2 com o resultado principal
+9f8f36e19e4961c259bdecd254c62d7afbda3dca,7907797bd3aed8cecfab3130de417815e47a1c4a,1,,1793068712 -0300,1793068712 -0300,Mescla etapa2-entrega (deck de entrega v3) na branch de continuidade
+33bbac54088f444a98134f0ef3aa23e730bd39d7,acffb77c9dcfc85d23d8a9ea64eafc1cfb829f88,1,,1793069004 -0300,1793069004 -0300,Documenta mescla de etapa2-entrega em CONTINUAR-AQUI.md (itens 53-55)
+17e0312e3ee9184a412382be2af158cf1372295b,b57b7257e7f12d7209786a197f5f3ff8f7577558,1,,1793069264 -0300,1793069264 -0300,Corrige checagem de PDF em verificar_estado_projeto.py para nao quebrar quando pdf esta null (PENDIN
+d067d7d157fbb490737c1eafdaf54d74315195cc,0e6808e3d55762e009f441013257d492528ea05b,1,,1793069344 -0300,1793069344 -0300,"Documenta correcao do pypdf, rename de branch e verificacao PASS em CONTINUAR-AQUI.md (itens 56-59)"
+a18f5d9491d5921f3f11ad73a410dc38860ea2b4,9fa8cddca662747820362b1e56d664caeb77512d,1,,1793094837 -0300,1793094837 -0300,Libera hold v3 apos validacao de protocolo e inicia calibracao em 5 hosts
+0cb713e46d708d7d3969a597057d9773b20f068d,582c037b34fad7876c19ae80f7cb1153d3c80b6e,1,,1793111418 -0300,1793111418 -0300,Implanta o piloto P20 v3 em snapshot novo para adiantar a Etapa 3
+fa10abb5c51d6c88208b390026e18761974fa3e7,bad686d5f537b4383707d155c0e6e30ca678faae,1,,1793112044 -0300,1793112044 -0300,"Identifica, empacota e registra cada job do piloto P20 v3"
+d2ce78966f08d159e67cbe1ffef9c89b28158fad,bbf25fe97775969390ee8804b51597f2d8880094,1,,1793112537 -0300,1793112537 -0300,Analisa o piloto P20 v3: J e N necessarios por plataforma
+fd2850810943f0ad51c880b5859a22c33a5ebca0,1f64631dde9898795275122437e5a29b1788bef9,1,,1793112983 -0300,1793112983 -0300,Encadeia o piloto P20: cada job bem-sucedido submete o proximo do host
+7938801ab1a04c4ce163549639cfa4b656834bea,175f0320e48cd107b4a93d09c6d6a4134d71791f,1,,1793113302 -0300,1793113302 -0300,Usa a QoS short no piloto P20 e abre o caderno da Etapa 3
+029de5b9863320b6e1a2f281a2a78ee2b6704229,820276cd09a86f4ea4e774427e49fe2f07a116fc,1,,1793124047 -0300,1793124047 -0300,Registra o primeiro resultado do piloto P20: testes necessarios por host
+8fdc307dab20925ea7f54801c69279cee19188f4,e5cfbe7e840920ecfa7327d44c48c93cbbccaa3c,1,,1793125691 -0300,1793125691 -0300,Troca a rotina externa por corrente de dependencias do Slurm
+9fe95ba6be6d453dcfe97476aff299850c703f93,f6fac81ab7a5d29e06f2bcc71063b5dd9c0afcff,1,,1793145801 -0300,1793145801 -0300,Registra o piloto P20 com 9 hosts completos e os picos raros do Tupi4
+2872c6791364dcae78cdcf07fe8e08ec1f1d7095,985d793493a10a16eb4b2450acdf6d56ef5a7680,1,,1793146741 -0300,1793146741 -0300,Registra antes da coleta a confirmacao N=100 x J=10 na Cidia
+05d2e9a9eb3fb7de19f87fc2dc187d7b41e10b79,9213133ce4ab360fcf07ba90ab7e89c6edd17468,1,,1793148939 -0300,1793148939 -0300,"Errata: custo por repeticao era ~30 s, nao 1,1 s; N=30 continua o melhor"
+a7b752fda60ba9ea14cf589084f69bdc1684427e,51990d70ed83710e52dc4c145710317ff25958dd,1,,1793148986 -0300,1793148986 -0300,Registra antes da coleta o teste de SIGTERM e a confirmacao N=30 x J=28 no Lunaris
+700b99f0eb6067d3b64f7ba63a514efa8da6b127,f9780770f53f399b64f7849d86320e71ffb3f45e,1,,1793149105 -0300,1793149105 -0300,Entrega o SIGTERM do limite de tempo ao worker (exec + --signal=B:TERM@60)
+72ab9e73c680b2dc51e311ca37b4ca591468b1b9,9299de08543fd41634f49aa773e3282ffc07df1b,1,,1793149118 -0300,1793149118 -0300,Teste de SIGTERM repetido em snapshot novo com limite de 120 s
+67ac7c908a4154c3cc6b129bd090a79101647768,f2d9d42147163a1f28a70ba126b2b649de580996,1,,1793149181 -0300,1793149181 -0300,Registra o teste de SIGTERM: sem exec o job nao se registra; com exec e --signal=B:TERM@60 fica TEMP
+c7b72ed83a60a335ea98336ef6c8f9be92e7bb35,7a356a0ab3f61aade2b2a7af49b3efd3171ea37d,1,,1793185675 -0300,1793185675 -0300,Registra a confirmacao no Lunaris: 159/160 condicoes na meta com N=30 x J=28
+de3414b0449c9c3a09911c10c82a88bcc5c1b472,4526f80d3264745a98fdda15a220a61b8a651ddb,1,,1793185901 -0300,1793185901 -0300,Roda a analise do piloto P20 como job de CPU no Slurm
+4a5e6613b74f642c64c2f728b71da655891e137c,2d32d6ce433d830349163e6f0a549f8a5872e646,1,,1793186097 -0300,1793186097 -0300,"Registra o resultado final do piloto P20: 11 hosts, 220 jobs, sem falhas"
+bb79474913291b65271e25a3dce985f2015bf603,3266ee891432274dd3bb85bc19c7828c25e8e4c5,1,,1793186678 -0300,1793186678 -0300,Registra antes da coleta a campanha formal da Etapa 3 e a decisao de estimandos
+46657678c9d4bd7a8d867101382e76cf76cd396f,8176c5f3e1ea09d227af23989b42f39eb9c2986c,1,,1793186844 -0300,1793186844 -0300,"Atualiza o slide de jobs com o piloto P20, a confirmacao e o J formal"
+d7bad97e2f0308078cb15fee46bb08bac70b5317,aea881f185aa805ca73e7f1ff9d490ecc074f830,1,,1793186509 -0300,1793186509 -0300,Calcula o estimando secundario do piloto: media entre jobs das medianas dentro do job
+be3b5f719adc6b041f89956f596f5206bbd8d764,bc2f2831c7ee9921e7012f38a9fffcfd9542c7fd,1,,1793204253 -0300,1793204253 -0300,"Versiona o resultado do estimando secundario (mediana por job) no piloto, job 833775"
+2b87fe51ac9278628eb594d27591a4e6aec73eff,4aa3fd0feff226cc8895c91af78a96b46b1b3cf3,1,,1793204259 -0300,1793204259 -0300,Merge remote-tracking branch 'origin/etapa3-piloto' into etapa3
+88088baa8328f3b9256a2349ca851818624a14b8,0b28fd64436ba01cbeb059db69976fe7b9ec880e,1,,1793204459 -0300,1793204459 -0300,Registra os primeiros hosts completos da campanha formal
+b583ab47898159bcc0c1823bebbc0908aa3bd937,b2fd3f5d706ffeba3828fa6467544495b0640344,1,,1793208330 -0300,1793208330 -0300,Registra a campanha formal com 5 hosts completos: 791/800 condicoes na meta pela media e 793/800 pel
+27c9d3878e2dd7bdd7fb7bcf694e3d1ac5d40af4,6c8f7136d5ecc4633840895edbc70ecadf05b26a,1,,1793240790 -0300,1793240790 -0300,Registra a campanha formal com 8 hosts completos: 1271/1280 condicoes na meta pela media e 1273/1280
+334f11c60458f80ba7f434e872bfd77490119730,7f99d801ac96d005d020f3c186ae621b484a91b0,1,,1793325902 -0300,1793325902 -0300,"Registra a campanha formal concluida: 442 jobs, 1750/1760 na meta pela media"
+bcab97b242b746f36ff2a1b797af95e26f8dfaeb,061c6bf04b901a5e1ff698c7d33d32c4134696c1,1,,1793327042 -0300,1793327042 -0300,Atualiza os slides 9 e 10 com o resultado da campanha formal: 1750/1760 condicoes na meta
+495b96dc382cfc104d4e5ae74abbd47305770047,bac575f0959fadafc110a42c8dc325562686deff,1,,1793327075 -0300,1793327075 -0300,Atualiza o estado de entrega: piloto e campanha formal concluidos; recibo do pacote sem flag formal 
+74f0c4edb52dab7b1ec91a421e1cd82dafe37d53,286f84a0e38cd94b352ea622e47962291ab2fa8f,1,,1793327210 -0300,1793327210 -0300,Registra a investigacao do job 833832 e o estado do pacote da entrega
+887d7b115874bfbdcdda8f2bdd4374209360b74b,10a946ee2b57a2af151dc460457fc9c9b55ca9b4,1,,1793327254 -0300,1793327254 -0300,Analisa os efeitos B x M x D x K da campanha formal em R/ggplot no pack Guix
+894181307ac46baa623fbc132f0a0f6dd7cf232f,79301bcd8c1f97b0045eb133bf2c438f7713a2e9,1,,1793327350 -0300,1793327350 -0300,Registra os efeitos B x M x D x K da campanha formal
+b72585c113a5150ad5c7dd9395f050c8df9606d3,cbfe4bf6d852293f9aa0118983507bfb7f45b79c,1,,1793327790 -0300,1793327790 -0300,Apresenta a campanha formal na Etapa 2 e registra o uso de IA da Etapa 3
+883af7a5fc42f513a3bc1a76abc5094d814eeeb7,44e8f6157aea0f5e13432e171e3525d22b7b34c7,1,,1793328237 -0300,1793328237 -0300,Reestrutura a Etapa 2 com os achados da campanha formal e pedidos de orientacao
+08ed6d11d8041af06a9c7a41faa5a7bf112a1946,99f4277e4ecff0e00849d504afc2d03dab0eb75a,1,,1793330160 -0300,1793330160 -0300,"Atualiza README, indice, continuidade e manuscrito para o estado de 30/10"
+10923c2fe5569f32f8a9fdc5fdbfd4ed172ba99c,d6e519a2708a513ad73944f2fa3c4a547c71b28b,1,,1793330196 -0300,1793330196 -0300,Reescreve o guia de defesa para o deck atual: frase-chave por slide e perguntas provaveis com respos
+e18fd91d387ed292ce9b13e0604fef264347dc54,bf6410c15a02913e99838b402273e10d96ef6e36,1,,1793330307 -0300,1793330307 -0300,Acrescenta o caderno literario da campanha formal em RMarkdown
+6ae371e7e98cad5d33b18e453ecadb2673310b26,4d553ed67f0fe8b87ced811ffa3969b45eb20ff2,1,,1793331171 -0300,1793331171 -0300,Verifica os pacotes de entrega com o que o PCAD tem e reproduz a formal a partir dos brutos
+d18a010a232368d11c97a197f59a5f9d8fb876be,7655c29d310e3e67bae542d49c4efad2964e1a4f,1,,1793331361 -0300,1793331361 -0300,Registra os pacotes validados da entrega da Etapa 2 (principal e dados brutos)
+3be9bc71702d72f0c91181e377c3f8317475d8c3,61c4f7b39b3df691162a1347572c6b1aacbac5b5,1,,1793579824 -0300,1793579824 -0300,"Registra antes da coleta a replicacao temporal, o diagnostico do Lunaris e a validacao cruzada"
+e8b940c86e86ed3be014bf5cc1bc2008a1168408,5801a976c21369668f3445760f66442edadc81fb,1,,1793580274 -0300,1793580274 -0300,"Modelos lineares, comparacoes pareadas e alocacao de variacao da campanha formal"
+e92386aa6bf8581daddb0d020d66199f40d3eca7,288ee02cdc127552a5887dbb6d3674376f7bc013,1,,1793580553 -0300,1793580553 -0300,"Analises da replicacao, validacao cruzada e diagnostico do Lunaris, escritas antes dos resultados; t"
+d837f54b7a10ad414615b2752952b615ac379ec2,71ede9812cef0ba5f0e214bae94632da5aaecf5b,1,,1793580632 -0300,1793580632 -0300,"Inicia o relatorio final no template ACM (acmsmall): introducao, relacionados, ambiente, projeto exp"
+a9b8632e510f3d5bc721e0cc9f494a3a7dd610df,64163790599e6322bec68120903d37b5505a28d6,1,,1793580788 -0300,1793580788 -0300,"Figuras do relatorio final em PDF vetorial geradas em R/ggplot no pack Guix (precisao, alocacao de v"
+d786e86fb1cbb8dc233765bdd8480c444c2087c4,47fd3222c1640a4d4bddb2451546243181b56df0,1,,1793580870 -0300,1793580870 -0300,"Relatorio: precisao, figuras, ressalva do modelo nas AMD, discussao e limitacoes, conclusoes e recom"
+27b3205dafbfc67e9296e692f16266e456bcd3c6,f9535eb8b72f11ba6c26a8e4890906ce34ceb9ec,0,docs/RETOMADA-ETAPA3-20261101.md,1793581238 -0300,1793581238 -0300,Retomada detalhada da Etapa 3 para outra IA ou outro chat (01/11/2026 22h)
+e6b03577d055839647419c9cdb4d0ce7387eceb9,3ea50f837ae586d5d8fa6e66c4a6311a640cfaf9,0,docs/RETOMADA-ETAPA3-20261101.md,1793581918 -0300,1793581918 -0300,Diagnostico do Lunaris: regra secundaria declarada como desvio (a regra do plano nao detecta o job 8
+96ae5999f9cb7beee72a7f0a60802b97287520eb,4bb80ab70baaf3a9153cc98b2d64c3c8ff62c683,0,docs/RETOMADA-ETAPA3-20261101.md,1793583395 -0300,1793583395 -0300,Afinidade NUMA: worker com afinidade como fator e experimento CMP223-E3-NUMA registrado antes da col
+8e2d1481ca1fe6f8aea802c4671cc7854816082c,5bf886e73572b9e48ec3dbdf94fb2a9c60b299fa,0,docs/RETOMADA-ETAPA3-20261101.md,1793583872 -0300,1793583872 -0300,"Revisao pela checklist da disciplina: figura central de banda pelo volume, diagnostico de residuos d"
+76c42fadf919bc4ad208041630c863008f28d836,a6d296f43a36feb35999711e67fcfd347982fb05,0,docs/RETOMADA-ETAPA3-20261101.md,1793585045 -0300,1793585045 -0300,Controle experimental documentado; projeto gerado por codigo e conferido; aleatorizacao verificada; 
+eaf6cdb47c467b0a065efebb61687f8ec294b11b,ad1e220913edff437fdab544be8037bcfd20a7cd,0,docs/RETOMADA-ETAPA3-20261101.md,1793586499 -0300,1793586499 -0300,"Revisao pelas aulas (epistemologia, SMPE, literate programming, metricas, erros comuns, DOE, workloa"
+ae224f9405221b610bc9bd793bdd804340f092fc,f7e8d1f64de3b51b8fc1d40ae9cd24cbe53cc223,0,docs/RETOMADA-ETAPA3-20261101.md,1793587586 -0300,1793587586 -0300,Logs do Slurm de todas as campanhas arquivados com SHA256 e inventario; licenca e hospedagem explica
+b5faeddf7495e11b014180c5bbe462b5a36ffdd7,dfa9d3636d290fcfe53db38ebe7fa70baef0cbe6,0,docs/RETOMADA-ETAPA3-20261101.md,1793587615 -0300,1793587615 -0300,"Caderno: logs do Slurm arquivados, decisao de nao refazer jobs; conformidade: licenca e hospedagem e"
+72301809856c8b01750f8ad1970b38a98507be54,6139663087629d503b08350dd61f0ca55d303f3e,0,docs/RETOMADA-ETAPA3-20261101.md,1793588134 -0300,1793588134 -0300,"Integridade: dados brutos de todas as campanhas no Git, receita do ambiente Guix, licencas e Zenodo "
+c38af0aa0256d9542683d7ad2bd450c4347dda31,a69de9f2ff509f4fddab5e7e2ecc3f48d9ce3d4d,0,docs/INVENTARIO-INTEGRIDADE-20261102.md;docs/RETOMADA-ETAPA3-20261101.md,1793588456 -0300,1793588456 -0300,Inventario: mecanismos contra apagamento
+dc3476ad6a8ab8b5bfb8ce9805982e7d3306554f,b6e5badeca413a9117fd1369da8e6bbf11634088,1,,1793591668 -0300,1793591668 -0300,Revisa redacao da RETOMADA e do inventario

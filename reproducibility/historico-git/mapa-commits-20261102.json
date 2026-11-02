@@ -1,0 +1,19 @@
+{
+ "commits_antigos": 185,
+ "mapeados": 185,
+ "nao_mapeados": [],
+ "datas_preservadas": true,
+ "conteudo_identico": 175,
+ "conteudo_revisado_so_nos_2_documentos": true,
+ "revisoes_fora_dos_documentos": [],
+ "emails_no_historico_novo": [
+  "hhhermany@gmail.com"
+ ],
+ "emails_das_tags": [
+  "<hhhermany@gmail.com>"
+ ],
+ "mensagens_com_mencao": [],
+ "arquivos_com_mencao_em_algum_commit": [],
+ "ponta_etapa3_conteudo_identico": true,
+ "dados_identicos": true
+}
