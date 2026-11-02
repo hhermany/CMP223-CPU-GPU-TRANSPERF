@@ -30,6 +30,21 @@ def partial_rows(out):
     return sum(1 for _ in files[0].open()) - 1 if len(files) == 1 else 0
 
 
+DIAG_FILES=['/proc/vmstat','/proc/buddyinfo','/proc/meminfo','/proc/loadavg','/proc/pressure/cpu','/proc/pressure/memory','/proc/pressure/io',
+    '/proc/interrupts','/proc/softirqs','/sys/kernel/mm/transparent_hugepage/enabled','/sys/kernel/mm/transparent_hugepage/defrag',
+    '/sys/kernel/mm/transparent_hugepage/khugepaged/pages_collapsed','/sys/kernel/mm/transparent_hugepage/khugepaged/full_scans']
+
+
+def diagnostic_snapshot(out,label):
+    """Estado de memória e sistema do host, lido fora da janela medida (plano com diagnostics=true)."""
+    import glob
+    snap=dict(utc=datetime.now(timezone.utc).isoformat(),monotonic_ns=time.monotonic_ns(),files={})
+    for f in DIAG_FILES+sorted(glob.glob('/sys/devices/system/node/node*/numastat'))+sorted(glob.glob('/sys/devices/system/node/node*/meminfo')):
+        try:snap['files'][f]=Path(f).read_text()
+        except OSError as e:snap['files'][f]='UNAVAILABLE: '+type(e).__name__
+    (out/(label+'.json')).write_text(json.dumps(snap,indent=1)+'\n')
+
+
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
@@ -50,7 +65,7 @@ def main():
     plan=json.loads(a.plan.read_text());cfg=plan['platforms'][a.node]
     index=int(os.environ['SLURM_ARRAY_TASK_ID'])
     J_target=plan['J_per_platform'][a.node] if isinstance(plan['J_per_platform'],dict) else plan['J_per_platform']
-    if plan['phase'] not in ('pilot_p20','confirmation','formal') or not 1<=index<=J_target:
+    if plan['phase'] not in ('pilot_p20','confirmation','formal','replication','diagnostic') or not 1<=index<=J_target:
         raise ValueError('This worker only executes a fixed P20 pilot, confirmation or formal plan')
     if plan['phase']=='formal' and not plan.get('formal_authorized'):
         raise ValueError('Formal plan without explicit authorization')
@@ -120,7 +135,9 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
         '--source-git-commit',metadata['commit'],'--source-git-branch',metadata['branch'],
         '--source-git-dirty','false','--memory-modes','pageable','pinned','--k-levels','1','4','16','64',
         '--sizes',*map(str,plan['B_bytes'])]
+    if plan.get('diagnostics'):diagnostic_snapshot(out,'diag-before')
     run(cmd,'collect')
+    if plan.get('diagnostics'):diagnostic_snapshot(out,'diag-after')
     campaigns=list((out/'campaigns').glob('*/transfer.csv'))
     if len(campaigns)!=1:raise ValueError('Campaign ambiguous')
     rows=list(csv.DictReader(campaigns[0].open()))

@@ -28,6 +28,7 @@ def sha(p):
 def files_for(repo, plan_rel, release_rel):
     plan = json.loads((repo/plan_rel).read_text())
     extra = [plan['walltime']['measured_source']] if plan['walltime'].get('measured_source') else []
+    extra += plan.get('extra_files', [])
     return BASE + [plan_rel, release_rel] + extra, plan
 
 

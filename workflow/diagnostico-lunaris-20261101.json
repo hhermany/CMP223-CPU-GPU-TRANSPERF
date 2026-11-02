@@ -1,0 +1,62 @@
+{
+  "protocol": "completion-sync-v3-integrity",
+  "N": 30,
+  "warmup": 5,
+  "B_bytes": [
+    1024,
+    4096,
+    16384,
+    65536,
+    262144,
+    1048576,
+    4194304,
+    16777216,
+    67108864,
+    268435456
+  ],
+  "controls": {
+    "allocation": "nó exclusivo, uma GPU, um job por vez por plataforma",
+    "cpu": "uma CPU permitida registrada e fixada; proximidade com a GPU não é afirmada",
+    "clock_and_power": "observados antes/depois; sem fixar clocks ou potência",
+    "trace": "off",
+    "independence": "não decorre dos IDs de job; inspecionar ordem e deriva temporal"
+  },
+  "platforms": {
+    "lunaris": {
+      "partition": "lunaris",
+      "backend": "hip",
+      "validation_node": "sirius",
+      "seed_group": 9
+    }
+  },
+  "validation_snapshot": "/home/users/hhermany/cmp223-etapa3-piloto-runs/p20-20261027",
+  "schema_version": 1,
+  "phase": "diagnostic",
+  "formal_authorized": false,
+  "diagnostics": true,
+  "campaign": "CMP223-E3-LUNDIAG",
+  "title": "Diagnóstico da alocação anômala do Lunaris: 40 jobs com registro do estado de memória do host",
+  "label_prefix": "lundiag",
+  "job_prefix": "cmp223-ld-",
+  "registry": "registro-lundiag.jsonl",
+  "authority": "Pedido de Henrique em 01/11/2026: adiantar a Etapa 3 com replicação temporal, validação cruzada e investigação da anomalia do Lunaris",
+  "question": "Com que frequência uma alocação do Lunaris fica lenta em pageable D2H, como o job 833832, e o estado de memória do host antes e depois do job distingue essas alocações?",
+  "J_per_platform": 40,
+  "seed_base": 3110000,
+  "seed_rule": "seed_base + índice + 100*seed_group",
+  "diagnostics_description": "Antes e depois da coleta (fora da janela medida): /proc/vmstat, buddyinfo, meminfo, loadavg, pressure (cpu, memory, io), interrupts, softirqs, transparent hugepages e numastat/meminfo por nó NUMA",
+  "prediction_registered_before_collection": {
+    "anomaly_rule": "Para cada job: r_j = mediana, sobre as condições pageable D2H com B de 256 KiB a 16 MiB (todos os K), da razão entre a mediana do job na condição e a mediana dessas medianas entre os 40 jobs. Job anômalo se r_j > 1,5",
+    "reference": "Na campanha formal, 1 de 28 jobs do Lunaris (833832) teria r_j ≈ 2",
+    "expected": "Sem hipótese de frequência; estimar a proporção de jobs anômalos com intervalo de Wilson de 95%. Se houver anômalos, comparar descritivamente as diferenças antes/depois do vmstat (compactação, page faults, THP, numa_miss) e da memória livre entre jobs anômalos e normais"
+  },
+  "evaluation": "analysis/diagnostico_lunaris.py. Os 40 jobs ficam fora da campanha formal; nenhum é removido.",
+  "walltime": {
+    "seconds_by_node": {
+      "lunaris": 600
+    },
+    "reason": "Job de ≈ 4 min no Lunaris; teto de 10 min",
+    "timeouts": "TEMPO_ESGOTADO registrado"
+  },
+  "stop_rule": "J = 40; sem parada antecipada."
+}
