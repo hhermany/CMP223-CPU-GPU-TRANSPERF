@@ -389,3 +389,13 @@ Recibos em `manuscript/entrega-etapa2-20261030/`; arquivos no PCAD em `~/cmp223-
 ## Auditoria de integridade: tudo no Git — 02/11/2026
 
 **Pedido do autor:** nenhuma ponta solta; tudo no Git, com integridade. **Achados:** (1) os pacotes brutos de todas as campanhas (778, 345 MB) estavam só no PCAD; (2) a receita do pack Guix 832008 (canais, manifesto) não estava no Git; (3) validações de backend e logs do diretório antigo do Codex sem versão; (4) o repositório do GitHub é privado, ao contrário do que o agente tinha escrito. **Feito:** dados copiados para `dados/campanhas/` e conferidos (778 pacotes, todos com registro e SHA256 iguais); receita Guix em `reproducibility/guix-pack-832008/`; arquivo das validações; licenças MIT e CC BY 4.0 (autorizadas pelo autor), `CITATION.cff`, `.zenodo.json`; inventário e pontas soltas em `docs/INVENTARIO-INTEGRIDADE-20261102.md`. O tarball do pack Guix (502 MB) excede o limite do GitHub e irá para o Zenodo.
+
+## Diagnóstico do Lunaris concluído (CMP223-E3-LUNDIAG) — 02/11/2026
+
+**Pergunta registrada:** com que frequência uma alocação do Lunaris fica lenta em pageable D2H como o job formal 833832, e o estado de memória do host distingue essas alocações?
+
+**Evidência:** 40 de 40 jobs completos (02/11, 00:37 a 03:40 UTC), sem falhas. Regra do plano (r_j > 1,5): 0 de 40; regra secundária (n_j ≥ 2 condições > 1,5, desvio declarado em `docs/DESVIO-DIAGNOSTICO-LUNARIS-20261102.md`): 0 de 40. IC95% de Wilson: 0 a 8,8%. r_j entre 0,982 e 1,027. Maior razão numa condição: 1,75, no job 834927, com cópias B/K de 4 MiB e as demais normais (razão mediana por tamanho de cópia de 0,86 a 1,37); o 833832 afetava cópias de 256 KiB ou menos. Resultados em `manuscript/etapa3-formal/diagnostico-lunaris/`.
+
+**Interpretação permitida:** a alocação lenta é rara, no máximo cerca de 9% das alocações com 95% de confiança. **Não se pode afirmar:** a causa; sem alocação lenta no diagnóstico, a comparação do estado de memória (vmstat, buddyinfo, numastat) prevista no plano não tem grupo de comparação.
+
+**Decisão:** relatar como está, sem nova coleta; o relatório traz o resultado na seção de variabilidade.
