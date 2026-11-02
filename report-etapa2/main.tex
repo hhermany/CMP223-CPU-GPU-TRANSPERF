@@ -1,56 +1,43 @@
-% CMP223, Etapa 2 (entrega parcial): progresso e validação dos métodos.
-% Mesmo modelo da Etapa 1: ACM Primary Article Template v2.14, acmsmall, nonacm (acmart.cls e
-% ACM-Reference-Format.bst copiados da tag etapa1-2026-09-10). Uma seção por arquivo em sections/.
-% Tabelas, figuras e referências vêm de ../report/ (Etapa 3) no repositório; no pacote do Overleaf
-% (scripts/empacotar_overleaf.py) elas vão para tabelas/, figuras/ e referencias.bib na raiz.
-% Compilar no Overleaf: pdfLaTeX + BibTeX.
+% CMP223, Etapa 2 (entrega de andamento): o relatório final (Etapa 3) em rascunho avançado, mais a seção de andamento.
+% Mesmo modelo da Etapa 1 e da Etapa 3: ACM Primary Article Template v2.14, acmsmall, nonacm.
+% As seções do relatório vêm de ../report/sections (não há cópia); as próprias da Etapa 2 ficam em sections/ com
+% nomes que não existem no relatório (00-resumo-etapa2, 10-andamento). No pacote do Overleaf
+% (scripts/empacotar_overleaf.py) tudo vai para a raiz do projeto. Compilar: pdfLaTeX + BibTeX.
 \documentclass[acmsmall,nonacm]{acmart}
-
-\usepackage[brazilian]{babel}
+\usepackage[portuguese]{babel}
 \usepackage{booktabs}
-\usepackage{float}
-\usepackage{placeins}
-
 \makeatletter
 \def\input@path{{./}{../report/}}
 \makeatother
 \graphicspath{{./}{../report/}}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
 \newcommand{\acompletar}[1]{\textcolor{red}{[A COMPLETAR: #1]}}
 
-\setcopyright{none}
-\settopmatter{printacmref=false,printfolios=true}
-\renewcommand\footnotetextcopyrightpermission[1]{}
-
-\title{Medição Experimental do Custo de Transferência de Dados entre RAM e GPURAM --- Etapa 2: progresso e validação dos métodos}
-
+\title{Custo de transferências entre RAM e GPU: um estudo experimental em onze configurações do PCAD --- relatório de andamento (Etapa 2)}
 \author{Henrique Hermany}
-\affiliation{%
-  \institution{PPGC, Instituto de Informática, UFRGS}
-  \city{Porto Alegre}
-  \state{RS}
-  \country{Brasil}}
+\affiliation{\institution{PPGC, Instituto de Informática, UFRGS}\city{Porto Alegre}\country{Brasil}}
 \email{hhhermany@gmail.com}
-\renewcommand{\shortauthors}{Hermany}
 
-\raggedbottom
+\input{sections/00-resumo-etapa2}
+
+\keywords{análise de desempenho, GPU, PCIe, memória fixada, projeto de experimentos, reprodutibilidade}
+
 \begin{document}
-
-\input{sections/00-resumo}
-
-\keywords{GPU, PCI Express, transferência de memória, H2D, D2H, medição de desempenho, projeto de experimentos}
-
 \maketitle
 
-\input{sections/01-objeto-e-mudancas}
-\input{sections/02-ambiente}
-\input{sections/03-projeto-experimental}
-\input{sections/04-resultados-preliminares}
-\input{sections/05-dificuldades}
-\input{sections/06-reprodutibilidade}
-\input{sections/07-avaliacao-das-escolhas}
-\input{sections/08-uso-de-ia}
+\input{sections/01-introducao}
+\input{sections/02-trabalhos-relacionados}
+\input{sections/03-objeto-ambiente-metricas}
+\input{sections/04-projeto-experimental}
+\input{sections/05-resultados}
+\input{sections/06-discussao-limitacoes}
+\input{sections/10-andamento}
+\input{sections/07-conclusoes}
+\input{sections/08-reprodutibilidade}
+\input{sections/09-uso-de-ia}
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{referencias}
-
 \end{document}

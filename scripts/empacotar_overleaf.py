@@ -2,7 +2,7 @@
 """Gera os três projetos do Overleaf (.zip para New Project > Upload Project), a partir do Git.
 
 Etapa 1: proposal/etapa1 exatamente como na tag da entrega (etapa1-2026-09-10).
-Etapa 2: report-etapa2 + tabelas, figuras e referências do relatório (report/).
+Etapa 2: report-etapa2 (resumo e seção de andamento) + seções, tabelas, figuras e referências do relatório (report/).
 Etapa 3: report (relatório final).
 Os três usam a mesma acmart.cls e ACM-Reference-Format.bst v2.14 (conferido por SHA256).
 Só arquivos versionados no commit atual (HEAD), para o pacote corresponder ao Git; logs ficam de fora.
@@ -42,7 +42,7 @@ for pasta in ('report', 'report-etapa2'):
 e1 = {f[len('proposal/etapa1/'):]: blob(TAG1, f) for f in arquivos(TAG1, 'proposal/etapa1')}
 e3 = {f[len('report/'):]: blob('HEAD', f) for f in arquivos('HEAD', 'report')}
 e2 = {f[len('report-etapa2/'):]: blob('HEAD', f) for f in arquivos('HEAD', 'report-etapa2')}
-e2.update({k: v for k, v in e3.items() if k.startswith(('tabelas/', 'figuras/')) or k == 'referencias.bib'})
+e2.update({k: v for k, v in e3.items() if k.startswith(('tabelas/', 'figuras/', 'sections/')) or k == 'referencias.bib'})
 zs = [zipar('CMP223-Etapa1-Proposta-overleaf.zip', e1), zipar(f'CMP223-Etapa2-Parcial-overleaf-{rev}.zip', e2),
       zipar(f'CMP223-Etapa3-Relatorio-overleaf-{rev}.zip', e3)]
 (out/'SHA256SUMS').write_text(''.join(f'{sha(z.read_bytes())}  {z.name}\n' for z in zs))

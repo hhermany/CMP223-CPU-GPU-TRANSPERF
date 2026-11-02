@@ -1,0 +1,61 @@
+\section{Andamento do projeto}\label{sec:andamento}
+Esta seção é o relatório de andamento pedido para a Etapa 2: o que mudou desde a proposta, as dificuldades e como foram tratadas, a avaliação das escolhas iniciais e o que falta. O registro datado de cada decisão está em \texttt{docs/CADERNO-ETAPA3-PILOTO-P20.md}.
+
+\subsection{Da proposta ao que foi feito}
+\begin{table*}[t]
+\caption{Compromissos da proposta (Etapa 1) e situação em novembro de 2026.}
+\label{tab:proposta}
+\small
+\begin{tabular}{p{5.6cm}p{9.4cm}}
+\toprule
+Proposta & Situação \\
+\midrule
+Microbenchmark de cópias CUDA/HIP, sem kernel, H2D como foco e D2H como comparação & Feito, com as duas direções medidas no mesmo fatorial. \\
+Fatores B, M, D e K, com K dividindo o mesmo volume & Feito: fatorial completo de 160 condições, ordem embaralhada a cada repetição. \\
+Tempo e banda efetiva, com aquecimento, semente e ordem registrados & Feito; a banda é transformação do tempo, não uma segunda medição. \\
+Número de execuções dimensionado por piloto para IC95\% de até 5\% & Feito: piloto de 220 jobs; meta atingida em 1.750 de 1.760 combinações. \\
+Onze configurações do PCAD & Feitas na campanha formal; nas complementares, Poti2 fora do ar e Hype5 ocupado. \\
+Controlar o ambiente quando possível e registrar o resto & Feito, sem acesso administrativo; a afinidade NUMA não tinha sido controlada e foi medida à parte. \\
+Análise reexecutável a partir dos dados & Feito: um script reconstrói todas as tabelas e figuras a partir dos dados brutos do Git. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Dificuldades e soluções}
+\begin{table*}[t]
+\caption{Dificuldades encontradas, o que causaram e como foram tratadas. Cada linha tem entrada datada no caderno de decisões.}
+\label{tab:dificuldades}
+\small
+\begin{tabular}{p{4.2cm}p{5.2cm}p{5.6cm}}
+\toprule
+Dificuldade & Efeito & Solução e evidência \\
+\midrule
+Pilotos iniciais com 3 jobs por host & Parte das condições fora da meta de 5\% & Piloto de 20 jobs por host para dimensionar J; meta atingida em 99,4\% na formal. \\
+Custo por repetição estimado só pela janela cronometrada & Recomendação errada de N = 100 & Detectado quando o job 833676 esgotou o tempo; custo refeito com a duração real (errata de 27/10); N = 30 mantido. \\
+Job encerrado por tempo não se registrava & Perda de rastreabilidade & Worker passa a receber o aviso do Slurm (\texttt{--signal=B:TERM@60}); testado em dois jobs, o segundo registrado. \\
+Limite de jobs por usuário no Slurm & Hosts livres parados na fila & QoS curta e jobs encadeados por dependência. \\
+Nó bali2 sem o ambiente Guix & Falha ao iniciar & Excluído de todas as submissões. \\
+CPU 0 fixa, com a GPU no outro soquete em 4 hosts & Cópias atravessando a ligação entre soquetes & Experimento registrado: efeito de 8\% no Cidia, 0,5\% no Draco3 e 1,4\% no Grace2. \\
+Um job do Lunaris (833832) até 2,7 vezes mais lento & Sete condições fora da meta & Mantido nos dados; diagnóstico de 40 jobs: 0 casos (IC95\% 0 a 8,8\%). A regra registrada não detectava o próprio caso; regra secundária declarada como desvio. \\
+Cidia a 7,3~GB/s em Gen3 $\times$16 & Banda 39\% abaixo do par & Diagnóstico registrado: descartados defeito de placa, queda e erros do enlace; causa em aberto. \\
+Logs do Slurm fora do pacote de cada job & Lacuna de rastreabilidade & Arquivados com inventário: 1.582 arquivos, 3 com erro, todos eventos já registrados. \\
+Sem acesso administrativo aos nós & Frequência, turbo e clocks não fixados & Lidos antes e depois de cada job; não variaram dentro de cada host. \\
+Texto com afirmação acima dos dados (``menos de 1\%'') & Conclusão exagerada & Achado ao gerar a tabela a partir dos dados; corrigido para 2,2\% (Blaise). \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Avaliação das escolhas iniciais}
+\begin{itemize}
+\item \textbf{Níveis de volume.} A faixa de 1~KiB a 256~MiB cobre os dois regimes em todas as configurações: o volume de meia banda, de 27~KiB a 1,1~MiB, cai dentro dela. A razão 4 entre níveis é grossa perto desse ponto; o volume de meia banda observado teve de ser interpolado. Para a Etapa 3 não muda; num estudo novo, níveis mais finos entre 16~KiB e 4~MiB.
+\item \textbf{Número de chamadas.} K de 1 a 64 separou bem o custo por chamada do custo por byte e permitiu ajustar o modelo.
+\item \textbf{Métrica.} O tempo visto pelo host inclui a chamada e a sincronização, que é o que uma aplicação paga. Um medidor por eventos da GPU concorda em até 2\% nos volumes grandes com memória fixada nas NVIDIA; nos pequenos, a diferença é o próprio custo da chamada.
+\item \textbf{Repetições e execuções.} N = 30 e J por host foram a escolha certa: o piloto mostrou que um job a mais custa quase o mesmo que 30 repetições a mais, e mais jobs também cobrem a variação entre alocações.
+\item \textbf{Plataformas.} As onze configurações permitiram mostrar que banda e custo por chamada são do sistema. Como os hosts diferem em muitos aspectos ao mesmo tempo, as causas não podem ser isoladas.
+\item \textbf{Controle.} Fixar a primeira CPU permitida foi uma escolha ruim em 4 hosts; o certo é fixar uma CPU do nó NUMA da GPU, lido em \texttt{/sys}.
+\item \textbf{Workload.} A cópia síncrona isolada responde à pergunta, mas não cobre cópias assíncronas sobrepostas a computação.
+\end{itemize}
+\acompletar{Avaliação do autor: o que aprendeu com as medições e o que faria diferente.}
+
+\subsection{O que falta para a entrega final}
+Terminar as campanhas complementares no Hype5 (nó ocupado por outro usuário) e no Poti2 (fora do ar desde 29/10/2026; se não voltar, será relatado como indisponível), completar o estado do IOMMU nos hosts restantes, publicar dados e código com DOI e revisar o texto.
