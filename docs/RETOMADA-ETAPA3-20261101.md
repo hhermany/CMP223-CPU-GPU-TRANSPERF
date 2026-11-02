@@ -2,6 +2,21 @@
 
 Documento para que outra IA, outro chat ou o próprio autor retome o trabalho sem depender de conversas anteriores. Lê-se de cima para baixo. Se algo aqui divergir do Git, vale o Git; se divergir do caderno datado (`docs/CADERNO-ETAPA3-PILOTO-P20.md`), vale o caderno.
 
+## 0. Atualização de 02/11/2026, tarde (vale sobre o resto deste documento)
+
+- **Decisão do autor:** a entrega da Etapa 2 é o relatório da Etapa 3 em rascunho avançado, mais a seção de andamento
+  (`report-etapa2/main.tex` usa as seções de `report/sections/` e acrescenta `sections/10-andamento.tex`).
+  Texto pronto até quinta, 05/11; sexta, 06/11, revisão do autor e ensaio; Moodle até 08/11, 23h59, pelo autor.
+- **Ponto de entrada para escrever:** `docs/AVALIACAO-ETAPA2-20261102.md` (resposta em 5 frases, testes, traces,
+  erros, figuras, lições, perguntas em aberto).
+- **Novo hoje:** `analysis/resposta_pergunta.py` (ficha, meia banda, fracionamento, direção); 5 figuras novas e 3 das
+  complementares; diagnóstico do Cidia (`diagnosticos/cidia-banda-20261102/`); o NUMA explica a assimetria D2H
+  paginável do Grace2.
+- **Overleaf:** `python3 scripts/empacotar_overleaf.py` gera os 3 zips; o autor importa por Upload Project (o agente
+  não tem acesso à conta).
+- **Pendente:** Hype5 (complementares e IOMMU na fila), Poti2 (fora do ar), IOMMU de Blaise, Tupi4 e Grace2;
+  slides, roteiro e pacote `.tgz` da Etapa 2.
+
 ## 1. Estado em uma frase
 
 A Etapa 2 está pronta para entrega (tag `etapa2-entrega-20261030`, pacotes validados, envio ao Moodle pelo autor até 08/11/2026); a campanha formal da Etapa 3 está concluída e analisada (442 jobs, meta atingida em 1.750/1.760 combinações); três campanhas complementares estão rodando no PCAD desde 01/11 (replicação temporal, diagnóstico do Lunaris e validação cruzada); o relatório final no template ACM está redigido em `report/relatorio.tex`, com 5 marcadores `\acompletar{...}` que dependem dessas campanhas e da revisão do autor.
