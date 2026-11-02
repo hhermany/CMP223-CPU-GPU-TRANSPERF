@@ -429,3 +429,24 @@ Resultado por host, permitido pelo plano (análise por host); Draco3, Grace2 e H
 ## Companion: reconstrução de todos os resultados a partir dos dados do Git — 02/11/2026
 
 **Pergunta:** os resultados do relatório podem ser refeitos só com o que está no repositório? **Lacuna encontrada:** a análise de precisão e os dados das figuras da Etapa 2 liam CSVs descompactados dos diretórios de execução do PCAD, que não estão no Git. **Ajuste:** os dois scripts passam a ler o mesmo CSV de dentro do pacote do job (SHA256 do pacote e do CSV conferidos); nenhum cálculo mudou. **Evidência:** `scripts/reconstruir_resultados.sbatch` (job 834999, 6 min 44 s) refez tudo numa cópia limpa do commit `955ad3e`: 38 arquivos de resultado idênticos byte a byte e 1 (`resumo.json` da precisão) diferente só na data de geração e no caminho de leitura. **Interpretação permitida:** as tabelas e figuras do relatório são reconstruíveis a partir dos dados brutos versionados. **Limite:** as campanhas complementares ainda em coleta serão incluídas no script quando terminarem.
+
+## Resposta à pergunta, diagnóstico do Cidia e NUMA na memória paginável — 02/11/2026, tarde
+
+**Pedido do autor:** a Etapa 2 deve chegar o mais perto possível da Etapa 3; responder à pergunta com clareza, investigar
+o Cidia e avaliar todas as saídas.
+
+**Feito:** `analysis/resposta_pergunta.py` gera a ficha por configuração, a meia banda prevista contra a observada, o
+fracionamento observado contra o modelo e a direção pareada. O volume de meia banda previsto, n½ = (c0 + α)·β, fica a
+menos de 25% do observado em 20 dos 22 casos (as exceções são as AMD em D2H). Diagnóstico do Cidia com plano
+registrado antes (`diagnosticos/cidia-banda-20261102/PLANO.md`, `RESULTADO.md`): descartados defeito de placa ou slot,
+queda e erros do enlace; a afinidade explica 8%; o IOMMU está associado, mas também ativo em hosts que entregam 78% a
+89% do nominal; a causa está em aberto.
+
+**Achado na figura NUMA (exploratório, fora da regra registrada, que olhava só a memória fixada):** no Grace2, com
+memória paginável em D2H de 256 MiB, a cópia leva 24,5 ms com a CPU 0 e 11,2 ms com a CPU local. A assimetria de
+direção do Grace2 na formal vem da afinidade. O texto, que atribuía a assimetria ao host, foi corrigido antes do
+commit final.
+
+**Ocorrência:** a GPU 2 do Saude (0a:00.0, fora da reserva) não respondeu no diagnóstico; job cancelado, registrado.
+
+**Avaliação completa:** `docs/AVALIACAO-ETAPA2-20261102.md`.
