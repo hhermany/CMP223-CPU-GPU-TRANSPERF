@@ -1,0 +1,37 @@
+{'node': 'beagle', 'jobs': 19, 'smt_active': '1', 'clocksource': 'tsc', 'governor_cpu0': 'indisponível', 'scaling_driver': 'indisponível', 'freq_max_cpu0_khz': '', 'freq_hw_max_cpu0_khz': '', 'numa_balancing': '1', 'thp_enabled': 'always', 'thp_defrag': 'madvise', 'boost': 'indisponível', 'intel_no_turbo': 'indisponível', 'intel_pstate': 'indisponível', 'aspm_policy': 'default', 'gpu_pstate': 'P0', 'gpu_persistence_mode': 'Enabled'}
+{'node': 'blaise', 'jobs': 13, 'smt_active': '1', 'clocksource': 'tsc', 'governor_cpu0': 'performance', 'scaling_driver': 'acpi-cpufreq', 'freq_max_cpu0_khz': '2201000', 'freq_hw_max_cpu0_khz': '2201000', 'numa_balancing': '1', 'thp_enabled': 'always', 'thp_defrag': 'madvise', 'boost': '1', 'intel_no_turbo': 'indisponível', 'intel_pstate': 'indisponível', 'aspm_policy': 'default', 'gpu_pstate': 'P0', 'gpu_persistence_mode': 'Enabled'}
+{'node': 'cidia', 'jobs': 41, 'smt_active': '1', 'clocksource': 'tsc', 'governor_cpu0': 'performance', 'scaling_driver': 'acpi-cpufreq', 'freq_max_cpu0_khz': '2101000', 'freq_hw_max_cpu0_khz': '2101000', 'numa_balancing': '1', 'thp_enabled': 'always', 'thp_defrag': 'madvise', 'boost': '1', 'intel_no_turbo': 'indisponível', 'intel_pstate': 'indisponível', 'aspm_policy': 'default', 'gpu_pstate': 'P0', 'gpu_persistence_mode': 'Enabled'}
+{'node': 'draco3', 'jobs': 93, 'smt_active': '1', 'clocksource': 'tsc', 'governor_cpu0': 'performance', 'scaling_driver': 'acpi-cpufreq', 'freq_max_cpu0_khz': '2001000', 'freq_hw_max_cpu0_khz': '2001000', 'numa_balancing': '1', 'thp_enabled': 'always', 'thp_defrag': 'madvise', 'boost': '1', 'intel_no_turbo': 'indisponível', 'intel_pstate': 'indisponível', 'aspm_policy': 'default', 'gpu_pstate': 'P0', 'gpu_persistence_mode': 'Enabled'}
+{'node': 'grace2', 'jobs': 115, 'smt_active': '0', 'clocksource': 'arch_sys_counter', 'governor_cpu0': 'performance', 'scaling_driver': 'cppc_cpufreq', 'freq_max_cpu0_khz': '3402000', 'freq_hw_max_cpu0_khz': '3402000', 'numa_balancing': '1', 'thp_enabled': 'always', 'thp_defrag': 'madvise', 'boost': '0', 'intel_no_turbo': 'indisponível', 'intel_pstate': 'indisponível', 'aspm_policy': 'default', 'gpu_pstate': 'P0', 'gpu_persistence_mode': 'Enabled'}
+{'node': 'hype5', 'jobs': 23, 'smt_active': '1', 'clocksource': 'tsc', 'governor_cpu0': 'performance', 'scaling_driver': 'acpi-cpufreq', 'freq_max_cpu0_khz': '2301000', 'freq_hw_max_cpu0_khz': '2301000', 'numa_balancing': '0', 'thp_enabled': 'always', 'thp_defrag': 'madvise', 'boost': '1', 'intel_no_turbo': 'indisponível', 'intel_pstate': 'indisponível', 'aspm_policy': 'default', 'gpu_pstate': 'P0', 'gpu_persistence_mode': 'Enabled'}
+{'node': 'lunaris', 'jobs': 28, 'smt_active': '1', 'clocksource': 'tsc', 'governor_cpu0': 'performance', 'scaling_driver': 'acpi-cpufreq', 'freq_max_cpu0_khz': '3800000', 'freq_hw_max_cpu0_khz': '7022941', 'numa_balancing': '0', 'thp_enabled': 'always', 'thp_defrag': 'madvise', 'boost': '1', 'intel_no_turbo': 'indisponível', 'intel_pstate': 'indisponível', 'aspm_policy': 'default', 'gpu_pstate': 'indisponível (AMD ou sem registro)', 'gpu_persistence_mode': 'indisponível (AMD ou sem registro)'}
+{'node': 'poti2', 'jobs': 25, 'smt_active': '1', 'clocksource': 'tsc', 'governor_cpu0': 'performance', 'scaling_driver': 'acpi-cpufreq', 'freq_max_cpu0_khz': '3401000', 'freq_hw_max_cpu0_khz': '3401000', 'numa_balancing': '0', 'thp_enabled': 'always', 'thp_defrag': 'madvise', 'boost': '1', 'intel_no_turbo': 'indisponível', 'intel_pstate': 'indisponível', 'aspm_policy': 'default', 'gpu_pstate': 'P0', 'gpu_persistence_mode': 'Enabled'}
+{'node': 'saude', 'jobs': 22, 'smt_active': '1', 'clocksource': 'tsc', 'governor_cpu0': 'performance', 'scaling_driver': 'acpi-cpufreq', 'freq_max_cpu0_khz': '2101000', 'freq_hw_max_cpu0_khz': '2101000', 'numa_balancing': '0', 'thp_enabled': 'always', 'thp_defrag': 'madvise', 'boost': '1', 'intel_no_turbo': 'indisponível', 'intel_pstate': 'indisponível', 'aspm_policy': 'default', 'gpu_pstate': 'P0', 'gpu_persistence_mode': 'Enabled'}
+{'node': 'sirius', 'jobs': 12, 'smt_active': '1', 'clocksource': 'tsc', 'governor_cpu0': 'performance', 'scaling_driver': 'acpi-cpufreq', 'freq_max_cpu0_khz': '3500000', 'freq_hw_max_cpu0_khz': '4762590', 'numa_balancing': '0', 'thp_enabled': 'always', 'thp_defrag': 'madvise', 'boost': '1', 'intel_no_turbo': 'indisponível', 'intel_pstate': 'indisponível', 'aspm_policy': 'default', 'gpu_pstate': 'indisponível (AMD ou sem registro)', 'gpu_persistence_mode': 'indisponível (AMD ou sem registro)'}
+{'node': 'tupi4', 'jobs': 51, 'smt_active': '1', 'clocksource': 'tsc', 'governor_cpu0': 'performance', 'scaling_driver': 'acpi-cpufreq', 'freq_max_cpu0_khz': '3201000', 'freq_hw_max_cpu0_khz': '3201000', 'numa_balancing': '0', 'thp_enabled': 'always', 'thp_defrag': 'madvise', 'boost': '1', 'intel_no_turbo': 'indisponível', 'intel_pstate': 'indisponível', 'aspm_policy': 'default', 'gpu_pstate': 'P0', 'gpu_persistence_mode': 'Enabled'}
+node,repeticoes,frac_r_maior_1_5,frac_r_maior_3,frac_r_maior_10,frac_r_menor_0_67
+beagle,91200,0.0022587719298245612,0.00020833333333333335,1.0964912280701754e-05,0.0
+blaise,62400,0.0017788461538461539,0.00016025641025641026,0.0,0.0
+cidia,196800,0.001829268292682927,0.00019308943089430894,3.556910569105691e-05,5.589430894308943e-05
+draco3,446400,0.0030309139784946235,0.00036738351254480287,6.944444444444444e-05,0.0003024193548387097
+grace2,552000,0.0018134057971014492,0.0002282608695652174,2.173913043478261e-05,0.0
+hype5,110400,0.0018931159420289855,0.00017210144927536233,1.8115942028985507e-05,0.0
+lunaris,134400,0.00140625,0.00028273809523809523,1.4880952380952381e-05,0.0034151785714285716
+poti2,120000,0.0019,0.00016666666666666666,0.0,0.0
+saude,105600,0.0010890151515151516,0.00017992424242424242,2.840909090909091e-05,0.0
+sirius,57600,0.001736111111111111,5.208333333333334e-05,0.0,0.0
+tupi4,244800,0.003284313725490196,0.000428921568627451,4.901960784313725e-05,1.2254901960784313e-05
+
+node,jobs,repeticoes,permutacoes_validas,ordens_distintas,fracao_ordens_distintas
+beagle,19,570,570,570,1.0
+blaise,13,390,390,390,1.0
+cidia,41,1230,1230,1230,1.0
+draco3,93,2790,2790,2790,1.0
+grace2,115,3450,3450,3450,1.0
+hype5,23,690,690,690,1.0
+lunaris,28,840,840,840,1.0
+poti2,25,750,750,750,1.0
+saude,22,660,660,660,1.0
+sirius,12,360,360,360,1.0
+tupi4,51,1530,1530,1530,1.0
+

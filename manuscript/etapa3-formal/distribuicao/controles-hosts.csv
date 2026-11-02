@@ -1,0 +1,12 @@
+node,jobs,smt_active,clocksource,governor_cpu0,scaling_driver,freq_max_cpu0_khz,freq_hw_max_cpu0_khz,numa_balancing,thp_enabled,thp_defrag,boost,intel_no_turbo,intel_pstate,aspm_policy,gpu_pstate,gpu_persistence_mode
+beagle,19,1,tsc,indisponível,indisponível,,,1,always,madvise,indisponível,indisponível,indisponível,default,P0,Enabled
+blaise,13,1,tsc,performance,acpi-cpufreq,2201000,2201000,1,always,madvise,1,indisponível,indisponível,default,P0,Enabled
+cidia,41,1,tsc,performance,acpi-cpufreq,2101000,2101000,1,always,madvise,1,indisponível,indisponível,default,P0,Enabled
+draco3,93,1,tsc,performance,acpi-cpufreq,2001000,2001000,1,always,madvise,1,indisponível,indisponível,default,P0,Enabled
+grace2,115,0,arch_sys_counter,performance,cppc_cpufreq,3402000,3402000,1,always,madvise,0,indisponível,indisponível,default,P0,Enabled
+hype5,23,1,tsc,performance,acpi-cpufreq,2301000,2301000,0,always,madvise,1,indisponível,indisponível,default,P0,Enabled
+lunaris,28,1,tsc,performance,acpi-cpufreq,3800000,7022941,0,always,madvise,1,indisponível,indisponível,default,indisponível (AMD ou sem registro),indisponível (AMD ou sem registro)
+poti2,25,1,tsc,performance,acpi-cpufreq,3401000,3401000,0,always,madvise,1,indisponível,indisponível,default,P0,Enabled
+saude,22,1,tsc,performance,acpi-cpufreq,2101000,2101000,0,always,madvise,1,indisponível,indisponível,default,P0,Enabled
+sirius,12,1,tsc,performance,acpi-cpufreq,3500000,4762590,0,always,madvise,1,indisponível,indisponível,default,indisponível (AMD ou sem registro),indisponível (AMD ou sem registro)
+tupi4,51,1,tsc,performance,acpi-cpufreq,3201000,3201000,0,always,madvise,1,indisponível,indisponível,default,P0,Enabled

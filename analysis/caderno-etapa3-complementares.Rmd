@@ -1,0 +1,142 @@
+---
+title: "Campanhas complementares da Etapa 3: replicação temporal, validação cruzada, diagnóstico do Lunaris e afinidade NUMA"
+subtitle: "CMP223 — Transferências RAM–GPU no PCAD · Henrique Hermany · PPGC/UFRGS"
+date: "Gerado em `r format(Sys.time(), '%d/%m/%Y %H:%M %Z')`"
+output:
+  html_document:
+    toc: true
+    self_contained: true
+params:
+  runs: "/home/users/hhermany/cmp223-etapa3-runs"
+  saida: !r Sys.getenv("CMP223_SAIDA", "manuscript/etapa3-formal")
+  executar_python: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.width = 10, fig.height = 6, dpi = 120)
+suppressPackageStartupMessages({library(readr); library(dplyr); library(tidyr); library(ggplot2); library(jsonlite)})
+tema <- theme_minimal(base_size = 11) + theme(panel.grid.minor = element_blank(), legend.position = "bottom")
+gpu <- c(beagle = "GTX 1080 Ti", saude = "GTX 1080 Ti", cidia = "RTX 2080 Ti", poti2 = "RTX 4070", tupi4 = "RTX 4090",
+         grace2 = "L40S", lunaris = "RX 7900 XT", sirius = "RX 7900 XT", hype5 = "Tesla K80", draco3 = "Tesla K20m", blaise = "Tesla P100")
+rot <- function(n) factor(paste(n, gpu[n]), levels = paste(names(gpu), gpu))
+cor_mem <- c(pinned = "#C60000", pageable = "#555555")
+xb <- scale_x_log10(breaks = c(1, 64, 4096, 262144), labels = c("1K", "64K", "4M", "256M"))
+camp <- c(replicacao = "repl-20261101", `validacao-cruzada` = "xval-20261101", `diagnostico-lunaris` = "lundiag-20261101", numa = "numa-20261102")
+snap <- function(c) file.path(params$runs, camp[[c]]); dir_ <- function(c) file.path(params$saida, c)
+tem <- function(c, f) file.exists(file.path(dir_(c), f))
+```
+
+Este caderno é a entrada única das quatro campanhas complementares. Cada uma tem plano, previsão e análise registrados no Git antes da coleta (`workflow/*.json`, `analysis/*.py`). O caderno executa as análises sobre os pacotes de cada job (SHA256 conferidos) e mostra os resultados com a interpretação. As interpretações são escritas depois de ver os dados finais de cada campanha. Enquanto uma campanha não termina, a seção correspondente mostra os resultados parciais e diz que eles são parciais.
+
+## Estado das coletas
+
+```{r estado}
+reg <- bind_rows(lapply(names(camp), function(c) {
+  f <- list.files(snap(c), pattern = "^registro-.*\\.jsonl$", full.names = TRUE)
+  if (!length(f)) return(NULL)
+  stream_in(file(f[1]), verbose = FALSE) |> as_tibble() |> transmute(campanha = c, node, status)
+}))
+plano_J <- c(replicacao = 55, `validacao-cruzada` = 33, `diagnostico-lunaris` = 40, numa = 40)
+reg |> count(campanha, status) |> pivot_wider(names_from = status, values_from = n, values_fill = 0) |>
+  mutate(planejados = plano_J[campanha]) |> knitr::kable(caption = "Jobs registrados por campanha (inclui falhas e tempo esgotado)")
+```
+
+```{r analises, eval = params$executar_python}
+roda <- function(c, script, args) {
+  if (!dir.exists(snap(c))) return(invisible())
+  st <- system2("python3", c(script, args), stdout = TRUE, stderr = TRUE)
+  if (!is.null(attr(st, "status"))) stop(paste(c, paste(st, collapse = "\n")))
+}
+F <- "manuscript/etapa3-formal"
+roda("replicacao", "analysis/replicacao_temporal.py", c("--repl", snap("replicacao"), "--formal", file.path(F, "medias-por-job/medias-por-job-formal.csv"), "--out", dir_("replicacao")))
+roda("validacao-cruzada", "analysis/validacao_cruzada.py", c("--xval", snap("validacao-cruzada"), "--formal", file.path(F, "analise-final-20261030T0200Z/condicoes.csv"), "--out", dir_("validacao-cruzada")))
+roda("diagnostico-lunaris", "analysis/diagnostico_lunaris.py", c("--diag", snap("diagnostico-lunaris"), "--formal", file.path(F, "medias-por-job/medias-por-job-formal.csv"), "--out", dir_("diagnostico-lunaris")))
+if (length(list.files(snap("numa"), pattern = "^registro")) && any(grepl("COMPLETO", readLines(list.files(snap("numa"), pattern = "^registro", full.names = TRUE)[1]))))
+  roda("numa", "analysis/numa_afinidade.py", c("--numa", snap("numa"), "--plan", "workflow/numa-afinidade-20261102.json", "--out", dir_("numa")))
+```
+
+## 1. Replicação temporal (CMP223-E3-REPL)
+
+**Pergunta registrada:** as médias por condição medidas dias depois da campanha formal ficam dentro do intervalo de predição de 95% derivado da formal? Esperado: cerca de 95% das condições de cada host; abaixo de 85%, ou desvio de mesmo sinal na maioria das condições, indica mudança entre datas.
+
+```{r repl, eval = tem("replicacao", "replicacao-resumo.csv")}
+rr <- read_csv(file.path(dir_("replicacao"), "replicacao-resumo.csv"), show_col_types = FALSE)
+rr |> mutate(across(c(cobertura, fracao_acima), ~ sprintf("%.1f%%", 100 * .x)), across(starts_with("razao"), ~ round(.x, 3))) |>
+  knitr::kable(caption = "Cobertura do intervalo de predição de 95% e razão média da replicação / média formal")
+rc <- read_csv(file.path(dir_("replicacao"), "replicacao-condicoes.csv"), show_col_types = FALSE) |> filter(estimando == "media")
+ggplot(rc, aes(bytes / 1024, razao, colour = factor(dentro, levels = c(1, 0), labels = c("dentro", "fora")))) +
+  geom_hline(yintercept = 1, colour = "grey50") + geom_point(size = 0.8) + facet_wrap(~ rot(node), ncol = 4) + xb +
+  scale_colour_manual(values = c(dentro = "#555555", fora = "#C60000"), name = "intervalo de predição 95%", drop = FALSE) +
+  labs(x = "volume B (escala log)", y = "média da replicação / média formal", title = "Replicação temporal por condição") + tema
+```
+
+**Interpretação.** _A escrever com os dados finais (a campanha estava em curso quando este caderno foi gerado; ver "Estado das coletas")._
+
+## 2. Validação cruzada do instrumento (CMP223-E3-XVAL)
+
+**Pergunta registrada:** um medidor independente, que cronometra por eventos da GPU um laço de 50 cópias (método do bandwidthTest), concorda com o instrumento do estudo? Comparação descritiva, sem critério de aprovação, porque o teste de fumaça foi visto antes do registro. Esperado: concordância nos volumes grandes; nos pequenos, eventos indicam banda maior, porque não incluem chamada e sincronização vistas pelo host.
+
+```{r xval, eval = tem("validacao-cruzada", "xval-resumo.csv")}
+xr <- read_csv(file.path(dir_("validacao-cruzada"), "xval-resumo.csv"), show_col_types = FALSE)
+xr |> mutate(across(starts_with("razao"), ~ round(.x, 3))) |> knitr::kable(caption = "Razão banda por eventos / banda do estudo")
+xv <- read_csv(file.path(dir_("validacao-cruzada"), "xval-vs-formal.csv"), show_col_types = FALSE)
+ggplot(xv, aes(bytes / 1024, razao, colour = memory, linetype = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
+  geom_line() + facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() + scale_colour_manual(values = cor_mem, name = NULL) +
+  labs(x = "volume B (escala log)", y = "banda por eventos / banda do estudo (log)", linetype = NULL, title = "Validação cruzada por host") + tema
+```
+
+**Interpretação.** _A escrever com os dados finais. Observação parcial registrada no caderno de 01/11: no Sirius (AMD), a razão fica acima de 1 também com B ≥ 4 MiB._
+
+## 3. Diagnóstico da alocação lenta do Lunaris (CMP223-E3-LUNDIAG)
+
+**Pergunta registrada:** com que frequência uma alocação do Lunaris fica lenta em pageable D2H como o job formal 833832, e o estado de memória do host distingue essas alocações? Regra principal do plano: r_j > 1,5. Regra secundária, declarada como desvio em 02/11 (`docs/DESVIO-DIAGNOSTICO-LUNARIS-20261102.md`): pelo menos 2 das 16 condições com razão > 1,5.
+
+```{r lun, eval = tem("diagnostico-lunaris", "diagnostico-resumo.json")}
+lr <- fromJSON(file.path(dir_("diagnostico-lunaris"), "diagnostico-resumo.json"))
+tibble(regra = c("principal: r_j > 1,5", "secundária: n_j ≥ 2"), jobs = lr$jobs,
+       anomalos = c(lr$anomalos, lr$secundaria$anomalos),
+       `IC95% de Wilson` = c(sprintf("[%.1f%%, %.1f%%]", 100 * lr$wilson95[1], 100 * lr$wilson95[2]),
+                             sprintf("[%.1f%%, %.1f%%]", 100 * lr$secundaria$wilson95[1], 100 * lr$secundaria$wilson95[2])),
+       `formal (28 jobs)` = c(lr$formal_anomalos, lr$secundaria$formal_anomalos)) |> knitr::kable(caption = "Proporção de alocações lentas")
+pc <- read_csv(file.path(dir_("diagnostico-lunaris"), "diagnostico-por-tamanho-copia.csv"), show_col_types = FALSE) |>
+  mutate(destaque = ifelse(job == "833832", "833832 (formal)", ifelse(origem == "formal", "outros jobs formais", "jobs do diagnóstico")))
+ggplot(pc, aes(copia_bytes / 1024, razao_mediana, group = paste(origem, job), colour = destaque)) + geom_hline(yintercept = 1, colour = "grey50") +
+  geom_line(alpha = 0.6) + scale_x_log10(breaks = c(4, 16, 64, 256, 1024, 4096, 16384), labels = c("4K", "16K", "64K", "256K", "1M", "4M", "16M")) +
+  scale_colour_manual(values = c(`833832 (formal)` = "#C60000", `outros jobs formais` = "#999999", `jobs do diagnóstico` = "#1f78b4"), name = NULL) +
+  labs(x = "tamanho de cada cópia B/K (escala log)", y = "razão mediana à mediana dos jobs",
+       title = "Lunaris, pageable D2H de 256 KiB a 16 MiB: razão por tamanho de cada cópia") + tema
+```
+
+**Interpretação.** _A escrever com os dados finais._ Fato já estabelecido nos dados formais: a lentidão do 833832 depende do tamanho de cada cópia (2,2 a 2,7 vezes com 256 KiB, 1,9 com 64 KiB, 1,25 com 16 KiB, nenhuma com 1 MiB ou mais).
+
+## 4. Afinidade NUMA (CMP223-E3-NUMA)
+
+**Pergunta registrada:** a CPU do processo de medição no nó NUMA da GPU muda o tempo de cópia, em relação à CPU 0 usada na campanha formal, nos 4 hosts em que a GPU está no nó NUMA 1? Previsão: tempo igual ou menor com a CPU local nos hosts Intel, mais em pinned e volumes grandes; Cidia perto de 12 GB/s se a afinidade explicar sua saturação de 7,3 GB/s.
+
+```{r numa, eval = tem("numa", "numa-resumo.csv")}
+nd <- fromJSON(file.path(dir_("numa"), "numa-decisao.json"))
+bind_rows(lapply(names(nd), function(h) tibble(host = h, `razão mediana pinned ≥ 4 MiB` = round(nd[[h]]$razao_mediana_pinned_ge_4MiB, 3),
+  `IC exclui 1` = paste(nd[[h]]$ic_exclui_1, "de", nd[[h]]$condicoes), relevante = nd[[h]]$relevante))) |>
+  knitr::kable(caption = "Regra de decisão registrada: tempo com CPU 0 / tempo com CPU local")
+read_csv(file.path(dir_("numa"), "numa-resumo.csv"), show_col_types = FALSE) |> mutate(across(starts_with("razao"), ~ round(.x, 3))) |>
+  knitr::kable(caption = "Resumo por host, memória, direção e faixa de volume")
+nc <- read_csv(file.path(dir_("numa"), "numa-condicoes.csv"), show_col_types = FALSE) |> filter(k == 1)
+ggplot(nc, aes(bytes / 1024, razao_cpu0_local, colour = memory, linetype = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
+  geom_ribbon(aes(ymin = ic95_inf, ymax = ic95_sup, fill = memory, group = interaction(memory, direction)), colour = NA, alpha = 0.2, show.legend = FALSE) +
+  geom_line() + facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() + scale_colour_manual(values = cor_mem, name = NULL) +
+  scale_fill_manual(values = cor_mem) + labs(x = "volume B (escala log)", y = "tempo CPU 0 / tempo CPU local (IC95%)", linetype = NULL,
+  title = "Efeito da afinidade NUMA, K = 1") + tema
+read_csv(file.path(dir_("numa"), "numa-colocacao.csv"), show_col_types = FALSE) |>
+  select(node, job, nivel, cpu_bound, cpu_bound_numa_node, gpu_numa_node, fracao_numa_hit_no_no_da_gpu) |>
+  knitr::kable(digits = 3, caption = "Conferência: CPU usada, nó dela e fração das alocações (numa_hit) no nó da GPU durante o job")
+```
+
+**Interpretação.** _A escrever com os dados finais._
+
+## Proveniência
+
+```{r proveniencia}
+tibble(arquivo = c("analysis/replicacao_temporal.py", "analysis/validacao_cruzada.py", "analysis/diagnostico_lunaris.py", "analysis/numa_afinidade.py"),
+       sha256 = sapply(arquivo, function(f) system2("sha256sum", f, stdout = TRUE) |> substr(1, 16))) |> knitr::kable()
+sessionInfo()
+```

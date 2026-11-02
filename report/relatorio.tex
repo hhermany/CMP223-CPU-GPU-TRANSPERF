@@ -36,7 +36,7 @@ O SHOC~\cite{danalis2010} inclui um teste de banda do barramento que mede cópia
 O objeto é o serviço de cópia síncrona entre a memória do host e a da GPU, em CUDA (NVIDIA) e HIP (AMD), sem kernel de aplicação. A resposta é o tempo, em milissegundos, medido pelo relógio monotônico do host (\texttt{std::chrono::steady\_clock}) desde depois de uma sincronização prévia até o fim de uma sincronização final, cobrindo as K cópias que dividem o volume B. A banda efetiva é $B/t$ em GB/s decimais, uma transformação do mesmo tempo. Alocação, inicialização, aquecimento e verificação de integridade ficam fora da janela.
 
 \subsection{Ambiente}\label{sec:ambiente}
-A Tabela~\ref{tab:ambiente} resume as onze configurações, a partir dos registros de cada job. Todas as coletas foram jobs Slurm com nó exclusivo, uma GPU e uma CPU fixada; nenhuma execução usou o nó de acesso. A CPU fixada foi a primeira permitida, a CPU 0, no nó NUMA 0. Em cidia, hype5, draco3 e grace2 a GPU está ligada ao outro soquete (nó NUMA 1, coluna NUMA da Tabela~\ref{tab:ambiente}); nesses hosts as cópias atravessam a ligação entre soquetes. O efeito dessa escolha foi medido à parte: \acompletar{resultado do experimento de afinidade NUMA (40 jobs, 02/11/2026).} As configurações diferem em CPU, enlace, driver, versão do runtime e GPU ao mesmo tempo; por isso, comparações entre elas são comparações de sistemas completos.
+A Tabela~\ref{tab:ambiente} resume as onze configurações, a partir dos registros de cada job. Todas as coletas foram jobs Slurm com nó exclusivo, uma GPU e uma CPU fixada; nenhuma execução usou o nó de acesso. A CPU fixada foi a primeira permitida, a CPU 0, no nó NUMA 0. Em cidia, hype5, draco3 e grace2 a GPU está ligada ao outro soquete (nó NUMA 1, coluna NUMA da Tabela~\ref{tab:ambiente}); nesses hosts as cópias atravessam a ligação entre soquetes. O efeito dessa escolha foi medido à parte: \acompletar{resultado do experimento de afinidade NUMA (40 jobs, 02/11/2026).} Sem acesso administrativo aos nós, frequência e turbo da CPU, SMT e clocks da GPU não foram fixados; foram lidos antes e depois de cada job e não variaram entre os jobs de um mesmo host: governor \emph{performance}, turbo e SMT ativos (exceto no Grace2), GPU NVIDIA em modo de persistência e P0 (lista completa em \texttt{docs/CONTROLE-EXPERIMENTAL.md}). As configurações diferem em CPU, enlace, driver, versão do runtime e GPU ao mesmo tempo; por isso, comparações entre elas são comparações de sistemas completos.
 
 \begin{table}[t]
 \caption{Configurações medidas. Enlace PCIe da GPU medida, lido do sysfs (ou, na Cidia, do nvidia-smi) após o job, com o máximo entre parênteses quando difere. NUMA: nó da GPU nos hosts com dois soquetes; a medição usou a CPU 0, no nó 0.}
@@ -47,7 +47,7 @@ A Tabela~\ref{tab:ambiente} resume as onze configurações, a partir dos registr
 
 \section{Projeto experimental}
 \subsection{Fatores e ordem}
-Fatorial completo: B com 10 níveis (1~KiB a 256~MiB, razão 4), M com 2 (paginável, fixada), D com 2 (H2D, D2H) e K com 4 (1, 4, 16, 64), totalizando 160 condições. K divide o mesmo B. Cada job mede as 160 condições N = 30 vezes, numa ordem embaralhada a cada repetição por semente registrada, depois de cinco aquecimentos por condição.
+Fatorial completo: B com 10 níveis (1~KiB a 256~MiB, razão 4), M com 2 (paginável, fixada), D com 2 (H2D, D2H) e K com 4 (1, 4, 16, 64), totalizando 160 condições. K divide o mesmo B. Cada job mede as 160 condições N = 30 vezes, numa ordem embaralhada a cada repetição por semente registrada, depois de cinco aquecimentos por condição. A tabela do projeto é gerada por código (\texttt{analysis/projeto\_experimental.R}) e conferida contra o realizado: os 442 jobs formais têm as sementes do plano, e as 13.260 repetições são permutações válidas e distintas das 160 condições. A posição na ordem muda o tempo em menos de 1\% em média, e o número da repetição, em até 2\%.
 
 \subsection{Unidade amostral e meta de precisão}
 A unidade amostral é o job (uma alocação): as 30 repetições de uma condição dentro de um job não são réplicas independentes. O estimando principal é a média, entre jobs com pesos iguais, das médias de cada job; o secundário, definido antes da coleta formal, é a média entre jobs das medianas de cada job, robusta a picos raros dentro do job. A meta da proposta é IC95\% individual por condição com semi-amplitude relativa $h = t_{0,975;J-1}\, s/(\sqrt{J}\,\bar{x}) \le 5\%$~\cite{jain1991}.
@@ -126,6 +126,15 @@ A banda de saturação com memória fixada se agrupa pela classe do enlace regis
 \end{figure}
 
 \subsection{Variabilidade entre execuções}
+A Figura~\ref{fig:distribuicao} mostra a distribuição das repetições dentro do job e das médias de job entre jobs, relativas à mediana. Nas duas, a maior parte fica a até 1\% da mediana, com assimetria à direita: de 0,11\% a 0,33\% das repetições passam de 1,5 vez a mediana do job. Esses picos raros puxam a média do job, em mediana, 0,3\% acima da mediana (no máximo 6\%), e são o motivo de a média das medianas por job ser o estimando secundário.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/fig-distribuicao.pdf}
+\caption{Histograma, em probabilidade por classe de cerca de 0,5\%, do tempo relativo à mediana: repetições dentro do job (vermelho) e médias de job entre jobs (preto), todas as 160 condições de cada configuração. As classes extremas acumulam valores abaixo de 0,95 e acima de 1,10; a fração acima de 1,5 está em cada painel.}
+\label{fig:distribuicao}
+\end{figure}
+
 \label{sec:variabilidade}
 A campanha formal mostrou dois tipos de variabilidade (Figura~\ref{fig:variabilidade}). No primeiro, uma repetição isolada dentro de um job leva até 24 vezes a mediana daquele job; a média do job sobe, a mediana não. No segundo, um job inteiro do Lunaris (833832) foi de 1,9 a 2,7 vezes mais lento só em pageable D2H de 256~KiB a 16~MiB, com as demais combinações normais. O efeito depende do tamanho de cada cópia (B/K), não do volume: 2,2 a 2,7 vezes com cópias de 256~KiB, 1,9 com 64~KiB, 1,25 com 16~KiB e nenhum com 1~MiB ou mais. Nenhum dos 1.382 campos de estado do host registrados antes e depois do job o distingue dos outros 27. \acompletar{Resultado do diagnóstico de 40 jobs no Lunaris: proporção de jobs anômalos com IC de Wilson e comparação do estado de memória.}
 

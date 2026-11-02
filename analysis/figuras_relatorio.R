@@ -82,6 +82,30 @@ p6 <- ggplot(bind_rows(pk, lu), aes(x, y)) + geom_hline(yintercept = 1, colour =
   labs(x = NULL, y = "tempo relativo à mediana (escala log)") + tema
 salva(p6, "fig-variabilidade.pdf", h = 3.6)
 
+# 10. Distribuição: repetições dentro do job (r = tempo / mediana do job na condição) e médias de job entre jobs
+#     (média do job / mediana das médias de job da condição), todas as condições de cada host; probabilidade por classe
+#     de largura 0,002 em log10 (~0,5%), com as classes extremas acumulando r < 0,95 e r > 1,10 (bordas lidas do CSV).
+dp <- file.path(F, "distribuicao/histograma-repeticoes.csv")
+if (file.exists(dp)) {
+  hr <- read_csv(dp, show_col_types = FALSE)
+  edges <- round(log10(sort(unique(c(hr$r_inf, hr$r_sup)))), 3); w <- diff(edges)[1]
+  centro <- function(i) ifelse(i == 0, edges[1] - w / 2, ifelse(i == length(edges), edges[length(edges)] + w / 2, (edges[pmax(i, 1)] + edges[pmin(i + 1, length(edges))]) / 2))
+  hr <- hr |> mutate(x = 10^centro(classe), nivel = "repetições no job")
+  mj <- read_csv("manuscript/etapa3-formal/medias-por-job/medias-por-job-formal.csv", show_col_types = FALSE) |>
+    group_by(node, bytes, memory, direction, k) |> mutate(lr = log10(mean_ms / median(mean_ms))) |> ungroup() |>
+    mutate(classe = ifelse(lr < edges[1], 0, ifelse(lr >= edges[length(edges)], length(edges), 1 + floor((lr - edges[1]) / w + 1e-9)))) |>
+    count(node, classe) |> group_by(node) |> mutate(probabilidade = n / sum(n)) |> ungroup() |> mutate(x = 10^centro(classe), nivel = "médias de job")
+  cd <- read_csv(file.path(F, "distribuicao/caudas-repeticoes.csv"), show_col_types = FALSE) |>
+    mutate(rotulo = paste0("r > 1,5: ", format(round(100 * frac_r_maior_1_5, 2), decimal.mark = ","), "%"))
+  p10 <- ggplot(bind_rows(hr, mj), aes(x, probabilidade, colour = nivel)) + geom_vline(xintercept = 1, colour = "grey70") +
+    geom_step(direction = "mid") + facet_wrap(~ rot(node), ncol = 4) +
+    geom_text(data = cd, aes(x = 1.105, y = 0.95, label = rotulo), inherit.aes = FALSE, hjust = 1, size = 2.3) +
+    scale_x_log10(breaks = c(0.95, 1, 1.05, 1.1), labels = c("≤0,95", "1", "1,05", "≥1,10")) + coord_cartesian(ylim = c(0, 1)) +
+    scale_colour_manual(values = c(`repetições no job` = "#C60000", `médias de job` = "#1E1E1E"), name = NULL) +
+    labs(x = "tempo relativo à mediana (escala log; classes de ~0,5%)", y = "probabilidade da classe") + tema
+  salva(p10, "fig-distribuicao.pdf", h = 5.2)
+}
+
 # 7 a 9. Replicação, validação cruzada e afinidade NUMA, quando os resultados existirem.
 np <- file.path(F, "numa/numa-condicoes.csv")
 if (file.exists(np)) {

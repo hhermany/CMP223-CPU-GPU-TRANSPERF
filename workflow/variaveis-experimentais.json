@@ -1,0 +1,197 @@
+{
+ "atualizado": "2026-11-02",
+ "documento": "docs/CONTROLE-EXPERIMENTAL.md",
+ "restricao": "Sem acesso administrativo nos nós do PCAD: parâmetros que exigem root são só lidos e registrados.",
+ "variaveis": [
+  {
+   "nome": "tempo",
+   "tipo": "resposta",
+   "unidade": "ms",
+   "registro": "transfer.csv:elapsed_ms"
+  },
+  {
+   "nome": "banda",
+   "tipo": "resposta_derivada",
+   "unidade": "GB/s",
+   "registro": "transfer.csv:GBps"
+  },
+  {
+   "nome": "integridade",
+   "tipo": "verificacao",
+   "registro": "transfer.csv:integrity_status"
+  },
+  {
+   "nome": "B",
+   "tipo": "fator_primario",
+   "niveis": [
+    1024,
+    4096,
+    16384,
+    65536,
+    262144,
+    1048576,
+    4194304,
+    16777216,
+    67108864,
+    268435456
+   ],
+   "registro": "transfer.csv:bytes"
+  },
+  {
+   "nome": "M",
+   "tipo": "fator_primario",
+   "niveis": [
+    "pageable",
+    "pinned"
+   ],
+   "registro": "transfer.csv:host_memory"
+  },
+  {
+   "nome": "D",
+   "tipo": "fator_primario",
+   "niveis": [
+    "H2D",
+    "D2H"
+   ],
+   "registro": "transfer.csv:direction"
+  },
+  {
+   "nome": "K",
+   "tipo": "fator_primario",
+   "niveis": [
+    1,
+    4,
+    16,
+    64
+   ],
+   "registro": "transfer.csv:k"
+  },
+  {
+   "nome": "ordem",
+   "tipo": "aleatorizacao",
+   "como": "mt19937_64(semente do job) + std::shuffle a cada repetição",
+   "registro": "transfer.csv:condition_order; IDENTIFICACAO.json:seed",
+   "verificado": "13.260 permutações válidas e distintas nos 442 jobs formais"
+  },
+  {
+   "nome": "afinidade_numa",
+   "tipo": "fator_primario",
+   "campanha": "CMP223-E3-NUMA",
+   "niveis": [
+    "local",
+    "cpu0"
+   ],
+   "registro": "result.json:numa_level,cpu_bound,cpu_bound_numa_node,gpu_numa_node"
+  },
+  {
+   "nome": "host",
+   "tipo": "bloco",
+   "niveis": [
+    "beagle",
+    "saude",
+    "cidia",
+    "poti2",
+    "tupi4",
+    "grace2",
+    "lunaris",
+    "sirius",
+    "hype5",
+    "draco3",
+    "blaise"
+   ]
+  },
+  {
+   "nome": "alocacao",
+   "tipo": "fixado",
+   "valor": "nó exclusivo, uma GPU, um job por vez por host",
+   "registro": "slurm_environment.txt"
+  },
+  {
+   "nome": "cpu_do_processo",
+   "tipo": "fixado",
+   "valor": "primeira CPU permitida (CPU 0, nó 0), exceto CMP223-E3-NUMA",
+   "registro": "result.json:cpu_bound"
+  },
+  {
+   "nome": "instrumento",
+   "tipo": "fixado",
+   "valor": "benchmark/v3 com SHA256 fixos, -O3",
+   "registro": "IDENTIFICACAO.json:source_sha256; result.json:binary_sha256"
+  },
+  {
+   "nome": "N",
+   "tipo": "fixado",
+   "valor": 30
+  },
+  {
+   "nome": "aquecimento",
+   "tipo": "fixado",
+   "valor": 5
+  },
+  {
+   "nome": "governor_cpu",
+   "tipo": "ambiente_registrado",
+   "observado": "performance (beagle indisponível)",
+   "registro": "state-before.json:cpu_frequency"
+  },
+  {
+   "nome": "turbo",
+   "tipo": "ambiente_registrado",
+   "observado": "ligado (boost=1) onde exposto; beagle indisponível; grace2 boost=0",
+   "registro": "state-before.json:system_context"
+  },
+  {
+   "nome": "smt",
+   "tipo": "ambiente_registrado",
+   "observado": "ativo; grace2 sem SMT",
+   "registro": "state-before.json:smt_active"
+  },
+  {
+   "nome": "numa_gpu",
+   "tipo": "ambiente_registrado",
+   "observado": "nó 1 em cidia, hype5, draco3, grace2",
+   "registro": "manifest.json:pcie_confirmed; gpu_topology.txt"
+  },
+  {
+   "nome": "numa_balancing",
+   "tipo": "ambiente_registrado",
+   "observado": "1 em beagle, blaise, cidia, draco3, grace2; 0 nos demais",
+   "registro": "state-before.json:system_context"
+  },
+  {
+   "nome": "thp",
+   "tipo": "ambiente_registrado",
+   "observado": "always/madvise",
+   "registro": "state-before.json:system_context"
+  },
+  {
+   "nome": "aspm",
+   "tipo": "ambiente_registrado",
+   "observado": "default",
+   "registro": "state-before.json:system_context"
+  },
+  {
+   "nome": "gpu_persistencia_pstate",
+   "tipo": "ambiente_registrado",
+   "observado": "Enabled, P0 (NVIDIA)",
+   "registro": "gpu_identity.txt"
+  },
+  {
+   "nome": "enlace_pcie",
+   "tipo": "ambiente_registrado",
+   "observado": "tabela de ambiente",
+   "registro": "manifest.json:pcie_confirmed; pcie_query.txt"
+  },
+  {
+   "nome": "versoes",
+   "tipo": "ambiente_registrado",
+   "registro": "nvcc_version.txt, hipcc_version.txt, gpu_identity.txt, uname.txt"
+  }
+ ],
+ "resumos": {
+  "por_host": "manuscript/etapa3-formal/distribuicao/controles-hosts.csv",
+  "por_job": "manuscript/etapa3-formal/distribuicao/controles-por-job.csv",
+  "projeto": "workflow/projeto-experimental-formal-condicoes.csv, workflow/projeto-experimental-formal-jobs.csv",
+  "aleatorizacao": "manuscript/etapa3-formal/distribuicao/aleatorizacao.csv"
+ }
+}

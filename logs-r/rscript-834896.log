@@ -1,0 +1,21 @@
+job=834896 node=draco1 commit=8e2d1481ca1fe6f8aea802c4671cc7854816082c script=analysis/projeto_experimental.R
+a61be26f40e9ee353ea8f773b8dd2b828e5b95d091045935119c094fe88cdfe6  analysis/projeto_experimental.R
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+jobs planejados: 442  realizados: 442  sementes iguais ao plano: sim
+# A tibble: 11 × 2
+   host        J
+   <chr>   <int>
+ 1 beagle     19
+ 2 blaise     13
+ 3 cidia      41
+ 4 draco3     93
+ 5 grace2    115
+ 6 hype5      23
+ 7 lunaris    28
+ 8 poti2      25
+ 9 saude      22
+10 sirius     12
+11 tupi4      51
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
