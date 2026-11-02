@@ -1,0 +1,44 @@
+job=834882 node=draco1 commit=96ae5999f9cb7beee72a7f0a60802b97287520eb
+0a4e800f748a70d6c6d5253b48e6a785a8fca9adfa2d0d1fc03e18cc7c14d033  analysis/caderno-etapa3-modelos.Rmd
+6289e5b289b07b4d1efcf50968de3b962f035a332da165369a7c6bd33c69bcbc  manuscript/etapa3-formal/medias-por-job/medias-por-job-formal.csv
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+
+
+processing file: caderno-etapa3-modelos.Rmd
+1/26               
+2/26 [setup]       
+3/26               
+4/26 [dados]       
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+5/26               
+6/26 [modelo-ab]   
+7/26               
+8/26 [beta-enlace] 
+9/26               
+10/26 [erro-regime] 
+11/26               
+12/26 [residuos]    
+13/26               
+14/26 [dois-regimes]
+15/26               
+16/26 [pareada]     
+17/26               
+18/26 [pareada-fig] 
+19/26               
+20/26 [cruzamento]  
+21/26               
+22/26 [k-pareado]   
+23/26               
+24/26 [anova]       
+25/26               
+26/26 [proveniencia]
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+output file: /home/users/hhermany/cmp223-etapa3/manuscript/etapa3-formal/modelos/caderno-etapa3-modelos.knit.md
+
+/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008/bin/pandoc +RTS -K512m -RTS /home/users/hhermany/cmp223-etapa3/manuscript/etapa3-formal/modelos/caderno-etapa3-modelos.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output /home/users/hhermany/cmp223-etapa3/manuscript/etapa3-formal/modelos/caderno-etapa3-modelos.html --lua-filter /gnu/store/qc6y44w4c37waav4ka7hyh6j8ks03hhx-r-rmarkdown-2.30/site-library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /gnu/store/qc6y44w4c37waav4ka7hyh6j8ks03hhx-r-rmarkdown-2.30/site-library/rmarkdown/rmarkdown/lua/latex-div.lua --embed-resources --standalone --variable bs3=TRUE --section-divs --table-of-contents --toc-depth 3 --template /gnu/store/qc6y44w4c37waav4ka7hyh6j8ks03hhx-r-rmarkdown-2.30/site-library/rmarkdown/rmd/h/default.html --no-highlight --variable highlightjs=1 --variable theme=bootstrap --mathjax --variable 'mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML' --include-in-header /home/users/hhermany/cmp223-etapa3/manuscript/etapa3-formal/modelos/Rtmp95hr2W/rmarkdown-str11be646ec08690.html 
+
+Output created: manuscript/etapa3-formal/modelos/caderno-etapa3-modelos.html
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory

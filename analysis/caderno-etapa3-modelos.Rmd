@@ -8,7 +8,7 @@ output:
     self_contained: true
 params:
   tabela: "manuscript/etapa3-formal/medias-por-job/medias-por-job-formal.csv"
-  enlace: "presentation/etapa2/figuras/enlace-banda-hosts.csv"
+  enlace: "manuscript/etapa3-formal/ambiente/ambiente-hosts.csv"
   saida: "manuscript/etapa3-formal/modelos"
 ---
 
@@ -59,11 +59,12 @@ ab |> filter(direction == "H2D") |> mutate(across(c(c0_us, alpha_us, beta_GBps),
 **Interpretação (escrita depois de ver os resultados).** Com memória pinned em H2D, o modelo de um regime prevê os jobs retidos com erro relativo mediano de 2% a 5% nos hosts NVIDIA. Nas GPUs AMD o erro é maior (Sirius 11%, Lunaris 16%): o custo fixo por cópia é mais alto e o comportamento com o volume não segue uma reta só. O β estimado reproduz a banda de saturação medida e se agrupa pela classe de enlace PCIe (figura abaixo); o α, de 3 a 19 µs por chamada, é o custo que torna caro fracionar volumes pequenos.
 
 ```{r beta-enlace, fig.height = 5}
-en <- read_csv(params$enlace, show_col_types = FALSE) |> distinct(node, link)
+en <- read_csv(params$enlace, show_col_types = FALSE) |> transmute(node = host, link = enlace)
 ab |> filter(memory == "pinned") |> left_join(en, by = "node") |>
   ggplot(aes(beta_GBps, reorder(paste(node, gpu[node]), beta_GBps), colour = link, shape = direction)) +
-  geom_point(size = 3) + geom_errorbarh(aes(xmin = beta_lo, xmax = beta_hi), height = 0.2) +
-  labs(x = "β estimado, pinned (GB/s), IC95% do ajuste", y = NULL, colour = "Enlace PCIe", shape = NULL,
+  geom_point(size = 3) + geom_errorbarh(aes(xmin = beta_lo, xmax = beta_hi), height = 0.2) + expand_limits(x = 0) +
+  scale_colour_manual(values = c("Gen4 ×16" = "#C60000", "Gen3 ×16" = "#f4a261", "Gen2 ×16" = "#1f78b4", "Gen2 ×8" = "#1E1E1E")) +
+  labs(x = "β estimado, pinned (GB/s); IC95% do ajuste, descritivo (ver diagnóstico dos resíduos)", y = NULL, colour = "Enlace PCIe", shape = NULL,
        title = "Banda assintótica β do modelo linear, por host") + tema
 ```
 
@@ -76,6 +77,32 @@ ggplot(erros1 |> filter(k == 1), aes(bytes / 1024, 100 * rel, colour = memory)) 
   labs(x = "B (KiB, escala log)", y = "erro relativo da previsão (%)", colour = NULL, linetype = NULL,
        title = "Modelo de um regime: erro nos jobs retidos, K = 1") + tema
 ```
+
+### Diagnóstico dos resíduos (Jain, cap. 14)
+
+Os intervalos de α e β do `lm` supõem erros independentes, de variância constante (aqui relativa, pelo peso 1/t²) e aproximadamente normais. Antes de usar os intervalos, verificamos visualmente nos jobs de ajuste, em H2D: resíduo padronizado contra o tempo previsto (deve ser uma nuvem sem tendência, entre −2 e 2) e quantil-quantil normal (deve seguir a reta).
+
+```{r residuos, fig.height = 7}
+res <- d |> filter(treino, direction == "H2D") |> group_by(node, memory) |> group_modify(function(g, key) {
+  fit <- ajusta(g); tibble(previsto = fitted(fit), padronizado = rstandard(fit), bytes = g$bytes, k = g$k)
+}) |> ungroup()
+cores <- c(pinned = "#C60000", pageable = "#555555")
+ggplot(res |> filter(previsto > 0), aes(previsto, padronizado, colour = memory)) +
+  geom_hline(yintercept = c(-2, 2), colour = "grey60", linetype = 2) + geom_hline(yintercept = 0, colour = "grey40") +
+  geom_point(size = 0.4, alpha = 0.4) + facet_wrap(~ paste(node, gpu[node]), ncol = 4, scales = "free") + scale_x_log10() +
+  scale_colour_manual(values = cores, name = NULL) +
+  labs(x = "tempo previsto (ms, escala log)", y = "resíduo padronizado", title = "Resíduo padronizado × previsto, H2D, jobs de ajuste") + tema
+ggplot(res, aes(sample = padronizado, colour = memory)) + stat_qq(size = 0.4, alpha = 0.5) + stat_qq_line() +
+  facet_wrap(~ paste(node, gpu[node]), ncol = 4, scales = "free") + scale_colour_manual(values = cores, name = NULL) +
+  labs(x = "quantil teórico normal", y = "quantil do resíduo padronizado", title = "QQ normal dos resíduos padronizados, H2D, jobs de ajuste") + tema
+rr <- res |> group_by(node, memory) |> summarise(`|resíduo| > 2` = mean(abs(padronizado) > 2), `|resíduo| > 3` = mean(abs(padronizado) > 3),
+                                                 `correlação com log(previsto)` = cor(padronizado, log(pmax(previsto, 1e-9))), .groups = "drop")
+salvar(rr, "modelo-residuos.csv")
+rr |> mutate(across(starts_with("|"), ~ sprintf("%.1f%%", 100 * .x)), across(starts_with("corr"), ~ round(.x, 2))) |>
+  knitr::kable(caption = "Resumo dos resíduos padronizados por host e memória, H2D")
+```
+
+**Interpretação (escrita depois de ver os gráficos).** Os resíduos se agrupam em faixas verticais, uma por combinação (B, K): os jobs de uma mesma condição erram juntos, e o erro vem da forma do modelo, não de ruído aleatório entre jobs. No QQ, os resíduos seguem degraus e têm caudas mais pesadas que a normal; 5% a 10% passam de |2| (o esperado sob normalidade é ~5%), e algumas condições pinned ficam perto de 3 (Beagle, Cidia, Draco3, com volumes pequenos e K > 1). Não há tendência forte com o valor previsto (correlação entre −0,33 e 0,14), o que mostra que o peso 1/t² equilibra o erro relativo ao longo dos volumes. **Consequência:** as hipóteses dos intervalos do `lm` (erros independentes e aproximadamente normais) não valem; os IC95% de α e β abaixo são descritivos e estreitos demais para inferência. O critério de qualidade do modelo é o erro de previsão nos jobs retidos, que não depende dessas hipóteses. A falta de ajuste sistemática é a mesma que motiva o modelo de dois regimes.
 
 ### Modelo de dois regimes
 

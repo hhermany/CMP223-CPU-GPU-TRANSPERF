@@ -16,8 +16,20 @@ tema <- theme_minimal(base_size = 9) + theme(panel.grid.minor = element_blank(),
 num <- function(x) sub("\\.?0+$", "", format(x, big.mark = ".", decimal.mark = ",", scientific = FALSE, trim = TRUE, drop0trailing = TRUE))
 salva <- function(p, nome, w = 7, h = 4.6) ggsave(file.path(out, nome), p, width = w, height = h, device = cairo_pdf)
 
-# 1. Precisão: h de cada uma das 160 condições por host, média e mediana por job.
 cond <- read_csv(file.path(A, "condicoes.csv"), show_col_types = FALSE)
+amb <- read_csv(file.path(F, "ambiente/ambiente-hosts.csv"), show_col_types = FALSE) |> transmute(node = host, link = enlace)
+
+# 0. Resultado central: banda efetiva B/t pelo volume, K = 1, por host, memória e direção, com IC95% da média.
+#    Mesma escala y em todos os painéis (comparação entre hosts), origem em 0; x em log porque B cresce ×4 de 1 KiB a 256 MiB.
+cu <- cond |> filter(k == 1) |> mutate(gbps = bytes / (mean_ms * 1e6), lo = gbps / (1 + h_rel), hi = gbps / pmax(1 - h_rel, 1e-9))
+p0 <- ggplot(cu, aes(bytes / 1024, gbps, colour = memory, linetype = direction)) +
+  geom_ribbon(aes(ymin = lo, ymax = hi, fill = memory, group = interaction(memory, direction)), colour = NA, alpha = 0.3, show.legend = FALSE) +
+  geom_line() + geom_point(size = 0.5) + facet_wrap(~ rot(node), ncol = 4) + xb + expand_limits(y = 0) +
+  scale_colour_manual(values = cor_mem, name = NULL) + scale_fill_manual(values = cor_mem) +
+  labs(x = "volume B (escala log)", y = "banda efetiva B / t (GB/s), K = 1, IC95%", linetype = NULL) + tema
+salva(p0, "fig-banda-volume.pdf", h = 5.4)
+
+# 1. Precisão: h de cada uma das 160 condições por host, média e mediana por job.
 med <- read_csv(file.path(A, "mediana-condicoes.csv"), show_col_types = FALSE)
 pr <- bind_rows(transmute(cond, node, h = h_rel, estimando = "média"), transmute(med, node, h = h_rel_median, estimando = "mediana por job"))
 p1 <- ggplot(pr, aes(100 * h, rot(node), colour = estimando)) + geom_vline(xintercept = 5, colour = "#C60000", linetype = 2) +
@@ -48,10 +60,11 @@ p3 <- ggplot(pp, aes(bytes / 1024, razao, linetype = direction)) + geom_hline(yi
 salva(p3, "fig-pinned-pareado.pdf", h = 5.2)
 
 # 4. Banda de saturação pinned por host e enlace.
-en <- read_csv("presentation/etapa2/figuras/enlace-banda-hosts.csv", show_col_types = FALSE) |> filter(memory == "pinned")
-p4 <- ggplot(en, aes(gbps, rot(node), colour = link, shape = direction)) + geom_point(size = 2.4) +
-  scale_colour_manual(values = c("Gen4 ×16" = "#C60000", "Gen3 ×16" = "#e76f51", "Gen2 ×16" = "#8d99ae", "Gen2 ×8" = "#1E1E1E", "não disponível" = "#bbbbbb"), name = "enlace") +
-  labs(x = "banda pinned em 256 MiB, K = 1 (GB/s)", y = NULL, shape = NULL) + tema
+# Enlace da tabela de ambiente (fonte única); eixo x a partir de 0 (banda é razão); IC95% menor que o símbolo.
+en <- cu |> filter(memory == "pinned", bytes == 268435456) |> left_join(amb, by = "node")
+p4 <- ggplot(en, aes(gbps, rot(node), colour = link, shape = direction)) + geom_point(size = 2.4) + expand_limits(x = 0) +
+  scale_colour_manual(values = c("Gen4 ×16" = "#C60000", "Gen3 ×16" = "#f4a261", "Gen2 ×16" = "#1f78b4", "Gen2 ×8" = "#1E1E1E"), name = "enlace") +
+  labs(x = "banda pinned em 256 MiB, K = 1 (GB/s); IC95% menor que o símbolo", y = NULL, shape = NULL) + tema
 salva(p4, "fig-banda-enlace.pdf", h = 3.6)
 
 # 5. Modelo linear: erro de previsão nos jobs retidos, por regime de volume (pinned e pageable, H2D).
@@ -62,14 +75,23 @@ p5 <- ggplot(ab, aes(100 * erro_mediano, rot(node), colour = memory, shape = dir
 salva(p5, "fig-modelo-erro.pdf", h = 3.6)
 
 # 6. Dois tipos de variabilidade.
-pk <- read_csv("presentation/etapa2/figuras/variabilidade-pico.csv", show_col_types = FALSE) |> transmute(painel = "A. pico dentro de um job (Hype5, 16 KiB pinned D2H)", x = repeticao, y = relativa)
-lu <- read_csv("presentation/etapa2/figuras/variabilidade-lunaris.csv", show_col_types = FALSE) |> transmute(painel = "B. mediana de cada job (Lunaris, 256 KiB pageable D2H)", x = ordem, y = relativa)
+pk <- read_csv("presentation/etapa2/figuras/variabilidade-pico.csv", show_col_types = FALSE) |> transmute(painel = "A. repetições de um job (Hype5, 16 KiB pinned D2H); x: repetição", x = repeticao, y = relativa)
+lu <- read_csv("presentation/etapa2/figuras/variabilidade-lunaris.csv", show_col_types = FALSE) |> transmute(painel = "B. mediana de cada job (Lunaris, 256 KiB pageable D2H); x: job, em ordem de execução", x = ordem, y = relativa)
 p6 <- ggplot(bind_rows(pk, lu), aes(x, y)) + geom_hline(yintercept = 1, colour = "grey60") + geom_point(size = 1.2) +
   facet_wrap(~ painel, ncol = 1, scales = "free_x") + scale_y_log10() +
-  labs(x = "A: repetição · B: job em ordem de execução", y = "relativo à mediana") + tema
+  labs(x = NULL, y = "tempo relativo à mediana (escala log)") + tema
 salva(p6, "fig-variabilidade.pdf", h = 3.6)
 
-# 7 e 8. Replicação e validação cruzada, quando os resultados existirem.
+# 7 a 9. Replicação, validação cruzada e afinidade NUMA, quando os resultados existirem.
+np <- file.path(F, "numa/numa-condicoes.csv")
+if (file.exists(np)) {
+  n <- read_csv(np, show_col_types = FALSE) |> filter(k == 1)
+  p9 <- ggplot(n, aes(bytes / 1024, razao_cpu0_local, colour = memory, linetype = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
+    geom_ribbon(aes(ymin = ic95_inf, ymax = ic95_sup, fill = memory, group = interaction(memory, direction)), colour = NA, alpha = 0.2, show.legend = FALSE) +
+    geom_line() + facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() + scale_colour_manual(values = cor_mem, name = NULL) + scale_fill_manual(values = cor_mem) +
+    labs(x = "volume B (escala log)", y = "tempo com CPU 0 / tempo com CPU no nó da GPU (IC95%)", linetype = NULL) + tema
+  salva(p9, "fig-numa.pdf", h = 2.8)
+}
 rp <- file.path(F, "replicacao/replicacao-condicoes.csv")
 if (file.exists(rp)) {
   r <- read_csv(rp, show_col_types = FALSE) |> filter(estimando == "media")

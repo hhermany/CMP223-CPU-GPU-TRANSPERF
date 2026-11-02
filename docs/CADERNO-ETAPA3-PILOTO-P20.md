@@ -347,3 +347,13 @@ Recibos em `manuscript/entrega-etapa2-20261030/`; arquivos no PCAD em `~/cmp223-
 **Interpretação permitida:** a campanha formal mede esses 4 hosts com a CPU no nó oposto ao da GPU; é uma condição do ambiente, não um erro de medição. **Não se pode afirmar** ainda o tamanho do efeito: depende da plataforma e não foi medido.
 
 **Experimento registrado antes da coleta (CMP223-E3-NUMA):** fator afinidade com 2 níveis, `local` (primeira CPU do nó NUMA da GPU, conferido em `/sys` contra o plano) e `cpu0` (como na formal); 10 jobs por host (5 por nível) em cidia, hype5, draco3 e grace2, em ordem sorteada por código com semente registrada (`scripts/gerar_projeto_numa.py` → `workflow/numa-afinidade-20261102.json` e a tabela `workflow/numa-afinidade-20261102-projeto.csv`). Dentro de cada job, o fatorial e a ordem embaralhada são os da formal; estado NUMA (numastat por nó) antes e depois de cada job para conferir onde a memória foi alocada. Previsão: tempo igual ou menor com a CPU local nos três hosts Intel, mais em pinned e volumes grandes; efeito menor no grace2. Regra de decisão e consequência no plano; análise em `analysis/numa_afinidade.py`, escrita antes dos resultados. A campanha formal não será refeita nem corrigida.
+
+**Previsão específica acrescentada antes de qualquer job NUMA terminar (02/11/2026 01h50 UTC):** nos dados formais, a Cidia satura em 7,3 GB/s com memória fixada (H2D, 256 MiB) num enlace Gen3 ×16, enquanto o Saude, também Gen3 ×16 e com a GPU no nó local, chega a 12,0 GB/s. Se a afinidade explicar a diferença, a Cidia com a CPU local deve ficar perto de 12 GB/s; se ficar perto de 7,3, a causa é outra (plataforma, chipset, ponte PCIe).
+
+## Revisão das figuras e do ambiente pela checklist da disciplina — 02/11/2026
+
+- Faltava ao relatório a figura central (banda pelo volume por host, M e D, com IC95%): acrescentada (`fig-banda-volume.pdf`), mesma escala em todos os painéis e origem em 0.
+- Banda × enlace: eixo x começava perto de 2 GB/s sem justificativa e "Gen2 ×16" e "não disponível" tinham cinzas quase iguais; agora o eixo começa em 0, as cores são distintas e o enlace vem da tabela de ambiente (fonte única).
+- Cidia aparecia com enlace "não disponível": o sysfs não foi lido, mas o nvidia-smi registrou Gen3 ×16 (atual e máximo) na GPU medida (AF:00.0). A outra GPU da Cidia, ociosa, aparece em Gen1 com máximo Gen3: a velocidade lida fora das cópias pode ser menor que a usada. A tabela passa a mostrar o máximo e o nó NUMA da GPU.
+- Variabilidade: cada painel passa a dizer o que é o eixo x.
+- Caderno de modelos sem diagnóstico de resíduos (Jain, cap. 14): acrescentado (resíduo padronizado × previsto e QQ normal, H2D, jobs de ajuste), com interpretação escrita depois de ver os gráficos.

@@ -35,11 +35,11 @@ O SHOC~\cite{danalis2010} inclui um teste de banda do barramento que mede cópia
 \subsection{Objeto e métrica}
 O objeto é o serviço de cópia síncrona entre a memória do host e a da GPU, em CUDA (NVIDIA) e HIP (AMD), sem kernel de aplicação. A resposta é o tempo, em milissegundos, medido pelo relógio monotônico do host (\texttt{std::chrono::steady\_clock}) desde depois de uma sincronização prévia até o fim de uma sincronização final, cobrindo as K cópias que dividem o volume B. A banda efetiva é $B/t$ em GB/s decimais, uma transformação do mesmo tempo. Alocação, inicialização, aquecimento e verificação de integridade ficam fora da janela.
 
-\subsection{Ambiente}
-A Tabela~\ref{tab:ambiente} resume as onze configurações, a partir dos registros de cada job. Todas as coletas foram jobs Slurm com nó exclusivo, uma GPU e uma CPU fixada; nenhuma execução usou o nó de acesso. As configurações diferem em CPU, enlace, driver, versão do runtime e GPU ao mesmo tempo; por isso, comparações entre elas são comparações de sistemas completos.
+\subsection{Ambiente}\label{sec:ambiente}
+A Tabela~\ref{tab:ambiente} resume as onze configurações, a partir dos registros de cada job. Todas as coletas foram jobs Slurm com nó exclusivo, uma GPU e uma CPU fixada; nenhuma execução usou o nó de acesso. A CPU fixada foi a primeira permitida, a CPU 0, no nó NUMA 0. Em cidia, hype5, draco3 e grace2 a GPU está ligada ao outro soquete (nó NUMA 1, coluna NUMA da Tabela~\ref{tab:ambiente}); nesses hosts as cópias atravessam a ligação entre soquetes. O efeito dessa escolha foi medido à parte: \acompletar{resultado do experimento de afinidade NUMA (40 jobs, 02/11/2026).} As configurações diferem em CPU, enlace, driver, versão do runtime e GPU ao mesmo tempo; por isso, comparações entre elas são comparações de sistemas completos.
 
 \begin{table}[t]
-\caption{Configurações medidas. Enlace PCIe da GPU medida, lido do sysfs após cada job.}
+\caption{Configurações medidas. Enlace PCIe da GPU medida, lido do sysfs (ou, na Cidia, do nvidia-smi) após o job, com o máximo entre parênteses quando difere. NUMA: nó da GPU nos hosts com dois soquetes; a medição usou a CPU 0, no nó 0.}
 \label{tab:ambiente}
 \scriptsize
 \input{tabelas/ambiente.tex}
@@ -59,6 +59,16 @@ Um piloto de 20 jobs por configuração (220 jobs) estimou o desvio entre média
 Cada job grava um diretório identificado por campanha, host, índice, identificador Slurm e horário UTC, um arquivo de identificação com sementes e hashes, um pacote \texttt{.tar.gz} com SHA256 e uma linha no registro da campanha, inclusive em falha ou tempo esgotado. Os jobs de cada configuração se encadeiam por dependências do Slurm e a corrente termina no J planejado.
 
 \section{Resultados}
+\subsection{Banda pelo volume}
+A Figura~\ref{fig:banda} é o resultado central: a banda efetiva cresce com o volume até saturar, porque o custo fixo de cada chamada deixa de pesar. Com memória fixada, o primeiro volume medido com metade da banda de saturação é 64 ou 256~KiB nas NVIDIA, e 1 ou 4~MiB nas GPUs AMD, que têm custo fixo por chamada maior. A saturação com memória fixada vai de 3,2~GB/s (Beagle) a 28~GB/s (Lunaris e Sirius) e acompanha o enlace PCIe (Seção~\ref{sec:enlace}). Com memória paginável, a banda fica abaixo em quase todos os hosts e, em H2D, cai depois de um máximo intermediário em Poti2, Tupi4 e Grace2 (de cerca de 20 para 15~GB/s), o que motiva o modelo de dois regimes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/fig-banda-volume.pdf}
+\caption{Banda efetiva B/t pelo volume, com K = 1, média da campanha formal e IC95\% (faixa, em geral mais estreita que a linha). Mesma escala em todos os painéis.}
+\label{fig:banda}
+\end{figure}
+
 \subsection{Precisão atingida}
 Com N e J fixados antes da coleta, a meta foi atingida em 1.750 das 1.760 combinações host $\times$ condição pela média (99,4\%) e em 1.753 pela mediana por job (99,6\%) (Tabela~\ref{tab:precisao}, Figura~\ref{fig:precisao}). Das dez exceções pela média, três são condições de até 16~KiB em que um pico raro dentro de um job eleva a média (Beagle, Saude e Hype5) e que ficam na meta pela mediana; as outras sete vêm de um único job do Lunaris e atingem os dois estimandos (Seção~\ref{sec:variabilidade}).
 
@@ -97,7 +107,7 @@ Comparações pareadas por job, com IC95\% da razão geométrica: nas nove confi
 Em 1.310 das 1.320 comparações pareadas, dividir o mesmo volume em mais chamadas é mais lento. Com K = 64, a latência fica de 31 a 60 vezes maior que com K = 1 em 1~KiB e entre 1,01 e 1,06 vez em 256~MiB com memória fixada.
 
 \subsection{Modelo linear de custo}
-Para cada configuração, memória e direção, ajustamos $t = c_0 + \alpha K + B/\beta$ por mínimos quadrados com erro relativo nos jobs de índice ímpar e avaliamos nos de índice par. Com memória fixada em H2D, o erro relativo mediano nos jobs retidos fica entre 2\% e 5\% nos hosts NVIDIA e em 11\% e 16\% nas GPUs AMD; $\alpha$ fica entre 3 e 19~$\mu$s por chamada. Dois regimes de volume, com o corte escolhido só nos dados de ajuste, reduzem o erro mediano do caminho paginável de cerca de 10\% para 3,5\% (Tabela~\ref{tab:modelo}). Nas GPUs AMD o ajuste é ruim, e o $\beta$ estimado para o Lunaris em D2H (31,8~GB/s) passa do que um enlace Gen4 $\times$16 entrega na prática; nessas configurações, $\alpha$ e $\beta$ são parâmetros de um ajuste inadequado, não propriedades físicas.
+Para cada configuração, memória e direção, ajustamos $t = c_0 + \alpha K + B/\beta$ por mínimos quadrados com erro relativo nos jobs de índice ímpar e avaliamos nos de índice par. Com memória fixada em H2D, o erro relativo mediano nos jobs retidos fica entre 2\% e 5\% nos hosts NVIDIA e em 11\% e 16\% nas GPUs AMD; $\alpha$ fica entre 3 e 19~$\mu$s por chamada. Dois regimes de volume, com o corte escolhido só nos dados de ajuste, reduzem o erro mediano do caminho paginável de cerca de 10\% para 3,5\% (Tabela~\ref{tab:modelo}). Nas GPUs AMD o ajuste é ruim, e o $\beta$ estimado para o Lunaris em D2H (31,8~GB/s) passa do que um enlace Gen4 $\times$16 entrega na prática; nessas configurações, $\alpha$ e $\beta$ são parâmetros de um ajuste inadequado, não propriedades físicas. O diagnóstico dos resíduos (resíduo padronizado contra o previsto e quantil-quantil normal, no caderno de modelos) mostra resíduos agrupados por condição e caudas mais pesadas que a normal: o erro vem da forma do modelo, não de ruído entre jobs. Por isso a qualidade do modelo é julgada pelo erro de previsão nos jobs retidos, e não pelos intervalos de $\alpha$ e $\beta$ do ajuste, que supõem erros independentes e normais.
 
 \begin{table}[t]
 \caption{Modelo $t = c_0 + \alpha K + B/\beta$ com memória fixada: parâmetros ajustados nos jobs de índice ímpar e erro relativo mediano da previsão nos jobs de índice par.}
@@ -106,7 +116,7 @@ Para cada configuração, memória e direção, ajustamos $t = c_0 + \alpha K + 
 \input{tabelas/modelo.tex}
 \end{table}
 
-\subsection{Banda e enlace PCIe}
+\subsection{Banda e enlace PCIe}\label{sec:enlace}
 A banda de saturação com memória fixada se agrupa pela classe do enlace registrado: de 24 a 28~GB/s em Gen4 $\times$16, de 9 a 12~GB/s em Gen3 $\times$16, 6,2~GB/s em Gen2 $\times$16 e 3,2~GB/s no Beagle, em Gen2 $\times$8. Beagle e Saude têm a mesma GPU e diferem quatro vezes. O enlace foi lido no sysfs depois de cada job; CPU, chipset e driver também mudam entre as configurações, então a associação não isola a causa (Figura~\ref{fig:enlace}).
 
 \begin{figure}[t]
@@ -136,7 +146,7 @@ Um medidor independente, que cronometra por eventos da GPU um laço de 50 cópia
 
 \paragraph{Validade interna.} A unidade de replicação é o job; repetições dentro do job não são tratadas como réplicas. A ordem das condições foi embaralhada a cada repetição. Os planos e as previsões foram registrados em commit antes de cada coleta, e nenhuma observação foi removida. As interpretações das análises exploratórias (modelos, comparações pareadas, alocação de variação) foram escritas depois de ver os resultados. Os intervalos são individuais por condição, sem correção para múltiplas comparações; com 1.760 combinações, algumas fora da meta são esperadas mesmo com o J correto.
 
-\paragraph{Comparações entre configurações.} CPU, chipset, enlace, driver, versão do runtime e GPU mudam juntos entre as onze configurações (Tabela~\ref{tab:ambiente}); diferenças entre elas são de sistemas completos e não de GPUs isoladas. O enlace PCIe e o estado da GPU foram lidos antes e depois de cada job, não durante as cópias. A causa da alocação anômala do Lunaris não foi identificada.
+\paragraph{Comparações entre configurações.} CPU, chipset, enlace, driver, versão do runtime e GPU mudam juntos entre as onze configurações (Tabela~\ref{tab:ambiente}); diferenças entre elas são de sistemas completos e não de GPUs isoladas. O enlace PCIe e o estado da GPU foram lidos antes e depois de cada job, não durante as cópias; uma GPU ociosa da Cidia aparece em Gen1 com máximo Gen3, o que mostra que a velocidade lida fora das cópias pode ser menor que a usada nelas. Em quatro hosts a CPU usada estava no nó NUMA oposto ao da GPU, uma escolha fixa e registrada mas não orientada pela topologia; seu efeito foi medido à parte (Seção~\ref{sec:ambiente}). A causa da alocação anômala do Lunaris não foi identificada.
 
 \paragraph{Validade externa.} O workload é a cópia síncrona isolada, sem kernel, sem cópias assíncronas sobrepostas a computação e sem concorrência de outras GPUs; o tempo é o observado pelo host até a conclusão. A campanha formal cobre 28 e 29/10/2026 \acompletar{e a replicação, 01 e 02/11/2026}; outros estados do cluster podem mudar a frequência de picos e de alocações anômalas.
 
