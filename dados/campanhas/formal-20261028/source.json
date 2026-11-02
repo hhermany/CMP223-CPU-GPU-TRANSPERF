@@ -1,0 +1,16 @@
+{
+  "commit": "bb79474913291b65271e25a3dce985f2015bf603",
+  "branch": "etapa3",
+  "files": {
+    "benchmark/v3/gpu_transfer_benchmark.cu": "ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6",
+    "benchmark/v3/gpu_transfer_benchmark_hip.cpp": "0464fad00c2e3183020180e41d724f02a621ea0c7f2c3eed2c2b139842b3f604",
+    "benchmark/v3/README.md": "d1d99fd2c24e27b7db390649ce39bfec51cb0bbe2e3dd1ac1906694dca1d4d16",
+    "scripts/executar_piloto_v3.py": "1d2e017c2215e386894dba45c236ac223345d864a419029ac57ad25816349fdb",
+    "scripts/rastreio_piloto_v3.py": "8b68adb9bd62bf3621fde621b74e5c4697aeb8af1e1d4146cc853f979139f06e",
+    "scripts/coletar_campanha.py": "75bee41d851c39d292da6f29c5eee7c5170da5e16f6fa94c78e9bacebcedd092",
+    "scripts/submeter_piloto_v3.py": "b72c804f516f2ec830c30bb0a22f863b6e557ce97904bbc396a56f4c423defe1",
+    "scripts/estado_piloto_v3.py": "4e99febf43d46d6030ab2b2149688ff9656d60de87941c37cacedd725e1e70b8",
+    "workflow/campanha-formal-etapa3-20261028.json": "28bcbf19cc2a3e870ac2f5720ee00b172fd72a6ec9fd05985eab73dbb7e2d339",
+    "workflow/liberacao-campanha-formal-etapa3-20261028.json": "34ee7f5e496e8587f23c4b365d2db91dd86c99291296f639a690d9afc05ba42d"
+  }
+}

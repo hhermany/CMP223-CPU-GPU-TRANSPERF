@@ -1,0 +1,5154 @@
+{
+  "protocol": "completion-sync-v3-integrity",
+  "purpose": "functional validation; no performance inference",
+  "job_id": "833261",
+  "node": "cidia",
+  "backend": "cuda",
+  "source_sha256": "ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6",
+  "clean_binary_sha256": "30bd024266c6258affbf12b1bd694b32d6e32869f724efdf169d720bda7e0b9e",
+  "cases": [
+    {
+      "case": "production-w0-s2602601",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/production",
+        "2",
+        "0",
+        "2602601",
+        "--memory-modes",
+        "pageable",
+        "pinned",
+        "--k-levels",
+        "1",
+        "4",
+        "16",
+        "64",
+        "--sizes",
+        "1024",
+        "4096",
+        "1048576",
+        "268435456"
+      ],
+      "returncode": 0,
+      "rows": 128,
+      "passed": true
+    },
+    {
+      "case": "production-w0-s2602602",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/production",
+        "2",
+        "0",
+        "2602602",
+        "--memory-modes",
+        "pageable",
+        "pinned",
+        "--k-levels",
+        "1",
+        "4",
+        "16",
+        "64",
+        "--sizes",
+        "1024",
+        "4096",
+        "1048576",
+        "268435456"
+      ],
+      "returncode": 0,
+      "rows": 128,
+      "passed": true
+    },
+    {
+      "case": "production-w5-s2602601",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/production",
+        "2",
+        "5",
+        "2602601",
+        "--memory-modes",
+        "pageable",
+        "pinned",
+        "--k-levels",
+        "1",
+        "4",
+        "16",
+        "64",
+        "--sizes",
+        "1024",
+        "4096",
+        "1048576",
+        "268435456"
+      ],
+      "returncode": 0,
+      "rows": 128,
+      "passed": true
+    },
+    {
+      "case": "production-w5-s2602602",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/production",
+        "2",
+        "5",
+        "2602602",
+        "--memory-modes",
+        "pageable",
+        "pinned",
+        "--k-levels",
+        "1",
+        "4",
+        "16",
+        "64",
+        "--sizes",
+        "1024",
+        "4096",
+        "1048576",
+        "268435456"
+      ],
+      "returncode": 0,
+      "rows": 128,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pageable-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-H2D-pinned-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pageable-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1024-D2H-pinned-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pageable-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-H2D-pinned-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pageable-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b4096-D2H-pinned-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pageable-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-H2D-pinned-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pageable-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w0-b1048576-D2H-pinned-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "0",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pageable-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-H2D-pinned-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pageable-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1024-D2H-pinned-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1024"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pageable-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-H2D-pinned-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pageable-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b4096-D2H-pinned-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "4096"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pageable-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-H2D-pinned-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pageable-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pageable",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k1-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k1-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "1",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k4-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k4-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k4-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "4",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k16-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k16-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k16-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "16",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k64-skip-all",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k64-skip-first",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    },
+    {
+      "case": "w5-b1048576-D2H-pinned-k64-rotate",
+      "command": [
+        "/home/users/hhermany/cmp223-v3-20261026T195552Z/validation-cidia/diagnostic",
+        "2",
+        "5",
+        "2602603",
+        "--memory-modes",
+        "pinned",
+        "--k-levels",
+        "64",
+        "--sizes",
+        "1048576"
+      ],
+      "returncode": 4,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "fault_cases": 264,
+  "production_control_cases": 4,
+  "production_control_observations": 512,
+  "limitations": [
+    "Two GPUs do not prove correctness on every target/runtime.",
+    "Protocol preparation differs from v2; no pooling or equivalence claim.",
+    "No independence or final sample size approval."
+  ],
+  "files": {
+    "gpu_transfer_benchmark.cu": "ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6",
+    "faulty.cu": "b03ebd72ffb91de6966e9bc4854f0ea99bb99fd45ebf9d245f4a8822d62dd6ae",
+    "compiler.stdout": "fe1198653cfc682d93a5dd150dad1f1f7e548183cf187d04a7a1fdee75b834a6",
+    "compiler.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-production.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-production.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-diagnostic.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compile-diagnostic.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "production-w0-s2602601.stdout": "9e01673e56e060dd71bf47309ec69e2c903f687bddcb096ecf5d346b3a6bf267",
+    "production-w0-s2602601.stderr": "74e5ade5699c58d5c3324470e6f3247dec3b8011aaf53966aecc71797081e3c1",
+    "production-w0-s2602602.stdout": "75de508f646b8484c3d3e5c7c3f4b51d4401617590ef5e1dc12ced1619768c4a",
+    "production-w0-s2602602.stderr": "ed264c75b9d320ac9eb00625a91e375f30f0dec06c06c3f5febff4ccfbf36722",
+    "production-w5-s2602601.stdout": "28d562272e9ed62c3faf97e65a679b66c08d7efa682604f2baaa02f9ba07b348",
+    "production-w5-s2602601.stderr": "0ca677f51510276925c41bfee997b87114169e5afe9b8ca3f6a31f470aeb3510",
+    "production-w5-s2602602.stdout": "1f54124c04c988e4f227403013181d0d37a9c1674d33f741c9a08a45364c94c9",
+    "production-w5-s2602602.stderr": "b828a79fe7079cbc80d481cc2748732ca705418e7944196da17c6d7dbfa45105",
+    "w0-b1024-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k1-skip-all.stderr": "171b1461b0a452bf837394b52b615d32d3f89de84cd6c7a456b48f2725b696bb",
+    "w0-b1024-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k1-skip-first.stderr": "171b1461b0a452bf837394b52b615d32d3f89de84cd6c7a456b48f2725b696bb",
+    "w0-b1024-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k4-skip-all.stderr": "483c293fa23b8613c5c66e2ad10f96cb2a6681d6748c71c47a644afd398fdb91",
+    "w0-b1024-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k4-skip-first.stderr": "483c293fa23b8613c5c66e2ad10f96cb2a6681d6748c71c47a644afd398fdb91",
+    "w0-b1024-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k4-rotate.stderr": "483c293fa23b8613c5c66e2ad10f96cb2a6681d6748c71c47a644afd398fdb91",
+    "w0-b1024-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k16-skip-all.stderr": "e20eed2b0a46082fae3a3d35253d89c326f9cd38fef3f5e1b8eee0b655966321",
+    "w0-b1024-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k16-skip-first.stderr": "e20eed2b0a46082fae3a3d35253d89c326f9cd38fef3f5e1b8eee0b655966321",
+    "w0-b1024-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k16-rotate.stderr": "e20eed2b0a46082fae3a3d35253d89c326f9cd38fef3f5e1b8eee0b655966321",
+    "w0-b1024-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k64-skip-all.stderr": "3df4732e813781e2032966a74175103ed6a69f71e14123ea365d572d990c90d6",
+    "w0-b1024-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k64-skip-first.stderr": "3df4732e813781e2032966a74175103ed6a69f71e14123ea365d572d990c90d6",
+    "w0-b1024-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pageable-k64-rotate.stderr": "3df4732e813781e2032966a74175103ed6a69f71e14123ea365d572d990c90d6",
+    "w0-b1024-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k1-skip-all.stderr": "65423c1906048b838c8daa71217b1f17b9f827b1211cb3d5b4eeff86b2fbf89d",
+    "w0-b1024-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k1-skip-first.stderr": "65423c1906048b838c8daa71217b1f17b9f827b1211cb3d5b4eeff86b2fbf89d",
+    "w0-b1024-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k4-skip-all.stderr": "dbac7fb4e4d01029741ca1dfa0da008c1d8d4638fed7ec2213354c98faf0386f",
+    "w0-b1024-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k4-skip-first.stderr": "dbac7fb4e4d01029741ca1dfa0da008c1d8d4638fed7ec2213354c98faf0386f",
+    "w0-b1024-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k4-rotate.stderr": "dbac7fb4e4d01029741ca1dfa0da008c1d8d4638fed7ec2213354c98faf0386f",
+    "w0-b1024-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k16-skip-all.stderr": "ca72c3588a84226849cc5ad7905be7dad7070b72102bf2d989c742a0d2d10f30",
+    "w0-b1024-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k16-skip-first.stderr": "ca72c3588a84226849cc5ad7905be7dad7070b72102bf2d989c742a0d2d10f30",
+    "w0-b1024-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k16-rotate.stderr": "ca72c3588a84226849cc5ad7905be7dad7070b72102bf2d989c742a0d2d10f30",
+    "w0-b1024-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k64-skip-all.stderr": "87396c321707758eb46c701aff81d0a3c9439d3d11d20263ffb80554f69c54ef",
+    "w0-b1024-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k64-skip-first.stderr": "87396c321707758eb46c701aff81d0a3c9439d3d11d20263ffb80554f69c54ef",
+    "w0-b1024-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1024-H2D-pinned-k64-rotate.stderr": "87396c321707758eb46c701aff81d0a3c9439d3d11d20263ffb80554f69c54ef",
+    "w0-b1024-D2H-pageable-k1-skip-all.stdout": "138e05196d7537676a18f1dff95e2248a2b0d27e7098e32a0962b279d0c58638",
+    "w0-b1024-D2H-pageable-k1-skip-all.stderr": "804ce933f38f44b1cd74cd6d0f6bb01f71a71a3925b36f67ea806ecab14760f8",
+    "w0-b1024-D2H-pageable-k1-skip-first.stdout": "8e1b49babaa2dba0fd905e4042db20333c868f3a9f6fe52ee3a69475ead6a400",
+    "w0-b1024-D2H-pageable-k1-skip-first.stderr": "804ce933f38f44b1cd74cd6d0f6bb01f71a71a3925b36f67ea806ecab14760f8",
+    "w0-b1024-D2H-pageable-k4-skip-all.stdout": "c3397a463205473faa459cb10a6c8c87d567b552862d42c9b379211bc8a199f3",
+    "w0-b1024-D2H-pageable-k4-skip-all.stderr": "22037362866aae5d866217d4f8557792bfad69f9c9f6cdfc1860a90e10188b23",
+    "w0-b1024-D2H-pageable-k4-skip-first.stdout": "2fb3b4f8541ee53ec732940cf4e4f07a712168f694af94cf3ce02e7746863a36",
+    "w0-b1024-D2H-pageable-k4-skip-first.stderr": "22037362866aae5d866217d4f8557792bfad69f9c9f6cdfc1860a90e10188b23",
+    "w0-b1024-D2H-pageable-k4-rotate.stdout": "1403a48ee10275a1847b380e1eccaeef0d687f984403ebaf6471304ed2d30d68",
+    "w0-b1024-D2H-pageable-k4-rotate.stderr": "22037362866aae5d866217d4f8557792bfad69f9c9f6cdfc1860a90e10188b23",
+    "w0-b1024-D2H-pageable-k16-skip-all.stdout": "a4384fcc5c756c5afd116132bfca1750f48e18303c61afd9ad71111048dedf8e",
+    "w0-b1024-D2H-pageable-k16-skip-all.stderr": "13ef02b680f67771a857cab77ea8afc17d968ccad5182871b327ca4b48da32f2",
+    "w0-b1024-D2H-pageable-k16-skip-first.stdout": "8576a8f2a82cac50b9510dc74c8eff79fb173f6d355a83b321102825f2e2bef7",
+    "w0-b1024-D2H-pageable-k16-skip-first.stderr": "13ef02b680f67771a857cab77ea8afc17d968ccad5182871b327ca4b48da32f2",
+    "w0-b1024-D2H-pageable-k16-rotate.stdout": "91925f89b033961b1296cdf5a51ba8f41e4182b1863c9bdbc011a97579459fe8",
+    "w0-b1024-D2H-pageable-k16-rotate.stderr": "13ef02b680f67771a857cab77ea8afc17d968ccad5182871b327ca4b48da32f2",
+    "w0-b1024-D2H-pageable-k64-skip-all.stdout": "a76aa4e876d03d9bd6f0ae7bb9021b8c6e9f689f4c3ab15b1316394f657cd04f",
+    "w0-b1024-D2H-pageable-k64-skip-all.stderr": "8f3cfb4f731b03095e8bb6ea125db3b7d7315cd7ff4f7cef17d7626d427d22a4",
+    "w0-b1024-D2H-pageable-k64-skip-first.stdout": "95e274569cb0d5821dce1f61bdafb653acb73a8fdb6a56c61a7f1701b6b62e76",
+    "w0-b1024-D2H-pageable-k64-skip-first.stderr": "8f3cfb4f731b03095e8bb6ea125db3b7d7315cd7ff4f7cef17d7626d427d22a4",
+    "w0-b1024-D2H-pageable-k64-rotate.stdout": "2e84e0a68d1d5bcdcad2d80916e9a4fa91d909a05f5695b04b03f34d06863a65",
+    "w0-b1024-D2H-pageable-k64-rotate.stderr": "8f3cfb4f731b03095e8bb6ea125db3b7d7315cd7ff4f7cef17d7626d427d22a4",
+    "w0-b1024-D2H-pinned-k1-skip-all.stdout": "33141db1eaa273b6a80282b659d02a24ecc817f3cb9beca3554305e721410e2c",
+    "w0-b1024-D2H-pinned-k1-skip-all.stderr": "af9dfcaab83a692bbd465f6294586dc3f09e660ad3a2e32f979315c5f5901d5d",
+    "w0-b1024-D2H-pinned-k1-skip-first.stdout": "196693e7733703833b734f985871ab7c0c61b85a87a22de30b69c07e68159448",
+    "w0-b1024-D2H-pinned-k1-skip-first.stderr": "af9dfcaab83a692bbd465f6294586dc3f09e660ad3a2e32f979315c5f5901d5d",
+    "w0-b1024-D2H-pinned-k4-skip-all.stdout": "34435b0797d85eae8cb6881bc7aa7955ac62825512e1587919432a6dc8894c60",
+    "w0-b1024-D2H-pinned-k4-skip-all.stderr": "94d9a38b07112d7bcc6e53f83baca18f27ec3bb25811952c8d3c1546800d8af8",
+    "w0-b1024-D2H-pinned-k4-skip-first.stdout": "c96733f9afc5daae8da2bebc4eaf57856b5a95851b8d0389fd9c6c9b3653b3d2",
+    "w0-b1024-D2H-pinned-k4-skip-first.stderr": "94d9a38b07112d7bcc6e53f83baca18f27ec3bb25811952c8d3c1546800d8af8",
+    "w0-b1024-D2H-pinned-k4-rotate.stdout": "ce7ebf2aa7953b31597497c3b66a137a0258b7f5037b61f1c1922b15c695ae7e",
+    "w0-b1024-D2H-pinned-k4-rotate.stderr": "94d9a38b07112d7bcc6e53f83baca18f27ec3bb25811952c8d3c1546800d8af8",
+    "w0-b1024-D2H-pinned-k16-skip-all.stdout": "60cde497e291d08baec11c2715e17f41b0f4180c5dbecc681f9ae7f86d948c10",
+    "w0-b1024-D2H-pinned-k16-skip-all.stderr": "8f4e6018d7df8046814911dacd7f60208bac2f19a66ce12b4dfaf67b997a0cf5",
+    "w0-b1024-D2H-pinned-k16-skip-first.stdout": "2dacbe10053c8e210659cd1321d0db9875b079ef758e5df5c1372d0a186d3888",
+    "w0-b1024-D2H-pinned-k16-skip-first.stderr": "8f4e6018d7df8046814911dacd7f60208bac2f19a66ce12b4dfaf67b997a0cf5",
+    "w0-b1024-D2H-pinned-k16-rotate.stdout": "e566fe9a13d875429ca285b68325234fad058203dff581d92a97a479410cb091",
+    "w0-b1024-D2H-pinned-k16-rotate.stderr": "8f4e6018d7df8046814911dacd7f60208bac2f19a66ce12b4dfaf67b997a0cf5",
+    "w0-b1024-D2H-pinned-k64-skip-all.stdout": "bf85f036743f0b399b5b8d14515b5d29415195286914e2f896adab296a2679d6",
+    "w0-b1024-D2H-pinned-k64-skip-all.stderr": "b8129fc952e76e8b0d86271654e9839e3665c08d0cd9d1cef49856a522de68a3",
+    "w0-b1024-D2H-pinned-k64-skip-first.stdout": "f8a6d46f4252905cbcfe0035ed46f71aa74e2444acc95b5a2a79ecedd11fcc4c",
+    "w0-b1024-D2H-pinned-k64-skip-first.stderr": "b8129fc952e76e8b0d86271654e9839e3665c08d0cd9d1cef49856a522de68a3",
+    "w0-b1024-D2H-pinned-k64-rotate.stdout": "7750fd5638684a78675d6be57a41d829c8e3dfebec6dec1ba79c47d23366d6b8",
+    "w0-b1024-D2H-pinned-k64-rotate.stderr": "b8129fc952e76e8b0d86271654e9839e3665c08d0cd9d1cef49856a522de68a3",
+    "w0-b4096-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k1-skip-all.stderr": "0d736dca5c8b0f5c9a0f45479ad28571766ff7a96b524bda2b06e648dae0f685",
+    "w0-b4096-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k1-skip-first.stderr": "0d736dca5c8b0f5c9a0f45479ad28571766ff7a96b524bda2b06e648dae0f685",
+    "w0-b4096-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k4-skip-all.stderr": "7d2e54782c453bf883644aa55f9f539baf6063d596b1101e17ef43886b6c90aa",
+    "w0-b4096-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k4-skip-first.stderr": "7d2e54782c453bf883644aa55f9f539baf6063d596b1101e17ef43886b6c90aa",
+    "w0-b4096-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k4-rotate.stderr": "7d2e54782c453bf883644aa55f9f539baf6063d596b1101e17ef43886b6c90aa",
+    "w0-b4096-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k16-skip-all.stderr": "ecc126d9c35c9f691ebc5bd5013de85fa850d45902d265feb00f7f948f9f5592",
+    "w0-b4096-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k16-skip-first.stderr": "ecc126d9c35c9f691ebc5bd5013de85fa850d45902d265feb00f7f948f9f5592",
+    "w0-b4096-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k16-rotate.stderr": "ecc126d9c35c9f691ebc5bd5013de85fa850d45902d265feb00f7f948f9f5592",
+    "w0-b4096-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k64-skip-all.stderr": "3f0379f48ab142a36f1fd480ae94f2d0b4b24219b110bb5c7469316d51195277",
+    "w0-b4096-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k64-skip-first.stderr": "3f0379f48ab142a36f1fd480ae94f2d0b4b24219b110bb5c7469316d51195277",
+    "w0-b4096-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pageable-k64-rotate.stderr": "3f0379f48ab142a36f1fd480ae94f2d0b4b24219b110bb5c7469316d51195277",
+    "w0-b4096-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k1-skip-all.stderr": "eecdebca385eef9b5ef42d9700379a5b36498fccb74d38b8cbc104d6fbd9b890",
+    "w0-b4096-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k1-skip-first.stderr": "eecdebca385eef9b5ef42d9700379a5b36498fccb74d38b8cbc104d6fbd9b890",
+    "w0-b4096-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k4-skip-all.stderr": "203dda3de54f585e3a61391c269f2cedb6768f87119e25fd51e4e9808e33b516",
+    "w0-b4096-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k4-skip-first.stderr": "203dda3de54f585e3a61391c269f2cedb6768f87119e25fd51e4e9808e33b516",
+    "w0-b4096-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k4-rotate.stderr": "203dda3de54f585e3a61391c269f2cedb6768f87119e25fd51e4e9808e33b516",
+    "w0-b4096-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k16-skip-all.stderr": "ba772bb31772090503150dc2e8f5d06cb081965170b3cc6d7190c60c3cd03743",
+    "w0-b4096-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k16-skip-first.stderr": "ba772bb31772090503150dc2e8f5d06cb081965170b3cc6d7190c60c3cd03743",
+    "w0-b4096-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k16-rotate.stderr": "ba772bb31772090503150dc2e8f5d06cb081965170b3cc6d7190c60c3cd03743",
+    "w0-b4096-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k64-skip-all.stderr": "50d667a15821efbd74b0790c1cd78e18eb796f76abfe699745d6a7518406d054",
+    "w0-b4096-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k64-skip-first.stderr": "50d667a15821efbd74b0790c1cd78e18eb796f76abfe699745d6a7518406d054",
+    "w0-b4096-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b4096-H2D-pinned-k64-rotate.stderr": "50d667a15821efbd74b0790c1cd78e18eb796f76abfe699745d6a7518406d054",
+    "w0-b4096-D2H-pageable-k1-skip-all.stdout": "ec815be20a6934106fb0ce5e38f1f941eb93cf02153c2db45852f73a03756769",
+    "w0-b4096-D2H-pageable-k1-skip-all.stderr": "c004b486b5b20b7712a10b63966615daa540852ab0c49d3818ecb878454776a4",
+    "w0-b4096-D2H-pageable-k1-skip-first.stdout": "5a4d19f72a9342983f21a6295e9a0f60428c991f719cff8ce03ae1b6eef345e5",
+    "w0-b4096-D2H-pageable-k1-skip-first.stderr": "c004b486b5b20b7712a10b63966615daa540852ab0c49d3818ecb878454776a4",
+    "w0-b4096-D2H-pageable-k4-skip-all.stdout": "f73c9f1226eaaf803ad783f571c7336157a6ca600a47300e2eceb8fea4bf984f",
+    "w0-b4096-D2H-pageable-k4-skip-all.stderr": "bbec21713242f30b19b794684c2c885a6006c1e18b5f66ab7241095c644443ed",
+    "w0-b4096-D2H-pageable-k4-skip-first.stdout": "e37980f3e88540fdaa23c54978cd321cab9cc32989ea2c44a230d7789ff234b2",
+    "w0-b4096-D2H-pageable-k4-skip-first.stderr": "bbec21713242f30b19b794684c2c885a6006c1e18b5f66ab7241095c644443ed",
+    "w0-b4096-D2H-pageable-k4-rotate.stdout": "2e833733cd772f6a9a15fd46164e54de103d59bc400fd0d90d2771fe9261b149",
+    "w0-b4096-D2H-pageable-k4-rotate.stderr": "bbec21713242f30b19b794684c2c885a6006c1e18b5f66ab7241095c644443ed",
+    "w0-b4096-D2H-pageable-k16-skip-all.stdout": "ff94e979517e6a4596f1e732eda8a64a75165d7d0cef5e6ae29f550ab8f65559",
+    "w0-b4096-D2H-pageable-k16-skip-all.stderr": "ee15f32b05211c860baff22b0aae220fa99f33eeab41de09d8bfa3b95c411167",
+    "w0-b4096-D2H-pageable-k16-skip-first.stdout": "e00b14d1f447a0d29dc4bd3e1fa25a403185f52fbfd768008f67ef08a270ef9c",
+    "w0-b4096-D2H-pageable-k16-skip-first.stderr": "ee15f32b05211c860baff22b0aae220fa99f33eeab41de09d8bfa3b95c411167",
+    "w0-b4096-D2H-pageable-k16-rotate.stdout": "e7912f79d6175f71d1a70ecace4d6ce00c451c43f9806344d31498b7ef9ba692",
+    "w0-b4096-D2H-pageable-k16-rotate.stderr": "ee15f32b05211c860baff22b0aae220fa99f33eeab41de09d8bfa3b95c411167",
+    "w0-b4096-D2H-pageable-k64-skip-all.stdout": "43d4d125514c209f37146123c424262b686460749e3585ca3e6a3c1631bb40d2",
+    "w0-b4096-D2H-pageable-k64-skip-all.stderr": "b34e152409de18518aedc33864aedcbaab9dc2d644a0b5edc37726b7028f6b1a",
+    "w0-b4096-D2H-pageable-k64-skip-first.stdout": "f8a5bd86379b75a3a66bb1f19eaf4dd58c0ba1655d98f16930e335a37ef17d80",
+    "w0-b4096-D2H-pageable-k64-skip-first.stderr": "b34e152409de18518aedc33864aedcbaab9dc2d644a0b5edc37726b7028f6b1a",
+    "w0-b4096-D2H-pageable-k64-rotate.stdout": "db9f0e4b9a6f9c1cbcc1995a78667878bea0c6989f319c922bc103e6c7523453",
+    "w0-b4096-D2H-pageable-k64-rotate.stderr": "b34e152409de18518aedc33864aedcbaab9dc2d644a0b5edc37726b7028f6b1a",
+    "w0-b4096-D2H-pinned-k1-skip-all.stdout": "e5e607a4b6006801a37af0bc1e2adad33cf135582891d5ad633c4c544d2fa70a",
+    "w0-b4096-D2H-pinned-k1-skip-all.stderr": "1bf341b62f142d76d14618417954a314a4ec9e8eed1130a22bbbe4d91e94f987",
+    "w0-b4096-D2H-pinned-k1-skip-first.stdout": "7ad5c3ce709db2e8eca19f576b2362ca9878224c8015ebff549ad1ba2ea91e07",
+    "w0-b4096-D2H-pinned-k1-skip-first.stderr": "1bf341b62f142d76d14618417954a314a4ec9e8eed1130a22bbbe4d91e94f987",
+    "w0-b4096-D2H-pinned-k4-skip-all.stdout": "dc5144054a000ac3c9e5dd54617276023cd92ddd8fbb374b434191ef9676d6b3",
+    "w0-b4096-D2H-pinned-k4-skip-all.stderr": "8e39f4defc40d8fd7a46155bf60128fff499e72942dc414c4b25b9fff68f0597",
+    "w0-b4096-D2H-pinned-k4-skip-first.stdout": "e076afe577451b6874f142d2912ace3e27787b13882b791d2a60b83703d95a69",
+    "w0-b4096-D2H-pinned-k4-skip-first.stderr": "8e39f4defc40d8fd7a46155bf60128fff499e72942dc414c4b25b9fff68f0597",
+    "w0-b4096-D2H-pinned-k4-rotate.stdout": "ac9a51d089f5baf983c16959e242bfcac4217fd9fafde1eede83c6dbb4bd3935",
+    "w0-b4096-D2H-pinned-k4-rotate.stderr": "8e39f4defc40d8fd7a46155bf60128fff499e72942dc414c4b25b9fff68f0597",
+    "w0-b4096-D2H-pinned-k16-skip-all.stdout": "47eb02ce7947ea05e4258b975787d6ddecb5de9a9d6f9b8966cd7e1a7e031bc6",
+    "w0-b4096-D2H-pinned-k16-skip-all.stderr": "8db8881a653f1f1771c7e16fe9fef192bc18e093a39fa9de30f6751aa1567411",
+    "w0-b4096-D2H-pinned-k16-skip-first.stdout": "64c3be5e90bc65dbb325241c7a6cc08b963bb0394ed2ead7419d7d5450f99fa0",
+    "w0-b4096-D2H-pinned-k16-skip-first.stderr": "8db8881a653f1f1771c7e16fe9fef192bc18e093a39fa9de30f6751aa1567411",
+    "w0-b4096-D2H-pinned-k16-rotate.stdout": "51897fd80db56271decd1282e1f08cc303c6bc632aff7340cc3b8e791bd24ba5",
+    "w0-b4096-D2H-pinned-k16-rotate.stderr": "8db8881a653f1f1771c7e16fe9fef192bc18e093a39fa9de30f6751aa1567411",
+    "w0-b4096-D2H-pinned-k64-skip-all.stdout": "899dbe854f7d43aa2dca6072e9c0803bbc4fec2aa2a252cf43cb8beb77e2ac90",
+    "w0-b4096-D2H-pinned-k64-skip-all.stderr": "96376f134a0e928fe9ad5ca1e1592aa743a9ae071da54a9d0c169ec7a9cc6fe6",
+    "w0-b4096-D2H-pinned-k64-skip-first.stdout": "322fc9b7fc789539f04fc0a1e3e2c37ad72dccb5fdafd3a79a0e62f95f907253",
+    "w0-b4096-D2H-pinned-k64-skip-first.stderr": "96376f134a0e928fe9ad5ca1e1592aa743a9ae071da54a9d0c169ec7a9cc6fe6",
+    "w0-b4096-D2H-pinned-k64-rotate.stdout": "28a3b9e819640810e0139844c33af4bb3e7818a040a6b719e3749f773cd37ea5",
+    "w0-b4096-D2H-pinned-k64-rotate.stderr": "96376f134a0e928fe9ad5ca1e1592aa743a9ae071da54a9d0c169ec7a9cc6fe6",
+    "w0-b1048576-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k1-skip-all.stderr": "95e982f772ccc5e5abc7d317f24718173dbc42c74e443fd7e630668ca70daff2",
+    "w0-b1048576-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k1-skip-first.stderr": "95e982f772ccc5e5abc7d317f24718173dbc42c74e443fd7e630668ca70daff2",
+    "w0-b1048576-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k4-skip-all.stderr": "fcef340cbb7c2fb6ed3acbcd05981b2183c504456ac4dcfc49ec7495e8236559",
+    "w0-b1048576-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k4-skip-first.stderr": "fcef340cbb7c2fb6ed3acbcd05981b2183c504456ac4dcfc49ec7495e8236559",
+    "w0-b1048576-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k4-rotate.stderr": "fcef340cbb7c2fb6ed3acbcd05981b2183c504456ac4dcfc49ec7495e8236559",
+    "w0-b1048576-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k16-skip-all.stderr": "4be0506acc0477762c4f744be6b9bbfe4ed417faa7e242d8adb8a2821cb46bf6",
+    "w0-b1048576-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k16-skip-first.stderr": "4be0506acc0477762c4f744be6b9bbfe4ed417faa7e242d8adb8a2821cb46bf6",
+    "w0-b1048576-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k16-rotate.stderr": "4be0506acc0477762c4f744be6b9bbfe4ed417faa7e242d8adb8a2821cb46bf6",
+    "w0-b1048576-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k64-skip-all.stderr": "f6dd15a22fcc4c1b4c1cf49dddec46e5fed1211601d9125df1502e6b621cf01c",
+    "w0-b1048576-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k64-skip-first.stderr": "f6dd15a22fcc4c1b4c1cf49dddec46e5fed1211601d9125df1502e6b621cf01c",
+    "w0-b1048576-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pageable-k64-rotate.stderr": "f6dd15a22fcc4c1b4c1cf49dddec46e5fed1211601d9125df1502e6b621cf01c",
+    "w0-b1048576-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k1-skip-all.stderr": "a4f5ea2b2d43316d69736475b4a5eb5150feaafe623df6adeb8cfb7ad6916798",
+    "w0-b1048576-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k1-skip-first.stderr": "a4f5ea2b2d43316d69736475b4a5eb5150feaafe623df6adeb8cfb7ad6916798",
+    "w0-b1048576-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k4-skip-all.stderr": "6defe2d547844e51c7e200402c8959b56a71d67b9aa92dc05a3f06065715471c",
+    "w0-b1048576-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k4-skip-first.stderr": "6defe2d547844e51c7e200402c8959b56a71d67b9aa92dc05a3f06065715471c",
+    "w0-b1048576-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k4-rotate.stderr": "6defe2d547844e51c7e200402c8959b56a71d67b9aa92dc05a3f06065715471c",
+    "w0-b1048576-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k16-skip-all.stderr": "188f12e9591877f4cbbc1ae49e0fb06700c848ed9a881153a2c596c370ec11f6",
+    "w0-b1048576-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k16-skip-first.stderr": "188f12e9591877f4cbbc1ae49e0fb06700c848ed9a881153a2c596c370ec11f6",
+    "w0-b1048576-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k16-rotate.stderr": "188f12e9591877f4cbbc1ae49e0fb06700c848ed9a881153a2c596c370ec11f6",
+    "w0-b1048576-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k64-skip-all.stderr": "04f9328dbde6c2c1384d3e39425b580eb9a8b8e7a5a7fede091446a7160bb0b8",
+    "w0-b1048576-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k64-skip-first.stderr": "04f9328dbde6c2c1384d3e39425b580eb9a8b8e7a5a7fede091446a7160bb0b8",
+    "w0-b1048576-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w0-b1048576-H2D-pinned-k64-rotate.stderr": "04f9328dbde6c2c1384d3e39425b580eb9a8b8e7a5a7fede091446a7160bb0b8",
+    "w0-b1048576-D2H-pageable-k1-skip-all.stdout": "b7e74766841d4b003fb675d1c1bdbc86a14b45107441b6ab789d82cbbd263ce9",
+    "w0-b1048576-D2H-pageable-k1-skip-all.stderr": "4e70716a0391fe4b6890e5dc8c0dcc7bb7962f3334b95c8d8e7e4987138a27b8",
+    "w0-b1048576-D2H-pageable-k1-skip-first.stdout": "62cc91c416ff7b7c9f6c2fcbb779c50cde62824cb6217a7bd01f5255d2f7c6e7",
+    "w0-b1048576-D2H-pageable-k1-skip-first.stderr": "4e70716a0391fe4b6890e5dc8c0dcc7bb7962f3334b95c8d8e7e4987138a27b8",
+    "w0-b1048576-D2H-pageable-k4-skip-all.stdout": "a92d9aad181f0d9e521edf14fc9a83120b7d903d38833e992b8b2cfad93301c4",
+    "w0-b1048576-D2H-pageable-k4-skip-all.stderr": "29a68a51e5ccc2326a1f0bb0d0fd695ccfb7d67b605018cbccfb2fb79c402c18",
+    "w0-b1048576-D2H-pageable-k4-skip-first.stdout": "a8da454c24995054c36410d9eff0fa221a0bf96d6fb0bdbf499ce7a7d7cdd7f6",
+    "w0-b1048576-D2H-pageable-k4-skip-first.stderr": "29a68a51e5ccc2326a1f0bb0d0fd695ccfb7d67b605018cbccfb2fb79c402c18",
+    "w0-b1048576-D2H-pageable-k4-rotate.stdout": "30ee076bbcecb51c40eeb5496b973da3513e89f9d5b4f611f890884f82203d59",
+    "w0-b1048576-D2H-pageable-k4-rotate.stderr": "29a68a51e5ccc2326a1f0bb0d0fd695ccfb7d67b605018cbccfb2fb79c402c18",
+    "w0-b1048576-D2H-pageable-k16-skip-all.stdout": "99f6232c9b6a06734c13878b0d42772052bed03d886732abe59cf21e44601d94",
+    "w0-b1048576-D2H-pageable-k16-skip-all.stderr": "5a85a24584849c61f82f964b97ec8021282b280df987664d4d6212c750375587",
+    "w0-b1048576-D2H-pageable-k16-skip-first.stdout": "aef8bbb8d213390ae5b16b85c6248610bc7fa7d4286b23d9ff132dc5ccf9c695",
+    "w0-b1048576-D2H-pageable-k16-skip-first.stderr": "5a85a24584849c61f82f964b97ec8021282b280df987664d4d6212c750375587",
+    "w0-b1048576-D2H-pageable-k16-rotate.stdout": "79b702d063f788cf2f39947890a1bfa116430bbcfc7524353c182b53b850062f",
+    "w0-b1048576-D2H-pageable-k16-rotate.stderr": "5a85a24584849c61f82f964b97ec8021282b280df987664d4d6212c750375587",
+    "w0-b1048576-D2H-pageable-k64-skip-all.stdout": "b18d1b6eb72b1b7ded8ca78def249847aa8d1b79fb0bf1c6e3db3e0c99ba8a5e",
+    "w0-b1048576-D2H-pageable-k64-skip-all.stderr": "2880693de408826521cdcfff244fe37bae281515afec4cb3346ab7b92fc76503",
+    "w0-b1048576-D2H-pageable-k64-skip-first.stdout": "035ebc087c1e50984127a84584e76beaf0d5422846813a47dedcc3d3e67b66bc",
+    "w0-b1048576-D2H-pageable-k64-skip-first.stderr": "2880693de408826521cdcfff244fe37bae281515afec4cb3346ab7b92fc76503",
+    "w0-b1048576-D2H-pageable-k64-rotate.stdout": "cd1559352114dc0b002b8482662cbdce69d1caee327c5c0c448d51690e627df4",
+    "w0-b1048576-D2H-pageable-k64-rotate.stderr": "2880693de408826521cdcfff244fe37bae281515afec4cb3346ab7b92fc76503",
+    "w0-b1048576-D2H-pinned-k1-skip-all.stdout": "054bd8a5dccdc582c05815b36ff877f9bc30ba5fbfa9a104b6128a1c234f2e59",
+    "w0-b1048576-D2H-pinned-k1-skip-all.stderr": "990c4058db34d2e7968c339cfcd4fdde66a4b483c5d5fcc348dbef1bac5a7995",
+    "w0-b1048576-D2H-pinned-k1-skip-first.stdout": "e5e30fe031a11e49564458e13d93cc339564cd6482cb9df7d5693700fdf9bc0e",
+    "w0-b1048576-D2H-pinned-k1-skip-first.stderr": "990c4058db34d2e7968c339cfcd4fdde66a4b483c5d5fcc348dbef1bac5a7995",
+    "w0-b1048576-D2H-pinned-k4-skip-all.stdout": "41ee22aaa486c049e217cc47042bd03e034035095df2198e22ee33d6cd31df53",
+    "w0-b1048576-D2H-pinned-k4-skip-all.stderr": "9771abd01254fc21ebc2d663070e593f3bcbf4edf0683130843b69d82ed9b49b",
+    "w0-b1048576-D2H-pinned-k4-skip-first.stdout": "ffbbec111b8b5ada4d93e59397c7ded0191822db459d66d0a20c3658a0a0ca74",
+    "w0-b1048576-D2H-pinned-k4-skip-first.stderr": "9771abd01254fc21ebc2d663070e593f3bcbf4edf0683130843b69d82ed9b49b",
+    "w0-b1048576-D2H-pinned-k4-rotate.stdout": "831c1eb00d98f0f193c831cc64d72ce7b74201fc95df7766f3c6d01213272c8d",
+    "w0-b1048576-D2H-pinned-k4-rotate.stderr": "9771abd01254fc21ebc2d663070e593f3bcbf4edf0683130843b69d82ed9b49b",
+    "w0-b1048576-D2H-pinned-k16-skip-all.stdout": "44f73997016959921a8a87bb886431568c7da1ace8e8979ea0a16dcb99b064b8",
+    "w0-b1048576-D2H-pinned-k16-skip-all.stderr": "8a11691467f71a2cd69f2d48b427cb4903744daf745e77c32a275244500cb93d",
+    "w0-b1048576-D2H-pinned-k16-skip-first.stdout": "dd1cd03c07b9e888173bddbafef04a46a7fb11d1f26aa4f3e92700c1356a0459",
+    "w0-b1048576-D2H-pinned-k16-skip-first.stderr": "8a11691467f71a2cd69f2d48b427cb4903744daf745e77c32a275244500cb93d",
+    "w0-b1048576-D2H-pinned-k16-rotate.stdout": "f48d8e4dcb697a617f7dcb046e4764a8b53fa299ac55e262962a16a2fa6e61e8",
+    "w0-b1048576-D2H-pinned-k16-rotate.stderr": "8a11691467f71a2cd69f2d48b427cb4903744daf745e77c32a275244500cb93d",
+    "w0-b1048576-D2H-pinned-k64-skip-all.stdout": "5f863f80a46d0096b05aaf6d28cfeeed0bb7552bd4f491afe01b2ae3dfc4be8a",
+    "w0-b1048576-D2H-pinned-k64-skip-all.stderr": "2fc001d935d388efc5117a2b63d5b5a7feca2e9ea756546e072bfa2d80537373",
+    "w0-b1048576-D2H-pinned-k64-skip-first.stdout": "e3ca602570867d8d5a7eb28a0ae76aaefe9b96e860737a87fe8363613b108013",
+    "w0-b1048576-D2H-pinned-k64-skip-first.stderr": "2fc001d935d388efc5117a2b63d5b5a7feca2e9ea756546e072bfa2d80537373",
+    "w0-b1048576-D2H-pinned-k64-rotate.stdout": "f03d7876d89e60578bd41dc7aefe3030d9b8ec279ce12cc1c0a5cddef4a11f6a",
+    "w0-b1048576-D2H-pinned-k64-rotate.stderr": "2fc001d935d388efc5117a2b63d5b5a7feca2e9ea756546e072bfa2d80537373",
+    "w5-b1024-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k1-skip-all.stderr": "e1d49b60f3da92adb15f31214b10e98ba7e49f396f5010efdebbffa34700e83d",
+    "w5-b1024-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k1-skip-first.stderr": "e1d49b60f3da92adb15f31214b10e98ba7e49f396f5010efdebbffa34700e83d",
+    "w5-b1024-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k4-skip-all.stderr": "4632854dc446e5643f7117054d50fc9e789f96737c5ef9533a9f48254f06d0db",
+    "w5-b1024-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k4-skip-first.stderr": "4632854dc446e5643f7117054d50fc9e789f96737c5ef9533a9f48254f06d0db",
+    "w5-b1024-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k4-rotate.stderr": "4632854dc446e5643f7117054d50fc9e789f96737c5ef9533a9f48254f06d0db",
+    "w5-b1024-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k16-skip-all.stderr": "dfb2f4bcc0d5af020c6ca01275fb7b3ed6e86e2296e94dda3f14cef59567192f",
+    "w5-b1024-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k16-skip-first.stderr": "dfb2f4bcc0d5af020c6ca01275fb7b3ed6e86e2296e94dda3f14cef59567192f",
+    "w5-b1024-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k16-rotate.stderr": "dfb2f4bcc0d5af020c6ca01275fb7b3ed6e86e2296e94dda3f14cef59567192f",
+    "w5-b1024-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k64-skip-all.stderr": "58b325056416a7783b1f5152b30a6ae1623e0776e812a30c2163997a40e41edd",
+    "w5-b1024-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k64-skip-first.stderr": "58b325056416a7783b1f5152b30a6ae1623e0776e812a30c2163997a40e41edd",
+    "w5-b1024-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pageable-k64-rotate.stderr": "58b325056416a7783b1f5152b30a6ae1623e0776e812a30c2163997a40e41edd",
+    "w5-b1024-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k1-skip-all.stderr": "11c62e8566a9fd71425c1c89778b09c5ea5bf8fd1b77422d6ef88525469a7010",
+    "w5-b1024-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k1-skip-first.stderr": "11c62e8566a9fd71425c1c89778b09c5ea5bf8fd1b77422d6ef88525469a7010",
+    "w5-b1024-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k4-skip-all.stderr": "cfa0c311ab6580e0a8a58abfb97a6e7949c23f16f96d3781021d1d2366311836",
+    "w5-b1024-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k4-skip-first.stderr": "cfa0c311ab6580e0a8a58abfb97a6e7949c23f16f96d3781021d1d2366311836",
+    "w5-b1024-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k4-rotate.stderr": "cfa0c311ab6580e0a8a58abfb97a6e7949c23f16f96d3781021d1d2366311836",
+    "w5-b1024-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k16-skip-all.stderr": "32cc96785cef69966de0ecb5b23b64241ff63d21fc1f8dc750754a9c1b5a59c2",
+    "w5-b1024-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k16-skip-first.stderr": "32cc96785cef69966de0ecb5b23b64241ff63d21fc1f8dc750754a9c1b5a59c2",
+    "w5-b1024-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k16-rotate.stderr": "32cc96785cef69966de0ecb5b23b64241ff63d21fc1f8dc750754a9c1b5a59c2",
+    "w5-b1024-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k64-skip-all.stderr": "84572f373a5e3a46529871cfdaba28aedeb3be9b5d88e8a3b9e7296b9a1ef4bc",
+    "w5-b1024-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k64-skip-first.stderr": "84572f373a5e3a46529871cfdaba28aedeb3be9b5d88e8a3b9e7296b9a1ef4bc",
+    "w5-b1024-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1024-H2D-pinned-k64-rotate.stderr": "84572f373a5e3a46529871cfdaba28aedeb3be9b5d88e8a3b9e7296b9a1ef4bc",
+    "w5-b1024-D2H-pageable-k1-skip-all.stdout": "a3796e4efe2766789374c540f45959122fdd94f990cbabe2bad90f387461f15c",
+    "w5-b1024-D2H-pageable-k1-skip-all.stderr": "e3f5a850411f3a55090ab1302c2b39a21b62ca2dba37d1a4aabed4183f8bf7d4",
+    "w5-b1024-D2H-pageable-k1-skip-first.stdout": "f74ce07fcacc9d5b4894736e07d9f82959f834a290c5bb6c831e6af89f5c0966",
+    "w5-b1024-D2H-pageable-k1-skip-first.stderr": "e3f5a850411f3a55090ab1302c2b39a21b62ca2dba37d1a4aabed4183f8bf7d4",
+    "w5-b1024-D2H-pageable-k4-skip-all.stdout": "0fe7a739cf7e2b542e1eb4a729076e99182a4330ed374b2af4ea0f9afa072d39",
+    "w5-b1024-D2H-pageable-k4-skip-all.stderr": "9a92f35594b8ebb7d298cf63a96c83b5a9c81dd1801f3eb6f04ef5b3c5f74203",
+    "w5-b1024-D2H-pageable-k4-skip-first.stdout": "e0bd8d50f6617ed4c4fddd35bce06ab70a9e6d2c856d22fe65e0e4eb8731495b",
+    "w5-b1024-D2H-pageable-k4-skip-first.stderr": "9a92f35594b8ebb7d298cf63a96c83b5a9c81dd1801f3eb6f04ef5b3c5f74203",
+    "w5-b1024-D2H-pageable-k4-rotate.stdout": "0edc127bdc95cb5beeae160bb627cbbc50167fec867cdbab6538056138481f81",
+    "w5-b1024-D2H-pageable-k4-rotate.stderr": "9a92f35594b8ebb7d298cf63a96c83b5a9c81dd1801f3eb6f04ef5b3c5f74203",
+    "w5-b1024-D2H-pageable-k16-skip-all.stdout": "82ffecd7e4d27b23507b07528e016fdd480b3737160ae8b7021e49a60ac229ff",
+    "w5-b1024-D2H-pageable-k16-skip-all.stderr": "3d2afd20ce639a1e1459f94b199cdd23538067349800552ec0afee9fad66595a",
+    "w5-b1024-D2H-pageable-k16-skip-first.stdout": "e8da1e5afee01a3a925f5172c888694d710cfc1ca28d9b5ed2ff7a1a4638ecc5",
+    "w5-b1024-D2H-pageable-k16-skip-first.stderr": "3d2afd20ce639a1e1459f94b199cdd23538067349800552ec0afee9fad66595a",
+    "w5-b1024-D2H-pageable-k16-rotate.stdout": "4397f6c4b9d5067e06b15d6e3bbd49f4cb6bd11bbca3b52ca2ca331b53ffe252",
+    "w5-b1024-D2H-pageable-k16-rotate.stderr": "3d2afd20ce639a1e1459f94b199cdd23538067349800552ec0afee9fad66595a",
+    "w5-b1024-D2H-pageable-k64-skip-all.stdout": "a0441d7e490222cd2282b7fdd52e46098b04f8a5d6aa889916b009a81b59c89e",
+    "w5-b1024-D2H-pageable-k64-skip-all.stderr": "b6778101d9d175644e8526cbb575700eb0be7d2ccd4b574c3135bc3cd44ed342",
+    "w5-b1024-D2H-pageable-k64-skip-first.stdout": "350a9d785382f20cd0a0e4c57388360a4f515e76e43cf9321c167efb4c0fe587",
+    "w5-b1024-D2H-pageable-k64-skip-first.stderr": "b6778101d9d175644e8526cbb575700eb0be7d2ccd4b574c3135bc3cd44ed342",
+    "w5-b1024-D2H-pageable-k64-rotate.stdout": "2133d98d7ab2254b76de3bbd376cbb46cd89f2c74c9664c3de9b849799114109",
+    "w5-b1024-D2H-pageable-k64-rotate.stderr": "b6778101d9d175644e8526cbb575700eb0be7d2ccd4b574c3135bc3cd44ed342",
+    "w5-b1024-D2H-pinned-k1-skip-all.stdout": "c339379b799b0fed67e9eccb6a0a4cf3d1bf01c6c5e1d41ce9203d00cb6b2d71",
+    "w5-b1024-D2H-pinned-k1-skip-all.stderr": "467c426cf2de790636ccc9c27dbb87f2a6f4b89046e92470732063d1e073f0e2",
+    "w5-b1024-D2H-pinned-k1-skip-first.stdout": "a25b1be7ae6e5d67aef447996139ef195fcb5134aa504394d513390d101c6d16",
+    "w5-b1024-D2H-pinned-k1-skip-first.stderr": "467c426cf2de790636ccc9c27dbb87f2a6f4b89046e92470732063d1e073f0e2",
+    "w5-b1024-D2H-pinned-k4-skip-all.stdout": "29a4c824a367bd18d4826a6eacfd8cd83fc03361115711265a9b6909368f11f1",
+    "w5-b1024-D2H-pinned-k4-skip-all.stderr": "d482de2139a7786e918d94ee3d2b3880f2f535f61c8049e53bda5805fd27c3c5",
+    "w5-b1024-D2H-pinned-k4-skip-first.stdout": "768c7ce35b9ff9072b997013e19552024e84f7fa16941bc65bf675b041a3b30f",
+    "w5-b1024-D2H-pinned-k4-skip-first.stderr": "d482de2139a7786e918d94ee3d2b3880f2f535f61c8049e53bda5805fd27c3c5",
+    "w5-b1024-D2H-pinned-k4-rotate.stdout": "4ec3dda3c705120341b380afd791c84fe6e56b7fd61e030ab774ed56e756a0c3",
+    "w5-b1024-D2H-pinned-k4-rotate.stderr": "d482de2139a7786e918d94ee3d2b3880f2f535f61c8049e53bda5805fd27c3c5",
+    "w5-b1024-D2H-pinned-k16-skip-all.stdout": "515a0c3bf6ec12c06d29218e1799b05e0fc890cbcf8b72dd3112f191a4b742ee",
+    "w5-b1024-D2H-pinned-k16-skip-all.stderr": "69c5bdff486d4fac059dab17fe5bdad710bb2b8b968c93ef71ddd2f46092a0a6",
+    "w5-b1024-D2H-pinned-k16-skip-first.stdout": "f6d1a7968f886e976df30dd9b5eb5743991ac4da1610f0424122daa133a95e14",
+    "w5-b1024-D2H-pinned-k16-skip-first.stderr": "69c5bdff486d4fac059dab17fe5bdad710bb2b8b968c93ef71ddd2f46092a0a6",
+    "w5-b1024-D2H-pinned-k16-rotate.stdout": "4a4717f52a11a17a42a70b02c7ad0d466585b3eb3286d4d692ea2771aee1077f",
+    "w5-b1024-D2H-pinned-k16-rotate.stderr": "69c5bdff486d4fac059dab17fe5bdad710bb2b8b968c93ef71ddd2f46092a0a6",
+    "w5-b1024-D2H-pinned-k64-skip-all.stdout": "5cbb385a76be172d8d50e421b6b89e929c6d1d108b0727a2a2175bef8004b13d",
+    "w5-b1024-D2H-pinned-k64-skip-all.stderr": "5a5fa1772398414ead838536c1d786004e65b9aa4b03b5f657a0b21a2d443d51",
+    "w5-b1024-D2H-pinned-k64-skip-first.stdout": "774538ba42f364d25b02c5b0d63c8bfbe86a8130ac7767893eead7fb5f1100be",
+    "w5-b1024-D2H-pinned-k64-skip-first.stderr": "5a5fa1772398414ead838536c1d786004e65b9aa4b03b5f657a0b21a2d443d51",
+    "w5-b1024-D2H-pinned-k64-rotate.stdout": "7f4692b4dc0234e9608edd57b985c73a3686a68af6de42a9d37b13cce32e3393",
+    "w5-b1024-D2H-pinned-k64-rotate.stderr": "5a5fa1772398414ead838536c1d786004e65b9aa4b03b5f657a0b21a2d443d51",
+    "w5-b4096-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k1-skip-all.stderr": "a6c4e3a583b0440881ee471a4947c23242ad57d1157373237b3c3113ee2ace4e",
+    "w5-b4096-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k1-skip-first.stderr": "a6c4e3a583b0440881ee471a4947c23242ad57d1157373237b3c3113ee2ace4e",
+    "w5-b4096-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k4-skip-all.stderr": "7f2c5b75a81b9e73b0dbe2a0adb77958c2b3d3d082d8bb4fe310a76f7a019458",
+    "w5-b4096-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k4-skip-first.stderr": "7f2c5b75a81b9e73b0dbe2a0adb77958c2b3d3d082d8bb4fe310a76f7a019458",
+    "w5-b4096-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k4-rotate.stderr": "7f2c5b75a81b9e73b0dbe2a0adb77958c2b3d3d082d8bb4fe310a76f7a019458",
+    "w5-b4096-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k16-skip-all.stderr": "31bf2ef17de035bc469a73b0ce69dba93d1b61ecf4a5fc5039a39295d8c567a6",
+    "w5-b4096-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k16-skip-first.stderr": "31bf2ef17de035bc469a73b0ce69dba93d1b61ecf4a5fc5039a39295d8c567a6",
+    "w5-b4096-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k16-rotate.stderr": "31bf2ef17de035bc469a73b0ce69dba93d1b61ecf4a5fc5039a39295d8c567a6",
+    "w5-b4096-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k64-skip-all.stderr": "21f182e15bfa08d05123b67337522fdcfe14bc29888341af1b88dbe984bf521f",
+    "w5-b4096-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k64-skip-first.stderr": "21f182e15bfa08d05123b67337522fdcfe14bc29888341af1b88dbe984bf521f",
+    "w5-b4096-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pageable-k64-rotate.stderr": "21f182e15bfa08d05123b67337522fdcfe14bc29888341af1b88dbe984bf521f",
+    "w5-b4096-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k1-skip-all.stderr": "76c9a378a16129d0b95ab51039434e0337e7733d6640092fda90df61bc9f3388",
+    "w5-b4096-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k1-skip-first.stderr": "76c9a378a16129d0b95ab51039434e0337e7733d6640092fda90df61bc9f3388",
+    "w5-b4096-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k4-skip-all.stderr": "aefe5d017ea43a4ba5f762587608f4934cbd6c42d55cc15dbd3575325bbd46ce",
+    "w5-b4096-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k4-skip-first.stderr": "aefe5d017ea43a4ba5f762587608f4934cbd6c42d55cc15dbd3575325bbd46ce",
+    "w5-b4096-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k4-rotate.stderr": "aefe5d017ea43a4ba5f762587608f4934cbd6c42d55cc15dbd3575325bbd46ce",
+    "w5-b4096-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k16-skip-all.stderr": "899df3eccfb4eed5793f1a7c9ce2623f4cf610e77061fa7e4f9a3394f8ca080b",
+    "w5-b4096-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k16-skip-first.stderr": "899df3eccfb4eed5793f1a7c9ce2623f4cf610e77061fa7e4f9a3394f8ca080b",
+    "w5-b4096-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k16-rotate.stderr": "899df3eccfb4eed5793f1a7c9ce2623f4cf610e77061fa7e4f9a3394f8ca080b",
+    "w5-b4096-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k64-skip-all.stderr": "d6098da847110b91a0e13272fb24aa323eb3b2c7d8a4b6eb5c81444245a9759e",
+    "w5-b4096-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k64-skip-first.stderr": "d6098da847110b91a0e13272fb24aa323eb3b2c7d8a4b6eb5c81444245a9759e",
+    "w5-b4096-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b4096-H2D-pinned-k64-rotate.stderr": "d6098da847110b91a0e13272fb24aa323eb3b2c7d8a4b6eb5c81444245a9759e",
+    "w5-b4096-D2H-pageable-k1-skip-all.stdout": "c92914780ee20b01155643ef225574ee9786aea95a9e5c66ede8c821ef50d498",
+    "w5-b4096-D2H-pageable-k1-skip-all.stderr": "468ab484821d6c63095b138882de73146b12e929e2c370364ee60f3e75e9ae3d",
+    "w5-b4096-D2H-pageable-k1-skip-first.stdout": "9bbc4f76e5175ef05d3a13e15bd62e4425f62646cf37d24117791391f32b7b38",
+    "w5-b4096-D2H-pageable-k1-skip-first.stderr": "468ab484821d6c63095b138882de73146b12e929e2c370364ee60f3e75e9ae3d",
+    "w5-b4096-D2H-pageable-k4-skip-all.stdout": "e8fbcd93b79b50a68b01cd9baa84b61c39b823d37f4e1bcefab33462c0d1e423",
+    "w5-b4096-D2H-pageable-k4-skip-all.stderr": "b6c9f2bc82b5bb7a1e45e5d4976e605517c0f00888ecda93eecbd1c314e01122",
+    "w5-b4096-D2H-pageable-k4-skip-first.stdout": "c8932da7089ca4d198b82a65fbd288d14873372fc53e4980ba38ebe2561a1f64",
+    "w5-b4096-D2H-pageable-k4-skip-first.stderr": "b6c9f2bc82b5bb7a1e45e5d4976e605517c0f00888ecda93eecbd1c314e01122",
+    "w5-b4096-D2H-pageable-k4-rotate.stdout": "c13a49a1b4207723976b0c34ad89c2dfc63d62408ec881730a7df78a79e26484",
+    "w5-b4096-D2H-pageable-k4-rotate.stderr": "b6c9f2bc82b5bb7a1e45e5d4976e605517c0f00888ecda93eecbd1c314e01122",
+    "w5-b4096-D2H-pageable-k16-skip-all.stdout": "6749826fc69a1055f2eae7b473b07aead6bb04f29372112e16e7c0f4327dfa28",
+    "w5-b4096-D2H-pageable-k16-skip-all.stderr": "5d51d1eaa0d96914d6cefb8a0944eb6b6f3247fe379b405d67900916ca78569a",
+    "w5-b4096-D2H-pageable-k16-skip-first.stdout": "1b2b3b0bd3a42a44f27401bcfdccc1437ea4676579fc147256d6a215ca5e7420",
+    "w5-b4096-D2H-pageable-k16-skip-first.stderr": "5d51d1eaa0d96914d6cefb8a0944eb6b6f3247fe379b405d67900916ca78569a",
+    "w5-b4096-D2H-pageable-k16-rotate.stdout": "9e4bb2f845ad6731d80e74b4e363daab54181e53498561b77516d128851336bd",
+    "w5-b4096-D2H-pageable-k16-rotate.stderr": "5d51d1eaa0d96914d6cefb8a0944eb6b6f3247fe379b405d67900916ca78569a",
+    "w5-b4096-D2H-pageable-k64-skip-all.stdout": "40d531713df8cfaae24aae6aa0364f903b9c7b6302e1847da95a7ca130d5169e",
+    "w5-b4096-D2H-pageable-k64-skip-all.stderr": "15aafa0803a94a148febdf6dae67bebe7abdd8990d2d526b764d4c0b91e5caa6",
+    "w5-b4096-D2H-pageable-k64-skip-first.stdout": "0519a6332f6b13ddadf0d2ae9ead7749e03d69df188e18e57edf4a5bead3b121",
+    "w5-b4096-D2H-pageable-k64-skip-first.stderr": "15aafa0803a94a148febdf6dae67bebe7abdd8990d2d526b764d4c0b91e5caa6",
+    "w5-b4096-D2H-pageable-k64-rotate.stdout": "7edcd32fcc4d87f3ca9fb855a908000d6666a4bde6d9cbb9c386794069274c46",
+    "w5-b4096-D2H-pageable-k64-rotate.stderr": "15aafa0803a94a148febdf6dae67bebe7abdd8990d2d526b764d4c0b91e5caa6",
+    "w5-b4096-D2H-pinned-k1-skip-all.stdout": "7136fb8e29f4ad8927667fdff62d6e1d243c115b57373d458a0d39ff10e6a766",
+    "w5-b4096-D2H-pinned-k1-skip-all.stderr": "3964b4da68969c2dc804b01c155a59512206b8cd4b8fd1bb5ebbe8d837c658fa",
+    "w5-b4096-D2H-pinned-k1-skip-first.stdout": "a3d7f06f01db5ae72b41e63e2a08005aff44cdfd204cc2c2d2c524f69afcfc24",
+    "w5-b4096-D2H-pinned-k1-skip-first.stderr": "3964b4da68969c2dc804b01c155a59512206b8cd4b8fd1bb5ebbe8d837c658fa",
+    "w5-b4096-D2H-pinned-k4-skip-all.stdout": "3e066c03e813bef4a4836810c95d7d30af33534968977b54503188f19222957e",
+    "w5-b4096-D2H-pinned-k4-skip-all.stderr": "a2268a0d6d02be65acddb919b922c223761a4c1817ad78a690a9e27cda41302c",
+    "w5-b4096-D2H-pinned-k4-skip-first.stdout": "76a47c7c41a63e9fef07e71c318811543cbf8c6daef640c9b59e0535736217e5",
+    "w5-b4096-D2H-pinned-k4-skip-first.stderr": "a2268a0d6d02be65acddb919b922c223761a4c1817ad78a690a9e27cda41302c",
+    "w5-b4096-D2H-pinned-k4-rotate.stdout": "8464ebd6880359e2982db9c419c2468bd1d796f31faf46b874697ddc25f33cdd",
+    "w5-b4096-D2H-pinned-k4-rotate.stderr": "a2268a0d6d02be65acddb919b922c223761a4c1817ad78a690a9e27cda41302c",
+    "w5-b4096-D2H-pinned-k16-skip-all.stdout": "968dce18f59b674f8407a74cf347476a86805849db052eb1f215d201f706e970",
+    "w5-b4096-D2H-pinned-k16-skip-all.stderr": "a4eae751a6098284023e2e0ca9b3881dc60ea048ecaff85ad09498004e80ba61",
+    "w5-b4096-D2H-pinned-k16-skip-first.stdout": "ed26c9ba542c471da640ecc81efc2f09e034f82b451c9cd9eb16f67b00276db9",
+    "w5-b4096-D2H-pinned-k16-skip-first.stderr": "a4eae751a6098284023e2e0ca9b3881dc60ea048ecaff85ad09498004e80ba61",
+    "w5-b4096-D2H-pinned-k16-rotate.stdout": "d0072cc0440242503bcce95d95f81fde9ddfd385b944215a0e147ffafabe4c8f",
+    "w5-b4096-D2H-pinned-k16-rotate.stderr": "a4eae751a6098284023e2e0ca9b3881dc60ea048ecaff85ad09498004e80ba61",
+    "w5-b4096-D2H-pinned-k64-skip-all.stdout": "2a97d0a8ae7011143706c17d6aeb709b51f4a8cbefc54c5e185a9e793072f15f",
+    "w5-b4096-D2H-pinned-k64-skip-all.stderr": "caf114078f86e8c9cd174038c6f2091d2d60547316aed91da83f16278d9f1beb",
+    "w5-b4096-D2H-pinned-k64-skip-first.stdout": "014bfbad8c4b3723b375ce617b2179a74928ec823dc7ef8fc9944b79e887aaad",
+    "w5-b4096-D2H-pinned-k64-skip-first.stderr": "caf114078f86e8c9cd174038c6f2091d2d60547316aed91da83f16278d9f1beb",
+    "w5-b4096-D2H-pinned-k64-rotate.stdout": "eb6fa87b3342b02e16489fa86e50bf29b3d05096c54e52d195d6ac191bdee9da",
+    "w5-b4096-D2H-pinned-k64-rotate.stderr": "caf114078f86e8c9cd174038c6f2091d2d60547316aed91da83f16278d9f1beb",
+    "w5-b1048576-H2D-pageable-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k1-skip-all.stderr": "9b8c1389b2ebc0ca8d6da840857c9e3c8a7c7166605be536e3f9bad714e634be",
+    "w5-b1048576-H2D-pageable-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k1-skip-first.stderr": "9b8c1389b2ebc0ca8d6da840857c9e3c8a7c7166605be536e3f9bad714e634be",
+    "w5-b1048576-H2D-pageable-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k4-skip-all.stderr": "f6b2be3a8ed9628ed78ff2300510b4b38756e3e66dff211a6cf4dc20effa1ca1",
+    "w5-b1048576-H2D-pageable-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k4-skip-first.stderr": "f6b2be3a8ed9628ed78ff2300510b4b38756e3e66dff211a6cf4dc20effa1ca1",
+    "w5-b1048576-H2D-pageable-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k4-rotate.stderr": "f6b2be3a8ed9628ed78ff2300510b4b38756e3e66dff211a6cf4dc20effa1ca1",
+    "w5-b1048576-H2D-pageable-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k16-skip-all.stderr": "7d9c0506e3358ad5019b3f306a9d364ad1ddf7ed8c66eaa9bbdbd8741c478f6f",
+    "w5-b1048576-H2D-pageable-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k16-skip-first.stderr": "7d9c0506e3358ad5019b3f306a9d364ad1ddf7ed8c66eaa9bbdbd8741c478f6f",
+    "w5-b1048576-H2D-pageable-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k16-rotate.stderr": "7d9c0506e3358ad5019b3f306a9d364ad1ddf7ed8c66eaa9bbdbd8741c478f6f",
+    "w5-b1048576-H2D-pageable-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k64-skip-all.stderr": "1022c4ae38c20a688e6bab3fb6eff4aa1dec6fd9ddb2a433abbbf6a12cdc8288",
+    "w5-b1048576-H2D-pageable-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k64-skip-first.stderr": "1022c4ae38c20a688e6bab3fb6eff4aa1dec6fd9ddb2a433abbbf6a12cdc8288",
+    "w5-b1048576-H2D-pageable-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pageable-k64-rotate.stderr": "1022c4ae38c20a688e6bab3fb6eff4aa1dec6fd9ddb2a433abbbf6a12cdc8288",
+    "w5-b1048576-H2D-pinned-k1-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k1-skip-all.stderr": "2c1e7db20f9eaad0b4cb1b5ca9357bdc295a8c24a3a139c5b22ee01bfc4fa350",
+    "w5-b1048576-H2D-pinned-k1-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k1-skip-first.stderr": "2c1e7db20f9eaad0b4cb1b5ca9357bdc295a8c24a3a139c5b22ee01bfc4fa350",
+    "w5-b1048576-H2D-pinned-k4-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k4-skip-all.stderr": "c2489085dd106e85b46da0870c0397c9c643e8504bf50a6c0aca033ff5bde806",
+    "w5-b1048576-H2D-pinned-k4-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k4-skip-first.stderr": "c2489085dd106e85b46da0870c0397c9c643e8504bf50a6c0aca033ff5bde806",
+    "w5-b1048576-H2D-pinned-k4-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k4-rotate.stderr": "c2489085dd106e85b46da0870c0397c9c643e8504bf50a6c0aca033ff5bde806",
+    "w5-b1048576-H2D-pinned-k16-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k16-skip-all.stderr": "8136a4953d497edd4515005b999b9a532c46fd7d696178b15c8dd0b87aee5a76",
+    "w5-b1048576-H2D-pinned-k16-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k16-skip-first.stderr": "8136a4953d497edd4515005b999b9a532c46fd7d696178b15c8dd0b87aee5a76",
+    "w5-b1048576-H2D-pinned-k16-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k16-rotate.stderr": "8136a4953d497edd4515005b999b9a532c46fd7d696178b15c8dd0b87aee5a76",
+    "w5-b1048576-H2D-pinned-k64-skip-all.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k64-skip-all.stderr": "2fb700ee8789d684d0efbfbe9b02ecafd39bd70b6dcc9c025847291862138f73",
+    "w5-b1048576-H2D-pinned-k64-skip-first.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k64-skip-first.stderr": "2fb700ee8789d684d0efbfbe9b02ecafd39bd70b6dcc9c025847291862138f73",
+    "w5-b1048576-H2D-pinned-k64-rotate.stdout": "114a76f8e24304fb0dba78cfdd4fb1c1c819840dab123e5145dffa6c1f52fba3",
+    "w5-b1048576-H2D-pinned-k64-rotate.stderr": "2fb700ee8789d684d0efbfbe9b02ecafd39bd70b6dcc9c025847291862138f73",
+    "w5-b1048576-D2H-pageable-k1-skip-all.stdout": "cbedba563a6319cde8f82e4dc89fef0fa91248425b2a27aeb1c5ce3670268ea5",
+    "w5-b1048576-D2H-pageable-k1-skip-all.stderr": "a69dfe508071e1bba57241b296c7cea78ba257a5473a68a3dbc39968b21154e7",
+    "w5-b1048576-D2H-pageable-k1-skip-first.stdout": "3aa2c36ce5deb33987b7c52dfb7686b996900802f4c5f84d3b5b9b50efc346c6",
+    "w5-b1048576-D2H-pageable-k1-skip-first.stderr": "a69dfe508071e1bba57241b296c7cea78ba257a5473a68a3dbc39968b21154e7",
+    "w5-b1048576-D2H-pageable-k4-skip-all.stdout": "8a3ee97cd9bc09c0afe6e247a437d6b7e5ea8202859489b8d4340d0f3033fc42",
+    "w5-b1048576-D2H-pageable-k4-skip-all.stderr": "8e7aa267ff20e05ab5b8da77196c6f3e60097aff7c6bd9d06868f03a7e2e2c98",
+    "w5-b1048576-D2H-pageable-k4-skip-first.stdout": "0b5c6d2b24cef198a8a9dc1759887c63d0ff43e815f3cde18667988cf103b76c",
+    "w5-b1048576-D2H-pageable-k4-skip-first.stderr": "8e7aa267ff20e05ab5b8da77196c6f3e60097aff7c6bd9d06868f03a7e2e2c98",
+    "w5-b1048576-D2H-pageable-k4-rotate.stdout": "77512fe4243b0413226cef4c66302dc2d04a46dbfa55f62834e6e27ee29ef8d6",
+    "w5-b1048576-D2H-pageable-k4-rotate.stderr": "8e7aa267ff20e05ab5b8da77196c6f3e60097aff7c6bd9d06868f03a7e2e2c98",
+    "w5-b1048576-D2H-pageable-k16-skip-all.stdout": "7c45e814b9b4187d0eadf2ceb5eb60f2436e2ca783c4a3af8c967756fbbb82f7",
+    "w5-b1048576-D2H-pageable-k16-skip-all.stderr": "dda79bd43ffc017a2d4f95c8e84f4690b573ed5caf0fb26e595c80e300fbca84",
+    "w5-b1048576-D2H-pageable-k16-skip-first.stdout": "75a20955f2d282a7e24786b3a43cd2650c303859be3ef72ee20219f5b9f948c4",
+    "w5-b1048576-D2H-pageable-k16-skip-first.stderr": "dda79bd43ffc017a2d4f95c8e84f4690b573ed5caf0fb26e595c80e300fbca84",
+    "w5-b1048576-D2H-pageable-k16-rotate.stdout": "905aa4c325f6c32ab59c4296530f08eb9db15859791a852b8b1a5f170a19beab",
+    "w5-b1048576-D2H-pageable-k16-rotate.stderr": "dda79bd43ffc017a2d4f95c8e84f4690b573ed5caf0fb26e595c80e300fbca84",
+    "w5-b1048576-D2H-pageable-k64-skip-all.stdout": "4be18fbf28300dc8fdb961aaf014d24b99a463b40615bd5d0b3f5fef26b1a527",
+    "w5-b1048576-D2H-pageable-k64-skip-all.stderr": "e3611cab48e93a364212b67b5efb34345f4b9a433be8f92b0d162c17a8fdd2c5",
+    "w5-b1048576-D2H-pageable-k64-skip-first.stdout": "33e855992f237d02b84b6df5b22e4e479907f58f016e35b7df09b033b918b081",
+    "w5-b1048576-D2H-pageable-k64-skip-first.stderr": "e3611cab48e93a364212b67b5efb34345f4b9a433be8f92b0d162c17a8fdd2c5",
+    "w5-b1048576-D2H-pageable-k64-rotate.stdout": "62d97ee43f77ba26cbcd86a38b92f8373f0b2b74c7c13faff28a7adea6ade4de",
+    "w5-b1048576-D2H-pageable-k64-rotate.stderr": "e3611cab48e93a364212b67b5efb34345f4b9a433be8f92b0d162c17a8fdd2c5",
+    "w5-b1048576-D2H-pinned-k1-skip-all.stdout": "5807958b35b2d5acb1964eb0ca393269f035d08364dfed5315dc8a2dc2689b55",
+    "w5-b1048576-D2H-pinned-k1-skip-all.stderr": "4710c4b64f7aee7e39560bf325d327068877f7bbe608adc286a36cf0ff56096a",
+    "w5-b1048576-D2H-pinned-k1-skip-first.stdout": "dc73ec32e76890d3271d4af87cb2ec1ab4476361bf4ded098349a58ca1c267fc",
+    "w5-b1048576-D2H-pinned-k1-skip-first.stderr": "4710c4b64f7aee7e39560bf325d327068877f7bbe608adc286a36cf0ff56096a",
+    "w5-b1048576-D2H-pinned-k4-skip-all.stdout": "9b218ca9e90ac1c682276eb20d99e05e758da226d39ce7d883c701e6e7100679",
+    "w5-b1048576-D2H-pinned-k4-skip-all.stderr": "0293ca89e590299c8328618fe7f820dd8558fcf72b58e46d612b4b7bc2dd81b9",
+    "w5-b1048576-D2H-pinned-k4-skip-first.stdout": "d89aa6a27c4132a1e9f16f935b1640a6b2e289de4bd7ab79d20fe44df6fadd87",
+    "w5-b1048576-D2H-pinned-k4-skip-first.stderr": "0293ca89e590299c8328618fe7f820dd8558fcf72b58e46d612b4b7bc2dd81b9",
+    "w5-b1048576-D2H-pinned-k4-rotate.stdout": "d60bb88dd1fae656fca0067a01ef74af1b48e8c1453036d2a6f155c6873f8a74",
+    "w5-b1048576-D2H-pinned-k4-rotate.stderr": "0293ca89e590299c8328618fe7f820dd8558fcf72b58e46d612b4b7bc2dd81b9",
+    "w5-b1048576-D2H-pinned-k16-skip-all.stdout": "994ca7f1408de1ebd71400b831413f6aea6c119ce3cb0ed1b2a014fefd701a24",
+    "w5-b1048576-D2H-pinned-k16-skip-all.stderr": "039f663b8fcd24a722b83b91223cb0a8411514f353e16da13217ac8c955c914f",
+    "w5-b1048576-D2H-pinned-k16-skip-first.stdout": "7457b2b29ed4aeb8e2e7b456aa0667f0b9da80f0f3c4c27b10553948ee6c67da",
+    "w5-b1048576-D2H-pinned-k16-skip-first.stderr": "039f663b8fcd24a722b83b91223cb0a8411514f353e16da13217ac8c955c914f",
+    "w5-b1048576-D2H-pinned-k16-rotate.stdout": "c4ada78d506a8e010ac8dd38069358346364b30e0722fc18143a072084f49de2",
+    "w5-b1048576-D2H-pinned-k16-rotate.stderr": "039f663b8fcd24a722b83b91223cb0a8411514f353e16da13217ac8c955c914f",
+    "w5-b1048576-D2H-pinned-k64-skip-all.stdout": "88267bca5c6d62f7706cd2ec33318fa5570fb99896f94934dae795a09f0977d8",
+    "w5-b1048576-D2H-pinned-k64-skip-all.stderr": "b57398d6f01c830c252e2e0caaf008ce465b3b7ed1f0ebaacabd918fdac8c781",
+    "w5-b1048576-D2H-pinned-k64-skip-first.stdout": "784e7187a93c8858fb820b5aa25e83c6a45950b1c63805f7502e6aeb8f460749",
+    "w5-b1048576-D2H-pinned-k64-skip-first.stderr": "b57398d6f01c830c252e2e0caaf008ce465b3b7ed1f0ebaacabd918fdac8c781",
+    "w5-b1048576-D2H-pinned-k64-rotate.stdout": "c45aaa826ae4040ba6bdd6eecacba848bfe9643716d4d4cae30b936456aba149",
+    "w5-b1048576-D2H-pinned-k64-rotate.stderr": "b57398d6f01c830c252e2e0caaf008ce465b3b7ed1f0ebaacabd918fdac8c781"
+  }
+}

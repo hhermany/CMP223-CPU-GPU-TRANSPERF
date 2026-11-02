@@ -1,0 +1,205 @@
+{
+  "status": "CONDITIONAL_EXECUTION_BUDGET_NOT_FORMAL_SAMPLE_SIZE",
+  "observed_utc": "2026-10-26T23:57:49.181524+00:00",
+  "protocol": "completion-sync-v3-integrity",
+  "N": 30,
+  "nodes": [
+    {
+      "node": "cidia",
+      "status": "CONDITIONAL_PER_JOB_PREDICTION",
+      "complete_jobs": 8,
+      "observed_seconds": [
+        919,
+        918,
+        919,
+        919,
+        921,
+        920,
+        918,
+        919
+      ],
+      "mean_seconds": 919.125,
+      "sd_seconds": 0.9910312089651149,
+      "prediction_level": 0.99,
+      "prediction_upper_seconds": 922.2762887919987,
+      "reserve_seconds": 120,
+      "rounding_seconds": 300,
+      "requested_seconds": 1200,
+      "pilot_J20_execution_hours": 5.10625
+    },
+    {
+      "node": "draco3",
+      "status": "CONDITIONAL_PER_JOB_PREDICTION",
+      "complete_jobs": 2,
+      "observed_seconds": [
+        1362,
+        1361
+      ],
+      "mean_seconds": 1361.5,
+      "sd_seconds": 0.7071067811865476,
+      "prediction_level": 0.99,
+      "prediction_upper_seconds": 1389.0573751774962,
+      "reserve_seconds": 120,
+      "rounding_seconds": 300,
+      "requested_seconds": 1800,
+      "pilot_J20_execution_hours": 7.563888888888889
+    },
+    {
+      "node": "saude",
+      "status": "CONDITIONAL_PER_JOB_PREDICTION",
+      "complete_jobs": 2,
+      "observed_seconds": [
+        858,
+        856
+      ],
+      "mean_seconds": 857,
+      "sd_seconds": 1.4142135623730951,
+      "prediction_level": 0.99,
+      "prediction_upper_seconds": 912.1147503549921,
+      "reserve_seconds": 120,
+      "rounding_seconds": 300,
+      "requested_seconds": 1200,
+      "pilot_J20_execution_hours": 4.761111111111111
+    },
+    {
+      "node": "sirius",
+      "status": "CONDITIONAL_PER_JOB_PREDICTION",
+      "complete_jobs": 3,
+      "observed_seconds": [
+        236,
+        235,
+        235
+      ],
+      "mean_seconds": 235.33333333333334,
+      "sd_seconds": 0.5773502691896257,
+      "prediction_level": 0.99,
+      "prediction_upper_seconds": 239.97637115618883,
+      "reserve_seconds": 120,
+      "rounding_seconds": 300,
+      "requested_seconds": 600,
+      "pilot_J20_execution_hours": 1.3074074074074076
+    }
+  ],
+  "completed_jobs": 15,
+  "completed_rows": 72000,
+  "proof": [
+    {
+      "node": "cidia",
+      "job_id": "833263",
+      "index": 8,
+      "csv": "results/cidia/job-833263/campaigns/v3-cidia-833263_20261026T214959Z/transfer.csv",
+      "csv_sha256": "1b6da116e635a41d890586395fa8b9df19e3a61439988259208a9351eb4928e4"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833264",
+      "index": 1,
+      "csv": "results/cidia/job-833264/campaigns/v3-cidia-833264_20261026T200151Z/transfer.csv",
+      "csv_sha256": "343b4d6657c8dabac44498d7b909e0a04bb67d600b1b712f863e569696926458"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833269",
+      "index": 2,
+      "csv": "results/cidia/job-833269/campaigns/v3-cidia-833269_20261026T201710Z/transfer.csv",
+      "csv_sha256": "276396fdcb658fc8be61d7c07108ba741de94105cd473b4ccdca303653ad1ef6"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833274",
+      "index": 3,
+      "csv": "results/cidia/job-833274/campaigns/v3-cidia-833274_20261026T203245Z/transfer.csv",
+      "csv_sha256": "72eec04eb59905dc9b928c8c9230a02f048fb4cf4fa70d0505a974b62dcb6e19"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833280",
+      "index": 4,
+      "csv": "results/cidia/job-833280/campaigns/v3-cidia-833280_20261026T204821Z/transfer.csv",
+      "csv_sha256": "a527496458322a3f5700643d6749b137c0e107ab4f1cc1650d6d4e3746f2f73a"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833283",
+      "index": 5,
+      "csv": "results/cidia/job-833283/campaigns/v3-cidia-833283_20261026T210358Z/transfer.csv",
+      "csv_sha256": "4ed93598e11e95b82b68dfd8f64785adec56aa185b5ca5f37b7547b4ab63f8e5"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833290",
+      "index": 6,
+      "csv": "results/cidia/job-833290/campaigns/v3-cidia-833290_20261026T211919Z/transfer.csv",
+      "csv_sha256": "4b3bb1072b96457a9f21f58492128ec4e16af3bae1825df77747626541846b00"
+    },
+    {
+      "node": "cidia",
+      "job_id": "833300",
+      "index": 7,
+      "csv": "results/cidia/job-833300/campaigns/v3-cidia-833300_20261026T213439Z/transfer.csv",
+      "csv_sha256": "df27d264692a02180b8c0ebfb2478839285566d93d5ddf0d4bfd121395cc5939"
+    },
+    {
+      "node": "draco3",
+      "job_id": "833275",
+      "index": 1,
+      "csv": "results/draco3/job-833275/campaigns/v3-draco3-833275_20261026T203552Z/transfer.csv",
+      "csv_sha256": "b260eaff311535c0f522c0303f28199f3a857816aacf868d19b4ff5656d0be88"
+    },
+    {
+      "node": "draco3",
+      "job_id": "833277",
+      "index": 2,
+      "csv": "results/draco3/job-833277/campaigns/v3-draco3-833277_20261026T205849Z/transfer.csv",
+      "csv_sha256": "9cd7f96b17416b2ff25b7142a72a5bdaa55aa9d2173daf27175e9ecff61f9dfc"
+    },
+    {
+      "node": "saude",
+      "job_id": "833267",
+      "index": 1,
+      "csv": "results/saude/job-833267/campaigns/v3-saude-833267_20261026T201304Z/transfer.csv",
+      "csv_sha256": "ae13a0b644beacaa16ff3e3deb1d39fc8ef19ff2c224b0693f3bb03effce2817"
+    },
+    {
+      "node": "saude",
+      "job_id": "833270",
+      "index": 2,
+      "csv": "results/saude/job-833270/campaigns/v3-saude-833270_20261026T202738Z/transfer.csv",
+      "csv_sha256": "f59c0042318c6b17a311dc1976813bbb3df3f2af8635a9ec1cd70d0f63bbcb8f"
+    },
+    {
+      "node": "sirius",
+      "job_id": "833265",
+      "index": 2,
+      "csv": "results/sirius/job-833265/campaigns/v3-sirius-833265_20261026T200715Z/transfer.csv",
+      "csv_sha256": "bc0fa6b008f4aab046438c6a46cd7a48f3b3bc99eb7bfba006d067b65b48c58f"
+    },
+    {
+      "node": "sirius",
+      "job_id": "833266",
+      "index": 1,
+      "csv": "results/sirius/job-833266/campaigns/v3-sirius-833266_20261026T200320Z/transfer.csv",
+      "csv_sha256": "35005834ff5dddc2fc5a8673a6eb9349ea8344effa4cae19d23e76a7aa8eff1e"
+    },
+    {
+      "node": "sirius",
+      "job_id": "833276",
+      "index": 3,
+      "csv": "results/sirius/job-833276/campaigns/v3-sirius-833276_20261026T203715Z/transfer.csv",
+      "csv_sha256": "0e6765b74a7cb5be2780081f4940aba72dd03719cc914a98accba1da5a5f8f71"
+    }
+  ],
+  "censored_jobs": [
+    {
+      "job_id": "833268",
+      "array_task": "833268_1",
+      "state": "TIMEOUT",
+      "elapsed_seconds": 1212,
+      "requested_minutes": 20,
+      "node": "draco3",
+      "exit_code": "0:0"
+    }
+  ],
+  "accounting_sha256": "153eb53ea51887ba1e394f775b6ddeb5669773d6f5ea2651dc5c177b12362c43",
+  "policy": "Individual99% one-sided normal prediction for same-protocol/N future job, +120s reserve, ceil5min, minimum10min; >=2 complete stable iid times required. Does not include queue wait or guarantee no timeout."
+}

@@ -1,0 +1,25 @@
+{
+ "title": "Custo de transferências entre RAM e GPU: dados, código e análises de um estudo experimental em onze configurações do PCAD (CMP223, PPGC/UFRGS)",
+ "upload_type": "dataset",
+ "description": "Medições do tempo de cópias síncronas entre a memória do host e a da GPU (CUDA e HIP) em onze configurações do PCAD/UFRGS, num fatorial completo de 160 condições (volume, tipo de memória do host, direção e número de chamadas). Inclui o código de medição, os planos de cada campanha registrados antes da coleta, os dados brutos de cada execução (job) com SHA256, os logs, as análises (Python e R) e o ambiente de análise (pack Guix). Trabalho da disciplina CMP223 — Análise de Desempenho, PPGC/UFRGS, 2026.",
+ "creators": [
+  {
+   "name": "Hermany, Henrique",
+   "affiliation": "PPGC, Instituto de Informática, UFRGS"
+  }
+ ],
+ "license": "cc-by-4.0",
+ "keywords": [
+  "análise de desempenho",
+  "GPU",
+  "PCIe",
+  "cudaMemcpy",
+  "hipMemcpy",
+  "memória fixada",
+  "projeto de experimentos",
+  "reprodutibilidade",
+  "PCAD"
+ ],
+ "language": "por",
+ "notes": "Código sob licença MIT (arquivo LICENSE); dados, figuras e textos sob CC BY 4.0 (LICENSE-DADOS.md). Conferência: SHA256SUMS e scripts/verificar_dados_git.py."
+}

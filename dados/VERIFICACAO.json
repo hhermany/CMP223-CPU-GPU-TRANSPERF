@@ -1,0 +1,95 @@
+{
+ "ok": true,
+ "campanhas": {
+  "conf-cidia-n100-20261027": {
+   "registro": 1,
+   "status": {
+    "TEMPO_ESGOTADO": 1
+   },
+   "pacotes": 1,
+   "pacotes_sem_registro": [],
+   "problemas": []
+  },
+  "conf-lunaris-n30-j28-20261028": {
+   "registro": 28,
+   "status": {
+    "COMPLETO": 28
+   },
+   "pacotes": 28,
+   "pacotes_sem_registro": [],
+   "problemas": []
+  },
+  "formal-20261028": {
+   "registro": 442,
+   "status": {
+    "COMPLETO": 442
+   },
+   "pacotes": 442,
+   "pacotes_sem_registro": [],
+   "problemas": []
+  },
+  "lundiag-20261101": {
+   "registro": 27,
+   "status": {
+    "COMPLETO": 27
+   },
+   "pacotes": 27,
+   "pacotes_sem_registro": [],
+   "problemas": []
+  },
+  "numa-20261102": {
+   "registro": 4,
+   "status": {
+    "COMPLETO": 4
+   },
+   "pacotes": 4,
+   "pacotes_sem_registro": [],
+   "problemas": []
+  },
+  "p20-20261027": {
+   "registro": 220,
+   "status": {
+    "COMPLETO": 220
+   },
+   "pacotes": 220,
+   "pacotes_sem_registro": [],
+   "problemas": []
+  },
+  "repl-20261101": {
+   "registro": 33,
+   "status": {
+    "COMPLETO": 33
+   },
+   "pacotes": 33,
+   "pacotes_sem_registro": [],
+   "problemas": []
+  },
+  "teste-sigterm-lunaris-20261028": {
+   "registro": 1,
+   "status": {
+    "TEMPO_ESGOTADO": 1
+   },
+   "pacotes": 1,
+   "pacotes_sem_registro": [],
+   "problemas": []
+  },
+  "teste-sigterm-lunaris-20261028b": {
+   "registro": 1,
+   "status": {
+    "TEMPO_ESGOTADO": 1
+   },
+   "pacotes": 1,
+   "pacotes_sem_registro": [],
+   "problemas": []
+  },
+  "xval-20261101": {
+   "registro": 21,
+   "status": {
+    "COMPLETO": 21
+   },
+   "pacotes": 21,
+   "pacotes_sem_registro": [],
+   "problemas": []
+  }
+ }
+}

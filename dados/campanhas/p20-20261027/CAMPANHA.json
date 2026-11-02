@@ -1,0 +1,93 @@
+{
+  "campaign": "CMP223-E3-P20",
+  "title": "Piloto P20 v3: variabilidade entre jobs por plataforma (Etapa 3)",
+  "created_utc": "2026-10-27T14:40:44.179085+00:00",
+  "snapshot": "/home/users/hhermany/cmp223-etapa3-piloto-runs/p20-20261027",
+  "source_commit": "fa10abb5c51d6c88208b390026e18761974fa3e7",
+  "source_branch": "etapa3-piloto",
+  "plan": "workflow/piloto-v3-p20-20261027.json",
+  "plan_sha256": "b4c7e455d733784340226afa0bfb8cd0f1ac48f63280fa270bbfd210cea83025",
+  "release": "workflow/liberacao-piloto-p20-20261027.json",
+  "platforms": [
+    "beagle",
+    "blaise",
+    "cidia",
+    "draco3",
+    "grace2",
+    "hype5",
+    "lunaris",
+    "poti2",
+    "saude",
+    "sirius",
+    "tupi4"
+  ],
+  "J_per_platform": 20,
+  "N": 30,
+  "prior_jobs": {
+    "snapshot": "/home/users/hhermany/cmp223-v3-campanhas-20261026T200145Z",
+    "source_commit": "3266ab97b5900be84cadc951aaeb2c115c1e99b9",
+    "completed_indices": {
+      "cidia": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sirius": [
+        1,
+        2,
+        3
+      ],
+      "saude": [
+        1,
+        2
+      ],
+      "draco3": [
+        1,
+        2
+      ]
+    },
+    "policy": "Mesmos fontes de medição v3 por SHA256; contam no piloto e ficam fora da futura média formal. O snapshot anterior é só lido."
+  },
+  "registry": "registro-p20.jsonl",
+  "layout": {
+    "job_directory": "results/<host>/CMP223-E3-P20_<host>_i<NN>_job<SLURM_JOB_ID>_<inicio UTC>/",
+    "identification": "IDENTIFICACAO.json em cada diretório de job",
+    "archive": "archives/<host>/<nome do diretório>.tar.gz + .sha256",
+    "registry": "uma linha JSON por job, inclusive falhas, com SHA256 do pacote e do CSV"
+  },
+  "revisions": [
+    {
+      "utc": "2026-10-27T14:56:24.081520+00:00",
+      "from_commit": "fa10abb5c51d6c88208b390026e18761974fa3e7",
+      "to_commit": "fd2850810943f0ad51c880b5859a22c33a5ebca0",
+      "changed_files": [
+        "scripts/submeter_piloto_v3.py"
+      ],
+      "reason": "Encadeamento: cada job bem-sucedido submete o próximo índice do mesmo host; trava contra duplicatas"
+    },
+    {
+      "utc": "2026-10-27T15:01:42.477588+00:00",
+      "from_commit": "fd2850810943f0ad51c880b5859a22c33a5ebca0",
+      "to_commit": "7938801ab1a04c4ce163549639cfa4b656834bea",
+      "changed_files": [
+        "scripts/submeter_piloto_v3.py"
+      ],
+      "reason": "QoS short: 10 jobs simultâneos e 25 na fila em vez de 5 e 10"
+    },
+    {
+      "utc": "2026-10-27T18:28:11.964243+00:00",
+      "from_commit": "7938801ab1a04c4ce163549639cfa4b656834bea",
+      "to_commit": "8fdc307dab20925ea7f54801c69279cee19188f4",
+      "changed_files": [
+        "scripts/submeter_piloto_v3.py",
+        "scripts/estado_piloto_v3.py"
+      ],
+      "reason": "Corrente de dependências do Slurm (afterok + kill-on-invalid-dep) no lugar da rotina externa; estado_piloto_v3.py"
+    }
+  ]
+}

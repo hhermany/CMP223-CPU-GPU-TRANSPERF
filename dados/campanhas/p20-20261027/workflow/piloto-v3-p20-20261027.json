@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "phase": "pilot_p20",
+  "protocol": "completion-sync-v3-integrity",
+  "authority": "Pedido de Henrique em 27/10/2026: adiantar a Etapa 3 executando o piloto P20 para estimar se o número de jobs e de repetições precisa mudar",
+  "implements": "workflow/plano-amostragem-v3-revisado-20261026.json",
+  "J_per_platform": 20,
+  "N": 30,
+  "warmup": 5,
+  "seed_base": 2610000,
+  "seed_rule": "seed_base + index + 100*seed_group, a mesma regra do lote J8 de 26/10; índices já completos não são reexecutados",
+  "B_bytes": [
+    1024,
+    4096,
+    16384,
+    65536,
+    262144,
+    1048576,
+    4194304,
+    16777216,
+    67108864,
+    268435456
+  ],
+  "prior_jobs": {
+    "snapshot": "/home/users/hhermany/cmp223-v3-campanhas-20261026T200145Z",
+    "source_commit": "3266ab97b5900be84cadc951aaeb2c115c1e99b9",
+    "completed_indices": {
+      "cidia": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "sirius": [
+        1,
+        2,
+        3
+      ],
+      "saude": [
+        1,
+        2
+      ],
+      "draco3": [
+        1,
+        2
+      ]
+    },
+    "policy": "Mesmos fontes de medição v3 por SHA256; contam no piloto e ficam fora da futura média formal. O snapshot anterior é só lido."
+  },
+  "controls": {
+    "allocation": "nó exclusivo, uma GPU, um job por vez por plataforma",
+    "cpu": "uma CPU permitida registrada e fixada; proximidade com a GPU não é afirmada",
+    "clock_and_power": "observados antes/depois; sem fixar clocks ou potência",
+    "trace": "off",
+    "independence": "não decorre dos IDs de job; inspecionar ordem e deriva temporal"
+  },
+  "walltime": {
+    "measured_source": "workflow/janelas-v3-20261026.json",
+    "provisional_unmeasured_seconds": 3600,
+    "provisional_reason": "Host sem duração v3 medida: um teto de engenharia de 60 min (o maior job v3 observado levou 22min42s na Draco3); revisar após as primeiras durações completas. Não é estimativa emprestada de outra GPU.",
+    "timeouts": "preservados como censura; não contam como jobs completos"
+  },
+  "stop_rule": "Sem parada antecipada por IC. O piloto de uma plataforma termina em J20 ou por falha documentada; falha interrompe novas submissões daquela plataforma até revisão.",
+  "formal_authorized": false,
+  "platforms": {
+    "cidia": {
+      "partition": "cidia",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 1
+    },
+    "sirius": {
+      "partition": "sirius",
+      "backend": "hip",
+      "validation_node": "sirius",
+      "seed_group": 2
+    },
+    "saude": {
+      "partition": "saude",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 3
+    },
+    "draco3": {
+      "partition": "shared",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 4
+    },
+    "beagle": {
+      "partition": "beagle",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 5
+    },
+    "poti2": {
+      "partition": "poti",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 6
+    },
+    "tupi4": {
+      "partition": "tupi",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 7
+    },
+    "grace2": {
+      "partition": "grace",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 8
+    },
+    "lunaris": {
+      "partition": "lunaris",
+      "backend": "hip",
+      "validation_node": "sirius",
+      "seed_group": 9
+    },
+    "hype5": {
+      "partition": "hype",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 10
+    },
+    "blaise": {
+      "partition": "blaise",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 11
+    }
+  }
+}

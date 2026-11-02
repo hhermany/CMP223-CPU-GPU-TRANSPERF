@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Se usar estes dados ou este código, cite como abaixo."
+title: "Custo de transferências entre RAM e GPU: dados, código e análises de um estudo experimental em onze configurações do PCAD"
+authors:
+  - family-names: Hermany
+    given-names: Henrique
+    affiliation: "PPGC, Instituto de Informática, UFRGS"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/hhermany/CMP223-CPU-GPU-TRANSPERF"
+keywords:
+  - análise de desempenho
+  - GPU
+  - PCIe
+  - memória fixada
+  - projeto de experimentos
+  - reprodutibilidade

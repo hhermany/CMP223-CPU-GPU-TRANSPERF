@@ -1,0 +1,16 @@
+{
+  "commit": "67ac7c908a4154c3cc6b129bd090a79101647768",
+  "branch": "etapa3-piloto",
+  "files": {
+    "benchmark/v3/gpu_transfer_benchmark.cu": "ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6",
+    "benchmark/v3/gpu_transfer_benchmark_hip.cpp": "0464fad00c2e3183020180e41d724f02a621ea0c7f2c3eed2c2b139842b3f604",
+    "benchmark/v3/README.md": "d1d99fd2c24e27b7db390649ce39bfec51cb0bbe2e3dd1ac1906694dca1d4d16",
+    "scripts/executar_piloto_v3.py": "0e2249f99ca3be8ef06311f5aba092a22652eeca39fccde66362eb3ea6439ded",
+    "scripts/rastreio_piloto_v3.py": "8b68adb9bd62bf3621fde621b74e5c4697aeb8af1e1d4146cc853f979139f06e",
+    "scripts/coletar_campanha.py": "75bee41d851c39d292da6f29c5eee7c5170da5e16f6fa94c78e9bacebcedd092",
+    "scripts/submeter_piloto_v3.py": "8c48c34b538b1dede2c6c9b764d83487d09e7d71e919566471a74a5e735b143c",
+    "scripts/estado_piloto_v3.py": "dbafd52f76f740dbad9de8548320381b535059239cea309c7c347b977c2a03c4",
+    "workflow/confirmacao-lunaris-n30-j28-20261028.json": "d1c963b1f05b27827907164bc09c1ffa8669693cf580f51907ab74687b8a58fd",
+    "workflow/liberacao-confirmacao-lunaris-20261028.json": "b8021c699426fa9682da5356f70b6b2dfeefd31603736dd98dc045e193a848d8"
+  }
+}

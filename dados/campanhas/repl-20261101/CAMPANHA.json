@@ -1,0 +1,46 @@
+{
+  "campaign": "CMP223-E3-REPL",
+  "title": "Replicação temporal da campanha formal: 5 jobs por host em 01–02/11/2026",
+  "created_utc": "2026-11-02T00:37:25.779324+00:00",
+  "snapshot": "/home/users/hhermany/cmp223-etapa3-runs/repl-20261101",
+  "source_commit": "3be9bc71702d72f0c91181e377c3f8317475d8c3",
+  "source_branch": "etapa3",
+  "plan": "workflow/replicacao-temporal-20261101.json",
+  "plan_sha256": "1ce47ea9aca40d76f3e54063f7c0e3e55c09865993e5fbdf85015ae28b0708bf",
+  "release": "workflow/liberacao-replicacao-temporal-20261101.json",
+  "platforms": [
+    "beagle",
+    "blaise",
+    "cidia",
+    "draco3",
+    "grace2",
+    "hype5",
+    "lunaris",
+    "poti2",
+    "saude",
+    "sirius",
+    "tupi4"
+  ],
+  "J_per_platform": {
+    "cidia": 5,
+    "sirius": 5,
+    "saude": 5,
+    "draco3": 5,
+    "beagle": 5,
+    "poti2": 5,
+    "tupi4": 5,
+    "grace2": 5,
+    "lunaris": 5,
+    "hype5": 5,
+    "blaise": 5
+  },
+  "N": 30,
+  "prior_jobs": null,
+  "registry": "registro-repl.jsonl",
+  "layout": {
+    "job_directory": "results/<host>/CMP223-E3-REPL_<host>_i<NN>_job<SLURM_JOB_ID>_<inicio UTC>/",
+    "identification": "IDENTIFICACAO.json em cada diretório de job",
+    "archive": "archives/<host>/<nome do diretório>.tar.gz + .sha256",
+    "registry": "uma linha JSON por job, inclusive falhas, com SHA256 do pacote e do CSV"
+  }
+}

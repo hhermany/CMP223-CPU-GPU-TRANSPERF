@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-28",
+  "submissions_allowed": true,
+  "formal_campaign_hold": true,
+  "plan": "workflow/confirmacao-lunaris-n30-j28-20261028.json",
+  "scope": "Libera só os 28 jobs de confirmação no Lunaris. Não libera campanha formal nem altera o piloto."
+}

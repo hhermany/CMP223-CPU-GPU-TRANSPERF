@@ -96,6 +96,10 @@ Marcadores `\acompletar{...}` restantes (procurar por `acompletar` no `.tex`):
 
 Pendências do autor no relatório: conferir os dados bibliográficos de `referencias.bib`; confirmar o e-mail (está o do Git, `hhhermany@gmail.com`); revisão de todo o texto.
 
+## 7b. Integridade e pontas soltas
+
+**`docs/INVENTARIO-INTEGRIDADE-20261102.md`**: onde está cada coisa (Git, PCAD, Mac), por que algo fica fora do Git, SHA256 das aulas e a lista de pontas soltas com responsável. Dados brutos de todas as campanhas em `dados/campanhas/` (verificar: `python3 scripts/verificar_dados_git.py .`; atualizar: `bash scripts/sincronizar_dados_git.sh`). Zenodo: `sbatch scripts/preparar_zenodo.sbatch <tag>` depois das campanhas.
+
 ## 8a. Conformidade com as aulas e guia de clareza
 
 **`docs/CONFORMIDADE-AULAS-20261102.md`**: cada aula do Prof. Lucas → como o projeto atende → ajustes → o que falta e de quem; inclui as regras de clareza e um roteiro de 10 slides para a Etapa 2. Ler antes de escrever relatório ou apresentação.

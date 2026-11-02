@@ -1,0 +1,24 @@
+{
+  "campaign": "CMP223-E3-TESTE-SIGTERM",
+  "title": "Teste do tratamento de SIGTERM: job com limite de 1 min deve terminar como TEMPO_ESGOTADO",
+  "created_utc": "2026-10-28T00:58:39.046455+00:00",
+  "snapshot": "/home/users/hhermany/cmp223-etapa3-piloto-runs/teste-sigterm-lunaris-20261028b",
+  "source_commit": "72ab9e73c680b2dc51e311ca37b4ca591468b1b9",
+  "source_branch": "etapa3-piloto",
+  "plan": "workflow/teste-sigterm-lunaris-20261028.json",
+  "plan_sha256": "83f196565901062901f2af2f520f0734e3d8c216cf171f74084d8f2a03e586a3",
+  "release": "workflow/liberacao-teste-sigterm-lunaris-20261028.json",
+  "platforms": [
+    "lunaris"
+  ],
+  "J_per_platform": 1,
+  "N": 30,
+  "prior_jobs": null,
+  "registry": "registro-teste.jsonl",
+  "layout": {
+    "job_directory": "results/<host>/CMP223-E3-TESTE-SIGTERM_<host>_i<NN>_job<SLURM_JOB_ID>_<inicio UTC>/",
+    "identification": "IDENTIFICACAO.json em cada diretório de job",
+    "archive": "archives/<host>/<nome do diretório>.tar.gz + .sha256",
+    "registry": "uma linha JSON por job, inclusive falhas, com SHA256 do pacote e do CSV"
+  }
+}
