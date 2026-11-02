@@ -114,8 +114,8 @@ if (file.exists(np)) {
   p9 <- ggplot(n, aes(bytes / 1024, razao_cpu0_local, colour = memory, linetype = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
     geom_ribbon(aes(ymin = ic95_inf, ymax = ic95_sup, fill = memory, group = interaction(memory, direction)), colour = NA, alpha = 0.2, show.legend = FALSE) +
     geom_line() + facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() + scale_colour_manual(values = cor_mem, name = NULL) + scale_fill_manual(values = cor_mem) +
-    labs(x = "volume B (bytes, escala log)", y = "tempo com CPU 0 / tempo com CPU no nó da GPU (IC95%)", linetype = NULL) + tema
-  salva(p9, "fig-numa.pdf", h = 2.8)
+    labs(x = "volume B (bytes, escala log)", y = "tempo CPU 0 / CPU local (IC95%)", linetype = NULL) + tema
+  salva(p9, "fig-numa.pdf", h = 3.0)
 }
 rp <- file.path(F, "replicacao/replicacao-condicoes.csv")
 if (file.exists(rp)) {
