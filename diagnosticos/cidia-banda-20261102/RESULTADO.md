@@ -25,7 +25,7 @@ O controle reproduz a campanha formal (Saude 12,0 e 13,2; Cidia 7,3 e 7,9 GB/s c
 | H2 enlace cai durante a cópia | amostras com geração < 3 ou largura < 16 | Cidia: 2.537 de 2.539 amostras (4 execuções) em Gen3 ×16; as 2 em Gen1 são a primeira amostra de cada GPU, no início da amostragem | **descartada** |
 | H3 erros no enlace | contador de replays do PCIe aumenta | 0 antes e depois | **descartada** |
 | H4 IOMMU traduzindo DMA | IOMMU ativo no Cidia e não no Saude | Cidia: grupo `DMA-FQ`; Saude: sem IOMMU | **compatível** |
-| H4b IOMMU entre hosts | hosts com DMA traduzido abaixo dos pares da classe | Beagle, Draco3 (Gen2) e Lunaris, Sirius (Gen4) têm `DMA-FQ` e entregam 78% a 89% do nominal, como o Saude sem IOMMU (76%) (ver abaixo) | **enfraquecida** |
+| H4b IOMMU entre hosts | hosts com DMA traduzido abaixo dos pares da classe | Só o Saude não tem IOMMU. Em Gen3 ×16, a única classe com par sem IOMMU, os três com IOMMU (Blaise 64%, Hype5 58%, Cidia 46%) ficam abaixo do Saude (76%); em Gen2 e Gen4 todos têm IOMMU (78% a 89%), sem par para comparar | **compatível em Gen3**, com um único par e plataformas diferentes; não isola a causa |
 | H5 afinidade NUMA | CPU local ≈ 8% mais rápida | 7,92 contra 7,29 (+8,6%), nas duas GPUs | confirmada; não explica 7,3 contra 12 |
 | H6 plataforma (Xeon Silver 4208, porta raiz, configuração de PCIe) | residual | não testável sem acesso administrativo | **em aberto** |
 
@@ -42,10 +42,10 @@ host do PCAD com RTX 2080 Ti e com Xeon Silver 4208. Modelo da GPU e plataforma 
 | Lunaris | Gen4 ×16 (31,5) | 27,8 | 88% | DMA-FQ (IOMMU AMD) |
 | Sirius | Gen4 ×16 (31,5) | 28,0 | 89% | DMA-FQ (IOMMU AMD) |
 | Saude | Gen3 ×16 (15,75) | 12,0 | 76% | sem IOMMU |
-| Blaise | Gen3 ×16 (15,75) | 10,1 | 64% | na fila |
-| Hype5 | Gen3 ×16 (15,75) | 9,1 | 58% | na fila |
-| Tupi4 | Gen4 ×16 (31,5) | 23,9 | 76% | na fila |
-| Grace2 | Gen4 ×16 (31,5) | 26,3 | 83% | na fila |
+| Blaise | Gen3 ×16 (15,75) | 10,1 | 64% | DMA-FQ |
+| Hype5 | Gen3 ×16 (15,75) | 9,1 | 58% | DMA-FQ |
+| Tupi4 | Gen4 ×16 (31,5) | 23,9 | 76% | na fila (nó ocupado) |
+| Grace2 | Gen4 ×16 (31,5) | 26,3 | 83% | DMA (SMMU, Arm) |
 
 Nominal: taxa por via × vias × eficiência da codificação (8b/10b em Gen2, 128b/130b em Gen3 e Gen4), em GB/s. Hosts Gen2 e AMD Gen4 com DMA traduzido ficam entre 78% e 89% do nominal, como o Saude sem IOMMU (76%); o Cidia fica em 46%.
 
@@ -53,7 +53,7 @@ Nominal: taxa por via × vias × eficiência da codificação (8b/10b em Gen2, 1
 
 O Cidia entrega 39% menos que o Saude no mesmo enlace Gen3 ×16. **Pode-se afirmar:** não é defeito de uma placa ou de
 um slot, não é queda do enlace nem erro de transmissão, e a afinidade NUMA explica só 8%. O IOMMU ativo está associado,
-mas aparece também em hosts que entregam 78% a 89% do nominal do enlace. **Não se pode afirmar** a causa: restam a configuração de
+e, em Gen3, os três hosts com IOMMU ficam abaixo do único sem IOMMU; mas ele também está ativo em hosts Gen2 e Gen4 que entregam 78% a 89% do nominal, e a comparação em Gen3 é contra um único host. **Não se pode afirmar** a causa: restam a configuração de
 PCIe da plataforma (MaxPayload/MaxReadReq, invisíveis sem root: `lspci` responde "access denied") e o modelo da GPU.
 A memória paginável também é lenta no Cidia (4,6 GB/s contra 8,9 no Saude). Próximo passo possível: pedir aos
 administradores do PCAD a saída de `lspci -vvv` da GPU e da porta raiz e o estado do IOMMU na BIOS.
@@ -63,3 +63,9 @@ administradores do PCAD a saída de `lspci -vvv` da GPU e da porta raiz e o esta
 No Saude, a terceira GPU (0000:0a:00.0), fora da reserva do job e só lida por curiosidade, não respondeu: o benchmark
 ficou mais de 13 min sem saída, e o `nvidia-smi` passou a relatar `[Unknown Error]` no clock. O job foi cancelado
 (`saude-835028/CANCELADO.txt`). Não afeta a campanha formal, que usou a GPU 06:00.0. Vale avisar os administradores.
+
+## Correção de 02/11/2026, noite
+
+Com Blaise, Hype5 e Grace2 lidos, a leitura de H4b como "enfraquecida" foi revista. A previsão registrada compara cada
+host com os pares da mesma classe de enlace, e só em Gen3 existe um par sem IOMMU (Saude). Nessa classe, a previsão se
+cumpre nos três hosts. A conclusão continua sendo de associação.

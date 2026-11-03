@@ -13,11 +13,14 @@ Graus de confiança: **[CERTEZA]** conferido nos dados; **[PROVÁVEL]** deduçã
    RTX 4090 e L40S, no mesmo Gen4 ×16, entregam 23,9 a 26,3 GB/s. O mesmo chip AD102 leva 3,7 µs (Tupi4) ou 8,4 µs
    (Grace2) por cópia de 1 KiB. [CERTEZA nos números; a causa é PROVÁVEL, porque CPU, driver e enlace mudam juntos]
    `fig-mesma-gpu.pdf`, `report/tabelas/ficha.tex`
-3. **A memória fixada não é sempre melhor.** Nas NVIDIA, a paginável é 3% a 13% mais rápida em H2D de até 16 KiB. A
+3. **A memória fixada não é sempre melhor, e a CPU explica o resto.** Com memória paginável, a banda de 256 MiB segue
+   min(banda do enlace, velocidade de cópia da CPU) em 8 de 8 hosts em H2D e 7 de 8 em D2H (teste registrado antes).
+   [CERTEZA na associação] `diagnosticos/memcpy-host-20261102/RESULTADO.md`, `fig-memcpy.pdf`.
+    Nas NVIDIA, a paginável é 3% a 13% mais rápida em H2D de até 16 KiB. A
    fixada chega a 2,9× nas NVIDIA e a 6,2× nas AMD (4 MiB, onde a paginável das AMD tem uma queda). Nos volumes
    grandes, o ganho depende do host e da afinidade. [CERTEZA] `fig-pinned-mapa.pdf`
 4. **A afinidade NUMA pesa pouco na memória fixada e muito na paginável em D2H.** Com a CPU no soquete oposto, a
-   cópia fica 8% mais lenta no Cidia com memória fixada, e 2,2× mais lenta no Grace2 com memória paginável em D2H.
+   cópia fica 8% mais lenta no Cidia e 5,1% no Hype5 com memória fixada, e 2,2× mais lenta no Grace2 com memória paginável em D2H.
    Isso explica a assimetria de direção do Grace2 na formal. [CERTEZA nos números; a leitura da paginável é
    exploratória, fora da regra registrada] `manuscript/etapa3-formal/numa/`, `fig-numa.pdf`
 5. **Um host entrega muito menos que o enlace.** O Cidia dá 7,3 GB/s em Gen3 ×16 (46% do nominal), contra 12,0 no

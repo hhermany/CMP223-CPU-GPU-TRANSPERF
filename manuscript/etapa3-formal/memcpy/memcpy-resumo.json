@@ -1,0 +1,18 @@
+{
+ "H2D": {
+  "hosts": 8,
+  "P1_a_menos_de_25pct": 0,
+  "P2_a_menos_de_25pct": 8,
+  "spearman_m_razao": 0.16666666666666663,
+  "P1_compativel": false,
+  "P2_compativel": true
+ },
+ "D2H": {
+  "hosts": 8,
+  "P1_a_menos_de_25pct": 2,
+  "P2_a_menos_de_25pct": 7,
+  "spearman_m_razao": 0.1428571428571429,
+  "P1_compativel": false,
+  "P2_compativel": true
+ }
+}

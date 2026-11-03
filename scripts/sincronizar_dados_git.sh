@@ -4,6 +4,7 @@ set -euo pipefail
 cd ~/cmp223-etapa3
 D=dados/campanhas; mkdir -p $D
 for c in ~/cmp223-etapa3-piloto-runs/* ~/cmp223-etapa3-runs/*; do
+  [ -d $c/archives ] || continue  # só campanhas (diagnósticos têm destino próprio em dados/diagnosticos)
   n=$(basename $c)
   if [ "$n" = inspecao ]; then
     mkdir -p $D/inspecao-xval-20261101 && cp -a $c/. $D/inspecao-xval-20261101/; continue

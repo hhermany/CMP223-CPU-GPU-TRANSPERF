@@ -116,7 +116,7 @@ def faixa(xs, f=num):
 
 def resto(c):
     falta = c['hosts_planejados'] - len(c['hosts_completos'])
-    return f'; {falta} hosts em coleta' if falta else ''
+    return (f'; {falta} host em coleta' if falta == 1 else f'; {falta} hosts em coleta') if falta else ''
 
 
 R = res['repl']; H = list(R['hosts_completos'].values())

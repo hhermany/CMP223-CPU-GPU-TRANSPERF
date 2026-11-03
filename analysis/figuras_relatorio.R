@@ -199,4 +199,16 @@ if (dir.exists(R)) {
     labs(x = "volume B, K = 1", y = NULL) + tema + theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank())
   salva(p15, "fig-pinned-mapa.pdf", h = 3.6)
 }
+# 16. A cópia pela CPU explica a banda paginável? Previsto min(β, m) contra o medido na formal, 256 MiB, K = 1.
+mp16 <- file.path(F, "memcpy/memcpy-paginavel.csv")
+if (file.exists(mp16)) {
+  mc <- read_csv(mp16, show_col_types = FALSE)
+  lim <- c(2, 30)
+  p16 <- ggplot(mc, aes(paginavel_GBps, P2_sobreposto, shape = direcao)) +
+    geom_abline(slope = 1, intercept = 0, colour = "grey40") + geom_point(size = 2.2, colour = "#C60000") +
+    geom_text(aes(label = host), size = 2.4, hjust = -0.2, vjust = 0.5, check_overlap = TRUE) +
+    scale_x_log10(limits = lim) + scale_y_log10(limits = lim) + coord_equal() +
+    labs(x = "banda paginável medida na campanha formal (GB/s, log)", y = "previsto: min(banda fixada, cópia pela CPU) (GB/s, log)", shape = NULL) + tema
+  salva(p16, "fig-memcpy.pdf", w = 5.2, h = 4.6)
+}
 writeLines(sort(list.files(out, pattern = "pdf$")))

@@ -38,11 +38,11 @@
    "problemas": []
   },
   "numa-20261102": {
-   "registro": 30,
+   "registro": 40,
    "status": {
-    "COMPLETO": 30
+    "COMPLETO": 40
    },
-   "pacotes": 30,
+   "pacotes": 40,
    "pacotes_sem_registro": [],
    "problemas": []
   },
@@ -56,11 +56,11 @@
    "problemas": []
   },
   "repl-20261101": {
-   "registro": 45,
+   "registro": 50,
    "status": {
-    "COMPLETO": 45
+    "COMPLETO": 50
    },
-   "pacotes": 45,
+   "pacotes": 50,
    "pacotes_sem_registro": [],
    "problemas": []
   },
@@ -83,11 +83,11 @@
    "problemas": []
   },
   "xval-20261101": {
-   "registro": 27,
+   "registro": 30,
    "status": {
-    "COMPLETO": 27
+    "COMPLETO": 30
    },
-   "pacotes": 27,
+   "pacotes": 30,
    "pacotes_sem_registro": [],
    "problemas": []
   }

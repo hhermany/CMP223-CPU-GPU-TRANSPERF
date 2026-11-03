@@ -12,7 +12,7 @@
   "condicoes": 160
  },
  "numa": {
-  "feitos": 30,
+  "feitos": 40,
   "planejados": 40,
   "hosts_completos": {
    "cidia": {
@@ -32,11 +32,17 @@
     "ic_exclui_1": 31,
     "condicoes": 32,
     "relevante": false
+   },
+   "hype5": {
+    "razao": 1.0512588766847428,
+    "ic_exclui_1": 32,
+    "condicoes": 32,
+    "relevante": true
    }
   }
  },
  "repl": {
-  "feitos": 45,
+  "feitos": 50,
   "planejados": 55,
   "hosts_planejados": 11,
   "hosts_completos": {
@@ -80,6 +86,14 @@
     "fracao_acima": 0.575,
     "cobertura_mediana": 0.925
    },
+   "hype5": {
+    "cobertura": 0.9375,
+    "razao_mediana": 0.9991360643019302,
+    "razao_min": 0.9826281765211403,
+    "razao_max": 1.1073350741276247,
+    "fracao_acima": 0.375,
+    "cobertura_mediana": 0.94375
+   },
    "lunaris": {
     "cobertura": 0.925,
     "razao_mediana": 0.9999782067892931,
@@ -115,7 +129,7 @@
   }
  },
  "xval": {
-  "feitos": 27,
+  "feitos": 30,
   "planejados": 33,
   "hosts_planejados": 11,
   "hosts_completos": {
@@ -212,6 +226,25 @@
     "pageable D2H": {
      "grande": 1.017877723093938,
      "pequeno": 1.0901218163859698
+    }
+   },
+   "hype5": {
+    "backend": "cuda",
+    "pinned H2D": {
+     "grande": 0.9986949797495082,
+     "pequeno": 0.9224346210597826
+    },
+    "pinned D2H": {
+     "grande": 1.0126378424384876,
+     "pequeno": 1.1655058087414139
+    },
+    "pageable H2D": {
+     "grande": 1.005153973858588,
+     "pequeno": 1.2131459206578352
+    },
+    "pageable D2H": {
+     "grande": 1.045393094667866,
+     "pequeno": 1.1341341446161683
     }
    },
    "lunaris": {
