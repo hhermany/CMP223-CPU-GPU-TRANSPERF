@@ -49,7 +49,7 @@ def figura(i, rid, x, y, w, h):
 CM = 360000  # EMU por centímetro
 
 
-def caixa2(i, x, y, w, h, linhas, sz, cor='1E1E1E', fundo=None, cor_tit='C60000'):
+def caixa2(i, x, y, w, h, linhas, sz, cor='1E1E1E', fundo=None, cor_tit='C60000', marcador=True):
     ps = []
     for t in linhas:
         if t.startswith('## '):
@@ -58,6 +58,8 @@ def caixa2(i, x, y, w, h, linhas, sz, cor='1E1E1E', fundo=None, cor_tit='C60000'
         elif t.startswith('· '):
             ps.append(f'<a:p><a:pPr marL="540000" indent="-200000"><a:spcAft><a:spcPts val="200"/></a:spcAft><a:buFont typeface="Arial"/><a:buChar char="–"/></a:pPr>'
                       f'<a:r>{rpr((sz - 1) * 100, False, cor)}<a:t>{escape(t[2:])}</a:t></a:r></a:p>')
+        elif not marcador:
+            ps.append(f'<a:p><a:pPr><a:spcAft><a:spcPts val="300"/></a:spcAft><a:buNone/></a:pPr><a:r>{rpr(sz * 100, False, cor)}<a:t>{escape(t)}</a:t></a:r></a:p>')
         else:
             ps.append(f'<a:p><a:pPr marL="228600" indent="-228600"><a:spcAft><a:spcPts val="300"/></a:spcAft><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr>'
                       f'<a:r>{rpr(sz * 100, False, cor)}<a:t>{escape(t)}</a:t></a:r></a:p>')
@@ -93,7 +95,13 @@ def blocos(item, arq, rels):
         elif b[0] == 'texto':
             _, x, y, w, h, linhas, sz = b; xml += caixa2(i, x, y, w, h, linhas, sz)
         elif b[0] == 'destaque':
-            _, x, y, w, h, linhas, sz = b; xml += caixa2(i, x, y, w, h, linhas, sz, cor='FFFFFF', fundo='1E1E1E', cor_tit='FF8A80')
+            _, x, y, w, h, linhas, sz = b; xml += caixa2(i, x, y, w, h, linhas, sz, cor='FFFFFF', fundo='1E1E1E', cor_tit='FF8A80', marcador=False)
+        elif b[0] == 'legenda':
+            _, x, y, w, h, texto, sz = b
+            xml += (f'<p:sp {A}><p:nvSpPr><p:cNvPr id="{i}" name="Legenda {i}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm>'
+                    f'<a:off x="{int(x * CM)}" y="{int(y * CM)}"/><a:ext cx="{int(w * CM)}" cy="{int(h * CM)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>'
+                    f'<p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>'
+                    f'<a:p><a:r>{rpr(sz * 100, False, "555555")}<a:t>{escape(texto)}</a:t></a:r></a:p></p:txBody></p:sp>')
         elif b[0] == 'fig':
             _, nome, x, y, mw, mh = b; dado = (FIG/nome).read_bytes(); arq[f'ppt/media/{nome}'] = dado
             pw, ph = png_size(dado); esc = min(mw * CM / pw, mh * CM / ph); rid = f'Rfig{n}'
@@ -143,16 +151,18 @@ def main():
         r = arq[f'ppt/slides/_rels/{arqslide}.rels'].decode('utf-8-sig')
         return re.search(r'Target="/?(?:\.\./)?(?:ppt/)?notesSlides/(notesSlide\d+\.xml)"', r).group(1)
     notas_de = {f: nota_de(f) for f in ordem}
-    # capa
-    s1 = arq[f'ppt/slides/{ordem[0]}'].decode('utf-8-sig')
-    for v, n in CAPA.items():
-        s1 = troca_texto(s1, v, n)
-    if RODAPE:
-        s1 = s1.replace('<a:t>CMP223 — Análise de Desempenho de Sistemas Computacionais · Etapa 2</a:t>', f'<a:t>{escape(RODAPE)}</a:t>')
-    arq[f'ppt/slides/{ordem[0]}'] = s1.encode()
-    nf = notas_de[ordem[0]]
-    arq[f'ppt/notesSlides/{nf}'] = notas(arq[f'ppt/notesSlides/{nf}'].decode('utf-8-sig'), *FALA_CAPA).encode()
-    for n, item in enumerate(SLIDES[1:], start=2):
+    if SLIDES[0] is None:
+        # capa
+        s1 = arq[f'ppt/slides/{ordem[0]}'].decode('utf-8-sig')
+        for v, n in CAPA.items():
+            s1 = troca_texto(s1, v, n)
+        if RODAPE:
+            s1 = s1.replace('<a:t>CMP223 — Análise de Desempenho de Sistemas Computacionais · Etapa 2</a:t>', f'<a:t>{escape(RODAPE)}</a:t>')
+        arq[f'ppt/slides/{ordem[0]}'] = s1.encode()
+        nf = notas_de[ordem[0]]
+        arq[f'ppt/notesSlides/{nf}'] = notas(arq[f'ppt/notesSlides/{nf}'].decode('utf-8-sig'), *FALA_CAPA).encode()
+    inicio = 2 if SLIDES[0] is None else 1
+    for n, item in enumerate(SLIDES[inicio - 1:], start=inicio):
         if isinstance(item, dict):
             chapeu, titulo, fig, linhas, fala, tempo = item['chapeu'], item['titulo'], None, None, item['fala'], item['tempo']
         else:

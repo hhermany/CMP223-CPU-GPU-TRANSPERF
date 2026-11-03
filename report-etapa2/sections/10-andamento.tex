@@ -13,6 +13,7 @@ Proposta & Situação \\
 Microbenchmark de cópias CUDA/HIP, sem kernel, H2D como foco e D2H como comparação & Feito, com as duas direções medidas no mesmo fatorial. \\
 Fatores B, M, D e K, com K dividindo o mesmo volume & Feito: fatorial completo de 160 condições, ordem embaralhada a cada repetição. \\
 Tempo e banda efetiva, com aquecimento, semente e ordem registrados & Feito; a banda é transformação do tempo, não uma segunda medição. \\
+Janela até o retorno da última chamada & Emendada: a janela termina numa sincronização final, para observar a conclusão da cópia; a mesma versão vale em todas as campanhas da Etapa 3. \\
 Número de execuções dimensionado por piloto para IC95\% de até 5\% & Feito: piloto de 220 jobs; meta atingida em 1.750 de 1.760 combinações. \\
 Onze configurações do PCAD & Feitas na campanha formal e nas complementares; o Poti2 ficou fora do ar de 29/10 a 03/11/2026 e foi medido depois de voltar. \\
 Controlar o ambiente quando possível e registrar o resto & Feito, sem acesso administrativo; a afinidade NUMA não tinha sido controlada e foi medida à parte. \\
