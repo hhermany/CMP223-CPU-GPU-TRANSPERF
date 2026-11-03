@@ -44,6 +44,8 @@ Graus de confiança: **[CERTEZA]** conferido nos dados; **[PROVÁVEL]** deduçã
 | Precisão | Meta atingida em 1.750 de 1.760 combinações pela média e 1.753 pela mediana | `report/tabelas/precisao.tex` |
 | Replicação temporal | Cobertura de 89,4% a 97,5% em 10 hosts; Poti2 78,1% (mudança pela regra, 0,4% mais rápido, depois de ficar fora do ar) | `manuscript/etapa3-formal/replicacao/` |
 | Validação cruzada | Memória fixada, B ≥ 4 MiB: razão de 0,98 a 1,01 nas NVIDIA e de 1,01 a 1,10 nas AMD | `manuscript/etapa3-formal/validacao-cruzada/` |
+| Modelo em dados novos | Médias da replicação, sem reajuste: erro de 0,69 a 1,21 vez o dos jobs retidos da formal; NVIDIA fixada 0,4% a 5,0% | `manuscript/etapa3-formal/modelos/modelo-validacao-replicacao.csv` |
+| Integridade, todas as campanhas | 2.121.600 medições formais e 1.838.400 das demais, todas PASS; só os 3 jobs com tempo esgotado de propósito têm a última medição incompleta | `manuscript/etapa3-formal/auditoria-saidas.json` |
 
 **Qualidade estatística das repetições** (calculada nesta avaliação a partir de `condicoes.csv`) [CERTEZA]:
 - **Autocorrelação lag 1 dentro do job.** A mediana fica entre −0,03 e 0,005 em todos os hosts, e o percentil 90 é de
@@ -76,6 +78,19 @@ Graus de confiança: **[CERTEZA]** conferido nos dados; **[PROVÁVEL]** deduçã
   o enlace aparece em Gen1, o que explica a leitura "Gen1" de uma GPU ociosa na formal. [CERTEZA]
 - **IOMMU.** Tradução DMA (`DMA-FQ`) ativa em Beagle, Draco3, Cidia, Lunaris e Sirius; o Saude não tem IOMMU.
   Blaise, Hype5, Tupi4 e Grace2 estão na fila. [CERTEZA]
+
+## 3b. Jobs com falha no Slurm desde 01/11 (10 de 260), todos explicados
+
+| Job(s) | O que foi | Causa | Afeta dados? |
+|---|---|---|---|
+| 834776, 834777 | 1ª tentativa do teste de fumaça da validação cruzada | fonte em caminho errado na compilação; 834778/834779 funcionaram | não |
+| 834801, 834898 | renderização de cadernos R | diretório temporário dentro do ambiente Guix; corrigido | não |
+| 835021–835023 | testes de compilação LaTeX do agente | o pacote Guix não tem pdflatex | não |
+| 835028 | diagnóstico no Saude | cancelado: GPU 0a:00.0 sem resposta | não |
+| 835030 | IOMMU no Saude | tempo esgotado: a mesma GPU travou o nó | não |
+| 835061 | pacote .tgz | o agente apagou o diretório temporário dele; refeito (835062) | não |
+
+Os `.err` não vazios dos diagnósticos contêm o protocolo de medição que o benchmark grava por projeto, não erros.
 
 ## 4. Erros e incidentes
 

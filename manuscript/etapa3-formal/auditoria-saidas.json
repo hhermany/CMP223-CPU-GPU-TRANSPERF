@@ -1,0 +1,155 @@
+{
+ "campanhas": {
+  "conf-cidia-n100-20261027": {
+   "jobs": {
+    "TEMPO_ESGOTADO": 1
+   },
+   "medicoes": 9600,
+   "medicoes_com_falha": 1,
+   "exemplos_falha": [
+    [
+     "CMP223-E3-CONF_cidia_i01_job833676_20261028T001915Z.tar.gz",
+     null,
+     null
+    ]
+   ],
+   "err_nao_vazios": []
+  },
+  "conf-lunaris-n30-j28-20261028": {
+   "jobs": {
+    "COMPLETO": 28
+   },
+   "medicoes": 134400,
+   "medicoes_com_falha": 0,
+   "exemplos_falha": [],
+   "err_nao_vazios": []
+  },
+  "formal-20261028": {
+   "jobs": {
+    "COMPLETO": 442
+   },
+   "medicoes": 2121600,
+   "medicoes_com_falha": 0,
+   "exemplos_falha": [],
+   "err_nao_vazios": []
+  },
+  "lundiag-20261101": {
+   "jobs": {
+    "COMPLETO": 40
+   },
+   "medicoes": 192000,
+   "medicoes_com_falha": 0,
+   "exemplos_falha": [],
+   "err_nao_vazios": []
+  },
+  "numa-20261102": {
+   "jobs": {
+    "COMPLETO": 40
+   },
+   "medicoes": 192000,
+   "medicoes_com_falha": 0,
+   "exemplos_falha": [],
+   "err_nao_vazios": []
+  },
+  "p20-20261027": {
+   "jobs": {
+    "COMPLETO": 220
+   },
+   "medicoes": 1056000,
+   "medicoes_com_falha": 0,
+   "exemplos_falha": [],
+   "err_nao_vazios": []
+  },
+  "repl-20261101": {
+   "jobs": {
+    "COMPLETO": 55
+   },
+   "medicoes": 264000,
+   "medicoes_com_falha": 0,
+   "exemplos_falha": [],
+   "err_nao_vazios": []
+  },
+  "teste-sigterm-lunaris-20261028": {
+   "jobs": {
+    "TEMPO_ESGOTADO": 1
+   },
+   "medicoes": 1295,
+   "medicoes_com_falha": 1,
+   "exemplos_falha": [
+    [
+     "CMP223-E3-TESTE-SIGTERM_lunaris_i01_job833685_20261028T005631Z.tar.gz",
+     null,
+     null
+    ]
+   ],
+   "err_nao_vazios": []
+  },
+  "teste-sigterm-lunaris-20261028b": {
+   "jobs": {
+    "TEMPO_ESGOTADO": 1
+   },
+   "medicoes": 462,
+   "medicoes_com_falha": 1,
+   "exemplos_falha": [
+    [
+     "CMP223-E3-TESTE-SIGTERM_lunaris_i01_job833686_20261028T005840Z.tar.gz",
+     null,
+     null
+    ]
+   ],
+   "err_nao_vazios": []
+  },
+  "xval-20261101": {
+   "jobs": {
+    "COMPLETO": 33
+   },
+   "medicoes": 0,
+   "medicoes_com_falha": 0,
+   "exemplos_falha": [],
+   "err_nao_vazios": []
+  }
+ },
+ "diagnosticos": {
+  "cidia-banda-20261102": {
+   "execucoes": 6,
+   "execucoes_com_falha": [],
+   "medicoes": 720,
+   "medicoes_com_falha": 0,
+   "err_nao_vazios": [
+    "cidia-835027/transfer-g0-c0.err",
+    "cidia-835027/transfer-g0-c8.err",
+    "cidia-835027/transfer-g1-c0.err",
+    "cidia-835027/transfer-g1-c8.err",
+    "saude-835028/transfer-g0-c0.err",
+    "saude-835028/transfer-g1-c0.err"
+   ]
+  },
+  "enlace-pcie-20261103": {
+   "execucoes": 16,
+   "execucoes_com_falha": [
+    "gpu=0000:43:00.0 indice=1 cpu=0 status=1"
+   ],
+   "medicoes": 1120,
+   "medicoes_com_falha": 0,
+   "err_nao_vazios": [
+    "beagle-835219/transfer-0000:05:00.0.err",
+    "beagle-835219/transfer-0000:42:00.0.err",
+    "cidia-835223/transfer-0000:af:00.0.err",
+    "cidia-835223/transfer-0000:d8:00.0.err",
+    "draco3-835225/transfer-0000:42:00.0.err",
+    "lunaris-835229/transfer-0000:03:00.0.err",
+    "lunaris-835229/transfer-0000:43:00.0.err",
+    "poti2-835228/transfer-0000:01:00.0.err",
+    "sirius-835224/transfer-0000:0b:00.0.err",
+    "tupi4-835227/transfer-0000:01:00.0.err"
+   ]
+  },
+  "memcpy-host-20261102": {
+   "execucoes": 0,
+   "execucoes_com_falha": [],
+   "medicoes": 0,
+   "medicoes_com_falha": 0,
+   "err_nao_vazios": []
+  }
+ }
+}

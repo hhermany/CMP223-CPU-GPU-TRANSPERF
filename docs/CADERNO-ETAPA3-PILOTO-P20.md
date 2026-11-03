@@ -507,3 +507,11 @@ Hype5, Grace2.
 As quatro P100 dão 10,04 a 10,07 GB/s (64%), com caminho Gen3 ×16 completo e duas GPUs atrás de cada switch: limite
 comum ao nó, não de slot (L4 confirmada). Em Gen3, plataforma e modelo da GPU não se separam (um modelo por host).
 O SSH do PCAD ficou fechado de ~14h40 a 15h16; os jobs seguiram na fila normalmente.
+
+## Modelo em dados novos e auditoria de saídas — 03/11/2026, tarde
+
+**Modelo:** sem reajuste, nas médias da replicação (dias depois), o erro mediano ficou de 0,69 a 1,21 vez o dos jobs
+retidos da formal nas 44 combinações; NVIDIA fixada, 0,4% a 5,0% (`analysis/validar_modelo_replicacao.py`).
+**Integridade:** 3.960.000 medições em todas as campanhas, todas PASS, salvo a última medição incompleta dos 3 jobs com
+tempo esgotado de propósito (`analysis/auditar_saidas.py`). **Slurm:** 10 de 260 jobs com falha desde 01/11, todos
+explicados e sem efeito sobre dados (tabela na avaliação).
