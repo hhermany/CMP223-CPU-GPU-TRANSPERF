@@ -14,7 +14,8 @@ Graus de confiança: **[CERTEZA]** conferido nos dados; **[PROVÁVEL]** deduçã
    (Grace2) por cópia de 1 KiB. [CERTEZA nos números; a causa é PROVÁVEL, porque CPU, driver e enlace mudam juntos]
    `fig-mesma-gpu.pdf`, `report/tabelas/ficha.tex`
 3. **A memória fixada não é sempre melhor, e a CPU explica o resto.** Com memória paginável, a banda de 256 MiB segue
-   min(banda do enlace, velocidade de cópia da CPU) em 8 de 8 hosts em H2D e 7 de 8 em D2H (teste registrado antes).
+   nunca passa de min(banda do enlace, velocidade de cópia da CPU) e fica a menos de 25% desse teto em 15 de 18 casos
+   (9 hosts; teste registrado antes; exceções Grace2 D2H e Tupi4).
    [CERTEZA na associação] `diagnosticos/memcpy-host-20261102/RESULTADO.md`, `fig-memcpy.pdf`.
     Nas NVIDIA, a paginável é 3% a 13% mais rápida em H2D de até 16 KiB. A
    fixada chega a 2,9× nas NVIDIA e a 6,2× nas AMD (4 MiB, onde a paginável das AMD tem uma queda). Nos volumes
@@ -140,6 +141,7 @@ cinza), o IC95% visível e a escala log justificada na legenda.
 
 | Pergunta | O que falta |
 |---|---|
+| Por que a paginável do Tupi4 fica em 15 GB/s se a CPU copia a 24? | Não medido; o driver ou a plataforma limitam |
 | Por que o Cidia entrega 46% do nominal? | Como usuário, `lspci -vvv` responde `Capabilities: <access denied>`: MaxPayload e MaxReadReq só um administrador lê. Pedir aos administradores do PCAD, talvez via professor (informativo; não bloqueia a entrega). Completar o IOMMU nos hosts restantes. |
 | Por que a paginável das AMD cai em 4 MiB? | Não medido. Provavelmente uma troca de estratégia do driver nesse volume [PROVÁVEL] |
 | Por que o job 833832 do Lunaris foi lento? | Não reapareceu em 40 jobs; a causa não foi identificada |

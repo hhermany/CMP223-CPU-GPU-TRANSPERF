@@ -57,3 +57,8 @@ jobs/pcad_transfer_*.slurm
 
 # Inputs congelados locais: origem/hash em docs/auditoria-continuidade-20261026/.
 /runs/continuity-audit-20261026/
+# logs de renderização e de jobs de análise (não são resultado)
+report/figuras/render-*.log
+report/tabelas/*-*.log
+manuscript/etapa3-formal/resposta/caderno/render-*.log
+logs-r/
