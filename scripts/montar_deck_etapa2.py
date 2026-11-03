@@ -7,7 +7,7 @@ report/figuras/png/ e textos curtos; as falas (presentation/etapa2-final/ROTEIRO
 Números: só os do relatório. Uso, na raiz do repositório: python3 scripts/montar_deck_etapa2.py
 Saída: presentation/etapa2-final/CMP223-Etapa2-Apresentacao.pptx
 """
-import re, struct, zipfile
+import re, struct, sys, zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -17,64 +17,10 @@ FIG = Path('report/figuras/png')
 A = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
 R = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
 
-# (chapéu, título, figura ou None, linhas do quadro de texto, fala para as notas, tempo)
-SLIDES = [
-    None,  # capa: slide 1 do modelo com textos trocados
-    ('PROJETO EXPERIMENTAL', '160 condições, 442 jobs, número de execuções dimensionado por piloto', None,
-     ['Fatores: volume B (1 KiB a 256 MiB, ×4) · memória M (paginável, fixada) · direção D (H2D, D2H) · chamadas K (1, 4, 16, 64)',
-      '30 repetições por job, em ordem embaralhada a cada repetição, com semente registrada',
-      'Unidade amostral: o job (uma alocação); IC95% calculado entre jobs',
-      'Piloto de 220 jobs → J por configuração (12 a 115); campanha formal de 442 jobs em 11 configurações',
-      'Depois: 4 campanhas pequenas com plano e previsão registrados antes (replicação, validação cruzada, Lunaris, NUMA)'],
-     'Fatorial de 160 condições, 30 repetições por job em ordem embaralhada. O job é a unidade amostral. Um piloto de 220 jobs dimensionou os 442 jobs da formal. Em seguida, quatro campanhas pequenas com plano registrado antes da coleta.', '60s'),
-    ('PRECISÃO', 'Meta de 5% atingida em 1.750 das 1.760 combinações', 'fig-precisao.png',
-     ['Pela mediana por job: 1.753 de 1.760', 'Exceções: 3 picos raros dentro de um job e 7 condições de um único job lento do Lunaris',
-      'Replicação dias depois: 10 de 11 configurações sem mudança; o Poti2, depois de ficar fora do ar, ficou 0,4% mais rápido'],
-     'A meta da proposta, IC95% de até 5% da média, foi atingida em 1.750 das 1.760 combinações. As exceções vêm de picos raros e de um único job do Lunaris. A replicação, dias depois, ficou dentro do esperado.', '45s'),
-    ('RESPOSTA À PERGUNTA', 'Do que depende o custo de uma cópia', None,
-     ['Volume: 82% da variação; a banda satura em n½ = (c0 + α)·β',
-      'Chamadas: cada uma custa de 3,4 a 19 µs; 64 chamadas para 1 KiB custam 31 a 60× uma só',
-      'Memória: fixada até 2,9× mais rápida (NVIDIA) e 6,2× (AMD); paginável até 13% mais rápida em H2D até 16 KiB (NVIDIA)',
-      'Direção: menos de 0,2% da variação; importa com memória paginável',
-      'Sistema: banda e custo por chamada dependem do host inteiro, não só da GPU'],
-     'Uma linha por fator. O volume domina; cada chamada tem um custo fixo; a memória fixada ganha muito nos volumes intermediários, mas perde nas cópias H2D pequenas das NVIDIA; a direção importa com memória paginável; e o sistema pesa mais que a GPU.', '60s'),
-    ('ONDE A BANDA SATURA', 'Dois números por máquina dizem onde a banda satura', 'fig-meia-banda.png',
-     ['n½ = (c0 + α)·β: o volume em que a transmissão iguala o custo fixo', 'Previsto: de 27 KiB (Beagle) a 1,1 MiB (Sirius)',
-      'Observado entre 0,79 e 1,25 vez o previsto em 21 de 22 casos', 'Abaixo de n½, a cópia paga sobretudo o custo fixo: agrupe'],
-     'Com dois números por máquina, o custo fixo e a banda do enlace, o modelo prevê a partir de que volume a cópia aproveita o enlace: de 27 KiB a 1,1 MiB. Em 21 de 22 casos, o observado fica entre 0,79 e 1,25 vez o previsto. Todos os hosts caem na mesma curva.', '60s'),
-    ('SISTEMA OU GPU', 'O sistema importa mais que a GPU', 'fig-mesma-gpu.png',
-     ['Mesma GTX 1080 Ti: 3,2 GB/s (Gen2 ×8) ou 12,0 GB/s (Gen3 ×16)',
-      'No próprio Beagle: GPU num slot de 8 lanes 3,2 GB/s; a outra, num de 16, 6,2 GB/s (1,96×)', 'RTX 4070, RTX 4090 e L40S no mesmo Gen4: 23,9 a 26,3 GB/s',
-      'Mesmo chip AD102: 3,7 µs ou 8,4 µs por cópia de 1 KiB, conforme o host'],
-     'A mesma GTX 1080 Ti dá 3,2 ou 12 GB/s conforme o servidor. GPUs bem diferentes no mesmo enlace Gen4 dão quase a mesma banda. E o mesmo chip custa mais que o dobro por chamada num host com CPU Arm. A auditoria do enlace mostrou a prova mais direta: no Beagle, as duas GPUs iguais estão em slots de 8 e de 16 lanes, e a segunda entrega quase exatamente o dobro.', '60s'),
-    ('MEMÓRIA FIXADA E NUMA', 'Memória fixada: compensa conforme o volume e o host', 'fig-pinned-mapa.png',
-     ['NVIDIA: a paginável ganha em H2D até 16 KiB', 'Maior ganho da fixada entre 256 KiB e 1 MiB (até 2,9×); nas AMD, 6,2× em 4 MiB',
-      'Volumes grandes: paginável nunca passa do menor entre enlace e cópia da CPU, e fica perto dele em 15 de 20 casos (10 hosts)',
-      'Grace2: CPU no soquete errado deixa D2H paginável 2,2× mais lento (exploratório)'],
-     'O mapa mostra onde a memória fixada compensa. Nas NVIDIA, a paginável ganha nas cópias H2D pequenas. No Grace2, com memória paginável, a CPU no soquete errado deixou a cópia D2H 2,2 vezes mais lenta. Isso apareceu numa figura, não numa regra registrada: por isso está declarado como exploratório. E por que o ganho depende do host? Com memória paginável, a CPU copia os dados para um buffer intermediário; medi a velocidade dessa cópia em 10 hosts: a banda paginável nunca passou do menor entre o enlace e essa cópia, e ficou perto dele em 15 de 20 casos, como previsto antes da medição. Nos dois desktops Intel mais novos, outra coisa limita.', '60s'),
-    ('INVESTIGAÇÃO', 'Cidia: enlace Gen3 ×16, mas só 46% do nominal', None,
-     ['Plano e hipóteses registrados antes da coleta; Saude como controle (12,0 GB/s)',
-      'Descartado: defeito de placa ou slot (as duas GPUs dão 7,29 e 7,28 GB/s)',
-      'Descartado: queda do enlace (Gen3 ×16 durante as cópias) e erros de transmissão (0 retransmissões)',
-      'Afinidade NUMA explica só 8%; IOMMU: hosts Gen3 com IOMMU ficam abaixo do sem, mas em Gen4 é o contrário',
-      'Limite (informativo): como usuário, lspci -vvv responde "access denied"; MaxPayload e MaxReadReq só um administrador do PCAD lê'],
-     'Enlace Gen3 x16, mas só 46% do nominal. Investiguei com hipóteses registradas antes: não é defeito de placa nem de slot, o enlace não cai e não há erros de transmissão; a afinidade NUMA explica só 8%. O IOMMU aparece associado em Gen3, mas a associação se inverte em Gen4, então não explica. Há um limite: como usuário, o lspci responde access denied, e MaxPayload e MaxReadReq só um administrador lê. Fica como informação aos administradores do PCAD.', '60s'),
-    ('ANDAMENTO', 'Dificuldades e o que mudou desde a proposta', None,
-     ['Custo por repetição estimado errado → errata; N = 30 mantido', 'Jobs encerrados por tempo não se registravam → aviso do Slurm tratado e testado',
-      'CPU 0 fixa, com a GPU no outro soquete em 4 hosts → efeito medido à parte',
-      'Um job lento no Lunaris → mantido; diagnóstico de 40 jobs: 0 casos', 'Poti2 fora do ar de 29/10 a 03/11: medido depois de voltar'],
-     'Quatro dificuldades mudaram o trabalho: o erro no custo por repetição, corrigido com errata; os jobs encerrados por tempo, que agora se registram; a CPU no soquete errado, medida à parte; e o job lento do Lunaris, investigado sem ser removido.', '45s'),
-    ('PRÓXIMOS PASSOS', 'O que falta e como reproduzir', None,
-     ['Falta: DOI dos dados; leitura da configuração de PCIe pelos administradores (informativo)',
-      'Reprodutibilidade: um script reconstrói todos os resultados do relatório a partir dos dados brutos do Git, e eles saem idênticos',
-      'Planos e previsões em commit antes de cada coleta; dados de cada job com SHA256'],
-     'Falta o DOI dos dados. Um script reconstrói todos os resultados do relatório a partir dos dados brutos, e eles saem idênticos.', '30s'),
-]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from deck_etapa2_conteudo import SLIDES, CAPA, FALA_CAPA  # noqa: E402
 RODAPE = None  # texto do rodapé, quando diferente do modelo (deck da Etapa 3)
-CAPA = {'ETAPA 2 · RESULTADOS E CAMPANHA FORMAL': 'ETAPA 2 · ANDAMENTO E RESULTADOS', 'Da proposta aos resultados:': 'Pergunta:',
-        'o que se confirmou': 'do que depende o custo', 'e o que mudou': 'de copiar dados RAM ↔ GPU?'}
-FALA_CAPA = ('O estudo mede quanto custa copiar dados entre a RAM e a GPU e do que isso depende. Medi o tempo de cópia visto pelo host em onze '
-             'configurações do PCAD, variando volume, tipo de memória, direção e número de chamadas.', '40s')
+
 
 
 def png_size(b):
@@ -100,6 +46,61 @@ def figura(i, rid, x, y, w, h):
             f'<a:ext cx="{w}" cy="{h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>')
 
 
+CM = 360000  # EMU por centímetro
+
+
+def caixa2(i, x, y, w, h, linhas, sz, cor='1E1E1E', fundo=None, cor_tit='C60000'):
+    ps = []
+    for t in linhas:
+        if t.startswith('## '):
+            ps.append(f'<a:p><a:pPr><a:spcBef><a:spcPts val="700"/></a:spcBef><a:spcAft><a:spcPts val="200"/></a:spcAft><a:buNone/></a:pPr>'
+                      f'<a:r>{rpr((sz + 1) * 100, True, cor_tit)}<a:t>{escape(t[3:])}</a:t></a:r></a:p>')
+        elif t.startswith('· '):
+            ps.append(f'<a:p><a:pPr marL="540000" indent="-200000"><a:spcAft><a:spcPts val="200"/></a:spcAft><a:buFont typeface="Arial"/><a:buChar char="–"/></a:pPr>'
+                      f'<a:r>{rpr((sz - 1) * 100, False, cor)}<a:t>{escape(t[2:])}</a:t></a:r></a:p>')
+        else:
+            ps.append(f'<a:p><a:pPr marL="228600" indent="-228600"><a:spcAft><a:spcPts val="300"/></a:spcAft><a:buFont typeface="Arial"/><a:buChar char="•"/></a:pPr>'
+                      f'<a:r>{rpr(sz * 100, False, cor)}<a:t>{escape(t)}</a:t></a:r></a:p>')
+    fill = f'<a:solidFill><a:srgbClr val="{fundo}"/></a:solidFill>' if fundo else '<a:noFill/>'
+    ins = 'lIns="144000" tIns="108000" rIns="144000" bIns="108000"' if fundo else 'lIns="0" tIns="0" rIns="0" bIns="0"'
+    return (f'<p:sp {A}><p:nvSpPr><p:cNvPr id="{i}" name="Texto {i}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm>'
+            f'<a:off x="{int(x * CM)}" y="{int(y * CM)}"/><a:ext cx="{int(w * CM)}" cy="{int(h * CM)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>{fill}</p:spPr>'
+            f'<p:txBody><a:bodyPr wrap="square" {ins} anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>{"".join(ps)}</p:txBody></p:sp>')
+
+
+def tabela(i, x, y, w, larg, linhas, sz):
+    tot = sum(larg); cols = [int(w * CM * l / tot) for l in larg]; hr = int((sz * 0.055 + 0.32) * CM)
+    grid = ''.join(f'<a:gridCol w="{c}"/>' for c in cols)
+    trs = []
+    for r, lin in enumerate(linhas):
+        cab = r == 0; fundo = 'C60000' if cab else ('F2F2F2' if r % 2 else 'FFFFFF'); cor = 'FFFFFF' if cab else '1E1E1E'
+        tcs = ''.join(f'<a:tc><a:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r>{rpr(sz * 100, cab or c == 0, cor)}<a:t>{escape(str(v))}</a:t></a:r></a:p></a:txBody>'
+                      f'<a:tcPr marL="72000" marR="72000" marT="36000" marB="36000" anchor="ctr"><a:solidFill><a:srgbClr val="{fundo}"/></a:solidFill></a:tcPr></a:tc>'
+                      for c, v in enumerate(lin))
+        trs.append(f'<a:tr h="{hr}">{tcs}</a:tr>')
+    return (f'<p:graphicFrame {A}><p:nvGraphicFramePr><p:cNvPr id="{i}" name="Tabela {i}"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>'
+            f'<p:xfrm><a:off x="{int(x * CM)}" y="{int(y * CM)}"/><a:ext cx="{sum(cols)}" cy="{hr * len(linhas)}"/></p:xfrm>'
+            f'<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr firstRow="1" bandRow="1"/>'
+            f'<a:tblGrid>{grid}</a:tblGrid>{"".join(trs)}</a:tbl></a:graphicData></a:graphic></p:graphicFrame>')
+
+
+def blocos(item, arq, rels):
+    xml = ''
+    for n, b in enumerate(item['blocos']):
+        i = 60 + n
+        if b[0] == 'tabela':
+            _, x, y, w, larg, linhas, sz = b; xml += tabela(i, x, y, w, larg, linhas, sz)
+        elif b[0] == 'texto':
+            _, x, y, w, h, linhas, sz = b; xml += caixa2(i, x, y, w, h, linhas, sz)
+        elif b[0] == 'destaque':
+            _, x, y, w, h, linhas, sz = b; xml += caixa2(i, x, y, w, h, linhas, sz, cor='FFFFFF', fundo='1E1E1E', cor_tit='FF8A80')
+        elif b[0] == 'fig':
+            _, nome, x, y, mw, mh = b; dado = (FIG/nome).read_bytes(); arq[f'ppt/media/{nome}'] = dado
+            pw, ph = png_size(dado); esc = min(mw * CM / pw, mh * CM / ph); rid = f'Rfig{n}'
+            xml += figura(i, rid, int(x * CM), int(y * CM), int(pw * esc), int(ph * esc))
+            rels.append(f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="/ppt/media/{nome}"/>')
+    return xml
+
 def troca_texto(xml, velho, novo):
     alvo = f'<a:t>{escape(velho)}</a:t>'
     assert xml.count(alvo) == 1, velho
@@ -108,7 +109,8 @@ def troca_texto(xml, velho, novo):
 
 def notas(xml, fala, tempo):
     i = xml.index('type="body"'); j = xml.index('<a:p ', i); k = xml.index('</p:txBody>', i)
-    ps = ''.join(f'<a:p {A}><a:r><a:t>{escape(t)}</a:t></a:r></a:p>' for t in (f'TEMPO SUGERIDO: {tempo}', 'FALA', fala))
+    fala = fala if isinstance(fala, list) else [fala]
+    ps = ''.join(f'<a:p {A}><a:r><a:t>{escape(t)}</a:t></a:r></a:p>' for t in [f'TEMPO SUGERIDO: {tempo}', *fala])
     return xml[:j] + ps + xml[k:]
 
 
@@ -151,7 +153,10 @@ def main():
     nf = notas_de[ordem[0]]
     arq[f'ppt/notesSlides/{nf}'] = notas(arq[f'ppt/notesSlides/{nf}'].decode('utf-8-sig'), *FALA_CAPA).encode()
     for n, item in enumerate(SLIDES[1:], start=2):
-        chapeu, titulo, fig, linhas, fala, tempo = item
+        if isinstance(item, dict):
+            chapeu, titulo, fig, linhas, fala, tempo = item['chapeu'], item['titulo'], None, None, item['fala'], item['tempo']
+        else:
+            chapeu, titulo, fig, linhas, fala, tempo = item
         fs = [troca_texto(f, 'DISTRIBUIÇÃO DOS DADOS', chapeu) if 'DISTRIBUIÇÃO DOS DADOS' in f else f for f in manter]
         fs = [re.sub(r'<a:t>Dois tipos de variabilidade:[^<]*</a:t>', f'<a:t>{escape(titulo)}</a:t>', f) for f in fs]
         fs = [re.sub(r'<a:t>7/10</a:t>', f'<a:t>{n}/10</a:t>', f) for f in fs]
@@ -159,14 +164,16 @@ def main():
             fs = [f.replace('<a:t>CMP223 — Análise de Desempenho de Sistemas Computacionais · Etapa 2</a:t>', f'<a:t>{escape(RODAPE)}</a:t>') for f in fs]
         rels = [rel_layout, rel_logo, f'<Relationship Id="Rnotes" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="/ppt/notesSlides/{notas_de[ordem[n - 1]]}"/>']
         conteudo = ''
-        if fig:
+        if isinstance(item, dict):
+            conteudo = blocos(item, arq, rels)
+        elif fig:
             b = (FIG/fig).read_bytes(); arq[f'ppt/media/{fig}'] = b
             w, h = png_size(b); mw, mh = 7000000, 4650000; esc = min(mw / w, mh / h)
             conteudo += figura(60, 'Rfig', 502920, 1300000, int(w * esc), int(h * esc))
             rels.append(f'<Relationship Id="Rfig" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="/ppt/media/{fig}"/>')
             conteudo += caixa(61, 7750000, 1450000, 3950000, 4500000, linhas, 1600)
         else:
-            conteudo += caixa(61, 502920, 1500000, 11000000, 4700000, linhas, 2000)
+            conteudo += caixa(61, 502920, 1500000, 11000000, 4700000, linhas, 2000)  # formato antigo, só texto
         xml = base[:sp_tree_ini] + ''.join(fs) + conteudo + base[sp_tree_fim:]
         arq[f'ppt/slides/{ordem[n - 1]}'] = xml.encode()
         arq[f'ppt/slides/_rels/{ordem[n - 1]}.rels'] = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'

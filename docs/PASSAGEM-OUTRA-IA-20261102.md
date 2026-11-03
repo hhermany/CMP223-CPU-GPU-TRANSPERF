@@ -12,7 +12,14 @@ Leia antes: `docs/RETOMADA-ETAPA3-20261101.md` (seção 0) e `docs/AVALIACAO-ETA
 - **Texto simples**, sem excesso de prosa. Português. Unidades: KiB, MiB, GB/s, µs, como no relatório.
 - **Entrega no Moodle:** só o autor, até 08/11/2026, 23h59. Apresentações em 09 e 11/11.
 
-## Tarefa principal: deck de 10 slides (cerca de 9 minutos)
+## Atualização de 03/11/2026: o deck já existe
+
+O deck denso de 10 slides está pronto: `presentation/etapa2-final/CMP223-Etapa2-Apresentacao.pptx`, com as falas,
+os números e as perguntas prováveis nas notas do orador. A fonte do conteúdo é `scripts/deck_etapa2_conteudo.py`, e o
+deck é gerado no PCAD. Se você ajustar o visual no Mac, faça numa cópia e não altere os números. O rascunho da Etapa 3
+está em `presentation/etapa3/`.
+
+## Tarefa principal (histórico): deck de 10 slides (cerca de 9 minutos)
 
 | Item | Onde |
 |---|---|

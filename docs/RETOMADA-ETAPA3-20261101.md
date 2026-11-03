@@ -2,7 +2,20 @@
 
 Documento para que outra IA, outro chat ou o próprio autor retome o trabalho sem depender de conversas anteriores. Lê-se de cima para baixo. Se algo aqui divergir do Git, vale o Git; se divergir do caderno datado (`docs/CADERNO-ETAPA3-PILOTO-P20.md`), vale o caderno.
 
-## 0. Atualização de 02/11/2026, tarde (vale sobre o resto deste documento)
+## 00. Atualização de 03/11/2026, noite (vale sobre o resto)
+
+- **Deck da Etapa 2 (10 slides, 10 minutos, denso por pedido do autor):** conteúdo em `scripts/deck_etapa2_conteudo.py`
+  (tabelas, figuras e notas completas por slide), gerado por `scripts/montar_deck_etapa2.py` →
+  `presentation/etapa2-final/CMP223-Etapa2-Apresentacao.pptx`. Rascunho da Etapa 3: `scripts/montar_deck_etapa3.py`.
+- **Tag candidata:** `etapa2-candidata-20261103` (não é a entrega final; faltam os textos do autor em azul).
+- **Zenodo:** pacote montado e validado em `~/cmp223-zenodo-etapa2-candidata-20261103/` (PCAD), sem publicar;
+  publicação e DOI só com o autor.
+- **Novos estudos:** auditoria do enlace PCIe (`diagnosticos/enlace-pcie-20261103/`; Grace2 e Hype5 na fila), cópia
+  pela CPU (`diagnosticos/memcpy-host-20261102/`), modelo validado em dados novos, auditoria de saídas.
+- **Acesso:** o SSH do PCAD já bloqueou duas vezes por excesso de conexões; usar uma única conexão reaproveitada
+  (`ControlMaster`).
+
+## 0. Atualização de 02/11/2026, tarde
 
 - **Decisão do autor:** a entrega da Etapa 2 é o relatório da Etapa 3 em rascunho avançado, mais a seção de andamento
   (`report-etapa2/main.tex` usa as seções de `report/sections/` e acrescenta `sections/10-andamento.tex`).
