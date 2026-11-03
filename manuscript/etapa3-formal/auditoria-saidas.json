@@ -125,15 +125,17 @@
    ]
   },
   "enlace-pcie-20261103": {
-   "execucoes": 16,
-   "execucoes_com_falha": [
-    "gpu=0000:43:00.0 indice=1 cpu=0 status=1"
-   ],
+   "execucoes": 14,
+   "execucoes_com_falha": [],
    "medicoes": 1120,
    "medicoes_com_falha": 0,
    "err_nao_vazios": [
     "beagle-835219/transfer-0000:05:00.0.err",
     "beagle-835219/transfer-0000:42:00.0.err",
+    "blaise-835220/transfer-0000:05:00.0.err",
+    "blaise-835220/transfer-0000:06:00.0.err",
+    "blaise-835220/transfer-0000:84:00.0.err",
+    "blaise-835220/transfer-0000:85:00.0.err",
     "cidia-835223/transfer-0000:af:00.0.err",
     "cidia-835223/transfer-0000:d8:00.0.err",
     "draco3-835225/transfer-0000:42:00.0.err",
