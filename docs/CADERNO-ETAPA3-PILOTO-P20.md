@@ -479,3 +479,15 @@ CPU copia a 24 GB/s e a paginável fica em 15 GB/s; P2 erra ali (1,54 e 1,64), m
 registrado (8 de 9 e 7 de 9). Nenhuma banda paginável passou de min(β, m): o valor é um teto. **Saude:** continua
 travado (job 835030); o teste da CPU no Saude fica na fila. **PCAD:** SSH indisponível de 02/11 madrugada até 03/11
 9h46; o agente passou a reutilizar uma única conexão.
+
+## Poti2 voltou: replicação indica mudança pequena; complementares completas — 03/11/2026, tarde
+
+O Poti2 voltou às 11h39 (fora do ar desde 29/10). A corrente da replicação, que estava na fila, rodou sozinha (5 de 5).
+A validação cruzada nunca tinha sido iniciada no Poti2 e foi submetida pelo submetedor da campanha (3 de 3), junto com
+a leitura do IOMMU e a cópia pela CPU. **Replicação:** cobertura de 78,1%, abaixo dos 85% da regra registrada:
+mudança entre as datas, pequena e de mesmo sinal (médias 0,4% mais rápidas em mediana; 75% das condições mais
+rápidas). Relatado como está; causa não identificada (o nó ficou fora do ar no intervalo). **Validação cruzada:**
+dentro da faixa dos outros NVIDIA. **IOMMU:** ausente, 76% do nominal, como o Tupi4. **Cópia pela CPU:** como no
+Tupi4, a CPU copia a 24 GB/s e a paginável fica em 15; P2 a menos de 25% em 8 de 10 e 7 de 10 (critério atendido); P3
+deixou de ser positiva e não se confirma. **Saude:** passou a "down, not responding" (provável reinício pelos
+administradores); o teste da CPU dele continua na fila.

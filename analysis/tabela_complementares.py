@@ -124,7 +124,7 @@ if H:
     baixo = sum(h['cobertura'] < 0.85 for h in H)
     rr = (f"{len(H)} hosts: cobertura {faixa([h['cobertura'] for h in H], pct)}\\% (média); "
           f"razão mediana {faixa([h['razao_mediana'] for h in H])}; "
-          + (f'{baixo} host(s) abaixo de 85\\%' if baixo else 'nenhum host abaixo de 85\\%') + resto(R))
+          + ((f'{baixo} host abaixo de 85\\%' if baixo == 1 else f'{baixo} hosts abaixo de 85\\%') if baixo else 'nenhum host abaixo de 85\\%') + resto(R))
 else:
     rr = 'em coleta'
 lin.append(('Replicação temporal', 'Médias dias depois caem no intervalo de predição de 95\\% da formal?',
