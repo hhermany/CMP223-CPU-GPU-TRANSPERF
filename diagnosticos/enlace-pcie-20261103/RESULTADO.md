@@ -9,7 +9,7 @@ Hype5 (2), Grace2 (nós ocupados por outros usuários). Saude: nó indisponível
 |---|---|---|
 | L1: banda fixada 75–90% do nominal do elo mais lento, onde o enlace é o limite | 76% a 89% em Beagle, Draco3, Lunaris, Sirius, Tupi4, Poti2; Cidia 50% | **confirmada**, salvo o Cidia |
 | L2: Beagle, porta raiz ×8 = slot de 8 lanes; a outra GPU, se ×16, ≥ 5,5 GB/s | porta raiz da 05:00.0: máx Gen3 ×8; a 42:00.0 negocia ×16 e entrega 6,22 GB/s (1,96×) | **confirmada** |
-| L3: Hype5, as duas GPUs da K80 atrás de um switch, mesma banda | em coleta | — |
+| L3: Hype5, as duas GPUs da K80 atrás de um switch, mesma banda | switch da placa (81:00.0) com um elo Gen3 ×16 até a porta raiz; 9,46 GB/s nas duas (60%) | **confirmada** |
 | L4: GPUs iguais no mesmo host e mesmo caminho dão banda igual (< 5%) | Cidia 7,88/7,87; Lunaris 27,81/27,82; Blaise 10,04 a 10,07 (4 GPUs) | **confirmada** |
 
 **Achados.** (1) Beagle: a GPU da formal está num slot de 8 lanes ligadas (configuração física da placa); a outra GPU
@@ -24,3 +24,7 @@ duas GPUs e 50% do nominal mesmo com a CPU local; único caso não explicado pel
 10,04 a 10,07 GB/s (64% do nominal) nas quatro. O limite é comum ao nó (plataforma ou modelo da GPU), não de um slot.
 Gen3: cada host tem um modelo de GPU (Saude 1080 Ti 76%, Blaise P100 64%, Hype5 K80 58%, Cidia 2080 Ti 46%), e
 plataforma e GPU não se separam; Saude e Blaise têm a mesma geração de Xeon (Broadwell) e switch PCIe.
+
+**Hype5 (03/11, 17h22):** as duas GPUs da K80 atrás do switch da placa, um único elo Gen3 ×16 até a CPU; 9,46 GB/s nas
+duas (60% do nominal com a CPU local; 58% na formal, com a CPU 0). Limite comum ao nó, como Blaise e Cidia.
+Falta o Grace2.
