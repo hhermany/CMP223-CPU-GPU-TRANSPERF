@@ -1,0 +1,31 @@
+job=835048 node=draco6 commit=5a381223d436d41ecbfef22cc5c230ba04fb0dbc
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+
+
+processing file: caderno-etapa3-resposta.Rmd
+1/17           
+2/17 [setup]   
+3/17           
+4/17 [dados]   
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+5/17           
+6/17 [ficha]   
+7/17           
+8/17 [meia]    
+9/17           
+10/17 [meia-fig]
+11/17           
+12/17 [sistema] 
+13/17           
+14/17 [direcao] 
+15/17           
+16/17 [numa]    
+17/17           
+output file: /home/users/hhermany/cmp223-etapa3/manuscript/etapa3-formal/resposta/caderno/caderno-etapa3-resposta.knit.md
+
+/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008/bin/pandoc +RTS -K512m -RTS /home/users/hhermany/cmp223-etapa3/manuscript/etapa3-formal/resposta/caderno/caderno-etapa3-resposta.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output /home/users/hhermany/cmp223-etapa3/manuscript/etapa3-formal/resposta/caderno/caderno-etapa3-resposta.html --lua-filter /gnu/store/qc6y44w4c37waav4ka7hyh6j8ks03hhx-r-rmarkdown-2.30/site-library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /gnu/store/qc6y44w4c37waav4ka7hyh6j8ks03hhx-r-rmarkdown-2.30/site-library/rmarkdown/rmarkdown/lua/latex-div.lua --embed-resources --standalone --variable bs3=TRUE --section-divs --table-of-contents --toc-depth 3 --template /gnu/store/qc6y44w4c37waav4ka7hyh6j8ks03hhx-r-rmarkdown-2.30/site-library/rmarkdown/rmd/h/default.html --no-highlight --variable highlightjs=1 --variable theme=bootstrap --mathjax --variable 'mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML' --include-in-header /home/users/hhermany/cmp223-etapa3/manuscript/etapa3-formal/resposta/caderno/Rtmpl8b8NW/rmarkdown-str39ab9618f169b2.html 
+
+Output created: manuscript/etapa3-formal/resposta/caderno/caderno-etapa3-resposta.html
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory

@@ -28,5 +28,15 @@
       "local": 5,
       "cpu0": 5
     }
+  },
+  "hype5": {
+    "razao_mediana_pinned_ge_4MiB": 1.0512588766847428,
+    "ic_exclui_1": 32,
+    "condicoes": 32,
+    "relevante": true,
+    "J": {
+      "local": 5,
+      "cpu0": 5
+    }
   }
 }

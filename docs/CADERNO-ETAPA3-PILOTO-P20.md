@@ -457,3 +457,16 @@ commit final.
 (`dados/diagnosticos/cidia-banda-20261102/*/lspci-gpu*.txt`). MaxPayload e MaxReadReq, candidatos a explicar os 46% do
 nominal, não podem ser lidos. **Decisão do autor:** mencionar no relatório, na seção de andamento, nas anotações e na
 apresentação, a título informativo; depois avaliar com o professor um pedido aos administradores do PCAD.
+
+## Cópia pela CPU explica a banda paginável; IOMMU em Gen3 — 02/11/2026, noite
+
+**Teste registrado antes (88d28d6):** em 8 hosts, a banda paginável formal de 256 MiB fica perto de min(β, m), com m a
+velocidade de cópia de uma CPU: 8 de 8 em H2D e 7 de 8 em D2H a menos de 25%. O modelo em série foi descartado. A
+exceção é o Grace2 em D2H, com a CPU no soquete oposto. Resultado: `diagnosticos/memcpy-host-20261102/RESULTADO.md`.
+
+**IOMMU, revisão da leitura:** Blaise e Hype5 (Gen3) têm `DMA-FQ`; o Grace2 tem `DMA` (SMMU). Em Gen3, os três hosts
+com IOMMU ficam abaixo do Saude, o único sem. A leitura anterior ("enfraquecida") foi corrigida para "compatível em
+Gen3, com um único par". Continua sendo associação. Falta o Tupi4.
+
+**Ocorrência:** o job 835030 (IOMMU no Saude) está preso em COMPLETING desde 13h25 e não sai com scancel; o nó fica
+bloqueado. A causa provável é o nvidia-smi preso na GPU 0a:00.0. Aviso aos administradores a critério do autor.

@@ -1,0 +1,6 @@
+host=grace2 inicio=2026-11-03T00:36:21Z
+cmdline=BOOT_IMAGE=/boot/vmlinuz-6.1.38+ root=UUID=b8839699-6ef4-4474-bbde-0854385c7d6f ro quiet intel_pstate=disable
+iommu_grupos=20
+iommu_unidades=smmu3.0x0000000005000000 smmu3.0x0000000011000000 smmu3.0x0000000012000000 smmu3.0x0000000015000000 smmu3.0x0000000016000000 smmu3.0x0000100005000000 smmu3.0x0000100011000000 smmu3.0x0000100012000000 smmu3.0x0000100015000000 smmu3.0x0000100016000000 
+gpu=0008:02:00.0 vendor=0x1a03 grupo= tipo= enlace_max= x
+gpu=0012:01:00.0 vendor=0x10de grupo=19 tipo=DMA enlace_max=16.0 GT/s PCIe x16

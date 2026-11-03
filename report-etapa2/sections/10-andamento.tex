@@ -35,7 +35,7 @@ Custo por repetição estimado só pela janela cronometrada & Recomendação err
 Job encerrado por tempo não se registrava & Perda de rastreabilidade & Worker passa a receber o aviso do Slurm (\texttt{--signal=B:TERM@60}); testado em dois jobs, o segundo registrado. \\
 Limite de jobs por usuário no Slurm & Hosts livres parados na fila & QoS curta e jobs encadeados por dependência. \\
 Nó bali2 sem o ambiente Guix & Falha ao iniciar & Excluído de todas as submissões. \\
-CPU 0 fixa, com a GPU no outro soquete em 4 hosts & Cópias atravessando a ligação entre soquetes & Experimento registrado: efeito de 8\% no Cidia, 0,5\% no Draco3 e 1,4\% no Grace2. \\
+CPU 0 fixa, com a GPU no outro soquete em 4 hosts & Cópias atravessando a ligação entre soquetes & Experimento registrado: efeito de 8\% no Cidia, 5,1\% no Hype5, 0,5\% no Draco3 e 1,4\% no Grace2. \\
 Um job do Lunaris (833832) até 2,7 vezes mais lento & Sete condições fora da meta & Mantido nos dados; diagnóstico de 40 jobs: 0 casos (IC95\% 0 a 8,8\%). A regra registrada não detectava o próprio caso; regra secundária declarada como desvio. \\
 Cidia a 7,3~GB/s em Gen3 $\times$16 & Banda 39\% abaixo do par & Diagnóstico registrado: descartados defeito de placa, queda e erros do enlace; causa em aberto. \\
 Configuração de PCIe invisível sem acesso administrativo & \texttt{lspci -vvv} responde \emph{access denied}: MaxPayload e MaxReadReq não podem ser lidos & Registrado como limite da investigação do Cidia; leitura a pedir aos administradores do PCAD, a título informativo. \\
