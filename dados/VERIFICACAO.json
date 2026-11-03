@@ -56,11 +56,11 @@
    "problemas": []
   },
   "repl-20261101": {
-   "registro": 50,
+   "registro": 55,
    "status": {
-    "COMPLETO": 50
+    "COMPLETO": 55
    },
-   "pacotes": 50,
+   "pacotes": 55,
    "pacotes_sem_registro": [],
    "problemas": []
   },
@@ -83,11 +83,11 @@
    "problemas": []
   },
   "xval-20261101": {
-   "registro": 30,
+   "registro": 33,
    "status": {
-    "COMPLETO": 30
+    "COMPLETO": 33
    },
-   "pacotes": 30,
+   "pacotes": 33,
    "pacotes_sem_registro": [],
    "problemas": []
   }

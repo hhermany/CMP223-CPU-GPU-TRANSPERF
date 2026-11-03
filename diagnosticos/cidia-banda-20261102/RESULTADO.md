@@ -77,3 +77,8 @@ Sirius 89%) entregam mais. Em Gen3, os hosts com IOMMU ficam abaixo do único se
 se cumpre em Gen3 e falha em Gen4; o IOMMU não explica o Cidia de modo geral (os IOMMUs Gen4 são AMD e Arm, e os Gen3,
 Intel, o que também pode importar). A causa do Cidia continua em aberto: configuração de PCIe da plataforma ou modelo
 da GPU.
+
+## Poti2 (03/11/2026)
+
+O Poti2 voltou em 03/11: sem IOMMU, 76% do nominal em Gen4 ×16, como o Tupi4. Em Gen4, os dois hosts sem IOMMU
+entregam menos que os três com IOMMU. A conclusão não muda.

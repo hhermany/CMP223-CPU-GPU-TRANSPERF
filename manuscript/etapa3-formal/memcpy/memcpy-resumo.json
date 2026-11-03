@@ -1,17 +1,17 @@
 {
  "H2D": {
-  "hosts": 9,
-  "P1_a_menos_de_25pct": 1,
+  "hosts": 10,
+  "P1_a_menos_de_25pct": 2,
   "P2_a_menos_de_25pct": 8,
-  "spearman_m_razao": 0.09999999999999998,
+  "spearman_m_razao": -0.018181818181818077,
   "P1_compativel": false,
   "P2_compativel": true
  },
  "D2H": {
-  "hosts": 9,
-  "P1_a_menos_de_25pct": 3,
+  "hosts": 10,
+  "P1_a_menos_de_25pct": 4,
   "P2_a_menos_de_25pct": 7,
-  "spearman_m_razao": 0.08333333333333337,
+  "spearman_m_razao": -0.030303030303030276,
   "P1_compativel": false,
   "P2_compativel": true
  }

@@ -14,7 +14,7 @@ Microbenchmark de cópias CUDA/HIP, sem kernel, H2D como foco e D2H como compara
 Fatores B, M, D e K, com K dividindo o mesmo volume & Feito: fatorial completo de 160 condições, ordem embaralhada a cada repetição. \\
 Tempo e banda efetiva, com aquecimento, semente e ordem registrados & Feito; a banda é transformação do tempo, não uma segunda medição. \\
 Número de execuções dimensionado por piloto para IC95\% de até 5\% & Feito: piloto de 220 jobs; meta atingida em 1.750 de 1.760 combinações. \\
-Onze configurações do PCAD & Feitas na campanha formal; nas complementares, só o Poti2 ficou de fora (fora do ar desde 29/10/2026). \\
+Onze configurações do PCAD & Feitas na campanha formal e nas complementares; o Poti2 ficou fora do ar de 29/10 a 03/11/2026 e foi medido depois de voltar. \\
 Controlar o ambiente quando possível e registrar o resto & Feito, sem acesso administrativo; a afinidade NUMA não tinha sido controlada e foi medida à parte. \\
 Análise reexecutável a partir dos dados & Feito: um script reconstrói todas as tabelas e figuras a partir dos dados brutos do Git. \\
 \bottomrule
@@ -64,4 +64,4 @@ Sobre o método, três coisas mudaram meu modo de trabalhar. O piloto: dimension
 O que eu faria diferente: fixar a CPU no nó NUMA da GPU desde o início; usar níveis de volume mais finos entre 16~KiB e 4~MiB, onde a banda muda de regime; medir a cópia pela CPU junto com a transferência; e pedir cedo aos administradores a configuração de PCIe dos nós.}
 
 \subsection{O que falta para a entrega final}
-Incluir o Poti2 nas campanhas complementares se ele voltar até 05/11/2026 (senão, será relatado como indisponível), completar o estado do IOMMU nos hosts restantes, pedir aos administradores do PCAD a leitura do \texttt{lspci -vvv} da GPU e da porta raiz do Cidia (informativo; não bloqueia a entrega), publicar dados e código com DOI e revisar o texto.
+Pedir aos administradores do PCAD a leitura do \texttt{lspci -vvv} da GPU e da porta raiz do Cidia (informativo; não bloqueia a entrega), publicar dados e código com DOI e revisar o texto.

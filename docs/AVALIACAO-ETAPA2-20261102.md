@@ -14,8 +14,8 @@ Graus de confiança: **[CERTEZA]** conferido nos dados; **[PROVÁVEL]** deduçã
    (Grace2) por cópia de 1 KiB. [CERTEZA nos números; a causa é PROVÁVEL, porque CPU, driver e enlace mudam juntos]
    `fig-mesma-gpu.pdf`, `report/tabelas/ficha.tex`
 3. **A memória fixada não é sempre melhor, e a CPU explica o resto.** Com memória paginável, a banda de 256 MiB segue
-   nunca passa de min(banda do enlace, velocidade de cópia da CPU) e fica a menos de 25% desse teto em 15 de 18 casos
-   (9 hosts; teste registrado antes; exceções Grace2 D2H e Tupi4).
+   nunca passa de min(banda do enlace, velocidade de cópia da CPU) e fica a menos de 25% desse teto em 15 de 20 casos
+   (10 hosts; teste registrado antes; exceções: Grace2 em D2H e os desktops Tupi4 e Poti2).
    [CERTEZA na associação] `diagnosticos/memcpy-host-20261102/RESULTADO.md`, `fig-memcpy.pdf`.
     Nas NVIDIA, a paginável é 3% a 13% mais rápida em H2D de até 16 KiB. A
    fixada chega a 2,9× nas NVIDIA e a 6,2× nas AMD (4 MiB, onde a paginável das AMD tem uma queda). Nos volumes
@@ -39,7 +39,7 @@ Graus de confiança: **[CERTEZA]** conferido nos dados; **[PROVÁVEL]** deduçã
 | Projeto experimental | Gerado por código; jobs e sementes conferidos contra o registro | `analysis/projeto_experimental.R` |
 | Aleatorização | 13.260 permutações distintas; a ordem muda a cada repetição | `manuscript/etapa3-formal/distribuicao/` |
 | Precisão | Meta atingida em 1.750 de 1.760 combinações pela média e 1.753 pela mediana | `report/tabelas/precisao.tex` |
-| Replicação temporal | Cobertura de 89,4% a 97,5% nos 9 hosts completos; nenhum abaixo de 85% | `manuscript/etapa3-formal/replicacao/` |
+| Replicação temporal | Cobertura de 89,4% a 97,5% em 10 hosts; Poti2 78,1% (mudança pela regra, 0,4% mais rápido, depois de ficar fora do ar) | `manuscript/etapa3-formal/replicacao/` |
 | Validação cruzada | Memória fixada, B ≥ 4 MiB: razão de 0,98 a 1,01 nas NVIDIA e de 1,01 a 1,10 nas AMD | `manuscript/etapa3-formal/validacao-cruzada/` |
 
 **Qualidade estatística das repetições** (calculada nesta avaliação a partir de `condicoes.csv`) [CERTEZA]:
@@ -87,7 +87,7 @@ Graus de confiança: **[CERTEZA]** conferido nos dados; **[PROVÁVEL]** deduçã
 | Assimetria D2H do Grace2 atribuída ao host | agente | figura NUMA | corrigido: é efeito da afinidade |
 | Escala de cor do mapa com valores fora do limite em cinza | figura | revisão visual | `oob = squish` |
 | GPU 2 do Saude sem resposta (fora da reserva) | ambiente | diagnóstico do Cidia | job cancelado; não afeta a formal |
-| Poti2 fora do ar desde 29/10; Hype5 ocupado | ambiente | fila do Slurm | complementares incompletas nesses hosts |
+| Poti2 fora do ar de 29/10 a 03/11; Hype5 ocupado; Saude travado | ambiente | fila do Slurm | complementares completas depois; Saude só sem o teste da CPU |
 
 **Lição sobre os erros do agente:** três dos quatro erros de texto eram afirmações escritas antes de gerar o número a
 partir dos dados. Regra adotada: número no texto só depois de sair de um script versionado.
@@ -146,4 +146,4 @@ cinza), o IC95% visível e a escala log justificada na legenda.
 | Por que a paginável das AMD cai em 4 MiB? | Não medido. Provavelmente uma troca de estratégia do driver nesse volume [PROVÁVEL] |
 | Por que o job 833832 do Lunaris foi lento? | Não reapareceu em 40 jobs; a causa não foi identificada |
 | A deriva do Beagle (até −5,5% em 9 h) é do host? | Pequena; relatar como limitação |
-| Hype5 e Poti2 nas complementares | Hype5: na fila. Poti2: depende do PCAD religar o nó |
+| O que mudou no Poti2 enquanto ficou fora do ar? | Mudança pequena (0,4%) e de mesmo sinal na replicação; causa não identificada |
