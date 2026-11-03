@@ -39,6 +39,7 @@ passo "10 projeto experimental";         R "Rscript --vanilla analysis/projeto_e
 passo "11 diagnóstico do Lunaris";       python3 analysis/diagnostico_lunaris.py --diag $D/lundiag-20261101 --formal $F/medias-por-job/medias-por-job-formal.csv --out $F/diagnostico-lunaris >/dev/null
 passo "11b campanhas complementares";   python3 analysis/replicacao_temporal.py --repl $D/repl-20261101 --formal $F/medias-por-job/medias-por-job-formal.csv --out $F/replicacao >/dev/null; python3 analysis/validacao_cruzada.py --xval $D/xval-20261101 --formal $A/condicoes.csv --out $F/validacao-cruzada >/dev/null; python3 analysis/numa_afinidade.py --numa $D/numa-20261102 --plan workflow/numa-afinidade-20261102.json --out $F/numa >/dev/null
 passo "11c resposta à pergunta";         python3 analysis/resposta_pergunta.py >/dev/null
+passo "11d cópia pela CPU, enlace, modelo em dados novos e saídas"; python3 analysis/memcpy_paginavel.py dados/diagnosticos/memcpy-host-20261102 $F/memcpy >/dev/null; python3 analysis/enlace_pcie.py dados/diagnosticos/enlace-pcie-20261103 $F/enlace >/dev/null; python3 analysis/validar_modelo_replicacao.py >/dev/null; python3 analysis/auditar_saidas.py >/dev/null
 passo "12 tabelas do relatório";         python3 analysis/tabelas_relatorio.py report/tabelas >/dev/null; python3 analysis/tabela_complementares.py >/dev/null
 passo "13 figuras do relatório";         R "Rscript --vanilla analysis/figuras_relatorio.R report/figuras" >/dev/null 2>&1
 passo "14 comparação com o Git"
@@ -51,7 +52,7 @@ OUT="$REPO/reproducibility/reconstrucao"; mkdir -p "$OUT"; REL="$OUT/RELATORIO-$
   mud=$(git status --porcelain --untracked-files=no | awk '{print $2}')
   for f in $(git ls-files manuscript/etapa3-formal/medias-por-job $A manuscript/etapa3-formal/ambiente manuscript/etapa3-formal/distribuicao \
              manuscript/etapa3-formal/efeitos-20261030 manuscript/etapa3-formal/modelos manuscript/etapa3-formal/diagnostico-lunaris \
-             manuscript/etapa3-formal/complementares-resumo.json manuscript/etapa3-formal/replicacao manuscript/etapa3-formal/validacao-cruzada manuscript/etapa3-formal/numa manuscript/etapa3-formal/resposta workflow/projeto-experimental-formal-condicoes.csv workflow/projeto-experimental-formal-jobs.csv \
+             manuscript/etapa3-formal/complementares-resumo.json manuscript/etapa3-formal/replicacao manuscript/etapa3-formal/validacao-cruzada manuscript/etapa3-formal/numa manuscript/etapa3-formal/resposta manuscript/etapa3-formal/memcpy manuscript/etapa3-formal/enlace manuscript/etapa3-formal/auditoria-saidas.json workflow/projeto-experimental-formal-condicoes.csv workflow/projeto-experimental-formal-jobs.csv \
              presentation/etapa2/figuras report/tabelas report/figuras | grep -E '\.(csv|json|tex|txt)$'); do
     case "$f" in *SHA256SUMS*|*.log) continue;; esac
     if echo "$mud" | grep -qx "$f"; then echo "DIFERENTE  $f"; git diff --stat -- "$f" | tail -1 | sed 's/^/           /'; else echo "IDÊNTICO   $f"; fi

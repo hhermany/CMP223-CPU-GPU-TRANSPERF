@@ -19,6 +19,7 @@ python3 analysis/memcpy_paginavel.py dados/diagnosticos/memcpy-host-20261102 $F/
 python3 analysis/resposta_pergunta.py > /dev/null
 python3 analysis/enlace_pcie.py dados/diagnosticos/enlace-pcie-20261103 $F/enlace > /dev/null
 python3 analysis/tabela_complementares.py > /dev/null
+python3 analysis/validar_modelo_replicacao.py > /dev/null
 J=$(sbatch --parsable workflow/figuras-relatorio.sbatch); while squeue -j $J -h 2>/dev/null | grep -q .; do sleep 5; done
 python3 scripts/montar_deck_etapa2.py
 git status --short | grep -v '^??' | head -40
