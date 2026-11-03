@@ -49,6 +49,8 @@ for d in sorted(p for p in ent.iterdir() if p.is_dir() and (p/'cadeia.csv').exis
             if v and w:
                 caminho.append(f"{e['elo']} {gen(v)}×{w} (máx {gen(vmax)}×{wmax})"); piores.append((nominal(v, w), gen(v), w, e['elo']))
         nom = min(piores) if piores else (None, '', None, '')
+        g0, r0 = elos[-1], elos[0]  # elos[-1] é a própria GPU; elos[0], a porta raiz
+        gmax = f"{gen(gts(g0['vel_max']))}×{g0['larg_max']}"; rmax = f"{gen(gts(r0['vel_max']))}×{r0['larg_max']}"
         bw = {}
         for t in d.glob('transfer-*.csv'):  # a GPU é a do barramento gravado pelo benchmark, não a do nome do arquivo
             for r in csv.DictReader(open(t)):
@@ -58,9 +60,24 @@ for d in sorted(p for p in ent.iterdir() if p.is_dir() and (p/'cadeia.csv').exis
         pct = 100 * h2d / nom[0] if h2d and nom[0] else None
         linhas.append(dict(host=host, gpu=g, numa=elos[-1]['numa'], elo_mais_lento=f'{nom[1]}×{nom[2]} ({nom[3]})', nominal_GBps=round(nom[0], 2) if nom[0] else '',
                            fixada_H2D_GBps=round(h2d, 2) if h2d else '', fixada_D2H_GBps=round(d2h, 2) if d2h else '',
-                           pct_nominal_H2D=round(pct) if pct else '', L1_explicado=('sim' if pct and 75 <= pct <= 90 else ('não' if pct else '')),
+                           pct_nominal_H2D=round(pct) if pct else '', max_gpu=gmax, max_porta_raiz=rmax, L1_explicado=('sim' if pct and 75 <= pct <= 90 else ('não' if pct else '')),
                            caminho=' → '.join(caminho)))
 with open(out/'enlace-gpus.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(linhas[0])); w.writeheader(); w.writerows(linhas)
+PEND = {'blaise': 'Tesla P100 (4)', 'hype5': 'Tesla K80 (2)', 'grace2': 'L40S'}
+TIMES = r'$\times$'
+fx = lambda x: str(x).replace('.', ',').replace('×', TIMES)
+T = ['% Gerado por analysis/enlace_pcie.py a partir de dados/diagnosticos/enlace-pcie-20261103.',
+     r'\begin{tabular}{llllrrrl}', r'\toprule',
+     r'Host & GPU (barramento) & Negociado (elo mais lento) & Máx. GPU / porta raiz & Nominal & Fixada H2D & \% & Explicado \\',
+     r' & & & & (GB/s) & (GB/s) & nominal & pelo enlace \\', r'\midrule']
+for l in linhas:
+    neg = l['elo_mais_lento'].split(' (')[0]
+    T.append(f"{l['host']} & {l['gpu'][5:]} & {fx(neg)} & {fx(l['max_gpu'])} / {fx(l['max_porta_raiz'])} & {fx(l['nominal_GBps'])} & {fx(l['fixada_H2D_GBps'])} & {l['pct_nominal_H2D']} & {l['L1_explicado']} \\\\")
+for h, gname in PEND.items():
+    if h not in {l['host'] for l in linhas}:
+        T.append(f"{h} & {gname} & \\multicolumn{{6}}{{l}}{{em coleta (nó ocupado por outro usuário)}} \\\\")
+T += [r'\bottomrule', r'\end{tabular}']
+Path('report/tabelas/enlace.tex').write_text('\n'.join(T) + '\n')
 for l in linhas:
     print({k: v for k, v in l.items() if k != 'caminho'}); print('   ', l['caminho'])

@@ -1,0 +1,2 @@
+gpu=0000:af:00.0 indice=0 cpu=8 status=0
+gpu=0000:d8:00.0 indice=1 cpu=8 status=0

@@ -491,3 +491,13 @@ dentro da faixa dos outros NVIDIA. **IOMMU:** ausente, 76% do nominal, como o Tu
 Tupi4, a CPU copia a 24 GB/s e a paginável fica em 15; P2 a menos de 25% em 8 de 10 e 7 de 10 (critério atendido); P3
 deixou de ser positiva e não se confirma. **Saude:** passou a "down, not responding" (provável reinício pelos
 administradores); o teste da CPU dele continua na fila.
+
+## Auditoria do enlace PCIe: o Beagle tem um slot de 8 lanes — 03/11/2026, tarde
+
+**Pedido do autor:** explicar cada comportamento de geração e lanes. **Feito:** auditoria registrada antes (7380f2a) da
+cadeia PCIe de todas as GPUs e da banda de cada uma com a CPU local. **Beagle:** a porta raiz da GPU da formal (05:00.0)
+tem no máximo ×8; a outra GPU do nó (42:00.0), igual, num slot ×16, entrega 6,22 contra 3,17 GB/s (1,96×), com a
+mesma eficiência (78% e 79%). Beagle e Draco3 têm GPUs que anunciam no máximo Gen2, com portas que aceitam Gen3. Gen4:
+caminho completo, 76% a 89% do nominal. Cidia: 50% com a CPU local, caminho completo: único não explicado. **Desvio:**
+seleção das GPUs AMD errada na primeira tentativa (ROCm não segue a ordem PCI); declarado e refeito. Em coleta: Blaise,
+Hype5, Grace2.
