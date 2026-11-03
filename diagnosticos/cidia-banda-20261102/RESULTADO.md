@@ -44,7 +44,7 @@ host do PCAD com RTX 2080 Ti e com Xeon Silver 4208. Modelo da GPU e plataforma 
 | Saude | Gen3 ×16 (15,75) | 12,0 | 76% | sem IOMMU |
 | Blaise | Gen3 ×16 (15,75) | 10,1 | 64% | DMA-FQ |
 | Hype5 | Gen3 ×16 (15,75) | 9,1 | 58% | DMA-FQ |
-| Tupi4 | Gen4 ×16 (31,5) | 23,9 | 76% | na fila (nó ocupado) |
+| Tupi4 | Gen4 ×16 (31,5) | 23,9 | 76% | sem IOMMU |
 | Grace2 | Gen4 ×16 (31,5) | 26,3 | 83% | DMA (SMMU, Arm) |
 
 Nominal: taxa por via × vias × eficiência da codificação (8b/10b em Gen2, 128b/130b em Gen3 e Gen4), em GB/s. Hosts Gen2 e AMD Gen4 com DMA traduzido ficam entre 78% e 89% do nominal, como o Saude sem IOMMU (76%); o Cidia fica em 46%.
@@ -69,3 +69,11 @@ ficou mais de 13 min sem saída, e o `nvidia-smi` passou a relatar `[Unknown Err
 Com Blaise, Hype5 e Grace2 lidos, a leitura de H4b como "enfraquecida" foi revista. A previsão registrada compara cada
 host com os pares da mesma classe de enlace, e só em Gen3 existe um par sem IOMMU (Saude). Nessa classe, a previsão se
 cumpre nos três hosts. A conclusão continua sendo de associação.
+
+## Tupi4 (03/11/2026): a associação não se mantém em Gen4
+
+O Tupi4 não tem IOMMU e entrega 76% do nominal em Gen4 ×16; os três Gen4 com IOMMU (Grace2 83%, Lunaris 88%,
+Sirius 89%) entregam mais. Em Gen3, os hosts com IOMMU ficam abaixo do único sem; em Gen4, acima. **Conclusão:** H4b
+se cumpre em Gen3 e falha em Gen4; o IOMMU não explica o Cidia de modo geral (os IOMMUs Gen4 são AMD e Arm, e os Gen3,
+Intel, o que também pode importar). A causa do Cidia continua em aberto: configuração de PCIe da plataforma ou modelo
+da GPU.

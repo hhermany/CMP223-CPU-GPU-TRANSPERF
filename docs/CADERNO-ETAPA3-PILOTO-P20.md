@@ -470,3 +470,12 @@ Gen3, com um único par". Continua sendo associação. Falta o Tupi4.
 
 **Ocorrência:** o job 835030 (IOMMU no Saude) está preso em COMPLETING desde 13h25 e não sai com scancel; o nó fica
 bloqueado. A causa provável é o nvidia-smi preso na GPU 0a:00.0. Aviso aos administradores a critério do autor.
+
+## Tupi4: IOMMU e cópia pela CPU — 03/11/2026
+
+**IOMMU:** o Tupi4 não tem IOMMU e entrega 76% do nominal em Gen4; os Gen4 com IOMMU entregam 83% a 89%. Em Gen3 a
+associação aparecia, em Gen4 se inverte: o IOMMU não explica o Cidia de modo geral. **Cópia pela CPU:** no Tupi4, a
+CPU copia a 24 GB/s e a paginável fica em 15 GB/s; P2 erra ali (1,54 e 1,64), mas continua dentro do critério
+registrado (8 de 9 e 7 de 9). Nenhuma banda paginável passou de min(β, m): o valor é um teto. **Saude:** continua
+travado (job 835030); o teste da CPU no Saude fica na fila. **PCAD:** SSH indisponível de 02/11 madrugada até 03/11
+9h46; o agente passou a reutilizar uma única conexão.

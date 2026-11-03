@@ -44,5 +44,6 @@ administradores do PCAD, não como pedido ao professor.
 ## Estado em 02/11/2026, noite
 
 - Campanha formal concluída e analisada; o relatório responde à pergunta fator por fator.
-- Na fila do PCAD: complementares do Hype5 (nó ocupado por outro usuário); IOMMU de Blaise, Tupi4, Grace2 e Hype5.
+- Complementares completas em 10 hosts (Hype5 terminou em 02/11, noite). Teste da cópia pela CPU em 8 hosts (P2 compatível).
+- Na fila: Tupi4 (cópia pela CPU e IOMMU). Saude: nó travado (job 835030), depende dos administradores.
 - Poti2 fora do ar desde 29/10/2026 (`Node unexpectedly rebooted`).

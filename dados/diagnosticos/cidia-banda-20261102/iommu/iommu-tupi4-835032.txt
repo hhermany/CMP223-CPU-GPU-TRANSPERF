@@ -1,0 +1,5 @@
+host=tupi4 inicio=2026-11-03T07:31:32Z
+cmdline=BOOT_IMAGE=/boot/vmlinuz-6.12.85+deb12-amd64 root=UUID=d414297d-6f1c-42d3-a748-7081f087ffc8 ro quiet intel_pstate=disable
+iommu_grupos=0
+iommu_unidades=
+gpu=0000:01:00.0 vendor=0x10de grupo= tipo= enlace_max=16.0 GT/s PCIe x16
