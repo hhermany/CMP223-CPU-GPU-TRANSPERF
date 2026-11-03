@@ -5,7 +5,7 @@
 PERGUNTA = ('Como o custo da transferência RAM→GPURAM varia com o tamanho do buffer, o modo da memória host e a granularidade '
             'das cópias nas plataformas do PCAD, e como esse comportamento se compara à direção inversa?')
 SLIDES = [
-    dict(chapeu='CMP223 · ETAPA 2 · ANDAMENTO', titulo='Custo de transferência entre RAM e GPU nas máquinas do PCAD',
+    dict(chapeu='CMP223 · ETAPA 2 · ANDAMENTO', titulo='Custo de transferência RAM ↔ GPU em onze configurações do PCAD',
          blocos=[
              ('destaque', 1.4, 3.5, 30.2, 2.6, ['## Pergunta de pesquisa (proposta, Etapa 1)', PERGUNTA], 14),
              ('tabela', 1.4, 6.6, 30.2, [0.16, 0.42, 0.42], [
@@ -28,19 +28,19 @@ SLIDES = [
                'O custo é o tempo visto pelo programa e a banda que sai dele. Foram onze máquinas do PCAD, com nove modelos de GPU.',
                'Se perguntarem se a pergunta mudou: não. Mudou só a fronteira da medição: o tempo agora termina numa sincronização final, para garantir que a cópia terminou; isso está declarado no relatório.'],
          tempo='30s'),
-    dict(chapeu='ONDE ESTAMOS', titulo='A Etapa 3 está em rascunho avançado: coleta e análise concluídas',
+    dict(chapeu='ONDE ESTAMOS', titulo='Etapa 3 em andamento: coleta e análise concluídas, relatório em revisão',
          blocos=[
-             ('tabela', 1.4, 3.5, 30.2, [0.22, 0.43, 0.35], [
-                 ['Etapa do trabalho', 'Situação em 03/11/2026', 'Evidência'],
-                 ['Proposta (Etapa 1)', 'Entregue em 10/09; pergunta, fatores e métricas mantidos', 'tag etapa1-2026-09-10 no Git'],
-                 ['Instrumento CUDA/HIP', 'Validado: confere o conteúdo de cada cópia; falhas forçadas detectadas', 'testes com erros injetados'],
-                 ['Piloto', '220 jobs (20 por configuração); dimensionou a campanha formal', 'J por host de 12 a 115'],
-                 ['Campanha formal', '442 jobs concluídos; meta de precisão em 1.750 de 1.760 combinações', 'nenhum job falhou'],
-                 ['Estudos complementares', 'Replicação, outro medidor, NUMA, Lunaris, cópia pela CPU, enlace PCIe', 'plano e previsão em commit antes'],
-                 ['Relatório (ACM 2.14)', 'Resultados, discussão, conclusões e andamento escritos', 'falta a revisão final'],
-                 ['Pendências', 'Grace2 na auditoria do enlace; DOI dos dados; revisão do texto', '—'],
+             ('tabela', 1.4, 3.5, 30.2, [0.25, 0.14, 0.61], [
+                 ['Frente', 'Estado', 'Situação em 03/11/2026'],
+                 ['Proposta (Etapa 1)', 'concluída', 'entregue em 10/09; pergunta, fatores e métricas mantidos; uma emenda declarada (fim da janela)'],
+                 ['Instrumento CUDA/HIP', 'concluído', 'confere o conteúdo de cada cópia; falhas injetadas foram detectadas'],
+                 ['Piloto e campanha formal', 'concluídos', '220 jobs de piloto e 442 formais; meta de precisão em 1.750 de 1.760 combinações'],
+                 ['Seis estudos complementares', 'concluídos', 'replicação, outro medidor, NUMA, Lunaris, cópia pela CPU; plano e previsão em commit antes'],
+                 ['Auditoria do enlace PCIe', 'encaminhada', '10 de 11 hosts medidos; Grace2 na fila do Slurm'],
+                 ['Relatório ACM 2.14', 'encaminhado', 'resultados, discussão, conclusões e andamento escritos; falta a revisão do autor'],
+                 ['Dados com DOI (Zenodo)', 'pendente', 'pacote montado e validado; a publicação é feita pelo autor'],
              ], 11),
-             ('tabela', 1.4, 11.4, 30.2, [0.30, 0.22, 0.48], [
+             ('tabela', 1.4, 11.6, 30.2, [0.30, 0.22, 0.48], [
                  ['Indicador', 'Valor', 'O que significa'],
                  ['Medições com o conteúdo conferido', '3.960.000', 'nenhuma cópia com erro; 2.121.600 delas na campanha formal'],
                  ['Combinações host × condição na meta', '1.750 de 1.760', 'IC95% com semi-amplitude de até 5% da média, como na proposta'],
@@ -48,11 +48,11 @@ SLIDES = [
                  ['Resultados refeitos dos dados brutos', 'todos idênticos', 'um script reconstrói tabelas e figuras; só a data de geração muda'],
              ], 11),
          ],
-         fala=['Fala (50 s): A Etapa 2 pede andamento. O nosso andamento é a própria Etapa 3 em rascunho: a coleta formal terminou, a análise está feita e os estudos complementares responderam o que a formal deixou aberto.',
+         fala=['Fala (50 s): A Etapa 2 pede andamento. O nosso andamento é a própria Etapa 3: a coleta formal terminou, a análise está feita e os estudos complementares responderam o que a formal deixou aberto. A coluna de estado mostra o que está concluído, o que está encaminhado e o que está pendente.',
                'A tabela de cima mostra cada etapa, onde está e onde está a evidência. A de baixo mostra os indicadores de qualidade: quase quatro milhões de medições sem nenhuma cópia errada; 1.750 de 1.760 combinações com a precisão prometida; dez jobs com falha no Slurm, todos explicados e sem efeito nos dados; e todos os resultados refeitos a partir dos dados brutos, idênticos.',
                'Se perguntarem o que falta: o Grace2 na auditoria do enlace, que está na fila; o DOI; e a revisão do texto.'],
          tempo='50s'),
-    dict(chapeu='OBJETO, MÉTRICAS E AMBIENTE', titulo='O que exatamente é medido, e em quais máquinas',
+    dict(chapeu='OBJETO, MÉTRICAS E AMBIENTE', titulo='O serviço de cópia RAM ↔ GPU medido em 11 configurações do PCAD',
          blocos=[
              ('tabela', 1.4, 3.5, 14.6, [0.30, 0.70], [
                  ['Elemento', 'Como foi definido'],
@@ -85,7 +85,7 @@ SLIDES = [
                'À direita, as onze máquinas: nove modelos de GPU, de Kepler a Ada, NVIDIA e AMD, e enlaces de Gen2 ×8 a Gen4 ×16. A última coluna é quantos jobs cada uma teve, e esse número saiu do piloto.',
                'Se perguntarem por que um workload sintético: a pergunta é sobre o serviço de cópia; uma aplicação misturaria cálculo e outros fatores.'],
          tempo='50s'),
-    dict(chapeu='PROJETO EXPERIMENTAL', titulo='Fatorial completo, ordem sorteada, job como unidade amostral',
+    dict(chapeu='PROJETO EXPERIMENTAL', titulo='Fatorial completo, aleatorizado e dimensionado por um piloto',
          blocos=[
              ('tabela', 1.4, 3.5, 18.6, [0.19, 0.33, 0.48], [
                  ['Fator', 'Níveis', 'Por que esses níveis'],
@@ -116,10 +116,10 @@ SLIDES = [
                'Na tabela do meio, as decisões de amostragem e a razão de cada uma. A unidade amostral é o job, uma alocação do Slurm, porque as repetições dentro do mesmo job não são independentes. O número de jobs saiu do piloto: o menor J que atinge a meta da proposta, IC95% de até 5% da média, na pior condição de cada host. Mantivemos 30 repetições porque o piloto mostrou que um job a mais custa quase o mesmo que 30 repetições a mais, e mais jobs também cobrem a variação entre alocações, como recomendam Kalibera e Jones.',
                'À direita, o controle experimental. Sem acesso de administrador, o que não dá para fixar é lido antes e depois de cada job; o que pode mudar o resultado, como a afinidade NUMA, foi medido à parte.'],
          tempo='75s'),
-    dict(chapeu='VALIDADE', titulo='A medição é precisa, estável e confere com outro medidor',
+    dict(chapeu='VALIDADE', titulo='Precisão atingida e confirmada por replicação e por outro medidor',
          blocos=[
-             ('fig', 'fig-precisao.png', 1.4, 3.4, 16.6, 10.4),
-             ('legenda', 1.4, 14.0, 16.6, 2.0, 'Cada ponto é uma das 160 condições de um host: semi-amplitude do IC95% relativa à média. Linha tracejada: meta de 5%.', 10),
+             ('fig', 'fig-precisao-slide.png', 1.4, 3.4, 16.6, 10.2),
+             ('legenda', 1.4, 13.6, 16.6, 2.4, 'Cada ponto é uma das 160 condições de um host (estimando principal, a média). Em vermelho, as 10 condições fora da meta de 5%; à direita, quantas condições de cada host estão na meta.', 10),
              ('tabela', 18.6, 3.5, 13.0, [0.28, 0.32, 0.40], [
                  ['Teste', 'Como', 'Resultado'],
                  ['Precisão', 'IC95% entre jobs', '1.750 de 1.760 na meta (1.753 pela mediana)'],
@@ -130,11 +130,11 @@ SLIDES = [
                  ['Independência', 'autocorrelação no job', '≈ 0: a ordem sorteada funcionou'],
              ], 10),
          ],
-         fala=['Fala (55 s): Antes dos resultados, por que confiar neles. Na figura, cada ponto é uma condição de um host, e a linha vermelha é a meta de 5% da proposta. Ficaram fora só 10 de 1.760.',
+         fala=['Fala (55 s): Antes dos resultados, por que confiar neles. Na figura, cada ponto é uma condição de um host, e a linha tracejada é a meta de 5% da proposta. Ficaram fora só 10 de 1.760, em vermelho: sete são de um único job lento do Lunaris, que investigamos à parte, e três são picos raros dentro de um job.',
                'A tabela mostra os outros testes. A replicação, dias depois, deu o mesmo resultado em 10 de 11 hosts. Um medidor independente, que cronometra pela própria GPU, concorda em até 2%. O modelo de custo previu dados que não viu com o mesmo erro. E o conteúdo de cada cópia foi conferido.',
                'Se perguntarem pelo Poti2: ele ficou fora do ar de 29/10 a 03/11; na volta, as médias ficaram 0,4% mais rápidas, e a regra registrada classifica isso como mudança. Relatamos como está, sem ajustar.'],
          tempo='55s'),
-    dict(chapeu='RESULTADO 1: TAMANHO E GRANULARIDADE', titulo='O custo é um valor fixo por chamada mais o volume dividido pela banda',
+    dict(chapeu='RESULTADO 1: TAMANHO E GRANULARIDADE', titulo='Dois parâmetros por máquina preveem o custo e a saturação',
          blocos=[
              ('fig', 'fig-meia-banda.png', 1.4, 3.4, 17.6, 9.2),
              ('legenda', 1.4, 12.9, 17.6, 2.6, 'Banda medida dividida por β contra o volume dividido pelo n½ previsto, 11 hosts, memória fixada. Se o modelo vale, todos caem na curva u / (1 + u).', 10),
@@ -154,7 +154,7 @@ SLIDES = [
                'O tamanho explica 82% da variação, e o número de chamadas, 11%. Dividir 1 KiB em 64 chamadas custa de 31 a 60 vezes mais.',
                'Se perguntarem pelas AMD: lá o modelo erra mais, de 11% a 21%, e isso está no relatório.'],
          tempo='65s'),
-    dict(chapeu='RESULTADO 2: PLATAFORMAS', titulo='A banda é do enlace e da máquina, não só da GPU',
+    dict(chapeu='RESULTADO 2: PLATAFORMAS', titulo='O enlace PCIe e a máquina determinam a banda, não o modelo da GPU',
          blocos=[
              ('fig', 'fig-mesma-gpu.png', 1.4, 3.4, 16.2, 8.2),
              ('legenda', 1.4, 11.8, 16.2, 1.4, 'Banda H2D com memória fixada: (A) mesma GPU em enlaces diferentes; (B) mesma GPU no mesmo enlace; (C) GPUs diferentes no mesmo enlace.', 10),
@@ -181,10 +181,11 @@ SLIDES = [
                'Nos hosts Gen3 com 50% a 64%, o caminho está completo e todas as GPUs do nó dão o mesmo: o limite é comum ao nó, da plataforma ou do modelo da GPU, que não dá para separar no PCAD.',
                'E o custo por chamada também é da máquina: o mesmo chip custa mais que o dobro num host com CPU Arm.'],
          tempo='65s'),
-    dict(chapeu='RESULTADO 3: MODO DA MEMÓRIA E DIREÇÃO', titulo='Memória fixada nem sempre ganha; a cópia pela CPU explica por quê',
+    dict(chapeu='RESULTADO 3: MODO DA MEMÓRIA E DIREÇÃO', titulo='Memória fixada (pinned): o ganho depende do volume e da CPU do host',
          blocos=[
              ('fig', 'fig-pinned-mapa.png', 1.4, 3.4, 17.8, 8.8),
-             ('legenda', 1.4, 12.4, 17.8, 1.8, 'Tempo com memória paginável dividido pelo tempo com fixada, pareado por job, K = 1. Vermelho: a fixada é mais rápida; cinza: a paginável; "=": sem diferença.', 10),
+             ('legenda', 1.4, 12.4, 17.8, 1.4, 'Tempo com memória paginável dividido pelo tempo com fixada, pareado por job, K = 1. Vermelho: a fixada é mais rápida; cinza: a paginável; "=": sem diferença.', 10),
+             ('destaque', 1.4, 13.9, 17.8, 2.2, ['Memória fixada (pinned, page-locked): páginas do host travadas na RAM, que a GPU lê e escreve direto por DMA. Memória paginável (pageable): o driver copia os dados antes para um buffer fixado, usando a CPU. É o fator M do projeto.'], 10),
              ('tabela', 19.8, 3.5, 11.8, [0.30, 0.40, 0.30], [
                  ['Pergunta', 'Resposta', 'Evidência'],
                  ['A fixada é sempre melhor?', 'Não: a paginável é até 13% mais rápida em H2D até 16 KiB (NVIDIA)', 'comparação pareada por job'],
@@ -194,11 +195,11 @@ SLIDES = [
                  ['E a CPU no soquete errado?', '+8% (Cidia) e +5% (Hype5) com fixada; 2,2× na paginável D2H (Grace2)', 'experimento NUMA'],
              ], 10),
          ],
-         fala=['Fala (65 s): O terceiro resultado responde ao modo da memória e à direção. A recomendação usual é usar memória fixada. Os dados mostram que depende: nas NVIDIA, em cópias H2D pequenas, a paginável é até 13% mais rápida; o maior ganho da fixada fica nos volumes intermediários, até 2,9 vezes nas NVIDIA e 6,2 nas AMD.',
+         fala=['Fala (65 s): O terceiro resultado responde ao modo da memória e à direção. Memória fixada, ou pinned, é a memória do host travada na RAM, que a GPU acessa direto; a paginável passa antes por uma cópia feita pela CPU. A recomendação usual é usar memória fixada. Os dados mostram que depende: nas NVIDIA, em cópias H2D pequenas, a paginável é até 13% mais rápida; o maior ganho da fixada fica nos volumes intermediários, até 2,9 vezes nas NVIDIA e 6,2 nas AMD.',
                'Por que o ganho muda de host para host? Com memória paginável, a CPU copia os dados para um buffer intermediário. Medimos a velocidade dessa cópia em dez hosts, com previsão registrada antes: a banda paginável nunca passou do menor entre o enlace e essa cópia.',
                'A direção pesa pouco com memória fixada, mas a CPU no soquete errado custa: 8% no Cidia e mais que o dobro na paginável D2H do Grace2. Esse último caso apareceu numa figura, não numa regra registrada, e por isso está declarado como exploratório.'],
          tempo='65s'),
-    dict(chapeu='INVESTIGAÇÕES', titulo='Cada anomalia foi investigada com hipóteses registradas antes',
+    dict(chapeu='INVESTIGAÇÕES', titulo='Cada anomalia testada com hipóteses registradas antes da coleta',
          blocos=[
              ('tabela', 1.4, 3.5, 30.2, [0.18, 0.32, 0.50], [
                  ['Caso', 'O que fizemos', 'O que concluímos'],
@@ -218,7 +219,7 @@ SLIDES = [
                'O job lento do Lunaris não se repetiu em 40 jobs. O Beagle foi explicado pelo slot. O Grace2, pela afinidade.',
                'Se perguntarem por que não removemos o job lento do Lunaris: remover um dado desfavorável seria escolher o resultado.'],
          tempo='60s'),
-    dict(chapeu='REPRODUTIBILIDADE E ANDAMENTO', titulo='Tudo refeito a partir dos dados brutos; o que mudou e o que falta',
+    dict(chapeu='REPRODUTIBILIDADE E SITUAÇÃO DA ETAPA 3', titulo='Reprodutibilidade de ponta a ponta e situação da Etapa 3',
          blocos=[
              ('tabela', 1.4, 3.5, 14.8, [0.32, 0.68], [
                  ['Passo', 'Como é garantido'],
@@ -238,11 +239,17 @@ SLIDES = [
                  ['Poti2 e Saude fora do ar', 'relatados; Poti2 medido na volta'],
                  ['Sem acesso de administrador', 'ler antes e depois; testar à parte'],
              ], 11),
-             ('destaque', 1.4, 12.6, 30.2, 2.4, ['## Para a Etapa 3', 'Grace2 na auditoria do enlace · DOI dos dados (Zenodo) · revisão final do texto · apresentação final'], 12),
+             ('tabela', 1.4, 11.4, 30.2, [0.18, 0.82], [
+                 ['Etapa 3', 'Situação'],
+                 ['Concluído', 'coleta formal; seis estudos complementares; análises, figuras e cadernos; reconstrução idêntica a partir dos dados brutos'],
+                 ['Encaminhado', 'relatório ACM completo em revisão; auditoria do enlace em 10 de 11 hosts; pacote do Zenodo montado e validado'],
+                 ['Pendente', 'publicação dos dados com DOI; revisão final do texto pelo autor; apresentação final'],
+                 ['Desafios', 'Saude fora do ar (nó travado); causa do Cidia depende de leitura pelos administradores; fila do PCAD com nós ocupados'],
+             ], 10),
          ],
          fala=['Fala (45 s): Tudo o que mostrei pode ser refeito. Cada coleta teve plano e previsão em commit antes; cada job gera um pacote com hash; e um script reconstrói todos os resultados do relatório a partir dos dados brutos, com resultado idêntico.',
                'As dificuldades viraram método: um erro de estimativa de custo virou errata; o registro de jobs encerrados por tempo foi corrigido e testado; e a afinidade NUMA, que não tínhamos controlado, foi medida à parte.',
-               'Para a Etapa 3 falta pouco: um host de uma auditoria, o DOI e a revisão final.'],
+               'A tabela de baixo resume a Etapa 3: o que já está concluído, o que está encaminhado, o que falta e os desafios que não dependem de nós, como o nó Saude fora do ar e a leitura da configuração PCIe do Cidia, que só os administradores fazem.'],
          tempo='45s'),
 ]
 CAPA = {}

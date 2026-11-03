@@ -211,4 +211,15 @@ if (file.exists(mp16)) {
     labs(x = "banda paginável medida na campanha formal (GB/s, log)", y = "previsto: min(banda fixada, cópia pela CPU) (GB/s, log)", shape = NULL) + tema
   salva(p16, "fig-memcpy.pdf", w = 5.2, h = 4.6)
 }
+# 17. Versão da precisão para slides: só o estimando principal (média), casos fora da meta em vermelho e a
+#     contagem de condições na meta por host.
+pr17 <- cond |> mutate(fora = h_rel > 0.05)
+cont17 <- pr17 |> group_by(node) |> summarise(n = sum(!fora), .groups = "drop") |> mutate(rotulo = paste0(n, "/160"))
+p17 <- ggplot(pr17, aes(100 * h_rel, rot(node))) + geom_vline(xintercept = 5, colour = "#C60000", linetype = 2) +
+  geom_jitter(aes(colour = fora), height = 0.18, width = 0, size = 0.7, alpha = 0.55, show.legend = FALSE) +
+  geom_text(data = cont17, aes(x = 30, y = rot(node), label = rotulo), size = 2.8, hjust = 0, colour = "#1E1E1E") +
+  scale_colour_manual(values = c(`FALSE` = "#7A7A7A", `TRUE` = "#C60000")) +
+  scale_x_log10(breaks = c(0.001, 0.01, 0.1, 1, 5), labels = c("0,001", "0,01", "0,1", "1", "5"), limits = c(0.0005, 80)) +
+  labs(x = "semi-amplitude do IC95% relativa à média (%, escala log); linha: meta de 5%", y = NULL) + tema
+salva(p17, "fig-precisao-slide.pdf", w = 7, h = 4.2)
 writeLines(sort(list.files(out, pattern = "pdf$")))
