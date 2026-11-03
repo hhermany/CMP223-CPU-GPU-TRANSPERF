@@ -43,7 +43,7 @@ Rascunho de 02/11/2026. O deck sai deste roteiro na quinta, 05/11, no modelo vis
 9. **Dificuldades.** Erro no custo por repetição (corrigido, N = 30 mantido); jobs encerrados por tempo não se
    registravam (corrigido e testado); CPU 0 fixa no soquete errado (medido à parte); Poti2 fora do ar.
 10. **Falta e reprodutibilidade.** Hype5 e Poti2 nas complementares, IOMMU nos hosts restantes, DOI. "Um script
-   reconstrói os 52 resultados do relatório a partir dos dados brutos do Git, e todos saem idênticos."
+   reconstrói todos os resultados do relatório a partir dos dados brutos do Git, e eles saem idênticos."
 
 ## Perguntas prováveis e respostas curtas
 

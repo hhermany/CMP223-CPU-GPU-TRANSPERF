@@ -19,3 +19,9 @@ esperado=$(cut -d" " -f1 reproducibility/guix-pack-832008/analysis-runtime.tar.g
 cp $PACK $OUT/guix-pack-832008-analysis-runtime.tar.gz
 cp .zenodo.json CITATION.cff LICENSE LICENSE-DADOS.md $OUT/
 (cd $OUT && sha256sum *.tar.gz > SHA256SUMS && cat SHA256SUMS && du -sh .)
+# validação: extrair num diretório novo, conferir dados brutos e número de arquivos contra a tag
+V=$(mktemp -d -p "$HOME" cmp223-zenodo-val-XXXX); trap 'rm -rf "$V"' EXIT
+tar -xzf $OUT/CMP223-CPU-GPU-TRANSPERF-$TAG.tar.gz -C "$V"
+n_tag=$(git ls-tree -r --name-only $TAG | wc -l); n_ext=$(find "$V"/CMP223-CPU-GPU-TRANSPERF-$TAG -type f | wc -l)
+dados=$(cd "$V"/CMP223-CPU-GPU-TRANSPERF-$TAG && python3 scripts/verificar_dados_git.py . | tail -1)
+echo "{\"tag\": \"$TAG\", \"commit\": \"$(git rev-list -n1 $TAG)\", \"arquivos_tag\": $n_tag, \"arquivos_extraidos\": $n_ext, \"dados_brutos\": \"$dados\", \"validado_utc\": \"$(date -u +%FT%TZ)\"}" | tee $OUT/validacao.json

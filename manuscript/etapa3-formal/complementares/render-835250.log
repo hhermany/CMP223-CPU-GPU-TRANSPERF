@@ -1,0 +1,40 @@
+job=835250 node=draco6 commit=b9262f9ef13713a2b4b0c2667c0314b24d40dd6b
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+
+
+processing file: caderno-etapa3-complementares.Rmd
+1/16               
+2/16 [setup]       
+3/16               
+4/16 [estado]      
+5/16               
+6/16 [analises]    
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+7/16               
+8/16 [repl]        
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+9/16               
+10/16 [xval]        
+11/16               
+12/16 [lun]         
+13/16               
+14/16 [numa]        
+15/16               
+16/16 [proveniencia]
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+output file: /home/users/hhermany/cmp223-etapa3/manuscript/etapa3-formal/complementares/caderno-etapa3-complementares.knit.md
+
+/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008/bin/pandoc +RTS -K512m -RTS /home/users/hhermany/cmp223-etapa3/manuscript/etapa3-formal/complementares/caderno-etapa3-complementares.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output /home/users/hhermany/cmp223-etapa3/manuscript/etapa3-formal/complementares/caderno-etapa3-complementares.html --lua-filter /gnu/store/qc6y44w4c37waav4ka7hyh6j8ks03hhx-r-rmarkdown-2.30/site-library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /gnu/store/qc6y44w4c37waav4ka7hyh6j8ks03hhx-r-rmarkdown-2.30/site-library/rmarkdown/rmarkdown/lua/latex-div.lua --embed-resources --standalone --variable bs3=TRUE --section-divs --table-of-contents --toc-depth 3 --template /gnu/store/qc6y44w4c37waav4ka7hyh6j8ks03hhx-r-rmarkdown-2.30/site-library/rmarkdown/rmd/h/default.html --no-highlight --variable highlightjs=1 --variable theme=bootstrap --mathjax --variable 'mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML' --include-in-header /home/users/hhermany/cmp223-etapa3/manuscript/etapa3-formal/complementares/RtmpmJSQP9/rmarkdown-str82287b14614b.html 
+
+Output created: manuscript/etapa3-formal/complementares/caderno-etapa3-complementares.html
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory

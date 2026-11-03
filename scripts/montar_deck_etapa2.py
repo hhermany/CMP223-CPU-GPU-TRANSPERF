@@ -66,10 +66,11 @@ SLIDES = [
      'Quatro dificuldades mudaram o trabalho: o erro no custo por repetição, corrigido com errata; os jobs encerrados por tempo, que agora se registram; a CPU no soquete errado, medida à parte; e o job lento do Lunaris, investigado sem ser removido.', '45s'),
     ('PRÓXIMOS PASSOS', 'O que falta e como reproduzir', None,
      ['Falta: DOI dos dados; leitura da configuração de PCIe pelos administradores (informativo)',
-      'Reprodutibilidade: um script reconstrói os 52 resultados do relatório a partir dos dados brutos do Git, e todos saem idênticos',
+      'Reprodutibilidade: um script reconstrói todos os resultados do relatório a partir dos dados brutos do Git, e eles saem idênticos',
       'Planos e previsões em commit antes de cada coleta; dados de cada job com SHA256'],
-     'Falta o DOI dos dados. Um script reconstrói os 52 resultados do relatório a partir dos dados brutos, e todos saem idênticos.', '30s'),
+     'Falta o DOI dos dados. Um script reconstrói todos os resultados do relatório a partir dos dados brutos, e eles saem idênticos.', '30s'),
 ]
+RODAPE = None  # texto do rodapé, quando diferente do modelo (deck da Etapa 3)
 CAPA = {'ETAPA 2 · RESULTADOS E CAMPANHA FORMAL': 'ETAPA 2 · ANDAMENTO E RESULTADOS', 'Da proposta aos resultados:': 'Pergunta:',
         'o que se confirmou': 'do que depende o custo', 'e o que mudou': 'de copiar dados RAM ↔ GPU?'}
 FALA_CAPA = ('O estudo mede quanto custa copiar dados entre a RAM e a GPU e do que isso depende. Medi o tempo de cópia visto pelo host em onze '
@@ -144,6 +145,8 @@ def main():
     s1 = arq[f'ppt/slides/{ordem[0]}'].decode('utf-8-sig')
     for v, n in CAPA.items():
         s1 = troca_texto(s1, v, n)
+    if RODAPE:
+        s1 = s1.replace('<a:t>CMP223 — Análise de Desempenho de Sistemas Computacionais · Etapa 2</a:t>', f'<a:t>{escape(RODAPE)}</a:t>')
     arq[f'ppt/slides/{ordem[0]}'] = s1.encode()
     nf = notas_de[ordem[0]]
     arq[f'ppt/notesSlides/{nf}'] = notas(arq[f'ppt/notesSlides/{nf}'].decode('utf-8-sig'), *FALA_CAPA).encode()
@@ -152,11 +155,13 @@ def main():
         fs = [troca_texto(f, 'DISTRIBUIÇÃO DOS DADOS', chapeu) if 'DISTRIBUIÇÃO DOS DADOS' in f else f for f in manter]
         fs = [re.sub(r'<a:t>Dois tipos de variabilidade:[^<]*</a:t>', f'<a:t>{escape(titulo)}</a:t>', f) for f in fs]
         fs = [re.sub(r'<a:t>7/10</a:t>', f'<a:t>{n}/10</a:t>', f) for f in fs]
+        if RODAPE:
+            fs = [f.replace('<a:t>CMP223 — Análise de Desempenho de Sistemas Computacionais · Etapa 2</a:t>', f'<a:t>{escape(RODAPE)}</a:t>') for f in fs]
         rels = [rel_layout, rel_logo, f'<Relationship Id="Rnotes" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="/ppt/notesSlides/{notas_de[ordem[n - 1]]}"/>']
         conteudo = ''
         if fig:
             b = (FIG/fig).read_bytes(); arq[f'ppt/media/{fig}'] = b
-            w, h = png_size(b); mw, mh = 7000000, 5150000; esc = min(mw / w, mh / h)
+            w, h = png_size(b); mw, mh = 7000000, 4650000; esc = min(mw / w, mh / h)
             conteudo += figura(60, 'Rfig', 502920, 1300000, int(w * esc), int(h * esc))
             rels.append(f'<Relationship Id="Rfig" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="/ppt/media/{fig}"/>')
             conteudo += caixa(61, 7750000, 1450000, 3950000, 4500000, linhas, 1600)
