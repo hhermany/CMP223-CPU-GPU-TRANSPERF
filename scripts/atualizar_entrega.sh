@@ -20,6 +20,5 @@ python3 analysis/resposta_pergunta.py > /dev/null
 python3 analysis/tabela_complementares.py > /dev/null
 J=$(sbatch --parsable workflow/figuras-relatorio.sbatch); while squeue -j $J -h 2>/dev/null | grep -q .; do sleep 5; done
 python3 scripts/montar_deck_etapa2.py
-rm -f $HOME/cmp223-overleaf/*; python3 scripts/empacotar_overleaf.py
 git status --short | grep -v '^??' | head -40
-echo "Revisar o diff, atualizar os \\acompletar do texto e fazer o commit."
+echo "Revisar o diff, atualizar os \\acompletar do texto, fazer o commit e só depois gerar os zips do Overleaf (python3 scripts/empacotar_overleaf.py lê o HEAD)."
