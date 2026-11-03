@@ -501,3 +501,9 @@ mesma eficiência (78% e 79%). Beagle e Draco3 têm GPUs que anunciam no máximo
 caminho completo, 76% a 89% do nominal. Cidia: 50% com a CPU local, caminho completo: único não explicado. **Desvio:**
 seleção das GPUs AMD errada na primeira tentativa (ROCm não segue a ordem PCI); declarado e refeito. Em coleta: Blaise,
 Hype5, Grace2.
+
+## Auditoria do enlace: Blaise — 03/11/2026, tarde
+
+As quatro P100 dão 10,04 a 10,07 GB/s (64%), com caminho Gen3 ×16 completo e duas GPUs atrás de cada switch: limite
+comum ao nó, não de slot (L4 confirmada). Em Gen3, plataforma e modelo da GPU não se separam (um modelo por host).
+O SSH do PCAD ficou fechado de ~14h40 a 15h16; os jobs seguiram na fila normalmente.
