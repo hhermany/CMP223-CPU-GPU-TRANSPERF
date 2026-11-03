@@ -24,7 +24,10 @@ Graus de confiança: **[CERTEZA]** conferido nos dados; **[PROVÁVEL]** deduçã
    cópia fica 8% mais lenta no Cidia e 5,1% no Hype5 com memória fixada, e 2,2× mais lenta no Grace2 com memória paginável em D2H.
    Isso explica a assimetria de direção do Grace2 na formal. [CERTEZA nos números; a leitura da paginável é
    exploratória, fora da regra registrada] `manuscript/etapa3-formal/numa/`, `fig-numa.pdf`
-5. **Um host entrega muito menos que o enlace.** O Cidia dá 7,3 GB/s em Gen3 ×16 (46% do nominal), contra 12,0 no
+5. **Geração e lanes explicam a banda em quase todos os hosts.** Auditoria do enlace (plano registrado antes): onde
+   o caminho é o limite, a banda fixada fica em 76% a 89% do nominal do elo mais lento. No Beagle, a GPU da formal está
+   num slot de 8 lanes; a outra, igual, num de 16, entrega 1,96 vez mais. [CERTEZA] `diagnosticos/enlace-pcie-20261103/`
+6. **Um host entrega muito menos que o enlace.** O Cidia dá 7,3 GB/s em Gen3 ×16 (46% do nominal), contra 12,0 no
    Saude (76%). O diagnóstico descartou defeito de placa ou slot, queda e erros do enlace; a afinidade NUMA explica 8%.
    [CERTEZA no descartado; a causa está ABERTA] `diagnosticos/cidia-banda-20261102/RESULTADO.md`
 

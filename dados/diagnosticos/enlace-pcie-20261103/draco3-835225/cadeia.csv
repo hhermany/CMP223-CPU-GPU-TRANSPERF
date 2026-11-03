@@ -1,0 +1,3 @@
+gpu,elo,classe,vel_atual,larg_atual,vel_max,larg_max,numa,iommu
+0000:42:00.0,0000:40:02.0,0x060400,2.5GT/sPCIe,16,8.0GT/sPCIe,16,1,1
+0000:42:00.0,0000:42:00.0,0x030200,2.5GT/sPCIe,16,5.0GT/sPCIe,16,1,6
