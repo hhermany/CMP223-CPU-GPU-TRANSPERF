@@ -31,8 +31,11 @@ for g in $(cat gpus.txt); do
   up=$(basename $(dirname $(readlink -f /sys/bus/pci/devices/$g)))
   ( while :; do echo "$(date +%s.%N),$(cat /sys/bus/pci/devices/$g/current_link_speed | tr -d ' '),$(cat /sys/bus/pci/devices/$g/current_link_width),$(cat /sys/bus/pci/devices/$up/current_link_speed 2>/dev/null | tr -d ' '),$(cat /sys/bus/pci/devices/$up/current_link_width 2>/dev/null)"; sleep 0.2; done ) > amostras-$g.csv &
   P=$!
-  CUDA_VISIBLE_DEVICES=$i HIP_VISIBLE_DEVICES=$i ROCR_VISIBLE_DEVICES=$i timeout 600 taskset -c $cpu ./benchmark 10 3 20261103 \
+  # um só filtro por fabricante: CUDA na ordem PCI; no ROCm a ordem não é a PCI, então se confere o barramento no CSV
+  if [ "$(cat /sys/bus/pci/devices/$g/vendor)" = 0x1002 ]; then F="ROCR_VISIBLE_DEVICES=$i"; else F="CUDA_VISIBLE_DEVICES=$i"; fi
+  env $F timeout 600 taskset -c $cpu ./benchmark 10 3 20261103 \
     --memory-modes pinned pageable --k-levels 1 --sizes 67108864 268435456 > transfer-$g.csv 2> transfer-$g.err
-  echo "gpu=$g indice=$i cpu=$cpu status=$?" >> execucoes.txt; kill $P; i=$((i + 1))
+  st=$?; b=$(sed -n 2p transfer-$g.csv | cut -d, -f2 | tr -d '"' | tr A-Z a-z)
+  echo "gpu=$g indice=$i cpu=$cpu status=$st barramento_no_csv=$b" >> execucoes.txt; kill $P; i=$((i + 1))
 done
 date -u +%FT%TZ > fim.txt

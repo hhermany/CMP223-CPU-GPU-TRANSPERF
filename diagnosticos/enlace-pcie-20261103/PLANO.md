@@ -24,3 +24,11 @@ caminho é o do elo mais lento.
 
 **Regra de relato.** Cada host recebe uma linha: caminho negociado, nominal, medido, % do nominal, e "explicado pelo
 enlace" (L1) ou "não explicado", com o que foi descartado. Exploratório; não altera a campanha formal.
+
+## Desvio declarado durante a coleta (03/11/2026, antes de ver as bandas dos hosts afetados)
+
+No Lunaris (AMD), o script filtrou as GPUs com ROCR_VISIBLE_DEVICES e HIP_VISIBLE_DEVICES ao mesmo tempo, e a ordem do
+ROCm não segue a ordem PCI: a medição gravada como 0000:03:00.0 foi feita na 0000:43:00.0 (o CSV do benchmark registra o
+barramento), e a segunda falhou. Correção: um só filtro por fabricante e conferência do barramento no CSV; a análise
+identifica a GPU pelo barramento do CSV. O Lunaris é medido de novo. As GPUs NVIDIA usam CUDA_DEVICE_ORDER=PCI_BUS_ID e
+não são afetadas; o barramento do CSV confere isso.
