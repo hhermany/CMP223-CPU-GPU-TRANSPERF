@@ -1,0 +1,67 @@
+Reconstrução dos resultados a partir de dados/campanhas — job 835253, commit 018cc05, 2026-11-03T21:10:32Z
+Arquivos regenerados e comparados com a versão do Git. 'IDÊNTICO' = mesmos bytes.
+Arquivos que embutem data ou ambiente (HTML, PDF, PNG, logs) mudam a cada execução; para eles só se confere que foram gerados.
+
+IDÊNTICO   manuscript/etapa3-formal/ambiente/ambiente-hosts.csv
+IDÊNTICO   manuscript/etapa3-formal/analise-final-20261030T0200Z/CAMPANHA.json
+IDÊNTICO   manuscript/etapa3-formal/analise-final-20261030T0200Z/condicoes.csv
+IDÊNTICO   manuscript/etapa3-formal/analise-final-20261030T0200Z/mediana-condicoes.csv
+IDÊNTICO   manuscript/etapa3-formal/analise-final-20261030T0200Z/mediana-resumo.json
+DIFERENTE  manuscript/etapa3-formal/analise-final-20261030T0200Z/resumo.json
+            1 file changed, 2 insertions(+), 2 deletions(-)
+IDÊNTICO   manuscript/etapa3-formal/auditoria-saidas.json
+IDÊNTICO   manuscript/etapa3-formal/complementares-resumo.json
+IDÊNTICO   manuscript/etapa3-formal/diagnostico-lunaris/diagnostico-jobs.csv
+IDÊNTICO   manuscript/etapa3-formal/diagnostico-lunaris/diagnostico-por-tamanho-copia.csv
+IDÊNTICO   manuscript/etapa3-formal/diagnostico-lunaris/diagnostico-resumo.json
+IDÊNTICO   manuscript/etapa3-formal/distribuicao/aleatorizacao.csv
+IDÊNTICO   manuscript/etapa3-formal/distribuicao/caudas-repeticoes.csv
+IDÊNTICO   manuscript/etapa3-formal/distribuicao/controles-hosts.csv
+IDÊNTICO   manuscript/etapa3-formal/distribuicao/controles-por-job.csv
+IDÊNTICO   manuscript/etapa3-formal/distribuicao/histograma-repeticoes.csv
+IDÊNTICO   manuscript/etapa3-formal/distribuicao/inflacao-media.csv
+IDÊNTICO   manuscript/etapa3-formal/distribuicao/ordem-repeticao.csv
+IDÊNTICO   manuscript/etapa3-formal/efeitos-20261030/banda-saturacao-256MiB-k1.csv
+IDÊNTICO   manuscript/etapa3-formal/efeitos-20261030/efeito-k-h2d.csv
+IDÊNTICO   manuscript/etapa3-formal/efeitos-20261030/pinned-vs-pageable-k1.csv
+IDÊNTICO   manuscript/etapa3-formal/enlace/enlace-gpus.csv
+IDÊNTICO   manuscript/etapa3-formal/medias-por-job/medias-por-job-formal.csv
+IDÊNTICO   manuscript/etapa3-formal/memcpy/memcpy-paginavel.csv
+IDÊNTICO   manuscript/etapa3-formal/memcpy/memcpy-resumo.json
+IDÊNTICO   manuscript/etapa3-formal/modelos/alocacao-variacao.csv
+IDÊNTICO   manuscript/etapa3-formal/modelos/cruzamento-pinned.csv
+IDÊNTICO   manuscript/etapa3-formal/modelos/k-vs-k1-pareado.csv
+IDÊNTICO   manuscript/etapa3-formal/modelos/modelo-alfa-beta.csv
+IDÊNTICO   manuscript/etapa3-formal/modelos/modelo-dois-regimes.csv
+IDÊNTICO   manuscript/etapa3-formal/modelos/modelo-residuos.csv
+IDÊNTICO   manuscript/etapa3-formal/modelos/modelo-validacao-replicacao.csv
+IDÊNTICO   manuscript/etapa3-formal/modelos/pinned-vs-pageable-pareado.csv
+IDÊNTICO   manuscript/etapa3-formal/numa/numa-colocacao.csv
+IDÊNTICO   manuscript/etapa3-formal/numa/numa-condicoes.csv
+IDÊNTICO   manuscript/etapa3-formal/numa/numa-decisao.json
+IDÊNTICO   manuscript/etapa3-formal/numa/numa-resumo.csv
+IDÊNTICO   manuscript/etapa3-formal/replicacao/replicacao-condicoes.csv
+IDÊNTICO   manuscript/etapa3-formal/replicacao/replicacao-resumo.csv
+IDÊNTICO   manuscript/etapa3-formal/resposta/colapso.csv
+IDÊNTICO   manuscript/etapa3-formal/resposta/direcao.csv
+IDÊNTICO   manuscript/etapa3-formal/resposta/ficha-configuracoes.csv
+IDÊNTICO   manuscript/etapa3-formal/resposta/fracionamento.csv
+IDÊNTICO   manuscript/etapa3-formal/resposta/meia-banda.csv
+IDÊNTICO   manuscript/etapa3-formal/validacao-cruzada/xval-resumo.csv
+IDÊNTICO   manuscript/etapa3-formal/validacao-cruzada/xval-vs-formal.csv
+IDÊNTICO   presentation/etapa2/figuras/banda-h2d-k1-cidia-formal.csv
+IDÊNTICO   presentation/etapa2/figuras/banda-h2d-k1-cidia.csv
+IDÊNTICO   presentation/etapa2/figuras/enlace-banda-hosts.csv
+IDÊNTICO   presentation/etapa2/figuras/variabilidade-lunaris.csv
+IDÊNTICO   presentation/etapa2/figuras/variabilidade-pico.csv
+IDÊNTICO   report/tabelas/ambiente.tex
+IDÊNTICO   report/tabelas/complementares.tex
+IDÊNTICO   report/tabelas/enlace.tex
+IDÊNTICO   report/tabelas/ficha.tex
+IDÊNTICO   report/tabelas/modelo.tex
+IDÊNTICO   report/tabelas/precisao.tex
+IDÊNTICO   workflow/projeto-experimental-formal-condicoes.csv
+IDÊNTICO   workflow/projeto-experimental-formal-jobs.csv
+
+Gerados (conteúdo com data/ambiente): 20 arquivos HTML/PDF/PNG regenerados
+fim=2026-11-03T21:10:33Z
