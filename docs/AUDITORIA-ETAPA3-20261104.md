@@ -30,6 +30,7 @@ em pendências de forma (CCS, seção de IA, placeholders).
 | R9 | M | Linguagem causal no resumo e nas conclusões sobre comparações observacionais entre configurações | corrigido |
 | R10 | M | Trabalhos relacionados num parágrafo; referências da Etapa 1 (Hockney, PCI-SIG, documentação AMD) removidas; BW_PCIe,ref não definido | corrigido |
 | R11 | B | Legendas mínimas (alocação, validação cruzada), afirmação desatualizada na validação cruzada, referência à tabela errada no modelo de dois regimes | corrigido |
+| R12 | A | A resposta à pergunta de pesquisa não estava explícita: tabela por fator, sem separar regimes nem a comparação com a direção inversa; números digitados à mão; nenhum slide de resposta | corrigido: Seção 5.1 com a pergunta literal e a resposta, Tabela de resposta gerada por `analysis/sintese_resposta.py` (termo da pergunta × regime de custo × direção inversa); slide 9 do deck |
 
 ## Metodologia, estatística e modelos (DOE, STAT, MODEL, BOAS)
 

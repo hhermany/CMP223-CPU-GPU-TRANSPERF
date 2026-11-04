@@ -1,0 +1,11 @@
+% Gerado por analysis/sintese_resposta.py a partir dos resultados da campanha formal; não editar à mão.
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}}
+\toprule
+Termo da pergunta & Cópias pequenas ($B < n_{1/2}$): tempo $T$ & Cópias grandes ($B > n_{1/2}$): throughput e $\eta_{\mathrm{link}}$ & Direção inversa: D2H comparado a H2D \\
+\midrule
+Tamanho do buffer (B) & Quase constante: o custo fixo de uma cópia, 3,6 a 11,7~$\mu$s (NVIDIA) e 40 a 42~$\mu$s (AMD) para 1~KiB; o throughput é uma fração pequena do enlace. & O throughput satura em $\beta$: 3,2 a 28,0~GB/s, com $\eta_{\mathrm{link}}$ de 46 a 89\%. A transição fica em $n_{1/2}$ = 27~KiB a 1,1~MiB. & Mesma forma: saturação em 3,4 a 28,1~GB/s, $\eta_{\mathrm{link}}$ de 50 a 89\%, $n_{1/2}$ = 27~KiB a 1,0~MiB. \\
+Modo da memória host (M) & Nas NVIDIA, a pageable é 3 a 13\% mais rápida até 16~KiB; nas AMD, sem diferença relevante (razão pageable/pinned de 0,99 a 1,04). & A pinned vence a partir de 64~KiB: pico de 2,9$\times$ (NVIDIA) e 4,5$\times$ (AMD); 1,10 a 2,15$\times$ em 256~MiB, conforme a cópia pela CPU. & A pinned vence desde 1~KiB (1,11 a 1,73$\times$ até 16~KiB nas NVIDIA); pico de 6,2$\times$ (AMD); 1,02 a 2,67$\times$ em 256~MiB. \\
+Granularidade (K) & Cada chamada a mais soma $\alpha$ = 3,4 a 18,9~$\mu$s: 1~KiB em 64 chamadas custa 32 a 59$\times$ o tempo de uma. & Pinned: 1,01 a 1,06$\times$ em 256~MiB. Pageable: 1,12 a 1,56$\times$, e 4,0$\times$ no Lunaris (cada chamada cai em 4~MiB, onde a pageable da AMD tem uma queda). & Igual a H2D: $\alpha$ = 3,3 a 17,2~$\mu$s; 31 a 60$\times$ em 1~KiB e 1,01 a 1,06$\times$ em 256~MiB com pinned. \\
+Plataforma do PCAD & O custo fixo depende do sistema: o mesmo chip AD102 leva 3,7~$\mu$s (Tupi4) ou 8,4~$\mu$s (Grace2, CPU Arm) por cópia de 1~KiB. & O throughput acompanha o enlace e o nó: a mesma GTX 1080 Ti dá 3,2 (Gen2 $\times$8) ou 12,0~GB/s (Gen3 $\times$16); três hosts Gen3 ficam em 46 a 64\% por um limite comum ao nó. & Pinned: D2H 7 a 10\% mais rápido nas NVIDIA x86, 20\% no Lunaris, igual no Grace2 e 6\% mais lento no Sirius. Pageable: de 18\% mais rápido (Saude) a 1,75$\times$ mais lento (Grace2, CPU no soquete oposto). \\
+\bottomrule
+\end{tabular}

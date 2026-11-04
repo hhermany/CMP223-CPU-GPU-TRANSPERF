@@ -44,7 +44,7 @@ echo "$ALVO" | xargs rm -f
 passo "1 integridade dos dados brutos (dados/campanhas e dados/diagnosticos)" 'python3 scripts/verificar_dados_git.py . | tail -3'
 passo "2 piloto: J por host (média e mediana) e custo por N" "python3 analysis/piloto_p20.py $D/p20-20261027 $P >/dev/null && python3 analysis/piloto_p20_mediana.py $D/p20-20261027 $P >/dev/null && python3 analysis/piloto_p20_custo_n.py $P > $P/custo-por-N.txt && cp $D/p20-20261027/registro-p20.jsonl $P/registro-p20-recorte.jsonl"
 passo "3 médias por job"                "python3 analysis/tabela_jobs.py --dados $D/formal-20261028 --registro registro-formal.jsonl --out $F/medias-por-job/medias-por-job-formal.csv"
-passo "4 precisão (média e mediana)"    "python3 analysis/piloto_p20.py $D/formal-20261028 $A >/dev/null && python3 analysis/piloto_p20_mediana.py $D/formal-20261028 $A >/dev/null"
+passo "4 precisão (média e mediana)"    "python3 analysis/piloto_p20.py $D/formal-20261028 $A >/dev/null && python3 analysis/piloto_p20_mediana.py $D/formal-20261028 $A >/dev/null && cp $D/formal-20261028/CAMPANHA.json $D/formal-20261028/registro-formal.jsonl $A/"
 passo "5 ambiente"                      "python3 analysis/tabela_ambiente.py --formal $D/formal-20261028 --csv $F/ambiente/ambiente-hosts.csv --tex report/tabelas/ambiente.tex >/dev/null"
 passo "6 distribuição e controles"      "python3 analysis/repeticoes_formal.py --formal $D/formal-20261028 --out $F/distribuicao >/dev/null"
 passo "7 dados das figuras da Etapa 2"  "python3 analysis/figuras_etapa2_formal.py $D/formal-20261028 $A/condicoes.csv presentation/etapa2/figuras >/dev/null && R 'Rscript --vanilla analysis/figuras_etapa2_formal.R presentation/etapa2/figuras' >/dev/null 2>&1 && R 'Rscript --vanilla analysis/figura_slide_banda_formal.R $A/condicoes.csv presentation/etapa2/figuras/banda-h2d-k1-cidia-formal.png presentation/etapa2/figuras/banda-h2d-k1-cidia-formal.csv' >/dev/null 2>&1"
@@ -57,7 +57,7 @@ passo "13 campanhas complementares"     "python3 analysis/replicacao_temporal.py
 passo "14 resposta à pergunta"          "python3 analysis/resposta_pergunta.py >/dev/null"
 passo "15 cópia pela CPU, enlace, modelo em dados novos" "python3 analysis/memcpy_paginavel.py dados/diagnosticos/memcpy-host-20261102 $F/memcpy >/dev/null && python3 analysis/enlace_pcie.py dados/diagnosticos/enlace-pcie-20261103 $F/enlace >/dev/null && python3 analysis/validar_modelo_replicacao.py >/dev/null"
 passo "16 cadernos da resposta e das complementares" "Rmd analysis/caderno-etapa3-resposta.Rmd $F/resposta/caderno >/dev/null 2>&1 && Rmd analysis/caderno-etapa3-complementares.Rmd $F/complementares >/dev/null 2>&1"
-passo "17 tabelas do relatório"         "python3 analysis/tabelas_relatorio.py report/tabelas >/dev/null && python3 analysis/tabela_complementares.py >/dev/null"
+passo "17 tabelas do relatório"         "python3 analysis/tabelas_relatorio.py report/tabelas >/dev/null && python3 analysis/tabela_complementares.py >/dev/null && python3 analysis/sintese_resposta.py >/dev/null"
 passo "18 figuras do relatório"         "R 'Rscript --vanilla analysis/figuras_relatorio.R report/figuras' >/dev/null 2>&1"
 passo "19 auditoria das saídas"         "python3 analysis/auditar_saidas.py >/dev/null"
 passo "20 deck da Etapa 2"              "python3 scripts/montar_deck_etapa2.py >/dev/null"

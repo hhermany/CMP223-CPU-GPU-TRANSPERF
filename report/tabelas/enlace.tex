@@ -1,8 +1,8 @@
 % Gerado por analysis/enlace_pcie.py a partir de dados/diagnosticos/enlace-pcie-20261103.
 \begin{tabular}{llllrrrl}
 \toprule
-Host & GPU (barramento) & Negociado (elo mais lento) & Máx. GPU / porta raiz & Nominal & Fixada H2D & \% & Explicado \\
- & & & & (GB/s) & (GB/s) & nominal & pelo enlace \\
+Host & GPU (barramento) & Negociado (elo mais lento) & Máx. GPU / porta raiz & $BW_{\mathrm{PCIe,ref}}$ & Pinned H2D & $\eta_{\mathrm{link}}$ & Explicado \\
+ & & & & (GB/s) & (GB/s) & (\%) & pelo enlace \\
 \midrule
 beagle & 05:00.0 & Gen2$\times$8 & Gen2$\times$16 / Gen3$\times$8 & 4,0 & 3,17 & 79 & sim \\
 beagle & 42:00.0 & Gen2$\times$16 & Gen2$\times$16 / Gen3$\times$16 & 8,0 & 6,22 & 78 & sim \\
