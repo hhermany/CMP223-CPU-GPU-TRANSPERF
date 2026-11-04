@@ -11,8 +11,8 @@ Esta seção é o relatório de andamento pedido para a Etapa 2: o que mudou des
 Proposta & Situação \\
 \midrule
 Microbenchmark de cópias CUDA/HIP, sem kernel, H2D como foco e D2H como comparação & Feito, com as duas direções medidas no mesmo fatorial. \\
-Fatores B, M, D e K, com K dividindo o mesmo volume & Feito: fatorial completo de 160 condições, ordem embaralhada a cada repetição. \\
-Tempo e banda efetiva, com aquecimento, semente e ordem registrados & Feito; a banda é transformação do tempo, não uma segunda medição. \\
+Fatores B, M, D e K, com K dividindo o mesmo tamanho total B & Feito: fatorial completo de 160 condições, ordem embaralhada a cada repetição. \\
+Tempo e throughput efetivo, com aquecimento, semente e ordem registrados & Feito; o throughput efetivo é transformação do tempo, não uma segunda medição. \\
 Janela até o retorno da última chamada & Emendada: a janela termina numa sincronização final, para observar a conclusão da cópia; a mesma versão vale em todas as campanhas da Etapa 3. \\
 Número de execuções dimensionado por piloto para IC95\% de até 5\% & Feito: piloto de 220 jobs; meta atingida em 1.750 de 1.760 combinações. \\
 Onze configurações do PCAD & Feitas na campanha formal e nas complementares; o Poti2 ficou fora do ar de 29/10 a 03/11/2026 e foi medido depois de voltar. \\
@@ -38,8 +38,8 @@ Limite de jobs por usuário no Slurm & Hosts livres parados na fila & QoS curta 
 Nó bali2 sem o ambiente Guix & Falha ao iniciar & Excluído de todas as submissões. \\
 CPU 0 fixa, com a GPU no outro soquete em 4 hosts & Cópias atravessando a ligação entre soquetes & Experimento registrado: efeito de 8\% no Cidia, 5,1\% no Hype5, 0,5\% no Draco3 e 1,4\% no Grace2. \\
 Um job do Lunaris (833832) até 2,7 vezes mais lento & Sete condições fora da meta & Mantido nos dados; diagnóstico de 40 jobs: 0 casos (IC95\% 0 a 8,8\%). A regra registrada não detectava o próprio caso; regra secundária declarada como desvio. \\
-Cidia a 7,3~GB/s em Gen3 $\times$16 & Banda 39\% abaixo do par & Diagnóstico registrado: descartados defeito de placa, queda e erros do enlace; causa em aberto. \\
-Configuração de PCIe invisível sem acesso administrativo & \texttt{lspci -vvv} responde \emph{access denied}: MaxPayload e MaxReadReq não podem ser lidos & Registrado como limite da investigação do Cidia; leitura a pedir aos administradores do PCAD, a título informativo. \\
+Cidia a 7,3~GB/s em Gen3 $\times$16 & Throughput 39\% abaixo do par & Auditoria do enlace (03/11) descartou defeito de placa, queda e erros do enlace. Teste de concorrência sem privilégio (04/11, \texttt{diagnosticos/cidia-concorrencia-20261104/}): duas GPUs juntas dão 1,9 vez uma (limite é de cada GPU ou porta, não do nó); um kernel lendo a memória do host chega a 11,7~GB/s contra 7,9 da cópia -- o limite está no motor de cópia. Candidato: MaxReadReq do PCIe, só legível por administrador; leitura pedida em 04/11. \\
+Configuração de PCIe invisível sem acesso administrativo & \texttt{lspci -vvv} responde \emph{access denied}: MaxPayload e MaxReadReq não podem ser lidos & Registrado como limite da investigação do Cidia; leitura pedida aos administradores do PCAD em 04/11, a título informativo. \\
 Logs do Slurm fora do pacote de cada job & Lacuna de rastreabilidade & Arquivados com inventário: 1.582 arquivos, 3 com erro, todos eventos já registrados. \\
 Sem acesso administrativo aos nós & Frequência, turbo e clocks não fixados & Lidos antes e depois de cada job; não variaram dentro de cada host. \\
 Texto com afirmação acima dos dados (``menos de 1\%'') & Conclusão exagerada & Achado ao gerar a tabela a partir dos dados; corrigido para 2,2\% (Blaise). \\
@@ -49,11 +49,11 @@ Texto com afirmação acima dos dados (``menos de 1\%'') & Conclusão exagerada 
 
 \subsection{Avaliação das escolhas iniciais}
 \begin{itemize}
-\item \textbf{Níveis de volume.} A faixa de 1~KiB a 256~MiB cobre os dois regimes em todas as configurações: o volume de meia banda, de 27~KiB a 1,1~MiB, cai dentro dela. A razão 4 entre níveis é grossa perto desse ponto; o volume de meia banda observado teve de ser interpolado. Para a Etapa 3 não muda; num estudo novo, níveis mais finos entre 16~KiB e 4~MiB.
+\item \textbf{Níveis de tamanho.} A faixa de 1~KiB a 256~MiB cobre os dois regimes em todas as configurações: o $n_{1/2}$, de 27~KiB a 1,1~MiB, cai dentro dela. A razão 4 entre níveis é grossa perto desse ponto; o $n_{1/2}$ observado teve de ser interpolado. Para a Etapa 3 não muda; num estudo novo, níveis mais finos entre 16~KiB e 4~MiB.
 \item \textbf{Número de chamadas.} K de 1 a 64 separou bem o custo por chamada do custo por byte e permitiu ajustar o modelo.
-\item \textbf{Métrica.} O tempo visto pelo host inclui a chamada e a sincronização, que é o que uma aplicação paga. Um medidor por eventos da GPU concorda em até 2\% nos volumes grandes com memória fixada nas NVIDIA; nos pequenos, a diferença é o próprio custo da chamada.
+\item \textbf{Métrica.} O tempo visto pelo host inclui a chamada e a sincronização, que é o que uma aplicação paga. Um medidor por eventos da GPU concorda em até 2\% nos tamanhos grandes com memória pinned nas NVIDIA; nos pequenos, a diferença é o próprio custo da chamada.
 \item \textbf{Repetições e execuções.} N = 30 e J por host foram a escolha certa: o piloto mostrou que um job a mais custa quase o mesmo que 30 repetições a mais, e mais jobs também cobrem a variação entre alocações.
-\item \textbf{Plataformas.} As onze configurações permitiram mostrar que banda e custo por chamada são do sistema. Como os hosts diferem em muitos aspectos ao mesmo tempo, as causas não podem ser isoladas.
+\item \textbf{Plataformas.} As onze configurações permitiram mostrar que throughput e custo por chamada são do sistema. Como os hosts diferem em muitos aspectos ao mesmo tempo, as causas não podem ser isoladas.
 \item \textbf{Controle.} Fixar a primeira CPU permitida foi uma escolha ruim em 4 hosts; o certo é fixar uma CPU do nó NUMA da GPU, lido em \texttt{/sys}.
 \item \textbf{Workload.} A cópia síncrona isolada responde à pergunta, mas não cobre cópias assíncronas sobrepostas a computação.
 \end{itemize}
@@ -65,4 +65,4 @@ Sobre o método, três coisas mudaram meu modo de trabalhar. O piloto: dimension
 O que eu faria diferente: fixar a CPU no nó NUMA da GPU desde o início; usar níveis de volume mais finos entre 16~KiB e 4~MiB, onde a banda muda de regime; medir a cópia pela CPU junto com a transferência; e pedir cedo aos administradores a configuração de PCIe dos nós.}
 
 \subsection{O que falta para a entrega final}
-Pedir aos administradores do PCAD a leitura do \texttt{lspci -vvv} da GPU e da porta raiz do Cidia (informativo; não bloqueia a entrega), publicar dados e código com DOI e revisar o texto.
+A leitura do \texttt{lspci -vvv} da GPU e da porta raiz do Cidia foi pedida aos administradores do PCAD em 04/11/2026 (informativo; não bloqueia a entrega) e segue pendente de resposta. O nó Saude está fora do ar desde 03/11/2026; a auditoria do enlace e a medição da cópia pela CPU nesse host ficam declaradas como não feitas. Falta ainda publicar dados e código com DOI e revisar o texto.
