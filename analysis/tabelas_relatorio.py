@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tabelas LaTeX do relatório, geradas dos resultados versionados (biblioteca padrão).
 
-precisao.tex: por host, J, condições na meta (média e mediana por job) e maior semi-amplitude.
+precisao.tex: por host, J, condições na meta (média e mediana por job) e maior meia-largura relativa do IC95%.
 modelo.tex: parâmetros do modelo t = c0 + α·K + B/β (pinned, H2D e D2H) e erro nos jobs retidos.
 Uso, na raiz do repositório: tabelas_relatorio.py <diretório de saída>
 """

@@ -59,7 +59,7 @@ Valores lidos antes de cada job (`state-before.json`, `gpu_identity.txt`), resum
 | GPU NVIDIA: persistência e P-state | — | persistência ligada, P0 em todos; clocks e potência da GPU não fixados (exigiria root) |
 | Enlace PCIe | — | atual e máximo por host na Tabela de ambiente; lido fora das cópias (uma GPU ociosa da Cidia aparece em Gen1 com máximo Gen3) |
 | Versões | — | driver, runtime, compilador e kernel por host na Tabela de ambiente (`analysis/tabela_ambiente.py`) |
-| Temperatura, clock e potência da GPU | — | antes e depois de cada job (`gpu_identity.txt`, `state-*.json`), não durante as cópias |
+| Temperatura, clock e potência da GPU | — | uma vez, ao fim de cada job (`gpu_identity.txt`, consultas `nvidia-smi`/`amd-smi`), não durante as cópias; os `state-*.json` (antes e depois) têm só o estado da CPU e do nó (correção de 04/11/2026) |
 | Carga e memória do nó | — | `state-*.json` (loadavg, pressure, meminfo); nas campanhas de diagnóstico, também vmstat, buddyinfo e numastat (`diag-*.json`) |
 
 ## 5. Efeitos do ambiente já identificados ou em teste

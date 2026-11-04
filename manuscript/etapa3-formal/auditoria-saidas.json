@@ -125,9 +125,9 @@
    ]
   },
   "enlace-pcie-20261103": {
-   "execucoes": 14,
+   "execucoes": 17,
    "execucoes_com_falha": [],
-   "medicoes": 1120,
+   "medicoes": 1360,
    "medicoes_com_falha": 0,
    "err_nao_vazios": [
     "beagle-835219/transfer-0000:05:00.0.err",
@@ -139,6 +139,9 @@
     "cidia-835223/transfer-0000:af:00.0.err",
     "cidia-835223/transfer-0000:d8:00.0.err",
     "draco3-835225/transfer-0000:42:00.0.err",
+    "grace2-835226/transfer-0012:01:00.0.err",
+    "hype5-835221/transfer-0000:83:00.0.err",
+    "hype5-835221/transfer-0000:84:00.0.err",
     "lunaris-835229/transfer-0000:03:00.0.err",
     "lunaris-835229/transfer-0000:43:00.0.err",
     "poti2-835228/transfer-0000:01:00.0.err",

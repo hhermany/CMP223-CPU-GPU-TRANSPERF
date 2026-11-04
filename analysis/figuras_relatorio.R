@@ -41,7 +41,7 @@ p1 <- ggplot(pr, aes(100 * h, rot(node), colour = estimando)) + geom_vline(xinte
   geom_jitter(height = 0.18, width = 0, size = 0.6, alpha = 0.6) +
   scale_x_log10(breaks = c(0.001, 0.01, 0.1, 1, 5, 10), labels = function(x) format(x, decimal.mark = ",", scientific = FALSE, drop0trailing = TRUE, trim = TRUE)) +
   scale_colour_manual(values = c(`média` = "#1E1E1E", `mediana por job` = "#1f78b4"), name = NULL) +
-  labs(x = "semi-amplitude relativa do IC95% (%, escala log); meta: 5%", y = NULL) + tema
+  labs(x = "meia-largura relativa do IC95% (%, escala log); meta: 5%", y = NULL) + tema
 salva(p1, "fig-precisao.pdf", h = 4)
 
 # 2. Alocação de variação por host.
@@ -52,8 +52,8 @@ av <- read_csv(file.path(M, "alocacao-variacao.csv"), show_col_types = FALSE) |>
   group_by(node, grupo) |> summarise(pct = sum(pct), .groups = "drop") |>
   mutate(grupo = factor(grupo, levels = c("B", "K", "B × K", "M e interações", "D e interações", "job + resíduo")))
 p2 <- ggplot(av, aes(pct, rot(node), fill = grupo)) + geom_col(width = 0.7) +
-  scale_fill_manual(values = c("#1E1E1E", "#C60000", "#e76f51", "#8d99ae", "#bbbbbb", "#f4a261"), name = NULL) +
-  labs(x = "% da variação do log da latência", y = NULL) + tema
+  scale_fill_manual(values = c("#1E1E1E", "#C60000", "#1f78b4", "#8d99ae", "#bbbbbb", "#f4a261"), name = NULL) +
+  labs(x = "% da variação do log do tempo T (job + resíduo < 0,05%, invisível na escala)", y = NULL) + tema
 salva(p2, "fig-alocacao-variacao.pdf", h = 3.8)
 
 # 3. Pinned × pageable, comparação pareada com IC95%, K = 1.
@@ -85,7 +85,7 @@ pk <- read_csv("presentation/etapa2/figuras/variabilidade-pico.csv", show_col_ty
 lu <- read_csv("presentation/etapa2/figuras/variabilidade-lunaris.csv", show_col_types = FALSE) |> transmute(painel = "B. mediana de cada job (Lunaris, 256 KiB pageable D2H); x: job, em ordem de execução", x = ordem, y = relativa)
 p6 <- ggplot(bind_rows(pk, lu), aes(x, y)) + geom_hline(yintercept = 1, colour = "grey60") + geom_point(size = 1.2) +
   facet_wrap(~ painel, ncol = 1, scales = "free_x") + scale_y_log10() +
-  labs(x = NULL, y = "tempo relativo à mediana (escala log)") + tema
+  labs(x = "A: repetição dentro do job · B: job, em ordem de execução", y = "tempo relativo à mediana (escala log)") + tema
 salva(p6, "fig-variabilidade.pdf", h = 3.6)
 
 # 10. Distribuição: repetições dentro do job (r = tempo / mediana do job na condição) e médias de job entre jobs
@@ -152,7 +152,7 @@ if (dir.exists(R)) {
     scale_x_log10(breaks = 10^(-3:3), labels = c("0,001", "0,01", "0,1", "1", "10", "100", "1000")) +
     scale_colour_manual(values = c(NVIDIA = "#C60000", AMD = "#1f78b4"), name = NULL) +
     labs(x = expression("B / " * n[1/2] * ",  com " * n[1/2] == (c[0] + alpha) %.% beta * "  (escala log)"),
-         y = expression("banda medida / " * beta), shape = NULL) + tema
+         y = expression("throughput efetivo / " * beta), shape = NULL) + tema
   salva(p11, "fig-meia-banda.pdf", h = 3.4)
 
   # 12. Mesma GPU em sistemas diferentes, e GPUs diferentes no mesmo enlace. Memória fixada, K = 1, IC95%.
@@ -164,8 +164,8 @@ if (dir.exists(R)) {
   p12 <- ggplot(mg, aes(bytes / 1024, gbps, colour = rotulo)) +
     geom_ribbon(aes(ymin = lo, ymax = hi, fill = rotulo), colour = NA, alpha = 0.3, show.legend = FALSE) +
     geom_line() + geom_point(size = 0.7) + facet_wrap(~ painel, ncol = 3) + xb + expand_limits(y = 0) +
-    scale_colour_manual(values = c("#1E1E1E", "#C60000", "#1f78b4", "#e76f51", "#2a9d8f", "#8d99ae", "#f4a261"), name = NULL) +
-    scale_fill_manual(values = c("#1E1E1E", "#C60000", "#1f78b4", "#e76f51", "#2a9d8f", "#8d99ae", "#f4a261")) +
+    scale_colour_manual(values = c("#1E1E1E", "#C60000", "#1f78b4", "#6a3d9a", "#b15928", "#8d99ae", "#f4a261"), name = NULL) +
+    scale_fill_manual(values = c("#1E1E1E", "#C60000", "#1f78b4", "#6a3d9a", "#b15928", "#8d99ae", "#f4a261")) +
     guides(colour = guide_legend(ncol = 2)) +
     labs(x = "tamanho total B (escala log)", y = "throughput H2D pinned (GB/s)") + tema
   salva(p12, "fig-mesma-gpu.pdf", h = 3.8)
@@ -176,7 +176,7 @@ if (dir.exists(R)) {
     geom_line(aes(y = previsto)) + geom_pointrange(aes(ymin = lo, ymax = hi), size = 0.12) +
     facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10(breaks = c(1, 2, 5, 10, 20, 50)) +
     scale_colour_manual(values = c(`4` = "#f4a261", `16` = "#e76f51", `64` = "#C60000"), name = "K") +
-    labs(x = "volume total B (bytes, escala log)", y = "tempo com K chamadas / tempo com 1 (escala log)") + tema
+    labs(x = "tamanho total B (escala log)", y = "tempo com K chamadas / tempo com K = 1 (escala log)") + tema
   salva(p13, "fig-fracionamento.pdf", h = 5.2)
 
   # 14. Direção: t(D2H) / t(H2D) pareado por job, K = 1, IC95%. Abaixo de 1, D2H é mais rápido.
@@ -203,10 +203,14 @@ if (dir.exists(R)) {
 mp16 <- file.path(F, "memcpy/memcpy-paginavel.csv")
 if (file.exists(mp16)) {
   mc <- read_csv(mp16, show_col_types = FALSE)
+  # Um rótulo por host (no ponto H2D); hosts com o mesmo ponto (Poti2 e Tupi4) dividem o rótulo.
+  rot16 <- mc |> filter(direcao == "H2D") |> group_by(gx = round(log10(paginavel_GBps), 1), gy = round(log10(P2_sobreposto), 1)) |>
+    summarise(host = paste(sort(host), collapse = ", "), paginavel_GBps = mean(paginavel_GBps), P2_sobreposto = mean(P2_sobreposto), .groups = "drop")
   lim <- c(2, 30)
   p16 <- ggplot(mc, aes(paginavel_GBps, P2_sobreposto, shape = direcao)) +
     geom_abline(slope = 1, intercept = 0, colour = "grey40") + geom_point(size = 2.2, colour = "#C60000") +
-    geom_text(aes(label = host), size = 2.4, hjust = -0.2, vjust = 0.5, check_overlap = TRUE) +
+    geom_text(data = rot16, mapping = aes(paginavel_GBps, P2_sobreposto, label = host), inherit.aes = FALSE,
+              size = 2.4, hjust = -0.2, vjust = 0.6) +
     scale_x_log10(limits = lim) + scale_y_log10(limits = lim) + coord_equal() +
     labs(x = "throughput pageable medido na campanha formal (GB/s, log)", y = "previsto: min(throughput pinned, cópia pela CPU) (GB/s, log)", shape = NULL) + tema
   salva(p16, "fig-memcpy.pdf", w = 5.2, h = 4.6)

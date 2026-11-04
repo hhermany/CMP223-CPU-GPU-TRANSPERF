@@ -1,6 +1,39 @@
 # Ambiente reprodutível
 
-## Propósito
+## Etapa 3 (vigente)
+
+Esta seção descreve o fluxo que produziu os resultados do relatório final. As seções seguintes, a partir de
+"Histórico", descrevem o ambiente das Etapas 1 e 2 (benchmark v2, `benchmark/gpu_transfer_benchmark.cu`) e ficam só
+como registro: **não** reproduzem o protocolo da Etapa 3.
+
+**1. Medição (GPU, nós do PCAD via Slurm).** O benchmark é `benchmark/v3/gpu_transfer_benchmark.cu` (CUDA) ou
+`benchmark/v3/gpu_transfer_benchmark_hip.cpp` (HIP), compilado em cada job com o `nvcc`/`hipcc` do próprio nó (versões
+registradas no pacote do job). Cada campanha tem um plano em `workflow/*.json` e é submetida como corrente de
+dependências do Slurm por `scripts/submeter_piloto_v3.py --root <snapshot>`; cada job roda `scripts/executar_piloto_v3.py`,
+que mede as 160 condições N vezes em ordem sorteada por semente, confere o conteúdo de cada cópia, empacota o diretório
+do job (`.tar.gz` + `.sha256`) e acrescenta uma linha ao registro da campanha, inclusive em falha ou tempo esgotado. Os
+pacotes de todas as campanhas da Etapa 3 estão em `dados/campanhas/`; os estudos diagnósticos, em `dados/diagnosticos/`.
+Nenhum benchmark roda no nó de acesso.
+
+**2. Análise (CPU).** Python 3 da biblioteca padrão e R 4 com tidyverse e RMarkdown, de um pack Guix fixado (job 832008):
+manifesto em `guix-pack-832008/analysis-manifest.scm`, canais em `guix-pack-832008/bootstrap-channels.scm`, SHA256 do
+arquivo em `guix-pack-832008/analysis-runtime.tar.gz.sha256`. O pack não está no Git (tamanho); ele acompanha o pacote de
+entrega (`scripts/empacotar_etapa3_final.sbatch`) e o depósito no Zenodo. Para usá-lo: extraia o `.tar.gz` num diretório e
+defina `CMP223_RUNTIME=<diretório>/` antes de submeter os scripts `workflow/*.sbatch` ou a reconstrução. Os scripts
+montam o `/gnu/store` do pack com `unshare --user --mount`, sem root; o nó precisa permitir namespaces de usuário e ter
+o ponto de montagem `/gnu/store` (no PCAD, todos menos o bali2). Sem o pack, qualquer R ≥ 4.3 com readr, dplyr, tidyr,
+ggplot2, jsonlite, knitr e rmarkdown roda as mesmas análises, mas a igualdade byte a byte só é garantida com o pack.
+
+**3. Reconstrução (companion).** `sbatch scripts/reconstruir_resultados.sbatch` refaz, numa cópia limpa do commit, todas
+as tabelas, figuras e cadernos a partir de `dados/`, depois de apagar as saídas, e compara cada arquivo com o Git
+(relatórios em `reconstrucao/`).
+
+**4. Relatório.** LaTeX com a classe `acmart` v2.14 (`report/acmart.cls`), compilado no Overleaf a partir do zip gerado
+por `scripts/empacotar_overleaf.py`.
+
+# Histórico (Etapas 1 e 2)
+
+### Propósito
 
 Este diretório descreve como reproduzir o ambiente de ferramentas, o código e as
 campanhas do projeto CMP223 de transferência entre RAM e GPURAM.
@@ -14,7 +47,7 @@ A reprodução é dividida em duas camadas:
    GPU — a VM Sisyphus ou um nó alocado pelo Slurm no PCAD. O job Slurm
    detecta automaticamente qual dos dois toolchains o nó expõe.
 
-## Shell Nix para ferramentas de usuário
+### Shell Nix para ferramentas de usuário
 
 Na raiz do repositório:
 
@@ -27,7 +60,7 @@ nix \
 A shell Nix fornece ferramentas de usuário definidas em `flake.nix`. A revisão
 exata do conjunto de pacotes é registrada em `flake.lock`.
 
-## Compilação e execução CUDA
+### Compilação e execução CUDA
 
 Na VM Sisyphus, a execução CUDA deve ocorrer fora da shell Nix atual:
 
@@ -51,7 +84,7 @@ O binário compilado é um produto local e é ignorado pelo Git. O código-fonte
 o comando, o commit, a configuração Nix e os metadados do ambiente são
 preservados na campanha.
 
-## Compilação e execução ROCm (AMD)
+### Compilação e execução ROCm (AMD)
 
 Equivalente ao fluxo CUDA acima, trocando o compilador e o binário:
 
@@ -74,7 +107,7 @@ python3 scripts/coletar_campanha.py \
 **Não verificado**: este fluxo ainda não foi executado em hardware AMD real (sem GPU AMD disponível no
 ambiente onde o código foi escrito) — ver `benchmark/README.md`, "Verificação pendente".
 
-## Verificação do ambiente
+### Verificação do ambiente
 
 Antes de compilar ou medir (NVIDIA):
 
@@ -96,7 +129,7 @@ rocm-smi --showproductname
 
 As versões observadas de CUDA/ROCm, driver e GPU devem ser registradas pela campanha.
 
-## Resultado da validação Nix/CUDA
+### Resultado da validação Nix/CUDA
 
 Em 2026-09-04, a shell Nix forneceu corretamente Python, Git, `jq`, GNU
 coreutils e GNU tar. Porém, compilar/executar CUDA dentro de `nix develop`
@@ -108,7 +141,7 @@ usuário e análise, enquanto `nvcc` e o benchmark usam o ambiente CUDA do host.
 Essa separação é registrada explicitamente, em vez de assumir uma compatibilidade
 não demonstrada.
 
-## Reprodução de uma campanha
+### Reprodução de uma campanha
 
 1. Obter o commit Git indicado em `git_revision.txt`.
 2. Consultar a cópia de `flake.nix`, `flake.lock` e `nix_version.txt` incluída
@@ -123,7 +156,7 @@ Throughput não deve ser esperado como idêntico entre GPU, driver, enlace PCIe,
 CPU/NUMA, carga do sistema ou política de escalonamento diferentes. Esses
 fatores são parte da caracterização da campanha.
 
-## PCAD
+### PCAD
 
 A caracterização realizada em 2026-09-05 no nó `poti4` confirmou que o GNU
 Guix institucional está disponível no nó de computação, enquanto Nix não está
@@ -163,7 +196,7 @@ Git e administração do Slurm. Consulte
 integração Guix–CUDA original, e `analysis/resultados-comparativos.md` para os
 resultados das 5 campanhas de validação NVIDIA já executadas.
 
-## Orquestração do pipeline (Snakemake)
+### Orquestração do pipeline (Snakemake)
 
 O `Snakefile` na raiz do repositório orquestra o pipeline (preflight →
 piloto → dimensionar N → campanha de validação → validar → relatório),

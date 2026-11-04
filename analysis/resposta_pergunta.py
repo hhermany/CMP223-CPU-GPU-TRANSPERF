@@ -106,9 +106,9 @@ TIMES = r'$\times$'
 br = lambda x, d=1: f'{float(x):.{d}f}'.replace('.', ',')
 kib = lambda x: f'{int(x) // 1024}~MiB' if int(x) >= 1024 else f'{int(x)}~KiB'
 L = ['% Gerado por analysis/resposta_pergunta.py a partir dos resultados formais e do modelo (manuscript/etapa3-formal).',
-     '% Entre parênteses, a banda H2D fixada em 256 MiB como fração da banda nominal do enlace.',
+     '% Entre parênteses, eta_link: throughput H2D pinned em 256 MiB dividido por BW_PCIe,ref do enlace negociado.',
      r'\begin{tabular}{lllrrrrrrrr}', r'\toprule',
-     r'Host & GPU & Enlace (\% nominal) & 1~KiB & $\alpha$ & \multicolumn{2}{c}{Fixada (GB/s)} & \multicolumn{2}{c}{Paginável (GB/s)} & \multicolumn{2}{c}{Meia banda (KiB)} \\',
+     r'Host & GPU & Enlace ($\eta_{\mathrm{link}}$) & 1~KiB & $\alpha$ & \multicolumn{2}{c}{Pinned (GB/s)} & \multicolumn{2}{c}{Pageable (GB/s)} & \multicolumn{2}{c}{$n_{1/2}$ (KiB)} \\',
      r'\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}',
      r' & & & ($\mu$s) & ($\mu$s) & H2D & D2H & H2D & D2H & prevista & observada \\', r'\midrule']
 for f in ficha:

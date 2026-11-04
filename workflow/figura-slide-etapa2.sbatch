@@ -11,7 +11,7 @@
 #SBATCH --exclude=bali2
 #SBATCH --output=presentation/etapa2/figuras/figura-slide-%j.log
 set -euo pipefail
-RUNTIME=${CMP223_RUNTIME:-/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008}
+RUNTIME=${CMP223_RUNTIME:-$HOME/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008}
 IN=${1:-manuscript/base-cientifica-v3-20261026/conditions.csv}
 OUT=presentation/etapa2/figuras
 SCRIPT=${2:-analysis/figura_slide_banda.R}

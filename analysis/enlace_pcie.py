@@ -69,8 +69,8 @@ TIMES = r'$\times$'
 fx = lambda x: str(x).replace('.', ',').replace('×', TIMES)
 T = ['% Gerado por analysis/enlace_pcie.py a partir de dados/diagnosticos/enlace-pcie-20261103.',
      r'\begin{tabular}{llllrrrl}', r'\toprule',
-     r'Host & GPU (barramento) & Negociado (elo mais lento) & Máx. GPU / porta raiz & Nominal & Fixada H2D & \% & Explicado \\',
-     r' & & & & (GB/s) & (GB/s) & nominal & pelo enlace \\', r'\midrule']
+     r'Host & GPU (barramento) & Negociado (elo mais lento) & Máx. GPU / porta raiz & $BW_{\mathrm{PCIe,ref}}$ & Pinned H2D & $\eta_{\mathrm{link}}$ & Explicado \\',
+     r' & & & & (GB/s) & (GB/s) & (\%) & pelo enlace \\', r'\midrule']
 for l in linhas:
     neg = l['elo_mais_lento'].split(' (')[0]
     T.append(f"{l['host']} & {l['gpu'][5:]} & {fx(neg)} & {fx(l['max_gpu'])} / {fx(l['max_porta_raiz'])} & {fx(l['nominal_GBps'])} & {fx(l['fixada_H2D_GBps'])} & {l['pct_nominal_H2D']} & {l['L1_explicado']} \\\\")

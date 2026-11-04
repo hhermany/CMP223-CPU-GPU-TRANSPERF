@@ -366,7 +366,7 @@ display: none;
 comparação de alternativas e alocação de variação</h1>
 <h3 class="subtitle">CMP223 — Transferências RAM–GPU no PCAD · Henrique
 Hermany · PPGC/UFRGS</h3>
-<h4 class="date">Gerado em 01/11/2026 22:43 -03</h4>
+<h4 class="date">Gerado em 04/11/2026 00:20 -03</h4>
 
 </div>
 
@@ -385,6 +385,16 @@ Comparação de alternativas com IC: pinned × pageable e K × K =
 1</a></li>
 <li><a href="#alocação-de-variação-no-fatorial-anova" id="toc-alocação-de-variação-no-fatorial-anova">3. Alocação de variação
 no fatorial (ANOVA)</a></li>
+<li><a href="#comparações-múltiplas-correção-de-holm" id="toc-comparações-múltiplas-correção-de-holm">4. Comparações
+múltiplas: correção de Holm</a></li>
+<li><a href="#validação-do-modelo-deixando-um-tamanho-de-fora" id="toc-validação-do-modelo-deixando-um-tamanho-de-fora">5. Validação do
+modelo deixando um tamanho de fora</a></li>
+<li><a href="#interações-priorizadas-na-proposta" id="toc-interações-priorizadas-na-proposta">6. Interações priorizadas na
+proposta</a></li>
+<li><a href="#eficiência-do-enlace-por-condição" id="toc-eficiência-do-enlace-por-condição">7. Eficiência do enlace por
+condição</a></li>
+<li><a href="#precisão-com-poucos-jobs-bootstrap" id="toc-precisão-com-poucos-jobs-bootstrap">8. Precisão com poucos jobs:
+bootstrap</a></li>
 <li><a href="#limites" id="toc-limites">Limites</a></li>
 <li><a href="#proveniência" id="toc-proveniência">Proveniência</a></li>
 </ul>
@@ -990,10 +1000,11 @@ sistemática é a mesma que motiva o modelo de dois regimes.</p>
 buffer intermediário). Testamos dois regimes: o mesmo modelo ajustado
 separadamente abaixo e a partir de um volume de corte B*. <strong>B* é
 escolhido só nos jobs de ajuste</strong> (menor erro relativo mediano no
-próprio ajuste, entre os 8 cortes possíveis); a avaliação continua nos
-jobs retidos.</p>
+próprio ajuste, entre os 7 cortes que deixam ao menos 3 tamanhos abaixo
+e 2 acima, para que os dois regimes tenham c₀, α e β identificáveis); a
+avaliação continua nos jobs retidos.</p>
 <pre class="r"><code>dois &lt;- d |&gt; group_by(node, memory, direction) |&gt; group_modify(function(g, key) {
-  tr &lt;- filter(g, treino); te &lt;- filter(g, !treino); cortes &lt;- sort(unique(g$bytes))[3:10]
+  tr &lt;- filter(g, treino); te &lt;- filter(g, !treino); cortes &lt;- sort(unique(g$bytes))[3:9]
   erro_corte &lt;- sapply(cortes, function(b) {
     e1 &lt;- erro_teste(ajusta(filter(tr, bytes &lt; b)), filter(tr, bytes &lt; b)); e2 &lt;- erro_teste(ajusta(filter(tr, bytes &gt;= b)), filter(tr, bytes &gt;= b))
     median(abs(c(e1$rel, e2$rel))) })
@@ -1034,7 +1045,7 @@ dois |&gt; group_by(memory, direction) |&gt; summarise(
 <td align="left">11.3%</td>
 <td align="left">3.6%</td>
 <td align="left">55.5%</td>
-<td align="left">55.1%</td>
+<td align="left">50.3%</td>
 </tr>
 <tr class="even">
 <td align="left">pageable</td>
@@ -1544,6 +1555,1009 @@ do job 833832. Em escala log, as diferenças entre alocações são pequenas
 diante dos efeitos dos fatores, embora possam levar uma condição pequena
 para fora da meta de precisão.</p>
 </div>
+<div id="comparações-múltiplas-correção-de-holm" class="section level2">
+<h2>4. Comparações múltiplas: correção de Holm</h2>
+<p>As 880 comparações pinned × pageable e as 1.320 comparações K × K = 1
+da Seção 2 usam IC95% individuais. Com tantas comparações, algumas
+excluiriam a igualdade só por acaso. Para cada família, calculamos o
+valor-p do teste t pareado (o mesmo log da razão das médias de job) e o
+ajuste de Holm, que controla a probabilidade de ao menos um falso
+positivo na família inteira.</p>
+<pre class="r"><code>pv &lt;- function(x) { J &lt;- length(x); 2 * pt(-abs(mean(x) / (sd(x) / sqrt(J))), J - 1) }
+p_pp &lt;- d |&gt; select(node, job, bytes, direction, k, memory, mean_ms) |&gt; pivot_wider(names_from = memory, values_from = mean_ms) |&gt;
+  mutate(lr = log(pageable / pinned)) |&gt; group_by(node, direction, k, bytes) |&gt;
+  summarise(media_log = mean(lr), p = pv(lr), .groups = &quot;drop&quot;) |&gt; mutate(familia = &quot;pinned × pageable&quot;)
+p_kk &lt;- d |&gt; select(node, job, bytes, memory, direction, k, mean_ms) |&gt; group_by(node, job, bytes, memory, direction) |&gt;
+  mutate(lr = log(mean_ms / mean_ms[k == 1])) |&gt; ungroup() |&gt; filter(k &gt; 1) |&gt; group_by(node, memory, direction, k, bytes) |&gt;
+  summarise(media_log = mean(lr), p = pv(lr), .groups = &quot;drop&quot;) |&gt; mutate(familia = &quot;K × K = 1&quot;)
+mc &lt;- bind_rows(p_pp, p_kk) |&gt; group_by(familia) |&gt; mutate(p_holm = p.adjust(p, &quot;holm&quot;)) |&gt; ungroup() |&gt;
+  mutate(sentido = case_when(familia == &quot;pinned × pageable&quot; &amp; media_log &gt; 0 ~ &quot;pinned mais rápido&quot;,
+                             familia == &quot;pinned × pageable&quot; ~ &quot;pageable mais rápido&quot;,
+                             media_log &gt; 0 ~ &quot;K maior mais lento&quot;, TRUE ~ &quot;K maior mais rápido&quot;))
+salvar(mc, &quot;comparacoes-multiplas.csv&quot;)
+res_mc &lt;- mc |&gt; group_by(familia, sentido) |&gt;
+  summarise(comparacoes = n(), `p &lt; 0,05` = sum(p &lt; 0.05), `Holm &lt; 0,05` = sum(p_holm &lt; 0.05), .groups = &quot;drop&quot;)
+h2 &lt;- mc |&gt; filter(familia == &quot;pinned × pageable&quot;, direction == &quot;H2D&quot;, bytes &lt;= 16384, !node %in% c(&quot;lunaris&quot;, &quot;sirius&quot;)) |&gt;
+  group_by(k) |&gt; summarise(comparacoes = n(), `pageable mais rápido, p &lt; 0,05` = sum(sentido == &quot;pageable mais rápido&quot; &amp; p &lt; 0.05),
+                           `pageable mais rápido, Holm &lt; 0,05` = sum(sentido == &quot;pageable mais rápido&quot; &amp; p_holm &lt; 0.05), .groups = &quot;drop&quot;)
+salvar(bind_rows(res_mc, h2 |&gt; mutate(familia = &quot;H2 (NVIDIA, H2D, B ≤ 16 KiB)&quot;, k = as.character(k))), &quot;comparacoes-multiplas-resumo.csv&quot;)
+knitr::kable(res_mc, caption = &quot;Comparações que excluem a igualdade, sem e com ajuste de Holm&quot;)</code></pre>
+<table>
+<caption>Comparações que excluem a igualdade, sem e com ajuste de
+Holm</caption>
+<colgroup>
+<col width="25%" />
+<col width="29%" />
+<col width="16%" />
+<col width="12%" />
+<col width="16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">familia</th>
+<th align="left">sentido</th>
+<th align="right">comparacoes</th>
+<th align="right">p &lt; 0,05</th>
+<th align="right">Holm &lt; 0,05</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">K × K = 1</td>
+<td align="left">K maior mais lento</td>
+<td align="right">1312</td>
+<td align="right">1310</td>
+<td align="right">1310</td>
+</tr>
+<tr class="even">
+<td align="left">K × K = 1</td>
+<td align="left">K maior mais rápido</td>
+<td align="right">8</td>
+<td align="right">7</td>
+<td align="right">7</td>
+</tr>
+<tr class="odd">
+<td align="left">pinned × pageable</td>
+<td align="left">pageable mais rápido</td>
+<td align="right">165</td>
+<td align="right">161</td>
+<td align="right">161</td>
+</tr>
+<tr class="even">
+<td align="left">pinned × pageable</td>
+<td align="left">pinned mais rápido</td>
+<td align="right">715</td>
+<td align="right">712</td>
+<td align="right">711</td>
+</tr>
+</tbody>
+</table>
+<pre class="r"><code>knitr::kable(h2, caption = &quot;Refutação de H2: NVIDIA, H2D, B até 16 KiB (9 hosts × 3 tamanhos por K)&quot;)</code></pre>
+<table>
+<caption>Refutação de H2: NVIDIA, H2D, B até 16 KiB (9 hosts × 3
+tamanhos por K)</caption>
+<colgroup>
+<col width="3%" />
+<col width="15%" />
+<col width="38%" />
+<col width="42%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="right">k</th>
+<th align="right">comparacoes</th>
+<th align="right">pageable mais rápido, p &lt; 0,05</th>
+<th align="right">pageable mais rápido, Holm &lt; 0,05</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">1</td>
+<td align="right">27</td>
+<td align="right">26</td>
+<td align="right">26</td>
+</tr>
+<tr class="even">
+<td align="right">4</td>
+<td align="right">27</td>
+<td align="right">27</td>
+<td align="right">27</td>
+</tr>
+<tr class="odd">
+<td align="right">16</td>
+<td align="right">27</td>
+<td align="right">27</td>
+<td align="right">27</td>
+</tr>
+<tr class="even">
+<td align="right">64</td>
+<td align="right">27</td>
+<td align="right">27</td>
+<td align="right">27</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretação (escrita depois de ver o resultado).</strong> A
+correção quase não muda as contagens: das comparações que excluíam a
+igualdade sem correção, só uma pinned × pageable deixa de excluir com
+Holm. Os efeitos são grandes diante da precisão alcançada (meia-largura
+de poucos por cento), e os valores-p, minúsculos; a multiplicidade não
+explica nenhuma conclusão do relatório. A refutação de H2 sobrevive: nas
+NVIDIA, em H2D até 16 KiB, a pageable é mais rápida com Holm em 26 de 27
+combinações com K = 1 e em todas com K &gt; 1.</p>
+</div>
+<div id="validação-do-modelo-deixando-um-tamanho-de-fora" class="section level2">
+<h2>5. Validação do modelo deixando um tamanho de fora</h2>
+<p>A divisão em jobs ímpares (ajuste) e pares (teste) testa a
+estabilidade entre alocações, mas as 40 combinações (B, K) do teste são
+as mesmas do ajuste. Para testar a previsão de um tamanho que o ajuste
+não viu, refazemos o ajuste sem um nível de B de cada vez (nos jobs
+ímpares) e prevemos esse nível nos jobs pares. No menor e no maior B a
+previsão é uma extrapolação; nos demais, uma interpolação.</p>
+<pre class="r"><code>lobo &lt;- d |&gt; group_by(node, memory, direction) |&gt; group_modify(function(g, key) {
+  bind_rows(lapply(sort(unique(g$bytes)), function(b)
+    erro_teste(ajusta(filter(g, treino, bytes != b)), filter(g, !treino, bytes == b)) |&gt; mutate(B_fora = b)))
+}) |&gt; ungroup() |&gt; mutate(fabricante = ifelse(node %in% c(&quot;lunaris&quot;, &quot;sirius&quot;), &quot;AMD&quot;, &quot;NVIDIA&quot;))
+salvar(lobo, &quot;validacao-sem-um-B.csv&quot;)
+base &lt;- erros1 |&gt; mutate(fabricante = ifelse(node %in% c(&quot;lunaris&quot;, &quot;sirius&quot;), &quot;AMD&quot;, &quot;NVIDIA&quot;)) |&gt; group_by(fabricante, memory) |&gt;
+  summarise(`com todos os B (%)` = round(100 * median(abs(rel)), 1), .groups = &quot;drop&quot;)
+res_lobo &lt;- lobo |&gt; mutate(caso = case_when(B_fora == min(B_fora) ~ &quot;menor B (extrapolação)&quot;, B_fora == max(B_fora) ~ &quot;maior B (extrapolação)&quot;,
+                                            TRUE ~ &quot;B intermediário (interpolação)&quot;)) |&gt;
+  group_by(fabricante, memory, caso) |&gt; summarise(`erro mediano (%)` = round(100 * median(abs(rel)), 1),
+                                                  `erro p90 (%)` = round(100 * quantile(abs(rel), 0.9), 1), .groups = &quot;drop&quot;) |&gt;
+  left_join(base, by = c(&quot;fabricante&quot;, &quot;memory&quot;))
+salvar(res_lobo, &quot;validacao-sem-um-B-resumo.csv&quot;)
+knitr::kable(res_lobo, caption = &quot;Erro relativo da previsão do tamanho deixado de fora, nos jobs retidos&quot;)</code></pre>
+<table>
+<caption>Erro relativo da previsão do tamanho deixado de fora, nos jobs
+retidos</caption>
+<colgroup>
+<col width="11%" />
+<col width="9%" />
+<col width="31%" />
+<col width="17%" />
+<col width="13%" />
+<col width="19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">fabricante</th>
+<th align="left">memory</th>
+<th align="left">caso</th>
+<th align="right">erro mediano (%)</th>
+<th align="right">erro p90 (%)</th>
+<th align="right">com todos os B (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">AMD</td>
+<td align="left">pageable</td>
+<td align="left">B intermediário (interpolação)</td>
+<td align="right">12.5</td>
+<td align="right">47.6</td>
+<td align="right">12.3</td>
+</tr>
+<tr class="even">
+<td align="left">AMD</td>
+<td align="left">pageable</td>
+<td align="left">maior B (extrapolação)</td>
+<td align="right">28.6</td>
+<td align="right">56.9</td>
+<td align="right">12.3</td>
+</tr>
+<tr class="odd">
+<td align="left">AMD</td>
+<td align="left">pageable</td>
+<td align="left">menor B (extrapolação)</td>
+<td align="right">8.2</td>
+<td align="right">37.4</td>
+<td align="right">12.3</td>
+</tr>
+<tr class="even">
+<td align="left">AMD</td>
+<td align="left">pinned</td>
+<td align="left">B intermediário (interpolação)</td>
+<td align="right">15.4</td>
+<td align="right">44.7</td>
+<td align="right">13.4</td>
+</tr>
+<tr class="odd">
+<td align="left">AMD</td>
+<td align="left">pinned</td>
+<td align="left">maior B (extrapolação)</td>
+<td align="right">9.0</td>
+<td align="right">15.5</td>
+<td align="right">13.4</td>
+</tr>
+<tr class="even">
+<td align="left">AMD</td>
+<td align="left">pinned</td>
+<td align="left">menor B (extrapolação)</td>
+<td align="right">17.7</td>
+<td align="right">49.8</td>
+<td align="right">13.4</td>
+</tr>
+<tr class="odd">
+<td align="left">NVIDIA</td>
+<td align="left">pageable</td>
+<td align="left">B intermediário (interpolação)</td>
+<td align="right">11.1</td>
+<td align="right">28.8</td>
+<td align="right">8.6</td>
+</tr>
+<tr class="even">
+<td align="left">NVIDIA</td>
+<td align="left">pageable</td>
+<td align="left">maior B (extrapolação)</td>
+<td align="right">22.7</td>
+<td align="right">37.5</td>
+<td align="right">8.6</td>
+</tr>
+<tr class="odd">
+<td align="left">NVIDIA</td>
+<td align="left">pageable</td>
+<td align="left">menor B (extrapolação)</td>
+<td align="right">7.7</td>
+<td align="right">16.4</td>
+<td align="right">8.6</td>
+</tr>
+<tr class="even">
+<td align="left">NVIDIA</td>
+<td align="left">pinned</td>
+<td align="left">B intermediário (interpolação)</td>
+<td align="right">1.8</td>
+<td align="right">8.7</td>
+<td align="right">1.6</td>
+</tr>
+<tr class="odd">
+<td align="left">NVIDIA</td>
+<td align="left">pinned</td>
+<td align="left">maior B (extrapolação)</td>
+<td align="right">1.3</td>
+<td align="right">2.4</td>
+<td align="right">1.6</td>
+</tr>
+<tr class="even">
+<td align="left">NVIDIA</td>
+<td align="left">pinned</td>
+<td align="left">menor B (extrapolação)</td>
+<td align="right">4.8</td>
+<td align="right">12.4</td>
+<td align="right">1.6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretação (escrita depois de ver o resultado).</strong>
+Com memória pinned nas NVIDIA, o modelo prevê um tamanho que não viu
+quase tão bem quanto os que viu: 1,8% de erro mediano na interpolação
+contra 1,6% com todos os níveis, e 1,3% ao extrapolar para 256 MiB. A
+extrapolação para 1 KiB é pior (4,8%), porque nesse tamanho o tempo é
+quase só custo fixo e c₀ e α passam a ser estimados só a partir de 4
+KiB. Com memória pageable (um regime) e nas AMD o erro é alto em
+qualquer caso, como já mostravam a Seção 1 e o modelo de dois regimes:
+ali o modelo linear é uma aproximação grosseira.</p>
+</div>
+<div id="interações-priorizadas-na-proposta" class="section level2">
+<h2>6. Interações priorizadas na proposta</h2>
+<p>A proposta priorizou M × K, B × K, B × M e B × D. A tabela mostra a
+porcentagem da variação total do log do tempo explicada por cada um
+desses termos e pelos efeitos principais, por host (mesma ANOVA da Seção
+3).</p>
+<pre class="r"><code>pri &lt;- c(bytes = &quot;B&quot;, k = &quot;K&quot;, memory = &quot;M&quot;, direction = &quot;D&quot;, `bytes:k` = &quot;B × K&quot;, `bytes:memory` = &quot;B × M&quot;, `memory:k` = &quot;M × K&quot;, `bytes:direction` = &quot;B × D&quot;)
+it &lt;- av |&gt; filter(termo %in% names(pri)) |&gt; mutate(termo = factor(pri[termo], levels = pri)) |&gt; select(node, termo, pct) |&gt;
+  pivot_wider(names_from = termo, values_from = pct)
+salvar(it, &quot;interacoes-priorizadas.csv&quot;)
+it |&gt; mutate(across(-node, ~ signif(.x, 2))) |&gt; knitr::kable(caption = &quot;% da variação do log do tempo, por termo e host&quot;)</code></pre>
+<table>
+<caption>% da variação do log do tempo, por termo e host</caption>
+<thead>
+<tr class="header">
+<th align="left">node</th>
+<th align="right">B</th>
+<th align="right">M</th>
+<th align="right">D</th>
+<th align="right">K</th>
+<th align="right">B × M</th>
+<th align="right">B × D</th>
+<th align="right">B × K</th>
+<th align="right">M × K</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">beagle</td>
+<td align="right">90</td>
+<td align="right">0.19</td>
+<td align="right">4.6e-05</td>
+<td align="right">5.4</td>
+<td align="right">0.12</td>
+<td align="right">0.044</td>
+<td align="right">4.0</td>
+<td align="right">0.00073</td>
+</tr>
+<tr class="even">
+<td align="left">blaise</td>
+<td align="right">82</td>
+<td align="right">0.20</td>
+<td align="right">5.2e-04</td>
+<td align="right">11.0</td>
+<td align="right">0.15</td>
+<td align="right">0.030</td>
+<td align="right">5.8</td>
+<td align="right">0.00290</td>
+</tr>
+<tr class="odd">
+<td align="left">cidia</td>
+<td align="right">87</td>
+<td align="right">0.60</td>
+<td align="right">2.8e-03</td>
+<td align="right">7.0</td>
+<td align="right">0.31</td>
+<td align="right">0.022</td>
+<td align="right">4.6</td>
+<td align="right">0.02000</td>
+</tr>
+<tr class="even">
+<td align="left">draco3</td>
+<td align="right">83</td>
+<td align="right">0.96</td>
+<td align="right">3.1e-02</td>
+<td align="right">8.5</td>
+<td align="right">0.85</td>
+<td align="right">0.190</td>
+<td align="right">5.2</td>
+<td align="right">0.04100</td>
+</tr>
+<tr class="odd">
+<td align="left">grace2</td>
+<td align="right">75</td>
+<td align="right">0.75</td>
+<td align="right">8.7e-02</td>
+<td align="right">17.0</td>
+<td align="right">0.49</td>
+<td align="right">0.027</td>
+<td align="right">7.3</td>
+<td align="right">0.02000</td>
+</tr>
+<tr class="even">
+<td align="left">hype5</td>
+<td align="right">82</td>
+<td align="right">0.24</td>
+<td align="right">7.1e-03</td>
+<td align="right">11.0</td>
+<td align="right">0.17</td>
+<td align="right">0.022</td>
+<td align="right">6.0</td>
+<td align="right">0.00380</td>
+</tr>
+<tr class="odd">
+<td align="left">lunaris</td>
+<td align="right">63</td>
+<td align="right">1.40</td>
+<td align="right">2.6e-02</td>
+<td align="right">23.0</td>
+<td align="right">1.20</td>
+<td align="right">0.030</td>
+<td align="right">10.0</td>
+<td align="right">0.01800</td>
+</tr>
+<tr class="even">
+<td align="left">poti2</td>
+<td align="right">82</td>
+<td align="right">0.55</td>
+<td align="right">5.6e-02</td>
+<td align="right">11.0</td>
+<td align="right">0.28</td>
+<td align="right">0.023</td>
+<td align="right">6.0</td>
+<td align="right">0.00900</td>
+</tr>
+<tr class="odd">
+<td align="left">saude</td>
+<td align="right">83</td>
+<td align="right">0.34</td>
+<td align="right">3.9e-03</td>
+<td align="right">10.0</td>
+<td align="right">0.23</td>
+<td align="right">0.066</td>
+<td align="right">5.7</td>
+<td align="right">0.00870</td>
+</tr>
+<tr class="even">
+<td align="left">sirius</td>
+<td align="right">66</td>
+<td align="right">0.81</td>
+<td align="right">3.3e-03</td>
+<td align="right">24.0</td>
+<td align="right">0.66</td>
+<td align="right">0.016</td>
+<td align="right">8.6</td>
+<td align="right">0.00120</td>
+</tr>
+<tr class="odd">
+<td align="left">tupi4</td>
+<td align="right">82</td>
+<td align="right">0.53</td>
+<td align="right">4.9e-02</td>
+<td align="right">11.0</td>
+<td align="right">0.25</td>
+<td align="right">0.020</td>
+<td align="right">6.1</td>
+<td align="right">0.00680</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretação (escrita depois de ver o resultado).</strong>
+Na escala da alocação de variação, só B × K pesa (4% a 10%): o custo de
+cada chamada adicional importa nas cópias pequenas e some nas grandes. B
+× M fica abaixo de 1,3% e M × K abaixo de 0,05%. Isso não quer dizer que
+o modo da memória importe pouco: a faixa de B, de 2¹⁸, domina a soma de
+quadrados do log do tempo, e o efeito de M, embora menor em escala log,
+muda de sinal com B (Seção 2). A alocação depende da faixa de níveis
+escolhida; a comparação pareada é a evidência adequada para a interação
+B × M.</p>
+</div>
+<div id="eficiência-do-enlace-por-condição" class="section level2">
+<h2>7. Eficiência do enlace por condição</h2>
+<p>A proposta definiu η_link = BW / BW_PCIe,ref, com BW_PCIe,ref =
+R·L·η_enc/8 (η_enc = 8/10 em Gen2 e 128/130 em Gen3 e Gen4), usando a
+geração e a largura negociadas da GPU usada (tabela de ambiente).
+Calculamos η_link para todas as 160 condições de cada host a partir da
+média formal.</p>
+<pre class="r"><code>en &lt;- read_csv(params$enlace, show_col_types = FALSE) |&gt; transmute(node = host, enlace)
+taxa &lt;- c(Gen1 = 2.5, Gen2 = 5, Gen3 = 8, Gen4 = 16)
+ref &lt;- en |&gt; mutate(R = taxa[sub(&quot; .*&quot;, &quot;&quot;, enlace)], L = as.numeric(sub(&quot;^.*[^0-9]([0-9]+)$&quot;, &quot;\\1&quot;, enlace)),
+                    ref_GBps = R * L * ifelse(R &lt;= 5, 0.8, 128 / 130) / 8)
+stopifnot(!anyNA(ref$ref_GBps))
+eta &lt;- d |&gt; group_by(node, bytes, memory, direction, k) |&gt; summarise(t_ms = mean(mean_ms), .groups = &quot;drop&quot;) |&gt;
+  mutate(bw_GBps = bytes / (t_ms * 1e-3) / 1e9) |&gt; left_join(select(ref, node, enlace, ref_GBps), by = &quot;node&quot;) |&gt;
+  mutate(eta_link = 100 * bw_GBps / ref_GBps)
+salvar(eta, &quot;eta-link-condicoes.csv&quot;)
+eta |&gt; filter(k == 1, bytes %in% c(4096, 65536, 1048576, 268435456)) |&gt;
+  mutate(B = c(`4096` = &quot;4 KiB&quot;, `65536` = &quot;64 KiB&quot;, `1048576` = &quot;1 MiB&quot;, `268435456` = &quot;256 MiB&quot;)[as.character(bytes)]) |&gt;
+  select(node, enlace, memory, direction, B, eta_link) |&gt; mutate(eta_link = round(eta_link)) |&gt;
+  pivot_wider(names_from = B, values_from = eta_link) |&gt; knitr::kable(caption = &quot;η_link (%) com K = 1&quot;)</code></pre>
+<table>
+<caption>η_link (%) com K = 1</caption>
+<thead>
+<tr class="header">
+<th align="left">node</th>
+<th align="left">enlace</th>
+<th align="left">memory</th>
+<th align="left">direction</th>
+<th align="right">4 KiB</th>
+<th align="right">64 KiB</th>
+<th align="right">1 MiB</th>
+<th align="right">256 MiB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">beagle</td>
+<td align="left">Gen2 ×8</td>
+<td align="left">pageable</td>
+<td align="left">D2H</td>
+<td align="right">9</td>
+<td align="right">35</td>
+<td align="right">46</td>
+<td align="right">77</td>
+</tr>
+<tr class="even">
+<td align="left">beagle</td>
+<td align="left">Gen2 ×8</td>
+<td align="left">pageable</td>
+<td align="left">H2D</td>
+<td align="right">11</td>
+<td align="right">33</td>
+<td align="right">42</td>
+<td align="right">70</td>
+</tr>
+<tr class="odd">
+<td align="left">beagle</td>
+<td align="left">Gen2 ×8</td>
+<td align="left">pinned</td>
+<td align="left">D2H</td>
+<td align="right">11</td>
+<td align="right">58</td>
+<td align="right">83</td>
+<td align="right">85</td>
+</tr>
+<tr class="even">
+<td align="left">beagle</td>
+<td align="left">Gen2 ×8</td>
+<td align="left">pinned</td>
+<td align="left">H2D</td>
+<td align="right">10</td>
+<td align="right">55</td>
+<td align="right">77</td>
+<td align="right">79</td>
+</tr>
+<tr class="odd">
+<td align="left">blaise</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pageable</td>
+<td align="left">D2H</td>
+<td align="right">2</td>
+<td align="right">16</td>
+<td align="right">32</td>
+<td align="right">70</td>
+</tr>
+<tr class="even">
+<td align="left">blaise</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pageable</td>
+<td align="left">H2D</td>
+<td align="right">3</td>
+<td align="right">21</td>
+<td align="right">36</td>
+<td align="right">58</td>
+</tr>
+<tr class="odd">
+<td align="left">blaise</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pinned</td>
+<td align="left">D2H</td>
+<td align="right">3</td>
+<td align="right">28</td>
+<td align="right">68</td>
+<td align="right">71</td>
+</tr>
+<tr class="even">
+<td align="left">blaise</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pinned</td>
+<td align="left">H2D</td>
+<td align="right">3</td>
+<td align="right">27</td>
+<td align="right">61</td>
+<td align="right">64</td>
+</tr>
+<tr class="odd">
+<td align="left">cidia</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pageable</td>
+<td align="left">D2H</td>
+<td align="right">3</td>
+<td align="right">14</td>
+<td align="right">19</td>
+<td align="right">28</td>
+</tr>
+<tr class="even">
+<td align="left">cidia</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pageable</td>
+<td align="left">H2D</td>
+<td align="right">4</td>
+<td align="right">15</td>
+<td align="right">19</td>
+<td align="right">29</td>
+</tr>
+<tr class="odd">
+<td align="left">cidia</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pinned</td>
+<td align="left">D2H</td>
+<td align="right">4</td>
+<td align="right">29</td>
+<td align="right">49</td>
+<td align="right">50</td>
+</tr>
+<tr class="even">
+<td align="left">cidia</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pinned</td>
+<td align="left">H2D</td>
+<td align="right">4</td>
+<td align="right">27</td>
+<td align="right">46</td>
+<td align="right">46</td>
+</tr>
+<tr class="odd">
+<td align="left">draco3</td>
+<td align="left">Gen2 ×16</td>
+<td align="left">pageable</td>
+<td align="left">D2H</td>
+<td align="right">3</td>
+<td align="right">19</td>
+<td align="right">29</td>
+<td align="right">31</td>
+</tr>
+<tr class="even">
+<td align="left">draco3</td>
+<td align="left">Gen2 ×16</td>
+<td align="left">pageable</td>
+<td align="left">H2D</td>
+<td align="right">4</td>
+<td align="right">17</td>
+<td align="right">25</td>
+<td align="right">36</td>
+</tr>
+<tr class="odd">
+<td align="left">draco3</td>
+<td align="left">Gen2 ×16</td>
+<td align="left">pinned</td>
+<td align="left">D2H</td>
+<td align="right">4</td>
+<td align="right">38</td>
+<td align="right">77</td>
+<td align="right">84</td>
+</tr>
+<tr class="even">
+<td align="left">draco3</td>
+<td align="left">Gen2 ×16</td>
+<td align="left">pinned</td>
+<td align="left">H2D</td>
+<td align="right">4</td>
+<td align="right">36</td>
+<td align="right">72</td>
+<td align="right">78</td>
+</tr>
+<tr class="odd">
+<td align="left">grace2</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pageable</td>
+<td align="left">D2H</td>
+<td align="right">1</td>
+<td align="right">12</td>
+<td align="right">24</td>
+<td align="right">35</td>
+</tr>
+<tr class="even">
+<td align="left">grace2</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pageable</td>
+<td align="left">H2D</td>
+<td align="right">2</td>
+<td align="right">13</td>
+<td align="right">37</td>
+<td align="right">49</td>
+</tr>
+<tr class="odd">
+<td align="left">grace2</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pinned</td>
+<td align="left">D2H</td>
+<td align="right">2</td>
+<td align="right">19</td>
+<td align="right">68</td>
+<td align="right">84</td>
+</tr>
+<tr class="even">
+<td align="left">grace2</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pinned</td>
+<td align="left">H2D</td>
+<td align="right">1</td>
+<td align="right">18</td>
+<td align="right">68</td>
+<td align="right">83</td>
+</tr>
+<tr class="odd">
+<td align="left">hype5</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pageable</td>
+<td align="left">D2H</td>
+<td align="right">2</td>
+<td align="right">14</td>
+<td align="right">26</td>
+<td align="right">53</td>
+</tr>
+<tr class="even">
+<td align="left">hype5</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pageable</td>
+<td align="left">H2D</td>
+<td align="right">3</td>
+<td align="right">17</td>
+<td align="right">33</td>
+<td align="right">51</td>
+</tr>
+<tr class="odd">
+<td align="left">hype5</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pinned</td>
+<td align="left">D2H</td>
+<td align="right">3</td>
+<td align="right">25</td>
+<td align="right">59</td>
+<td align="right">65</td>
+</tr>
+<tr class="even">
+<td align="left">hype5</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pinned</td>
+<td align="left">H2D</td>
+<td align="right">3</td>
+<td align="right">24</td>
+<td align="right">53</td>
+<td align="right">58</td>
+</tr>
+<tr class="odd">
+<td align="left">lunaris</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pageable</td>
+<td align="left">D2H</td>
+<td align="right">0</td>
+<td align="right">13</td>
+<td align="right">37</td>
+<td align="right">59</td>
+</tr>
+<tr class="even">
+<td align="left">lunaris</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pageable</td>
+<td align="left">H2D</td>
+<td align="right">0</td>
+<td align="right">11</td>
+<td align="right">34</td>
+<td align="right">59</td>
+</tr>
+<tr class="odd">
+<td align="left">lunaris</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pinned</td>
+<td align="left">D2H</td>
+<td align="right">0</td>
+<td align="right">16</td>
+<td align="right">70</td>
+<td align="right">89</td>
+</tr>
+<tr class="even">
+<td align="left">lunaris</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pinned</td>
+<td align="left">H2D</td>
+<td align="right">0</td>
+<td align="right">14</td>
+<td align="right">51</td>
+<td align="right">88</td>
+</tr>
+<tr class="odd">
+<td align="left">poti2</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pageable</td>
+<td align="left">D2H</td>
+<td align="right">3</td>
+<td align="right">15</td>
+<td align="right">28</td>
+<td align="right">46</td>
+</tr>
+<tr class="even">
+<td align="left">poti2</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pageable</td>
+<td align="left">H2D</td>
+<td align="right">4</td>
+<td align="right">25</td>
+<td align="right">45</td>
+<td align="right">47</td>
+</tr>
+<tr class="odd">
+<td align="left">poti2</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pinned</td>
+<td align="left">D2H</td>
+<td align="right">3</td>
+<td align="right">34</td>
+<td align="right">75</td>
+<td align="right">84</td>
+</tr>
+<tr class="even">
+<td align="left">poti2</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pinned</td>
+<td align="left">H2D</td>
+<td align="right">3</td>
+<td align="right">30</td>
+<td align="right">70</td>
+<td align="right">76</td>
+</tr>
+<tr class="odd">
+<td align="left">saude</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pageable</td>
+<td align="left">D2H</td>
+<td align="right">3</td>
+<td align="right">18</td>
+<td align="right">33</td>
+<td align="right">71</td>
+</tr>
+<tr class="even">
+<td align="left">saude</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pageable</td>
+<td align="left">H2D</td>
+<td align="right">4</td>
+<td align="right">22</td>
+<td align="right">36</td>
+<td align="right">56</td>
+</tr>
+<tr class="odd">
+<td align="left">saude</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pinned</td>
+<td align="left">D2H</td>
+<td align="right">4</td>
+<td align="right">32</td>
+<td align="right">75</td>
+<td align="right">84</td>
+</tr>
+<tr class="even">
+<td align="left">saude</td>
+<td align="left">Gen3 ×16</td>
+<td align="left">pinned</td>
+<td align="left">H2D</td>
+<td align="right">3</td>
+<td align="right">31</td>
+<td align="right">72</td>
+<td align="right">76</td>
+</tr>
+<tr class="odd">
+<td align="left">sirius</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pageable</td>
+<td align="left">D2H</td>
+<td align="right">0</td>
+<td align="right">5</td>
+<td align="right">29</td>
+<td align="right">55</td>
+</tr>
+<tr class="even">
+<td align="left">sirius</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pageable</td>
+<td align="left">H2D</td>
+<td align="right">0</td>
+<td align="right">5</td>
+<td align="right">33</td>
+<td align="right">58</td>
+</tr>
+<tr class="odd">
+<td align="left">sirius</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pinned</td>
+<td align="left">D2H</td>
+<td align="right">0</td>
+<td align="right">6</td>
+<td align="right">45</td>
+<td align="right">81</td>
+</tr>
+<tr class="even">
+<td align="left">sirius</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pinned</td>
+<td align="left">H2D</td>
+<td align="right">0</td>
+<td align="right">6</td>
+<td align="right">43</td>
+<td align="right">89</td>
+</tr>
+<tr class="odd">
+<td align="left">tupi4</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pageable</td>
+<td align="left">D2H</td>
+<td align="right">3</td>
+<td align="right">15</td>
+<td align="right">29</td>
+<td align="right">47</td>
+</tr>
+<tr class="even">
+<td align="left">tupi4</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pageable</td>
+<td align="left">H2D</td>
+<td align="right">3</td>
+<td align="right">25</td>
+<td align="right">46</td>
+<td align="right">49</td>
+</tr>
+<tr class="odd">
+<td align="left">tupi4</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pinned</td>
+<td align="left">D2H</td>
+<td align="right">3</td>
+<td align="right">34</td>
+<td align="right">75</td>
+<td align="right">83</td>
+</tr>
+<tr class="even">
+<td align="left">tupi4</td>
+<td align="left">Gen4 ×16</td>
+<td align="left">pinned</td>
+<td align="left">H2D</td>
+<td align="right">3</td>
+<td align="right">30</td>
+<td align="right">69</td>
+<td align="right">76</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretação (escrita depois de ver o resultado).</strong>
+η_link só se aproxima do enlace nos tamanhos grandes: em 4 KiB fica
+entre 0% e 10%, porque o tempo é dominado pelo custo fixo. Com pinned,
+chega a 76–89% em 256 MiB onde o enlace é o limite, e fica entre 46% e
+64% nos hosts Gen3 com limite comum ao nó (Cidia, Hype5, Blaise; valores
+da formal, com a CPU 0, um pouco abaixo dos da auditoria do enlace,
+feita com a CPU local). O Beagle, cuja GPU formal está num slot de 8
+lanes, tem η_link calculado sobre Gen2 ×8. Por isso o relatório usa
+η_link na saturação: abaixo dela, o indicador mede o custo fixo, não o
+enlace.</p>
+</div>
+<div id="precisão-com-poucos-jobs-bootstrap" class="section level2">
+<h2>8. Precisão com poucos jobs: bootstrap</h2>
+<p>O IC t supõe médias de job aproximadamente normais, e o Sirius (12
+jobs) e o Blaise (13) são os hosts com menos jobs. Comparamos a
+meia-largura relativa do IC t com a de um bootstrap percentil (4.000
+reamostragens dos jobs; usamos o maior dos dois lados do intervalo) nas
+160 condições desses dois hosts.</p>
+<pre class="r"><code>set.seed(20261104)
+hb &lt;- function(v) { m &lt;- replicate(4000, mean(sample(v, replace = TRUE))); q &lt;- quantile(m, c(0.025, 0.975)); max(q[2] - mean(v), mean(v) - q[1]) / mean(v) }
+bt &lt;- d |&gt; filter(node %in% c(&quot;sirius&quot;, &quot;blaise&quot;)) |&gt; group_by(node, bytes, memory, direction, k) |&gt;
+  summarise(J = n(), h_t = qt(0.975, n() - 1) * sd(mean_ms) / sqrt(n()) / mean(mean_ms), h_boot = hb(mean_ms), .groups = &quot;drop&quot;)
+salvar(bt, &quot;bootstrap-precisao.csv&quot;)
+bt |&gt; group_by(node, J) |&gt; summarise(condicoes = n(), `h_t &gt; 5%` = sum(h_t &gt; 0.05), `h_boot &gt; 5%` = sum(h_boot &gt; 0.05),
+                                     `maior h_t (%)` = round(100 * max(h_t), 2), `maior h_boot (%)` = round(100 * max(h_boot), 2),
+                                     `mediana de h_boot / h_t` = round(median(h_boot / h_t), 2), .groups = &quot;drop&quot;) |&gt;
+  knitr::kable(caption = &quot;Meia-largura relativa do IC95%: t contra bootstrap percentil&quot;)</code></pre>
+<table>
+<caption>Meia-largura relativa do IC95%: t contra bootstrap
+percentil</caption>
+<colgroup>
+<col width="7%" />
+<col width="3%" />
+<col width="10%" />
+<col width="9%" />
+<col width="12%" />
+<col width="14%" />
+<col width="17%" />
+<col width="25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">node</th>
+<th align="right">J</th>
+<th align="right">condicoes</th>
+<th align="right">h_t &gt; 5%</th>
+<th align="right">h_boot &gt; 5%</th>
+<th align="right">maior h_t (%)</th>
+<th align="right">maior h_boot (%)</th>
+<th align="right">mediana de h_boot / h_t</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">blaise</td>
+<td align="right">13</td>
+<td align="right">160</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">4.80</td>
+<td align="right">4.66</td>
+<td align="right">0.90</td>
+</tr>
+<tr class="even">
+<td align="left">sirius</td>
+<td align="right">12</td>
+<td align="right">160</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">3.57</td>
+<td align="right">3.30</td>
+<td align="right">0.87</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interpretação (escrita depois de ver o resultado).</strong>
+Nos dois hosts com menos jobs, o bootstrap percentil dá meias-larguras
+um pouco menores que o IC t (mediana de 0,87 e 0,90 vez), e nenhuma
+condição passa de 5% por nenhum dos dois métodos. O IC t é, portanto,
+conservador aqui, e a conclusão de precisão não depende da suposição de
+normalidade. Com J = 12, o bootstrap percentil tende a subestimar a
+largura; por isso o IC t continua o critério principal.</p>
+</div>
 <div id="limites" class="section level2">
 <h2>Limites</h2>
 <p>Os parâmetros α e β descrevem o serviço observado pelo host até a
@@ -1551,9 +2565,10 @@ conclusão, não o hardware isoladamente. O IC dos parâmetros vem do
 ajuste com as médias de job do treino, sem modelar a dependência entre
 condições do mesmo job. As interpretações foram escritas depois de ver
 os resultados e são descritivas; o único teste com previsão registrada
-antes é o da campanha formal. As comparações pareadas são individuais
-por condição, sem correção para múltiplas comparações. A ANOVA usa o log
-da latência; as porcentagens se referem a essa escala.</p>
+antes é o da campanha formal. As comparações pareadas da Seção 2 são
+individuais por condição; a Seção 4 mostra o efeito do ajuste de Holm
+sobre as contagens. A ANOVA usa o log da latência; as porcentagens se
+referem a essa escala.</p>
 </div>
 <div id="proveniência" class="section level2">
 <h2>Proveniência</h2>

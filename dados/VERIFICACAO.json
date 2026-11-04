@@ -8,7 +8,8 @@
    },
    "pacotes": 1,
    "pacotes_sem_registro": [],
-   "problemas": []
+   "problemas": [],
+   "avisos": []
   },
   "conf-lunaris-n30-j28-20261028": {
    "registro": 28,
@@ -17,7 +18,8 @@
    },
    "pacotes": 28,
    "pacotes_sem_registro": [],
-   "problemas": []
+   "problemas": [],
+   "avisos": []
   },
   "formal-20261028": {
    "registro": 442,
@@ -26,7 +28,8 @@
    },
    "pacotes": 442,
    "pacotes_sem_registro": [],
-   "problemas": []
+   "problemas": [],
+   "avisos": []
   },
   "lundiag-20261101": {
    "registro": 40,
@@ -35,7 +38,8 @@
    },
    "pacotes": 40,
    "pacotes_sem_registro": [],
-   "problemas": []
+   "problemas": [],
+   "avisos": []
   },
   "numa-20261102": {
    "registro": 40,
@@ -44,7 +48,8 @@
    },
    "pacotes": 40,
    "pacotes_sem_registro": [],
-   "problemas": []
+   "problemas": [],
+   "avisos": []
   },
   "p20-20261027": {
    "registro": 220,
@@ -53,7 +58,8 @@
    },
    "pacotes": 220,
    "pacotes_sem_registro": [],
-   "problemas": []
+   "problemas": [],
+   "avisos": []
   },
   "repl-20261101": {
    "registro": 55,
@@ -62,7 +68,8 @@
    },
    "pacotes": 55,
    "pacotes_sem_registro": [],
-   "problemas": []
+   "problemas": [],
+   "avisos": []
   },
   "teste-sigterm-lunaris-20261028": {
    "registro": 1,
@@ -71,7 +78,8 @@
    },
    "pacotes": 1,
    "pacotes_sem_registro": [],
-   "problemas": []
+   "problemas": [],
+   "avisos": []
   },
   "teste-sigterm-lunaris-20261028b": {
    "registro": 1,
@@ -80,7 +88,8 @@
    },
    "pacotes": 1,
    "pacotes_sem_registro": [],
-   "problemas": []
+   "problemas": [],
+   "avisos": []
   },
   "xval-20261101": {
    "registro": 33,
@@ -89,7 +98,27 @@
    },
    "pacotes": 33,
    "pacotes_sem_registro": [],
+   "problemas": [],
+   "avisos": []
+  }
+ },
+ "diagnosticos": {
+  "campanhas/inspecao-xval-20261101": {
+   "arquivos": 10,
+   "problemas": []
+  },
+  "diagnosticos/cidia-banda-20261102": {
+   "arquivos": 85,
+   "problemas": []
+  },
+  "diagnosticos/enlace-pcie-20261103": {
+   "arquivos": 135,
+   "problemas": []
+  },
+  "diagnosticos/memcpy-host-20261102": {
+   "arquivos": 20,
    "problemas": []
   }
- }
+ },
+ "sem_verificacao": []
 }

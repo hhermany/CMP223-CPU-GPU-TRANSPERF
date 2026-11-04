@@ -1,7 +1,14 @@
 # Reconstrução dos resultados: job 835253 (03/11/2026)
 
-**Conclusão.** A partir apenas dos dados brutos versionados, o job 835253 refez todas as tabelas, figuras e cadernos do
-relatório. Dos 59 arquivos de resultado comparados byte a byte com o Git, 58 ficaram idênticos. O único diferente, o
+> **Correção de 04/11/2026.** A auditoria contra o enunciado (`docs/AUDITORIA-ETAPA3-20261104.md`, achados C1 e C2)
+> mostrou que o script desta execução não apagava as saídas antes de regenerá-las: "idêntico" queria dizer "não mudou",
+> e um arquivo que nenhum passo recriava também aparecia como idêntico. Além disso, a integridade conferida era só a de
+> `dados/campanhas`. O script foi corrigido em 04/11 (apaga as saídas, inclui o piloto, os quatro cadernos, a figura de
+> slide da formal e o deck, confere `dados/diagnosticos`); a reconstrução seguinte, com o script corrigido, substitui
+> esta como evidência. O texto abaixo foi mantido, com as afirmações ajustadas ao que o script de então garantia.
+
+**Conclusão.** A partir dos dados brutos versionados, o job 835253 refez as tabelas, figuras e cadernos cobertos pelo
+script de então. Dos 59 arquivos de resultado comparados byte a byte com o Git, 58 ficaram idênticos. O único diferente, o
 `resumo.json` da análise formal, só muda em dois metadados: a data de geração e o caminho de leitura dos dados. Os 467
 valores restantes são iguais, conferidos campo a campo.
 
@@ -15,7 +22,7 @@ Saída bruta do job: [`RELATORIO-835253.txt`](RELATORIO-835253.txt). Script: [`s
 | Nó | draco6 (partição `shared`, QoS `medium`); nenhum passo rodou no nó de acesso |
 | Commit reconstruído | `018cc05` (03/11/2026 18:01), numa cópia limpa (`git worktree`), descartada ao fim |
 | Ambiente | R, tidyverse e RMarkdown do pack Guix 832008; Python da biblioteca padrão |
-| Dados de entrada | `dados/campanhas/` e `dados/diagnosticos/`, com integridade conferida no passo 1: **OK** |
+| Dados de entrada | `dados/campanhas/` (integridade conferida no passo 1: **OK**) e `dados/diagnosticos/` (não conferido pelo script de então; conferido em 04/11: **OK**) |
 
 ## O que foi refeito
 

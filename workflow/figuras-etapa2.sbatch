@@ -12,7 +12,7 @@
 #SBATCH --output=presentation/etapa2/figuras/figuras-etapa2-%j.log
 set -euo pipefail
 DIR=presentation/etapa2/figuras
-RUNTIME=${CMP223_RUNTIME:-/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008}
+RUNTIME=${CMP223_RUNTIME:-$HOME/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008}
 PROFILE=$(readlink "$RUNTIME/bin" | sed "s#/bin\$##")
 echo "job=$SLURM_JOB_ID node=$(hostname) commit=$(git rev-parse HEAD)"
 sha256sum analysis/figuras_etapa2_formal.R $DIR/enlace-banda-hosts.csv $DIR/variabilidade-*.csv

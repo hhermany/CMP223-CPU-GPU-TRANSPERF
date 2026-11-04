@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Uma passagem finita de submissão, respeitando MaxSubmitJobsPU normal=10."""
+import getpass
 import argparse
 from datetime import datetime,timezone
 import json
@@ -44,7 +45,7 @@ def main():
     for f in root.glob('results/*/job-*/result.json'):
         r=json.loads(f.read_text());completed[r['node']].add(r['index'])
     # Count expanded tasks, including submissions made outside this experiment.
-    q=subprocess.check_output(['squeue','-r','-h','-u','hhermany','-o','%i'],text=True)
+    q=subprocess.check_output(['squeue','-r','-h','-u',getpass.getuser(),'-o','%i'],text=True)
     slots=max(0,10-len(q.splitlines()));new=[]
     for _ in range(slots):
         candidates=[n for n in submitted if n not in a.hold_node and len(submitted[n])<cfg['calibration_jobs_per_platform']]

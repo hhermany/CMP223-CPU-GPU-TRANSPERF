@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Pacote da entrega final (Etapa 3) a partir do commit atual, como pede o enunciado (um .tgz com a integralidade do
+# diretório de trabalho versionado): principal (tudo menos dados/), dados brutos (dados/) e, se disponível, o pack
+# Guix do ambiente de análise; com SHA256 de cada arquivo e validação extraindo num diretório novo (hashes, integridade
+# dos dados brutos e reexecução das análises da resposta e das complementares, que devem sair idênticas).
+# Antes de rodar: commitar o PDF do relatório compilado no Overleaf em report/relatorio.pdf (entra no pacote principal).
+# Uso, na raiz do repositório no PCAD: sbatch scripts/empacotar_etapa3_final.sbatch
+# Pack Guix (opcional): CMP223_PACK=<analysis-runtime.tar.gz> sbatch scripts/empacotar_etapa3_final.sbatch
+#SBATCH --job-name=cmp223-pacote-e3
+#SBATCH --partition=shared
+#SBATCH --qos=short
+#SBATCH --time=01:30:00
+#SBATCH --mem=8G
+#SBATCH --cpus-per-task=2
+# bali2 não tem o ponto de montagem /gnu/store (job 833331).
+#SBATCH --exclude=bali2
+#SBATCH --output=logs-r/pacote-etapa3-%j.log
+set -euo pipefail
+CF=$(git rev-parse HEAD); C=${CF:0:7}; T=$(date -u +%Y%m%dT%H%MZ); N=CMP223-Etapa3-HenriqueHermany-$T-$C
+PACK=${CMP223_PACK:-$HOME/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-isolated-830422/analysis-runtime.tar.gz}
+OUT=$HOME/cmp223-entregas/etapa3-final-$T-$C; mkdir -p "$OUT"
+W=$(mktemp -d -p "$HOME" cmp223-pacote-e3-XXXX); V=$(mktemp -d -p "$HOME" cmp223-pacote-e3-XXXX); trap 'rm -rf "$W" "$V"' EXIT
+echo "commit=$CF no=$(hostname) inicio=$(date -u +%FT%TZ)"
+[ -n "$(git status --porcelain --untracked-files=no)" ] && echo "aviso: há mudanças não commitadas; o pacote contém só o commit $C"
+[ -f report/relatorio.pdf ] || echo "aviso: report/relatorio.pdf não está no commit; o PDF compilado não entra no pacote"
+git archive --format=tar --prefix=$N/ HEAD | tar -x -C "$W"
+(cd "$W/$N" && find . -type f | LC_ALL=C sort | xargs -d '\n' sha256sum) > "$OUT/$N-inventario.sha256"
+tar -C "$W" -czf "$OUT/$N.tgz" --exclude="$N/dados" $N
+tar -C "$W" -czf "$OUT/$N-dados-brutos.tgz" $N/dados
+ARQS="$N.tgz $N-dados-brutos.tgz $N-inventario.sha256"
+if [ -f "$PACK" ]; then cp "$PACK" "$OUT/guix-pack-832008-analysis-runtime.tar.gz"; ARQS="$ARQS guix-pack-832008-analysis-runtime.tar.gz"
+else echo "aviso: pack Guix não encontrado em $PACK; defina CMP223_PACK"; fi
+(cd "$OUT" && sha256sum $ARQS > SHA256SUMS)
+# validação no pacote extraído
+tar -xzf "$OUT/$N.tgz" -C "$V"; tar -xzf "$OUT/$N-dados-brutos.tgz" -C "$V"
+cd "$V/$N"
+n_inv=$(wc -l < "$OUT/$N-inventario.sha256"); n_ext=$(find . -type f | wc -l)
+sha256sum -c --quiet "$OUT/$N-inventario.sha256" && hashes=OK || hashes=FALHOU
+dados=$(python3 scripts/verificar_dados_git.py . | tail -1)
+python3 analysis/resposta_pergunta.py > /dev/null; python3 analysis/tabela_complementares.py > /dev/null
+grep -v "dados/VERIFICACAO.json" "$OUT/$N-inventario.sha256" | sha256sum -c --quiet - && reexec=IDENTICO || reexec=DIFERENTE
+cat > "$OUT/$N-validacao.json" <<J
+{"pacote": "$N", "commit": "$CF", "validado_utc": "$(date -u +%FT%TZ)", "no": "$(hostname)",
+ "arquivos_no_inventario": $n_inv, "arquivos_extraidos": $n_ext, "hashes_apos_extracao": "$hashes",
+ "dados_brutos": "$dados", "reexecucao_resposta_e_complementares": "$reexec",
+ "pdf_do_relatorio": "$([ -f report/relatorio.pdf ] && echo incluido || echo ausente)",
+ "tamanho_principal_bytes": $(stat -c %s "$OUT/$N.tgz"), "tamanho_dados_bytes": $(stat -c %s "$OUT/$N-dados-brutos.tgz")}
+J
+cat "$OUT/$N-validacao.json"; ls -la "$OUT"

@@ -1,0 +1,9 @@
+familia,sentido,comparacoes,"p < 0,05","Holm < 0,05",k,"pageable mais rápido, p < 0,05","pageable mais rápido, Holm < 0,05"
+K × K = 1,K maior mais lento,1312,1310,1310,NA,NA,NA
+K × K = 1,K maior mais rápido,8,7,7,NA,NA,NA
+pinned × pageable,pageable mais rápido,165,161,161,NA,NA,NA
+pinned × pageable,pinned mais rápido,715,712,711,NA,NA,NA
+"H2 (NVIDIA, H2D, B ≤ 16 KiB)",NA,27,NA,NA,1,26,26
+"H2 (NVIDIA, H2D, B ≤ 16 KiB)",NA,27,NA,NA,4,27,27
+"H2 (NVIDIA, H2D, B ≤ 16 KiB)",NA,27,NA,NA,16,27,27
+"H2 (NVIDIA, H2D, B ≤ 16 KiB)",NA,27,NA,NA,64,27,27

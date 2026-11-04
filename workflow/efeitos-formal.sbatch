@@ -12,7 +12,7 @@
 #SBATCH --output=efeitos-formal-%j.log
 set -euo pipefail
 IN=$1; OUT=$2
-RUNTIME=${CMP223_RUNTIME:-/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008}
+RUNTIME=${CMP223_RUNTIME:-$HOME/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008}
 PROFILE=$(readlink "$RUNTIME/bin" | sed "s#/bin\$##")
 echo "job=$SLURM_JOB_ID node=$(hostname) commit=$(git rev-parse HEAD) runtime=$RUNTIME"
 sha256sum "$IN" analysis/efeitos_formal.R

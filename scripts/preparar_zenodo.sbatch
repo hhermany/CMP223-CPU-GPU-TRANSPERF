@@ -13,7 +13,7 @@ set -euo pipefail
 TAG=$1; OUT=$HOME/cmp223-zenodo-$TAG; mkdir -p $OUT
 python3 scripts/verificar_dados_git.py .
 git archive --format=tar.gz --prefix=CMP223-CPU-GPU-TRANSPERF-$TAG/ -o $OUT/CMP223-CPU-GPU-TRANSPERF-$TAG.tar.gz $TAG
-PACK=/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-isolated-830422/analysis-runtime.tar.gz
+PACK=${CMP223_PACK:-$HOME/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-isolated-830422/analysis-runtime.tar.gz}
 esperado=$(cut -d" " -f1 reproducibility/guix-pack-832008/analysis-runtime.tar.gz.sha256)
 [ "$(sha256sum $PACK | cut -d" " -f1)" = "$esperado" ] || { echo "pack Guix diverge do SHA256 registrado"; exit 1; }
 cp $PACK $OUT/guix-pack-832008-analysis-runtime.tar.gz

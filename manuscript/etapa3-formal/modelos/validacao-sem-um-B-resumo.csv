@@ -1,0 +1,13 @@
+fabricante,memory,caso,erro mediano (%),erro p90 (%),com todos os B (%)
+AMD,pageable,B intermediário (interpolação),12.5,47.6,12.3
+AMD,pageable,maior B (extrapolação),28.6,56.9,12.3
+AMD,pageable,menor B (extrapolação),8.2,37.4,12.3
+AMD,pinned,B intermediário (interpolação),15.4,44.7,13.4
+AMD,pinned,maior B (extrapolação),9,15.5,13.4
+AMD,pinned,menor B (extrapolação),17.7,49.8,13.4
+NVIDIA,pageable,B intermediário (interpolação),11.1,28.8,8.6
+NVIDIA,pageable,maior B (extrapolação),22.7,37.5,8.6
+NVIDIA,pageable,menor B (extrapolação),7.7,16.4,8.6
+NVIDIA,pinned,B intermediário (interpolação),1.8,8.7,1.6
+NVIDIA,pinned,maior B (extrapolação),1.3,2.4,1.6
+NVIDIA,pinned,menor B (extrapolação),4.8,12.4,1.6

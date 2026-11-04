@@ -13,7 +13,7 @@
 #SBATCH --exclude=bali2
 #SBATCH --output=logs-r/pacote-etapa2-%j.log
 set -euo pipefail
-C=$(git rev-parse --short HEAD); T=$(date -u +%Y%m%dT%H%MZ); N=CMP223-Etapa2-HenriqueHermany-$T-$C
+CF=$(git rev-parse HEAD); C=${CF:0:7}; T=$(date -u +%Y%m%dT%H%MZ); N=CMP223-Etapa2-HenriqueHermany-$T-$C
 OUT=$HOME/cmp223-entregas/etapa2-final-$T-$C; mkdir -p "$OUT"
 W=$(mktemp -d -p "$HOME" cmp223-pacote-e2-XXXX); V=$(mktemp -d -p "$HOME" cmp223-pacote-e2-XXXX); trap 'rm -rf "$W" "$V"' EXIT
 echo "commit=$(git rev-parse HEAD) no=$(hostname) inicio=$(date -u +%FT%TZ)"
@@ -31,7 +31,7 @@ dados=$(python3 scripts/verificar_dados_git.py . | tail -1)
 python3 analysis/resposta_pergunta.py > /dev/null; python3 analysis/tabela_complementares.py > /dev/null
 grep -v "dados/VERIFICACAO.json" "$OUT/$N-inventario.sha256" | sha256sum -c --quiet - && reexec=IDENTICO || reexec=DIFERENTE
 cat > "$OUT/$N-validacao.json" <<J
-{"pacote": "$N", "commit": "$(git -C ~/cmp223-etapa3 rev-parse HEAD)", "validado_utc": "$(date -u +%FT%TZ)", "no": "$(hostname)",
+{"pacote": "$N", "commit": "$CF", "validado_utc": "$(date -u +%FT%TZ)", "no": "$(hostname)",
  "arquivos_no_inventario": $n_inv, "arquivos_extraidos": $n_ext, "hashes_apos_extracao": "$hashes",
  "dados_brutos": "$dados", "reexecucao_resposta_e_complementares": "$reexec",
  "tamanho_principal_bytes": $(stat -c %s "$OUT/$N.tgz"), "tamanho_dados_bytes": $(stat -c %s "$OUT/$N-dados-brutos.tgz")}

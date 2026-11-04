@@ -1,4 +1,5 @@
 """Valida e cataloga baterias conhecidas; não submete nem repete experimentos."""
+import getpass
 import argparse, csv, datetime, hashlib, json, os, shutil, subprocess
 from pathlib import Path
 from validar_campanha import validate
@@ -67,7 +68,7 @@ def main():
             target = root / 'runs' / name
             tmp = target.with_suffix('.json.tmp'); tmp.write_text(json.dumps(data, indent=2) + '\n'); tmp.replace(target)
     jobs = sorted({str(x[k]) for x in entries for k in ('collection_job', 'analysis_job')} | {'832811', '832816'})
-    commands = {'squeue': ['squeue', '-u', 'hhermany', '--noheader', '--format=%i|%P|%T|%M|%R'],
+    commands = {'squeue': ['squeue', '-u', getpass.getuser(), '--noheader', '--format=%i|%P|%T|%M|%R'],
                 'sacct': ['sacct', '-j', ','.join(jobs), '--parsable2', '--format=JobID,Partition,State,ExitCode,NodeList,Elapsed,Reason']}
     for name, command in commands.items():
         r = subprocess.run(command, capture_output=True, text=True)

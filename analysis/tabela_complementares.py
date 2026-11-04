@@ -141,8 +141,8 @@ def d2(x):
 
 
 if H:
-    rx = (f"{len(H)} hosts; memória fixada, B $\\ge$ 4~MiB: razão {faixa(razoes('grande', ['cuda'], ['pinned']), d2)} (NVIDIA), "
-          f"{faixa(razoes('grande', ['hip'], ['pinned']), d2)} (AMD); paginável: {faixa(razoes('grande', ['cuda', 'hip'], ['pageable']), d2)}; "
+    rx = (f"{len(H)} hosts; memória pinned, B $\\ge$ 4~MiB: razão {faixa(razoes('grande', ['cuda'], ['pinned']), d2)} (NVIDIA), "
+          f"{faixa(razoes('grande', ['hip'], ['pinned']), d2)} (AMD); pageable: {faixa(razoes('grande', ['cuda', 'hip'], ['pageable']), d2)}; "
           f"B $\\le$ 16~KiB: {faixa(razoes('pequeno', ['cuda', 'hip'], ['pinned', 'pageable']), d2)}" + resto(X))
 else:
     rx = 'em coleta'

@@ -18,6 +18,7 @@ Modos:
 Uma trava de arquivo impede índices duplicados entre os modos.
 Uso: submeter_piloto_v3.py --root <snapshot> [--node N ...] [modo] [--dry-run]
 """
+import getpass
 import argparse
 import fcntl
 from datetime import datetime, timezone
@@ -58,7 +59,7 @@ def state_of(root, plan, prefix, exclude=None):
     for f in root.glob('results/*/*/result.json'):
         r = json.loads(f.read_text()); done[r['node']].add(r['index'])
     queue = [line.split() for line in subprocess.check_output(
-        ['squeue', '-r', '-h', '-u', 'hhermany', '-o', '%A %j %K'], text=True).splitlines()]
+        ['squeue', '-r', '-h', '-u', getpass.getuser(), '-o', '%A %j %K'], text=True).splitlines()]
     def by_node(entries):
         out = {}
         for job, name, task in entries:

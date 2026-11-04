@@ -106,11 +106,11 @@ rr |> mutate(across(starts_with("|"), ~ sprintf("%.1f%%", 100 * .x)), across(sta
 
 ### Modelo de dois regimes
 
-O caminho pageable muda de comportamento com o volume (cópia por buffer intermediário). Testamos dois regimes: o mesmo modelo ajustado separadamente abaixo e a partir de um volume de corte B*. **B* é escolhido só nos jobs de ajuste** (menor erro relativo mediano no próprio ajuste, entre os 8 cortes possíveis); a avaliação continua nos jobs retidos.
+O caminho pageable muda de comportamento com o volume (cópia por buffer intermediário). Testamos dois regimes: o mesmo modelo ajustado separadamente abaixo e a partir de um volume de corte B*. **B* é escolhido só nos jobs de ajuste** (menor erro relativo mediano no próprio ajuste, entre os 7 cortes que deixam ao menos 3 tamanhos abaixo e 2 acima, para que os dois regimes tenham c₀, α e β identificáveis); a avaliação continua nos jobs retidos.
 
 ```{r dois-regimes}
 dois <- d |> group_by(node, memory, direction) |> group_modify(function(g, key) {
-  tr <- filter(g, treino); te <- filter(g, !treino); cortes <- sort(unique(g$bytes))[3:10]
+  tr <- filter(g, treino); te <- filter(g, !treino); cortes <- sort(unique(g$bytes))[3:9]
   erro_corte <- sapply(cortes, function(b) {
     e1 <- erro_teste(ajusta(filter(tr, bytes < b)), filter(tr, bytes < b)); e2 <- erro_teste(ajusta(filter(tr, bytes >= b)), filter(tr, bytes >= b))
     median(abs(c(e1$rel, e2$rel))) })
@@ -187,9 +187,115 @@ av |> mutate(termo = recode(termo, bytes = "B", memory = "M", direction = "D", k
 
 **Interpretação.** O volume B responde por 63% a 90% da variação do log da latência (mediana de 82% entre os hosts), o número de chamadas K por 5% a 24% (mediana de 11%) e a interação B × K por 4% a 10%: o custo fixo por chamada pesa mais nos volumes pequenos. A memória e suas interações com B ficam abaixo de 1,4%, e a direção, abaixo de 0,2%. O job (alocação) explica no máximo 0,006% e o resíduo, no máximo 0,044%; o maior resíduo é o do Lunaris, coerente com a alocação anômala do job 833832. Em escala log, as diferenças entre alocações são pequenas diante dos efeitos dos fatores, embora possam levar uma condição pequena para fora da meta de precisão.
 
+## 4. Comparações múltiplas: correção de Holm
+
+As 880 comparações pinned × pageable e as 1.320 comparações K × K = 1 da Seção 2 usam IC95% individuais. Com tantas comparações, algumas excluiriam a igualdade só por acaso. Para cada família, calculamos o valor-p do teste t pareado (o mesmo log da razão das médias de job) e o ajuste de Holm, que controla a probabilidade de ao menos um falso positivo na família inteira.
+
+```{r holm}
+pv <- function(x) { J <- length(x); 2 * pt(-abs(mean(x) / (sd(x) / sqrt(J))), J - 1) }
+p_pp <- d |> select(node, job, bytes, direction, k, memory, mean_ms) |> pivot_wider(names_from = memory, values_from = mean_ms) |>
+  mutate(lr = log(pageable / pinned)) |> group_by(node, direction, k, bytes) |>
+  summarise(media_log = mean(lr), p = pv(lr), .groups = "drop") |> mutate(familia = "pinned × pageable")
+p_kk <- d |> select(node, job, bytes, memory, direction, k, mean_ms) |> group_by(node, job, bytes, memory, direction) |>
+  mutate(lr = log(mean_ms / mean_ms[k == 1])) |> ungroup() |> filter(k > 1) |> group_by(node, memory, direction, k, bytes) |>
+  summarise(media_log = mean(lr), p = pv(lr), .groups = "drop") |> mutate(familia = "K × K = 1")
+mc <- bind_rows(p_pp, p_kk) |> group_by(familia) |> mutate(p_holm = p.adjust(p, "holm")) |> ungroup() |>
+  mutate(sentido = case_when(familia == "pinned × pageable" & media_log > 0 ~ "pinned mais rápido",
+                             familia == "pinned × pageable" ~ "pageable mais rápido",
+                             media_log > 0 ~ "K maior mais lento", TRUE ~ "K maior mais rápido"))
+salvar(mc, "comparacoes-multiplas.csv")
+res_mc <- mc |> group_by(familia, sentido) |>
+  summarise(comparacoes = n(), `p < 0,05` = sum(p < 0.05), `Holm < 0,05` = sum(p_holm < 0.05), .groups = "drop")
+h2 <- mc |> filter(familia == "pinned × pageable", direction == "H2D", bytes <= 16384, !node %in% c("lunaris", "sirius")) |>
+  group_by(k) |> summarise(comparacoes = n(), `pageable mais rápido, p < 0,05` = sum(sentido == "pageable mais rápido" & p < 0.05),
+                           `pageable mais rápido, Holm < 0,05` = sum(sentido == "pageable mais rápido" & p_holm < 0.05), .groups = "drop")
+salvar(bind_rows(res_mc, h2 |> mutate(familia = "H2 (NVIDIA, H2D, B ≤ 16 KiB)", k = as.character(k))), "comparacoes-multiplas-resumo.csv")
+knitr::kable(res_mc, caption = "Comparações que excluem a igualdade, sem e com ajuste de Holm")
+knitr::kable(h2, caption = "Refutação de H2: NVIDIA, H2D, B até 16 KiB (9 hosts × 3 tamanhos por K)")
+```
+
+**Interpretação (escrita depois de ver o resultado).** A correção quase não muda as contagens: das comparações que excluíam a igualdade sem correção, só uma pinned × pageable deixa de excluir com Holm. Os efeitos são grandes diante da precisão alcançada (meia-largura de poucos por cento), e os valores-p, minúsculos; a multiplicidade não explica nenhuma conclusão do relatório. A refutação de H2 sobrevive: nas NVIDIA, em H2D até 16 KiB, a pageable é mais rápida com Holm em 26 de 27 combinações com K = 1 e em todas com K > 1.
+
+## 5. Validação do modelo deixando um tamanho de fora
+
+A divisão em jobs ímpares (ajuste) e pares (teste) testa a estabilidade entre alocações, mas as 40 combinações (B, K) do teste são as mesmas do ajuste. Para testar a previsão de um tamanho que o ajuste não viu, refazemos o ajuste sem um nível de B de cada vez (nos jobs ímpares) e prevemos esse nível nos jobs pares. No menor e no maior B a previsão é uma extrapolação; nos demais, uma interpolação.
+
+```{r sem-um-B}
+lobo <- d |> group_by(node, memory, direction) |> group_modify(function(g, key) {
+  bind_rows(lapply(sort(unique(g$bytes)), function(b)
+    erro_teste(ajusta(filter(g, treino, bytes != b)), filter(g, !treino, bytes == b)) |> mutate(B_fora = b)))
+}) |> ungroup() |> mutate(fabricante = ifelse(node %in% c("lunaris", "sirius"), "AMD", "NVIDIA"))
+salvar(lobo, "validacao-sem-um-B.csv")
+base <- erros1 |> mutate(fabricante = ifelse(node %in% c("lunaris", "sirius"), "AMD", "NVIDIA")) |> group_by(fabricante, memory) |>
+  summarise(`com todos os B (%)` = round(100 * median(abs(rel)), 1), .groups = "drop")
+res_lobo <- lobo |> mutate(caso = case_when(B_fora == min(B_fora) ~ "menor B (extrapolação)", B_fora == max(B_fora) ~ "maior B (extrapolação)",
+                                            TRUE ~ "B intermediário (interpolação)")) |>
+  group_by(fabricante, memory, caso) |> summarise(`erro mediano (%)` = round(100 * median(abs(rel)), 1),
+                                                  `erro p90 (%)` = round(100 * quantile(abs(rel), 0.9), 1), .groups = "drop") |>
+  left_join(base, by = c("fabricante", "memory"))
+salvar(res_lobo, "validacao-sem-um-B-resumo.csv")
+knitr::kable(res_lobo, caption = "Erro relativo da previsão do tamanho deixado de fora, nos jobs retidos")
+```
+
+**Interpretação (escrita depois de ver o resultado).** Com memória pinned nas NVIDIA, o modelo prevê um tamanho que não viu quase tão bem quanto os que viu: 1,8% de erro mediano na interpolação contra 1,6% com todos os níveis, e 1,3% ao extrapolar para 256 MiB. A extrapolação para 1 KiB é pior (4,8%), porque nesse tamanho o tempo é quase só custo fixo e c₀ e α passam a ser estimados só a partir de 4 KiB. Com memória pageable (um regime) e nas AMD o erro é alto em qualquer caso, como já mostravam a Seção 1 e o modelo de dois regimes: ali o modelo linear é uma aproximação grosseira.
+
+## 6. Interações priorizadas na proposta
+
+A proposta priorizou M × K, B × K, B × M e B × D. A tabela mostra a porcentagem da variação total do log do tempo explicada por cada um desses termos e pelos efeitos principais, por host (mesma ANOVA da Seção 3).
+
+```{r interacoes}
+pri <- c(bytes = "B", k = "K", memory = "M", direction = "D", `bytes:k` = "B × K", `bytes:memory` = "B × M", `memory:k` = "M × K", `bytes:direction` = "B × D")
+it <- av |> filter(termo %in% names(pri)) |> mutate(termo = factor(pri[termo], levels = pri)) |> select(node, termo, pct) |>
+  pivot_wider(names_from = termo, values_from = pct)
+salvar(it, "interacoes-priorizadas.csv")
+it |> mutate(across(-node, ~ signif(.x, 2))) |> knitr::kable(caption = "% da variação do log do tempo, por termo e host")
+```
+
+**Interpretação (escrita depois de ver o resultado).** Na escala da alocação de variação, só B × K pesa (4% a 10%): o custo de cada chamada adicional importa nas cópias pequenas e some nas grandes. B × M fica abaixo de 1,3% e M × K abaixo de 0,05%. Isso não quer dizer que o modo da memória importe pouco: a faixa de B, de 2¹⁸, domina a soma de quadrados do log do tempo, e o efeito de M, embora menor em escala log, muda de sinal com B (Seção 2). A alocação depende da faixa de níveis escolhida; a comparação pareada é a evidência adequada para a interação B × M.
+
+## 7. Eficiência do enlace por condição
+
+A proposta definiu η_link = BW / BW_PCIe,ref, com BW_PCIe,ref = R·L·η_enc/8 (η_enc = 8/10 em Gen2 e 128/130 em Gen3 e Gen4), usando a geração e a largura negociadas da GPU usada (tabela de ambiente). Calculamos η_link para todas as 160 condições de cada host a partir da média formal.
+
+```{r eta-link}
+en <- read_csv(params$enlace, show_col_types = FALSE) |> transmute(node = host, enlace)
+taxa <- c(Gen1 = 2.5, Gen2 = 5, Gen3 = 8, Gen4 = 16)
+ref <- en |> mutate(R = taxa[sub(" .*", "", enlace)], L = as.numeric(sub("^.*[^0-9]([0-9]+)$", "\\1", enlace)),
+                    ref_GBps = R * L * ifelse(R <= 5, 0.8, 128 / 130) / 8)
+stopifnot(!anyNA(ref$ref_GBps))
+eta <- d |> group_by(node, bytes, memory, direction, k) |> summarise(t_ms = mean(mean_ms), .groups = "drop") |>
+  mutate(bw_GBps = bytes / (t_ms * 1e-3) / 1e9) |> left_join(select(ref, node, enlace, ref_GBps), by = "node") |>
+  mutate(eta_link = 100 * bw_GBps / ref_GBps)
+salvar(eta, "eta-link-condicoes.csv")
+eta |> filter(k == 1, bytes %in% c(4096, 65536, 1048576, 268435456)) |>
+  mutate(B = c(`4096` = "4 KiB", `65536` = "64 KiB", `1048576` = "1 MiB", `268435456` = "256 MiB")[as.character(bytes)]) |>
+  select(node, enlace, memory, direction, B, eta_link) |> mutate(eta_link = round(eta_link)) |>
+  pivot_wider(names_from = B, values_from = eta_link) |> knitr::kable(caption = "η_link (%) com K = 1")
+```
+
+**Interpretação (escrita depois de ver o resultado).** η_link só se aproxima do enlace nos tamanhos grandes: em 4 KiB fica entre 0% e 10%, porque o tempo é dominado pelo custo fixo. Com pinned, chega a 76–89% em 256 MiB onde o enlace é o limite, e fica entre 46% e 64% nos hosts Gen3 com limite comum ao nó (Cidia, Hype5, Blaise; valores da formal, com a CPU 0, um pouco abaixo dos da auditoria do enlace, feita com a CPU local). O Beagle, cuja GPU formal está num slot de 8 lanes, tem η_link calculado sobre Gen2 ×8. Por isso o relatório usa η_link na saturação: abaixo dela, o indicador mede o custo fixo, não o enlace.
+
+## 8. Precisão com poucos jobs: bootstrap
+
+O IC t supõe médias de job aproximadamente normais, e o Sirius (12 jobs) e o Blaise (13) são os hosts com menos jobs. Comparamos a meia-largura relativa do IC t com a de um bootstrap percentil (4.000 reamostragens dos jobs; usamos o maior dos dois lados do intervalo) nas 160 condições desses dois hosts.
+
+```{r bootstrap}
+set.seed(20261104)
+hb <- function(v) { m <- replicate(4000, mean(sample(v, replace = TRUE))); q <- quantile(m, c(0.025, 0.975)); max(q[2] - mean(v), mean(v) - q[1]) / mean(v) }
+bt <- d |> filter(node %in% c("sirius", "blaise")) |> group_by(node, bytes, memory, direction, k) |>
+  summarise(J = n(), h_t = qt(0.975, n() - 1) * sd(mean_ms) / sqrt(n()) / mean(mean_ms), h_boot = hb(mean_ms), .groups = "drop")
+salvar(bt, "bootstrap-precisao.csv")
+bt |> group_by(node, J) |> summarise(condicoes = n(), `h_t > 5%` = sum(h_t > 0.05), `h_boot > 5%` = sum(h_boot > 0.05),
+                                     `maior h_t (%)` = round(100 * max(h_t), 2), `maior h_boot (%)` = round(100 * max(h_boot), 2),
+                                     `mediana de h_boot / h_t` = round(median(h_boot / h_t), 2), .groups = "drop") |>
+  knitr::kable(caption = "Meia-largura relativa do IC95%: t contra bootstrap percentil")
+```
+
+**Interpretação (escrita depois de ver o resultado).** Nos dois hosts com menos jobs, o bootstrap percentil dá meias-larguras um pouco menores que o IC t (mediana de 0,87 e 0,90 vez), e nenhuma condição passa de 5% por nenhum dos dois métodos. O IC t é, portanto, conservador aqui, e a conclusão de precisão não depende da suposição de normalidade. Com J = 12, o bootstrap percentil tende a subestimar a largura; por isso o IC t continua o critério principal.
+
 ## Limites
 
-Os parâmetros α e β descrevem o serviço observado pelo host até a conclusão, não o hardware isoladamente. O IC dos parâmetros vem do ajuste com as médias de job do treino, sem modelar a dependência entre condições do mesmo job. As interpretações foram escritas depois de ver os resultados e são descritivas; o único teste com previsão registrada antes é o da campanha formal. As comparações pareadas são individuais por condição, sem correção para múltiplas comparações. A ANOVA usa o log da latência; as porcentagens se referem a essa escala.
+Os parâmetros α e β descrevem o serviço observado pelo host até a conclusão, não o hardware isoladamente. O IC dos parâmetros vem do ajuste com as médias de job do treino, sem modelar a dependência entre condições do mesmo job. As interpretações foram escritas depois de ver os resultados e são descritivas; o único teste com previsão registrada antes é o da campanha formal. As comparações pareadas da Seção 2 são individuais por condição; a Seção 4 mostra o efeito do ajuste de Holm sobre as contagens. A ANOVA usa o log da latência; as porcentagens se referem a essa escala.
 
 ## Proveniência
 

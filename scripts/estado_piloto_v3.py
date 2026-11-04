@@ -6,6 +6,7 @@ Situações: COMPLETO (20/20), CORRENTE (job rodando e sucessor na fila), ÚLTIM
 e PARADO (sem job na fila e incompleto: retomar com submeter_piloto_v3.py --root <snapshot>).
 Uso: estado_piloto_v3.py --root <snapshot>
 """
+import getpass
 import argparse
 import json
 from pathlib import Path
@@ -29,7 +30,7 @@ def main():
         if e['status'] != 'COMPLETO':
             failures.setdefault(e['node'], []).append(f"i{e['index']} job{e['slurm_job_id']}")
     queue = {}
-    for line in subprocess.check_output(['squeue', '-r', '-h', '-u', 'hhermany', '-o', '%j|%K|%T|%r|%M'], text=True).splitlines():
+    for line in subprocess.check_output(['squeue', '-r', '-h', '-u', getpass.getuser(), '-o', '%j|%K|%T|%r|%M'], text=True).splitlines():
         name, task, st, reason, used = line.split('|')
         if name.startswith(prefix):
             queue.setdefault(name.removeprefix(prefix), []).append((int(task), st, reason, used))
