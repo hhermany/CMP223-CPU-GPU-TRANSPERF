@@ -172,7 +172,7 @@ SLIDES = [
              ('fig', 'fig-mesma-gpu.png', 1.4, 3.4, 16.2, 8.2),
              ('legenda', 1.4, 11.8, 16.2, 1.4, 'Throughput efetivo H2D com memória pinned: (A) mesma GPU em enlaces diferentes; (B) mesma GPU no mesmo enlace; (C) GPUs diferentes no mesmo enlace.', 10),
              ('destaque', 1.4, 13.2, 16.2, 3.0, ['## Cidia: o único caso não explicado (η_link = 50%)',
-                                                'Duas GPUs iguais dão o mesmo; o enlace fica em Gen3 ×16 durante as cópias; zero retransmissões; NUMA explica 8%; IOMMU não explica. Resta a configuração PCIe (MaxPayload), que só um administrador lê.'], 10),
+                                                'Sem erros nem queda de enlace. As duas GPUs juntas dão 1,9×: o limite é de cada GPU ou porta. Um kernel lendo a RAM direto chega a 11,7 GB/s (74%), contra 7,9 da cópia: o limite está no motor de cópia (candidato: MaxReadReq, que só o administrador lê).'], 10),
              ('tabela', 18.2, 3.5, 13.4, [0.29, 0.22, 0.15, 0.34], [
                  ['Host (GPUs)', 'Caminho até a CPU', 'η_link', 'Leitura'],
                  ['Beagle 05:00', 'Gen2 ×8', '79%', 'limitado pelo slot de 8 lanes'],
@@ -189,7 +189,7 @@ SLIDES = [
          fala=['Fala (65 s): O segundo resultado compara as plataformas. A pergunta aqui é se o throughput depende da GPU. Três comparações mostram que depende sobretudo do host: a mesma GTX 1080 Ti rende 3,2 GB/s no Beagle e 12 no Saude; a mesma RX 7900 XT rende o mesmo nos dois hosts com o mesmo enlace; e GPUs diferentes no mesmo enlace Gen4 rendem quase o mesmo.',
                'Para explicar cada host, auditamos o caminho PCIe de cada GPU até a CPU, com previsões registradas antes. Onde o enlace é o limite, a eficiência do enlace fica entre 76% e 89%. O Beagle é o caso mais claro: a GPU da campanha formal está num slot de 8 lanes; a outra, igual, no mesmo nó, num slot de 16, rende quase exatamente o dobro.',
                'Nos hosts Gen3 com 50% a 64%, o caminho está completo e todas as GPUs do nó rendem o mesmo: o limite é comum ao nó. Pode ser da plataforma ou do modelo da GPU, e isso não dá para separar no PCAD.',
-               'Embaixo, o único caso que o enlace não explica, o Cidia: descartamos defeito de placa ou slot, queda do enlace e erros de transmissão; a afinidade explica só 8%; o que resta só um administrador consegue ler, porque o lspci responde access denied a um usuário comum.'],
+               'Embaixo, o único caso que o enlace não explica, o Cidia. Descartamos defeito, queda do enlace e erros de transmissão. Um teste novo mostrou duas coisas: as duas GPUs copiando juntas dão quase o dobro, então o limite é de cada GPU, não do nó; e um kernel lendo a memória do host direto chega a 74% do enlace, contra 50% da cópia. O enlace aguenta; o limite está no motor de cópia. O candidato é um parâmetro do PCIe, o MaxReadReq, que só um administrador consegue ler.'],
          tempo='65s'),
     dict(chapeu='RESULTADO 3: MEMÓRIA HOST E DIREÇÃO', titulo='Pinned vence a partir de 64 KiB, com até 2,9×; abaixo, perde em H2D',
          blocos=[

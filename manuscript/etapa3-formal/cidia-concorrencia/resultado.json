@@ -1,0 +1,141 @@
+{
+ "cidia-835319": {
+  "medianas": {
+   "copia_D2H_gpu0|0|D2H": {
+    "mediana": 8.549,
+    "minimo": 8.543,
+    "maximo": 8.55,
+    "n": 10
+   },
+   "copia_D2H_gpu1|1|D2H": {
+    "mediana": 8.533,
+    "minimo": 8.524,
+    "maximo": 8.535,
+    "n": 10
+   },
+   "copia_H2D_gpu0|0|H2D": {
+    "mediana": 7.895,
+    "minimo": 7.888,
+    "maximo": 7.896,
+    "n": 10
+   },
+   "copia_H2D_gpu1|1|H2D": {
+    "mediana": 7.897,
+    "minimo": 7.895,
+    "maximo": 7.899,
+    "n": 10
+   },
+   "p2p_0para1|0|P2P_via_host": {
+    "mediana": 3.93,
+    "minimo": 3.916,
+    "maximo": 3.946,
+    "n": 10
+   },
+   "p2p_1para0|1|P2P_via_host": {
+    "mediana": 3.931,
+    "minimo": 3.925,
+    "maximo": 3.953,
+    "n": 10
+   },
+   "simultanea_D2H_D2H|-1|agregado": {
+    "mediana": 16.13,
+    "minimo": 15.759,
+    "maximo": 16.319,
+    "n": 10
+   },
+   "simultanea_D2H_D2H|0|D2H": {
+    "mediana": 8.319,
+    "minimo": 8.085,
+    "maximo": 8.494,
+    "n": 10
+   },
+   "simultanea_D2H_D2H|1|D2H": {
+    "mediana": 8.475,
+    "minimo": 8.464,
+    "maximo": 8.479,
+    "n": 10
+   },
+   "simultanea_H2D_D2H|-1|agregado": {
+    "mediana": 15.585,
+    "minimo": 15.579,
+    "maximo": 15.589,
+    "n": 10
+   },
+   "simultanea_H2D_D2H|0|H2D": {
+    "mediana": 7.792,
+    "minimo": 7.79,
+    "maximo": 7.795,
+    "n": 10
+   },
+   "simultanea_H2D_D2H|1|D2H": {
+    "mediana": 8.49,
+    "minimo": 8.142,
+    "maximo": 8.492,
+    "n": 10
+   },
+   "simultanea_H2D_H2D|-1|agregado": {
+    "mediana": 15.007,
+    "minimo": 14.791,
+    "maximo": 15.07,
+    "n": 10
+   },
+   "simultanea_H2D_H2D|0|H2D": {
+    "mediana": 7.808,
+    "minimo": 7.571,
+    "maximo": 7.837,
+    "n": 10
+   },
+   "simultanea_H2D_H2D|1|H2D": {
+    "mediana": 7.828,
+    "minimo": 7.82,
+    "maximo": 7.83,
+    "n": 10
+   },
+   "zc_escreve_gpu0|0|D2H": {
+    "mediana": 7.048,
+    "minimo": 7.04,
+    "maximo": 7.083,
+    "n": 10
+   },
+   "zc_escreve_gpu1|1|D2H": {
+    "mediana": 6.941,
+    "minimo": 6.881,
+    "maximo": 6.959,
+    "n": 10
+   },
+   "zc_le_gpu0|0|H2D": {
+    "mediana": 11.682,
+    "minimo": 11.677,
+    "maximo": 11.689,
+    "n": 10
+   },
+   "zc_le_gpu1|1|H2D": {
+    "mediana": 11.649,
+    "minimo": 11.631,
+    "maximo": 11.662,
+    "n": 10
+   }
+  },
+  "p2p_acesso_direto": false,
+  "integridade_ok": true,
+  "copia_sozinha_media": {
+   "H2D": 7.896,
+   "D2H": 8.541
+  },
+  "H1_razao_agregado_H2D": 1.901,
+  "H1_razao_agregado_D2H": 1.889,
+  "agregado_misto_GBps": 15.585,
+  "p2p_GBps": [
+   3.93,
+   3.931
+  ],
+  "H3_razao_zc_le_sobre_copia_H2D": [
+   1.48,
+   1.475
+  ],
+  "razao_zc_escreve_sobre_copia_D2H": [
+   0.824,
+   0.813
+  ]
+ }
+}

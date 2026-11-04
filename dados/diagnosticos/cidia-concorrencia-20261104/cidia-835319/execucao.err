@@ -1,0 +1,11 @@
+gpu0=NVIDIA GeForce RTX 2080 Ti bus=0000:AF:00.0 sms=68
+gpu1=NVIDIA GeForce RTX 2080 Ti bus=0000:D8:00.0 sms=68
+p2p_acesso_direto=0
+integridade_copia_gpu0=PASS
+integridade_zc_leitura_gpu0=PASS
+integridade_zc_escrita_gpu0=PASS
+integridade_copia_gpu1=PASS
+integridade_zc_leitura_gpu1=PASS
+integridade_zc_escrita_gpu1=PASS
+integridade_copia_final_gpu0=PASS
+integridade_copia_final_gpu1=PASS
