@@ -89,3 +89,12 @@ em pendências de forma (CCS, seção de IA, placeholders).
 2. Decidir a publicação no Zenodo; com o DOI, substituir o `\acompletar` da Seção de reprodutibilidade (regenerar o pacote, que é anterior a estas correções).
 3. Compilar no Overleaf e conferir o PDF (não há LaTeX no PCAD nem no Mac); commitar o PDF em `report/relatorio.pdf` antes de `scripts/empacotar_etapa3_final.sbatch`.
 4. Saude segue fora do ar: auditoria do enlace e cópia pela CPU desse host ficam declaradas como não feitas.
+
+## Reconstrução depois das correções
+
+Job 835306 (draco1, 12 min 29 s), commit `af707e1`, com o script corrigido (saídas apagadas antes de regenerar):
+72 arquivos idênticos byte a byte ao Git, 2 idênticos exceto metadados de execução (`generated_utc`, `snapshot`),
+nenhum diferente, nenhum não regenerado, 51 HTML/PDF/PNG/PPTX regenerados, nenhum passo com falha
+(`reproducibility/reconstrucao/RELATORIO-835306.txt`). A execução anterior (835305, commit `122aa68`) mostrou as
+três tabelas cujo gerador mudou sem a `.tex` ter sido regenerada e duas cópias da campanha que nenhum passo recriava;
+ambos corrigidos em `af707e1`.
