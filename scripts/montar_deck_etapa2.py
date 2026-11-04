@@ -86,6 +86,24 @@ def tabela(i, x, y, w, larg, linhas, sz):
             f'<a:tblGrid>{grid}</a:tblGrid>{"".join(trs)}</a:tbl></a:graphicData></a:graphic></p:graphicFrame>')
 
 
+def fluxo(i0, x, y, w, h, etapas, sz):
+    """Diagrama de processo: setas encaixadas (homePlate + chevron); etapa = (título, texto, destaque)."""
+    n = len(etapas); bico = 0.45; passo = (w - bico) / n; xml = ''
+    for k, (tit, txt, dest) in enumerate(etapas):
+        fundo = 'C60000' if dest else ('3A3A3A' if k % 2 else '555555')
+        geo = 'homePlate' if k == 0 else 'chevron'
+        ps = (f'<a:p><a:pPr algn="ctr"><a:spcAft><a:spcPts val="200"/></a:spcAft></a:pPr><a:r>{rpr(sz * 100, True, "FFFFFF")}<a:t>{escape(tit)}</a:t></a:r></a:p>'
+              f'<a:p><a:pPr algn="ctr"/><a:r>{rpr((sz - 1) * 100, False, "FFFFFF")}<a:t>{escape(txt)}</a:t></a:r></a:p>')
+        lins = 72000 if k == 0 else int((bico + 0.15) * CM)
+        xml += (f'<p:sp {A}><p:nvSpPr><p:cNvPr id="{i0 + k}" name="Fluxo {i0 + k}"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm>'
+                f'<a:off x="{int((x + k * passo) * CM)}" y="{int(y * CM)}"/><a:ext cx="{int((passo + bico - 0.08) * CM)}" cy="{int(h * CM)}"/></a:xfrm>'
+                f'<a:prstGeom prst="{geo}"><a:avLst><a:gd name="adj" fmla="val {int(bico / h * 100000)}"/></a:avLst></a:prstGeom>'
+                f'<a:solidFill><a:srgbClr val="{fundo}"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr>'
+                f'<p:txBody><a:bodyPr wrap="square" lIns="{lins}" tIns="36000" rIns="{int((bico + 0.05) * CM)}" bIns="36000" anchor="ctr"><a:normAutofit/></a:bodyPr>'
+                f'<a:lstStyle/>{ps}</p:txBody></p:sp>')
+    return xml
+
+
 def blocos(item, arq, rels):
     xml = ''
     for n, b in enumerate(item['blocos']):
@@ -102,6 +120,8 @@ def blocos(item, arq, rels):
                     f'<a:off x="{int(x * CM)}" y="{int(y * CM)}"/><a:ext cx="{int(w * CM)}" cy="{int(h * CM)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>'
                     f'<p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="t"><a:normAutofit/></a:bodyPr><a:lstStyle/>'
                     f'<a:p><a:r>{rpr(sz * 100, False, "555555")}<a:t>{escape(texto)}</a:t></a:r></a:p></p:txBody></p:sp>')
+        elif b[0] == 'fluxo':
+            _, x, y, w, h, etapas, sz = b; xml += fluxo(300 + 20 * n, x, y, w, h, etapas, sz)
         elif b[0] == 'fig':
             _, nome, x, y, mw, mh = b; dado = (FIG/nome).read_bytes(); arq[f'ppt/media/{nome}'] = dado
             pw, ph = png_size(dado); esc = min(mw * CM / pw, mh * CM / ph); rid = f'Rfig{n}'

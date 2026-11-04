@@ -242,4 +242,26 @@ p18 <- ggplot() + geom_line(data = cv18, aes(B / 1024, gbps, colour = host), lin
   scale_colour_manual(values = cor18, name = NULL) + xb + expand_limits(y = 0) +
   labs(x = "tamanho total B (escala log)", y = "throughput efetivo H2D, pinned, K = 1 (GB/s)") + tema
 salva(p18, "fig-throughput-tamanho.pdf", w = 7, h = 4.4)
+
+# 19. Para slides: dimensionamento. Replicações (jobs) da campanha formal por host, fixadas pelo piloto (20 jobs por host)
+#     como o maior J conservador entre os dois estimandos; rótulo: condições na meta de 5% pela média, na campanha formal.
+pm19 <- jsonlite::fromJSON("manuscript/etapa3-piloto-p20/analise-final-20261028/mediana-resumo.json")
+fr19 <- jsonlite::fromJSON(file.path(A, "resumo.json"))$platforms[, c("node", "J", "conditions_meeting_target")]
+d19 <- inner_join(fr19, pm19[, c("node", "J_media_conservador", "J_mediana_conservador")], by = "node") |>
+  mutate(def = ifelse(J == J_media_conservador, "média das médias de job", "mediana por job"),
+         host = factor(paste0(node, " · ", gpu[node]), levels = paste0(node, " · ", gpu[node])[order(J)]),
+         rot = paste0(J, " jobs · ", conditions_meeting_target, "/160 na meta",
+                      ifelse(node == "tupi4", paste0("  (pela média, seriam ", num(J_media_conservador), ")"), "")))
+p19 <- ggplot(d19, aes(J, host, fill = def)) + geom_col(width = 0.68) +
+  geom_vline(xintercept = 20, linetype = 2, colour = "grey35") +
+  annotate("text", x = 21.5, y = 0.45, label = "piloto: 20 jobs por host", hjust = 0, vjust = 0, size = 3.2, colour = "grey30") +
+  geom_label(aes(label = rot), hjust = 0, nudge_x = 1.5, size = 3.3, colour = "grey15", fill = "white", label.size = 0,
+             label.padding = unit(0.08, "lines")) +
+  scale_x_continuous(limits = c(0, 205), breaks = c(0, 20, 50, 100), expand = c(0, 0)) +
+  scale_fill_manual(values = c("média das médias de job" = "#C60000", "mediana por job" = "#9A9A9A"),
+                    name = "J definido por:") +
+  labs(x = "replicações (jobs) na campanha formal, com 30 repetições por job", y = NULL) + tema +
+  theme(panel.grid.major.y = element_blank(), legend.position = "bottom", text = element_text(size = 11),
+        axis.text = element_text(size = 10))
+salva(p19, "fig-dimensionamento.pdf", w = 7, h = 4.6)
 writeLines(sort(list.files(out, pattern = "pdf$")))

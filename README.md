@@ -25,8 +25,8 @@ Meta da Etapa 1 (Jain, cap. 13): IC95% com semi-amplitude relativa ≤ 5% por co
 ## Principais resultados da campanha formal
 
 - **Memória:** pinned compensa a partir de 64 KiB em H2D (ganho de 1,5 a 2,9 vezes); abaixo disso, é ligeiramente mais lento nas GPUs NVIDIA. Interação B × M × D nos 11 hosts.
-- **Fracionamento:** com K = 64, a latência fica de 32 a 94 vezes maior nos volumes pequenos e converge para ≈ 1 em 256 MiB com pinned.
-- **Enlace:** a banda de saturação acompanha a classe de enlace PCIe registrada (Gen4 ×16: 24–28 GB/s; Gen3 ×16: 9–12; Gen2: 3–7). Beagle e Saude têm a mesma GPU e 4 vezes de diferença de banda (Gen2 ×8 contra Gen3 ×16).
+- **Fracionamento:** com K = 64, o tempo fica de 31 a 60 vezes maior em 1 KiB e só 1,01 a 1,06 vez maior em 256 MiB com pinned (campanha formal; o piloto dava 32 a 94 vezes nos volumes pequenos).
+- **Enlace:** a banda de saturação acompanha a classe de enlace PCIe registrada (Gen4 ×16: 24–28 GB/s; Gen3 ×16: 9–12; Gen2: 3–7). Beagle e Saude têm a mesma GPU (GTX 1080 Ti) e 3,8 vezes de diferença de throughput, 3,2 contra 12,0 GB/s (Gen2 ×8 contra Gen3 ×16): o sistema inteiro importa, não só a GPU.
 - **Variabilidade:** picos raros dentro do job (absorvidos pela mediana por job) e uma alocação inteira mais lenta no Lunaris (job 833832, pageable D2H), relatada sem remoção.
 
 ## Como os dados foram coletados
