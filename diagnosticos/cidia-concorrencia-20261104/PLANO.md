@@ -43,3 +43,10 @@ chegar, o teste zero-copy é declarado inconclusivo também no Cidia.
 **Validade geral:** a cópia de uma GPU sozinha no Cidia precisa ficar a ±10% da auditoria do enlace (7,9 GB/s) e, no
 Tupi4, da formal (23,9 GB/s H2D); integridade PASS em todas as conferências. Qualquer desvio deste plano é declarado
 no RESULTADO.md.
+
+## Emenda antes do controle (04/11/2026, registrada antes de medir o controle)
+
+O Tupi4 está ocupado por outro usuário por mais de 3 h (job 835320 na fila). O controle passa para o **Poti2**, a
+plataforma gêmea do Tupi4 (Intel Core de 14ª geração, RTX 4070, Gen4 ×16, η_link de 76%, 23,9 GB/s H2D pinned na
+formal), com a mesma regra de validade: cópia H2D de uma GPU a ±10% de 23,9 GB/s e leitura zero-copy de pelo menos
+0,8 vez a cópia H2D. O job do Tupi4 continua na fila e, se rodar, entra como segundo controle.
