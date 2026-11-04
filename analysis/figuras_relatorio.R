@@ -31,7 +31,7 @@ p0 <- ggplot(cu, aes(bytes / 1024, gbps, colour = memory, linetype = direction))
   geom_ribbon(aes(ymin = lo, ymax = hi, fill = memory, group = interaction(memory, direction)), colour = NA, alpha = 0.3, show.legend = FALSE) +
   geom_line() + geom_point(size = 0.5) + facet_wrap(~ rot(node), ncol = 4) + xb + expand_limits(y = 0) +
   scale_colour_manual(values = cor_mem, name = NULL) + scale_fill_manual(values = cor_mem) +
-  labs(x = "volume B (bytes, escala log)", y = "banda efetiva B / t (GB/s), K = 1, IC95%", linetype = NULL) + tema
+  labs(x = "tamanho total B (escala log)", y = "throughput efetivo B / T (GB/s), K = 1, IC95%", linetype = NULL) + tema
 salva(p0, "fig-banda-volume.pdf", h = 5.4)
 
 # 1. Precisão: h de cada uma das 160 condições por host, média e mediana por job.
@@ -61,7 +61,7 @@ pp <- read_csv(file.path(M, "pinned-vs-pageable-pareado.csv"), show_col_types = 
 p3 <- ggplot(pp, aes(bytes / 1024, razao, linetype = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
   geom_ribbon(aes(ymin = lo, ymax = hi, group = direction), fill = "#C60000", alpha = 0.25, show.legend = FALSE) + geom_line(colour = "#C60000") +
   facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() +
-  labs(x = "volume B (bytes, escala log)", y = "latência pageable / pinned (razão geométrica pareada, IC95%)", linetype = NULL) + tema
+  labs(x = "tamanho total B (escala log)", y = "tempo pageable / pinned (razão geométrica pareada, IC95%)", linetype = NULL) + tema
 salva(p3, "fig-pinned-pareado.pdf", h = 5.2)
 
 # 4. Banda de saturação pinned por host e enlace.
@@ -70,7 +70,7 @@ en <- cu |> filter(memory == "pinned", bytes == 268435456) |> left_join(amb, by 
 en <- en |> mutate(rotulo = reorder(factor(paste0(as.character(rot(node)), " · ", link)), as.integer(rot(node))))
 p4 <- ggplot(en, aes(gbps, rotulo, colour = link, shape = direction)) + geom_point(size = 2.4) + expand_limits(x = 0) +
   scale_colour_manual(values = c("Gen4 ×16" = "#C60000", "Gen3 ×16" = "#f4a261", "Gen2 ×16" = "#1f78b4", "Gen2 ×8" = "#1E1E1E"), name = "enlace") +
-  labs(x = "banda pinned em 256 MiB, K = 1 (GB/s); IC95% menor que o símbolo", y = NULL, shape = NULL) + tema
+  labs(x = "throughput efetivo pinned em 256 MiB, K = 1 (GB/s); IC95% menor que o símbolo", y = NULL, shape = NULL) + tema
 salva(p4, "fig-banda-enlace.pdf", h = 3.6)
 
 # 5. Modelo linear: erro de previsão nos jobs retidos, por regime de volume (pinned e pageable, H2D).
@@ -119,7 +119,7 @@ if (file.exists(np)) {
   p9 <- ggplot(n, aes(bytes / 1024, razao_cpu0_local, colour = memory, linetype = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
     geom_ribbon(aes(ymin = ic95_inf, ymax = ic95_sup, fill = memory, group = interaction(memory, direction)), colour = NA, alpha = 0.2, show.legend = FALSE) +
     geom_line() + facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() + scale_colour_manual(values = cor_mem, name = NULL) + scale_fill_manual(values = cor_mem) +
-    labs(x = "volume B (bytes, escala log)", y = "tempo CPU 0 / CPU local (IC95%)", linetype = NULL) + tema
+    labs(x = "tamanho total B (escala log)", y = "tempo CPU 0 / CPU local (IC95%)", linetype = NULL) + tema
   salva(p9, "fig-numa.pdf", h = 3.0)
 }
 rp <- file.path(F, "replicacao/replicacao-condicoes.csv")
@@ -128,7 +128,7 @@ if (file.exists(rp)) {
   p7 <- ggplot(r, aes(bytes / 1024, razao, colour = factor(dentro, labels = c("fora", "dentro")[sort(unique(r$dentro)) + 1]))) +
     geom_hline(yintercept = 1, colour = "grey50") + geom_point(size = 0.7) + facet_wrap(~ rot(node), ncol = 4) + xb +
     scale_colour_manual(values = c(dentro = "#555555", fora = "#C60000"), name = "intervalo de predição 95%") +
-    labs(x = "volume B (bytes, escala log)", y = "média da replicação / média formal") + tema
+    labs(x = "tamanho total B (escala log)", y = "média da replicação / média formal") + tema
   salva(p7, "fig-replicacao.pdf", h = 5.2)
 }
 xp <- file.path(F, "validacao-cruzada/xval-vs-formal.csv")
@@ -136,7 +136,7 @@ if (file.exists(xp)) {
   x <- read_csv(xp, show_col_types = FALSE)
   p8 <- ggplot(x, aes(bytes / 1024, razao, colour = memory, linetype = direction)) + geom_hline(yintercept = 1, colour = "grey50") +
     geom_line() + facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() + scale_colour_manual(values = cor_mem, name = NULL) +
-    labs(x = "volume B (bytes, escala log)", y = "banda por eventos da GPU / banda do estudo", linetype = NULL) + tema
+    labs(x = "tamanho total B (escala log)", y = "throughput por eventos da GPU / throughput do estudo", linetype = NULL) + tema
   salva(p8, "fig-validacao-cruzada.pdf", h = 5.2)
 }
 # 11 a 15. Resposta à pergunta (analysis/resposta_pergunta.py, manuscript/etapa3-formal/resposta).
@@ -167,7 +167,7 @@ if (dir.exists(R)) {
     scale_colour_manual(values = c("#1E1E1E", "#C60000", "#1f78b4", "#e76f51", "#2a9d8f", "#8d99ae", "#f4a261"), name = NULL) +
     scale_fill_manual(values = c("#1E1E1E", "#C60000", "#1f78b4", "#e76f51", "#2a9d8f", "#8d99ae", "#f4a261")) +
     guides(colour = guide_legend(ncol = 2)) +
-    labs(x = "volume B (bytes, escala log)", y = "banda H2D fixada (GB/s)") + tema
+    labs(x = "tamanho total B (escala log)", y = "throughput H2D pinned (GB/s)") + tema
   salva(p12, "fig-mesma-gpu.pdf", h = 3.8)
 
   # 13. Fracionamento: t(K) / t(1) pareado por job (pontos, IC95%) e previsto pelo modelo (linha). Memória fixada, H2D.
@@ -184,7 +184,7 @@ if (dir.exists(R)) {
   p14 <- ggplot(di, aes(bytes / 1024, razao_t_D2H_H2D, colour = memory)) + geom_hline(yintercept = 1, colour = "grey60") +
     geom_ribbon(aes(ymin = lo, ymax = hi, fill = memory), colour = NA, alpha = 0.25, show.legend = FALSE) + geom_line() +
     facet_wrap(~ rot(node), ncol = 4) + xb + scale_y_log10() + scale_colour_manual(values = cor_mem, name = NULL) + scale_fill_manual(values = cor_mem) +
-    labs(x = "volume B (bytes, escala log)", y = "tempo D2H / tempo H2D (pareado por job, IC95%)") + tema
+    labs(x = "tamanho total B (escala log)", y = "tempo D2H / tempo H2D (pareado por job, IC95%)") + tema
   salva(p14, "fig-direcao.pdf", h = 5.2)
 
   # 15. Mapa do ganho da memória fixada: razão pareada pageable / pinned, K = 1. Vermelho: fixada mais rápida.
@@ -195,8 +195,8 @@ if (dir.exists(R)) {
   p15 <- ggplot(mp, aes(B, rot(node), fill = log2(razao))) + geom_tile(colour = "white") +
     geom_text(aes(label = txt), size = 1.9) + facet_wrap(~ direction, ncol = 2) +
     scale_fill_gradient2(low = "#555555", mid = "white", high = "#C60000", midpoint = 0, limits = c(-2.7, 2.7), oob = scales::squish,
-                         breaks = log2(c(1/4, 1/2, 1, 2, 4)), labels = c("1/4", "1/2", "1", "2", "4"), name = "tempo paginável / fixada") +
-    labs(x = "volume B, K = 1", y = NULL) + tema + theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank())
+                         breaks = log2(c(1/4, 1/2, 1, 2, 4)), labels = c("1/4", "1/2", "1", "2", "4"), name = "tempo pageable / pinned") +
+    labs(x = "tamanho total B, K = 1", y = NULL) + tema + theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank())
   salva(p15, "fig-pinned-mapa.pdf", h = 3.6)
 }
 # 16. A cópia pela CPU explica a banda paginável? Previsto min(β, m) contra o medido na formal, 256 MiB, K = 1.
@@ -208,7 +208,7 @@ if (file.exists(mp16)) {
     geom_abline(slope = 1, intercept = 0, colour = "grey40") + geom_point(size = 2.2, colour = "#C60000") +
     geom_text(aes(label = host), size = 2.4, hjust = -0.2, vjust = 0.5, check_overlap = TRUE) +
     scale_x_log10(limits = lim) + scale_y_log10(limits = lim) + coord_equal() +
-    labs(x = "banda paginável medida na campanha formal (GB/s, log)", y = "previsto: min(banda fixada, cópia pela CPU) (GB/s, log)", shape = NULL) + tema
+    labs(x = "throughput pageable medido na campanha formal (GB/s, log)", y = "previsto: min(throughput pinned, cópia pela CPU) (GB/s, log)", shape = NULL) + tema
   salva(p16, "fig-memcpy.pdf", w = 5.2, h = 4.6)
 }
 # 17. Versão da precisão para slides: só o estimando principal (média), casos fora da meta em vermelho e a
@@ -220,6 +220,26 @@ p17 <- ggplot(pr17, aes(100 * h_rel, rot(node))) + geom_vline(xintercept = 5, co
   geom_text(data = cont17, aes(x = 30, y = rot(node), label = rotulo), size = 2.8, hjust = 0, colour = "#1E1E1E") +
   scale_colour_manual(values = c(`FALSE` = "#7A7A7A", `TRUE` = "#C60000")) +
   scale_x_log10(breaks = c(0.001, 0.01, 0.1, 1, 5), labels = c("0,001", "0,01", "0,1", "1", "5"), limits = c(0.0005, 80)) +
-  labs(x = "semi-amplitude do IC95% relativa à média (%, escala log); linha: meta de 5%", y = NULL) + tema
+  labs(x = "meia-largura relativa do IC95% (%, escala log); linha: meta de 5%", y = NULL) + tema
 salva(p17, "fig-precisao-slide.pdf", w = 7, h = 4.2)
+# 18. Para slides: throughput efetivo H2D (pinned, K = 1) pelo tamanho total em três plataformas, medido (pontos) e
+#     previsto pelo modelo t = c0 + α + B/β (linha), com o tamanho de meia eficiência n½ = (c0 + α)·β marcado.
+ab18 <- read_csv(file.path(M, "modelo-alfa-beta.csv"), show_col_types = FALSE) |> filter(memory == "pinned", direction == "H2D")
+hs18 <- c(beagle = "Beagle · GTX 1080 Ti · Gen2 ×8", tupi4 = "Tupi4 · RTX 4090 · Gen4 ×16", grace2 = "Grace2 · L40S · Gen4 ×16 (CPU Arm)")
+md18 <- ab18 |> filter(node %in% names(hs18)) |> mutate(n12 = (c0_us + alpha_us) * 1e-6 * beta_GBps * 1e9, host = factor(hs18[node], levels = hs18))
+cv18 <- md18 |> tidyr::crossing(B = 2^seq(10, 28, length.out = 200)) |> mutate(gbps = B / ((c0_us + alpha_us) * 1e-6 * 1e9 + B / beta_GBps))
+pt18 <- cu |> filter(node %in% names(hs18), memory == "pinned", direction == "H2D") |> mutate(host = factor(hs18[node], levels = hs18))
+cor18 <- c("#1E1E1E", "#1f78b4", "#C60000"); names(cor18) <- hs18
+p18 <- ggplot() + geom_line(data = cv18, aes(B / 1024, gbps, colour = host), linewidth = 0.7) +
+  geom_point(data = pt18, aes(bytes / 1024, gbps, colour = host), size = 1.8) +
+  geom_vline(data = md18, aes(xintercept = n12 / 1024, colour = host), linetype = 2, show.legend = FALSE) +
+  geom_label(data = md18, aes(x = n12 / 1024, y = c(3, 9, 15)[as.integer(host)] + 4, label = paste0("n½ = ", round(n12 / 1024), " KiB"), colour = host),
+            hjust = -0.05, size = 3, label.size = 0, fill = "white", show.legend = FALSE) +
+  annotate("text", x = 1.2, y = 27, hjust = 0, vjust = 1, size = 3, colour = "grey30",
+           label = "cópias pequenas:\no custo fixo\npor chamada domina") +
+  annotate("text", x = 2^18, y = 9, hjust = 1, size = 3, colour = "grey30",
+           label = "cópias grandes: o throughput\nsatura no valor β da plataforma") +
+  scale_colour_manual(values = cor18, name = NULL) + xb + expand_limits(y = 0) +
+  labs(x = "tamanho total B (escala log)", y = "throughput efetivo H2D, pinned, K = 1 (GB/s)") + tema
+salva(p18, "fig-throughput-tamanho.pdf", w = 7, h = 4.4)
 writeLines(sort(list.files(out, pattern = "pdf$")))
