@@ -137,5 +137,45 @@
    0.824,
    0.813
   ]
+ },
+ "poti2-835335": {
+  "medianas": {
+   "copia_D2H_gpu0|0|D2H": {
+    "mediana": 26.347,
+    "minimo": 26.272,
+    "maximo": 26.351,
+    "n": 10
+   },
+   "copia_H2D_gpu0|0|H2D": {
+    "mediana": 23.894,
+    "minimo": 23.892,
+    "maximo": 23.899,
+    "n": 10
+   },
+   "zc_escreve_gpu0|0|D2H": {
+    "mediana": 26.347,
+    "minimo": 26.343,
+    "maximo": 26.351,
+    "n": 10
+   },
+   "zc_le_gpu0|0|H2D": {
+    "mediana": 23.92,
+    "minimo": 23.914,
+    "maximo": 23.925,
+    "n": 10
+   }
+  },
+  "p2p_acesso_direto": false,
+  "integridade_ok": true,
+  "copia_sozinha_media": {
+   "H2D": 23.894,
+   "D2H": 26.347
+  },
+  "H3_razao_zc_le_sobre_copia_H2D": [
+   1.001
+  ],
+  "razao_zc_escreve_sobre_copia_D2H": [
+   1.0
+  ]
  }
 }

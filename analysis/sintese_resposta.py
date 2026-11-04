@@ -67,7 +67,7 @@ linhas = [
   f"Igual a H2D: $\\alpha$ = {fx(R['alpha_D2H_us'])}~$\\mu$s; {fx(R['k64_1KiB_D2H'], 0)}$\\times$ em 1~KiB e {fx(R['k64_256MiB_pinned_D2H'], 2)}$\\times$ em 256~MiB com pinned."),
  ('Plataforma do PCAD',
   f"O custo fixo depende do sistema: o mesmo chip AD102 leva {num(R['ad102_1KiB_us'][0])}~$\\mu$s (Tupi4) ou {num(R['ad102_1KiB_us'][1])}~$\\mu$s (Grace2, CPU Arm) por cópia de 1~KiB.",
-  f"O throughput acompanha o enlace e o nó: a mesma GTX 1080 Ti dá {num(R['mesma_gpu_GBps'][0])} (Gen2 $\\times$8) ou {num(R['mesma_gpu_GBps'][1])}~GB/s (Gen3 $\\times$16); três hosts Gen3 ficam em {fx([min(R['eta256_H2D']), 64], 0)}\\% por um limite comum ao nó.",
+  f"O throughput acompanha o enlace e o nó: a mesma GTX 1080 Ti dá {num(R['mesma_gpu_GBps'][0])} (Gen2 $\\times$8) ou {num(R['mesma_gpu_GBps'][1])}~GB/s (Gen3 $\\times$16); três hosts Gen3 ficam em {fx([min(R['eta256_H2D']), 64], 0)}\\% com o mesmo valor em todas as GPUs do nó.",
   f"Pinned: D2H {fx([100 * (1 - max(nvx)), 100 * (1 - min(nvx))], 0)}\\% mais rápido nas NVIDIA x86, {num(100 * (1 - pin['lunaris']), 0)}\\% no Lunaris, igual no Grace2 e {num(100 * (pin['sirius'] - 1), 0)}\\% mais lento no Sirius. Pageable: de {num(100 * (1 - min(pag.values())), 0)}\\% mais rápido (Saude) a {num(max(pag.values()), 2)}$\\times$ mais lento (Grace2, CPU no soquete oposto)."),
 ]
 T = ['% Gerado por analysis/sintese_resposta.py a partir dos resultados da campanha formal; não editar à mão.',

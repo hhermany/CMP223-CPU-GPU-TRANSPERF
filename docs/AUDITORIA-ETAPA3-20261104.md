@@ -98,3 +98,13 @@ nenhum diferente, nenhum não regenerado, 51 HTML/PDF/PNG/PPTX regenerados, nenh
 (`reproducibility/reconstrucao/RELATORIO-835306.txt`). A execução anterior (835305, commit `122aa68`) mostrou as
 três tabelas cujo gerador mudou sem a `.tex` ter sido regenerada e duas cópias da campanha que nenhum passo recriava;
 ambos corrigidos em `af707e1`.
+
+## Cidia: teste de concorrência e motor de cópia (04/11/2026)
+
+Plano registrado antes (`b044a60`; emenda do controle `c482f97`), dados em
+`dados/diagnosticos/cidia-concorrencia-20261104/`, resultado em `diagnosticos/cidia-concorrencia-20261104/RESULTADO.md`.
+H1 confirmada (duas GPUs juntas: 1,9 vez uma GPU; o limite é de cada GPU ou porta, não do nó). H3 confirmada (o kernel
+lê a memória do host a 11,7 GB/s, 1,48 vez a cópia; no controle, Poti2, 1,00 vez): o limite das cópias H2D do Cidia
+está no motor de cópia; o candidato é o MaxReadReq, pedido aos administradores. H2 não testável (sem acesso direto
+entre pares). A expressão "limite comum ao nó" (Blaise, Hype5, Cidia) foi trocada por "o mesmo em todas as GPUs do
+nó" no relatório, na tabela de resposta e no deck, porque o teste mostrou que no Cidia o limite não é compartilhado.

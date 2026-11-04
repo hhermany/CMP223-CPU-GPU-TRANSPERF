@@ -1,0 +1,6 @@
+gpu0=NVIDIA GeForce RTX 4070 bus=0000:01:00.0 sms=46
+p2p_acesso_direto=0
+integridade_copia_gpu0=PASS
+integridade_zc_leitura_gpu0=PASS
+integridade_zc_escrita_gpu0=PASS
+integridade_copia_final_gpu0=PASS

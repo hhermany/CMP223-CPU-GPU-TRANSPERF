@@ -3,8 +3,9 @@
 Plano: `PLANO.md` (commit `b044a60`, 09:25, antes da coleta). Dados: `dados/diagnosticos/cidia-concorrencia-20261104/`
 (job 835319, Cidia, 10 rodadas, integridade PASS em todas as conferências). Análise: `analysis/cidia_concorrencia.py`
 → `manuscript/etapa3-formal/cidia-concorrencia/resultado.json`. Enlace amostrado a cada 200 ms: Gen3 ×16 em 517 de 522
-amostras (as outras 5, Gen1, antes da primeira cópia). Controle no Tupi4: **pendente** (nó ocupado por outro usuário;
-job 835320 na fila); até ele rodar, a regra de validade de H3 não foi aplicada e H3 fica como resultado provisório.
+amostras (as outras 5, Gen1, antes da primeira cópia). Controle: **Poti2** (job 835335), por emenda registrada antes de
+medir (`c482f97`), porque o Tupi4 estava ocupado; o job do Tupi4 (835320) foi cancelado depois, já que o controle no
+Poti2 atendeu à regra de validade (desvio declarado).
 
 | Teste (mediana de 10 rodadas, 256 MiB, pinned) | GB/s | Razão usada pela regra |
 |---|---|---|
@@ -25,7 +26,11 @@ de cerca de 8 GB/s não é comum ao nó; é de cada GPU ou de cada porta. H1' (l
 acesso direto entre pares, e a cópia entre elas passa pelo host (3,9 GB/s, metade da cópia simples, coerente com
 duas passagens pela memória). O resultado de H1 já mostra que o caminho até a memória não é o limite.
 
-**H3 (limite do motor de cópia): confirmada provisoriamente**, pendente do controle no Tupi4. Lendo a memória do host
+**Controle (Poti2, 10 rodadas, integridade PASS):** cópia H2D de 23,89 GB/s (formal: 23,9; dentro de ±10%), leitura
+zero-copy de 23,92 GB/s (1,00 vez a cópia, acima de 0,8) e escrita zero-copy de 26,35 GB/s (1,00 vez a cópia D2H). Num
+host sem a anomalia, o kernel e o motor de cópia chegam ao mesmo teto, o do enlace: o teste é válido.
+
+**H3 (limite do motor de cópia): confirmada.** Lendo a memória do host
 pelo kernel, sem o motor de cópia, a mesma GPU e o mesmo enlace chegam a 11,7 GB/s, 74% de BW_PCIe,ref (próximo dos
 76% do Saude), contra 7,9 GB/s da cópia H2D. O enlace e a porta transportam mais do que o `cudaMemcpy` usa: o limite
 das cópias H2D está no caminho do motor de cópia (DMA) da GPU nesta plataforma, e não no enlace.
@@ -38,4 +43,4 @@ leitura aos administradores (`lspci -vvv` da GPU e da porta raiz). O D2H (8,5 GB
 postadas); a escrita pelo kernel não é mais rápida que a cópia, então o teste não separa o caso D2H.
 
 **Limites.** Uma só plataforma com a anomalia; o kernel zero-copy e o motor de cópia diferem também em tamanho e
-padrão de acesso; o controle do Tupi4 ainda não rodou.
+padrão de acesso; um só host de controle (Poti2).
