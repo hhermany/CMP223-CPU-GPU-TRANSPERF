@@ -6,6 +6,7 @@
 \documentclass[acmsmall,nonacm]{acmart}
 \usepackage[portuguese]{babel}
 \usepackage{booktabs}
+\usepackage{array}
 \makeatletter
 \def\input@path{{./}{../report/}}
 \makeatother
@@ -13,8 +14,8 @@
 \setcopyright{none}
 \settopmatter{printacmref=false}
 \renewcommand\footnotetextcopyrightpermission[1]{}
-\newcommand{\acompletar}[1]{\textcolor{red}{[A COMPLETAR: #1]}}
-\newcommand{\rascunho}[1]{\textcolor{blue}{[RASCUNHO para o autor reescrever com as próprias palavras:] #1}}
+\long\def\acompletar#1{\begingroup\color{red}[A COMPLETAR: #1]\endgroup}
+\long\def\rascunho#1{\begingroup\color{blue}[RASCUNHO para o autor reescrever com as próprias palavras:] #1\endgroup}
 
 \title{Custo de transferências entre RAM e GPU: um estudo experimental em onze configurações do PCAD --- relatório de andamento (Etapa 2)}
 \author{Henrique Hermany}
