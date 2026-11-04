@@ -1,0 +1,29 @@
+== 0000:af:00.0
+-- aer_dev_correctable
+-- aer_dev_nonfatal
+-- aer_dev_fatal
+== 0000:ae:00.0
+-- aer_dev_correctable
+-- aer_dev_nonfatal
+-- aer_dev_fatal
+-- aer_rootport_total_err_cor
+0
+-- aer_rootport_total_err_nonfatal
+0
+-- aer_rootport_total_err_fatal
+0
+== 0000:d8:00.0
+-- aer_dev_correctable
+-- aer_dev_nonfatal
+-- aer_dev_fatal
+== 0000:d7:00.0
+-- aer_dev_correctable
+-- aer_dev_nonfatal
+-- aer_dev_fatal
+-- aer_rootport_total_err_cor
+0
+-- aer_rootport_total_err_nonfatal
+0
+-- aer_rootport_total_err_fatal
+0
+ 01:06:04 up 186 days, 24 min,  0 user,  load average: 0.05, 0.01, 0.00

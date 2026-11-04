@@ -82,3 +82,16 @@ da GPU.
 
 O Poti2 voltou em 03/11: sem IOMMU, 76% do nominal em Gen4 ×16, como o Tupi4. Em Gen4, os dois hosts sem IOMMU
 entregam menos que os três com IOMMU. A conclusão não muda.
+
+## Leituras sem privilégio (04/11/2026, jobs 835307 e 835308)
+
+Dados: `dados/diagnosticos/cidia-banda-20261102/leituras-sem-privilegio-20261104/`. Para um usuário comum, o kernel
+expõe só os primeiros 64 bytes do espaço de configuração das GPUs (a capacidade PCIe, com MaxPayload e MaxReadReq,
+fica além); `lspci -vvv` responde "access denied" e `dmesg` está bloqueado (`dmesg_restrict=1`). Não há parâmetros
+`pci=`, de IOMMU ou de ASPM no boot; a política ASPM é `default`. Os contadores AER (corrigíveis, não fatais e fatais)
+das duas GPUs (af:00.0, d8:00.0) e das portas raiz (ae:00.0, d7:00.0) estão todos em zero, com o nó ligado há 186 dias.
+
+**Inferência sobre o MaxPayload (não é medição):** em Gen3, cada pacote de dados carrega cerca de 20 a 26 bytes de
+cabeçalho e enquadramento; com MaxPayload de 128 bytes, as escritas (D2H, posted writes) ainda chegariam a cerca de 84%
+do enlace. O D2H do Cidia fica em 50%, como o H2D. Um MaxPayload pequeno sozinho não explica o caso; um MaxReadReq
+pequeno afetaria sobretudo as leituras (H2D). O limite parece comum às duas direções (plataforma, controlador ou GPU).
