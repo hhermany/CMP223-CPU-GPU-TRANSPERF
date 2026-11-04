@@ -1,9 +1,9 @@
-# Auditoria do enlace PCIe: resultado parcial (03/11/2026, tarde)
+# Auditoria do enlace PCIe: resultado (03/11/2026)
 
 Plano: `PLANO.md` (commit 7380f2a, antes da coleta; desvio declarado no ae6f5b9). Dados:
 `dados/diagnosticos/enlace-pcie-20261103/`. Análise: `analysis/enlace_pcie.py` → `manuscript/etapa3-formal/enlace/` e
-`report/tabelas/enlace.tex`. Concluídos: Beagle (2 GPUs), Cidia (2), Draco3, Lunaris (2), Poti2, Sirius, Tupi4. Blaise (4 GPUs) concluído às 15h43. Em coleta:
-Hype5 (2), Grace2 (nós ocupados por outros usuários). Saude: nó indisponível.
+`report/tabelas/enlace.tex`. Concluídos: Beagle (2 GPUs), Cidia (2), Draco3, Lunaris (2), Poti2, Sirius, Tupi4. Blaise (4 GPUs) concluído às 15h43. Hype5 (2) às 17h22 e
+Grace2 às 19h27. Saude: nó indisponível, não auditado.
 
 | Previsão | Resultado | Situação |
 |---|---|---|
@@ -27,4 +27,6 @@ plataforma e GPU não se separam; Saude e Blaise têm a mesma geração de Xeon 
 
 **Hype5 (03/11, 17h22):** as duas GPUs da K80 atrás do switch da placa, um único elo Gen3 ×16 até a CPU; 9,46 GB/s nas
 duas (60% do nominal com a CPU local; 58% na formal, com a CPU 0). Limite comum ao nó, como Blaise e Cidia.
-Falta o Grace2.
+**Grace2 (03/11, 19h27; job 835226):** uma L40S ligada direto à porta raiz (máx Gen5 ×16), negociando Gen4 ×16 durante
+as cópias; 26,66 GB/s em H2D e 26,32 em D2H, 85% do nominal (31,51 GB/s) com a CPU local. L1 **confirmada**.
+Com isso, os cinco hosts Gen4 ficam entre 76% e 89%. Auditados 10 de 11 hosts; o Saude segue fora do ar.

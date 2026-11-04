@@ -1,0 +1,1 @@
+gpu=0012:01:00.0 indice=0 cpu=72 status=0
