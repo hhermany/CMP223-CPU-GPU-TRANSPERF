@@ -124,6 +124,16 @@
     "saude-835028/transfer-g1-c0.err"
    ]
   },
+  "cidia-concorrencia-20261104": {
+   "execucoes": 0,
+   "execucoes_com_falha": [],
+   "medicoes": 0,
+   "medicoes_com_falha": 0,
+   "err_nao_vazios": [
+    "cidia-835319/execucao.err",
+    "poti2-835335/execucao.err"
+   ]
+  },
   "enlace-pcie-20261103": {
    "execucoes": 17,
    "execucoes_com_falha": [],
