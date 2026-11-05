@@ -48,7 +48,7 @@ Projeto: CMP223 (PPGC/UFRGS, Prof. Lucas Mello Schnorr), Henrique Hermany. Medi�
   lendo a memória do host chega a 11,7 GB/s contra 7,9 da cópia; no controle (Poti2), 1,00 vez
   (`diagnosticos/cidia-concorrencia-20261104/RESULTADO.md`). Candidato: MaxReadReq, só legível por root; o autor
   pediu a leitura aos administradores em 04/11 (`lspci -vvv` de af:00.0 e d8:00.0).
-- **Saude:** fora do ar desde 03/11, 12:36 (Slurm: Not responding). Auditoria do enlace e cópia pela CPU desse host
+- **Saude:** fora do ar desde 03/11, 12:36; em 05/11 reiniciou com registro inválido no Slurm (DOWN+INVALID_REG), ainda inutilizável. Auditoria do enlace e cópia pela CPU desse host
   declaradas como não feitas; o job 835052 fica na fila.
 
 ## Pendências
@@ -61,8 +61,6 @@ Projeto: CMP223 (PPGC/UFRGS, Prof. Lucas Mello Schnorr), Henrique Hermany. Medi�
 | Enviar a Etapa 2 ao Moodle até 08/11/2026; apresentações em 09 e 11/11 | autor |
 | Interpretar a resposta dos administradores sobre o Cidia | IA, quando chegar |
 | Gerar de novo os zips do Overleaf (`python3 scripts/empacotar_overleaf.py`, depois do commit) | IA |
-| Revisar `report-etapa2/` (termos da Etapa 1, números atuais; tem blocos do autor) | IA |
-| Menores: rótulos de eixo que se encostam entre painéis; IC na figura de validação cruzada | IA |
 
 ## Comandos usados no PCAD
 

@@ -12,7 +12,7 @@ lab_b <- c(`1` = "1 KiB", `64` = "64 KiB", `4096` = "4 MiB", `262144` = "256 MiB
 xb <- scale_x_log10(breaks = as.numeric(names(lab_b)), labels = lab_b)
 tema <- theme_minimal(base_size = 9) + theme(panel.grid.minor = element_blank(), legend.position = "bottom",
                                              strip.text = element_text(size = 8), plot.title = element_blank(),
-                                             panel.spacing.x = unit(1.1, "lines"))
+                                             panel.spacing.x = unit(2.2, "lines"), plot.margin = margin(5.5, 16, 5.5, 5.5))
 num <- function(x) sub("\\.?0+$", "", format(x, big.mark = ".", decimal.mark = ",", scientific = FALSE, trim = TRUE, drop0trailing = TRUE))
 # PDF vetorial para o relatório e PNG (200 dpi) para os slides, em <saída>/png/.
 dir.create(file.path(out, "png"), showWarnings = FALSE)
