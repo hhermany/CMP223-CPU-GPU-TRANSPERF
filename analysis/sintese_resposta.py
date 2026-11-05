@@ -71,7 +71,7 @@ linhas = [
   f"Pinned: D2H {fx([100 * (1 - max(nvx)), 100 * (1 - min(nvx))], 0)}\\% mais rápido nas NVIDIA x86, {num(100 * (1 - pin['lunaris']), 0)}\\% no Lunaris, igual no Grace2 e {num(100 * (pin['sirius'] - 1), 0)}\\% mais lento no Sirius. Pageable: de {num(100 * (1 - min(pag.values())), 0)}\\% mais rápido (Saude) a {num(max(pag.values()), 2)}$\\times$ mais lento (Grace2, CPU no soquete oposto)."),
 ]
 T = ['% Gerado por analysis/sintese_resposta.py a partir dos resultados da campanha formal; não editar à mão.',
-     r'\begin{tabular}{>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}}',
+     r'\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}}',
      r'\toprule', r'Termo da pergunta & Cópias pequenas ($B < n_{1/2}$): tempo $T$ & Cópias grandes ($B > n_{1/2}$): throughput e $\eta_{\mathrm{link}}$ & Direção inversa: D2H comparado a H2D \\', r'\midrule']
 T += [' & '.join(l) + r' \\' for l in linhas] + [r'\bottomrule', r'\end{tabular}']
 Path('report/tabelas/resposta.tex').write_text('\n'.join(T) + '\n')
