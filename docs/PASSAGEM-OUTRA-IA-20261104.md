@@ -2,7 +2,7 @@
 
 Projeto: CMP223 (PPGC/UFRGS, Prof. Lucas Mello Schnorr), Henrique Hermany. Medição do custo de cópias RAM ↔ GPU
 (cudaMemcpy/hipMemcpy) em 11 configurações do PCAD. Repositório: branch `etapa3`. Este documento substitui
-`docs/PASSAGEM-OUTRA-IA-20261102.md`.
+`docs/PASSAGEM-OUTRA-IA-20261102.md`. **Atualização de 05/11:** ver `docs/NOTA-CONTINUACAO-IA-20261105.md`.
 
 ## Regras do autor (obrigatórias)
 

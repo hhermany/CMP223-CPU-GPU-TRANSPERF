@@ -15,6 +15,7 @@ histórico (passagens entre sessões, retomadas e diagnósticos de etapas anteri
 | `manuscript/etapa3-formal/complementares/caderno-etapa3-complementares.html` | Replicação temporal, validação cruzada, NUMA, Lunaris |
 | `docs/AUDITORIA-ETAPA3-20261104.md` | Auditoria contra o enunciado: achados e correções |
 | `docs/PASSAGEM-OUTRA-IA-20261104.md` | Passagem para outra IA: regras, estado e pendências |
+| `docs/NOTA-CONTINUACAO-IA-20261105.md` | Continuação: o que mudou desde a passagem, o que fazer no PPT e no PDF, pendências |
 
 ## Método e decisões
 
