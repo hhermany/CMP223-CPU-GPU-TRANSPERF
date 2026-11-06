@@ -167,7 +167,8 @@ if (dir.exists(R)) {
     scale_colour_manual(values = c("#1E1E1E", "#C60000", "#1f78b4", "#6a3d9a", "#b15928", "#8d99ae", "#f4a261"), name = NULL) +
     scale_fill_manual(values = c("#1E1E1E", "#C60000", "#1f78b4", "#6a3d9a", "#b15928", "#8d99ae", "#f4a261")) +
     guides(colour = guide_legend(ncol = 2)) +
-    labs(x = "tamanho total B (escala log)", y = "throughput H2D pinned (GB/s)") + tema
+    labs(x = "tamanho total B (escala log)", y = "throughput H2D pinned (GB/s)") + tema +
+    theme(panel.spacing.x = unit(1.4, "lines"), plot.margin = margin(5.5, 12, 5.5, 12))
   salva(p12, "fig-mesma-gpu.pdf", h = 3.8)
 
   # 13. Fracionamento: t(K) / t(1) pareado por job (pontos, IC95%) e previsto pelo modelo (linha). Memória fixada, H2D.

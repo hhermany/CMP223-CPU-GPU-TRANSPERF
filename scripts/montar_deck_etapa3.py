@@ -36,11 +36,11 @@ CONCL = dict(chapeu='CONCLUSÕES E LIMITAÇÕES', titulo='O que fazer com esses 
         ('tabela', 20.4, 3.5, 11.2, [0.30, 0.70], [
             ['Para', 'O que verificar'],
             ['PCAD: Beagle', 'GPU 05:00.0 num slot de 8 lanes; a 42:00.0, num de 16, rende 1,96×'],
-            ['PCAD: Cidia', 'limite no motor de cópia (o kernel lê a 74% do enlace); verificar o MaxReadReq'],
+            ['PCAD: Cidia', 'limite no motor de cópia (o kernel lê a 74% do enlace); MaxPayload em 128 bytes, abaixo dos 256 aceitos'],
             ['Avaliação de desempenho', 'piloto curto dimensiona J; mais jobs que repetições; plano antes de cada coleta'],
         ], 10),
         ('destaque', 1.4, 11.0, 30.2, 3.4, ['## Limitações',
-                                           'Comparações entre máquinas são observacionais: CPU, chipset, enlace, driver e GPU mudam juntos. O modelo erra 11% a 21% nas AMD e com pageable em um regime. A CPU 0 ficou no soquete oposto à GPU em 4 hosts (efeito medido). Sem acesso de administrador, MaxReadReq e clocks não foram fixados nem lidos; o Saude não foi auditado (nó fora do ar).'], 11),
+                                           'Comparações entre máquinas são observacionais: CPU, chipset, enlace, driver e GPU mudam juntos. O modelo erra 11% a 21% nas AMD e com pageable em um regime. A CPU 0 ficou no soquete oposto à GPU em 4 hosts (efeito medido). Sem acesso de administrador, os clocks não foram fixados; a configuração PCIe do Cidia só foi lida com a ajuda dos administradores, e a causa do seu limite segue em aberto.'], 11),
     ],
     fala=['Fala (60 s): À esquerda, o que eu recomendo a quem programa com GPU, cada recomendação com o número que a sustenta. A primeira é a mais útil: compare o tamanho de cada chamada com o n½ da máquina; abaixo dele, o custo é o custo fixo, e agrupar cópias compensa muito.',
           'À direita, o que vale verificar no PCAD: no Beagle, a GPU usada está num slot de 8 lanes; no Cidia, o motor de cópia não aproveita o enlace, e o parâmetro candidato só um administrador consegue ler.',

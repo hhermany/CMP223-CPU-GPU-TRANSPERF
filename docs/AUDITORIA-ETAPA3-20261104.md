@@ -108,3 +108,9 @@ lê a memória do host a 11,7 GB/s, 1,48 vez a cópia; no controle, Poti2, 1,00 
 está no motor de cópia; o candidato é o MaxReadReq, pedido aos administradores. H2 não testável (sem acesso direto
 entre pares). A expressão "limite comum ao nó" (Blaise, Hype5, Cidia) foi trocada por "o mesmo em todas as GPUs do
 nó" no relatório, na tabela de resposta e no deck, porque o teste mostrou que no Cidia o limite não é compartilhado.
+
+## Resposta dos administradores e volta do Saude (05 e 06/11/2026)
+
+MaxReadReq 512 e MaxPayload 128 bytes no Cidia: a causa do limite do motor de cópia segue em aberto (regra registrada).
+Saude de volta com duas GPUs: cópia pela CPU (9,86 GB/s) e auditoria do enlace (76%) incorporadas; auditoria cobre os
+11 hosts; o teto min(β, m) vale em 21 de 22 casos (exceção: Saude em D2H). Ver os `RESULTADO.md` dos três estudos.

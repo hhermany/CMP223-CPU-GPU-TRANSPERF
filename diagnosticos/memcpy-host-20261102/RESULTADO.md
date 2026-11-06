@@ -17,3 +17,11 @@ host: no Blaise, a CPU copia mais rápido que o enlace e as duas memórias quase
 (Tupi4 e Poti2), cujas CPUs copiam a 24 GB/s e cuja paginável fica em 15 GB/s: ali o gargalo é outro, não medido.
 P3 não se confirmou: a razão depende de β e de m juntos, não só de m. **Não se pode afirmar** como o driver implementa a
 sobreposição; o teste mostra só a associação com uma cópia de uma thread em Python, fora do driver.
+
+## Saude (05/11/2026, job 835052)
+
+O Saude voltou ao ar e o job que estava na fila rodou: a CPU copia 256 MiB a 9,86 GB/s. Com ele, são 11 hosts. A
+previsão P2 (pageable ≈ min(β, m)) acerta a menos de 25% em 9 de 11 hosts em H2D e 8 de 11 em D2H: continua
+compatível com o critério. A leitura exploratória do teto muda: o throughput pageable ficou abaixo de min(β, m) em
+21 dos 22 casos; a exceção é o Saude em D2H (11,23 GB/s medido contra 9,86 previsto, 14% acima). A ordem entre hosts
+continua não confirmada (Spearman −0,07 em H2D e −0,10 em D2H).

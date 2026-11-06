@@ -17,7 +17,7 @@ Técnica: medição em sistema real, com microbenchmark CUDA/HIP (`benchmark/v3/
 | 3 — piloto | Concluído: 220 jobs (11 hosts × 20), N = 30; fixou J por host | [análise](manuscript/etapa3-piloto-p20/analise-final-20261028/) |
 | 3 — confirmação | Lunaris, 28 jobs novos com previsão registrada: 159/160 condições na meta | [confirmação](manuscript/etapa3-confirmacao/conf-lunaris-n30-j28-20261028/) |
 | 3 — campanha formal | Concluída: 442 jobs, 1.750/1.760 condições na meta pela média, 1.753 pela mediana por job | [análise](manuscript/etapa3-formal/analise-final-20261030T0200Z/), [caderno](manuscript/etapa3-formal/caderno/caderno-etapa3-formal.html) |
-| 3 — complementares | Concluídas: replicação temporal, validação cruzada, diagnóstico do Lunaris, afinidade NUMA, cópia pela CPU (10 hosts), auditoria do enlace (10 de 11 hosts; Saude fora do ar) | [cadernos](manuscript/etapa3-formal/), [diagnósticos](diagnosticos/) |
+| 3 — complementares | Concluídas: replicação temporal, validação cruzada, diagnóstico do Lunaris, afinidade NUMA, cópia pela CPU e auditoria do enlace (11 hosts), teste de concorrência do Cidia | [cadernos](manuscript/etapa3-formal/), [diagnósticos](diagnosticos/) |
 | 3 — relatório final ACM | Completo, em revisão do autor; faltam o DOI dos dados e a declaração pessoal na seção de IA | [report/](report/) |
 | 3 — auditoria contra o enunciado | 04/11/2026: achados e correções | [docs/AUDITORIA-ETAPA3-20261104.md](docs/AUDITORIA-ETAPA3-20261104.md) |
 
@@ -25,7 +25,7 @@ O J por host (de 12 a 115) foi fixado antes da coleta a partir do piloto: o meno
 
 ## Principais resultados da campanha formal
 
-- **Memória host:** pinned compensa a partir de 64 KiB (ganho máximo de 1,5 a 2,9 vezes nas NVIDIA e até 6,2 nas AMD); nas NVIDIA, em H2D até 16 KiB, a pageable é 3% a 13% mais rápida (resultado mantido após a correção de Holm). O throughput pageable nunca passou do menor entre o enlace e a velocidade de cópia da CPU.
+- **Memória host:** pinned compensa a partir de 64 KiB (ganho máximo de 1,5 a 2,9 vezes nas NVIDIA e até 6,2 nas AMD); nas NVIDIA, em H2D até 16 KiB, a pageable é 3% a 13% mais rápida (resultado mantido após a correção de Holm). O throughput pageable ficou abaixo do menor entre o enlace e a velocidade de cópia da CPU em 21 de 22 casos.
 - **Fracionamento:** com K = 64, o tempo fica de 31 a 60 vezes maior em 1 KiB e só 1,01 a 1,06 vez maior em 256 MiB com pinned (campanha formal; o piloto dava 32 a 94 vezes nos volumes pequenos).
 - **Custo:** t = c0 + α·K + B/β descreve o tempo (pinned, NVIDIA: erro de 0,5% a 5,2% em jobs retidos e 1,8% ao prever um tamanho que o ajuste não viu); α = 3,3 a 18,9 µs por chamada adicional; n½ = (c0 + α)·β vai de 27 KiB a 1,1 MiB.
 - **Plataformas:** o throughput de saturação acompanha o enlace PCIe (η_link de 76% a 89% onde o enlace é o limite; 46% a 64% em três hosts Gen3 com limite comum ao nó). Beagle e Saude têm a mesma GPU (GTX 1080 Ti) e 3,8 vezes de diferença, 3,2 contra 12,0 GB/s (Gen2 ×8 contra Gen3 ×16); as comparações entre hosts são observacionais, de sistemas completos.

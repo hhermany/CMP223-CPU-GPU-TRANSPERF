@@ -59,7 +59,6 @@ Projeto: CMP223 (PPGC/UFRGS, Prof. Lucas Mello Schnorr), Henrique Hermany. Medi�
 | Publicar no Zenodo e substituir o `\acompletar` do DOI (o pacote precisa ser gerado de novo) | autor decide |
 | Compilar no Overleaf e conferir o PDF (não há LaTeX no PCAD nem no Mac); commitar em `report/relatorio.pdf` | autor |
 | Enviar a Etapa 2 ao Moodle até 08/11/2026; apresentações em 09 e 11/11 | autor |
-| Interpretar a resposta dos administradores sobre o Cidia | IA, quando chegar |
 | Gerar de novo os zips do Overleaf (`python3 scripts/empacotar_overleaf.py`, depois do commit) | IA |
 
 ## Comandos usados no PCAD

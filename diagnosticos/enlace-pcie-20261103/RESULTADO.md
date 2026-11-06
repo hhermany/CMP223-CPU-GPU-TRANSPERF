@@ -30,3 +30,7 @@ duas (60% do nominal com a CPU local; 58% na formal, com a CPU 0). Limite comum 
 **Grace2 (03/11, 19h27; job 835226):** uma L40S ligada direto à porta raiz (máx Gen5 ×16), negociando Gen4 ×16 durante
 as cópias; 26,66 GB/s em H2D e 26,32 em D2H, 85% do nominal (31,51 GB/s) com a CPU local. L1 **confirmada**.
 Com isso, os cinco hosts Gen4 ficam entre 76% e 89%. Auditados 10 de 11 hosts; o Saude segue fora do ar.
+
+**Saude (06/11/2026, job 835510):** o nó voltou com duas GPUs (os administradores retiraram a GPU 0a:00.0, que
+falhou). As duas (05:00.0 e 06:00.0, esta a da formal) ficam atrás de um switch PCIe com um único elo Gen3 ×16 até a
+porta raiz; 12,0 GB/s em H2D e 13,2 em D2H, 76% do nominal. L1 **confirmada**. Com isso, os 11 hosts foram auditados.

@@ -44,3 +44,19 @@ postadas); a escrita pelo kernel não é mais rápida que a cópia, então o tes
 
 **Limites.** Uma só plataforma com a anomalia; o kernel zero-copy e o motor de cópia diferem também em tamanho e
 padrão de acesso; um só host de controle (Poti2).
+
+## Leitura da configuração PCIe pelos administradores (05/11/2026)
+
+Os administradores do PCAD leram, a pedido, `lspci -vvv` das duas GPUs (dados em
+`dados/diagnosticos/cidia-concorrencia-20261104/lspci-administradores-20261105/`). Nas duas: **MaxReadReq 512 bytes**,
+**MaxPayload 128 bytes** (a GPU aceita 256, `DevCap`), Relaxed Ordering e Extended Tag ativos, enlace capaz de
+Gen3 ×16 (em repouso, Gen1, como esperado), AER sem erros.
+
+**Aplicação da regra registrada:** o MaxReadReq é de 512 bytes, então, pela regra do plano (só 128 ou 256 bytes o
+tornariam a explicação provável do H2D), a causa continua em aberto. Há um argumento independente: o kernel zero-copy
+lê com o mesmo MaxReadReq e chega a 11,7 GB/s (74% do enlace); o MaxReadReq não é o que limita o motor de cópia.
+O MaxPayload de 128 bytes está abaixo da capacidade da GPU, provavelmente por configuração da plataforma (porta
+raiz); pelo protocolo, ainda permitiria cerca de 84% do enlace, então não explica sozinho os ~50% das cópias.
+**Conclusão:** o limite das cópias H2D do Cidia está no caminho do motor de cópia da GPU nesta plataforma, sem causa
+identificada. Ficam como hipóteses não testadas: a latência de leitura da plataforma diante do número de leituras que
+o motor de cópia mantém em voo, e a configuração do driver.

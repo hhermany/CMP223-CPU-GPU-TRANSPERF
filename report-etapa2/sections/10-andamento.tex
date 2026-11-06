@@ -16,7 +16,7 @@ Tempo e throughput efetivo, com aquecimento, seed e ordem registrados & Feito; o
 Janela cronometrada até o retorno da última chamada & Emendada: a janela termina numa sincronização final, para observar a conclusão da cópia; a mesma versão vale em todas as campanhas da Etapa 3. \\
 Eficiência do enlace $\eta_{\mathrm{link}}$ & Calculada para as 160 condições de cada configuração; no texto, reportada na saturação (256~MiB). \\
 Replicações dimensionadas por piloto para meia-largura do IC95\% de até 5\% & Feito, em dois níveis (N = 30 repetições por job, J jobs por configuração): piloto de 220 jobs; meta atingida em 1.750 de 1.760 combinações. \\
-Onze configurações do PCAD & Feitas na campanha formal e nas complementares; o Poti2 ficou fora do ar de 29/10 a 03/11/2026 e foi medido na volta; o Saude está fora do ar desde 03/11 e não entrou na auditoria do enlace. \\
+Onze configurações do PCAD & Feitas na campanha formal e nas complementares; o Poti2 ficou fora do ar de 29/10 a 03/11/2026 e foi medido na volta; o Saude ficou fora do ar de 03 a 06/11 e foi medido na volta, já com duas GPUs. \\
 Controlar o ambiente quando possível e registrar o resto & Feito, sem acesso administrativo; a afinidade NUMA não tinha sido controlada e foi medida à parte. \\
 Análise reexecutável a partir dos dados & Feito: um script apaga e refaz todas as tabelas, figuras e cadernos a partir dos dados brutos do Git; a última execução reproduziu todos os resultados. \\
 \bottomrule
@@ -40,12 +40,12 @@ Nó bali2 sem o ambiente Guix & Falha ao iniciar & Excluído de todas as submiss
 CPU 0 fixa, com a GPU no outro soquete em 4 hosts & Cópias atravessando a ligação entre soquetes & Experimento registrado: efeito de 8\% no Cidia, 5,1\% no Hype5, 0,5\% no Draco3 e 1,4\% no Grace2 com memória pinned. \\
 Um job do Lunaris (833832) até 2,7 vezes mais lento & Sete condições fora da meta & Mantido nos dados; diagnóstico de 40 jobs: 0 casos (IC95\% de 0 a 8,8\%). A regra registrada não detectava o próprio caso; regra secundária declarada como desvio. \\
 Cidia a 7,3~GB/s em Gen3 $\times$16 & Throughput 39\% abaixo do Saude, no mesmo enlace & Dois diagnósticos registrados antes: descartados defeito, queda e erros do enlace; o limite é de cada GPU, não do nó (duas GPUs juntas dão 1,9 vez uma), e está no motor de cópia (um kernel lê a memória do host a 11,7~GB/s pelo mesmo enlace). \\
-Configuração de PCIe invisível sem acesso administrativo & \texttt{lspci -vvv} responde \emph{access denied}: MaxPayload e MaxReadReq não podem ser lidos & Registrado como limite da investigação do Cidia; leitura pedida aos administradores do PCAD em 04/11. \\
+Configuração de PCIe invisível sem acesso administrativo & \texttt{lspci -vvv} responde \emph{access denied}: MaxPayload e MaxReadReq não podem ser lidos & Pedida aos administradores do PCAD em 04/11 e lida por eles em 05/11: MaxReadReq de 512 bytes (não explica o caso) e MaxPayload de 128 bytes, abaixo dos 256 que a GPU aceita. \\
 Logs do Slurm fora do pacote de cada job & Lacuna de rastreabilidade & Arquivados com inventário: 1.582 arquivos, 3 com erro, todos eventos já registrados. \\
 Sem acesso administrativo aos nós & Frequência, turbo e clocks não fixados & Estado da CPU lido antes e depois de cada job, e o da GPU ao fim; não variaram dentro de cada host. \\
 Reconstrução marcava como idêntico o que não regenerava & Evidência de reprodutibilidade mais fraca do que a declarada & O script passou a apagar as saídas antes de regenerar e a cobrir o piloto e os quatro cadernos; a última execução reproduziu todos os resultados. \\
 Sementes repetidas entre o Grace2 (jobs 101 a 115) e o Lunaris (jobs 1 a 15) & Contraria o plano; sem efeito nas estimativas, que são por configuração & Errata registrada (Seção~\ref{sec:desvios}). \\
-Nó Saude travado (GPU 0a:00.0 sem resposta) & Auditoria do enlace e cópia pela CPU desse host não feitas & Declarado como limitação; aviso aos administradores do PCAD. \\
+Nó Saude travado (GPU 0a:00.0 sem resposta) & Auditoria do enlace e cópia pela CPU desse host adiadas & Os administradores retiraram a GPU com falha; o nó voltou com duas GPUs em 06/11, e as duas medições foram feitas. \\
 Texto com afirmação acima dos dados (``menos de 1\%'') & Conclusão exagerada & Achado ao gerar a tabela a partir dos dados; corrigido para 2,2\% (Blaise). \\
 \bottomrule
 \end{tabular}
@@ -70,4 +70,4 @@ Sobre o método, três coisas mudaram meu modo de trabalhar. O piloto: dimension
 O que eu faria diferente: fixar a CPU no nó NUMA da GPU desde o início; usar níveis de tamanho mais finos entre 16~KiB e 4~MiB, onde o throughput muda de regime; medir a cópia pela CPU junto com a transferência; e pedir cedo aos administradores a configuração de PCIe dos nós.}
 
 \subsection{O que falta para a entrega final}
-Interpretar a leitura do MaxReadReq do Cidia, pedida aos administradores do PCAD em 04/11 (informativa; não bloqueia a entrega); publicar dados e código com DOI; revisar o texto. O Saude, fora do ar desde 03/11, fica declarado como não auditado no enlace.
+Publicar dados e código com DOI e revisar o texto. A causa do limite do motor de cópia no Cidia segue sem identificação, mesmo com a configuração de PCIe lida pelos administradores; o estudo fica declarado assim.

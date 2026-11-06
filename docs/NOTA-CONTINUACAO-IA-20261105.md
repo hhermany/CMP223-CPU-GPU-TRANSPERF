@@ -81,3 +81,15 @@ x = 1,4 a 31,6 e y = 3,4 a 16,2).
 | Resposta dos administradores sobre o Cidia (e-mail enviado em 04/11) | PCAD, depois IA | — |
 | Saude: em 05/11 reiniciou com registro inválido no Slurm; o job 835052 (cópia pela CPU) roda sozinho se o nó voltar; aí incorporar ao estudo da cópia pela CPU e, se possível, à auditoria do enlace | PCAD, depois IA | — |
 | Itens 1 e 3 do PPT (fontes do slide 4; gráfico do Cidia) | IA | quando o autor pedir |
+
+## Atualização de 06/11/2026
+
+- **Resposta dos administradores (05/11) incorporada:** MaxReadReq 512 bytes e MaxPayload 128 bytes nas duas GPUs do
+  Cidia (dados em `dados/diagnosticos/cidia-concorrencia-20261104/lspci-administradores-20261105/`). Pela regra
+  registrada, a causa do limite do motor de cópia segue em aberto; relatório, slide 7, deck da Etapa 3, andamento da
+  Etapa 2 e `RESULTADO.md` atualizados. O item 2 do PPT e o item 4 do PDF acima estão feitos.
+- **Saude de volta (06/11), com duas GPUs:** cópia pela CPU (job 835052: 9,86 GB/s) e auditoria do enlace (job 835510:
+  76%) feitas e incorporadas. A auditoria cobre os 11 hosts. O teto min(β, m) da cópia pageable vale em 21 de 22 casos
+  (exceção: Saude em D2H, 14% acima); relatório, slide 8 e README corrigidos.
+- Continua pendente para a IA: itens 1 e 3 do PPT (fontes do slide 4; gráfico opcional do Cidia) e o apoio à
+  compilação no Overleaf.

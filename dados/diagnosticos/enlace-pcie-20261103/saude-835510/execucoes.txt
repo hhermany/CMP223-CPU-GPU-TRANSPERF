@@ -1,0 +1,2 @@
+gpu=0000:05:00.0 indice=0 cpu=0 status=0 barramento_no_csv=0000:05:00.0
+gpu=0000:06:00.0 indice=1 cpu=0 status=0 barramento_no_csv=0000:06:00.0
