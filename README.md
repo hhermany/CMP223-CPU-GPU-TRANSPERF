@@ -8,7 +8,7 @@ Trabalho da disciplina CMP223 (Análise de Desempenho de Sistemas Computacionais
 
 Técnica: medição em sistema real, com microbenchmark CUDA/HIP (`benchmark/v3/`), sem kernel de aplicação. Fatorial completo de 160 condições por plataforma: tamanho total B (10 níveis, 1 KiB a 256 MiB), memória host M (pageable; pinned/page-locked), direção D (H2D principal, D2H complementar) e granularidade K (1, 4, 16 ou 64 chamadas que dividem o mesmo B). Métricas: tempo T (responsividade), throughput efetivo BW = B/T (produtividade) e eficiência do enlace η_link = BW/BW_PCIe,ref. Meta de precisão: meia-largura relativa do IC95% de até 5% por condição, com a média de cada job como unidade amostral. Os desvios em relação à proposta estão declarados no relatório (Seção "Desvios em relação à proposta").
 
-## Estado em 04/11/2026
+## Estado em 06/11/2026
 
 | Etapa | Situação | Onde |
 |---|---|---|
@@ -18,7 +18,9 @@ Técnica: medição em sistema real, com microbenchmark CUDA/HIP (`benchmark/v3/
 | 3 — confirmação | Lunaris, 28 jobs novos com previsão registrada: 159/160 condições na meta | [confirmação](manuscript/etapa3-confirmacao/conf-lunaris-n30-j28-20261028/) |
 | 3 — campanha formal | Concluída: 442 jobs, 1.750/1.760 condições na meta pela média, 1.753 pela mediana por job | [análise](manuscript/etapa3-formal/analise-final-20261030T0200Z/), [caderno](manuscript/etapa3-formal/caderno/caderno-etapa3-formal.html) |
 | 3 — complementares | Concluídas: replicação temporal, validação cruzada, diagnóstico do Lunaris, afinidade NUMA, cópia pela CPU e auditoria do enlace (11 hosts), teste de concorrência do Cidia | [cadernos](manuscript/etapa3-formal/), [diagnósticos](diagnosticos/) |
-| 3 — relatório final ACM | Completo, em revisão do autor; faltam o DOI dos dados e a declaração pessoal na seção de IA | [report/](report/) |
+| 3 — análise final | A fazer: rever a análise preliminar com as aulas 20 a 26 (sumários, comparação de alternativas com IC, validação de distribuições, regressão e modelos lineares, fatorial com replicação) | [cadernos](manuscript/etapa3-formal/) |
+| 3 — relatório final ACM | Rascunho com todas as seções; será revisto junto com a análise final; entrega e apresentação em 14 ou 16/12/2026 | [report/](report/) |
+| 3 — dados com DOI | A fazer: pacote do Zenodo montado; publicação a critério do autor | `scripts/preparar_zenodo.sbatch` |
 | 3 — auditoria contra o enunciado | 04/11/2026: achados e correções | [docs/AUDITORIA-ETAPA3-20261104.md](docs/AUDITORIA-ETAPA3-20261104.md) |
 
 O J por host (de 12 a 115) foi fixado antes da coleta a partir do piloto: o menor J que atinge a meta na pior condição, de forma conservadora, pelo maior entre os dois estimandos; no Tupi4, pela mediana (a média exigiria 2.039 jobs). Decisão em [docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md](docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md).
