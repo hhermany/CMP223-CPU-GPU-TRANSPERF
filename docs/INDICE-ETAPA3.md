@@ -14,6 +14,8 @@ histórico (passagens entre sessões, retomadas e diagnósticos de etapas anteri
 | `manuscript/etapa3-formal/resposta/caderno/caderno-etapa3-resposta.html` | Resposta à pergunta de pesquisa |
 | `manuscript/etapa3-formal/complementares/caderno-etapa3-complementares.html` | Replicação temporal, validação cruzada, NUMA, Lunaris |
 | `docs/AUDITORIA-ETAPA3-20261104.md` | Auditoria contra o enunciado: achados e correções |
+| `docs/TRILHA-DE-AUDITORIA.md` | Trilha de auditoria: cada conclusão até o plano, o dado bruto, o script e o caderno |
+| `docs/ETAPA2-REQUISITOS.md` | Onde cada requisito e critério da Etapa 2 é atendido |
 | `docs/PASSAGEM-OUTRA-IA-20261104.md` | Passagem para outra IA: regras, estado e pendências |
 | `docs/NOTA-CONTINUACAO-IA-20261105.md` | Continuação: o que mudou desde a passagem, o que fazer no PPT e no PDF, pendências |
 

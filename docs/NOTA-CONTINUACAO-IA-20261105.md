@@ -93,3 +93,14 @@ x = 1,4 a 31,6 e y = 3,4 a 16,2).
   (exceção: Saude em D2H, 14% acima); relatório, slide 8 e README corrigidos.
 - Continua pendente para a IA: itens 1 e 3 do PPT (fontes do slide 4; gráfico opcional do Cidia) e o apoio à
   compilação no Overleaf.
+
+## Atualização de 06/11/2026, noite: deck reorganizado pelo enunciado
+
+O deck da Etapa 2 foi reorganizado para seguir, na ordem, o que o enunciado pede (crítica do autor: os requisitos não
+apareciam explícitos). Slides: 1 pergunta, roteiro e progresso; 2 ambiente de teste; 3 projeto experimental; 4 validação
+dos métodos (cada escolha da Etapa 1: adequada ou não, evidência, ajuste); 5 a 7 resultados preliminares (tendência,
+gargalo, comparação); 8 resposta à pergunta; 9 dificuldades e soluções; 10 reprodutibilidade e auditoria. Os acréscimos
+do autor na versão `CMP223-Etapa2-Apresentacao-v6_2.pptx` (faixa do slide 1, níveis de B por extenso, caixa "Mesmo custo
+fixo", semente registrada) foram incorporados ao gerador. **Edite o conteúdo em `scripts/deck_etapa2_conteudo.py`, não no
+.pptx**: o .pptx é regenerado e edições feitas nele se perdem. Documentos novos: `docs/TRILHA-DE-AUDITORIA.md` e
+`docs/ETAPA2-REQUISITOS.md`.

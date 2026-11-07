@@ -51,6 +51,12 @@ Comparações entre hosts são de sistemas completos (CPU, chipset, enlace, driv
 
 Código: MIT (`LICENSE`). Dados, figuras e textos: CC BY 4.0 (`LICENSE-DADOS.md`). Como citar: `CITATION.cff`. Dados brutos por job de todas as campanhas da Etapa 3 em `dados/campanhas/` (conferência: `python3 scripts/verificar_dados_git.py .`). Onde está cada artefato: `docs/INVENTARIO-INTEGRIDADE-20261102.md`.
 
+## Como auditar uma conclusão
+
+Cada conclusão do deck e do relatório tem a sua trilha, do plano registrado antes da coleta até o dado bruto, o script, a
+seção do caderno RMarkdown e o arquivo de resultado: [docs/TRILHA-DE-AUDITORIA.md](docs/TRILHA-DE-AUDITORIA.md). Onde cada
+requisito da Etapa 2 é atendido (apresentação e Git): [docs/ETAPA2-REQUISITOS.md](docs/ETAPA2-REQUISITOS.md).
+
 ## Como reproduzir os resultados (companion)
 
 No PCAD, na raiz do repositório: `sbatch scripts/reconstruir_resultados.sbatch` (requer o pack Guix 832008 extraído; ver [reproducibility/README.md](reproducibility/README.md)). Numa cópia limpa do commit atual, o script apaga todas as saídas comparadas, confere a integridade dos dados brutos (`dados/campanhas/` e `dados/diagnosticos/`), refaz o piloto, as médias por job, a precisão, os efeitos, os quatro cadernos RMarkdown, o projeto experimental, as complementares, as tabelas, as figuras e o deck, e classifica cada arquivo como idêntico ao Git, idêntico exceto metadados de execução, diferente ou não regenerado. Os relatórios de cada execução ficam em `reproducibility/reconstrucao/`. Pacote de entrega: `sbatch scripts/empacotar_etapa3_final.sbatch`.
