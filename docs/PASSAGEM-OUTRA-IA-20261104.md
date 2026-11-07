@@ -34,7 +34,7 @@ Projeto: CMP223 (PPGC/UFRGS, Prof. Lucas Mello Schnorr), Henrique Hermany. Medi�
 | Deck da Etapa 3 (10 slides) | `scripts/montar_deck_etapa3.py` (reaproveita o conteúdo da Etapa 2); saída `presentation/etapa3/` |
 | Cadernos RMarkdown | `manuscript/etapa3-formal/{caderno,modelos,resposta/caderno,complementares}/*.html` |
 | Dados brutos | `dados/campanhas/`, `dados/diagnosticos/` (integridade: `python3 scripts/verificar_dados_git.py .`) |
-| Reconstrução a partir dos dados | `sbatch scripts/reconstruir_resultados.sbatch`; última: `reproducibility/reconstrucao/RELATORIO-835381.txt` (commit e296d4b: 71 idênticos, 2 idênticos exceto metadados, 1 diferente, o `auditoria-saidas.json`, desatualizado em relação ao teste do Cidia e regenerado em seguida; 0 não regenerados) |
+| Reconstrução a partir dos dados | `sbatch scripts/reconstruir_resultados.sbatch`; última: `reproducibility/reconstrucao/RELATORIO-835521.txt` (commit f2e35ac: 72 idênticos, 2 idênticos exceto metadados, 0 diferentes, 0 não regenerados) |
 | Como reproduzir | `reproducibility/README.md`, seção "Etapa 3" |
 | Pacote de entrega | `scripts/empacotar_etapa3_final.sbatch` (Etapa 2: `scripts/empacotar_etapa2_final.sbatch`) |
 
