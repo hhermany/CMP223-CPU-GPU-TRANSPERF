@@ -62,7 +62,7 @@ A leitura de geração e largura via sysfs falhou nos 41 jobs do Cidia. O campo 
 
 ### Clock e potência da GPU
 
-O nvidia-smi registra, antes da medição, o estado da GPU: pstate P0, clock de núcleo corrente (por exemplo 705 MHz na K20m, 1.845 MHz na RTX 2080 Ti, 2.520 MHz na L40S), temperatura (de 35 °C na P100 a 71 °C na RTX 2080 Ti) e potência instantânea, além do limite de potência (de 149 W na K80 a 450 W na RTX 4090). Esses valores são de um instante, antes do benchmark. Não há amostragem de clock durante a janela medida, e por isso não sabemos se a GPU manteve o clock nominal ou se entrou em redução por temperatura ou por potência durante as cópias. O coletor também não fixa clock nem limite de potência, e as ferramentas de administração necessárias para isso não estão disponíveis ao usuário. Este é um fator não controlado e não medido durante a janela.
+O nvidia-smi registra, depois da janela medida, o estado da GPU: pstate P0, clock de núcleo corrente (por exemplo 705 MHz na K20m, 1.845 MHz na RTX 2080 Ti, 2.520 MHz na L40S), temperatura (de 35 °C na P100 a 71 °C na RTX 2080 Ti) e potência instantânea, além do limite de potência (de 149 W na K80 a 450 W na RTX 4090). Esses valores são de um instante, lido logo após o último job de cópia, e não refletem o estado durante as cópias. Não há amostragem de clock durante a janela medida, e por isso não sabemos se a GPU manteve o clock nominal ou se entrou em redução por temperatura ou por potência durante as cópias. O coletor também não fixa clock nem limite de potência, e as ferramentas de administração necessárias para isso não estão disponíveis ao usuário. Este é um fator não controlado e não medido durante a janela.
 
 ### Persistência, modo de computação e outros parâmetros da GPU
 
