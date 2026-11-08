@@ -26,6 +26,10 @@ dizer quando vale a pena levar dados para a GPU?
 
 Média das 30 repetições de cada condição, em cada job (442 jobs, 11 hosts, 160 condições).
 **A unidade de replicação é o job** (as 30 repetições de um job não são independentes).
+Estimando (docs/INSTRUCOES-ANALISE-TRANSFERENCIA-GPU.md): média entre jobs, pesos iguais, com
+IC 95% t de Student sobre os J valores por job. Razões (pageable/pinned, K/1, volta/ida) são
+resumidas em escala log (média geométrica) e o IC é voltado à escala original. Comparações
+pareadas dentro do job; múltiplas comparações com Holm.
 
 ```{r dados}
 d <- read_csv(params$entrada, show_col_types = FALSE) |>
@@ -50,6 +54,9 @@ salva <- function(p, nome, w = 8.6, h = 4.9) {
 eixo_b <- function(lim = c(2^10, 2^28), br = tam)
   scale_x_continuous(trans = "log2", breaks = br, labels = rot(br), limits = lim)
 k1 <- d |> filter(k == 1)
+ic   <- function(x) { n <- length(x); m <- mean(x); h <- if (n > 1) qt(0.975, n - 1) * sd(x) / sqrt(n) else NA
+                      tibble(m = m, lo = m - h, hi = m + h, J = n) }
+ic_g <- function(x) ic(log(x)) |> mutate(m = exp(m), lo = exp(lo), hi = exp(hi))   # razões
 ```
 
 # 1. O pedágio de cada chamada
@@ -72,15 +79,18 @@ parte <- k1 |> inner_join(ref, by = c("node","job","memory","direction")) |>
          sobra   = t_us - bytes / v)                       # tempo que não é dado (µs)
 
 ficha <- ref |> group_by(node, memory, direction) |>
-  summarise(jobs = n(), pedagio_us = median(c0), vel_GBs = median(v) * 1e6 / 1e9,
-            n_meio_KiB = median(n_meio) / 1024, .groups = "drop")
+  summarise(jobs = n(),
+            pedagio_us = mean(c0), pedagio_lo = ic(c0)$lo, pedagio_hi = ic(c0)$hi,
+            vel_GBs = mean(v) / 1e3, vel_lo = ic(v)$lo / 1e3, vel_hi = ic(v)$hi / 1e3,
+            n_meio_KiB = mean(n_meio) / 1024, n_meio_lo = ic(n_meio)$lo / 1024, n_meio_hi = ic(n_meio)$hi / 1024,
+            .groups = "drop")
 write_csv(ficha, file.path(params$saida, "g1-ficha-pedagio-velocidade.csv"))
 ficha |> filter(memory == "pinned", direction == "H2D") |> arrange(pedagio_us) |> print(n = 11)
 
 # O pedágio é mesmo fixo? tempo que sobra (tempo − dados) por tamanho, Tupi4/Saude/Draco3
 parte |> filter(memory == "pinned", direction == "H2D", node %in% c("tupi4","saude","draco3"),
                 bytes <= 2^20) |>
-  group_by(node, bytes) |> summarise(sobra_us = median(sobra), .groups = "drop") |>
+  group_by(node, bytes) |> summarise(sobra_us = mean(sobra), .groups = "drop") |>
   pivot_wider(names_from = node, values_from = sobra_us)
 
 # Evidência por job (NVIDIA, pinned, as duas direções)
@@ -114,6 +124,8 @@ g1 <- ggplot(pts, aes(bytes, t_us)) +
   geom_line(data = mod, aes(b, modelo), colour = ESC, linewidth = 0.5) +
   geom_point(position = position_jitter(width = 0.06, height = 0, seed = 1),
              size = 0.9, alpha = 0.35, colour = ESC) +
+  geom_pointrange(data = pts |> group_by(rotulo, bytes) |> reframe(ic(t_us)),
+                  aes(bytes, m, ymin = lo, ymax = hi), colour = VERM, size = 0.25, linewidth = 0.6) +
   geom_point(data = eq, aes(b, t), shape = 21, size = 3.2, fill = "white", colour = VERM, stroke = 1.2) +
   geom_label(data = eq, aes(b, t, label = paste0("pedágio = dados\n≈ ", round(n_meio_KiB), " KiB")),
              hjust = 1.08, vjust = -0.25, size = 3.4, lineheight = 0.9, colour = VERM,
@@ -140,7 +152,7 @@ jobs; ponto: cada job. 256 MiB é a referência da velocidade (0% por construç�
 
 ```{r fig-parte, fig.width = 9, fig.height = 4.6}
 p2 <- parte |> filter(node %in% nvidia, memory == "pinned", direction == "H2D", bytes < 2^28)
-m2 <- p2 |> group_by(bytes) |> summarise(ped = median(pedagio), jobs = n(), .groups = "drop") |>
+m2 <- p2 |> group_by(bytes) |> reframe(ic(pedagio)) |> rename(ped = m, jobs = J) |>
   mutate(dad = 1 - ped)
 write_csv(m2, file.path(params$saida, "g2-parte-pedagio-mediana.csv"))
 pilha <- m2 |> select(bytes, ped, dad) |> pivot_longer(c(ped, dad), names_to = "parte", values_to = "f") |>
@@ -150,6 +162,7 @@ g2 <- ggplot() +
   geom_point(data = p2, aes(factor(bytes), pedagio),
              position = position_jitter(width = 0.2, height = 0, seed = 2),
              size = 0.6, alpha = 0.3, colour = ESC) +
+  geom_errorbar(data = m2, aes(factor(bytes), ymin = lo, ymax = hi), width = 0.3, colour = ESC, linewidth = 0.6) +
   geom_text(data = m2, aes(factor(bytes), 1.07, label = paste0(round(100 * ped), "%")),
             size = 4.2, fontface = "bold", colour = VERM) +
   geom_hline(yintercept = 0.10, linetype = "22", colour = ESC, linewidth = 0.4) +
@@ -179,12 +192,11 @@ fr <- d |> filter(memory == "pinned") |>
             by = c("node","job","direction")) |>
   mutate(extra_rel = extra / c0)
 pena_pedaco <- fr |> filter(node %in% nvidia) |> group_by(pedaco) |>
-  summarise(casos = n(), mediana = median(pena), p10 = quantile(pena, 0.1), p90 = quantile(pena, 0.9),
-            .groups = "drop")
+  reframe(ic_g(pena), p10 = quantile(pena, 0.1), p90 = quantile(pena, 0.9)) |> rename(media_geo = m, casos = J)
 pena_pedaco
 write_csv(pena_pedaco, file.path(params$saida, "g3-penalidade-por-pedaco.csv"))
 extra_host <- fr |> group_by(node) |>
-  summarise(extra_sobre_pedagio = median(extra_rel), p10 = quantile(extra_rel, 0.1),
+  summarise(extra_sobre_pedagio_mediana = median(extra_rel), p10 = quantile(extra_rel, 0.1),
             p90 = quantile(extra_rel, 0.9), .groups = "drop")
 extra_host
 write_csv(extra_host, file.path(params$saida, "g3-chamada-extra-sobre-pedagio.csv"))
@@ -192,8 +204,7 @@ write_csv(extra_host, file.path(params$saida, "g3-chamada-extra-sobre-pedagio.cs
 
 ```{r fig-fracionamento, fig.width = 9, fig.height = 4.6}
 p3 <- fr |> filter(node %in% nvidia) |> mutate(K = factor(paste0("K = ", k), c("K = 4","K = 16","K = 64")))
-pena_k <- p3 |> group_by(K, k, pedaco) |>
-  summarise(casos = n(), mediana = median(pena), .groups = "drop")
+pena_k <- p3 |> group_by(K, k, pedaco) |> reframe(ic_g(pena)) |> rename(mediana = m, casos = J)
 write_csv(pena_k |> select(-K), file.path(params$saida, "g3-penalidade-por-k-e-pedaco.csv"))
 lab3 <- pena_k |> filter(pedaco %in% c(2^14, 2^20) | pedaco == min(pedaco)) |>
   group_by(K) |> filter(pedaco %in% c(min(pedaco), 2^14, 2^20)) |> ungroup() |>
@@ -205,6 +216,7 @@ g3 <- ggplot(p3, aes(pedaco, pena)) +
   geom_point(position = position_jitter(width = 0.12, height = 0, seed = 3),
              size = 0.8, alpha = 0.3, colour = VERM) +
   geom_line(data = pena_k, aes(pedaco, mediana), colour = ESC, linewidth = 0.7) +
+  geom_errorbar(data = pena_k, aes(pedaco, ymin = lo, ymax = hi), inherit.aes = FALSE, width = 0.4, colour = ESC) +
   geom_point(data = lab3, aes(pedaco, mediana), colour = ESC, size = 2) +
   geom_label(data = lab3, aes(pedaco, mediana, label = txt), vjust = -0.5, hjust = 0.2, size = 3.6,
              label.size = 0, fill = "white", fontface = "bold") +
@@ -231,8 +243,18 @@ mm <- k1 |> select(node, job, bytes, direction, memory, t_us) |>
   pivot_wider(names_from = memory, values_from = t_us) |> mutate(razao = pageable / pinned)
 mem_res <- mm |> mutate(fab = if_else(node %in% nvidia, "NVIDIA", "AMD")) |>
   group_by(fab, direction, bytes) |>
-  summarise(jobs = n(), pinned_venceu = sum(razao > 1), mediana = median(razao),
-            p10 = quantile(razao, 0.1), p90 = quantile(razao, 0.9), .groups = "drop")
+  reframe(ic_g(razao), pinned_venceu = sum(razao > 1), p10 = quantile(razao, 0.1), p90 = quantile(razao, 0.9)) |>
+  rename(mediana = m, jobs = J)
+# teste pareado por host × direção × tamanho (log da razão = 0), Holm sobre as 220 comparações
+mem_teste <- mm |> group_by(node, direction, bytes) |>
+  summarise(J = n(), media_geo = exp(mean(log(razao))),
+            p = t.test(log(razao))$p.value, .groups = "drop") |>
+  mutate(p_holm = p.adjust(p, "holm"),
+         veredito = case_when(p_holm >= 0.05 ~ "empate", media_geo > 1 ~ "pinned", TRUE ~ "pageable"))
+write_csv(mem_teste, file.path(params$saida, "g4-memoria-teste-holm.csv"))
+mem_teste |> mutate(fab = if_else(node %in% nvidia, "NVIDIA", "AMD"),
+                    faixa = if_else(bytes < 2^16, "< 64 KiB", ">= 64 KiB")) |>
+  count(fab, direction, faixa, veredito) |> print(n = 30)
 mem_res |> filter(fab == "NVIDIA") |> print(n = 20)
 write_csv(mem_res, file.path(params$saida, "g4-memoria-razao.csv"))
 ```
@@ -250,7 +272,7 @@ g4 <- ggplot(p4, aes(bytes, razao)) +
   geom_point(aes(colour = quem), position = position_jitter(width = 0.15, height = 0, seed = 4),
              size = 0.8, alpha = 0.4) +
   geom_line(data = lab4, aes(bytes, mediana), colour = ESC, linewidth = 0.7) +
-  geom_point(data = lab4, aes(bytes, mediana), colour = ESC, size = 1.8) +
+  geom_pointrange(data = lab4, aes(bytes, mediana, ymin = lo, ymax = hi), colour = ESC, size = 0.3) +
   annotate("text", x = 2^10, y = 0.62, label = "abaixo da linha: pageable mais rápida",
            hjust = 0, size = 3.4, colour = CINZA) +
   annotate("text", x = 2^10, y = 4.2, label = "acima da linha: pinned mais rápida",
@@ -276,8 +298,8 @@ dd <- k1 |> filter(bytes == 2^28) |> mutate(v = 2^28 / t_us * 1e6 / 1e9) |>
   select(node, job, memory, direction, v) |> pivot_wider(names_from = direction, values_from = v) |>
   mutate(volta_sobre_ida = D2H / H2D)
 dir_res <- dd |> group_by(node, memory) |>
-  summarise(jobs = n(), ida_GBs = median(H2D), volta_GBs = median(D2H),
-            volta_sobre_ida = median(volta_sobre_ida), .groups = "drop")
+  reframe(ic_g(volta_sobre_ida), ida_GBs = mean(H2D), volta_GBs = mean(D2H)) |>
+  rename(volta_sobre_ida = m, jobs = J)
 dir_res |> arrange(memory, node) |> print(n = 22)
 write_csv(dir_res, file.path(params$saida, "g5-direcao.csv"))
 ordem5 <- dir_res |> filter(memory == "pinned") |> arrange(volta_sobre_ida) |> pull(node) |> cap()
@@ -291,6 +313,7 @@ g5 <- ggplot(p5, aes(volta_sobre_ida, Node)) +
   annotate("rect", xmin = 0.9, xmax = 1.1, ymin = -Inf, ymax = Inf, fill = "#F3F4F6") +
   geom_vline(xintercept = 1, colour = ESC, linewidth = 0.5) +
   geom_point(position = position_jitter(width = 0, height = 0.15, seed = 5), size = 1, alpha = 0.4, colour = VERM) +
+  geom_errorbarh(data = l5, aes(xmin = lo, xmax = hi, y = Node), inherit.aes = FALSE, height = 0.45, colour = ESC) +
   geom_text(data = l5, aes(x = 1.62, y = Node, label = txt), hjust = 1, size = 3.4, fontface = "bold") +
   facet_wrap(~ mem) +
   scale_x_continuous(trans = "log2", breaks = c(0.67, 0.8, 0.9, 1, 1.1, 1.25, 1.5),
@@ -309,11 +332,11 @@ pinned RAM → GPU. Linhas verticais: os tamanhos realmente medidos (de 4 em 4×
 ```{r fig-fronteira, fig.width = 9, fig.height = 4.6}
 fz <- ref |> filter(node %in% nvidia, memory == "pinned", direction == "H2D") |>
   mutate(Node = cap(node))
-ordem <- fz |> group_by(Node) |> summarise(m = median(n_meio)) |> arrange(m) |> pull(Node)
+ordem <- fz |> group_by(Node) |> summarise(m = mean(n_meio)) |> arrange(m) |> pull(Node)
 fz <- fz |> mutate(Node = factor(Node, ordem))
 fronteira <- fz |> group_by(node) |>
-  summarise(jobs = n(), n_meio_KiB = median(n_meio) / 1024, dez_pct_KiB = 9 * median(n_meio) / 1024,
-            .groups = "drop")
+  summarise(jobs = n(), n_meio_KiB = mean(n_meio) / 1024, lo_KiB = ic(n_meio)$lo / 1024,
+            hi_KiB = ic(n_meio)$hi / 1024, dez_pct_KiB = 9 * mean(n_meio) / 1024, .groups = "drop")
 fronteira
 write_csv(fronteira, file.path(params$saida, "g6-fronteira-por-host.csv"))
 pts6 <- bind_rows(fz |> transmute(Node, b = n_meio, o = "pedágio = dados (50%)"),
@@ -341,12 +364,12 @@ Tupi4 (NVIDIA) como referência.
 ```{r fig-amd, fig.width = 10, fig.height = 4.6}
 p7 <- k1 |> filter(node %in% amd, direction == "H2D") |> mutate(Node = cap(node))
 r7 <- k1 |> filter(node == "tupi4", direction == "H2D", memory == "pinned") |>
-  group_by(bytes) |> summarise(t = median(t_us), .groups = "drop")
+  group_by(bytes) |> summarise(t = mean(t_us), .groups = "drop")
 amd_res <- k1 |> filter(node %in% amd) |> group_by(node, memory, direction, bytes) |>
-  summarise(jobs = n(), t_mediana_us = median(t_us), .groups = "drop")
+  reframe(ic(t_us)) |> rename(t_media_us = m, jobs = J)
 write_csv(amd_res, file.path(params$saida, "g7-amd-tempos.csv"))
 amd_k <- d |> filter(node %in% amd, memory == "pageable", bytes == 2^22, k %in% c(1, 4)) |>
-  group_by(node, direction, k) |> summarise(jobs = n(), t_mediana_us = median(t_us), .groups = "drop")
+  group_by(node, direction, k) |> reframe(ic(t_us)) |> rename(t_media_us = m, jobs = J)
 amd_k
 write_csv(amd_k, file.path(params$saida, "g7-amd-pageable-4MiB.csv"))
 g7 <- ggplot(p7, aes(bytes, t_us)) +
@@ -375,11 +398,12 @@ Tempo de ida + volta (K = 1, pinned), mediana dos jobs, por host; e o mesmo 1 Mi
 ```{r preco}
 ida_volta <- k1 |> filter(memory == "pinned", bytes %in% c(2^10, 2^16, 2^20, 2^28)) |>
   group_by(node, job, bytes) |> summarise(t = sum(t_us), .groups = "drop") |>
-  group_by(node, bytes) |> summarise(jobs = n(), ida_volta_us = median(t), .groups = "drop")
+  group_by(node, bytes) |> reframe(ic(t)) |> rename(ida_volta_us = m, jobs = J)
 pedacos <- d |> filter(memory == "pinned", bytes == 2^20, k == 64) |>
   group_by(node, job) |> summarise(t = sum(t_us), .groups = "drop") |>
-  group_by(node) |> summarise(ida_volta_1MiB_em_64_us = median(t), .groups = "drop")
-preco <- ida_volta |> mutate(b = rot(bytes)) |> select(-bytes) |>
+  group_by(node) |> summarise(ida_volta_1MiB_em_64_us = mean(t), .groups = "drop")
+write_csv(ida_volta, file.path(params$saida, "g8-preco-ida-volta-ic.csv"))
+preco <- ida_volta |> mutate(b = rot(bytes)) |> select(node, b, ida_volta_us) |>
   pivot_wider(names_from = b, values_from = ida_volta_us) |> left_join(pedacos, by = "node")
 preco
 write_csv(preco, file.path(params$saida, "g8-preco-ida-volta.csv"))
@@ -398,6 +422,12 @@ cv_res <- cv |> group_by(node) |>
             .groups = "drop") |> arrange(cv_mediano)
 cv_res
 write_csv(cv_res, file.path(params$saida, "g9-variacao-entre-jobs.csv"))
+# Deriva: a média do job muda com a ordem dos jobs (número do job Slurm)? Spearman por host × condição
+deriva <- d |> group_by(node, bytes, memory, direction, k) |>
+  summarise(r = suppressWarnings(cor(as.numeric(job), t_us, method = "spearman")), .groups = "drop") |>
+  group_by(node) |> summarise(r_mediano = median(r), frac_abs_r_maior_0.5 = mean(abs(r) > 0.5), .groups = "drop")
+deriva
+write_csv(deriva, file.path(params$saida, "g9-deriva-ordem-dos-jobs.csv"))
 cv <- cv |> mutate(Node = factor(Node, cap(cv_res$node)))
 g9 <- ggplot(cv, aes(cv, Node)) +
   geom_boxplot(outlier.shape = NA, width = 0.55, colour = CINZA) +
