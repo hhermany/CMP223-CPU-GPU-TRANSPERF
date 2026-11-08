@@ -42,7 +42,7 @@ g1 <- ggplot(r1 %>% mutate(host = factor(host, levels = hosts_ord)),
                   position = position_dodge(width = 0.03)) +
   scale_x_log10(breaks = sort(unique(r1$bytes)), labels = rotulo_b(sort(unique(r1$bytes)))) +
   scale_y_log10(breaks = c(0.5, 0.75, 1, 1.5, 2, 3), labels = c("0,5", "0,75", "1", "1,5", "2", "3")) +
-  facet_wrap(~ direction, labeller = as_labeller(c(H2D = "Ida: RAM → GPU (H2D)", D2H = "Volta: GPU → RAM (D2H)"))) +
+  facet_wrap(~ factor(direction, levels = c("H2D", "D2H")), labeller = as_labeller(c(H2D = "Ida: RAM → GPU (H2D)", D2H = "Volta: GPU → RAM (D2H)"))) +
   labs(title = "Pinned ganha a partir de 64 KiB na ida e a partir de 1 KiB na volta",
        subtitle = "Acima de 1: pinned mais rápida. Um ponto por host e tamanho; barra = IC95%.",
        x = "tamanho do bloco B (K = 1)", y = "tempo pageable ÷ tempo pinned", colour = NULL,
@@ -88,15 +88,16 @@ ordem <- r3 %>% filter(bytes == 65536) %>% arrange(m) %>% pull(host)
 g3 <- ggplot(r3 %>% mutate(host = factor(host, levels = ordem),
                            tamanho = factor(rotulo_b(bytes), levels = rotulo_b(c(65536, 1048576, 268435456)))),
              aes(m, host)) +
-  geom_segment(aes(x = 0.001, xend = m, y = host, yend = host), colour = "#B8C4D6", linewidth = 2.2) +
+  geom_segment(aes(x = 0.005, xend = m, y = host, yend = host), colour = "#B8C4D6", linewidth = 2.2) +
   geom_pointrange(aes(xmin = lo, xmax = hi), colour = "#2F6DB5", size = 0.35) +
   geom_text(aes(label = ifelse(m < 1, sprintf("%.3f ms", m), sprintf("%.1f ms", m))),
             hjust = -0.25, size = 3) +
-  scale_x_log10(limits = c(0.005, 600)) +
+  scale_x_log10(limits = c(0.005, 1500), breaks = c(0.01, 0.1, 1, 10, 100),
+                labels = c("0,01 ms", "0,1 ms", "1 ms", "10 ms", "100 ms")) +
   facet_wrap(~ tamanho, nrow = 1, scales = "free_x") +
   labs(title = "Custo de ida e volta com memória pinned, por host",
        subtitle = "Ordenado pelo custo em 64 KiB. Escala logarítmica.",
-       x = "tempo de ida + volta (ms, escala log)", y = NULL,
+       x = "tempo de ida + volta (escala log)", y = NULL,
        caption = "Soma da cópia CPU → GPU e GPU → CPU, média entre jobs, IC95% t. Sem computação e sem alocação de memória.") +
   tema
 ggsave(file.path(saida, "g3-custo-ida-volta.png"), g3, width = 13, height = 5.8, dpi = 200, bg = "white")
