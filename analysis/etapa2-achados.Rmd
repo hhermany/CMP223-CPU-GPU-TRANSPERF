@@ -107,7 +107,7 @@ write_csv(evid, file.path(params$saida, "g1-evidencia-por-job.csv"))
 ```{r fig-pedagio, fig.width = 10, fig.height = 4.6}
 sel <- c("tupi4","saude","draco3")
 f1  <- ficha |> filter(memory == "pinned", direction == "H2D", node %in% sel) |>
-  mutate(rotulo = paste0(cap(node), "\npedágio ", virg(pedagio_us), " µs · velocidade ", virg(vel_GBs), " GB/s"))
+  mutate(rotulo = paste0(cap(node), ": pedágio ", virg(pedagio_us), " µs; ", virg(vel_GBs), " GB/s"))
 ord <- f1$rotulo[match(sel, f1$node)]
 pts <- parte |> filter(memory == "pinned", direction == "H2D", node %in% sel, bytes <= 2^24) |>
   left_join(f1 |> select(node, rotulo), by = "node") |> mutate(rotulo = factor(rotulo, ord))
@@ -372,6 +372,12 @@ amd_k <- d |> filter(node %in% amd, memory == "pageable", bytes == 2^22, k %in% 
   group_by(node, direction, k) |> reframe(ic(t_us)) |> rename(t_media_us = m, jobs = J)
 amd_k
 write_csv(amd_k, file.path(params$saida, "g7-amd-pageable-4MiB.csv"))
+# fracionamento K = 64 a 256 MiB, por host e memória (razão t(64)/t(1) por job, média geométrica)
+k64 <- d |> filter(bytes == 2^28, k %in% c(1, 64)) |>
+  select(node, job, memory, direction, k, t_us) |> pivot_wider(names_from = k, values_from = t_us, names_prefix = "k") |>
+  group_by(node, memory, direction) |> reframe(ic_g(k64 / k1)) |> rename(k64_sobre_k1 = m, jobs = J)
+k64 |> filter(k64_sobre_k1 > 1.2)
+write_csv(k64, file.path(params$saida, "g7-k64-256MiB-por-host.csv"))
 g7 <- ggplot(p7, aes(bytes, t_us)) +
   geom_line(data = r7, aes(bytes, t), colour = "#9CA3AF", linewidth = 0.9) +
   geom_point(aes(colour = memory, shape = memory), position = position_jitter(width = 0.08, height = 0, seed = 7),
