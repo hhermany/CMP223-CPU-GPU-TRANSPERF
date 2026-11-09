@@ -1,0 +1,17 @@
+job=835740 node=draco1 commit=32cce40038ee0fb13a79f2417f35172765749e53
+jobs 442 celulas 70720 -> presentation/etapa2/conclusao/jobs_celulas.csv
+a99109eb393c39b68fd43d55e71ff914f6243c9b5170bc0c43b1674445ac794c  presentation/etapa2/conclusao/jobs_celulas.csv
+5ed4c5b2c93cbc921dfb07245599b3c690df764b43b0ed2dee9ab41d401a23d8  dados/campanhas/formal-20261028/registro-formal.jsonl
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+gráficos e resumo gravados em presentation/etapa2/conclusao 
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+bd894488c153cd74c0b0a843703606bcfff186681163e1986039d29ca3d8716c  presentation/etapa2/conclusao/g1-pageable-vs-pinned.png
+f766693f28fa83f6f98da4ac9063f7ae35b3b0f72c5fceedff9a7db2399ef999  presentation/etapa2/conclusao/g2-fracionamento.png
+e1e4bf3deae148ffcaf5f230332ee71405de06f9f32a859a0388e936831be26e  presentation/etapa2/conclusao/g3-custo-ida-volta.png
+a99109eb393c39b68fd43d55e71ff914f6243c9b5170bc0c43b1674445ac794c  presentation/etapa2/conclusao/jobs_celulas.csv
+4909f364719bdedab8dee15b953a5f6271dafed4495bb0f46f9ed2310852d94f  presentation/etapa2/conclusao/r1-pageable-sobre-pinned.csv
+33c25efe742366e4a4a1347b10f8b3ee8e29b3fa15c70aa1cb1a5180b0be4840  presentation/etapa2/conclusao/r2-fracionamento-k64-sobre-k1.csv
+5617d2c937597e0bf17f95006b87ccf2ef1256be065d8b6766d33b5e03ee85d8  presentation/etapa2/conclusao/r3-custo-ida-volta-pinned.csv
+28d1fa0f0ef5ea2c3cee8a380ad4e3194596c032d6735f13fd2947795ede3cec  presentation/etapa2/conclusao/resumo-numeros-do-slide.csv
