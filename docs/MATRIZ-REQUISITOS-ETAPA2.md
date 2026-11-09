@@ -57,25 +57,25 @@ O prazo 08/11/2026 às 23:59 foi confirmado na atividade autenticada em 26/10; s
 
 `docs/SINCRONIZACAO-AULAS-2026-10-26.md` cruza os 19 PDFs locais, o cronograma, a Aula 19 e os conteúdos pertinentes do DSBox com as decisões do benchmark. O comando `analysis/apresentacao_dados.py` gera 33 figuras de 52.800 medições suplementares reais, com caderno, dados das figuras e hashes em `manuscript/apresentacao-dados-20261026/`. Essa evidência amplia RESULTS/REPRO/LITERAL/DSBOX e a discussão de BOAS. Não fecha automaticamente a integração ao deck/pacote nem aprova DOE formal ou inferência entre jobs.
 
-## Atualização de 9/11/2026: entrega da Etapa 2
+## Atualização de 9/11/2026: entrega da Etapa 2 (revisada com a seção de continuidade)
 
 Esta seção atualiza a matriz para a entrega da Etapa 2 (pacote `CMP223-Etapa2-HenriqueHermany-20261109T0150Z-da82b53`, validado no job 835760). As linhas acima registram o histórico de 26/10 e não foram alteradas.
 
 | Critério | Evidência na entrega | Situação |
 |---|---|---|
-| DESC (1) | `proposal/etapa2/sections/01-ambiente.tex` (tabela das onze plataformas, enlace observado e J); `presentation/etapa2-final/CMP223-Etapa2-Final.pptx`, slides 2 e 4 | Fechado no texto; conferir com a revisão do autor |
-| RESULTS (2) | `proposal/etapa2/sections/04-resultados.tex` com as figuras g1, g2 e g3; `presentation/etapa2/conclusao/` com CSVs de resumo e SHA256 do job 835742 | Fechado: cada figura remete a um CSV e a um script versionado |
-| DIFF (1) | `proposal/etapa2/sections/05-dificuldades.tex` (enlace Beagle, sysfs do Cidia, Saude, protocolo v3, anomalia Lunaris, Tupi4, numactl) | Fechado; hipóteses marcadas como tal |
-| REPRO (2) | `proposal/etapa2/sections/06-reprodutibilidade.tex`; pacote validado no job 835760 (hashes OK, dados brutos OK, reexecução idêntica) | Fechado |
-| DOE (2) | `proposal/etapa2/sections/03-campanha.tex`; `workflow/campanha-formal-etapa3-20261028.json`; 10×2×2×4 = 160 condições, N = 30, J por plataforma | Fechado |
-| LITERAL (2) | `proposal/etapa2/sections/04-resultados.tex`, com interpretação e o que os dados não respondem | Fechado no texto; revisão humana |
-| BOAS (2) | `proposal/etapa2/sections/02-workload.tex`; `docs/CONTROLE-DO-AMBIENTE.md` (controlado, observado e não controlado) | Fechado |
-| DSBOX (2) | R com ggplot2 e tidyverse em `analysis/conclusao_etapa2.R`; Git; Slurm; Guix; ferramentas listadas em `06-reprodutibilidade.tex` | Fechado |
+| DESC (1) | `proposal/etapa2/sections/02-ambiente.tex` (tabela das onze plataformas, enlace observado e J); `presentation/etapa2-final/CMP223-Etapa2-Final.pptx`, slides 2 e 4 | Fechado no texto; conferir com a revisão do autor |
+| RESULTS (2) | `proposal/etapa2/sections/05-resultados.tex` com as figuras g1, g2 e g3; `presentation/etapa2/conclusao/` com CSVs de resumo e SHA256 do job 835742 | Fechado: cada figura remete a um CSV e a um script versionado |
+| DIFF (1) | `proposal/etapa2/sections/06-dificuldades.tex` (enlace Beagle, sysfs do Cidia, Saude, protocolo v3, anomalia Lunaris, Tupi4, numactl) | Fechado; hipóteses marcadas como tal |
+| REPRO (2) | `proposal/etapa2/sections/07-reprodutibilidade.tex`; pacote validado no job 835760 (hashes OK, dados brutos OK, reexecução idêntica) | Fechado |
+| DOE (2) | `proposal/etapa2/sections/04-campanha.tex`; `workflow/campanha-formal-etapa3-20261028.json`; 10×2×2×4 = 160 condições, N = 30, J por plataforma | Fechado |
+| LITERAL (2) | `proposal/etapa2/sections/05-resultados.tex`, com interpretação e o que os dados não respondem | Fechado no texto; revisão humana |
+| BOAS (2) | `proposal/etapa2/sections/03-workload.tex`; `docs/CONTROLE-DO-AMBIENTE.md` (controlado, observado e não controlado) | Fechado |
+| DSBOX (2) | R com ggplot2 e tidyverse em `analysis/conclusao_etapa2.R`; Git; Slurm; Guix; ferramentas listadas em `07-reprodutibilidade.tex` | Fechado |
 | PRES (2) | Deck final `presentation/etapa2-final/CMP223-Etapa2-Final.pptx` (11 slides) | Pendente: ensaio e revisão visual do autor |
-| OPIN (4) | Julgamento do professor | Não aplicável ao grupo |
+| OPIN (4) | `proposal/etapa2/sections/01-continuidade.tex`: confronto proposta, implementação e dados, com o que mudou e por quê | Fechado no texto; avaliação do professor |
 
 Requisitos transversais:
 - Seção 5.1 (ACM 2.14): `proposal/etapa2/main.tex` com o modelo da Etapa 1. Compilação pendente no Overleaf ou no LaTeX do pack Guix.
-- Seção 5.2 (reprodutibilidade): cadeia pergunta, protocolo, observação, análise e evidência, em `06-reprodutibilidade.tex`.
-- Seção 5.3 (IA): declaração preenchida em `proposal/etapa2/sections/08-escopo-ia.tex`, com Claude Code, ChatGPT e Perplexity. Pendente: revisão final do autor.
+- Seção 5.2 (reprodutibilidade): cadeia pergunta, protocolo, observação, análise e evidência, em `07-reprodutibilidade.tex`.
+- Seção 5.3 (IA): declaração preenchida em `proposal/etapa2/sections/09-escopo-ia.tex`, com Claude Code, ChatGPT e Perplexity. Pendente: revisão final do autor.
 - Seção 6 (entrega): pacote `.tgz` gerado e validado no PCAD em `~/cmp223-entregas/etapa2-final-20261109T0150Z-da82b53/`.
