@@ -92,8 +92,7 @@ g3 <- ggplot(r3 %>% mutate(host = factor(host, levels = ordem),
   geom_pointrange(aes(xmin = lo, xmax = hi), colour = "#2F6DB5", size = 0.35) +
   geom_text(aes(label = ifelse(m < 1, sprintf("%.3f ms", m), sprintf("%.1f ms", m))),
             hjust = -0.25, size = 3) +
-  scale_x_log10(limits = c(0.005, 1500), breaks = c(0.01, 0.1, 1, 10, 100),
-                labels = c("0,01 ms", "0,1 ms", "1 ms", "10 ms", "100 ms")) +
+  scale_x_log10(expand = expansion(mult = c(0.03, 0.22))) +
   facet_wrap(~ tamanho, nrow = 1, scales = "free_x") +
   labs(title = "Custo de ida e volta com memória pinned, por host",
        subtitle = "Ordenado pelo custo em 64 KiB. Escala logarítmica.",
