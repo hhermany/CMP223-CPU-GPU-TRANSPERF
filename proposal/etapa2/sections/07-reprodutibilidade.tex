@@ -4,3 +4,5 @@ A cadeia de evidências liga cada número ao código, ao ambiente e aos dados qu
 As ferramentas usadas são: Slurm para alocação de nós e GPUs e encadeamento dos jobs; Guix para fixar o ambiente de análise (R, tidyverse e RMarkdown); R com readr, dplyr, tidyr e ggplot2 para análise e gráficos; Python da biblioteca padrão para coleta e auditoria; Snakemake como contrato de reexecução do recorte da Etapa 2; e Git para versionamento. Os cadernos RMarkdown juntam código, tabela, figura e interpretação, e não há notebooks Jupyter no projeto.
 
 O estado do sistema é registrado antes e depois de cada job, e o inventário de ferramentas, o compilador e as versões de driver e kernel ficam no manifesto de cada execução.
+
+Os dados brutos da campanha formal (442 jobs, um pacote por job, em 388 MB) não acompanham o arquivo entregue, por limite de tamanho do envio. Eles estão no pacote completo \texttt{hhermany\_etapa2\_completo.tar.gz}, com SHA256 \texttt{04aa755c54fe43dfe6bce639473e43d958ffc6a989e0749be723938944b81b6c}, disponível com o autor sob solicitação. As figuras e tabelas deste relatório podem ser conferidas a partir dos CSVs incluídos no pacote entregue, sem os brutos.
