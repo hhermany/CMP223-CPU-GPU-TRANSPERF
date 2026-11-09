@@ -1,0 +1,10 @@
+\section{Desenho experimental e campanha formal}\label{sec:campanha}
+O fatorial completo tem $10 \times 2 \times 2 \times 4 = 160$ condições por plataforma. Cada condição é repetida 30 vezes dentro de cada job, o que dá 4.800 linhas por job. Cada plataforma roda $J$ jobs independentes, com sementes diferentes, dadas por $2.910.000 + \text{índice} + 100 \times \text{grupo}$. A campanha formal tem 442 jobs e 2.121.600 medições.
+
+O número $J$ de cada plataforma foi fixado antes da campanha, a partir de um piloto com 20 jobs por plataforma e 30 repetições em cada job. Com a variação observada entre os jobs do piloto, escolheu-se o menor $J$ que mantém a média de cada condição com intervalo de confiança de 95\% em $\pm 5\%$, usando o intervalo $t$ de Student e a pior das 160 condições, com a variação tomada no limite superior de 95\%. Para o Tupi4, a meta exigiria mais de 2.000 jobs; por isso seu $J$ usa a média das medianas por job como critério. O limite de $\pm 5\%$ é uma escolha de precisão do projeto, e não uma exigência do livro de Jain~\cite{jain1991}.
+
+O tempo-limite de cada job também veio do piloto: máximo observado multiplicado por 1,3, mais 120 segundos, arredondado para cinco minutos e limitado entre 10 minutos e 2 horas. Um job que atinge o limite é registrado como \texttt{TEMPO\_ESGOTADO}, não como concluído.
+
+A campanha formal está completa: os 442 jobs estão com status \texttt{COMPLETO} no registro, e nenhuma execução foi reexecutada sem revisão registrada. A coluna de integridade de todas as 2.121.600 medições é \texttt{PASS}.
+
+Fatores e registros. Os quatro fatores primários são $B$, $M$, $D$ e $K$. A ordem das condições é sorteada e registrada em cada linha. Os parâmetros que não são manipulados pelo desenho, mas podem afetar o tempo, são controlados quando o protocolo permite e registrados quando a infraestrutura expõe a informação. Não controlamos BIOS, clock da GPU, frequência da CPU nem posição NUMA da CPU de medição em relação à GPU, porque não há acesso administrativo. Esses fatores aparecem na análise como características observadas de cada plataforma.

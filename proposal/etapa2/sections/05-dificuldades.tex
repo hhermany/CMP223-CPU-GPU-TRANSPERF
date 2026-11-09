@@ -1,0 +1,10 @@
+\section{Dificuldades e soluções}
+\begin{description}
+\item[Enlace reduzido no Beagle.] O enlace está negociado em Gen2 x8, embora a GPU suporte Gen3 x16. A vazão baixa é atribuída a esse enlace, registrado no manifesto, e não à GPU. Solução: a plataforma foi mantida, com o enlace declarado na Tabela~\ref{tab:plataformas}.
+\item[Enlace não lido no Cidia.] A leitura da geração e da largura pelo sysfs falhou em todos os 41 jobs. A causa provável é o endereço do barramento escrito em maiúsculas, o que será verificado. Os tempos não são afetados, porque a leitura é só de registro. Solução: o enlace é reportado pelo nvidia-smi, com essa ressalva.
+\item[Protocolo sem conferência de integridade adequada.] A primeira versão do protocolo não detectava todas as cópias incorretas. Solução: a versão v3 usa padrão por semente, sentinela complementar no destino e conferência antes de gravar cada linha, validada com falhas injetadas.
+\item[Nó com GPU removida.] O nó Saude voltou ao serviço com duas GPUs, depois que uma delas falhou e foi retirada. Solução: o registro guarda a configuração de cada job, e a análise declara a plataforma como medida nessa configuração.
+\item[Anomalia no Lunaris.] Com memória pageable, a cópia de 256 MiB em 64 chamadas fica cerca de quatro vezes mais lenta que em uma chamada, enquanto nas demais plataformas a penalidade é de 1,1 a 1,2 vez. A causa ainda não foi identificada e está registrada como pendência.
+\item[Limite de jobs no Tupi4.] A meta de precisão exigiria mais de 2.000 jobs. Solução: o Tupi4 usa a média das medianas por job como critério, declarado no desenho.
+\item[Ausência de ferramentas de diagnóstico.] O numactl não está instalado em dez dos onze hosts, e não temos acesso administrativo para instalá-lo. Solução: a topologia NUMA é registrada por lscpu quando disponível e declarada como limitação nos demais hosts.
+\end{description}

@@ -1,0 +1,6 @@
+\section{Reprodutibilidade e ferramentas}
+A cadeia de evidências liga cada número ao código, ao ambiente e aos dados que o produziram. O histórico do projeto está versionado em Git; o plano da campanha, a liberação do autor e a decisão de $J$ são commitados antes da coleta. Os dados brutos ficam em \texttt{dados/campanhas}, com SHA256 de cada pacote de job e uma linha por job no registro central. O script \texttt{verificar\_dados\_git.py} confere essas somas, e o script \texttt{reconstruir\_resultados.sbatch} apaga as saídas comparadas e as refaz a partir dos dados. Na última reconstrução, 72 arquivos saíram idênticos ao Git, 2 diferiram apenas na data de geração e nenhum diferiu de fato.
+
+As ferramentas usadas são: Slurm para alocação de nós e GPUs e encadeamento dos jobs; Guix para fixar o ambiente de análise (R, tidyverse e RMarkdown); R com readr, dplyr, tidyr e ggplot2 para análise e gráficos; Python da biblioteca padrão para coleta e auditoria; Snakemake como contrato de reexecução do recorte da Etapa 2; e Git para versionamento. Os cadernos RMarkdown juntam código, tabela, figura e interpretação, e não há notebooks Jupyter no projeto.
+
+O estado do sistema é registrado antes e depois de cada job, e o inventário de ferramentas, o compilador e as versões de driver e kernel ficam no manifesto de cada execução.

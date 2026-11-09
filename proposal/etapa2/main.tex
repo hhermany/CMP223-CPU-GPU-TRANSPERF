@@ -1,0 +1,66 @@
+\documentclass[acmsmall,nonacm]{acmart}
+
+\usepackage[brazilian]{babel}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\AtBeginDocument{\providecommand\BibTeX{{Bib\TeX}}}
+
+% Entrega acadêmica da CMP223: usa o layout acmsmall do Primary Article
+% Template fornecido, sem inserir metadados editoriais fictícios da ACM.
+\setcopyright{none}
+\settopmatter{printacmref=false,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\title{Medição Experimental do Custo de Transferência de Dados entre RAM e GPURAM: resultados preliminares}
+
+\author{Henrique Hermany}
+\affiliation{%
+  \institution{Universidade Federal do Rio Grande do Sul (UFRGS)}
+  \city{Porto Alegre}
+  \state{RS}
+  \country{Brasil}}
+\email{henrique.hermany@ufrgs.br}
+\renewcommand{\shortauthors}{Hermany}
+
+\raggedbottom
+\begin{document}
+
+\input{sections/00-resumo}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10010520.10010553.10010562</concept_id>
+  <concept_desc>Computer systems organization~Heterogeneous (hybrid) systems</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Computer systems organization~Heterogeneous (hybrid) systems}
+
+\keywords{GPU, PCI Express, transferência de memória, H2D, D2H, throughput, medição de desempenho}
+
+\maketitle
+
+\input{sections/01-ambiente}
+\input{sections/02-workload}
+\input{sections/03-campanha}
+\input{sections/04-resultados}
+\input{sections/05-dificuldades}
+\input{sections/06-reprodutibilidade}
+\input{sections/07-proximos-passos}
+\input{sections/08-escopo-ia}
+
+\renewcommand{\bibfont}{\scriptsize}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

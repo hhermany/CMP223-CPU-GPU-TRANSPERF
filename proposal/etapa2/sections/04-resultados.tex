@@ -1,0 +1,35 @@
+\section{Resultados preliminares}
+Os resultados usam a média por job de cada condição: para cada job, a média das 30 repetições; para cada condição e plataforma, a média entre os $J$ jobs, com intervalo de confiança de 95\% pelo $t$ de Student. Comparações entre modos de memória e direções são pareadas dentro de cada job, com correção de Holm dentro de cada plataforma. Os números abaixo são preliminares, porque a análise final depende de métodos que ainda serão aplicados na Etapa 3.
+
+\subsection{Memória pinned ou pageable}
+A Figura~\ref{fig:pinned} mostra a razão entre o tempo pageable e o tempo pinned no mesmo job, por tamanho. Na ida (H2D), pageable é igual ou mais rápida até 16 KiB na maioria das plataformas (o Sirius é a exceção, com pinned ligeiramente mais rápida), e pinned passa a ser mais rápida a partir de 64 KiB na maioria dos hosts. Na volta (D2H), pinned já é mais rápida a partir de 1 KiB em quase todas as plataformas. A diferença cresce com o tamanho: a 256 MiB, pageable é entre 1,1 e 2,1 vezes mais lenta na ida, e entre 1,0 e 2,7 vezes na volta. Em nenhuma plataforma a memória pageable foi mais rápida em blocos grandes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/g1-pageable-vs-pinned.png}
+\caption{Razão pageable ÷ pinned por tamanho, ida (H2D) e volta (D2H). Acima de 1, pinned é mais rápida. Um ponto por host e tamanho, com IC95\% pareado por job.}\label{fig:pinned}
+\end{figure}
+
+\subsection{Direção}
+Com memória pinned, a volta fica entre 0,89 e 1,10 da velocidade da ida a 256 MiB: a direção quase não importa. Com memória pageable, a diferença depende da máquina: de 22\% mais lenta a 40\% mais rápida. Essa assimetria é característica da plataforma, e não do sentido da transferência em si.
+
+\subsection{Fracionamento}
+A Figura~\ref{fig:fracionamento} mostra o custo de dividir o bloco em 64 chamadas, em relação a uma única chamada, com memória pinned na ida. Em 1 KiB, a divisão torna a cópia 31 a 59 vezes mais lenta. A penalidade cai abaixo de 10\% apenas em blocos da ordem de 64 MiB por chamada na maioria dos hosts, e a 256 MiB ainda fica entre 1,01 e 1,06 vez em alguns deles. Dividir só se justifica quando cada pedaço é grande.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/g2-fracionamento.png}
+\caption{Tempo com 64 chamadas dividido pelo tempo com uma chamada, pinned, ida (H2D). A linha vermelha marca +10\%.}\label{fig:fracionamento}
+\end{figure}
+
+\subsection{Custo de ida e volta}
+A Figura~\ref{fig:custo} mostra o custo somado da ida e da volta com memória pinned, por host, em 64 KiB, 1 MiB e 256 MiB. Em 256 MiB, o custo vai de 19 ms (Lunaris) a 163 ms (Beagle). Para 64 KiB, o custo fica entre 0,013 e 0,070 ms. Essa diferença de ordem de grandeza entre máquinas é maior que a diferença entre pinned e pageable, e o enlace Gen2 x8 do Beagle explica boa parte dela.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/g3-custo-ida-volta.png}
+\caption{Custo de ida e volta com memória pinned, por host e tamanho, com IC95\%. Não inclui computação nem alocação de memória.}\label{fig:custo}
+\end{figure}
+
+\subsection{O que os dados não respondem}
+Os resultados medem o custo da transferência. Para decidir se vale a pena usar a GPU para um cálculo, é preciso comparar esse custo com o ganho de computação, medido na CPU e na GPU. Esse ganho não faz parte da campanha. Também não medimos o custo de alocar memória pinned, que fica fora da janela cronometrada: quando a alocação é repetida a cada transferência, a vantagem da pinned pode diminuir.

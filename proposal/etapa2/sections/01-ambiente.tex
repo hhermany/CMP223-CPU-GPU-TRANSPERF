@@ -1,0 +1,31 @@
+\section{Ambiente de teste}
+As medições rodam no PCAD, infraestrutura do GPPD/UFRGS. O nó de acesso recebe a campanha e o acompanhamento; a medição roda em um dos onze hosts alvo, com nó exclusivo, uma GPU alocada ao job e sem virtualização. A CPU de medição é a primeira CPU permitida ao job, e esse número é registrado em cada execução. O benchmark é compilado no próprio nó, com \texttt{nvcc} (NVIDIA) ou \texttt{hipcc} (AMD), sem o gerenciador de pacotes Guix, porque a combinação com o driver CUDA exige o compilador nativo do sistema.
+
+A Tabela~\ref{tab:plataformas} resume as plataformas, com a geração e a largura do enlace observado no manifesto de cada job. A coluna J é o número de jobs independentes da campanha formal, definido por plataforma (Seção~\ref{sec:campanha}).
+
+\begin{table}[H]
+\centering
+\caption{Plataformas da campanha formal.}\label{tab:plataformas}
+\small
+\begin{tabular}{llllr}
+\toprule
+Host & GPU & Backend & Enlace observado & J \\
+\midrule
+beagle & GeForce GTX 1080 Ti & CUDA & Gen2 x8 & 19 \\
+blaise & Tesla P100-SXM2 & CUDA & Gen3 x16 & 13 \\
+cidia & GeForce RTX 2080 Ti & CUDA & Gen3 x16$^{\ast}$ & 41 \\
+draco3 & Tesla K20m & CUDA & Gen2 x16 & 93 \\
+grace2 & NVIDIA L40S & CUDA & Gen4 x16 & 115 \\
+hype5 & Tesla K80 & CUDA & Gen3 x16 & 23 \\
+lunaris & Radeon RX 7900 XT & HIP & Gen4 x16 & 28 \\
+poti2 & GeForce RTX 4070 & CUDA & Gen4 x16 & 25 \\
+saude & GeForce GTX 1080 Ti & CUDA & Gen3 x16 & 22 \\
+sirius & Radeon RX 7900 XT & HIP & Gen4 x16 & 12 \\
+tupi4 & GeForce RTX 4090 & CUDA & Gen4 x16 & 51 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+{\footnotesize $^{\ast}$ Leitura do enlace pelo sysfs falhou em todos os jobs; o valor vem do nvidia-smi.}
+\end{table}
+
+O ambiente de software varia entre hosts: drivers NVIDIA de 450.248.02 a 590.44.01 e kernels Linux 6.1 (e 6.12 em um host). Essa variação é registrada e entra na interpretação dos resultados como característica da plataforma, não como fator controlado.
