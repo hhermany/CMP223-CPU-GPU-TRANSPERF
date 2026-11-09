@@ -1,4 +1,15 @@
-\section{Escopo e uso de IA}
+\section{Escopo e uso de ferramentas de IA}
 Esta entrega é a Etapa 2 do trabalho. O escopo continua restrito ao custo de transferir dados entre RAM e GPURAM: H2D é o objeto principal e D2H é complementar. O estudo não mede tempo de kernel, speedup CPU–GPU nem desempenho fim a fim de uma aplicação.
 
-\textbf{[Pendente do autor: declaração de uso de ferramentas de IA, conforme o item 5.3 do projeto, com identificação dos agentes, condições de uso, dados fornecidos, metodologia, critérios de aceitação e verificação humana.]}
+\subsection*{Declaração de uso de IA (item 5.3 do projeto)}
+\textbf{Agentes.} Foram usados Claude Code (Anthropic), ChatGPT (OpenAI) e Perplexity. O Claude Code atuou sobre o repositório e sobre o ambiente de execução no PCAD; o ChatGPT e o Perplexity atuaram em revisão de texto, pesquisa de referências e apoio ao layout dos slides.
+
+\textbf{Condições de uso.} A maior parte do trabalho foi feita passo a passo, com o autor aprovando cada alteração antes de ser commitada. Em tarefas de empacotamento, análise e geração de gráficos, o agente executou comandos com autorização explícita para cada tipo de ação, e os commits ficam registrados no histórico do Git.
+
+\textbf{Dados fornecidos aos agentes.} Código-fonte do projeto, documentação de planejamento, o documento de requisitos da disciplina, o texto da Etapa 1, saídas de comandos e logs de jobs do Slurm, e as tabelas de resultados geradas pelos scripts. Credenciais de acesso não foram fornecidas em nenhuma interação.
+
+\textbf{Metodologia de uso.} O fluxo foi: solicitação do autor, execução pelo agente, validação humana e integração por commit. Uma resposta só foi aceita quando passou por uma destas verificações: reexecução por script versionado, conferência dos números contra os arquivos brutos e os registros, leitura integral do texto pelo autor, ou compilação e validação do artefato. Respostas sem evidência verificável foram rejeitadas ou reescritas.
+
+\textbf{Verificação humana.} Os números apresentados foram recalculados a partir dos pacotes brutos e comparados com os resultados dos scripts. Os gráficos foram conferidos visualmente pelo autor e corrigidos quando havia erro de ordem, de escala ou de rótulo. As somas SHA256 dos pacotes foram verificadas por reexecução. O autor é responsável pelas decisões científicas, pela execução da campanha e pela interpretação dos resultados.
+
+\textbf{Seções, códigos e resultados produzidos com apoio de IA.} Produzidos com apoio dos agentes, revisados pelo autor: o texto desta entrega (seções 1 a 8, redigidas a partir do memorial do workload); o memorial descritivo do workload e o texto sobre os fatores que influenciam a medição; os scripts \texttt{analysis/extrair\_celulas\_jobs.py} e \texttt{analysis/conclusao\_etapa2.R}; os gráficos das figuras~\ref{fig:pinned}, \ref{fig:fracionamento} e \ref{fig:custo}; o fluxograma e os slides de workload e de programa de transferência do deck; e os scripts de empacotamento e de auditoria do repositório. Os números apresentados (Tabela~\ref{tab:plataformas} e Seção~\ref{sec:resultados}) são resultados de scripts executados sobre os dados brutos da campanha, não estimativas produzidas pelo agente.
