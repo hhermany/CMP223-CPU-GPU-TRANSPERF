@@ -46,8 +46,8 @@ Hashes dos 10 arquivos (de `source.json`):
 ## 4. Cadeia de montagem
 
 1. **Plano e liberação.** `workflow/campanha-formal-etapa3-20261028.json` (SHA-256 28bcbf19…) e `workflow/liberacao-campanha-formal-etapa3-20261028.json`. A liberação diz que o autor autorizou a fase formal em 28/10/2026. Decisão em `docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md`.
-2. **Snapshot.** `preparar_snapshot_piloto_v3.py` copia o código e o plano para `~/cmp223-etapa3-runs/formal-20261028`, com `CAMPANHA.json`, `source.json` e os hashes. O plano registrado em todos os 442 registros tem o mesmo SHA-256 do arquivo no snapshot.
-3. **Submissão.** `submeter_piloto_v3.py` envia os jobs por host com `sbatch --parsable`. Cada job bem-sucedido submete o próximo do mesmo host (commit `2d32d6c`, piloto P20; mesma regra na campanha formal, pelo campo `origin` de `submission.json`).
+2. **Snapshot.** `preparar_snapshot_piloto_v3.py` copia os arquivos para `~/cmp223-etapa3-runs/formal-20261028` (`:46`), grava `source.json` (`:58`) e `CAMPANHA.json` (`:68`). O plano registrado em todos os 442 registros tem o mesmo SHA-256 do arquivo no snapshot.
+3. **Submissão.** `submeter_piloto_v3.py` envia os jobs por host com `sbatch --parsable`. Cada job bem-sucedido submete o próximo do mesmo host (commit `1f64631`, "Encadeia o piloto P20"; o campo `origin` de `submission.json` registra "início ou retomada").
 4. **Execução de cada job** (`executar_piloto_v3.py`):
    - compila com `nvcc` (CUDA) ou `hipcc` (HIP), com `-O3 -std=c++17`; usa `-ccbin /usr/bin/g++-11` quando o host tem esse compilador;
    - liga o processo a uma CPU da alocação e registra a afinidade;
@@ -72,19 +72,19 @@ Fonte: primeiro archive de cada host (`gpu_identity.txt`, `nvcc_version.txt`, `h
 | draco3 | 93 | Tesla K20m | 450.248.02 | CUDA 11.8 | cuda | **shared** | 35 min | 1357 |
 | grace2 | 115 | L40S | 590.44.01 | CUDA 12.4 | cuda | grace | 15 min | 376 |
 | hype5 | 23 | Tesla K80 | 450.248.02 | CUDA 11.8 | cuda | hype | 25 min | 871 |
-| lunaris | 28 | RX 7900 XT | — | HIP 7.2.53211 | hip | lunaris | 10 min | 244 |
+| lunaris | 28 | RX 7900 XT (gfx1100) | amdgpu 6.16.13 | HIP 7.2.53211 | hip | lunaris | 10 min | 244 |
 | poti2 | 25 | RTX 4070 | 590.44.01 | CUDA 12.4 | cuda | poti | 10 min | 322 |
 | saude | 22 | GTX 1080 Ti | 550.54.15 | CUDA 12.4 | cuda | saude | 25 min | 854 |
-| sirius | 12 | **não identificada** | — | HIP 7.0.51831 | hip | sirius | 10 min | 236 |
+| sirius | 12 | RX 7900 XT (gfx1100, card model 0x744c) | 6.3.6 (rocm-smi) | HIP 7.0.51831 | hip | sirius | 10 min | 236 |
 | tupi4 | 51 | RTX 4090 | 590.44.01 | CUDA 13.1 | cuda | tupi | 10 min | 316 |
 
-Obs.: "—" significa que o archive não registra o driver (`nvidia-smi` indisponível; no caso de lunaris, a identificação vem de `rocm`/`amd-smi`).
+Obs.: nos hosts AMD, `nvidia-smi` não existe. O driver do Lunaris vem do `amd-smi` (amdgpu 6.16.13); o do Sirius, do `rocm-smi` (6.3.6). São stacks de software diferentes entre os dois hosts.
 
 ## 6. Lacunas e pontos a declarar
 
 - **Hash do commit:** `bb79474` nos arquivos, `3266ee8` no git. Código identificado por hash de conteúdo (10/10).
 - **Coautoria de IA:** o commit `3266ee8` tem o trailer `Co-Authored-By: Claude Opus 5.5`. Isso contraria a regra de commits do projeto (sem coautoria de IA). Não reescrevi o histórico; decidir com o autor se corrige.
-- **Sirius:** não há identificação da GPU no archive (`amd-smi` indisponível). Declarar como lacuna.
+- **Sirius:** a GPU está identificada: RX 7900 XT, gfx1100, card model 0x744c (`campaigns/*/gpu_identity_rocm.txt` do archive; `docs/inventario-maquinas.md`, linha 60). O `amd-smi` do archive está indisponível, por isso o driver reportado é o do `rocm-smi`.
 - **Binários:** os 442 binários têm SHA-256 distintos. Reprodutibilidade é garantida pelo código-fonte (hash igual), não pelo binário.
 - **Versões:** o toolchain varia entre hosts (CUDA 11.8 a 13.1; HIP 7.0 e 7.2) e os drivers também. Comparações entre hosts misturam hardware e software.
 - **Draco3:** os 93 jobs rodaram na partição `shared`, com outros usuários possíveis. **Não verificado** se houve interferência; declarar como condição de medição.
