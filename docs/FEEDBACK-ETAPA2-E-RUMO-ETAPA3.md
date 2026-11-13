@@ -4,7 +4,7 @@ Anotações do autor (Henrique Hermany) sobre o retorno do Prof. Lucas Schnorr n
 (11/11/2026). Este arquivo é a referência para o trabalho da Etapa 3: leia antes de mexer em análise,
 relatório ou slides. Cada anotação tem o problema apontado e o que a Etapa 3 precisa entregar.
 
-Estado em 12/11/2026: anotações 1 a 8 registradas.
+Estado em 12/11/2026: anotações 1 a 9 registradas.
 
 ## Anotação 1 — Falta a comparação entre as placas (ponto mais importante)
 
@@ -142,3 +142,72 @@ isolados. Complementa as anotações 2 (bimodais) e 3 (largura das barras).
 
 1. Cada histograma acompanhado de uma frase com o motivo e outra com o que ele mostra.
 2. Histograma só onde ele acrescenta informação que a média e o IC95% não dão.
+
+## Anotação 9 — Perguntas da sabatina e respostas
+
+Perguntas que o professor fez durante a apresentação, anotadas pelo autor. Para cada uma: o que ele
+queria saber, a resposta que os dados já permitem dar, e o que a Etapa 3 entrega.
+
+### P1. "Qual placa tem a transferência mais rápida nos testes?"
+
+O que ele queria: uma resposta direta, com número, sem rodeio.
+
+Resposta preliminar (campanha formal, média dos jobs, K = 1, ainda sem IC95% nem empates):
+
+| Situação | Mais rápida | Mais lenta |
+|---|---|---|
+| 1 KiB, qualquer memória e direção | Poti2 (~3,6 µs), Tupi4 logo atrás | Lunaris (~42 µs) |
+| 1 MiB, pinned | Poti2 e Tupi4 (~0,045 ms) | Beagle (~0,33 ms) |
+| 256 MiB, pinned | Sirius e Lunaris (~9,6 ms) | Beagle (~80 ms) |
+
+Leitura: nas cópias pequenas ganham as NVIDIA novas (Poti2, Tupi4) e as AMD são as piores; nas
+grandes ganham as AMD; o Beagle é o pior nas médias e grandes (enlace Gen 2 x8).
+
+Etapa 3: ranking completo com IC95% e empates (anotação 1).
+
+### P2. "Qual placa é mais rápida em cada situação?" / "Verificar o gráfico de tempo"
+
+O que ele queria: ver o tempo de cada placa, situação por situação. A Etapa 2 mostrou razões (slides 7
+e 8); o único gráfico de tempo foi o do slide 9 (ida + volta), em escala logarítmica.
+
+Etapa 3: gráficos de tempo e de vazão por host em cada situação (anotação 6).
+
+### P3. "O que é a linha preta? Por que ela começa no 1 e não no zero?"
+
+Resposta: nos slides 7 e 8, o eixo Y é uma divisão entre dois tempos, não um tempo.
+
+- Slide 7: tempo pageable ÷ tempo pinned. A linha preta em 1 é o empate (as duas memórias levam o
+  mesmo tempo). Acima de 1, pinned é mais rápida; abaixo, pageable é mais rápida.
+- Slide 8: tempo com 64 pedaços ÷ tempo com 1 cópia. A linha preta em 1 é o empate; a linha vermelha
+  tracejada em 1,1 marca 10% mais lento.
+- Não há zero porque uma divisão entre dois tempos nunca dá zero, e o eixo é logarítmico, que não tem
+  zero.
+
+Lição: nada disso estava escrito no gráfico. Se a plateia precisa perguntar o que é uma linha, o
+gráfico falhou. Toda linha de referência leva rótulo no próprio gráfico ("1 = empate"), e todo eixo
+diz o que mede.
+
+### P4. "Respostas para cada host" / "Caracterização melhor"
+
+O que ele queria: saber o que é cada máquina e como cada uma se saiu, em vez de 11 linhas coloridas.
+
+Etapa 3: ficha e conclusão por host (anotação 7).
+
+### P5. "Rankear os hosts"
+
+Etapa 3: ranking por condição e placar geral (anotação 1).
+
+### P6. "Gráfico com Y em zero"
+
+Etapa 3: escala linear a partir do zero sempre que possível; log só com justificativa (anotação 4).
+
+### P7. "Por que gerar histogramas? Informar"
+
+Etapa 3: cada histograma com o motivo e o que ele mostra (anotação 8), largura de barra justificada
+(anotação 3) e investigação das distribuições bimodais (anotação 2).
+
+### Lição geral da sabatina
+
+Cada gráfico tem que responder uma pergunta que alguém faria em voz alta ("qual é a mais rápida?"),
+com a resposta escrita no título. Se o professor precisa perguntar o que o gráfico mostra, ele não
+cumpriu o papel.
