@@ -4,7 +4,7 @@ Anotações do autor (Henrique Hermany) sobre o retorno do Prof. Lucas Schnorr n
 (11/11/2026). Este arquivo é a referência para o trabalho da Etapa 3: leia antes de mexer em análise,
 relatório ou slides. Cada anotação tem o problema apontado e o que a Etapa 3 precisa entregar.
 
-Estado em 12/11/2026: anotação 1 registrada; as demais serão acrescentadas abaixo.
+Estado em 12/11/2026: anotações 1 a 5 registradas.
 
 ## Anotação 1 — Falta a comparação entre as placas (ponto mais importante)
 
@@ -40,3 +40,61 @@ presentation/etapa2/conclusao/jobs_celulas.csv (gerado por analysis/extrair_celu
 
 Texto e slides devem responder de forma direta e simples: cada figura responde uma pergunta, com a
 resposta escrita em uma frase. Nada vago.
+
+## Anotação 2 — Distribuições bimodais (ciência de dados)
+
+### Problema apontado
+
+Ao explorar os resultados, algumas distribuições têm dois picos (bimodais): as medições caem em dois
+grupos, um rápido e um lento. A média cai no vale entre os picos, num valor que quase nunca ocorre, e
+esconde o fenômeno. O trabalho já tinha notado isso (caso do Lunaris, pageable na volta, e a métrica de
+razão por job em analysis/diagnostico_lunaris.py), mas não apresentou nem explicou.
+
+### O que a Etapa 3 entrega
+
+1. Histograma das repetições por host e condição, marcando onde há dois picos.
+2. Para cada caso bimodal: o que separa um pico do outro (job, horário, ordem da condição) e em que
+   circunstâncias aparece.
+3. A causa, testada com os dados. Candidatas já registradas, ainda não confirmadas: alocação de
+   memória, domínio NUMA, páginas grandes (THP) e frequência da CPU.
+
+## Anotação 3 — Largura das barras dos histogramas
+
+### Problema apontado
+
+A largura da barra muda o que o histograma mostra. Barra larga demais junta dois picos em um e esconde
+o efeito; barra estreita demais vira ruído. O professor insiste que ajustes do gráfico podem mascarar o
+que as medições dizem.
+
+### O que a Etapa 3 entrega
+
+1. Largura escolhida com critério (aula 19: no mínimo 5 medições por barra) e escrita na legenda.
+2. Conferência com uma segunda largura: o formato da distribuição precisa se manter.
+
+## Anotação 4 — Eixo Y começando em zero
+
+### Problema apontado
+
+Nenhum gráfico apresentado (nosso ou dos outros grupos) mostrava o eixo Y a partir do zero. O professor
+cobrou. A lógica: se o eixo começa em 90, valores 95 e 100 parecem o dobro um do outro, quando a
+diferença é 5%. A partir do zero, a altura é proporcional ao valor. Os gráficos dos slides 7, 8 e 9 da
+Etapa 2 usam escala logarítmica, que não tem zero, sem justificativa escrita.
+
+### O que a Etapa 3 entrega
+
+1. Escala linear a partir do zero sempre que possível (no ranking, um painel por tamanho).
+2. Escala logarítmica só onde for inevitável, com a justificativa escrita no próprio gráfico (os
+   tamanhos vão de 1 KiB a 256 MiB, fator de 262.144).
+
+## Anotação 5 — Take away
+
+### Problema apontado
+
+O professor perguntou a vários grupos "qual é o take away?" e os trabalhos não tinham. Take away é a
+mensagem que a plateia leva: uma frase que a pessoa lembra mesmo esquecendo o resto.
+
+### O que a Etapa 3 entrega
+
+1. Uma frase de take away para o trabalho inteiro, escrita antes de montar relatório e slides.
+2. Uma frase por gráfico: o título do slide é a resposta que o gráfico dá.
+3. A apresentação abre e fecha com o take away do trabalho.
