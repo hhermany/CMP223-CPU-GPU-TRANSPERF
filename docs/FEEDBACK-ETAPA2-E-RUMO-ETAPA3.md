@@ -6,6 +6,19 @@ relatório ou slides. Cada anotação tem o problema apontado e o que a Etapa 3 
 
 Estado em 12/11/2026: anotações 1 a 10 registradas.
 
+
+## Diretriz principal para a Etapa 3 (vale para todo gráfico, tabela e slide)
+
+O eixo Y mostra o que foi medido (tempo em µs/ms ou vazão em GB/s) e começa em zero. Assim a altura é o
+próprio valor: uma barra duas vezes mais alta é duas vezes mais tempo, e ninguém precisa de explicação para
+comparar. Nada de razão ou métrica inventada no eixo. Cada gráfico responde uma pergunta que alguém faria em
+voz alta, com a resposta escrita no título. Detalhes nas anotações 4, 6, 9 e 10.
+
+Exemplo do gráfico esperado: o painel "1 KiB, pinned, ida" tem 11 barras, uma por host, com o eixo de 0 a
+45 µs e o IC95% em cada barra. O Poti2 aparece com a barra mais baixa (3,6 µs) e o Lunaris com a mais alta
+(42 µs). Qualquer pessoa vê qual host é mais rápido sem explicação. Um painel desses para cada tamanho,
+memória e direção responde "qual placa é mais rápida em cada situação".
+
 ## Anotação 1 — Falta a comparação entre as placas (ponto mais importante)
 
 ### Problema apontado na Etapa 2
