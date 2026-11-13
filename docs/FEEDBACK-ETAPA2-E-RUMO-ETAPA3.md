@@ -4,7 +4,7 @@ Anotações do autor (Henrique Hermany) sobre o retorno do Prof. Lucas Schnorr n
 (11/11/2026). Este arquivo é a referência para o trabalho da Etapa 3: leia antes de mexer em análise,
 relatório ou slides. Cada anotação tem o problema apontado e o que a Etapa 3 precisa entregar.
 
-Estado em 12/11/2026: anotações 1 a 5 registradas.
+Estado em 12/11/2026: anotações 1 a 8 registradas.
 
 ## Anotação 1 — Falta a comparação entre as placas (ponto mais importante)
 
@@ -98,3 +98,47 @@ mensagem que a plateia leva: uma frase que a pessoa lembra mesmo esquecendo o re
 1. Uma frase de take away para o trabalho inteiro, escrita antes de montar relatório e slides.
 2. Uma frase por gráfico: o título do slide é a resposta que o gráfico dá.
 3. A apresentação abre e fecha com o take away do trabalho.
+
+## Anotação 6 — Os gráficos mostram razão e não o tempo
+
+### Problema apontado
+
+Os gráficos dos slides 7 e 8 da Etapa 2 mostram uma divisão (tempo pageable ÷ tempo pinned; tempo com
+K = 64 ÷ tempo com K = 1) e não o tempo. A linha preta em 1 é o empate: as duas opções levam o mesmo
+tempo. Isso não estava explicado no gráfico, e o eixo, em escala logarítmica, não mostra o zero. Com a
+razão não dá para ver qual placa é mais rápida: um host pode ter razão alta e ser o mais lento de
+todos. O professor pediu para ver o tempo. Reforça as anotações 1 (ranking) e 4 (eixo Y em zero).
+
+### O que a Etapa 3 entrega
+
+1. Gráficos de tempo (ou de vazão em GB/s) por host, em valor absoluto, antes de qualquer gráfico de
+   razão: é neles que se vê qual placa é mais rápida em cada situação.
+2. Gráfico de razão só como complemento, com a linha de referência identificada no próprio gráfico
+   ("1 = empate") e a leitura escrita ("acima de 1, pinned é mais rápida").
+
+## Anotação 7 — Resposta e caracterização por host
+
+### Problema apontado
+
+Faltou uma resposta para cada host e uma caracterização melhor de cada plataforma. Os 11 hosts
+apareceram como linhas coloridas num gráfico, sem dizer o que cada um é nem como cada um se saiu.
+
+### O que a Etapa 3 entrega
+
+1. Uma ficha por host: GPU, geração e largura do PCIe (nominal e observada), CPU, driver, domínio NUMA.
+2. O resultado de cada host em números: tempo nas cópias pequenas, vazão nas grandes, posição no
+   ranking e em que situações ele é o melhor ou o pior.
+3. Uma frase de conclusão por host.
+
+## Anotação 8 — Histogramas: dizer por que estão ali e o que mostram
+
+### Problema apontado
+
+Não basta gerar histogramas. É preciso dizer por que cada um foi feito e o que ele informa. O
+histograma mostra a distribuição das medições, que a média esconde: dois picos, caudas, valores
+isolados. Complementa as anotações 2 (bimodais) e 3 (largura das barras).
+
+### O que a Etapa 3 entrega
+
+1. Cada histograma acompanhado de uma frase com o motivo e outra com o que ele mostra.
+2. Histograma só onde ele acrescenta informação que a média e o IC95% não dão.
