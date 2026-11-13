@@ -2,6 +2,8 @@
 
 **Leia primeiro: [docs/RETOMADA-ETAPA3-20261101.md](docs/RETOMADA-ETAPA3-20261101.md)** — estado em 01/11/2026 22h, onde está cada coisa, como acessar o PCAD e o GitHub, campanhas em andamento, comandos para acompanhar e analisar, estado do relatório final e pendências.
 
+**Rumo da Etapa 3 (12/11/2026): [docs/FEEDBACK-ETAPA2-E-RUMO-ETAPA3.md](docs/FEEDBACK-ETAPA2-E-RUMO-ETAPA3.md)** — anotações do autor sobre o retorno do Prof. Lucas na apresentação da Etapa 2 e o que a Etapa 3 precisa entregar. Ponto central: comparar as 11 plataformas (ranking por condição com IC95%). Leia antes de mexer em análise, relatório ou slides.
+
 Branch vigente: `etapa3`. Entrega da Etapa 2: tag `etapa2-entrega-20261030`. Caderno datado de decisões: [docs/CADERNO-ETAPA3-PILOTO-P20.md](docs/CADERNO-ETAPA3-PILOTO-P20.md). Índice: [docs/INDICE-ETAPA2.md](docs/INDICE-ETAPA2.md). Uso de IA: [docs/uso-de-ia.md](docs/uso-de-ia.md).
 
 Regras: registrar plano e previsão em commit antes de qualquer coleta; não remover dados; não rodar benchmark no frontend; push para o GitHub só a partir do PCAD; Moodle e comunicação externa só com pedido do autor.
