@@ -4,7 +4,7 @@ Anotações do autor (Henrique Hermany) sobre o retorno do Prof. Lucas Schnorr n
 (11/11/2026). Este arquivo é a referência para o trabalho da Etapa 3: leia antes de mexer em análise,
 relatório ou slides. Cada anotação tem o problema apontado e o que a Etapa 3 precisa entregar.
 
-Estado em 12/11/2026: anotações 1 a 9 registradas.
+Estado em 12/11/2026: anotações 1 a 10 registradas.
 
 ## Anotação 1 — Falta a comparação entre as placas (ponto mais importante)
 
@@ -211,3 +211,26 @@ Etapa 3: cada histograma com o motivo e o que ele mostra (anotação 8), largura
 Cada gráfico tem que responder uma pergunta que alguém faria em voz alta ("qual é a mais rápida?"),
 com a resposta escrita no título. Se o professor precisa perguntar o que o gráfico mostra, ele não
 cumpriu o papel.
+
+## Anotação 10 — Regra dos gráficos: eixo Y é o que foi medido, a partir do zero
+
+### Problema apontado
+
+Os gráficos dos slides 7 e 8 da Etapa 2 tinham no eixo Y uma divisão entre dois tempos (uma razão),
+e não o tempo medido. Uma métrica derivada assim exige explicação, não se lê sozinha, e foi o tipo de
+pergunta da sabatina que derruba a apresentação ("o que é essa linha?", "por que começa no 1?"). O
+professor cobra o eixo Y a partir do zero porque, com uma grandeza medida e o zero no eixo, a altura
+de cada barra ou ponto é proporcional ao valor real e ninguém precisa de explicação para comparar.
+
+### Regra para todos os gráficos da Etapa 3
+
+1. O eixo Y mostra uma grandeza medida, com unidade: tempo (µs ou ms) ou vazão (GB/s). Nada de razão
+   ou métrica inventada no eixo.
+2. O eixo Y começa em zero.
+3. Para caber tamanhos de 1 KiB a 256 MiB sem escala logarítmica: um painel por tamanho, cada painel
+   com a sua própria escala começando em zero, um ponto ou barra por host com IC95%.
+4. Comparações como "pinned é 1,5 vez mais rápida" vão no texto ou numa tabela, calculadas a partir
+   dos tempos mostrados, e não como eixo de gráfico.
+5. Se uma escala logarítmica for inevitável, a justificativa vai escrita no próprio gráfico.
+6. Teste antes de usar um gráfico: alguém que nunca viu o trabalho consegue dizer qual host é mais
+   rápido olhando só para ele? Se não, o gráfico não serve.
