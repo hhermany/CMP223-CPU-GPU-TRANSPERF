@@ -26,7 +26,7 @@ Meta: E3 ≥ 8,5. Abaixo de 7,57 o conceito final cai para C.
 
 Onde a E2 perdeu nota, e por quê:
 
-- **DIFF 0:** não houve slide de dificuldades.
+- **DIFF 0:** o slide 9 de dificuldades existia (tabela com 9 itens), e mesmo assim a nota foi 0. Ver `norte-etapa2.md`.
 - **LITERAL 4:** a interpretação foi escrita por agentes e não pelo autor.
 - **REPRO 6:** não havia um comando único e testado.
 - **PRES 6 e OPIN 6:** slides densos, razões no eixo, sem take away, respostas fracas na sabatina.

@@ -5,6 +5,7 @@ contradiz esta pasta perde. Documentos antigos em `docs/` são histórico.
 
 Ordem de leitura:
 
+0. `norte-etapa2.md`: o ponto de partida é a E2 entregue e as notas dela; a E3 corrige essa entrega, não cria outra.
 1. `pergunta-e-criterios.md`: o que o trabalho responde e como será avaliado.
 2. `graficos-e-estatistica.md`: regras fixas das aulas e do feedback para todo número, tabela e gráfico.
 3. `slides.md`: identidade visual e roteiro da apresentação final.
