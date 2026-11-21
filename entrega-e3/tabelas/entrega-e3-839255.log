@@ -1,0 +1,85 @@
+job=839255 node=draco1 commit=e159c14247ffcc83e2dbd79ccabf2cacfd2c9fa0 campanha=dados/campanhas/formal-20261028
+beagle 4 reprovados
+blaise 1 reprovados
+cidia 9 reprovados
+draco3 0 reprovados
+grace2 0 reprovados
+hype5 1 reprovados
+lunaris 5 reprovados
+poti2 3 reprovados
+saude 9 reprovados
+sirius 0 reprovados
+tupi4 4 reprovados
+{"versao": "verificacao-medidas-v1", "campanha": "dados/campanhas/formal-20261028", "registro": "registro-formal.jsonl", "jobs": 442, "regras": {"LIMITE_R1": 0.1, "LIMITE_R2": 0.1, "MIN_ANTERIORES": 5}, "reprovados": 36, "por_R1": 26, "por_R2": 12, "taxa_rejeicao": 0.08144796380090498}
+# A tibble: 1 × 8
+  condicoes host_condicao meta_5pct_atingida lider_igual_media_mediana
+      <int>         <int>              <int>                     <int>
+1       160          1760               1742                       151
+# ℹ 4 more variables: lider_igual_aprovados_todos <int>,
+#   posicoes_iguais_media_mediana <int>, posicoes_iguais_aprovados_todos <int>,
+#   lider_distinguivel_do_segundo <int>
+# A tibble: 11 × 5
+   host    J_aprovados condicoes na_meta pior_precisao
+   <fct>         <int>     <int>   <int>         <dbl>
+ 1 beagle           15       160     159        0.0846
+ 2 draco3           93       160     160        0.0321
+ 3 blaise           12       160     159        0.0526
+ 4 cidia            32       160     157        0.0571
+ 5 hype5            22       160     159        0.0715
+ 6 saude            13       160     158        0.0976
+ 7 grace2          115       160     160        0.0168
+ 8 lunaris          23       160     151        0.138 
+ 9 poti2            22       160     160        0.0321
+10 sirius           12       160     160        0.0357
+11 tupi4            47       160     159        0.0530
+# A tibble: 5 × 2
+  host    condicoes_em_1o
+  <fct>             <int>
+1 poti2               102
+2 tupi4                23
+3 lunaris              15
+4 sirius               13
+5 grace2                7
+# A tibble: 11 × 12
+   host    gpu         cpu                                        memoria
+   <chr>   <chr>       <chr>                                      <chr>  
+ 1 beagle  GTX 1080 Ti Intel Xeon E5-2650 0                       31Gi   
+ 2 draco3  Tesla K20m  Intel Xeon E5-2640 v2                      62Gi   
+ 3 blaise  Tesla P100  Intel Xeon E5-2699 v4                      251Gi  
+ 4 cidia   RTX 2080 Ti Intel Xeon Silver 4208                     313Gi  
+ 5 hype5   Tesla K80   Intel Xeon E5-2650 v3                      125Gi  
+ 6 saude   GTX 1080 Ti Intel Xeon E5-2620 v4                      125Gi  
+ 7 grace2  L40S        Neoverse-V2                                471Gi  
+ 8 lunaris RX 7900 XT  AMD Ryzen Threadripper PRO 5965WX 24-Cores 251Gi  
+ 9 poti2   RTX 4070    Intel Core i7-14700KF                      94Gi   
+10 sirius  RX 7900 XT  AMD Ryzen 9 3950X 16-Core                  62Gi   
+11 tupi4   RTX 4090    Intel Core i9-14900KF                      125Gi  
+   runtime       enlace   enlace_max   gen lanes J_aprovados na_meta
+   <chr>         <chr>    <chr>      <dbl> <dbl>       <dbl>   <dbl>
+ 1 CUDA 12.3     Gen2 ×8  Gen2 ×16       2     8          15     159
+ 2 CUDA 11.8     Gen2 ×16 Gen2 ×16       2    16          93     160
+ 3 CUDA 12.4     Gen3 ×16 Gen3 ×16       3    16          12     159
+ 4 CUDA 12.3     Gen3 ×16 Gen3 ×16       3    16          32     157
+ 5 CUDA 11.8     Gen3 ×16 Gen3 ×16       3    16          22     159
+ 6 CUDA 12.4     Gen3 ×16 Gen3 ×16       3    16          13     158
+ 7 CUDA 12.4     Gen4 ×16 Gen4 ×16       4    16         115     160
+ 8 HIP 7.2.53211 Gen4 ×16 Gen4 ×16       4    16          23     151
+ 9 CUDA 12.4     Gen4 ×16 Gen4 ×16       4    16          22     160
+10 HIP 7.0.51831 Gen4 ×16 Gen4 ×16       4    16          12     160
+11 CUDA 13.1     Gen4 ×16 Gen4 ×16       4    16          47     159
+   vezes_mais_rapido
+               <int>
+ 1                 0
+ 2                 0
+ 3                 0
+ 4                 0
+ 5                 0
+ 6                 0
+ 7                 7
+ 8                15
+ 9               102
+10                13
+11                23
+figuras ok
+ok
+ENTREGA_E3_DADOS_OK
