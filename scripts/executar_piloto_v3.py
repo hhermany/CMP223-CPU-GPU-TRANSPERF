@@ -175,10 +175,19 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
             elapsed_seconds=time.monotonic()-started),indent=2)+'\n')
         if check and r.returncode:raise RuntimeError(label+' failed: '+r.stderr[-500:])
         return r
+    # Checagem e registro do host antes de medir (docs/regras/coleta-e-controle.md). Se falhar, o job não mede.
+    pf_mod=None
+    if plan.get('preflight'):
+        sys.path.insert(0,str(root/'scripts'));import preflight_host as pf_mod
+        refs=json.loads((root/plan['preflight']['reference']).read_text())
+        ref=refs.get(a.node);pf=pf_mod.preflight(out,cfg['backend'],ref)
+        if not pf['ok']:
+            raise RuntimeError('Preflight failed: '+'; '.join(c['checagem']+' ('+c['detalhe']+')' for c in pf['checagens'] if not c['ok']))
     run([compiler,'--version'],'compiler')
     cmd=[compiler,'-O3','-std=c++17',str(source),'-o',str(binary)]
     if cfg['backend']=='cuda' and Path('/usr/bin/g++-11').exists():cmd.extend(['-ccbin','/usr/bin/g++-11'])
     run(cmd,'compile')
+    if pf_mod:pf_mod.ldd(binary,out/'host-inventario')
     # Bind within the CPU allocation and record it. No global clocks/sysctls.
     allowed=sorted(os.sched_getaffinity(0))
     bound,numa_level,gpu_node=choose_cpu(plan,cfg,a.node,index,allowed);os.sched_setaffinity(0,{bound})
@@ -187,6 +196,7 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
     cmd=[sys.executable,str(root/'scripts/coletar_campanha.py'),'--project-root',str(out),
         '--benchmark',str(binary),'--benchmark-source',str(source),'--label',plan.get('label_prefix','p20')+'-'+a.node+'-'+job,
         '--repetitions',str(plan['N']),'--warmup',str(plan['warmup']),'--warmup-rounds',str(plan.get('warmup_rounds',0)),
+        *(['--pci-bus-id',ref['gpu_medida']] if pf_mod else []),
         '--seed',str(plan['seed_base']+index+100*cfg['seed_group']),
         '--source-git-commit',metadata['commit'],'--source-git-branch',metadata['branch'],
         '--source-git-dirty','false','--memory-modes','pageable','pinned','--k-levels','1','4','16','64',
@@ -203,6 +213,9 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
     expected={(str(b),m,d,str(k),str(n)) for b in plan['B_bytes'] for m in ['pageable','pinned']
               for d in ['H2D','D2H'] for k in [1,4,16,64] for n in range(1,plan['N']+1)}
     if unique!=expected or len(unique)!=len(rows):raise ValueError('Missing/duplicate condition/repetition')
+    # A GPU medida tem de ser a da referência do host (v3.2), em todas as linhas.
+    if pf_mod and {r['pci_bus_id'].lower() for r in rows}!={ref['gpu_medida'].lower()}:
+        raise ValueError('Measured GPU differs from host reference: '+str({r['pci_bus_id'] for r in rows}))
     # Rodadas de aquecimento (v3.1): ficam só em warmup-rounds.csv, nunca no transfer.csv formal.
     R=int(plan.get('warmup_rounds',0));wfile=campaigns[0].parent/'warmup-rounds.csv'
     if R>0:

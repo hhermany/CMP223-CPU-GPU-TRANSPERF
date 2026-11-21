@@ -1,0 +1,160 @@
+Module                  Size  Used by
+xt_mark                16384  1
+nft_chain_nat          16384  3
+xt_MASQUERADE          20480  1
+nf_nat                 57344  2 nft_chain_nat,xt_MASQUERADE
+veth                   36864  0
+bridge                319488  0
+tcp_diag               16384  0
+inet_diag              24576  1 tcp_diag
+tun                    61440  0
+ib_core               442368  0
+msr                    16384  0
+nvidia_uvm           4661248  0
+rpcsec_gss_krb5        36864  0
+auth_rpcgss           159744  1 rpcsec_gss_krb5
+nfsv4                1052672  2
+dns_resolver           16384  1 nfsv4
+8021q                  40960  0
+garp                   16384  1 8021q
+stp                    16384  2 bridge,garp
+mrp                    20480  1 8021q
+llc                    16384  3 bridge,stp,garp
+nfs                   520192  3 nfsv4
+lockd                 131072  1 nfs
+grace                  16384  1 lockd
+fscache               380928  1 nfs
+netfs                  57344  1 fscache
+cpufreq_powersave      20480  0
+cpufreq_userspace      20480  0
+cpufreq_conservative    16384  0
+cpufreq_ondemand       20480  0
+sunrpc                692224  12 nfsv4,auth_rpcgss,lockd,rpcsec_gss_krb5,nfs
+overlay               163840  0
+ip6t_REJECT            16384  1
+nf_reject_ipv6         20480  1 ip6t_REJECT
+xt_hl                  16384  22
+ip6_tables             36864  52
+ip6t_rt                20480  3
+ipt_REJECT             16384  1
+nf_reject_ipv4         16384  1 ipt_REJECT
+xt_LOG                 20480  10
+nf_log_syslog          28672  10
+xt_comment             16384  4
+nft_limit              16384  13
+intel_rapl_msr         20480  0
+intel_rapl_common      32768  1 intel_rapl_msr
+nvidia_drm            102400  0
+intel_uncore_frequency    16384  0
+intel_uncore_frequency_common    16384  1 intel_uncore_frequency
+nvidia_modeset       1347584  1 nvidia_drm
+sb_edac                32768  0
+xt_limit               16384  0
+xt_addrtype            16384  6
+xt_tcpudp              20480  0
+x86_pkg_temp_thermal    20480  0
+intel_powerclamp       20480  0
+xt_conntrack           16384  16
+nf_conntrack          188416  3 xt_conntrack,nf_nat,xt_MASQUERADE
+nf_defrag_ipv6         24576  1 nf_conntrack
+nf_defrag_ipv4         16384  1 nf_conntrack
+nft_compat             20480  125
+nf_tables             307200  636 nft_compat,nft_chain_nat,nft_limit
+libcrc32c              16384  3 nf_conntrack,nf_nat,nf_tables
+nfnetlink              20480  2 nft_compat,nf_tables
+binfmt_misc            28672  1
+coretemp               20480  0
+ipmi_ssif              45056  0
+kvm_intel             380928  0
+kvm                  1146880  1 kvm_intel
+nvidia              54059008  19 nvidia_uvm,nvidia_modeset
+irqbypass              16384  1 kvm
+ghash_clmulni_intel    16384  0
+sha512_ssse3           49152  0
+sha512_generic         16384  1 sha512_ssse3
+sha256_ssse3           32768  0
+sha1_ssse3             32768  0
+aesni_intel           393216  0
+nls_ascii              16384  1
+nls_cp437              20480  1
+crypto_simd            16384  1 aesni_intel
+cryptd                 28672  2 crypto_simd,ghash_clmulni_intel
+ast                    61440  0
+vfat                   24576  1
+fat                    90112  1 vfat
+drm_vram_helper        20480  1 ast
+rapl                   20480  0
+drm_ttm_helper         16384  2 drm_vram_helper,ast
+intel_cstate           20480  0
+ttm                    94208  2 drm_vram_helper,drm_ttm_helper
+video                  65536  1 nvidia_modeset
+mei_me                 53248  0
+intel_uncore          212992  0
+iTCO_wdt               16384  0
+drm_kms_helper        212992  5 drm_vram_helper,ast,nvidia_drm
+mei                   159744  1 mei_me
+intel_pmc_bxt          16384  1 iTCO_wdt
+iTCO_vendor_support    16384  1 iTCO_wdt
+i2c_algo_bit           16384  1 ast
+acpi_ipmi              20480  0
+pcspkr                 16384  0
+watchdog               45056  1 iTCO_wdt
+mxm_wmi                16384  0
+ipmi_si                73728  1
+ioatdma                65536  0
+ipmi_devintf           20480  0
+ipmi_msghandler        77824  4 ipmi_devintf,ipmi_si,acpi_ipmi,ipmi_ssif
+evdev                  28672  3
+joydev                 28672  0
+acpi_pad              184320  0
+acpi_power_meter       20480  0
+sg                     40960  0
+acpi_cpufreq           32768  0
+button                 24576  0
+drm                   614400  8 drm_kms_helper,drm_vram_helper,ast,nvidia,drm_ttm_helper,nvidia_drm,ttm
+fuse                  176128  1
+dm_mod                184320  0
+loop                   32768  0
+configfs               57344  1
+efi_pstore             16384  0
+efivarfs               24576  1
+ip_tables              36864  8
+x_tables               61440  15 xt_conntrack,nft_compat,xt_LOG,xt_tcpudp,xt_addrtype,ip6t_rt,xt_comment,ip6_tables,ipt_REJECT,ip_tables,xt_limit,xt_hl,xt_MASQUERADE,ip6t_REJECT,xt_mark
+autofs4                53248  2
+ext4                  991232  4
+crc16                  16384  1 ext4
+mbcache                16384  1 ext4
+jbd2                  167936  1 ext4
+crc32c_generic         16384  0
+hid_generic            16384  0
+sd_mod                 65536  7
+usbhid                 65536  0
+t10_pi                 16384  1 sd_mod
+hid                   163840  2 usbhid,hid_generic
+crc64_rocksoft         20480  1 t10_pi
+crc64                  20480  1 crc64_rocksoft
+crc_t10dif             20480  1 t10_pi
+crct10dif_generic      16384  0
+xhci_pci               24576  0
+xhci_hcd              315392  1 xhci_pci
+ahci                   49152  6
+libahci                49152  1 ahci
+ixgbe                 405504  0
+libata                401408  2 libahci,ahci
+xfrm_algo              16384  1 ixgbe
+crct10dif_pclmul       16384  1
+dca                    16384  2 ioatdma,ixgbe
+crct10dif_common       16384  3 crct10dif_generic,crc_t10dif,crct10dif_pclmul
+crc32_pclmul           16384  0
+mdio_devres            16384  1 ixgbe
+usbcore               348160  3 xhci_hcd,usbhid,xhci_pci
+crc32c_intel           24576  9
+scsi_mod              286720  3 sd_mod,libata,sg
+libphy                180224  2 mdio_devres,ixgbe
+i2c_i801               36864  0
+lpc_ich                28672  0
+i2c_smbus              20480  1 i2c_i801
+mdio                   16384  1 ixgbe
+scsi_common            16384  3 scsi_mod,libata,sg
+usb_common             16384  2 xhci_hcd,usbcore
+wmi                    36864  2 video,mxm_wmi

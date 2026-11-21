@@ -1,0 +1,23 @@
+{
+  "host": "lunaris",
+  "gpus": [
+    {
+      "bus_id": "0000:03:00.0",
+      "vendor": "amd",
+      "device_id": "0x744c",
+      "numa_node": "-1",
+      "max_link_speed": "16.0 GT/s PCIe",
+      "max_link_width": "16",
+      "current_link_width": "16"
+    },
+    {
+      "bus_id": "0000:43:00.0",
+      "vendor": "amd",
+      "device_id": "0x744c",
+      "numa_node": "-1",
+      "max_link_speed": "16.0 GT/s PCIe",
+      "max_link_width": "16",
+      "current_link_width": "16"
+    }
+  ]
+}

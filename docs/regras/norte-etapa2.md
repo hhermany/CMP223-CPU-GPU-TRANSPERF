@@ -29,6 +29,10 @@ funcionou fica como está.
    no slide 1. Muda o conteúdo, não o visual (`slides.md`).
 2. **Relatório:** parte do relatório da E2 (9 páginas, ACM). Cresce só com o que responde às falhas acima, até 15
    páginas sem as referências.
-3. **DIFF:** havia slide e a nota foi 0. Então o que falta não é "ter o slide": é apresentá-lo com clareza e
-   tempo. Verificar com o Henrique se o slide 9 chegou a ser apresentado na E2.
-4. Nenhuma peça nova entra se não corrigir uma linha desta tabela ou responder à pergunta.
+3. **DIFF:** o slide 9 foi apresentado (Henrique, 21/11) e a nota foi 0. A causa não está nas notas. Na E3 as
+   dificuldades vêm com poucas palavras, cada uma com o problema, a solução e a evidência, no slide e no relatório.
+4. **O que o professor cobrou na sabatina da E2** (Henrique, 21/11):
+   - eixo começando em zero;
+   - qual host é o melhor, em qual regime de tamanho e em qual modo (pageable ou pinned).
+   A E2 não fazia essa comparação entre hosts. Ela é a resposta central da E3 (ranking com IC por condição).
+5. Nenhuma peça nova entra se não corrigir uma linha desta tabela ou responder à pergunta.

@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 TIME_COLS = {"elapsed_ms", "GBps"}
-NEW_ERR = ("warmup_rounds=", "warmup_rounds_semantics=", "protocol_revision=", "warmup_rounds_completed=")
+NEW_ERR = ("warmup_rounds=", "warmup_rounds_semantics=", "protocol_revision=", "warmup_rounds_completed=", "device_selection=")
 
 
 def rows(path):

@@ -319,7 +319,8 @@ def protocol_metadata(stderr: str) -> dict:
     for line in stderr.splitlines():
         key, separator, value = line.partition("=")
         if separator and key in ("protocol", "integrity", "warmup_semantics", "timed_operation",
-                                    "warmup_rounds", "warmup_rounds_semantics", "protocol_revision"):
+                                    "warmup_rounds", "warmup_rounds_semantics", "protocol_revision",
+                                    "device_selection"):
             if key in fields and fields[key] != value:
                 raise ValueError("Conflicting benchmark metadata: " + key)
             fields[key] = value
@@ -333,6 +334,7 @@ def protocol_metadata(stderr: str) -> dict:
         "warmup_rounds": fields.get("warmup_rounds", "unreported (binary before v3.1-warmup-rounds)"),
         "warmup_rounds_semantics": fields.get("warmup_rounds_semantics", "unreported"),
         "protocol_revision": fields.get("protocol_revision", "unreported (before v3.1-warmup-rounds)"),
+        "device_selection": fields.get("device_selection", "unreported (before v3.2: default device)"),
     }
 
 
@@ -349,6 +351,8 @@ def main() -> int:
     # das repeticoes formais. As linhas vao para warmup-rounds.csv, nunca para
     # transfer.csv. 0 = comportamento anterior.
     parser.add_argument("--warmup-rounds", type=int, default=0)
+    # v3.2: GPU escolhida pelo endereço PCI (referência do host); vazio = device padrão.
+    parser.add_argument("--pci-bus-id", default=None)
     parser.add_argument("--source-git-commit", default=None)
     parser.add_argument("--source-git-branch", default=None)
     parser.add_argument("--source-git-dirty", choices=["true", "false"], default=None)
@@ -407,6 +411,8 @@ def main() -> int:
         # benchmark.stderr" com benchmark.stderr vazio).
         "--sizes", *[str(size) for size in args.sizes],
     ]
+    if args.pci_bus_id:
+        benchmark_command += ["--pci-bus-id", args.pci_bus_id]
     if args.warmup_rounds > 0:
         benchmark_command += ["--warmup-rounds", str(args.warmup_rounds),
                               "--warmup-out", str((campaign_dir / "warmup-rounds.csv").resolve())]
@@ -436,6 +442,7 @@ def main() -> int:
             "repetitions": args.repetitions,
             "warmup": args.warmup,
             "warmup_rounds": args.warmup_rounds,
+            "pci_bus_id_requested": args.pci_bus_id,
             "warmup_rounds_file": "warmup-rounds.csv (excluded from all formal analysis)" if args.warmup_rounds > 0 else None,
             "seed": args.seed,
             "sizes_bytes": args.sizes,

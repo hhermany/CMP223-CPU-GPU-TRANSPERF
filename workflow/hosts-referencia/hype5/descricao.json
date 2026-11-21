@@ -1,0 +1,23 @@
+{
+  "host": "hype5",
+  "gpus": [
+    {
+      "bus_id": "0000:83:00.0",
+      "vendor": "nvidia",
+      "device_id": "0x102d",
+      "numa_node": "1",
+      "max_link_speed": "8.0 GT/s PCIe",
+      "max_link_width": "16",
+      "current_link_width": "16"
+    },
+    {
+      "bus_id": "0000:84:00.0",
+      "vendor": "nvidia",
+      "device_id": "0x102d",
+      "numa_node": "1",
+      "max_link_speed": "8.0 GT/s PCIe",
+      "max_link_width": "16",
+      "current_link_width": "16"
+    }
+  ]
+}

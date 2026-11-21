@@ -1,0 +1,3 @@
+PASS 5_aquecimento_com_gerador_proprio
+C=160 N=3 R=2 linhas_formais=480 linhas_aquecimento=320
+VALIDACAO_AQUECIMENTO_OK

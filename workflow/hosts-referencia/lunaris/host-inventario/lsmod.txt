@@ -1,0 +1,188 @@
+Module                  Size  Used by
+msr                    16384  0
+sr_mod                 28672  0
+sd_mod                 65536  0
+cdrom                  81920  1 sr_mod
+sg                     40960  0
+uas                    32768  0
+joydev                 28672  0
+cdc_ether              24576  0
+usbnet                 57344  1 cdc_ether
+usb_storage            81920  1 uas
+mii                    16384  1 usbnet
+rpcsec_gss_krb5        36864  0
+auth_rpcgss           159744  1 rpcsec_gss_krb5
+nfsv4                1052672  2
+dns_resolver           16384  1 nfsv4
+nfs                   520192  3 nfsv4
+lockd                 131072  1 nfs
+grace                  16384  1 lockd
+fscache               380928  1 nfs
+netfs                  57344  1 fscache
+ipmi_ssif              45056  0
+overlay               163840  0
+cpufreq_ondemand       20480  0
+cpufreq_conservative    16384  0
+cpufreq_userspace      20480  0
+cpufreq_powersave      20480  0
+sunrpc                692224  12 nfsv4,auth_rpcgss,lockd,rpcsec_gss_krb5,nfs
+binfmt_misc            28672  1
+ip6t_REJECT            16384  1
+nf_reject_ipv6         20480  1 ip6t_REJECT
+xt_hl                  16384  22
+ip6_tables             36864  52
+ip6t_rt                20480  3
+ipt_REJECT             16384  1
+nf_reject_ipv4         16384  1 ipt_REJECT
+xt_LOG                 20480  10
+nf_log_syslog          24576  10
+xt_comment             16384  2
+nft_limit              16384  13
+xt_limit               16384  0
+xt_addrtype            16384  4
+intel_rapl_msr         20480  0
+intel_rapl_common      32768  1 intel_rapl_msr
+edac_mce_amd           40960  0
+kvm_amd               163840  0
+xt_tcpudp              20480  0
+xt_conntrack           16384  16
+kvm                  1146880  1 kvm_amd
+nf_conntrack          188416  1 xt_conntrack
+irqbypass              16384  1 kvm
+nf_defrag_ipv6         24576  1 nf_conntrack
+nf_defrag_ipv4         16384  1 nf_conntrack
+btusb                  69632  0
+nft_compat             20480  119
+btrtl                  28672  1 btusb
+btbcm                  24576  1 btusb
+iwlmvm                385024  0
+ghash_clmulni_intel    16384  0
+btintel                45056  1 btusb
+sha256_ssse3           32768  0
+btmtk                  16384  1 btusb
+sha1_ssse3             32768  0
+nf_tables             303104  622 nft_compat,nft_limit
+bluetooth             970752  6 btrtl,btmtk,btintel,btbcm,btusb
+libcrc32c              16384  2 nf_conntrack,nf_tables
+eeepc_wmi              16384  0
+mac80211             1175552  1 iwlmvm
+nfnetlink              20480  2 nft_compat,nf_tables
+asus_wmi               61440  1 eeepc_wmi
+aesni_intel           393216  0
+crypto_simd            16384  1 aesni_intel
+battery                28672  1 asus_wmi
+cryptd                 28672  2 crypto_simd,ghash_clmulni_intel
+snd_hda_codec_hdmi     81920  2
+jitterentropy_rng      16384  1
+libarc4                16384  1 mac80211
+platform_profile       16384  1 asus_wmi
+sparse_keymap          16384  1 asus_wmi
+rapl                   20480  0
+ledtrig_audio          16384  1 asus_wmi
+wmi_bmof               16384  0
+pcspkr                 16384  0
+snd_usb_audio         385024  0
+sha512_ssse3           49152  1
+snd_hda_intel          61440  0
+snd_intel_dspcfg       36864  1 snd_hda_intel
+sha512_generic         16384  1 sha512_ssse3
+snd_intel_sdw_acpi     20480  1 snd_intel_dspcfg
+iwlwifi               360448  1 iwlmvm
+nls_ascii              16384  1
+snd_usbmidi_lib        45056  1 snd_usb_audio
+snd_hda_codec         184320  2 snd_hda_codec_hdmi,snd_hda_intel
+snd_rawmidi            53248  1 snd_usbmidi_lib
+nls_cp437              20480  1
+ctr                    16384  0
+snd_seq_device         16384  1 snd_rawmidi
+vfat                   24576  1
+fat                    90112  1 vfat
+drbg                   45056  1
+snd_hda_core          122880  3 snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec
+mc                     81920  1 snd_usb_audio
+ansi_cprng             16384  0
+cfg80211             1155072  3 iwlmvm,iwlwifi,mac80211
+snd_hwdep              16384  2 snd_usb_audio,snd_hda_codec
+ast                    61440  1
+snd_pcm               159744  5 snd_hda_codec_hdmi,snd_hda_intel,snd_usb_audio,snd_hda_codec,snd_hda_core
+ecdh_generic           16384  1 bluetooth
+drm_vram_helper        20480  1 ast
+ecc                    40960  1 ecdh_generic
+snd_timer              49152  1 snd_pcm
+drm_ttm_helper         16384  2 drm_vram_helper,ast
+ccp                   118784  1 kvm_amd
+acpi_ipmi              20480  0
+ttm                    94208  2 drm_vram_helper,drm_ttm_helper
+snd                   126976  10 snd_seq_device,snd_hda_codec_hdmi,snd_hwdep,snd_hda_intel,snd_usb_audio,snd_usbmidi_lib,snd_hda_codec,snd_timer,snd_pcm,snd_rawmidi
+sp5100_tco             20480  0
+ipmi_si                73728  1
+rfkill                 40960  5 iwlmvm,asus_wmi,bluetooth,cfg80211
+soundcore              16384  1 snd
+mxm_wmi                16384  0
+watchdog               45056  1 sp5100_tco
+k10temp                16384  0
+ipmi_devintf           20480  0
+ipmi_msghandler        77824  4 ipmi_devintf,ipmi_si,acpi_ipmi,ipmi_ssif
+button                 24576  0
+evdev                  28672  2
+acpi_cpufreq           32768  0
+fuse                  176128  1
+loop                   32768  0
+dm_mod                184320  0
+efi_pstore             16384  0
+configfs               57344  1
+efivarfs               24576  1
+ip_tables              36864  8
+x_tables               61440  13 xt_conntrack,nft_compat,xt_LOG,xt_tcpudp,xt_addrtype,ip6t_rt,xt_comment,ip6_tables,ipt_REJECT,ip_tables,xt_limit,xt_hl,ip6t_REJECT
+autofs4                53248  2
+ext4                  991232  2
+mbcache                16384  1 ext4
+jbd2                  167936  1 ext4
+crc32c_generic         16384  0
+hid_generic            16384  0
+usbhid                 65536  0
+hid                   159744  2 usbhid,hid_generic
+amdgpu              13496320  0
+amddrm_ttm_helper      16384  1 amdgpu
+amdttm                114688  2 amdgpu,amddrm_ttm_helper
+amddrm_buddy           24576  1 amdgpu
+amddrm_exec            16384  1 amdgpu
+amdxcp                 16384  1 amdgpu
+drm_display_helper    184320  1 amdgpu
+cec                    61440  2 drm_display_helper,amdgpu
+rc_core                69632  1 cec
+crc32_pclmul           16384  0
+crc32c_intel           24576  5
+amd_sched              61440  1 amdgpu
+amdkcl                 45056  4 amd_sched,amdttm,amddrm_exec,amdgpu
+nvme                   57344  3
+ixgbe                 405504  0
+ahci                   49152  0
+drm_kms_helper        212992  8 drm_vram_helper,ast,drm_display_helper,amdgpu,amdkcl
+libahci                49152  1 ahci
+nvme_core             163840  4 nvme
+xfrm_algo              16384  1 ixgbe
+xhci_pci               24576  0
+t10_pi                 16384  2 sd_mod,nvme_core
+libata                401408  2 libahci,ahci
+xhci_hcd              315392  1 xhci_pci
+dca                    16384  1 ixgbe
+mdio_devres            16384  1 ixgbe
+crc64_rocksoft         20480  1 t10_pi
+drm                   614400  15 drm_kms_helper,amd_sched,amdttm,drm_vram_helper,ast,drm_display_helper,amddrm_exec,amdgpu,drm_ttm_helper,amddrm_buddy,ttm,amdkcl,amddrm_ttm_helper,amdxcp
+crc64                  20480  1 crc64_rocksoft
+scsi_mod              286720  6 sd_mod,usb_storage,uas,libata,sg,sr_mod
+libphy                180224  2 mdio_devres,ixgbe
+crc_t10dif             20480  1 t10_pi
+crct10dif_generic      16384  0
+usbcore               348160  10 xhci_hcd,usbnet,snd_usb_audio,usbhid,snd_usbmidi_lib,usb_storage,btusb,xhci_pci,cdc_ether,uas
+crct10dif_pclmul       16384  1
+crct10dif_common       16384  3 crct10dif_generic,crc_t10dif,crct10dif_pclmul
+scsi_common            16384  6 scsi_mod,usb_storage,uas,libata,sg,sr_mod
+video                  65536  2 asus_wmi,amdgpu
+mdio                   16384  1 ixgbe
+i2c_algo_bit           16384  2 ast,amdgpu
+i2c_piix4              28672  0
+usb_common             16384  2 xhci_hcd,usbcore
+crc16                  16384  3 bluetooth,amdgpu,ext4
+wmi                    36864  4 video,asus_wmi,wmi_bmof,mxm_wmi

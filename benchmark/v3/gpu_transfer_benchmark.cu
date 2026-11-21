@@ -103,6 +103,7 @@ struct Options {
     // antes das repetições formais, fora dos dados formais. 0 = comportamento v3 original.
     int warmup_rounds = 0;
     std::string warmup_out;
+    std::string pci_bus_id;  // v3.2: GPU escolhida pelo endereço PCI; vazio = device padrão
 };
 
 // Uma condição agora é a combinação completa (bytes, memory_mode, k,
@@ -271,6 +272,16 @@ static bool parse_options(int argc, char** argv, Options& options) {
                 return false;
             }
             options.warmup_rounds = static_cast<int>(rounds);
+            i += 2;
+            continue;
+        }
+
+        if (token == "--pci-bus-id") {
+            if (i + 1 >= argc || is_flag(argv[i + 1])) {
+                std::cerr << "--pci-bus-id requires an address (e.g. 0000:05:00.0)\n";
+                return false;
+            }
+            options.pci_bus_id = argv[i + 1];
             i += 2;
             continue;
         }
@@ -509,6 +520,10 @@ int main(int argc, char** argv) {
     }
 
     int device = 0;
+    if (!options.pci_bus_id.empty()) {
+        CUDA_CHECK(cudaDeviceGetByPCIBusId(&device, options.pci_bus_id.c_str()));
+        CUDA_CHECK(cudaSetDevice(device));
+    }
     CUDA_CHECK(cudaGetDevice(&device));
 
     cudaDeviceProp property{};
@@ -543,10 +558,11 @@ int main(int argc, char** argv) {
               << "repetitions=" << options.repetitions << '\n'
               << "warmup=" << options.warmup << '\n'
               << "warmup_rounds=" << options.warmup_rounds << '\n'
+              << "device_selection=" << (options.pci_bus_id.empty() ? std::string("default-device") : "pci-bus-id:" + options.pci_bus_id) << '\n'
               << "warmup_rounds_semantics=full-grid-rounds-before-formal-repetitions; "
                  "same per-condition procedure; separate RNG stream (formal order for a "
                  "seed is unchanged); rows only in warmup-out, repetition<=0\n"
-              << "protocol_revision=v3.1-warmup-rounds\n"
+              << "protocol_revision=v3.2-warmup-rounds-pci-bus-id\n"
               << "seed=" << options.seed << '\n'
               << "conditions_per_repetition=" << conditions_per_repetition << '\n'
               << "timer=std::chrono::steady_clock\n"

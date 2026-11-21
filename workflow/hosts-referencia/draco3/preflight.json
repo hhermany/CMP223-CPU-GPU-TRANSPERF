@@ -1,0 +1,75 @@
+{
+  "host": "draco3",
+  "backend": "cuda",
+  "gpus": [
+    {
+      "bus_id": "0000:42:00.0",
+      "vendor": "nvidia",
+      "device_id": "0x1028",
+      "numa_node": "1",
+      "max_link_speed": "5.0 GT/s PCIe",
+      "max_link_width": "16",
+      "current_link_speed": "2.5 GT/s PCIe",
+      "current_link_width": "16"
+    }
+  ],
+  "checagens": [
+    {
+      "checagem": "gpu_presente",
+      "ok": true,
+      "detalhe": "1 GPU(s) no sysfs: 0000:42:00.0"
+    },
+    {
+      "checagem": "fabricante_coerente_com_backend",
+      "ok": true,
+      "detalhe": "fabricante(s) ['nvidia'], backend do plano cuda"
+    },
+    {
+      "checagem": "compilador_presente",
+      "ok": true,
+      "detalhe": "nvcc em /usr/local/cuda/bin/nvcc"
+    },
+    {
+      "checagem": "no_exclusivo",
+      "ok": true,
+      "detalhe": "jobs em execução no nó: ['839498']"
+    },
+    {
+      "checagem": "gpu_medida_presente",
+      "ok": false,
+      "detalhe": "GPU a medir ; presentes ['0000:42:00.0']"
+    },
+    {
+      "checagem": "largura_negociada_igual",
+      "ok": true,
+      "detalhe": "GPU : xNone agora, xNone na referência (a velocidade atual cai em repouso e só é registrada)"
+    },
+    {
+      "checagem": "hardware_igual_a_referencia",
+      "ok": true,
+      "detalhe": "detectado [('0000:42:00.0', 'nvidia', '0x1028', '5.0 GT/s PCIe', '16')]; referência [('0000:42:00.0', 'nvidia', '0x1028', '5.0 GT/s PCIe', '16')]"
+    },
+    {
+      "checagem": "clocksource_legivel",
+      "ok": true,
+      "detalhe": "clocksource tsc"
+    }
+  ],
+  "ok": false,
+  "inventario": {
+    "uname.txt": "ok",
+    "lscpu.txt": "ok",
+    "lstopo.txt": "ok",
+    "lspci.txt": "ok",
+    "lspci-arvore.txt": "ok",
+    "lsmem.txt": "ok",
+    "lsmod.txt": "ok",
+    "numactl.txt": "ausente",
+    "free.txt": "ok",
+    "cmdline.txt": "ok",
+    "nvidia-smi.txt": "ok",
+    "rocm-smi.txt": "ausente",
+    "dmidecode.txt": "ausente",
+    "env.json": "ok (sem variáveis de credencial)"
+  }
+}

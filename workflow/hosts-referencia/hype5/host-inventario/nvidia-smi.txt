@@ -1,0 +1,356 @@
+
+==============NVSMI LOG==============
+
+Timestamp                                 : Sat Nov 21 19:18:52 2026
+Driver Version                            : 450.248.02
+CUDA Version                              : 11.0
+
+Attached GPUs                             : 2
+GPU 00000000:83:00.0
+    Product Name                          : Tesla K80
+    Product Brand                         : Tesla
+    Display Mode                          : Disabled
+    Display Active                        : Disabled
+    Persistence Mode                      : Enabled
+    MIG Mode
+        Current                           : N/A
+        Pending                           : N/A
+    Accounting Mode                       : Disabled
+    Accounting Mode Buffer Size           : 4000
+    Driver Model
+        Current                           : N/A
+        Pending                           : N/A
+    Serial Number                         : 0322116080338
+    GPU UUID                              : GPU-4cb2f042-5e49-35c8-1d9a-5fb9b692cc60
+    Minor Number                          : 0
+    VBIOS Version                         : 80.21.1F.00.05
+    MultiGPU Board                        : Yes
+    Board ID                              : 0x8100
+    GPU Part Number                       : 900-22080-0300-000
+    Inforom Version
+        Image Version                     : 2080.0200.00.04
+        OEM Object                        : 1.1
+        ECC Object                        : 3.0
+        Power Management Object           : N/A
+    GPU Operation Mode
+        Current                           : N/A
+        Pending                           : N/A
+    GPU Virtualization Mode
+        Virtualization Mode               : None
+        Host VGPU Mode                    : N/A
+    IBMNPU
+        Relaxed Ordering Mode             : N/A
+    PCI
+        Bus                               : 0x83
+        Device                            : 0x00
+        Domain                            : 0x0000
+        Device Id                         : 0x102D10DE
+        Bus Id                            : 00000000:83:00.0
+        Sub System Id                     : 0x106C10DE
+        GPU Link Info
+            PCIe Generation
+                Max                       : 3
+                Current                   : 1
+            Link Width
+                Max                       : 16x
+                Current                   : 16x
+        Bridge Chip
+            Type                          : N/A
+            Firmware                      : N/A
+        Replays Since Reset               : 0
+        Replay Number Rollovers           : 0
+        Tx Throughput                     : N/A
+        Rx Throughput                     : N/A
+    Fan Speed                             : N/A
+    Performance State                     : P8
+    Clocks Throttle Reasons
+        Idle                              : Active
+        Applications Clocks Setting       : Not Active
+        SW Power Cap                      : Not Active
+        HW Slowdown                       : Not Active
+            HW Thermal Slowdown           : N/A
+            HW Power Brake Slowdown       : N/A
+        Sync Boost                        : Not Active
+        SW Thermal Slowdown               : Not Active
+        Display Clock Setting             : Not Active
+    FB Memory Usage
+        Total                             : 12206 MiB
+        Used                              : 0 MiB
+        Free                              : 12206 MiB
+    BAR1 Memory Usage
+        Total                             : 16384 MiB
+        Used                              : 2 MiB
+        Free                              : 16382 MiB
+    Compute Mode                          : Default
+    Utilization
+        Gpu                               : 1 %
+        Memory                            : 0 %
+        Encoder                           : 0 %
+        Decoder                           : 0 %
+    Encoder Stats
+        Active Sessions                   : 0
+        Average FPS                       : 0
+        Average Latency                   : 0
+    FBC Stats
+        Active Sessions                   : 0
+        Average FPS                       : 0
+        Average Latency                   : 0
+    Ecc Mode
+        Current                           : Disabled
+        Pending                           : Disabled
+    ECC Errors
+        Volatile
+            Single Bit            
+                Device Memory             : N/A
+                Register File             : N/A
+                L1 Cache                  : N/A
+                L2 Cache                  : N/A
+                Texture Memory            : N/A
+                Texture Shared            : N/A
+                CBU                       : N/A
+                Total                     : N/A
+            Double Bit            
+                Device Memory             : N/A
+                Register File             : N/A
+                L1 Cache                  : N/A
+                L2 Cache                  : N/A
+                Texture Memory            : N/A
+                Texture Shared            : N/A
+                CBU                       : N/A
+                Total                     : N/A
+        Aggregate
+            Single Bit            
+                Device Memory             : N/A
+                Register File             : N/A
+                L1 Cache                  : N/A
+                L2 Cache                  : N/A
+                Texture Memory            : N/A
+                Texture Shared            : N/A
+                CBU                       : N/A
+                Total                     : N/A
+            Double Bit            
+                Device Memory             : N/A
+                Register File             : N/A
+                L1 Cache                  : N/A
+                L2 Cache                  : N/A
+                Texture Memory            : N/A
+                Texture Shared            : N/A
+                CBU                       : N/A
+                Total                     : N/A
+    Retired Pages
+        Single Bit ECC                    : 0
+        Double Bit ECC                    : 0
+        Pending Page Blacklist            : No
+    Remapped Rows                         : N/A
+    Temperature
+        GPU Current Temp                  : 34 C
+        GPU Shutdown Temp                 : 93 C
+        GPU Slowdown Temp                 : 88 C
+        GPU Max Operating Temp            : N/A
+        Memory Current Temp               : N/A
+        Memory Max Operating Temp         : N/A
+    Power Readings
+        Power Management                  : Supported
+        Power Draw                        : 26.80 W
+        Power Limit                       : 149.00 W
+        Default Power Limit               : 149.00 W
+        Enforced Power Limit              : 149.00 W
+        Min Power Limit                   : 100.00 W
+        Max Power Limit                   : 175.00 W
+    Clocks
+        Graphics                          : 324 MHz
+        SM                                : 324 MHz
+        Memory                            : 324 MHz
+        Video                             : 405 MHz
+    Applications Clocks
+        Graphics                          : 562 MHz
+        Memory                            : 2505 MHz
+    Default Applications Clocks
+        Graphics                          : 562 MHz
+        Memory                            : 2505 MHz
+    Max Clocks
+        Graphics                          : 875 MHz
+        SM                                : 875 MHz
+        Memory                            : 2505 MHz
+        Video                             : 540 MHz
+    Max Customer Boost Clocks
+        Graphics                          : N/A
+    Clock Policy
+        Auto Boost                        : On
+        Auto Boost Default                : On
+    Processes                             : None
+
+GPU 00000000:84:00.0
+    Product Name                          : Tesla K80
+    Product Brand                         : Tesla
+    Display Mode                          : Disabled
+    Display Active                        : Disabled
+    Persistence Mode                      : Enabled
+    MIG Mode
+        Current                           : N/A
+        Pending                           : N/A
+    Accounting Mode                       : Disabled
+    Accounting Mode Buffer Size           : 4000
+    Driver Model
+        Current                           : N/A
+        Pending                           : N/A
+    Serial Number                         : 0322116080338
+    GPU UUID                              : GPU-b2ca6bc5-5c3d-4388-5066-4c03e48c6744
+    Minor Number                          : 1
+    VBIOS Version                         : 80.21.1F.00.06
+    MultiGPU Board                        : Yes
+    Board ID                              : 0x8100
+    GPU Part Number                       : 900-22080-0300-000
+    Inforom Version
+        Image Version                     : 2080.0200.00.04
+        OEM Object                        : 1.1
+        ECC Object                        : 3.0
+        Power Management Object           : N/A
+    GPU Operation Mode
+        Current                           : N/A
+        Pending                           : N/A
+    GPU Virtualization Mode
+        Virtualization Mode               : None
+        Host VGPU Mode                    : N/A
+    IBMNPU
+        Relaxed Ordering Mode             : N/A
+    PCI
+        Bus                               : 0x84
+        Device                            : 0x00
+        Domain                            : 0x0000
+        Device Id                         : 0x102D10DE
+        Bus Id                            : 00000000:84:00.0
+        Sub System Id                     : 0x106C10DE
+        GPU Link Info
+            PCIe Generation
+                Max                       : 3
+                Current                   : 1
+            Link Width
+                Max                       : 16x
+                Current                   : 16x
+        Bridge Chip
+            Type                          : N/A
+            Firmware                      : N/A
+        Replays Since Reset               : 0
+        Replay Number Rollovers           : 0
+        Tx Throughput                     : N/A
+        Rx Throughput                     : N/A
+    Fan Speed                             : N/A
+    Performance State                     : P8
+    Clocks Throttle Reasons
+        Idle                              : Active
+        Applications Clocks Setting       : Not Active
+        SW Power Cap                      : Not Active
+        HW Slowdown                       : Not Active
+            HW Thermal Slowdown           : N/A
+            HW Power Brake Slowdown       : N/A
+        Sync Boost                        : Not Active
+        SW Thermal Slowdown               : Not Active
+        Display Clock Setting             : Not Active
+    FB Memory Usage
+        Total                             : 12206 MiB
+        Used                              : 0 MiB
+        Free                              : 12206 MiB
+    BAR1 Memory Usage
+        Total                             : 16384 MiB
+        Used                              : 2 MiB
+        Free                              : 16382 MiB
+    Compute Mode                          : Default
+    Utilization
+        Gpu                               : 1 %
+        Memory                            : 0 %
+        Encoder                           : 0 %
+        Decoder                           : 0 %
+    Encoder Stats
+        Active Sessions                   : 0
+        Average FPS                       : 0
+        Average Latency                   : 0
+    FBC Stats
+        Active Sessions                   : 0
+        Average FPS                       : 0
+        Average Latency                   : 0
+    Ecc Mode
+        Current                           : Disabled
+        Pending                           : Disabled
+    ECC Errors
+        Volatile
+            Single Bit            
+                Device Memory             : N/A
+                Register File             : N/A
+                L1 Cache                  : N/A
+                L2 Cache                  : N/A
+                Texture Memory            : N/A
+                Texture Shared            : N/A
+                CBU                       : N/A
+                Total                     : N/A
+            Double Bit            
+                Device Memory             : N/A
+                Register File             : N/A
+                L1 Cache                  : N/A
+                L2 Cache                  : N/A
+                Texture Memory            : N/A
+                Texture Shared            : N/A
+                CBU                       : N/A
+                Total                     : N/A
+        Aggregate
+            Single Bit            
+                Device Memory             : N/A
+                Register File             : N/A
+                L1 Cache                  : N/A
+                L2 Cache                  : N/A
+                Texture Memory            : N/A
+                Texture Shared            : N/A
+                CBU                       : N/A
+                Total                     : N/A
+            Double Bit            
+                Device Memory             : N/A
+                Register File             : N/A
+                L1 Cache                  : N/A
+                L2 Cache                  : N/A
+                Texture Memory            : N/A
+                Texture Shared            : N/A
+                CBU                       : N/A
+                Total                     : N/A
+    Retired Pages
+        Single Bit ECC                    : 0
+        Double Bit ECC                    : 0
+        Pending Page Blacklist            : No
+    Remapped Rows                         : N/A
+    Temperature
+        GPU Current Temp                  : 29 C
+        GPU Shutdown Temp                 : 93 C
+        GPU Slowdown Temp                 : 88 C
+        GPU Max Operating Temp            : N/A
+        Memory Current Temp               : N/A
+        Memory Max Operating Temp         : N/A
+    Power Readings
+        Power Management                  : Supported
+        Power Draw                        : 32.37 W
+        Power Limit                       : 149.00 W
+        Default Power Limit               : 149.00 W
+        Enforced Power Limit              : 149.00 W
+        Min Power Limit                   : 100.00 W
+        Max Power Limit                   : 175.00 W
+    Clocks
+        Graphics                          : 324 MHz
+        SM                                : 324 MHz
+        Memory                            : 324 MHz
+        Video                             : 405 MHz
+    Applications Clocks
+        Graphics                          : 562 MHz
+        Memory                            : 2505 MHz
+    Default Applications Clocks
+        Graphics                          : 562 MHz
+        Memory                            : 2505 MHz
+    Max Clocks
+        Graphics                          : 875 MHz
+        SM                                : 875 MHz
+        Memory                            : 2505 MHz
+        Video                             : 540 MHz
+    Max Customer Boost Clocks
+        Graphics                          : N/A
+    Clock Policy
+        Auto Boost                        : On
+        Auto Boost Default                : On
+    Processes                             : None
+
