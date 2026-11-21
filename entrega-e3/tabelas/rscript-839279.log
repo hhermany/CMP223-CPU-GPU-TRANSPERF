@@ -1,0 +1,12 @@
+job=839279 node=draco1 commit=4ea362476525c0df6f76a29ec380214eae6e0354 script=entrega-e3/R/histogramas.R
+cd9222a0658239633c55d19d225c8f8ac688116596733b1e9da381f5f43ead71  entrega-e3/R/histogramas.R
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+[1] "Tempo de transferência: numérica e contínua (não categórica)"                                      
+[2] "Sim: a soma dos tempos é o tempo total gasto em cópias; pelo Jain, total com significado → média"  
+[3] "Assimetria > 1 (cauda à direita) em 1438 de 1760 combinações; mediana da assimetria = 5.57"        
+[4] "Mesmo host em 1º pela média e pela mediana em 151 de 160 condições"                                
+[5] "Mesma posição pela média e pela mediana em 1712 de 1760 combinações"                               
+[6] "Média por job como estimativa principal, com IC95%; mediana mostrada junto e diferenças declaradas"
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
