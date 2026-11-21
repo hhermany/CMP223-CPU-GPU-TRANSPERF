@@ -20,7 +20,7 @@ mkdir -p "$DADOS" "$TAB" "$FIG"
 python3 analysis/verificar_campanha.py "$CAMP" "$DADOS"
 RUNTIME=${CMP223_RUNTIME:-$HOME/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008}
 PROFILE=$(readlink "$RUNTIME/bin" | sed "s#/bin\$##")
-R() { env -i HOME="$HOME" PATH="$RUNTIME/bin:/usr/bin:/bin" R_LIBS_SITE="/$PROFILE/site-library" LANG=C.UTF-8 \
+R() { env -i HOME="$HOME" PATH="$RUNTIME/bin:/usr/bin:/bin" R_LIBS_SITE="/$PROFILE/site-library" LANG=C.UTF-8 LC_ALL=C.UTF-8 RSTUDIO_PANDOC="$RUNTIME/bin" \
       unshare --user --map-root-user --mount sh -c "mount --make-rprivate / && mount --bind \"$RUNTIME/gnu/store\" /gnu/store && exec Rscript --vanilla $*"; }
 R "$E/R/sumarios.R" "$DADOS" "$HW" "$TAB"
 R "$E/R/tabela_hosts.R" "$HW" "$TAB"
@@ -32,6 +32,7 @@ R "$E/R/configuracao_media.R" "$TAB/ranking-host-condicao.csv" "$TAB"   # item 4
 R "$E/R/aquecimento.R" "$DADOS" "$TAB" "$FIG"                   # item 5: sensibilidade sem a 1ª repetição (Aula 22)
 R "$E/R/boxplot.R" "$DADOS" "$HW" "$FIG"                        # item 3: boxplot por host
 R analysis/verificacao_graficos.R "$DADOS" "$(paste -sd, <(tail -n +2 "$HW" | cut -d, -f1))"
+R "$E/R/caderno.R" "$DADOS" "$HW"                               # caderno final (LIT/DSBOX)
 # Copia para o relatório ACM (report/) as figuras e tabelas da E3 que ele usa.
 mkdir -p report/figuras/e3 report/tabelas/e3
 cp $FIG/F1-ranking-pinned-H2D-K1.pdf $FIG/F2-histogramas-media-mediana.pdf $FIG/F3-boxplot-hosts.pdf $FIG/F4-aquecimento-por-repeticao.pdf report/figuras/e3/

@@ -1,0 +1,169 @@
+---
+title: "CMP223 — Etapa 3: qual host do PCAD copia mais rápido entre RAM e GPU?"
+author: "Henrique Hermany (Grupo H)"
+date: "`r format(Sys.Date(), '%d/%m/%Y')`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    self_contained: true
+params:
+  dados: "entrega-e3/dados/formal-20261028"
+  hw: "manuscript/etapa3-revisao-20261121/hardware-ordem-e-controles.csv"
+  tab: "entrega-e3/tabelas"
+  fig: "entrega-e3/figuras"
+---
+
+```{r setup, include=FALSE}
+# Caderno final da E3 (critérios LIT e DSBOX). Cada resultado vem do código logo acima dele.
+# A interpretação de cada bloco é escrita pelo autor nos campos marcados "Interpretação do autor".
+# Renderizado por entrega-e3/construir.sbatch na raiz do repositório.
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.width = 10, fig.height = 4.5, dpi = 120)
+library(readr); library(dplyr); library(tidyr); library(ggplot2)
+raiz <- getwd()   # render com knit_root_dir = raiz do repositório
+p <- function(x) if (startsWith(x, "/")) x else file.path(raiz, x)
+v <- function(x, d = 1) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = ".")
+ordem_hw <- read_csv(p(params$hw), show_col_types = FALSE)$host
+```
+
+# 1. A pergunta
+
+A pergunta da proposta (Etapa 1) é como o custo da transferência RAM→GPU varia com o tamanho do buffer (B), o modo
+da memória host (M, pageable ou pinned), a granularidade (K chamadas) e a direção (D). Como os 11 hosts do PCAD
+têm GPUs, gerações e larguras de PCIe diferentes, a Etapa 3 responde à comparação direta: **qual host copia mais
+rápido em cada uma das 160 condições, com IC95%**.
+
+```{r hosts}
+hosts <- read_csv(p(file.path(params$tab, "tabela-hosts.csv")), show_col_types = FALSE)
+hosts |> mutate(pcie = gsub("\\$\\\\times\\$", "x", pcie)) |> select(host, gpu, pcie, banda_ref, J_aprovados, mais_rapido) |>
+  knitr::kable(caption = "Hosts do pior para o melhor enlace PCIe; mais_rapido = condições (de 160) em 1º lugar")
+```
+
+**Interpretação do autor:** _[o que a ordem dos hosts e a coluna de 1º lugar já dizem antes de qualquer gráfico]_
+
+# 2. Projeto do experimento e verificação das medidas
+
+160 condições = 10 tamanhos × 2 memórias × 2 direções × 4 valores de K; 30 repetições por condição em cada job, em
+ordem sorteada; J jobs por host, dimensionado no piloto. O job é a unidade: a média do job é uma observação.
+
+```{r verificacao}
+jobs <- read_csv(p(file.path(params$dados, "verificacao-jobs.csv")), show_col_types = FALSE)
+jobs |> group_by(host = factor(host, ordem_hw)) |>
+  summarise(jobs = n(), reprovados = sum(reprovado), R1 = sum(R1, na.rm = TRUE), R2 = sum(R2, na.rm = TRUE)) |>
+  mutate(taxa = paste0(v(100 * reprovados / jobs), "%")) |> knitr::kable(caption = "Jobs reprovados pela verificação (Aula 22)")
+```
+
+Total: `r sum(jobs$reprovado)` de `r nrow(jobs)` jobs reprovados (`r v(100 * mean(jobs$reprovado))`%). Os reprovados
+ficam guardados; as estimativas usam os aprovados.
+
+**Interpretação do autor:** _[por que a Saúde reprova tanto (deriva dentro do job) e o que isso diz sobre o host; o que
+significa ter 0 reprovados em Draco3, Grace2 e Sirius]_
+
+```{r aquecimento, fig.height = 3}
+aq <- read_csv(p(file.path(params$tab, "aquecimento-taxa-por-repeticao.csv")), show_col_types = FALSE)
+dq <- read_csv(p(file.path(params$tab, "decisao-aquecimento.csv")), show_col_types = FALSE)
+ggplot(aq, aes(repeticao, 100 * taxa)) + geom_col(fill = "grey55") +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
+  labs(x = "repetição dentro do job", y = "medidas extremas (%)") + theme_bw()
+```
+
+Sem a 1ª repetição: `r dq$posicoes_iguais` de `r dq$host_condicao` posições iguais, líder igual em
+`r dq$lider_igual` de `r dq$condicoes` condições, maior mudança de média `r v(100 * dq$mudanca_rel_max_abs)`%.
+
+**Interpretação do autor:** _[há aquecimento? ele muda a resposta? por que manter as 30 repetições]_
+
+# 3. Forma das medidas antes da média (Aula 20)
+
+```{r forma, fig.height = 5}
+aprov <- jobs |> filter(!reprovado) |> select(host, indice)
+am <- read_csv(p(file.path(params$dados, "verificacao-amostras.csv.gz")), show_col_types = FALSE) |>
+  semi_join(aprov, by = c("host", "indice"))
+central <- am |> filter(memoria == "pinned", direcao == "H2D", k == 1, bytes %in% c(1024, 268435456)) |>
+  mutate(us = ms * 1000, host = factor(host, ordem_hw), tamanho = ifelse(bytes == 1024, "1 KiB", "256 MiB"))
+linhas <- central |> group_by(host, tamanho) |> summarise(media = mean(us), mediana = median(us), .groups = "drop")
+ggplot(filter(central, tamanho == "1 KiB"), aes(us)) + geom_histogram(bins = 40, fill = "grey55") +
+  geom_vline(data = filter(linhas, tamanho == "1 KiB"), aes(xintercept = media), colour = "#b2182b") +
+  geom_vline(data = filter(linhas, tamanho == "1 KiB"), aes(xintercept = mediana), colour = "#2166ac", linetype = "dashed") +
+  facet_wrap(~ host, scales = "free", ncol = 6) + labs(x = "tempo de uma cópia de 1 KiB (µs)", y = "medidas") + theme_bw(9)
+```
+
+```{r decisao}
+read_csv(p(file.path(params$tab, "decisao-media-mediana.csv")), show_col_types = FALSE) |> knitr::kable()
+```
+
+**Interpretação do autor (média ou mediana):** _[escrever com as próprias palavras: tipo da variável, significado do
+total e forma; e por que a resposta não muda]_
+
+# 4. Resultado: o ranking dos 11 hosts
+
+```{r ranking, fig.height = 4}
+rk <- read_csv(p(file.path(params$tab, "ranking-host-condicao.csv")), show_col_types = FALSE)
+c0 <- rk |> filter(memoria == "pinned", direcao == "H2D", k == 1) |>
+  mutate(host = factor(host, ordem_hw), tamanho = factor(ifelse(bytes >= 2^20, paste(bytes / 2^20, "MiB"), paste(bytes / 2^10, "KiB")),
+                                                          levels = unique(ifelse(sort(unique(bytes)) >= 2^20, paste(sort(unique(bytes)) / 2^20, "MiB"), paste(sort(unique(bytes)) / 2^10, "KiB")))))
+ggplot(c0, aes(host, media, fill = rank == 1)) + geom_col() + geom_errorbar(aes(ymin = ic_inf, ymax = ic_sup), width = .3) +
+  facet_wrap(~ tamanho, scales = "free_y", nrow = 2) + scale_fill_manual(values = c(`TRUE` = "#1B7837", `FALSE` = "grey65"), guide = "none") +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
+  labs(x = NULL, y = "tempo médio de uma cópia (µs)", caption = "Pinned, CPU→GPU, K = 1. Barra = média dos jobs; traço = IC95%; verde = 1º lugar.") +
+  theme_bw(9) + theme(axis.text.x = element_text(angle = 60, hjust = 1))
+```
+
+```{r lideres}
+c0 |> filter(rank == 1) |> arrange(bytes) |>
+  transmute(tamanho, lider = host, media_us = v(media, 2), ic95 = paste0("±", v(semi_ic, 3)), distinguivel_do_2o = distinguivel_do_proximo) |>
+  knitr::kable(caption = "Líder por tamanho no recorte central")
+read_csv(p(file.path(params$tab, "lideres.csv")), show_col_types = FALSE) |> knitr::kable(caption = "1º lugar nas 160 condições")
+```
+
+**Interpretação do autor:** _[a resposta em uma frase (take away); por que o líder muda com o tamanho: custo fixo da
+chamada nos pequenos, enlace nos grandes; por que as AMD são lentas em 1 KiB e rápidas em 256 MiB]_
+
+# 5. Variabilidade junto de cada média (Aula 20)
+
+```{r dispersao}
+read_csv(p(file.path(params$tab, "dispersao-por-host.csv")), show_col_types = FALSE) |>
+  mutate(across(-host, ~ paste0(v(100 * .x), "%"))) |> knitr::kable(caption = "COV das medidas e entre médias de job, todas as 160 condições")
+```
+
+```{r boxplot, fig.height = 4}
+ggplot(central, aes(host, ifelse(tamanho == "1 KiB", us, us / 1000))) + geom_boxplot(outlier.size = .4, fill = "grey85") +
+  facet_wrap(~ tamanho, scales = "free_y", labeller = labeller(tamanho = c(`1 KiB` = "1 KiB (µs)", `256 MiB` = "256 MiB (ms)"))) +
+  scale_y_continuous(limits = c(0, NA)) + labs(x = NULL, y = "tempo de uma cópia") + theme_bw(9) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+**Interpretação do autor:** _[o que o boxplot mostra que a média não mostra; onde o histograma é necessário (dois picos)]_
+
+# 6. Uma "configuração média" responderia? (anotação da aula de 16/11)
+
+```{r configmedia}
+cm <- read_csv(p(file.path(params$tab, "configuracao-media-resumo.csv")), show_col_types = FALSE)
+read_csv(p(file.path(params$tab, "configuracao-media.csv")), show_col_types = FALSE) |>
+  filter(memoria == "pinned", direcao == "H2D", k == 1) |>
+  transmute(bytes, host_medio_us = v(media_dos_hosts), min = paste(v(min), min_host), max = paste(v(max), max_host), hosts_a_10pct = hosts_ate_10pct) |>
+  knitr::kable()
+```
+
+Em `r cm$sem_host_a_10pct_da_media` das `r cm$condicoes` condições nenhum host fica a ±10% do host médio.
+
+**Interpretação do autor:** _[por que não usar uma configuração média neste trabalho]_
+
+# 7. Ficha de cada host e modelo de custo
+
+```{r ficha}
+read_csv(p(file.path(params$tab, "ficha-hosts.csv")), show_col_types = FALSE) |> knitr::kable(digits = 3)
+```
+
+**Interpretação do autor:** _[o que α e β significam para quem programa; quando o modelo falha (AMD)]_
+
+# 8. Conclusão e recomendações
+
+**Take away (autor):** _[uma frase que responde à pergunta]_
+
+**Recomendações (autor):** _[3 recomendações práticas, cada uma com o número e o IC]_
+
+**Limitações (autor):** _[sistemas completos (GPU, CPU, enlace e driver mudam juntos), Saúde com deriva, caudas, campanha 2]_
+
+```{r sessao}
+sessionInfo()
+```
