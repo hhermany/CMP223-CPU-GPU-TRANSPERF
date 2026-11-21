@@ -20,6 +20,13 @@ No conjunto das 160 condições, os primeiros lugares ficam assim: Poti2 em 102,
 \label{fig:ranking}
 \end{figure}
 
+\paragraph{Quanto confiar no ranking.} O IC por si só não responde a três perguntas, que verificamos à parte nos jobs aprovados (\texttt{entrega-e3/R/robustez.R}).
+\begin{itemize}
+\item \emph{Um único job decide o resultado?} Retiramos um job de cada vez. A maior mudança de uma média foi de 6,6\%, no Lunaris em pageable D2H, sempre pela retirada do mesmo job (índice 13); a mudança mediana foi de 0,13\%. O 1º lugar continua à frente do 2º, seja qual for o job retirado de qualquer host, em 148 das 160 condições. Onze das 12 exceções são disputas entre Poti2 e Tupi4, que devem ser lidas como empate prático entre os dois.
+\item \emph{As médias de job são independentes?} O IC t supõe que sim. A autocorrelação de lag~1 das médias de job, na ordem de execução, passou do limite de 1\% em 31 das 1.760 combinações, contra cerca de 18 esperadas por acaso. O excesso está na Tupi4 (13 combinações, quase todas em 64 e 256~MiB, com $r_1$ de 0,44 a 0,75) e na Grace2 (10). Nesses casos as médias derivam ao longo da campanha, e o IC subestima a incerteza.
+\item \emph{A meta de precisão foi atingida?} Em 1.742 das 1.760 combinações, sim. As 18 exceções estão listadas em \texttt{entrega-e3/tabelas/precisao-falhas.csv}. Sete delas são do Lunaris em pageable D2H, com IC de até $\pm$13,8\%, e nenhuma é um 1º lugar.
+\end{itemize}
+
 \paragraph{Forma das medidas, média ou mediana.} Antes de resumir as medidas, olhamos a forma delas (Figura~\ref{fig:histogramas}). A Aula 20 manda escolher o índice de tendência central por três critérios:
 \begin{itemize}
 \item o tipo da variável: o tempo é contínuo;
@@ -33,7 +40,7 @@ Mantivemos a média como estimativa principal e mostramos a mediana ao lado. A e
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figuras/e3/F2-histogramas-media-mediana.pdf}
-\caption{Histogramas de todas as repetições dos jobs aprovados (pinned, CPU$\rightarrow$GPU, K = 1) em 1~KiB e 256~MiB, com 40 classes e eixo x próprio de cada host. Linha cheia: média; tracejada: mediana.}
+\caption{Histogramas de todas as repetições dos jobs aprovados (pinned, CPU$\rightarrow$GPU, K = 1) em 1~KiB e 256~MiB, com 40 classes. Cada painel mostra do quantil 0,5\% ao 99,5\% do próprio host, para que poucos valores extremos não comprimam a forma; o número de medidas fora da janela está no painel. Linha cheia: média; tracejada: mediana, ambas de todas as medidas. A sensibilidade a 20 e 80 classes está em \texttt{entrega-e3/figuras/F2c-histogramas-sensibilidade-classes.pdf}.}
 \label{fig:histogramas}
 \end{figure*}
 

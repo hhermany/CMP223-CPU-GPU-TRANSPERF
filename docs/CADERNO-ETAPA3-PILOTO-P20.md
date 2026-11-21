@@ -580,3 +580,34 @@ diferença B − A, nunca pela razão") mostrou três problemas no relatório:
   - o vroom, lendo `.csv.gz` com várias threads, deu segfault intermitente (job 839328).
 
   As duas foram corrigidas (commit 6c6b754). O novo teste está no job 839331.
+
+## Robustez do ranking e histogramas sem compressão — 21/11/2026, tarde
+
+**Problema:**
+
+- O histograma F2 tinha eixo x até o valor máximo. Poucos valores extremos comprimiam a forma numa barra só e
+  escondiam picos.
+- Além disso, três perguntas não tinham resposta:
+  - um único job decide o resultado?
+  - as médias de job são independentes, como o IC t supõe?
+  - quais combinações não atingiram a meta de precisão?
+
+**Feito** (`entrega-e3/R/robustez.R`, `entrega-e3/R/histogramas.R`):
+
+- F2 agora mostra, em cada painel, do quantil 0,5% ao 99,5% do host, com a contagem de medidas fora da janela.
+  Média e mediana usam todas as medidas.
+  - Em 256 MiB aparecem formas com mais de um pico em Draco3, Hype5 e Cidia. É a pista do item de bimodalidade.
+  - A F2c repete os histogramas com 20 e 80 classes.
+- Retirando um job de cada vez:
+  - a maior mudança de média foi de 6,6% (Lunaris, pageable D2H, sempre o job de índice 13); a mediana foi de 0,13%;
+  - o líder resiste em 148 de 160 condições;
+  - das 12 exceções, 11 são Poti2 × Tupi4, que devem ser lidas como empate prático.
+- Lag 1 entre médias de job, em ordem de execução: 31 de 1760 combinações passam do limite de 1%, contra cerca de
+  18 esperadas.
+  - O excesso está na Tupi4 (13, em 64 e 256 MiB, r1 de 0,44 a 0,75) e na Grace2 (10).
+  - Nesses casos o IC subestima a incerteza; isso fica declarado no relatório.
+- Precisão: 18 combinações sem a meta, listadas em `entrega-e3/tabelas/precisao-falhas.csv`. Sete são Lunaris
+  pageable D2H, e nenhuma é um 1º lugar.
+
+**Próximo passo sugerido:** investigar a deriva entre jobs da Tupi4 em 64 e 256 MiB (relacionar com a data de cada
+job) e as formas com mais de um pico em 256 MiB.

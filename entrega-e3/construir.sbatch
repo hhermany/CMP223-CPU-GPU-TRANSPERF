@@ -34,6 +34,7 @@ R "$E/R/aquecimento.R" "$DADOS" "$TAB" "$FIG"                   # item 5: sensib
 R "$E/R/boxplot.R" "$DADOS" "$HW" "$FIG"                        # item 3: boxplot por host
 R analysis/verificacao_graficos.R "$DADOS" "$(paste -sd, <(tail -n +2 "$HW" | cut -d, -f1))"
 R "$E/R/contrastes.R" "$DADOS" "$HW" "$TAB" "$FIG"                # blocking por diferença, nunca razão (Aula 21)
+R "$E/R/robustez.R" "$DADOS" "$HW" "$TAB"                       # influência de um job, lag entre jobs, falhas de precisão
 R "$E/R/caderno.R" "$DADOS" "$HW"                               # caderno final (LIT/DSBOX)
 # Copia para o relatório ACM (report/) as figuras e tabelas da E3 que ele usa.
 mkdir -p report/figuras/e3 report/tabelas/e3
