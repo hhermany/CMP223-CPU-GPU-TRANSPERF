@@ -43,3 +43,68 @@ caderno datado.
    clock, driver) sem um teste controlado.
 10. **Modelo de custo** t = c0 + α·K + B/β: só vale como aproximação. Mudanças de regime, como a Draco3 com
     parcelas de 16 KiB, e o diagnóstico de resíduos entram depois das aulas de regressão (23 a 30/11).
+
+## Checklist de bons gráficos (Aula 19, `aula19-pdf2`): aplicar a toda figura antes de entregar
+
+Critério ARTE. Cada figura passa por esta lista, e o que não passar é corrigido ou justificado no texto.
+
+- **Dados:** o tipo de gráfico combina com o dado (curva, barras, histograma, nuvem); interpolação só se fizer
+  sentido e com método declarado; curvas com pontos suficientes; IC visível; classes do histograma adequadas.
+- **Objetos:** legível na tela, impresso em preto e branco e no projetor; cores bem distintas; eixos identificados;
+  escalas e unidades explícitas; curvas que se cruzam sem ambiguidade; grade só se ajudar.
+- **Anotações:** eixos rotulados com a grandeza e a unidade; origem em (0, 0), ou a exceção justificada; sem
+  buraco nos eixos; barras em ordem com sentido (aqui, a ordem do enlace); toda curva e toda barra com legenda.
+- **Informação:** curvas na mesma escala; menos de 6 curvas por painel; comparações no mesmo gráfico; nenhum objeto
+  que possa sair sem perda; média sempre com barra de erro (IC).
+- **Contexto:** título autoexplicativo; todos os símbolos definidos; a figura é citada e comentada no texto.
+
+## Gramática dos gráficos e código (anotações de 14/10 e 16/11; Data Science in a Box, aulas 14 a 16)
+
+1. Cor ou forma no gráfico exige legenda. Ticks controlados. Linhas no fundo e pontos na frente.
+2. Facetas só quando ajudam a comparar; caso contrário, um painel.
+3. O gráfico traz um discurso: cada figura sustenta uma frase do take away.
+4. Boxplot ao lado do histograma, nunca no lugar dele. Nunca gráfico de ± desvio padrão.
+5. Sequence plot sempre. Quantis com `quantile()` do R.
+6. **Dados tidy** (`aula16_deck5`, Wickham 2014): cada variável é uma coluna, cada observação é uma linha, cada tipo
+   de unidade observacional é uma tabela. Medidas brutas, resumo por job e resumo por host são tabelas separadas.
+7. **Pipeline dplyr** (`aula16_deck6` a `deck9`): verbos (`filter`, `select`, `mutate`, `group_by`, `summarise`,
+   `arrange`) que recebem e devolvem data frame; `pivot_longer` para levar dado largo a tidy; `*_join` com chave
+   declarada para juntar tabelas (por exemplo, resultados com a tabela de hosts). Com `ggplot2`, o `+` empilha camadas.
+8. **Programação literada** (aula 14, `aula14-lecture_literate_programming`): dado bruto em CSV com metadados,
+   nunca só o resultado estatístico; nenhuma manipulação de dados ou teste estatístico à mão; código, resultado e
+   texto juntos (Rmd).
+
+## Anotação de 18/11 (comparar hardware), regra por regra
+
+1. Para concluir com rigor, usar blocking.
+2. Barras de IC disjuntas, que não se tocam, indicam diferença. Barras que se sobrepõem não provam igualdade: aí se
+   olha o IC da diferença.
+3. Se o IC da diferença cruza zero, a diferença não foi detectada (exemplo da aula: `-O3` contra `-O2`).
+4. O IC95% fica perto de ± 2 erros-padrão.
+5. Em R, desenhar o IC com `width` declarado (`geom_errorbar(width = ...)`).
+6. O data frame do gráfico (`dfgg`) é tidy; o resumo (`dfsum`) é outra tabela.
+7. Para comparar as máquinas do PCAD, `geom_jitter` é melhor que `geom_point`, e o gráfico mostra os experimentos.
+8. O workflow gera os gráficos em R que decidem se cada experimento entra ou não (ver a próxima seção).
+
+## Verificação gráfica de cada job (Aula 22, `aula22-3`; anotação de 18/11)
+
+Repetições só são réplicas se forem independentes (**cuidado com o aquecimento**), se não formarem uma série no
+tempo, se não vierem de uma máquina com problema e se estiverem na escala certa. A verificação é gráfica, com quatro
+gráficos e o que cada um precisa mostrar:
+
+| Gráfico | Precisa mostrar | Regra numérica que o acompanha |
+|---|---|---|
+| Sequence plot | nível plano (local fixo) e espalhamento constante (variação fixa) | R1: tendência de Spearman |
+| Lag plot | nuvem sem estrutura (independência) | R1: autocorrelação de lag 1 |
+| Histograma | forma, picos e cauda | R2: média do job contra os jobs anteriores |
+| QQ normal | aproximadamente linear | só leitura; a média de job é quase normal pelo TCL |
+
+- Os gráficos são gerados **no workflow, no fim de cada job**, e mostram a decisão (aprovado ou reprovado) e a
+  regra que a tomou.
+- Um job reprovado é guardado e reposto, nunca apagado.
+- **Aquecimento** não entra nos dados formais. As passadas de aquecimento ficam num arquivo próprio
+  (`warmup-rounds.csv`, benchmark v3.1), e o número de passadas sai de um piloto, não de chute.
+- **Medidas extremas** (Aula 22): não existe definição matemática de outlier. A regra é declarada antes de ver o
+  resultado (aqui, além de Q3 + 3 IQR), nada é excluído sem relato, e a taxa de rejeição é publicada.
+- **Roteiro de Jain** (Aula 22): tratar ou marcar extremos; propor o modelo e checar independência,
+  estacionariedade e mesma distribuição; resumir por histograma; só então estimar.

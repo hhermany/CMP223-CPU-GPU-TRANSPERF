@@ -62,3 +62,7 @@ report/figuras/render-*.log
 report/tabelas/*-*.log
 manuscript/etapa3-formal/resposta/caderno/render-*.log
 logs-r/
+benchmark/v3/validacao-aquecimento/*/old*
+benchmark/v3/validacao-aquecimento/*/new*
+benchmark/v3/validacao-aquecimento/*/*.csv
+benchmark/v3/validacao-aquecimento/*/*.err

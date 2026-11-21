@@ -46,3 +46,12 @@ Ao terminar, a sessão deixa:
 - o checklist atualizado;
 - uma entrada no caderno datado, quando houver decisão ou resultado novo;
 - uma resposta curta ao autor, dizendo o que ficou pronto, o que falta e o próximo passo.
+
+## Material das aulas: nunca pedir de novo ao Henrique
+
+Todo o material do curso já foi entregue pelo autor e está no PCAD, em `~/cmp223-fontes/`:
+- slides e textos das aulas, os links das aulas 14 a 19 (Data Science in a Box, com GitHub e YouTube);
+- as anotações de aula do autor, o enunciado, as notas e o feedback.
+
+O índice é `~/cmp223-fontes/INDICE.md` (cópia em `docs/fontes/INDICE.md`). Antes de qualquer pergunta sobre uma aula,
+procurar ali. Se faltar algo, dizer qual arquivo falta, nunca pedir "o material".
