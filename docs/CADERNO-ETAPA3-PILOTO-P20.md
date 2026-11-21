@@ -660,3 +660,12 @@ para fechar 15.
   só um indício; quem escolhe R é o piloto.
 - **Correção de diagnóstico:** o DIFF 0 da E2 não foi falta de slide. O slide 9 existia e foi apresentado
   (Henrique). Registrado em `docs/regras/norte-etapa2.md`.
+
+## 21/11/2026, 19:50: tempo limite dos jobs com o aquecimento
+
+- O submetedor pede ao Slurm a base do plano (máximo do piloto × 1,3 + 120 s) × (N + R)/N + 300 s (checagem do
+  host e gráficos em R), arredondado para cima a 5 min. Acima de 2 h (QoS short) ele não submete.
+- Evidência (sacct, jobs completos da campanha 2): a duração máxima ficou entre 34% e 62% abaixo do limite em todos
+  os hosts; pior caso beagle, 1.793 s para 45 min. Com R = 10 a beagle iria a cerca de 2.400 s, e o novo limite é
+  3.900 s.
+- Planos antigos (sem aquecimento, sem checagem, sem gráficos) mantêm o mesmo tempo.

@@ -44,7 +44,7 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 16 | Campanha 2: verificação, comparação com a de 28/10, precisão com aprovados, refazer 1-15 | Aula 22; decisão de 21/11 | — | interrompida em 21/11 (aquecimento misturado aos dados); substituída pela campanha 3, item 29 |
 | 26 | Aquecimento fora dos dados formais: R passadas completas pela grade, gravadas só em `warmup-rounds.csv` (benchmark v3.1) | Aula 22 (réplicas independentes); decisão do autor de 21/11 | `benchmark/v3/`, `scripts/validar_aquecimento.py`, `benchmark/v3/validar-aquecimento.sbatch` | ✔ validado em GPU: blaise 839480/839505 (CUDA), sirius 839481/839506 (HIP) |
 | 27 | Workload em qualquer host: detecção, inventário e checagem antes de medir; GPU fixada pelo endereço PCI (v3.2) | Aula 13 e anotação da aula 13; pedido do autor | `scripts/preflight_host.py`, `workflow/descrever-host.sbatch`, `workflow/hosts-referencia.json` | pronta para revisão · referência de 9 hosts igual à tabela da E2; tupi4 na fila; poti2 fora do ar |
-| 28 | Tempo limite do job (walltime) com as passadas de aquecimento | consequência do item 26 | `scripts/submeter_piloto_v3.py` | pendente |
+| 28 | Tempo limite do job (walltime) com as passadas de aquecimento | consequência do item 26 | `scripts/submeter_piloto_v3.py` (`walltime_com_aquecimento`) | pronta para revisão · base do plano × (N+R)/N + 300 s, a 5 min; acima de 2 h não submete |
 | 29 | Job de teste com tudo junto; piloto para escolher R; campanha 3 | Aula 13 (2 fases); Aula 22 | `workflow/` | pendente, nesta ordem |
 
 ## Ordem de trabalho (não pular, não desfazer; vigente desde 21/11, 19:40)
@@ -53,7 +53,7 @@ O norte é a E2 entregue mais as notas dela (`docs/regras/norte-etapa2.md`). Nen
 
 1. ✔ Checagem e registro do host no workload (item 27).
 2. ✔ Gráficos de verificação em R no fim de cada job (item 25).
-3. Walltime com o aquecimento (item 28).
+3. ✔ Walltime com o aquecimento (item 28).
 4. Job de teste com tudo junto (item 29).
 5. Piloto para escolher o número de passadas de aquecimento (item 29).
 6. Campanha 3 nos 11 hosts (item 29).

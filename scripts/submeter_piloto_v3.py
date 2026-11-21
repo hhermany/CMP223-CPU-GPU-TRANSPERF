@@ -34,6 +34,20 @@ def hms(seconds):
     return f'{seconds//3600:02d}:{seconds%3600//60:02d}:{seconds%60:02d}'
 
 
+def walltime_com_aquecimento(plan, base):
+    """Tempo pedido ao Slurm com as passadas de aquecimento (v3.1) e a checagem e os gráficos do job.
+    base: tempo do plano para N repetições sem aquecimento. As R passadas custam R/N desse tempo; a checagem do host
+    (inventário) e os gráficos em R somam plan['walltime']['extra_job_seconds'] (padrão 300 s). Arredonda para cima a
+    5 min. Acima de 2 h (QoS short) não submete: um job cortado pelo limite não serve."""
+    N, R = plan['N'], int(plan.get('warmup_rounds', 0))
+    extra = plan['walltime'].get('extra_job_seconds', 300) if (R or plan.get('preflight') or (plan.get('verificacao') or {}).get('graficos')) else 0
+    s = base * (N + R) / N + extra
+    s = int(-(-s // 300) * 300)
+    if s > 7200:
+        raise ValueError(f'walltime {s} s acima de 2 h (QoS short): base {base} s, N {N}, R {R}')
+    return s
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--root', type=Path, required=True)
@@ -119,7 +133,8 @@ def submit(a, root):
         if slots <= 0:
             skipped[node] = 'limite de fila'; continue
         w = windows.get(node)
-        seconds = fixed.get(node) or (w['requested_seconds'] if w and w.get('complete_jobs', 0) >= 2 else plan['walltime']['provisional_unmeasured_seconds'])
+        base = fixed.get(node) or (w['requested_seconds'] if w and w.get('complete_jobs', 0) >= 2 else plan['walltime']['provisional_unmeasured_seconds'])
+        seconds = walltime_com_aquecimento(plan, base)
         index = remaining[0]
         log = root/'logs'/('corrente-' + node + '.log')
         wrap = ('python3 ' + str(root/'scripts/submeter_piloto_v3.py') + ' --root ' + str(root) + ' --node ' + node
