@@ -22,15 +22,14 @@ p <- ggplot(xw, aes(us)) + geom_histogram(bins = 40, fill = "grey55") +
   geom_text(data = jan, aes(x = Inf, y = Inf, label = paste0(fora, " de ", n, "\nfora")), hjust = 1.05, vjust = 1.2, size = 2, inherit.aes = FALSE) +
   geom_vline(data = lin, aes(xintercept = media, colour = "média"), linewidth = .5) +
   geom_vline(data = lin, aes(xintercept = mediana, colour = "mediana"), linewidth = .5, linetype = "dashed") +
-  facet_wrap(tamanho ~ host, scales = "free", ncol = 11) +
+  facet_wrap(tamanho ~ host, scales = "free", ncol = 6) +   # 4 linhas de 6: legível na largura de uma página
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   scale_colour_manual(values = c("média" = "#b2182b", "mediana" = "#2166ac")) +
   labs(x = "tempo de uma transferência (µs)", y = "número de medidas", colour = NULL,
-       title = "Forma das medidas antes de resumir: CPU→GPU, pinned, 1 chamada (todas as repetições dos jobs aprovados)",
        caption = "Linha cheia = média; tracejada = mediana (de todas as medidas). 40 classes; janela do quantil 0,5% ao 99,5% de cada host; o número fora da janela está no painel.") +
-  theme_bw(base_size = 8) + theme(legend.position = "top", axis.text.x = element_text(angle = 60, hjust = 1))
-ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 16, height = 4.5, device = cairo_pdf)
-ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 16, height = 4.5, dpi = 170)
+  theme_bw(base_size = 9) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
+ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 10, height = 8, device = cairo_pdf)
+ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 10, height = 8, dpi = 170)
 # F2s: versão para slide, 4 hosts (os três líderes do recorte central e um com dois picos), letras maiores.
 xs <- xw |> filter(host %in% c("poti2", "grace2", "sirius", "hype5")) |> mutate(host = droplevels(host))
 ls <- lin |> filter(host %in% levels(xs$host))

@@ -38,8 +38,9 @@ Onde a E2 perdeu nota, e por quê:
   - resultados finais;
   - discussão crítica com interpretação, validação e limitações;
   - conclusões e recomendações com implicações práticas.
-- **Relatório:** template ACM *Primary Article* 2.14 (`sample-acmsmall.tex`). O enunciado **não fixa número de
-  páginas**: o tamanho é decisão do autor.
+- **Relatório:** template ACM *Primary Article* 2.14 (`sample-acmsmall.tex`). O enunciado não fixa número de páginas.
+  Decisão do autor (21/11): **no máximo 15 páginas, sem contar as referências**, até o professor indicar outro
+  limite.
 - **Reprodutibilidade:** qualquer conclusão precisa ser auditável por cadernos que vão do projeto experimental à
   análise.
 - **Uso de IA:** permitido, mas declarado no relatório **e nas apresentações**, com os 6 itens:
@@ -69,6 +70,6 @@ Onde a E2 perdeu nota, e por quê:
 | MODEL | 2 | Modelo linear revisto com as aulas de regressão; diagnóstico de resíduos |
 | REV | 4 | Introdução curta: motivação, pergunta, contribuição |
 | FORM | 2 | Template ACM compilando sem erro e sem marcas de pendência |
-| RELAT | 6 | Relatório com uma mensagem, figuras legíveis, tamanho a definir pelo autor |
+| RELAT | 6 | Relatório com uma mensagem, figuras legíveis, no máximo 15 páginas sem contar as referências |
 | APRES | 4 | No máximo 8 slides, take away no 1º e no último, slide de dificuldades, ensaio cronometrado |
 | OPIN | 10 | Tudo acima, mais o domínio do autor na sabatina |

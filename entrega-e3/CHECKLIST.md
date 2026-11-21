@@ -25,7 +25,7 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 6 | Precisão por host só com jobs aprovados (meta ±5%) | Aula 21 | `tabelas/precisao-por-host.csv` | ✔ campanha 28/10 · refazer com campanha 2 |
 | 7 | Verificação das medidas: gráficos V1-V4 e taxa de rejeição | Aula 22 | `dados/<campanha>/verificacao-*.png` | ✔ campanha 28/10 · campanha 2 rodando |
 | 8 | Caderno final Rmd (código + interpretação do Henrique) | Critério LIT | — | pendente |
-| 9 | Relatório ACM: resposta da E3 integrada, compila sem erro, sem "A COMPLETAR" | Critérios RESUL, RELAT, FORM | `report/` → PDF aqui | em andamento |
+| 9 | Relatório ACM: resposta da E3 integrada, compila sem erro, no máximo 15 páginas sem as referências | Critérios RESUL, RELAT, FORM; decisão do autor (15 páginas) | `report/relatorio.tex` + `report/material-complementar.tex` | em andamento: corpo com ~16,3 páginas (era 31). O que saiu foi para o material complementar, sem perda. O resto do corte vem da reescrita do autor: Discussão até 1 página, Conclusões até 0,75, Uso de IA até 0,75 |
 | 10 | Slides: refazer com a identidade visual da E1/E2 e a pergunta de pesquisa | Crítica do Henrique, 21/11 | `slides/` | ✗ versão atual rejeitada · adiado pelo Henrique |
 | 11 | Pacote .tgz final conferido numa cópia limpa | Entrega | — | pendente |
 | 12 | COV, quartis e SIQR junto de toda média e mediana | Aula 20 | `tabelas/tabela-dispersao.tex`, `tabelas/dispersao-host-condicao.csv`, `tabelas/dispersao-por-host.csv` | ✔ campanha 28/10 |
@@ -53,7 +53,7 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 5. Item 10: slides sobre o deck da E2 (mesmas cores e layout), só quando o Henrique liberar.
 6. Item 11: pacote final.
 
-## Pendências para o corte do relatório (decidir com o Henrique)
+## Corte do relatório: meta de no máximo 15 páginas sem as referências (decisão do autor, 21/11)
 
 - O relatório tem 31 páginas.
 - Ainda há figuras antigas com razão no eixo y:

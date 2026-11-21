@@ -1,0 +1,192 @@
+% Seções retiradas do relatório principal no corte para 15 páginas (21/11/2026). Conteúdo preservado sem alteração.
+\subsection{Precisão atingida}
+Com N e J fixados antes da coleta, a meta foi atingida em 1.750 das 1.760 combinações host $\times$ condição pela média (99,4\%) e em 1.753 pela mediana por job (99,6\%) (Tabela~\ref{tab:precisao}, Figura~\ref{fig:precisao}). Das dez exceções pela média, três são condições de até 16~KiB em que um pico raro dentro de um job eleva a média (Beagle, Saude e Hype5) e que ficam na meta pela mediana; as outras sete vêm de um único job do Lunaris e atingem os dois estimandos (Seção~\ref{sec:variabilidade}).
+
+\begin{table}[t]
+\caption{Precisão atingida na campanha formal: condições com meia-largura relativa do IC95\% ($h$) de até 5\% e maior $h$, por estimando.}
+\label{tab:precisao}
+\small
+\input{tabelas/precisao.tex}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-precisao.pdf}
+\caption{Meia-largura relativa do IC95\% das 160 condições de cada configuração, pelos dois estimandos. A linha tracejada marca a meta de 5\%. Eixo x em escala log porque os valores vão de 0,001\% a 10\%.}
+\label{fig:precisao}
+\end{figure}
+
+\subsection{Sistema contra GPU}\label{sec:enlace}
+O throughput de saturação com memória pinned se agrupa pela classe do enlace registrado: de 24 a 28~GB/s em Gen4 $\times$16, de 9 a 12~GB/s em Gen3 $\times$16 (7,3 no Cidia, discutido abaixo), 6,2~GB/s em Gen2 $\times$16 e 3,2~GB/s no Beagle, em Gen2 $\times$8. Em $\eta_{\mathrm{link}}$ (Eq.~\ref{R-eq:eff}), os hosts Gen2 e Gen4 ficam entre 76\% e 89\%; em Gen3 $\times$16, só o Saude chega a 76\%, e Blaise (64\%), Hype5 (58\%) e Cidia (46\%) ficam abaixo (Tabela~\ref{tab:ficha}). No Grace2, $\eta_{\mathrm{link}}$ é 83\% na campanha formal, com a CPU 0 no soquete oposto ao da GPU, e 85\% na auditoria do enlace, com a CPU local.
+
+\paragraph{Auditoria do enlace.} Para explicar cada host pela geração e pelo número de lanes, uma auditoria registrada antes da coleta leu, para todas as GPUs de cada nó, a cadeia PCIe inteira até a CPU (GPU, pontes e porta raiz, com geração e largura atuais e máximas) e mediu o throughput de cada GPU com a CPU do seu nó NUMA (Tabela~\ref{tab:enlace}). A auditoria cobriu dez dos onze hosts. Onde o caminho é o único limite, o throughput pinned fica entre 76\% e 89\% da referência do elo mais lento. O Beagle é o caso mais claro: a GPU usada na campanha formal (05:00.0) está num slot cuja porta raiz tem só 8 lanes, e a outra GPU do mesmo nó (42:00.0), igual, num slot de 16. A segunda entrega 6,22~GB/s, 1,96 vez a primeira (3,17), com a mesma eficiência (78\% e 79\%): no mesmo host, só o número de lanes muda o throughput, e a GPU que o Slurm entrega decide qual se obtém. As GPUs do Beagle e do Draco3 anunciam no máximo Gen2, embora as portas raiz aceitem Gen3; por isso ficam em Gen2, a metade da taxa por lane de Gen3. Nos cinco hosts Gen4, o caminho é Gen4 $\times$16 até a CPU, e o throughput é o esperado do enlace (76\% a 89\%; no Grace2, 85\%). O Cidia fica em 50\% da referência mesmo com a CPU local, com o caminho Gen3 $\times$16 completo nas duas GPUs; o Blaise, em 64\%: suas quatro P100, duas atrás de cada switch PCIe, em dois soquetes, dão o mesmo throughput (10,04 a 10,07~GB/s); e o Hype5, em 60\%: as duas GPUs da placa K80, atrás do switch da própria placa, dividem um único enlace Gen3 $\times$16 até a CPU e dão o mesmo throughput (9,46~GB/s). Nesses hosts, todas as GPUs do nó rendem o mesmo: o limite não é de um slot, mas da plataforma ou do modelo da GPU (no Cidia, o teste de concorrência mostrou que ele não é compartilhado entre as GPUs; ver adiante). Os quatro hosts Gen3 têm, cada um, um modelo de GPU diferente (na campanha formal, GTX 1080 Ti no Saude, 76\%; P100 no Blaise, 64\%; K80 no Hype5, 58\%; RTX 2080 Ti no Cidia, 46\%), então plataforma e GPU não se separam; o Saude e o Blaise têm CPUs Xeon da mesma geração (Broadwell) e GPUs atrás de switch, o que descarta essas duas explicações isoladamente. O Saude foi auditado depois de voltar ao ar (06/11), já com duas GPUs, porque os administradores retiraram a que falhou: as duas ficam atrás de um switch PCIe com um único elo Gen3 $\times$16 até a CPU e entregam 12,0~GB/s, 76\% de $BW_{\mathrm{PCIe,ref}}$, como na campanha formal.
+
+\begin{table*}[t]
+\caption{Auditoria do enlace PCIe (03/11/2026): elo mais lento negociado entre cada GPU e a CPU, geração e largura máximas da GPU e da porta raiz, referência $BW_{\mathrm{PCIe,ref}}$ do caminho (Eq.~\ref{R-eq:eff}) e throughput pinned H2D de 256~MiB, com a CPU no nó NUMA da GPU. ``Explicado'': $\eta_{\mathrm{link}}$ entre 75\% e 90\%, como previsto no plano.}
+\label{tab:enlace}
+\scriptsize
+\input{tabelas/enlace.tex}
+\end{table*}
+
+Três comparações contrastam a GPU e o sistema (Figura~\ref{fig:mesmagpu}). (A) A mesma GPU, GTX 1080 Ti, entrega 3,2~GB/s no Beagle (Gen2 $\times$8) e 12,0~GB/s no Saude (Gen3 $\times$16). (B) A mesma GPU, RX 7900 XT, no mesmo enlace, chega a 27,8 e 28,0~GB/s no Lunaris e no Sirius, com CPUs diferentes. (C) GPUs diferentes no mesmo enlace Gen4 $\times$16 entregam 23,9 (RTX 4070 e RTX 4090) e 26,3~GB/s (L40S); a RTX 4070 e a RTX 4090 são indistinguíveis também no custo de uma cópia de 1~KiB (3,6 e 3,7~$\mu$s). A RTX 4090 e a L40S usam o mesmo chip (AD102), mas a cópia de 1~KiB leva 3,7~$\mu$s no Tupi4 (Intel Core i9) e 8,4~$\mu$s no Grace2 (CPU Arm Neoverse V2): o custo por chamada também varia entre hosts. Como CPU, chipset, driver e versão do runtime mudam junto com o enlace, essas comparações são observacionais: associam o throughput ao sistema, sem isolar uma causa única.
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-mesma-gpu.pdf}
+\caption{Throughput H2D com memória pinned pelo tamanho total, K = 1, IC95\% (faixa): (A) a mesma GPU em enlaces diferentes; (B) a mesma GPU no mesmo enlace; (C) GPUs diferentes no mesmo enlace.}
+\label{fig:mesmagpu}
+\end{figure}
+
+\paragraph{O caso do Cidia.} O Cidia tem enlace Gen3 $\times$16, mas satura em 7,3~GB/s, 39\% abaixo do Saude, também Gen3 $\times$16. Um benchmark serve para encontrar diferenças assim, que nenhuma especificação revela; investigamos com hipóteses registradas antes da coleta (\texttt{diagnosticos/cidia-banda-20261102/}). A GPU está ligada direto à porta raiz da CPU, sem switch PCIe. No diagnóstico, as duas GPUs do Cidia, em portas raiz diferentes, entregaram o mesmo throughput (7,29 e 7,28~GB/s), o que descarta defeito de uma placa ou de um slot; as 638 amostras do enlace durante as cópias deram Gen3 $\times$16, o que descarta queda do enlace; o contador de retransmissões do PCIe ficou em zero, e os contadores de erro AER das duas GPUs e das portas raiz estão zerados, com o nó ligado havia 186 dias; e a CPU no nó NUMA da GPU elevou o throughput só para 7,9~GB/s. O IOMMU traduz os acessos DMA da GPU no Cidia e não no Saude. Numa análise retrospectiva, com o estado dos hosts já registrado nos jobs, comparamos o IOMMU entre todos os hosts: só o Saude, o Tupi4 e o Poti2 não têm IOMMU. Em Gen3 $\times$16, os três com IOMMU (Blaise, $\eta_{\mathrm{link}}$ de 64\%; Hype5, 58\%; Cidia, 46\%) ficam abaixo do Saude (76\%); em Gen4 $\times$16, o contrário: os três com IOMMU (Grace2, 83\%; Lunaris, 88\%; Sirius, 89\%, com IOMMU Arm e AMD) ficam acima do Tupi4 e do Poti2 (76\%). A associação não se mantém entre as classes, e o IOMMU não serve de explicação geral. Restam a plataforma (CPU Xeon Silver 4208 e sua configuração de PCIe) e o modelo da GPU: o Cidia é o único host com essa CPU e com RTX 2080 Ti, então as duas não podem ser separadas no PCAD. A memória pageable também é lenta no Cidia (4,6~GB/s contra 8,8 no Saude). Um teste sem privilégio, com plano registrado antes (\texttt{diagnosticos/cidia-concorrencia-20261104/}), localizou o limite. As duas GPUs copiando ao mesmo tempo somam 1,9 vez o throughput de uma (15,0~GB/s em H2D e 16,1~GB/s em D2H): o limite é de cada GPU ou porta, e não do soquete nem do caminho até a memória. E um kernel lendo a memória pinned do host diretamente, sem o motor de cópia, chega a 11,7~GB/s, 74\% de $BW_{\mathrm{PCIe,ref}}$, contra 7,9~GB/s da cópia H2D: o enlace transporta mais do que o motor de cópia usa. Nesta plataforma, o limite das cópias H2D está no caminho do motor de cópia (DMA); num host de controle sem a anomalia (Poti2), o kernel e o motor de cópia chegam ao mesmo throughput (23,9~GB/s), o que valida o teste. Os tamanhos máximos de pacote e de leitura do PCIe (MaxPayload e MaxReadReq) não são legíveis por um usuário comum (o \texttt{lspci -vvv} responde \emph{access denied}); a pedido, os administradores do PCAD os leram nas duas GPUs (\texttt{dados/diagnosticos/cidia-concorrencia-20261104/lspci-administradores-20261105/}): MaxReadReq de 512 bytes e MaxPayload de 128 bytes, embora as GPUs aceitem 256. O MaxReadReq não explica o caso, pela regra registrada antes (só 128 ou 256 bytes o fariam) e porque o kernel, que lê com o mesmo MaxReadReq, chega a 74\% do enlace. O MaxPayload abaixo da capacidade é uma configuração da plataforma, mas, sozinho, ainda permitiria cerca de 84\% do enlace pelo protocolo. A causa do limite do motor de cópia no Cidia segue sem identificação.
+
+\subsection{Variabilidade entre execuções}
+A Figura~\ref{fig:distribuicao} mostra a distribuição das repetições dentro do job e das médias de job entre jobs, relativas à mediana. Nas duas, a maior parte fica a até 1\% da mediana, com assimetria à direita: de 0,11\% a 0,33\% das repetições passam de 1,5 vez a mediana do job. Esses picos raros puxam a média do job, em mediana, 0,3\% acima da mediana (no máximo 6\%), e são o motivo de a média das medianas por job ser o estimando secundário.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/fig-distribuicao.pdf}
+\caption{Histograma, em probabilidade por classe de cerca de 0,5\%, do tempo relativo à mediana: repetições dentro do job (vermelho) e médias de job entre jobs (preto), todas as 160 condições de cada configuração. As classes extremas acumulam valores abaixo de 0,95 e acima de 1,10; a fração acima de 1,5 está em cada painel.}
+\label{fig:distribuicao}
+\end{figure}
+
+\label{sec:variabilidade}
+A campanha formal mostrou dois tipos de variabilidade (Figura~\ref{fig:variabilidade}). No primeiro, uma repetição isolada dentro de um job leva até 24 vezes a mediana daquele job; a média do job sobe, a mediana não. No segundo, um job inteiro do Lunaris (833832) foi de 1,9 a 2,7 vezes mais lento só em pageable D2H de 256~KiB a 16~MiB, com as demais combinações normais. O efeito depende do tamanho de cada cópia (B/K), não do tamanho total: 2,2 a 2,7 vezes com cópias de 256~KiB, 1,9 com 64~KiB, 1,25 com 16~KiB e nenhum com 1~MiB ou mais. Nenhum dos 1.382 campos de estado do host registrados antes e depois do job o distingue dos outros 27. Para estimar a frequência desse caso, um diagnóstico registrado antes da coleta mediu 40 jobs novos no Lunaris em 02/11/2026, com o estado de memória do host lido antes e depois de cada um. Nenhum repetiu a lentidão (0 de 40; IC95\% de Wilson de 0 a 8,8\%), nem pela regra registrada no plano nem por uma regra secundária, declarada como desvio antes do fim da coleta porque a primeira não detectava o próprio job 833832. Um job teve uma única condição 1,75 vez mais lenta, com cópias de 4~MiB, padrão diferente do 833832. Sem alocação lenta no diagnóstico, o estado de memória não pôde ser comparado: a causa segue desconhecida, e a frequência é baixa, de no máximo cerca de 9\% das alocações, com 95\% de confiança. Os 40 jobs, com o mesmo protocolo da campanha formal, funcionam também como uma repetição dela no Lunaris: atingem a meta de precisão em 158 das 160 condições pela média; as duas exceções vêm do pico isolado de um único job. Repetir a campanha para substituir a formal descartaria dados desfavoráveis; a formal é mantida como está.
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-variabilidade.pdf}
+\caption{(A) As 30 repetições de uma condição num job do Hype5, relativas à mediana do job. (B) Mediana de cada um dos 28 jobs formais do Lunaris numa condição pageable D2H, relativa à mediana das medianas.}
+\label{fig:variabilidade}
+\end{figure}
+
+\subsection{Campanhas complementares}
+Depois da campanha formal, quatro campanhas com plano e regra de decisão registrados antes da coleta testaram a estabilidade dos resultados, o instrumento e duas fontes de variação do ambiente (Tabela~\ref{tab:complementares}).
+
+\begin{table*}[t]
+\caption{Campanhas complementares: pergunta, jobs completos sobre os planejados, regra registrada antes da coleta e resultado.}
+\label{tab:complementares}
+\scriptsize
+\input{tabelas/complementares.tex}
+\end{table*}
+
+\subsection{Replicação temporal}
+Cinco jobs novos por configuração, medidos de 01 a 03/11/2026, alguns dias depois da campanha formal, foram comparados com o intervalo de predição de 95\% da formal, pela regra registrada antes da coleta. Se nada mudou entre as datas, cerca de 95\% das 160 condições devem cair dentro do intervalo; abaixo de 85\% indicaria mudança. Em dez das onze configurações, a cobertura pela média ficou entre 89,4\% e 97,5\%, e a razão mediana entre as médias novas e as da formal, entre 0,999 e 1,000; numa condição isolada, a razão foi de 0,94 a 1,11. O Poti2, medido em 03/11 depois de ficar fora do ar desde 29/10, teve cobertura de 78,1\%, abaixo do limite de 85\%: pela regra, houve mudança entre as datas. A mudança é pequena e de mesmo sinal: as médias novas ficaram, em mediana, 0,4\% mais rápidas (de 0,96 a 1,03 por condição), mais rápidas em 75\% das condições. Pela mediana dos jobs, que não é o estimando da regra, a cobertura do Tupi4 foi de 83\%, com razões de 0,96 a 1,03.
+
+\subsection{Validação cruzada do instrumento}
+Um medidor independente, que cronometra por eventos da GPU um laço de 50 cópias como o \emph{bandwidthTest}, foi comparado com o instrumento do estudo nas onze configurações (33 de 33 jobs, 3 por configuração). Nos tamanhos de 4~MiB ou mais, com memória pinned, a mediana da razão entre os throughputs fica entre 0,98 e 1,01 nas nove configurações NVIDIA (a maior diferença, 2,2\%, no Blaise em D2H) e entre 1,01 e 1,10 nas AMD (a maior, no Sirius em D2H). Com memória pageable, a dispersão é maior: de 0,92 a 1,16. Nos tamanhos pequenos, os eventos indicam throughput maior, porque não incluem a chamada e a sincronização vistas pelo host; a diferença é maior nas GPUs AMD (2,2 a 2,7 vezes) (Figura~\ref{fig:xval}).
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-validacao-cruzada.pdf}
+\caption{Throughput medido por eventos da GPU (laço de 50 cópias, 3 jobs por configuração) dividido pelo throughput do estudo na campanha formal, pelo tamanho total B, K = 1, nos onze hosts; cor: memória; traço: direção. Em 1, os dois instrumentos concordam; acima de 1, os eventos indicam throughput maior, porque não incluem a chamada e a sincronização vistas pelo host, o que pesa nos tamanhos pequenos. Eixo y em escala log. Comparação descritiva, como no plano registrado: com 3 jobs por configuração, cada curva é a razão das médias, sem IC.}
+\label{fig:xval}
+\end{figure}
+
+
+\subsection{Onde o throughput satura}
+O ponto em que o throughput satura é previsto pelo modelo de custo (Seção~\ref{R-sec:modelo}). Se $t = c_0 + \alpha + B/\beta$, o throughput $B/t$ chega à metade de $\beta$ quando $B/\beta = c_0 + \alpha$, isto é, em $n_{1/2} = (c_0+\alpha)\,\beta$, o comprimento de meia performance de Hockney~\cite{hockney1994}: o tamanho em que o tempo de transmissão iguala o custo fixo da cópia. Com os parâmetros ajustados, $n_{1/2}$ vai de 27~KiB (Beagle) a 1,1~MiB (Sirius) e fica perto do observado nas médias formais: a razão entre o observado e o previsto, calculada com os valores não arredondados, fica entre 0,79 (Sirius, D2H) e 1,25 (Beagle, H2D: 33,5 contra 26,8~KiB) em 21 dos 22 casos (host $\times$ direção, memória pinned); a exceção é o Lunaris em D2H (0,62), onde o modelo ajusta mal. Em escala adimensional, $u = B/n_{1/2}$, o modelo prevê a mesma curva $u/(1+u)$ para todos os hosts, e as medições caem sobre ela (Figura~\ref{fig:meia}). Essa concordância mede a aderência do ajuste, não uma confirmação independente: $c_0$, $\alpha$ e $\beta$ foram ajustados na mesma campanha em que $n_{1/2}$ é observado. As verificações independentes do modelo são a replicação temporal e as previsões em dados novos (Seção~\ref{R-sec:modelo}). Assim, dois números por configuração, o custo fixo da cópia e o throughput de saturação, dizem a partir de que tamanho uma cópia aproveita o enlace: com custo por chamada maior (AMD, $\alpha$ de 16 a 19~$\mu$s) ou enlace mais rápido, é preciso um tamanho maior.
+
+\subsection{Por que a memória pageable varia entre hosts}
+Com memória pageable, o driver copia os dados por um buffer intermediário pinned~\cite{nvidia-bestpractices,nvidiaTransferBlog}, e essa cópia é feita pela CPU. Para testar se ela explica a diferença entre hosts, medimos à parte, com previsão registrada antes, a velocidade de cópia de memória de uma CPU em cada host ($m$, cópia de 256~MiB); a medição de $m$ é nova, mas o throughput pageable que ela prevê já tinha sido visto na campanha formal, o que torna o teste só parcialmente prospectivo. A previsão de cópia e DMA sobrepostos, throughput pageable $\approx \min(\beta, m)$, acertou o throughput pageable formal a menos de 25\% em 9 de 11 hosts em H2D e 8 de 11 em D2H (o Saude foi medido depois de voltar ao ar), o que atende o critério registrado; a de cópia e DMA em série errou em quase todos (Figura~\ref{fig:memcpy} do material complementar). A ordem prevista entre os hosts (velocidade de cópia da CPU contra a razão pageable/pinned), também registrada, não se confirmou (correlação de postos de $-0{,}07$ em H2D e $-0{,}10$ em D2H). A leitura seguinte é exploratória, feita depois dessa falha: o throughput pageable ficou abaixo de $\min(\beta, m)$ em 21 dos 22 casos, e o valor funciona como um teto aproximado, alcançado quando a cópia pela CPU ou o enlace é o gargalo; a exceção é o Saude em D2H, 14\% acima (11,2 contra 9,9~GB/s). No Blaise, a CPU copia a 11,4~GB/s, mais que o enlace (10,1), e por isso a pageable quase empata com a pinned; no Draco3, a CPU copia a 3,0~GB/s, e a pageable fica em 2,9 contra 6,2 da pinned. As exceções são o Grace2 em D2H, justamente onde a CPU estava no soquete oposto ao da GPU, e os dois desktops com Intel Core de 14ª geração, Tupi4 e Poti2, cujas CPUs copiam a 24~GB/s, mas cuja pageable fica em 15~GB/s em 256~MiB nas duas direções: ali o limite é outro, não medido. Parte da diferença vem da afinidade: no Grace2 e no Draco3, com a CPU 0 no soquete oposto ao da GPU, a cópia pageable D2H de 256~MiB é 2,2 e 1,12 vez mais lenta que com uma CPU local (Seção~\ref{R-sec:ambiente}). A diferença entre fabricantes nas cópias pequenas H2D é um achado não previsto na proposta; uma explicação plausível é a implementação do driver para cópias pequenas a partir de memória pageable, que não testamos.
+
+\subsection{Rastreabilidade}
+Cada job grava um diretório identificado por campanha, host, índice, identificador Slurm e horário UTC, um arquivo de identificação com sementes e hashes, um pacote \texttt{.tar.gz} com SHA256 e uma linha no registro da campanha, inclusive em falha ou tempo esgotado. Os jobs de cada configuração se encadeiam por dependências do Slurm e a corrente termina no J planejado. Errata: a regra de sementes (base + índice + 100 $\times$ grupo) repete, nos jobs 101 a 115 do Grace2, as sementes dos jobs 1 a 15 do Lunaris, contra o plano, que previa faixas distintas por configuração. Como a semente só define a ordem das condições dentro do job e as estimativas são por configuração, isso não afeta nenhum resultado.
+
+\subsection{Efeitos e alocação de variação}
+A alocação de variação usa o logaritmo das médias de job, com o job como bloco e B e K como fatores categóricos. O tamanho total responde por 63\% a 90\% da variação do logaritmo do tempo (mediana de 82\% entre as configurações), K por 5\% a 24\% (mediana de 11\%) e a interação B $\times$ K por 4\% a 10\%. Cada termo com M fica abaixo de 1,4\%, e cada termo com D, abaixo de 0,2\%. A diferença entre jobs explica no máximo 0,006\% e o resíduo, no máximo 0,044\%. Nas GPUs AMD o peso de K é maior (23\% no Lunaris e 24\% no Sirius), coerente com o custo por chamada mais alto estimado pelo modelo linear (Figura~\ref{fig:alocacao}). O peso de B $\times$ K sustenta H3a: o custo de cada chamada adicional só importa quando B/K é pequeno. Para H3b, a alocação não basta. Ela depende da faixa dos níveis: B varia por um fator de $2^{18}$ e domina a soma de quadrados, o que deixa pouco para os demais termos. As comparações pareadas da seção seguinte mostram que o sinal da razão entre pageable e pinned muda com B; H3b se apoia nelas, e não na parcela da variação.
+
+Entre as interações que a proposta priorizou (caderno de modelos, Seção 6), só B $\times$ K tem peso grande na alocação: de 4,0\% (Beagle) a 10,0\% (Lunaris) da variação. B $\times$ M fica entre 0,12\% e 1,2\%, B $\times$ D abaixo de 0,2\% e M $\times$ K abaixo de 0,05\%. O peso pequeno de B $\times$ M na alocação não quer dizer efeito pequeno: a faixa de B ($2^{18}$) domina a soma de quadrados, e a razão pageable/pinned muda de sinal com B (Figura~\ref{R-fig:pinned}).
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-alocacao-variacao.pdf}
+\caption{Alocação da variação do logaritmo do tempo no fatorial B $\times$ M $\times$ D $\times$ K, por configuração: soma de quadrados de cada grupo de termos como porcentagem da soma total, calculada sobre o logaritmo das médias de job (J $\times$ 160 valores por configuração), com o job como bloco e B e K como fatores categóricos. As cores agrupam os termos conforme a legenda; job e resíduo somam no máximo 0,05\% e não aparecem. Quanto mais longa a faixa, mais variação o termo explica dentro da faixa de níveis estudada.}
+\label{fig:alocacao}
+\end{figure}
+
+
+\subsection{Figuras e tabelas retiradas do texto principal}
+\begin{table*}[t]
+\caption{Ficha de cada configuração (campanha formal, K = 1): tempo de uma cópia H2D de 1~KiB com memória pinned, custo de cada chamada adicional $\alpha$ do modelo, throughput em 256~MiB (entre parênteses, $\eta_{\mathrm{link}}$ da H2D pinned, Eq.~\ref{R-eq:eff}) e $n_{1/2}$ H2D, o tamanho em que o throughput chega à metade do máximo, previsto pelo modelo, $(c_0+\alpha)\beta$, e observado (interpolado entre os níveis medidos).}
+\label{tab:ficha}
+\small
+\input{tabelas/ficha.tex}
+\end{table*}
+% de 03-objeto-ambiente-metricas.tex
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/fig-numa.pdf}
+\caption{Tempo com a CPU 0 dividido pelo tempo com uma CPU do nó NUMA da GPU, K = 1, IC95\% (faixa), 5 jobs por nível. Acima de 1, a CPU 0 é mais lenta.}
+\label{fig:numa}
+\end{figure}
+
+% de 04-projeto-experimental.tex
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/fig-dimensionamento.pdf}
+\caption{Replicações (jobs) da campanha formal por configuração, com 30 repetições por job. O J de cada configuração foi fixado a partir do piloto (20 jobs por configuração, linha tracejada) como o maior J conservador entre os dois estimandos; a cor indica o estimando que o determinou. No Tupi4, J veio da mediana porque a média exigiria 2.039 jobs. Rótulos: condições, das 160, que atingiram a meta de 5\% pela média na campanha formal.}
+\label{fig:dimensionamento}
+\end{figure}
+
+% de 04-projeto-experimental.tex
+\begin{table}[t]
+\caption{Desvios da execução em relação à proposta (Etapa 1) e sua justificativa.}
+\label{tab:desvios}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}>{\raggedright\arraybackslash}p{0.31\linewidth}}
+\toprule
+Proposta (Etapa 1) & Execução & Justificativa \\
+\midrule
+Janela cronometrada termina no retorno da última chamada. & Termina numa sincronização final (\texttt{cudaDeviceSynchronize} ou \texttt{hipDeviceSynchronize}), em todas as campanhas da Etapa 3. & Garante que a cópia terminou antes de o relógio parar. \\
+O benchmark não força política NUMA; a afinidade concedida pelo Slurm é registrada. & Processo preso à CPU 0, a primeira permitida pelo Slurm; em cidia, hype5, draco3 e grace2 ela fica no soquete oposto ao da GPU. & Escolha fixa e registrada em todos os jobs; o efeito foi medido à parte (Seção~\ref{R-sec:ambiente}). \\
+Piloto com $n_0 = 10$ observações por condição e $n_p$ replicações por plataforma. & Dois níveis: N = 30 repetições por job e J jobs por configuração, fixado por um piloto de 20 jobs por configuração. & As repetições de um job não são independentes; o custo de uma repetição é comparável ao custo fixo de um job, e mais jobs valem mais que mais repetições~\cite{kalibera2013}. \\
+Estimando: a média. & Acrescentado, antes da coleta formal, um estimando secundário: a média entre jobs das medianas de cada job. & Robusto a picos raros dentro do job. \\
+Replicações fixadas de forma conservadora pela meta. & Tupi4: pela média, a meta exigiria 2.039 jobs; J = 51 veio da mediana, decisão registrada antes da coleta (\texttt{docs/}\allowbreak\texttt{DECISAO-CAMPANHA-}\allowbreak\texttt{FORMAL-ETAPA3.md}). & J pela média era inviável. Na campanha formal, o Tupi4 atingiu a meta nas 160 condições também pela média, o que indica que os picos raros foram menos frequentes nessa coleta. \\
+$\eta_{\mathrm{link}}$ calculado por condição $(B,M,K)$. & $\eta_{\mathrm{link}}$ calculado para as 160 condições de cada configuração (caderno de modelos, Seção 7, e \texttt{eta-link-condicoes.csv}); no texto, reportado no tamanho de saturação (256~MiB, pinned, K = 1). & Abaixo da saturação, o throughput é limitado pelo custo fixo por chamada, não pelo enlace, e o indicador perde significado como medida do enlace. \\
+Média acompanhada de $s$ e $CV = 100\,s/\bar{x}$. & A dispersão entre jobs é resumida pela meia-largura do IC95\%; o desvio-padrão e o CV entre médias de job estão nos CSV de cada análise. & O IC já combina $s$ e J; os 1.760 valores de $s$ e CV não cabem no texto. \\
+B e K tratados como quantitativos. & Na alocação de variação, B e K são categóricos (10 e 4 níveis); o tratamento quantitativo está no modelo de custo, em que B e K entram linearmente. & A alocação por níveis não impõe forma funcional; o modelo testa a forma linear. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% de 05-resultados.tex
+\begin{table*}[t]
+\caption{Resposta à pergunta de pesquisa, por termo da pergunta e por regime de custo, nas onze configurações (campanha formal; memória pinned e K = 1 salvo indicação; razões de tempo pareadas por job). As faixas vão do mínimo ao máximo entre as configurações. Tabela gerada por \texttt{analysis/sintese\_resposta.py} a partir dos resultados.}
+\label{tab:resposta}
+\small
+\input{tabelas/resposta.tex}
+\end{table*}
+
+% de 05-resultados.tex
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/fig-meia-banda.pdf}
+\caption{Throughput medido (média da campanha formal), dividido pelo throughput $\beta$ do modelo, contra o tamanho total dividido pelo $n_{1/2}$ previsto, $(c_0+\alpha)\beta$; memória pinned, K = 1, os onze hosts e as duas direções (cor: fabricante; símbolo: direção). A linha é $u/(1+u)$, a previsão do modelo para qualquer host; a linha tracejada marca $B = n_{1/2}$. Como os parâmetros vêm da mesma campanha, a figura mostra aderência do ajuste.}
+\label{fig:meia}
+\end{figure}
+
+% de 05-resultados.tex
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\linewidth]{figuras/fig-memcpy.pdf}
+\caption{Throughput pageable previsto por $\min(\beta, m)$, com $\beta$ o throughput pinned e $m$ a velocidade de cópia de memória por uma CPU do host, contra o medido na campanha formal; 256~MiB, K = 1. A linha é a igualdade. Dez hosts (o nó do Saude ficou indisponível). Eixos em escala log porque os valores vão de cerca de 2,5 a 24~GB/s em hosts muito diferentes. Só um ponto fica abaixo da linha (Saude, D2H, 14\% acima do previsto); nos outros 21, o throughput pageable não passou do previsto.}
+\label{fig:memcpy}
+\end{figure}
+
+% de 05-resultados.tex
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/e3/G3-granularidade-a-pequenos.pdf}
+\caption{Diferença $t(K) - t(1)$ para o mesmo tamanho total, medida no mesmo job; pinned, H2D, de 1~KiB a 256~KiB, com média e IC95\% entre jobs aprovados. Eixo y em $\mu$s, com escala própria por host.}
+\label{fig:frac}
+\end{figure}
+
+% de 05-resultados.tex
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{figuras/e3/G2-direcao-b-grandes.pdf}
+\caption{Diferença $t_{\mathrm{D2H}} - t_{\mathrm{H2D}}$ medida no mesmo job, K = 1, de 1~MiB a 256~MiB, com média e IC95\% entre jobs aprovados. Acima de zero, CPU$\rightarrow$GPU é mais rápida. Eixo y em $\mu$s, com escala própria por host e o zero marcado.}
+\label{fig:direcao}
+\end{figure}
+
+% de 05a-ranking-hosts.tex
+\begin{table}[t]
+\caption{``Host médio'' (média das onze médias de host) contra os hosts reais; pinned, CPU$\rightarrow$GPU, K = 1, tempo em $\mu$s.}
+\label{tab:configmedia}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tabelas/e3/configuracao-media.tex}
+\end{table}

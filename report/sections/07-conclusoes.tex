@@ -3,7 +3,7 @@ O custo das cópias entre RAM e GPU nas onze configurações medidas é dominado
 
 \paragraph{Para quem programa aplicações com GPU.}
 \begin{enumerate}
-\item Compare o tamanho de cada chamada com o $n_{1/2}$ da configuração (Tabela~\ref{tab:ficha}): abaixo dele, a cópia paga sobretudo o custo fixo, e agrupar cópias compensa; acima, o enlace domina.
+\item Compare o tamanho de cada chamada com o $n_{1/2}$ da configuração (Tabela~\ref{C-tab:ficha} do material complementar): abaixo dele, a cópia paga sobretudo o custo fixo, e agrupar cópias compensa; acima, o enlace domina.
 \item Agrupe cópias pequenas: cada chamada adicional custa de 3,3 a 18,9~$\mu$s nas configurações medidas, e dividir 1~KiB em 64 chamadas custou de 0,21 a 1,33~ms a mais que uma chamada única.
 \item Use memória pinned para transferências a partir de 64~KiB; em 256~MiB ela economizou de 2,75 a 49,5~ms por cópia H2D; nos tamanhos grandes, ela compensa mais nos hosts cuja CPU copia memória mais devagar que o enlace transfere. Nas GPUs NVIDIA medidas, para cópias H2D de até 16~KiB a memória pageable foi ligeiramente mais rápida; nas AMD medidas, a pinned nunca foi mais lenta.
 \item Estime o custo de uma transferência por $t \approx c_0 + \alpha K + B/\beta$ com os parâmetros da configuração; nas GPUs NVIDIA medidas, com memória pinned, esse modelo previu os jobs retidos com erro mediano de 0,5\% a 5,2\% e os jobs da replicação temporal com 0,4\% a 5,0\%.

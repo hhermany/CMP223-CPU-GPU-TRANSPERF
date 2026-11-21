@@ -611,3 +611,29 @@ diferença B − A, nunca pela razão") mostrou três problemas no relatório:
 
 **Próximo passo sugerido:** investigar a deriva entre jobs da Tupi4 em 64 e 256 MiB (relacionar com a data de cada
 job) e as formas com mais de um pico em 256 MiB.
+
+## Corte do relatório para 15 páginas — 21/11/2026, noite
+
+**Decisão do autor:** relatório com no máximo 15 páginas, sem contar as referências, até o professor indicar outro
+limite. O enunciado não fixa número de páginas. Os slides continuam com no máximo 8, por causa dos 10 minutos.
+
+**Feito:**
+
+- O relatório foi de 31 para cerca de 16,3 páginas de corpo.
+- Nada foi apagado. As seções e figuras secundárias foram para `report/material-complementar.tex`, um PDF separado
+  com o mesmo template:
+  - sistema × GPU;
+  - variabilidade entre execuções;
+  - campanhas complementares;
+  - replicação temporal;
+  - validação cruzada;
+  - alocação de variação;
+  - mecanismo da memória pageable;
+  - $n_{1/2}$ detalhado;
+  - tabelas de desvios, de resposta e da ficha antiga;
+  - figuras com razão no eixo.
+- As referências cruzadas entre os dois documentos usam o pacote `xr`.
+- A figura F2 passou a 4 linhas de 6 painéis, para ficar legível na largura da página.
+
+**Falta:** as seções que o autor reescreve (Discussão, Conclusões e Uso de IA) precisam caber em cerca de 2,5 páginas
+para fechar 15.

@@ -15,7 +15,7 @@ No conjunto das 160 condições, os primeiros lugares ficam assim: Poti2 em 102,
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figuras/e3/F1-ranking-pinned-H2D-K1.pdf}
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{figuras/e3/F1-ranking-pinned-H2D-K1.pdf}
 \caption{Tempo médio de uma transferência por host e tamanho (pinned, CPU$\rightarrow$GPU, K = 1), com IC95\% entre médias de job. Hosts na ordem do enlace PCIe, do pior para o melhor (Tabela~\ref{tab:ambiente}); eixo a partir de zero. As 16 combinações de memória, direção e K estão no atlas \texttt{entrega-e3/figuras/A1-ranking-todas-condicoes.pdf}.}
 \label{fig:ranking}
 \end{figure}
@@ -39,14 +39,14 @@ Mantivemos a média como estimativa principal e mostramos a mediana ao lado. A e
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figuras/e3/F2-histogramas-media-mediana.pdf}
+\includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{figuras/e3/F2-histogramas-media-mediana.pdf}
 \caption{Histogramas de todas as repetições dos jobs aprovados (pinned, CPU$\rightarrow$GPU, K = 1) em 1~KiB e 256~MiB, com 40 classes. Cada painel mostra do quantil 0,5\% ao 99,5\% do próprio host, para que poucos valores extremos não comprimam a forma; o número de medidas fora da janela está no painel. Linha cheia: média; tracejada: mediana, ambas de todas as medidas. A sensibilidade a 20 e 80 classes está em \texttt{entrega-e3/figuras/F2c-histogramas-sensibilidade-classes.pdf}.}
 \label{fig:histogramas}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figuras/e3/F3-boxplot-hosts.pdf}
+\includegraphics[width=\linewidth,height=0.24\textheight,keepaspectratio]{figuras/e3/F3-boxplot-hosts.pdf}
 \caption{Boxplot das mesmas medidas da Figura~\ref{fig:histogramas}. A caixa vai do 1º ao 3º quartil, o traço é a mediana e os pontos estão além de 1,5 IQR; nenhum foi excluído. O eixo começa em zero.}
 \label{fig:boxplot}
 \end{figure*}
@@ -61,15 +61,8 @@ Mantivemos a média como estimativa principal e mostramos a mediana ao lado. A e
 \paragraph{Uma configuração média não responde à pergunta.} A Aula 20 usa a mediana para descrever uma configuração típica. Testamos se um ``host médio'', a média das onze médias de host, representa algum host real. O critério, fixado antes de ver o resultado, foi um host ficar a até $\pm$10\% desse valor.
 \begin{itemize}
 \item Em 40 das 160 condições, nenhum host fica a $\pm$10\% do host médio; em mediana, só um.
-\item Em 1~KiB, o host médio leva 13,6~$\mu$s, entre 3,6 (Poti2) e 41,9 (Lunaris), e nenhum host real fica a $\pm$10\% dele (Tabela~\ref{tab:configmedia}).
+\item Em 1~KiB, o host médio leva 13,6~$\mu$s, entre 3,6 (Poti2) e 41,9 (Lunaris), e nenhum host real fica a $\pm$10\% dele (Tabela~\ref{C-tab:configmedia} do material complementar).
 \item A mediana dos onze é sempre um host real, mas sete hosts diferentes ocupam esse lugar, conforme a condição.
 \end{itemize}
 Como a pergunta é qual host copia mais rápido, mantemos os hosts separados em todos os resultados.
 
-\begin{table}[t]
-\caption{``Host médio'' (média das onze médias de host) contra os hosts reais; pinned, CPU$\rightarrow$GPU, K = 1, tempo em $\mu$s.}
-\label{tab:configmedia}
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\input{tabelas/e3/configuracao-media.tex}
-\end{table}

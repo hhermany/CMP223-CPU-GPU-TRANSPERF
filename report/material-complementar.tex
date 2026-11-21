@@ -1,0 +1,32 @@
+% Relatório final do CMP223 (Etapa 3) no template ACM, Primary Article Template 2.14, formato acmsmall.
+% Classe acmart.cls e estilo ACM-Reference-Format.bst da v2.14, os mesmos da Etapa 1 (tag etapa1-2026-09-10).
+% Cada seção está num arquivo em sections/; este arquivo só junta as partes. Compilar no Overleaf: pdfLaTeX + BibTeX.
+% Figuras e tabelas são geradas por código: analysis/figuras_relatorio.R e analysis/tabela_ambiente.py.
+\documentclass[acmsmall,nonacm]{acmart}
+\usepackage[portuguese]{babel}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xr}
+\externaldocument[R-]{relatorio}
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\long\def\acompletar#1{\begingroup\color{red}[A COMPLETAR: #1]\endgroup}
+\long\def\rascunho#1{\begingroup\color{blue}[RASCUNHO para o autor reescrever com as próprias palavras:] #1\endgroup}
+
+\title{Material complementar: Custo de transferências entre RAM e GPU em onze configurações do PCAD}
+\author{Henrique Hermany}
+\affiliation{\institution{PPGC, Instituto de Informática, UFRGS}\city{Porto Alegre}\country{Brasil}}
+\email{hhhermany@gmail.com}
+\renewcommand{\shortauthors}{Hermany}
+
+\begin{document}
+\begin{abstract}
+Seções do relatório da Etapa 3 movidas para cá, sem alteração, para que o texto principal fique em até 15 páginas. Referências com o prefixo R- apontam para o relatório principal.
+\end{abstract}
+\maketitle
+\section{Resultados complementares}
+\input{sections/c1-complementar}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{referencias}
+\end{document}
