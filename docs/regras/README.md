@@ -10,6 +10,9 @@ Ordem de leitura:
 3. `slides.md`: identidade visual e roteiro da apresentação final.
 4. `fluxo-de-trabalho.md`: papéis (construção, revisão, decisão), ciclo de revisão e proibições.
 5. `fontes.md`: as únicas fontes que valem como base.
+6. `coleta-e-controle.md`: regras de coleta, controle da plataforma, registro e checagem do workload (aulas 1 a 13,
+   anotações do autor, feedback do professor).
+7. `mapa-fontes.md`: cada arquivo do material do curso e a regra em que ele virou.
 
 Estado do trabalho: **só** `entrega-e3/CHECKLIST.md`. Histórico datado de decisões: `docs/CADERNO-ETAPA3-PILOTO-P20.md`.
 

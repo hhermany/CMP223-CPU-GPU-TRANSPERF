@@ -44,6 +44,13 @@ caderno datado.
 10. **Modelo de custo** t = c0 + α·K + B/β: só vale como aproximação. Mudanças de regime, como a Draco3 com
     parcelas de 16 KiB, e o diagnóstico de resíduos entram depois das aulas de regressão (23 a 30/11).
 
+## Arte de apresentar dados (Aula 19, `aula19-viz`)
+
+- Cada gráfico passa uma mensagem clara.
+- Sem poluição visual: nenhuma linha de grade, rótulo ou informação desnecessária.
+- Não misturar variáveis sem relação no mesmo gráfico. Nunca mais de um eixo y. Nunca pizza.
+- Economizar espaço nunca custa legibilidade. O leitor nunca precisa procurar o que um símbolo significa.
+
 ## Checklist de bons gráficos (Aula 19, `aula19-pdf2`): aplicar a toda figura antes de entregar
 
 Critério ARTE. Cada figura passa por esta lista, e o que não passar é corrigido ou justificado no texto.
