@@ -1,0 +1,42 @@
+job=839281 node=draco1 commit=ea7efb2e2e74820d3e67a55bd28d52cb5dbc7284 script=entrega-e3/R/ficha.R
+92bf42df26a62313aa988dc21c9584da09b6feb9a18fb19e5b52288442f77720  entrega-e3/R/ficha.R
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+      host   J lat_1KiB_us lat_ic_inf lat_ic_sup vazao_256MiB_GBs  c0_us
+1   beagle  15       8.238      8.102      8.374            3.179  2.149
+2   draco3  93      11.726     11.652     11.799            6.234  1.486
+3   blaise  12       9.572      9.460      9.684           10.071  1.677
+4    cidia  32       5.789      5.757      5.820            7.288  0.991
+5    hype5  22       9.850      9.785      9.914            9.083  0.994
+6    saude  13       6.998      6.893      7.103           12.006  1.097
+7   grace2 115       8.401      8.376      8.427           26.300  0.711
+8  lunaris  23      41.904     41.383     42.425           27.805  0.153
+9    poti2  22       3.563      3.532      3.594           23.882  0.305
+10  sirius  12      40.385     39.566     41.205           28.043 21.189
+11   tupi4  47       3.691      3.647      3.734           23.872  0.319
+   alfa_us_por_chamada beta_GBs erro_rel_mediano_modelo erro_rel_max_modelo
+1                6.700    3.090                   0.029               0.309
+2               11.287    6.192                   0.017               0.866
+3                8.185   10.237                   0.027               0.178
+4                5.391    7.174                   0.050               0.338
+5                9.185    8.926                   0.020               0.154
+6                6.306   12.001                   0.023               0.200
+7                8.226   26.174                   0.020               0.149
+8               18.919   26.908                   0.153               0.544
+9                3.444   23.650                   0.030               0.138
+10              16.725   29.380                   0.115               0.403
+11               3.539   23.457                   0.026               0.126
+   pageable_menos_pinned_256MiB_ms gp_ic_inf gp_ic_sup
+1                           11.320    10.838    11.802
+2                           49.457    49.394    49.520
+3                            2.750     2.352     3.149
+4                           21.122    21.057    21.186
+5                            3.783     3.627     3.939
+6                            8.382     8.137     8.627
+7                            7.304     7.298     7.309
+8                            4.793     4.415     5.172
+9                            6.742     6.729     6.756
+10                           5.184     5.160     5.207
+11                           6.121     6.099     6.144
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory

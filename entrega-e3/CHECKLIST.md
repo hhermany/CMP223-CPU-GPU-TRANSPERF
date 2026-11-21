@@ -14,7 +14,7 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 2 | Tabelas do ambiente: hosts do pior para o melhor enlace + fatores controlados/observados/não controlados | `tabelas/tabela-hosts.tex`, `tabelas/tabela-fatores.tex` | ✔ campanha 28/10 · refazer com campanha 2 |
 | 3 | Média ou mediana (Aula 20): histogramas + 3 critérios + decisão | `figuras/F2-histogramas-media-mediana.pdf`, `tabelas/decisao-media-mediana.tex` | ✔ campanha 28/10 · falta o parágrafo do Henrique |
 | 4 | Causa das distribuições bimodais | — | pendente |
-| 5 | Ficha de cada host (modelo linear, aulas 23-30/11) | — | pendente |
+| 5 | Ficha de cada host: latência 1 KiB, vazão 256 MiB, modelo t = c0 + α·K + B/β e ganho do pinned por blocking | `tabelas/ficha-hosts.tex` | ✔ campanha 28/10 · revisar o modelo após as aulas 23-30/11 |
 | 6 | Precisão por host só com jobs aprovados (meta ±5%) | `tabelas/precisao-por-host.csv` | ✔ campanha 28/10 · refazer com campanha 2 |
 | 7 | Verificação das medidas (gráficos V1-V4, taxa de rejeição) | `dados/<campanha>/verificacao-*.png` → copiar as escolhidas para `figuras/` | ✔ campanha 28/10 · campanha 2 rodando |
 | 8 | Caderno final Rmd (código + interpretação do Henrique) | — | pendente |
