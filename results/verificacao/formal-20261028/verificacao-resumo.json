@@ -1,0 +1,105 @@
+{
+ "versao": "verificacao-medidas-v1",
+ "campanha": "dados/campanhas/formal-20261028",
+ "registro": "registro-formal.jsonl",
+ "jobs": 442,
+ "regras": {
+  "LIMITE_R1": 0.1,
+  "LIMITE_R2": 0.1,
+  "MIN_ANTERIORES": 5
+ },
+ "reprovados": 36,
+ "por_R1": 26,
+ "por_R2": 12,
+ "por_host": {
+  "beagle": {
+   "jobs": 19,
+   "reprovados": [
+    4,
+    6,
+    7,
+    10
+   ]
+  },
+  "blaise": {
+   "jobs": 13,
+   "reprovados": [
+    7
+   ]
+  },
+  "cidia": {
+   "jobs": 41,
+   "reprovados": [
+    2,
+    4,
+    7,
+    11,
+    14,
+    16,
+    22,
+    25,
+    31
+   ]
+  },
+  "draco3": {
+   "jobs": 93,
+   "reprovados": []
+  },
+  "grace2": {
+   "jobs": 115,
+   "reprovados": []
+  },
+  "hype5": {
+   "jobs": 23,
+   "reprovados": [
+    6
+   ]
+  },
+  "lunaris": {
+   "jobs": 28,
+   "reprovados": [
+    7,
+    10,
+    15,
+    18,
+    20
+   ]
+  },
+  "poti2": {
+   "jobs": 25,
+   "reprovados": [
+    1,
+    13,
+    25
+   ]
+  },
+  "saude": {
+   "jobs": 22,
+   "reprovados": [
+    4,
+    5,
+    9,
+    10,
+    13,
+    15,
+    16,
+    19,
+    20
+   ]
+  },
+  "sirius": {
+   "jobs": 12,
+   "reprovados": []
+  },
+  "tupi4": {
+   "jobs": 51,
+   "reprovados": [
+    1,
+    8,
+    36,
+    43
+   ]
+  }
+ },
+ "taxa_rejeicao": 0.08144796380090498
+}

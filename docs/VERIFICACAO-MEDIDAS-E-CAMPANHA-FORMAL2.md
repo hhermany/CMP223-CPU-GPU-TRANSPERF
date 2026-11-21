@@ -149,3 +149,8 @@ A campanha de 28/10 levou cerca de 35 h, limitada pela Draco3 na partição shar
   razão.
 - **Hosts em ordem de hardware.** Na tabela e nos gráficos, os hosts ficam do pior para o melhor (geração e
   largura PCIe, GPU). O eixo Y é o tempo medido, começando do zero.
+
+## Registro de execução (21/11/2026)
+
+- Verificação oficial da campanha de 28/10 no PCAD: job Slurm **838997** (draco1, CPU, 9 min 34 s, COMPLETED/0). Resultado igual ao cálculo prévio: 36 de 442 jobs reprovados (8,1%), 26 por R1 e 12 por R2. Saídas versionadas em `results/verificacao/formal-20261028/` (`verificacao-jobs.csv`, `verificacao-resumo.json`, gráficos V1 a V4). Os arquivos `verificacao-celulas.csv.gz` e `verificacao-amostras.csv.gz` (24 MB) ficam fora do Git e são regenerados pelo mesmo comando.
+- Campanha formal 2: snapshot `~/cmp223-etapa3-runs/formal2-20261121` (commit de origem 539d0e9). Teste de ponta a ponta na Sirius: job 838998, índice 1, gravou `verificacao.json` e o resumo no registro (aprovado; R1 = 6,25% das condições). Depois disso, os outros 10 hosts foram submetidos (índice 1 de cada um, encadeamento automático).
