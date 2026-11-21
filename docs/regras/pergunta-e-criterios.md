@@ -1,0 +1,54 @@
+# Pergunta e critérios de avaliação
+
+## Pergunta de pesquisa (proposta da Etapa 1, não muda)
+
+Como o custo da transferência RAM→GPURAM varia com o tamanho do buffer (B), o modo da memória host (M:
+pageable ou pinned), a granularidade das cópias (K chamadas) e a direção (D), nas plataformas do PCAD?
+
+## O que a Etapa 3 precisa responder (feedback da Etapa 2)
+
+Com 11 hosts, GPUs, gerações e larguras de PCIe diferentes, **qual host copia mais rápido em cada uma das 160
+condições, com IC95%**. Isso não substitui a pergunta da proposta: é a resposta direta que faltou na Etapa 2.
+Toda peça da entrega precisa ajudar a responder uma das duas perguntas. Se não ajuda, não entra.
+
+**Take away** (ainda a confirmar com a campanha 2): o host mais rápido depende do tamanho da cópia. Poti2 vai de
+1 KiB a 1 MiB, Grace2 de 4 a 16 MiB e Sirius de 64 a 256 MiB. Os hosts Gen2/Gen3 nunca lideram.
+
+## Notas até aqui
+
+| Etapa | Nota | Peso |
+|---|---|---|
+| E1 | 8,4 | 10 |
+| E2 | 6,8 | 20 |
+| E3 | ? | 70 |
+
+Meta: E3 ≥ 8,5. Abaixo de 7,57 o conceito final cai para C.
+
+Onde a E2 perdeu nota, e por quê:
+
+- **DIFF 0:** não houve slide de dificuldades.
+- **LITERAL 4:** a interpretação foi escrita por agentes e não pelo autor.
+- **REPRO 6:** não havia um comando único e testado.
+- **PRES 6 e OPIN 6:** slides densos, razões no eixo, sem take away, respostas fracas na sabatina.
+
+## Critérios da Etapa 3 (peso)
+
+| Critério | Peso | O que precisa aparecer |
+|---|---|---|
+| DESC | 2 | Tabela dos 11 hosts, do pior para o melhor enlace; diagrama do workflow |
+| RESUL | 6 | Ranking com IC em cada regime; tempo com eixo a partir do zero; resposta direta |
+| DISC | 2 | Limitações: sistemas completos, deriva, caudas, base dos dados |
+| CONCL | 4 | 3 recomendações com número e IC (texto do autor) |
+| REPRO | 4 | Um comando dos dados brutos até figuras e tabelas, testado numa cópia limpa |
+| DOE | 4 | Fatores, níveis, réplicas, aleatorização, J por host e por quê |
+| LIT | 4 | Caderno com cada gráfico seguido da interpretação do autor |
+| BOAS | 4 | Verificação das medidas, taxa de rejeição, comparação das duas campanhas |
+| DSBOX | 4 | Pipeline tidy (R/tidyverse) visível |
+| ARTE | 4 | Checklist de bons gráficos aplicado a todas as figuras |
+| STAT | 4 | Histograma antes da média; média ou mediana justificada; COV; blocking por diferença |
+| MODEL | 2 | Modelo linear revisto com as aulas de regressão; diagnóstico de resíduos |
+| REV | 4 | Introdução curta: motivação, pergunta, contribuição |
+| FORM | 2 | Template ACM compilando sem erro e sem marcas de pendência |
+| RELAT | 6 | Relatório com uma mensagem, figuras legíveis, tamanho a definir pelo autor |
+| APRES | 4 | No máximo 8 slides, take away no 1º e no último, slide de dificuldades, ensaio cronometrado |
+| OPIN | 10 | Tudo acima, mais o domínio do autor na sabatina |

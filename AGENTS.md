@@ -1,3 +1,16 @@
+# Regras vigentes (Etapa 3, desde 21/11/2026)
+
+**Antes de qualquer ação, ler `docs/regras/README.md` e os arquivos que ele indica.** Eles valem sobre tudo o que
+vem abaixo neste arquivo, que é histórico das Etapas 1 e 2.
+
+- Estado do trabalho: só `entrega-e3/CHECKLIST.md`. Histórico datado: `docs/CADERNO-ETAPA3-PILOTO-P20.md`.
+- Papéis e ciclo de revisão: `docs/regras/fluxo-de-trabalho.md`. Quem revisa não edita `entrega-e3/`, `report/`,
+  scripts nem campanhas. Registra achados em `~/cmp223-revisao/ACHADOS.md`, fora do repositório.
+- Regras de gráficos e de estatística: `docs/regras/graficos-e-estatistica.md`. Slides: `docs/regras/slides.md`.
+- Sem fonte (aula, dados, Git), não se afirma. O autor escreve a interpretação, a conclusão e as recomendações.
+
+---
+
 > **Prioridade 21/11/2026:** ler `docs/CONTINUIDADE-CODEX-CLAUDE-ETAPA3.md` e `docs/AULAS-16-18-NOV-2026.md` antes das passagens históricas. Contrato atual do autor: **10 minutos e 6–8 slides totais**, substituindo o número anterior. Manter fontes, dados, evidências e alterações de outra sessão.
 
 # Leia primeiro

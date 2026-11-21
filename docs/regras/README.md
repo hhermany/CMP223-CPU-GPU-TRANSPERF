@@ -1,0 +1,30 @@
+# Regras da Etapa 3 (vigentes a partir de 21/11/2026)
+
+Quem for trabalhar neste projeto, pessoa ou agente, lê esta pasta inteira **antes de qualquer ação**. Tudo o que
+contradiz esta pasta perde. Documentos antigos em `docs/` são histórico.
+
+Ordem de leitura:
+
+1. `pergunta-e-criterios.md`: o que o trabalho responde e como será avaliado.
+2. `graficos-e-estatistica.md`: regras fixas das aulas e do feedback para todo número, tabela e gráfico.
+3. `slides.md`: identidade visual e roteiro da apresentação final.
+4. `fluxo-de-trabalho.md`: papéis (construção, revisão, decisão), ciclo de revisão e proibições.
+5. `fontes.md`: as únicas fontes que valem como base.
+
+Estado do trabalho: **só** `entrega-e3/CHECKLIST.md`. Histórico datado de decisões: `docs/CADERNO-ETAPA3-PILOTO-P20.md`.
+
+## Regras que valem para tudo
+
+- **Nada sem fonte.** Toda afirmação de resultado aponta para um arquivo de dados ou de tabela gerado pelo
+  pipeline. Toda regra de método aponta para uma aula ou para o feedback (`fontes.md`). Sem fonte, não se afirma:
+  pergunta-se ao autor.
+- **Nada some.** Dados, jobs reprovados, versões anteriores e o trabalho já feito não são apagados nem
+  desconstruídos. Uma peça só é refeita quando um problema registrado justifica; o resto continua como está.
+- **Peça pronta é a peça final na pasta `entrega-e3/` ou `report/`**, gerada por `sbatch entrega-e3/construir.sbatch`.
+  Texto descrevendo o que será feito não conta como pronto.
+- **Pronto = revisado.** Só ganha ✔ no checklist o que passou pela revisão (`fluxo-de-trabalho.md`).
+- **O autor escreve a interpretação.** Os parágrafos de interpretação, a conclusão e as recomendações são do
+  Henrique (critério LIT: "interpretação humana"). Os agentes preparam dados, figuras e perguntas-guia, e não
+  escrevem esse texto por ele.
+- **Respostas ao autor:** em português, curtas e diretas. Primeiro o resultado, depois o próximo passo.
+- **Prazo:** Moodle até 13/12/2026, 23:59 (envio feito pelo autor). Apresentação em 14 ou 16/12.
