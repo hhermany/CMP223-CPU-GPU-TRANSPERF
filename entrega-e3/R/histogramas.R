@@ -23,6 +23,18 @@ p <- ggplot(x, aes(us)) + geom_histogram(bins = 40, fill = "grey55") +
   theme_bw(base_size = 8) + theme(legend.position = "top", axis.text.x = element_text(angle = 60, hjust = 1))
 ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 16, height = 4.5, device = cairo_pdf)
 ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 16, height = 4.5, dpi = 170)
+# F2s: versão para slide, 4 hosts (os três líderes do recorte central e um com dois picos), letras maiores.
+xs <- x |> filter(host %in% c("poti2", "grace2", "sirius", "hype5")) |> mutate(host = droplevels(host))
+ls <- lin |> filter(host %in% levels(xs$host))
+ps <- ggplot(xs, aes(us)) + geom_histogram(bins = 40, fill = "grey55") +
+  geom_vline(data = ls, aes(xintercept = media, colour = "média"), linewidth = .7) +
+  geom_vline(data = ls, aes(xintercept = mediana, colour = "mediana"), linewidth = .7, linetype = "dashed") +
+  facet_wrap(tamanho ~ host, scales = "free", ncol = 4) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
+  scale_colour_manual(values = c("média" = "#b2182b", "mediana" = "#2166ac")) +
+  labs(x = "tempo de uma transferência (µs)", y = "medidas", colour = NULL) +
+  theme_bw(base_size = 15) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
+ggsave(file.path(fig, "F2s-histogramas-slide.png"), ps, width = 12, height = 5, dpi = 170)
 # Tabela da decisão com os números de todas as 1.760 combinações host × condição.
 rk <- read_csv(file.path(tab, "ranking-host-condicao.csv"), show_col_types = FALSE)
 d <- tibble(

@@ -19,5 +19,5 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 7 | Verificação das medidas (gráficos V1-V4, taxa de rejeição) | `dados/<campanha>/verificacao-*.png` → copiar as escolhidas para `figuras/` | ✔ campanha 28/10 · campanha 2 rodando |
 | 8 | Caderno final Rmd (código + interpretação do Henrique) | — | pendente |
 | 9 | Relatório ACM | `report/` → PDF aqui | pendente |
-| 10 | Slides (6 a 8) com take away, workflow e dificuldades | — | pendente |
+| 10 | Slides (8): take away no 1º e no último, workflow, hosts, resultado, média e verificação, ficha, dificuldades | `slides/CMP223-E3-GrupoH-apresentacao.pptx` (+ .pdf), gerados por `node entrega-e3/slides/gerar_slides.js` | ✔ campanha 28/10 · regerar com campanha 2 · ensaiar |
 | 11 | Pacote .tgz final conferido numa cópia limpa | — | pendente |

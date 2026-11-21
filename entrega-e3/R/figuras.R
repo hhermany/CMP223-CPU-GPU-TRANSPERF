@@ -10,7 +10,7 @@ rotulo_b <- function(b) ifelse(b >= 2^20, paste(b / 2^20, "MiB"), paste(b / 2^10
 r <- r |> mutate(host = factor(host, levels = ordem),
                  tamanho = factor(rotulo_b(bytes), levels = unique(rotulo_b(sort(unique(bytes))))),
                  destaque = ifelse(rank == 1, "mais rápido", "demais"))
-painel <- function(d, titulo) {
+painel <- function(d, titulo, base = 10) {
   ggplot(d, aes(host, media, fill = destaque)) +
     geom_col(width = .7) +
     geom_errorbar(aes(ymin = ic_inf, ymax = ic_sup), width = .3, linewidth = .4) +
@@ -19,7 +19,7 @@ painel <- function(d, titulo) {
     scale_fill_manual(values = c("mais rápido" = "#1b7837", "demais" = "grey65")) +
     labs(x = NULL, y = "tempo médio da transferência (µs)", fill = NULL, title = titulo,
          caption = "Barra = média das médias por job (jobs aprovados na verificação); traço = IC95%. Hosts do pior para o melhor enlace PCIe.") +
-    theme_bw(base_size = 10) +
+    theme_bw(base_size = base) +
     theme(axis.text.x = element_text(angle = 60, hjust = 1), legend.position = "top", panel.grid.major.x = element_blank())
 }
 # F1: a figura central (cópia CPU→GPU, memória pinned, uma chamada).
@@ -28,6 +28,9 @@ ggsave(file.path(out, "F1-ranking-pinned-H2D-K1.pdf"),
        painel(f1, "Qual host transfere mais rápido? CPU→GPU, memória pinned, 1 chamada"), width = 11, height = 5.5, device = cairo_pdf)
 ggsave(file.path(out, "F1-ranking-pinned-H2D-K1.png"),
        painel(f1, "Qual host transfere mais rápido? CPU→GPU, memória pinned, 1 chamada"), width = 11, height = 5.5, dpi = 200)
+# F1s: mesma figura com letras maiores, para o slide (sem título; o slide tem o seu).
+ggsave(file.path(out, "F1s-ranking-slide.png"),
+       painel(f1, NULL, base = 15) + labs(caption = NULL) + theme(legend.position = "none"), width = 12, height = 6, dpi = 170)
 # A1: atlas com as 16 combinações (memória × direção × K), uma página cada, para o caderno/anexo.
 cairo_pdf(file.path(out, "A1-ranking-todas-condicoes.pdf"), width = 11, height = 5.5, onefile = TRUE)
 for (g in split(r, list(r$memoria, r$direcao, r$k), drop = TRUE)) {
