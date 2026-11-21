@@ -241,6 +241,21 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
         v=verificar(campaigns[0],anteriores(root,a.node,index))
         (out/'verificacao.json').write_text(json.dumps(v,indent=1,ensure_ascii=False)+'\n')
         result['verificacao']={k:v[k] for k in v if k!='condicoes_detalhe'}
+        if plan['verificacao'].get('graficos'):
+            # Gráficos de verificação do job em R (Aula 22; anotação de 18/11), com a decisão R1/R2 escrita na figura.
+            from verificar_medidas import LIMITE_R1,LIMITE_R2
+            pc=lambda x:f'{100*x:.1f}%'.replace('.',',')
+            dec=('REPROVADO' if v['reprovado'] else 'APROVADO')+' · R1 '+pc(v['R1_frac'])+' das condições (limite '+pc(LIMITE_R1)+') · R2 '+\
+                ('não aplicada: menos de 5 jobs anteriores' if v['R2_frac'] is None else pc(v['R2_frac'])+' das condições (limite '+pc(LIMITE_R2)+')')
+            titulo=a.node+' · job '+job+' · índice '+str(index)+' · '+plan.get('campaign',CAMPAIGN)
+            wf=campaigns[0].parent/'warmup-rounds.csv'
+            g=subprocess.run(['bash',str(root/'workflow/rscript-guix.sbatch'),str(root/'analysis/graficos_verificacao_job.R'),
+                str(campaigns[0]),str(wf) if wf.exists() else '-',str(out/'verificacao-graficos'),titulo,dec],
+                capture_output=True,text=True)
+            (out/'verificacao-graficos.log').write_text(g.stdout+g.stderr)
+            if g.returncode or not (out/'verificacao-graficos.png').exists():
+                raise RuntimeError('Verification plots failed; see verificacao-graficos.log')
+            result['verificacao']['graficos']='verificacao-graficos.pdf'
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 

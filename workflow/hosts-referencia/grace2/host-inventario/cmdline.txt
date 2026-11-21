@@ -1,0 +1,1 @@
+BOOT_IMAGE=/boot/vmlinuz-6.1.38+ root=UUID=b8839699-6ef4-4474-bbde-0854385c7d6f ro quiet intel_pstate=disable

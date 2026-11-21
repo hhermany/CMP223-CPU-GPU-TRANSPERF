@@ -108,6 +108,22 @@
     ],
     "fonte": "workflow/hosts-referencia/draco3/descricao.json"
   },
+  "grace2": {
+    "gpu_medida": "0012:01:00.0",
+    "jobs_com_essa_gpu": 118,
+    "gpus": [
+      {
+        "bus_id": "0012:01:00.0",
+        "vendor": "nvidia",
+        "device_id": "0x26b9",
+        "numa_node": "1",
+        "max_link_speed": "16.0 GT/s PCIe",
+        "max_link_width": "16",
+        "current_link_width": "16"
+      }
+    ],
+    "fonte": "workflow/hosts-referencia/grace2/descricao.json"
+  },
   "hype5": {
     "gpu_medida": "0000:83:00.0",
     "jobs_com_essa_gpu": 24,

@@ -35,23 +35,29 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 17 | Comparações por diferença no mesmo job (blocking), nunca por razão: memória, direção e K | Aula 21; feedback E2 (sem razão no eixo) | `R/contrastes.R` → `figuras/G1-*`, `G2-*`, `G3-*`, `tabelas/contraste-*.csv` | ✔ campanha 28/10 · no relatório (seções 5.6 a 5.8) |
 | 18 | Seção de dificuldades e soluções no relatório | Critério DIFF (nota 0 na E2) | `report/sections/06a-dificuldades.tex` | ✔ |
 | 19 | Caderno final renderizado (código + espaço para a interpretação do Henrique) | Critérios LIT e DSBOX | `caderno/caderno-e3.html` | ✔ estrutura · falta o texto do Henrique |
-| 20 | Reprodução numa cópia limpa do Git, com um comando | Critério REPRO (nota 6 na E2) | `testar-copia-limpa.sbatch` | em teste · 1ª tentativa achou 2 falhas, já corrigidas |
+| 20 | Reprodução numa cópia limpa do Git, com um comando | Critério REPRO (nota 6 na E2) | `testar-copia-limpa.sbatch` | passou (job 839331: tabelas iguais) · pronta para revisão |
 | 21 | Robustez do ranking: influência de um job, dependência entre jobs, lista das falhas de precisão | Aulas 21 e 22 | `R/robustez.R` → `tabelas/robustez-*.csv`, `tabelas/precisao-falhas.csv` | ✔ campanha 28/10 · no relatório (5.1) |
 | 22 | Histogramas sem compressão pelos extremos (janela do quantil 0,5% ao 99,5%, contagem fora) e sensibilidade a 20 e 80 classes | Aula 19 (largura de classe); Aula 20 | `figuras/F2-*`, `figuras/F2c-*` | ✔ campanha 28/10 |
 | 23 | Ranking com os experimentos visíveis: média de cada job como ponto (`geom_jitter`), junto da média e do IC | Anotação de aula de 18/11 | `figuras/F1-*` | pendente |
 | 24 | Declaração de uso de IA com os 6 itens do enunciado, no relatório e na apresentação | `Projeto.pdf`, seção 5.3 | `report/`, `slides/` | pendente (rascunho do autor) |
-| 25 | Gráficos em R gerados no próprio workflow para validar cada experimento (hoje a verificação no job é numérica) | Anotação de aula de 18/11 | `workflow/` | pendente, a decidir |
-| 16 | Campanha 2: verificação, comparação com a de 28/10, precisão com aprovados, refazer 1-15 | Aula 22; decisão de 21/11 | — | rodando · checagem agendada |
+| 25 | Gráficos em R gerados no próprio workflow para validar cada experimento: sequência, lag, histograma, QQ e perfil por repetição, com a decisão R1/R2 na figura | Anotação de aula de 18/11; Aula 22 | `analysis/graficos_verificacao_job.R`, chamado por `scripts/executar_piloto_v3.py` (plano com `verificacao.graficos`) | pronta para revisão · testado no PCAD (jobs 839508 e 839509) |
+| 16 | Campanha 2: verificação, comparação com a de 28/10, precisão com aprovados, refazer 1-15 | Aula 22; decisão de 21/11 | — | interrompida em 21/11 (aquecimento misturado aos dados); substituída pela campanha 3, item 29 |
+| 26 | Aquecimento fora dos dados formais: R passadas completas pela grade, gravadas só em `warmup-rounds.csv` (benchmark v3.1) | Aula 22 (réplicas independentes); decisão do autor de 21/11 | `benchmark/v3/`, `scripts/validar_aquecimento.py`, `benchmark/v3/validar-aquecimento.sbatch` | ✔ validado em GPU: blaise 839480/839505 (CUDA), sirius 839481/839506 (HIP) |
+| 27 | Workload em qualquer host: detecção, inventário e checagem antes de medir; GPU fixada pelo endereço PCI (v3.2) | Aula 13 e anotação da aula 13; pedido do autor | `scripts/preflight_host.py`, `workflow/descrever-host.sbatch`, `workflow/hosts-referencia.json` | pronta para revisão · referência de 9 hosts igual à tabela da E2; tupi4 na fila; poti2 fora do ar |
+| 28 | Tempo limite do job (walltime) com as passadas de aquecimento | consequência do item 26 | `scripts/submeter_piloto_v3.py` | pendente |
+| 29 | Job de teste com tudo junto; piloto para escolher R; campanha 3 | Aula 13 (2 fases); Aula 22 | `workflow/` | pendente, nesta ordem |
 
-## Ordem de trabalho (não pular, não desfazer)
+## Ordem de trabalho (não pular, não desfazer; vigente desde 21/11, 19:40)
 
-1. Item 9: integrar ao relatório as peças 1 a 15, sem apagar a caracterização da pesquisa (pergunta da E1, fatores,
-   hipóteses). Marcar com `\rascunho{}` o texto de interpretação que o Henrique precisa reescrever.
-2. Item 16: quando a campanha 2 terminar, rodar `construir.sbatch` nela e comparar as duas campanhas.
-3. Item 5: rever o modelo depois das aulas de regressão (23 a 30/11).
-4. Item 8: caderno final com espaço para a interpretação do Henrique.
-5. Item 10: slides sobre o deck da E2 (mesmas cores e layout), só quando o Henrique liberar.
-6. Item 11: pacote final.
+O norte é a E2 entregue mais as notas dela (`docs/regras/norte-etapa2.md`). Nenhuma campanha roda antes do passo 6.
+
+1. ✔ Checagem e registro do host no workload (item 27).
+2. ✔ Gráficos de verificação em R no fim de cada job (item 25).
+3. Walltime com o aquecimento (item 28).
+4. Job de teste com tudo junto (item 29).
+5. Piloto para escolher o número de passadas de aquecimento (item 29).
+6. Campanha 3 nos 11 hosts (item 29).
+7. Relatório e slides a partir dos da E2, corrigindo cada linha de `norte-etapa2.md` (itens 9, 10, 23, 24).
 
 ## Corte do relatório: meta de no máximo 15 páginas sem as referências (decisão do autor, 21/11)
 

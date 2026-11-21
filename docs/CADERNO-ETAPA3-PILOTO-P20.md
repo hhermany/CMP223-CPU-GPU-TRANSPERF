@@ -637,3 +637,26 @@ limite. O enunciado não fixa número de páginas. Os slides continuam com no m�
 
 **Falta:** as seções que o autor reescreve (Discussão, Conclusões e Uso de IA) precisam caber em cerca de 2,5 páginas
 para fechar 15.
+
+## 21/11/2026, noite: aquecimento separado, workload em qualquer host, gráficos por job
+
+- **Decisão do autor:** o aquecimento não pode estar junto das medidas formais. A campanha 2 foi interrompida (lista
+  em `~/cmp223-etapa3-runs/formal2-20261121/interrompida-20261121.txt`); os dados dela ficam guardados.
+- **Benchmark v3.1 (commit 43c8a14):** `--warmup-rounds R --warmup-out` faz R passadas completas pelas 160
+  condições, no mesmo processo e no mesmo job, antes das 30 repetições. As linhas vão só para `warmup-rounds.csv`
+  (repetição <= 0). Gerador próprio: a ordem formal da semente não muda. R = 0 reproduz a v3.
+- **Por que dentro do job:** o nó é exclusivo do início ao fim do job. Entre dois jobs ele pode ir para outro
+  usuário; por isso cada job faz o seu próprio aquecimento.
+- **Achado (v3.2, commit 25da557):** com `--exclusive` o Slurm expõe todas as GPUs do nó (blaise 4; beagle, cidia,
+  hype5, lunaris e saude 2). O benchmark media a "GPU 0" escolhida pelo driver; na lunaris era a 2ª pelo barramento.
+  Nas campanhas cada host mediu sempre a mesma GPU, mas sem controle. Agora a GPU é fixada por `--pci-bus-id` (a
+  mesma das campanhas anteriores) e conferida em todas as linhas.
+- **Checagem do host (`scripts/preflight_host.py`):** detecta GPU, fabricante, enlace e NUMA pelo sysfs, grava o
+  inventário (aula 13) e impede a medição se algo não bate com `workflow/hosts-referencia.json`. A referência de 9
+  hosts bate com a tabela da E2.
+- **Gráficos por job (`analysis/graficos_verificacao_job.R`):** sequência, lag, histograma, QQ e perfil por
+  repetição, com a decisão R1/R2 escrita na figura. Teste no PCAD (job 839509, validação da blaise, N = 3, R = 2):
+  as passadas de aquecimento ficam em média +2,1% e +1,1% acima da mediana formal, e as formais perto de 0,2%. É
+  só um indício; quem escolhe R é o piloto.
+- **Correção de diagnóstico:** o DIFF 0 da E2 não foi falta de slide. O slide 9 existia e foi apresentado
+  (Henrique). Registrado em `docs/regras/norte-etapa2.md`.
