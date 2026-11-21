@@ -4,17 +4,14 @@ Só estas fontes sustentam regras e afirmações. Se algo não está aqui, nem n
 
 ## Aulas e materiais do curso
 
-| Aula | Assunto | Onde está |
-|---|---|---|
-| 13 | Metodologia em 2 fases (piloto, depois formal) | `docs/fontes/aulas/` (a preencher pelo autor) |
-| 19 | Arte da apresentação de dados; checklist de bons gráficos | `docs/fontes/aulas/` |
-| 20 (16/11) | Sumário de dados medidos: valor esperado, média, mediana, COV, SIQR, quantis | `docs/fontes/aulas/`; resumo em `docs/AULAS-16-18-NOV-2026.md` |
-| 21 (18/11) | Comparar alternativas com IC; blocking pela diferença | idem |
-| 22 (18/11) | Verificação das medidas; taxa de rejeição; roteiro do Jain em 9 passos | idem |
-| 23 a 26 (23/11 a 07/12) | Regressão, diagnóstico, modelos lineares, fatorial com replicação | a preencher após cada aula |
+O material completo fica em `~/cmp223-fontes/` no PCAD (fora do Git), com cópia em texto de cada PDF em `texto/`.
+O índice está em `docs/fontes/INDICE.md`: correspondência entre aula, encontro e arquivo, e anotações do autor.
 
-- **Anotações do autor em cada aula:** `docs/fontes/anotacoes/`, um arquivo por aula, com o texto do autor.
-- **Enunciado e critérios da Etapa 3:** `docs/fontes/enunciado/`.
+- **Enunciado (`Projeto.pdf`):** requisitos das três etapas, critérios e pesos, template ACM, reprodutibilidade,
+  declaração de uso de IA e entrega.
+- **Cronograma:** encontros 23 a 25 (23/11 a 30/11) sobre regressão e modelos lineares; apresentação final em
+  14 ou 16/12.
+- **Anotações do autor:** uma por aula, em `~/cmp223-fontes/original/Anotacoes/`.
 - **Feedback e notas da Etapa 2:** `docs/FEEDBACK-ETAPA2-E-RUMO-ETAPA3.md`. As notas por critério estão em
   `pergunta-e-criterios.md`.
 - **Livro-base:** Jain, *The Art of Computer Systems Performance Analysis* (1991).

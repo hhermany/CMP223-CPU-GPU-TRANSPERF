@@ -38,6 +38,9 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 20 | Reprodução numa cópia limpa do Git, com um comando | Critério REPRO (nota 6 na E2) | `testar-copia-limpa.sbatch` | em teste · 1ª tentativa achou 2 falhas, já corrigidas |
 | 21 | Robustez do ranking: influência de um job, dependência entre jobs, lista das falhas de precisão | Aulas 21 e 22 | `R/robustez.R` → `tabelas/robustez-*.csv`, `tabelas/precisao-falhas.csv` | ✔ campanha 28/10 · no relatório (5.1) |
 | 22 | Histogramas sem compressão pelos extremos (janela do quantil 0,5% ao 99,5%, contagem fora) e sensibilidade a 20 e 80 classes | Aula 19 (largura de classe); Aula 20 | `figuras/F2-*`, `figuras/F2c-*` | ✔ campanha 28/10 |
+| 23 | Ranking com os experimentos visíveis: média de cada job como ponto (`geom_jitter`), junto da média e do IC | Anotação de aula de 18/11 | `figuras/F1-*` | pendente |
+| 24 | Declaração de uso de IA com os 6 itens do enunciado, no relatório e na apresentação | `Projeto.pdf`, seção 5.3 | `report/`, `slides/` | pendente (rascunho do autor) |
+| 25 | Gráficos em R gerados no próprio workflow para validar cada experimento (hoje a verificação no job é numérica) | Anotação de aula de 18/11 | `workflow/` | pendente, a decidir |
 | 16 | Campanha 2: verificação, comparação com a de 28/10, precisão com aprovados, refazer 1-15 | Aula 22; decisão de 21/11 | — | rodando · checagem agendada |
 
 ## Ordem de trabalho (não pular, não desfazer)

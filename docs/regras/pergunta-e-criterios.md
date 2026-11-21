@@ -31,6 +31,26 @@ Onde a E2 perdeu nota, e por quê:
 - **REPRO 6:** não havia um comando único e testado.
 - **PRES 6 e OPIN 6:** slides densos, razões no eixo, sem take away, respostas fracas na sabatina.
 
+## Exigências do enunciado que valem para toda a entrega (`Projeto.pdf`)
+
+- **Requisitos mínimos da Etapa 3:**
+  - ambiente, ferramentas e métodos;
+  - resultados finais;
+  - discussão crítica com interpretação, validação e limitações;
+  - conclusões e recomendações com implicações práticas.
+- **Relatório:** template ACM *Primary Article* 2.14 (`sample-acmsmall.tex`). O enunciado **não fixa número de
+  páginas**: o tamanho é decisão do autor.
+- **Reprodutibilidade:** qualquer conclusão precisa ser auditável por cadernos que vão do projeto experimental à
+  análise.
+- **Uso de IA:** permitido, mas declarado no relatório **e nas apresentações**, com os 6 itens:
+  1. identificação do agente;
+  2. condições de uso (autonomia plena ou passo a passo);
+  3. dados fornecidos;
+  4. metodologia de uso e critérios para aceitar, rejeitar ou editar as respostas;
+  5. como foi feita a verificação humana;
+  6. quais seções, códigos ou resultados foram produzidos com IA.
+- **Entrega:** um .tgz com o diretório de trabalho inteiro, versionado.
+
 ## Critérios da Etapa 3 (peso)
 
 | Critério | Peso | O que precisa aparecer |

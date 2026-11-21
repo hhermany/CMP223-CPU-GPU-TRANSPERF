@@ -1,8 +1,7 @@
 # Fontes do curso
 
-- `aulas/`: PDFs dos slides de cada aula, com o nome `aulaNN-assunto.pdf`.
-- `anotacoes/`: anotações do autor em cada aula, em texto, com o nome `AAAA-MM-DD-aulaNN.md`.
-- `enunciado/`: enunciado e critérios de avaliação da Etapa 3.
+O material do curso (slides do professor, enunciado, cronograma, notas, feedback e pacotes entregues nas Etapas 1 e
+2) fica **fora do Git**, em `~/cmp223-fontes/` no PCAD, com cópia em texto de cada PDF em `~/cmp223-fontes/texto/`.
+O índice, com o que cada arquivo cobre e a correspondência entre aula e encontro, está em `INDICE.md`, nesta pasta.
 
-São a base de toda regra de método (`docs/regras/fontes.md`). Se o repositório ficar público, os PDFs das aulas
-saem daqui e ficam só com o autor.
+Regra (`docs/regras/fontes.md`): toda regra de método cita o arquivo e o encontro de onde vem.

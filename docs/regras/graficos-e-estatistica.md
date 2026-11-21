@@ -15,7 +15,9 @@ caderno datado.
    - mostrar a sensibilidade (por exemplo, 20 e 80 classes);
    - quando poucos extremos comprimem a forma, usar uma janela declarada (quantil 0,5% a 99,5%) e escrever
      quantas medidas ficaram fora. Nada é excluído.
-6. Toda figura tem unidade nos eixos, legenda autoexplicativa e a base dos dados declarada (campanha, jobs
+6. Para comparar as máquinas do PCAD, mostrar os experimentos: cada média de job como ponto (`geom_jitter`), junto
+   da média e do IC (anotação de aula de 18/11).
+7. Toda figura tem unidade nos eixos, legenda autoexplicativa e a base dos dados declarada (campanha, jobs
    aprovados ou todos, J, n).
 
 ## Estatística (Aulas 20, 21 e 22)
