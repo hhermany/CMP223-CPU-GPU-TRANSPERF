@@ -11,7 +11,7 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | # | Peça | Arquivo | Estado |
 |---|---|---|---|
 | 1 | Gráfico central: ranking dos 11 hosts, tempo desde zero, IC95%, ordem de hardware | `figuras/F1-ranking-pinned-H2D-K1.pdf` (+ atlas `figuras/A1-ranking-todas-condicoes.pdf`) | ✔ campanha 28/10 · refazer com campanha 2 |
-| 2 | Tabela dos hosts, do pior para o melhor enlace | `tabelas/tabela-hosts.tex` / `.csv` | ✔ campanha 28/10 · refazer com campanha 2 |
+| 2 | Tabelas do ambiente: hosts do pior para o melhor enlace + fatores controlados/observados/não controlados | `tabelas/tabela-hosts.tex`, `tabelas/tabela-fatores.tex` | ✔ campanha 28/10 · refazer com campanha 2 |
 | 3 | Média ou mediana (Aula 20): decisão com dados | `tabelas/decisoes-ranking.csv` | ✔ números · falta o parágrafo do Henrique |
 | 4 | Causa das distribuições bimodais | — | pendente |
 | 5 | Ficha de cada host (modelo linear, aulas 23-30/11) | — | pendente |

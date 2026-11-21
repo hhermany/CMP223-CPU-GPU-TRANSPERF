@@ -1,0 +1,46 @@
+job=839276 node=draco1 commit=81ca086497279db83fd53ffb07474b9b4001bf2e script=entrega-e3/R/tabela_hosts.R
+33c360b81f94b8a11491e0ce631f1543027d7e242029c6f507e641a6612adde4  entrega-e3/R/tabela_hosts.R
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+# A tibble: 11 × 8
+   host    gpu        
+   <chr>   <chr>      
+ 1 beagle  GTX 1080 Ti
+ 2 draco3  Tesla K20m 
+ 3 blaise  Tesla P100 
+ 4 cidia   RTX 2080 Ti
+ 5 hype5   Tesla K80  
+ 6 saude   GTX 1080 Ti
+ 7 grace2  L40S       
+ 8 lunaris RX 7900 XT 
+ 9 poti2   RTX 4070   
+10 sirius  RX 7900 XT 
+11 tupi4   RTX 4090   
+   cpu                                                         runtime      
+   <chr>                                                       <chr>        
+ 1 "Intel Xeon E5-2650 0 (2$\\times$8)"                        CUDA 12.3    
+ 2 "Intel Xeon E5-2640 v2 (2$\\times$8)"                       CUDA 11.8    
+ 3 "Intel Xeon E5-2699 v4 (2$\\times$22)"                      CUDA 12.4    
+ 4 "Intel Xeon Silver 4208 (2$\\times$8)"                      CUDA 12.3    
+ 5 "Intel Xeon E5-2650 v3 (2$\\times$10)"                      CUDA 11.8    
+ 6 "Intel Xeon E5-2620 v4 (1$\\times$8)"                       CUDA 12.4    
+ 7 "Neoverse-V2 (2$\\times$72)"                                CUDA 12.4    
+ 8 "AMD Ryzen Threadripper PRO 5965WX 24-Cores (1$\\times$24)" HIP 7.2.53211
+ 9 "Intel Core i7-14700KF (1$\\times$20)"                      CUDA 12.4    
+10 "AMD Ryzen 9 3950X 16-Core (1$\\times$16)"                  HIP 7.0.51831
+11 "Intel Core i9-14900KF (1$\\times$24)"                      CUDA 13.1    
+   pcie               banda_ref J_aprovados mais_rapido
+   <chr>              <chr>           <dbl>       <int>
+ 1 "Gen2 $\\times$8"  " 4,0"             15           0
+ 2 "Gen2 $\\times$16" " 8,0"             93           0
+ 3 "Gen3 $\\times$16" "15,8"             12           0
+ 4 "Gen3 $\\times$16" "15,8"             32           0
+ 5 "Gen3 $\\times$16" "15,8"             22           0
+ 6 "Gen3 $\\times$16" "15,8"             13           0
+ 7 "Gen4 $\\times$16" "31,5"            115           7
+ 8 "Gen4 $\\times$16" "31,5"             23          15
+ 9 "Gen4 $\\times$16" "31,5"             22         102
+10 "Gen4 $\\times$16" "31,5"             12          13
+11 "Gen4 $\\times$16" "31,5"             47          23
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory

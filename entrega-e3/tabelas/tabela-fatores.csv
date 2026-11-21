@@ -1,0 +1,4 @@
+tipo,fatores
+Controlados (fixados pelo projeto),"Tamanho total B, memória M (pinned/pageable), direção D, número de chamadas K; janela de medição; aquecimento; semente e ordem aleatória; política de CPU; nó exclusivo pedido ao Slurm"
+"Observados (registrados, não controlados)","CPU, GPU, barramento, runtime, kernel, topologia e enlace PCIe, lidos antes e depois de cada job (sem monitoramento contínuo)"
+Não controlados,"Driver, kernel, firmware, serviços do nó, frequência e temperatura durante cada cópia"
