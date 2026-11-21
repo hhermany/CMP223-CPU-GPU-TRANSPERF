@@ -17,6 +17,23 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from rastreio_piloto_v3 import CAMPAIGN,archive_and_register,job_name,write_identification
 
 
+def reposicao_max(plan,node,J):
+    """Jobs extras permitidos por host para repor jobs reprovados na verificação (plano com 'verificacao')."""
+    v=plan.get('verificacao')
+    return 0 if not v else int(-(-J*v['reposicao_max_frac']//1))
+
+
+def anteriores(root,node,index):
+    """transfer.csv de todos os jobs completos anteriores do host neste snapshot, em ordem de índice.
+    Inclui os reprovados: se o host tiver dois regimes (bimodal entre jobs), o segundo regime entra na
+    referência em vez de ser reprovado em cascata; o quartil e o IQR já resistem a um job ruim."""
+    out=[]
+    for f in (root/'results'/node).glob('*/result.json'):
+        r=json.loads(f.read_text())
+        if r['index']<index:out.append((r['index'],root/r['csv']))
+    return [c for _,c in sorted(out)]
+
+
 class TempoEsgotado(Exception):
     """SIGTERM do Slurm no limite de tempo: restam KillWait (30 s no PCAD) para registrar o job."""
 
@@ -96,7 +113,7 @@ def main():
     plan=json.loads(a.plan.read_text());cfg=plan['platforms'][a.node]
     index=int(os.environ['SLURM_ARRAY_TASK_ID'])
     J_target=plan['J_per_platform'][a.node] if isinstance(plan['J_per_platform'],dict) else plan['J_per_platform']
-    if plan['phase'] not in ('pilot_p20','confirmation','formal','replication','diagnostic','numa') or not 1<=index<=J_target:
+    if plan['phase'] not in ('pilot_p20','confirmation','formal','replication','diagnostic','numa') or not 1<=index<=J_target+reposicao_max(plan,a.node,J_target):
         raise ValueError('This worker only executes a fixed P20 pilot, confirmation or formal plan')
     if plan['phase']=='formal' and not plan.get('formal_authorized'):
         raise ValueError('Formal plan without explicit authorization')
@@ -135,8 +152,15 @@ def main():
     ident.update(status='COMPLETO',finished_utc=finished.isoformat(),duration_seconds=round((finished-started).total_seconds(),1),
         rows=result['rows'],csv=result['csv'],csv_sha256=result['csv_sha256'],binary_sha256=result['binary_sha256'],
         campaign_id=Path(result['csv']).parent.name)
+    if result.get('verificacao'):ident['verificacao']=result['verificacao']
     write_identification(out,ident);entry=archive_and_register(root,out,ident,plan.get('registry','registro-p20.jsonl'))
     print(json.dumps(entry,ensure_ascii=False))
+    if (result.get('verificacao') or {}).get('reprovado'):
+        # Job reprovado: os dados ficam arquivados e marcados; pede ao submetedor o índice de reposição
+        # (se já houver sucessor na fila, o submetedor não duplica).
+        r=subprocess.run([sys.executable,str(root/'scripts/submeter_piloto_v3.py'),'--root',str(root),'--node',a.node,
+            '--chain-after',job],capture_output=True,text=True)
+        with open(root/'logs'/('reposicao-'+a.node+'.log'),'a') as f:f.write(r.stdout+r.stderr)
 
 
 def collect(a,root,metadata,plan,cfg,index,job,out,source):
@@ -187,6 +211,12 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
         cpu_allowed_before=allowed,cpu_bound=bound,cpu_bound_numa_node=numa_node_of(bound),gpu_numa_node=gpu_node,
         numa_level=numa_level,completed_utc=datetime.now(timezone.utc).isoformat(),
         controls=plan['controls'],formal_authorized=plan['phase']=='formal')
+    if plan.get('verificacao'):
+        # Verificação das medidas (Aulas 20-22): dentro do job (R1) e contra os jobs anteriores do host (R2).
+        from verificar_medidas import verificar
+        v=verificar(campaigns[0],anteriores(root,a.node,index))
+        (out/'verificacao.json').write_text(json.dumps(v,indent=1,ensure_ascii=False)+'\n')
+        result['verificacao']={k:v[k] for k in v if k!='condicoes_detalhe'}
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 

@@ -55,9 +55,12 @@ def main():
 
 def state_of(root, plan, prefix, exclude=None):
     """Índices completos, tarefas na fila (exceto `exclude`) e hosts com falha pendente."""
-    done = {n: set(plan.get('prior_jobs', {}).get('completed_indices', {}).get(n, [])) for n in plan['platforms']}
+    done = {n: set((plan.get('prior_jobs') or {}).get('completed_indices', {}).get(n, [])) for n in plan['platforms']}
+    rejected = {n: set() for n in plan['platforms']}
     for f in root.glob('results/*/*/result.json'):
         r = json.loads(f.read_text()); done[r['node']].add(r['index'])
+        if (r.get('verificacao') or {}).get('reprovado'):
+            rejected[r['node']].add(r['index'])
     queue = [line.split() for line in subprocess.check_output(
         ['squeue', '-r', '-h', '-u', getpass.getuser(), '-o', '%A %j %K'], text=True).splitlines()]
     def by_node(entries):
@@ -75,7 +78,7 @@ def state_of(root, plan, prefix, exclude=None):
     for r in records:
         if r['returncode'] == 0 and r['index'] not in done[r['node']] and r['index'] not in present.get(r['node'], ()):
             failed.setdefault(r['node'], []).append(dict(index=r['index'], job=r['stdout'].strip()))
-    return done, queue, queued, present, failed, records
+    return done, queue, queued, present, failed, records, rejected
 
 
 def submit(a, root):
@@ -96,13 +99,17 @@ def submit(a, root):
     source = plan['walltime'].get('measured_source')
     windows = {r['node']: r for r in json.loads((root/source).read_text())['nodes'] if 'requested_seconds' in r} if source else {}
     fixed = plan['walltime'].get('seconds_by_node', {})
-    done, queue, queued, present, failed, records = state_of(root, plan, prefix, exclude=a.successor_of or a.chain_after)
+    done, queue, queued, present, failed, records, rejected = state_of(root, plan, prefix, exclude=a.successor_of or a.chain_after)
     slots = max(0, LIMIT - len(queue))
     new, skipped = [], {}
     for node in a.node or list(plan['platforms']):
         cfg = plan['platforms'][node]
         busy = ({a.index} if a.successor_of else set()) | (present.get(node, set()) - {None})
-        remaining = sorted(set(range(1, J_of(node) + 1)) - done[node] - busy)
+        # Verificação no workload: cada job reprovado abre um índice de reposição, até o teto do plano.
+        J = J_of(node); extra = 0
+        if plan.get('verificacao'):
+            extra = min(len(rejected[node]), int(-(-J * plan['verificacao']['reposicao_max_frac'] // 1)))
+        remaining = sorted(set(range(1, J + extra + 1)) - done[node] - busy)
         if not remaining:
             skipped[node] = 'piloto completo' if not busy else 'último índice em execução: sem sucessor'; continue
         if node in failed:
@@ -140,7 +147,8 @@ def submit(a, root):
             break
         slots -= 1
     print(json.dumps(dict(utc=datetime.now(timezone.utc).isoformat(), dry_run=a.dry_run, new=new, skipped=skipped,
-                          failed=failed, completed={n: len(v) for n, v in done.items()}, queue_tasks=len(queue)),
+                          failed=failed, completed={n: len(v) for n, v in done.items()},
+                          rejected={n: sorted(v) for n, v in rejected.items() if v}, queue_tasks=len(queue)),
                      indent=2, ensure_ascii=False))
 
 

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-21",
+  "submissions_allowed": true,
+  "formal_campaign_hold": false,
+  "formal_authorized_by_author": "Henrique Hermany, 21/11/2026: refazer todos os jobs da campanha formal com a verificação das medidas no workload, sem apagar a campanha de 28/10",
+  "plan": "workflow/campanha-formal2-etapa3-20261121.json",
+  "decision_record": "docs/VERIFICACAO-MEDIDAS-E-CAMPANHA-FORMAL2.md",
+  "scope": "Libera os jobs da campanha formal 2. N, J, sementes, aquecimento, regras de verificação e teto de reposição fixados antes da coleta."
+}
