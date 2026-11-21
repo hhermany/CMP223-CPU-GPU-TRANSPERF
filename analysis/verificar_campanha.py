@@ -13,7 +13,7 @@ import io
 import json
 import sys
 import tarfile
-import tempfile
+import shutil
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
@@ -25,7 +25,9 @@ def main():
     registro = next(camp.glob('registro-*.jsonl'))
     jobs = [json.loads(l) for l in open(registro)]
     jobs = [j for j in jobs if j.get('status') == 'COMPLETO']
-    tmp = Path(tempfile.mkdtemp())
+    # Cópias temporárias dos transfer.csv ficam na pasta de saída, não em /tmp: no PCAD, o fim de outro job do mesmo
+    # usuário no mesmo nó limpa o /tmp (falha vista no teste de cópia limpa, job 839322). Removidas no fim.
+    tmp = saida / '_tmp-transfer'; shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()
     linhas, celulas = [], gzip.open(saida / 'verificacao-celulas.csv.gz', 'wt', newline='')
     amostras = gzip.open(saida / 'verificacao-amostras.csv.gz', 'wt', newline='')
     amostras.write('host,indice,memoria,bytes,direcao,k,repeticao,ordem,sequencia,ms\n')
@@ -52,6 +54,7 @@ def main():
             referencia.append(f)  # referência do R2 = todos os jobs anteriores, como no workload
         print(host, sum(1 for l in linhas if l['host'] == host and l['reprovado']), 'reprovados', flush=True)
     celulas.close(); amostras.close()
+    shutil.rmtree(tmp)
     with open(saida / 'verificacao-jobs.csv', 'w', newline='') as out:
         w = csv.DictWriter(out, fieldnames=list(linhas[0])); w.writeheader(); w.writerows(linhas)
     resumo = dict(versao=VERSAO, campanha=str(camp), registro=registro.name, jobs=len(linhas),

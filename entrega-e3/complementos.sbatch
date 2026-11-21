@@ -18,13 +18,15 @@ HW=manuscript/etapa3-revisao-20261121/hardware-ordem-e-controles.csv
 echo "job=$SLURM_JOB_ID node=$(hostname) commit=$(git rev-parse HEAD) campanha=$CAMP"
 RUNTIME=${CMP223_RUNTIME:-$HOME/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008}
 PROFILE=$(readlink "$RUNTIME/bin" | sed "s#/bin\$##")
-R() { env -i HOME="$HOME" PATH="$RUNTIME/bin:/usr/bin:/bin" R_LIBS_SITE="/$PROFILE/site-library" LANG=C.UTF-8 LC_ALL=C.UTF-8 RSTUDIO_PANDOC="$RUNTIME/bin" \
+# VROOM_THREADS=1: a leitura multithread do .csv.gz pelo vroom deu segfault intermitente no PCAD (job 839328).
+R() { env -i HOME="$HOME" PATH="$RUNTIME/bin:/usr/bin:/bin" R_LIBS_SITE="/$PROFILE/site-library" LANG=C.UTF-8 LC_ALL=C.UTF-8 RSTUDIO_PANDOC="$RUNTIME/bin" VROOM_THREADS=1 \
       unshare --user --map-root-user --mount sh -c "mount --make-rprivate / && mount --bind \"$RUNTIME/gnu/store\" /gnu/store && exec Rscript --vanilla $*"; }
 test -f "$DADOS/verificacao-amostras.csv.gz" || { echo "falta $DADOS: rodar construir.sbatch antes"; exit 1; }
 R "$E/R/dispersao.R" "$DADOS" "$HW" "$TAB"
 R "$E/R/configuracao_media.R" "$TAB/ranking-host-condicao.csv" "$TAB"
 R "$E/R/aquecimento.R" "$DADOS" "$TAB" "$FIG"
 R "$E/R/boxplot.R" "$DADOS" "$HW" "$FIG"
+R "$E/R/contrastes.R" "$DADOS" "$HW" "$TAB" "$FIG"                # blocking por diferença, nunca razão (Aula 21)
 R "$E/R/caderno.R" "$DADOS" "$HW"                               # caderno final (LIT/DSBOX)
 # Copia para o relatório ACM (report/) as figuras e tabelas da E3 que ele usa.
 mkdir -p report/figuras/e3 report/tabelas/e3
