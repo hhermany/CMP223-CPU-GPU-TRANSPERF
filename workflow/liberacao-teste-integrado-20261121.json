@@ -1,0 +1,9 @@
+{
+ "schema_version": 1,
+ "date": "2026-11-21",
+ "submissions_allowed": true,
+ "formal_campaign_hold": true,
+ "plan": "workflow/teste-integrado-20261121.json",
+ "scope": "Libera só o teste integrado (3 jobs, um por host). Não é campanha formal: nenhum dado entra em estimativa.",
+ "autorizado_por": "Henrique Hermany, 21/11/2026: ordem de trabalho, passo 4 (job de teste com tudo junto)"
+}

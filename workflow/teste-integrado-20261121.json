@@ -1,0 +1,100 @@
+{
+ "schema_version": 1,
+ "phase": "diagnostic",
+ "formal_authorized": false,
+ "campaign": "CMP223-E3-TESTE-INTEGRADO",
+ "title": "Teste integrado do workload v3.2 antes do piloto e da campanha 3 (não entra em nenhuma estimativa)",
+ "label_prefix": "teste",
+ "job_prefix": "cmp223-t-",
+ "registry": "registro-teste.jsonl",
+ "protocol": "completion-sync-v3-integrity",
+ "decision_record": "docs/CADERNO-ETAPA3-PILOTO-P20.md (21/11/2026)",
+ "objetivo": [
+  "checagem e inventário do host antes de medir (preflight)",
+  "GPU escolhida por --pci-bus-id e conferida em todas as linhas",
+  "passadas de aquecimento só em warmup-rounds.csv",
+  "verificação R1/R2 e gráficos em R no fim do job",
+  "tempo limite com o aquecimento"
+ ],
+ "escolha_dos_hosts": "beagle (2 GPUs diferentes, x8 e x16), lunaris (HIP; a GPU medida é a 2ª pelo barramento), blaise (4 GPUs)",
+ "N": 30,
+ "warmup": 5,
+ "warmup_rounds": 3,
+ "warmup_rounds_nota": "3 é só valor de teste; o número da campanha 3 sai do piloto",
+ "B_bytes": [
+  1024,
+  4096,
+  16384,
+  65536,
+  262144,
+  1048576,
+  4194304,
+  16777216,
+  67108864,
+  268435456
+ ],
+ "seed_base": 3110000,
+ "seed_rule": "seed_base + índice + 100*seed_group; faixa 3110000 só para este teste",
+ "J_per_platform": {
+  "beagle": 1,
+  "lunaris": 1,
+  "blaise": 1
+ },
+ "walltime": {
+  "seconds_by_node": {
+   "beagle": 2700,
+   "lunaris": 600,
+   "blaise": 1200
+  },
+  "reason": "Máximo observado no piloto × 1,3 + 120 s, arredondado a 5 min, entre 10 min e 2 h (QoS short)",
+  "extra_job_seconds": 300
+ },
+ "validation_snapshot": "/home/users/hhermany/cmp223-etapa3-runs/validacao-v32-20261121",
+ "controls": {
+  "allocation": "nó exclusivo, uma GPU, um job por vez por plataforma",
+  "cpu": "uma CPU permitida registrada e fixada; proximidade com a GPU não é afirmada",
+  "clock_and_power": "observados antes/depois; sem fixar clocks ou potência",
+  "trace": "off",
+  "independence": "não decorre dos IDs de job; inspecionar ordem e deriva temporal"
+ },
+ "platforms": {
+  "beagle": {
+   "partition": "beagle",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 5
+  },
+  "lunaris": {
+   "partition": "lunaris",
+   "backend": "hip",
+   "validation_node": "sirius",
+   "seed_group": 9
+  },
+  "blaise": {
+   "partition": "blaise",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 11
+  }
+ },
+ "preflight": {
+  "reference": "workflow/hosts-referencia.json"
+ },
+ "verificacao": {
+  "script": "scripts/verificar_medidas.py",
+  "versao": "verificacao-medidas-v1",
+  "R1": "reprova o job se mais de 10% das 160 condições têm tendência (|Spearman| > 0,467) ou dependência (|lag-1| > 2,576/√30), ambos a 1%",
+  "R2": "com 5 ou mais jobs anteriores do host: reprova se a média do job sai de [Q1−3·IQR, Q3+3·IQR] das médias anteriores em mais de 10% das condições",
+  "calibracao": "regras fixadas em 21/11/2026 sobre a campanha formal de 28/10 (8,1% dos jobs reprovados: 26 por R1, 12 por R2)",
+  "acao": "job reprovado fica arquivado e registrado (nada é apagado); o workload agenda um índice de reposição",
+  "reposicao_max_frac": 0,
+  "graficos": true
+ },
+ "extra_files": [
+  "scripts/verificar_medidas.py",
+  "scripts/preflight_host.py",
+  "workflow/hosts-referencia.json",
+  "analysis/graficos_verificacao_job.R",
+  "workflow/rscript-guix.sbatch"
+ ]
+}

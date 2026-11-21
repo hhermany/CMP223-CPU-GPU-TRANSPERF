@@ -82,6 +82,27 @@ def main():
             rows=list(csv.DictReader(io.StringIO(result.stdout)))
             passed=result.returncode==0 and len(rows)==128 and all(r['integrity_status']=='PASS' for r in rows)
             records.append(dict(case=label,command=cmd,returncode=result.returncode,rows=len(rows),passed=passed))
+    # v3.1/v3.2: passadas de aquecimento num arquivo separado; GPU escolhida pelo endereço PCI; endereço inválido.
+    grid=['--memory-modes','pageable','pinned','--k-levels','1','4','16','64','--sizes','1024','4096','1048576','268435456']
+    warm=a.out/'warmup-rounds.csv'
+    cmd=[str(a.out/'production'),'2','5','2602601','--warmup-rounds','2','--warmup-out',str(warm)]+grid
+    result=run(cmd,'production-warmup-rounds')
+    rows=list(csv.DictReader(io.StringIO(result.stdout)))
+    wrows=list(csv.DictReader(warm.open())) if warm.exists() else []
+    passed=(result.returncode==0 and len(rows)==128 and all(r['integrity_status']=='PASS' and int(r['repetition'])>=1 for r in rows)
+            and len(wrows)==128 and all(r['integrity_status']=='PASS' and int(r['repetition'])<=0 for r in wrows))
+    records.append(dict(case='production-warmup-rounds',command=cmd,returncode=result.returncode,rows=len(rows),warmup_rows=len(wrows),passed=passed))
+    bus=[l.split('=',1)[1] for l in (a.out/'production-w0-s2602601.stderr').read_text().splitlines() if l.startswith('pci_bus_id=')][0]
+    cmd=[str(a.out/'production'),'2','5','2602601','--pci-bus-id',bus]+grid
+    result=run(cmd,'production-pci-bus-id')
+    rows=list(csv.DictReader(io.StringIO(result.stdout)))
+    passed=(result.returncode==0 and len(rows)==128 and all(r['integrity_status']=='PASS' and r['pci_bus_id']==bus for r in rows)
+            and ('device_selection=pci-bus-id:'+bus) in result.stderr)
+    records.append(dict(case='production-pci-bus-id',command=cmd,returncode=result.returncode,rows=len(rows),pci_bus_id=bus,passed=passed))
+    cmd=[str(a.out/'production'),'2','5','2602601','--pci-bus-id','0000:ff:1f.7']+grid
+    result=run(cmd,'production-pci-bus-id-invalid')
+    passed=result.returncode!=0 and not list(csv.DictReader(io.StringIO(result.stdout)))
+    records.append(dict(case='production-pci-bus-id-invalid',command=cmd,returncode=result.returncode,passed=passed))
     for warmup in [0,5]:
         for size in [1024,4096,1048576]:
             for direction in ['H2D','D2H']:
@@ -101,8 +122,8 @@ def main():
     report=dict(protocol='completion-sync-v3-integrity',purpose='functional validation; no performance inference',
         job_id=os.environ['SLURM_JOB_ID'],node=os.uname().nodename,backend=a.backend,
         source_sha256=sha(source),clean_binary_sha256=sha(a.out/'production'),cases=records,
-        all_passed=all(r['passed'] for r in records),fault_cases=len(records)-4,
-        production_control_cases=4,production_control_observations=512,
+        all_passed=all(r['passed'] for r in records),fault_cases=len(records)-7,
+        production_control_cases=7,production_control_observations=4*128+2*128+128,
         limitations=['Two GPUs do not prove correctness on every target/runtime.',
                     'Protocol preparation differs from v2; no pooling or equivalence claim.',
                     'No independence or final sample size approval.'])
