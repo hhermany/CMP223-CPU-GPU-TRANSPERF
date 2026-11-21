@@ -1,23 +1,63 @@
-# Entrega da Etapa 3: checklist
+# Entrega da Etapa 3: checklist (documento de retomada)
 
 Prazo: Moodle até 13/12/2026. Apresentação: 14 ou 16/12, 10 minutos, 6 a 8 slides.
 
+**Para retomar o trabalho, leia só este arquivo.** Ele diz o que já está pronto, o que falta, em que ordem e com que
+base (aula ou feedback). Cada lote fechado também ganha uma entrada datada em `docs/CADERNO-ETAPA3-PILOTO-P20.md`.
+
 Tudo o que vai para a entrega fica nesta pasta. Tudo o que é de dados é gerado por um comando:
 
-`sbatch entrega-e3/construir.sbatch [dir-campanha]`
+- `sbatch entrega-e3/construir.sbatch [dir-campanha]`: tudo, a partir dos dados brutos;
+- `sbatch entrega-e3/complementos.sbatch [dir-campanha]`: só os itens 12 a 15, sobre uma verificação já feita.
 
 Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. Não vale ter só um texto sobre ela.
 
-| # | Peça | Arquivo | Estado |
-|---|---|---|---|
-| 1 | Gráfico central: ranking dos 11 hosts, tempo desde zero, IC95%, ordem de hardware | `figuras/F1-ranking-pinned-H2D-K1.pdf` (+ atlas `figuras/A1-ranking-todas-condicoes.pdf`) | ✔ campanha 28/10 · refazer com campanha 2 |
-| 2 | Tabelas do ambiente: hosts do pior para o melhor enlace + fatores controlados/observados/não controlados | `tabelas/tabela-hosts.tex`, `tabelas/tabela-fatores.tex` | ✔ campanha 28/10 · refazer com campanha 2 |
-| 3 | Média ou mediana (Aula 20): histogramas + 3 critérios + decisão | `figuras/F2-histogramas-media-mediana.pdf`, `tabelas/decisao-media-mediana.tex` | ✔ campanha 28/10 · falta o parágrafo do Henrique |
-| 4 | Causa das distribuições bimodais | — | pendente |
-| 5 | Ficha de cada host: latência 1 KiB, vazão 256 MiB, modelo t = c0 + α·K + B/β e ganho do pinned por blocking | `tabelas/ficha-hosts.tex` | ✔ campanha 28/10 · revisar o modelo após as aulas 23-30/11 |
-| 6 | Precisão por host só com jobs aprovados (meta ±5%) | `tabelas/precisao-por-host.csv` | ✔ campanha 28/10 · refazer com campanha 2 |
-| 7 | Verificação das medidas (gráficos V1-V4, taxa de rejeição) | `dados/<campanha>/verificacao-*.png` → copiar as escolhidas para `figuras/` | ✔ campanha 28/10 · campanha 2 rodando |
-| 8 | Caderno final Rmd (código + interpretação do Henrique) | — | pendente |
-| 9 | Relatório ACM | `report/` → PDF aqui | pendente |
-| 10 | Slides (8): take away no 1º e no último, workflow, hosts, resultado, média e verificação, ficha, dificuldades | `slides/CMP223-E3-GrupoH-apresentacao.pptx` (+ .pdf), gerados por `node entrega-e3/slides/gerar_slides.js` | ✔ campanha 28/10 · regerar com campanha 2 · ensaiar |
-| 11 | Pacote .tgz final conferido numa cópia limpa | — | pendente |
+## Peças
+
+| # | Peça | Base | Arquivo | Estado |
+|---|---|---|---|---|
+| 1 | Gráfico central: ranking dos 11 hosts, tempo desde zero, IC95%, ordem de hardware | Feedback E2; Aula 19 | `figuras/F1-ranking-pinned-H2D-K1.pdf`, atlas `figuras/A1-ranking-todas-condicoes.pdf` | ✔ campanha 28/10 · refazer com campanha 2 |
+| 2 | Tabelas do ambiente: hosts do pior para o melhor enlace; fatores controlados, observados e não controlados | Anotação de aula | `tabelas/tabela-hosts.tex`, `tabelas/tabela-fatores.tex` | ✔ campanha 28/10 |
+| 3 | Média ou mediana: histogramas + 3 critérios + decisão | Aula 20 | `figuras/F2-histogramas-media-mediana.pdf`, `tabelas/decisao-media-mediana.tex` | ✔ · falta o parágrafo do Henrique |
+| 4 | Causa das distribuições com dois picos | Aula 22; feedback E2 | — | Codex · pista: Hype5, Cidia, Draco3 em 256 MiB |
+| 5 | Ficha de cada host: 1 KiB, 256 MiB, modelo t = c0 + α·K + B/β, ganho do pinned por blocking | Aula 21 | `tabelas/ficha-hosts.tex` | ✔ · rever modelo após as aulas 23-30/11 |
+| 6 | Precisão por host só com jobs aprovados (meta ±5%) | Aula 21 | `tabelas/precisao-por-host.csv` | ✔ campanha 28/10 · refazer com campanha 2 |
+| 7 | Verificação das medidas: gráficos V1-V4 e taxa de rejeição | Aula 22 | `dados/<campanha>/verificacao-*.png` | ✔ campanha 28/10 · campanha 2 rodando |
+| 8 | Caderno final Rmd (código + interpretação do Henrique) | Critério LIT | — | pendente |
+| 9 | Relatório ACM: resposta da E3 integrada, compila sem erro, sem "A COMPLETAR" | Critérios RESUL, RELAT, FORM | `report/` → PDF aqui | em andamento |
+| 10 | Slides: refazer com a identidade visual da E1/E2 e a pergunta de pesquisa | Crítica do Henrique, 21/11 | `slides/` | ✗ versão atual rejeitada · adiado pelo Henrique |
+| 11 | Pacote .tgz final conferido numa cópia limpa | Entrega | — | pendente |
+| 12 | COV, quartis e SIQR junto de toda média e mediana | Aula 20 | `tabelas/tabela-dispersao.tex`, `tabelas/dispersao-host-condicao.csv`, `tabelas/dispersao-por-host.csv` | ✔ campanha 28/10 |
+| 13 | Boxplot por host (ao lado do histograma, não no lugar) | Anotação de aula; Aula 20 | `figuras/F3-boxplot-hosts.pdf` | ✔ campanha 28/10 |
+| 14 | "Vale a pena usar average configuration?" Resposta com os dados: não | Anotação de aula 16/11 | `tabelas/configuracao-media.tex`, `tabelas/configuracao-media-resumo.csv` | ✔ campanha 28/10 |
+| 15 | Aquecimento: efeito na 1ª repetição e sensibilidade sem ela | Aula 22 | `figuras/F4-aquecimento-por-repeticao.pdf`, `tabelas/decisao-aquecimento.csv` | ✔ campanha 28/10 |
+| 16 | Campanha 2: verificação, comparação com a de 28/10, precisão com aprovados, refazer 1-15 | Aula 22; decisão de 21/11 | — | rodando · checagem agendada |
+
+## Ordem de trabalho (não pular, não desfazer)
+
+1. Item 9: integrar ao relatório as peças 1 a 15, sem apagar a caracterização da pesquisa (pergunta da E1, fatores,
+   hipóteses). Marcar com `\rascunho{}` o texto de interpretação que o Henrique precisa reescrever.
+2. Item 16: quando a campanha 2 terminar, rodar `construir.sbatch` nela e comparar as duas campanhas.
+3. Item 5: rever o modelo depois das aulas de regressão (23 a 30/11).
+4. Item 8: caderno final com espaço para a interpretação do Henrique.
+5. Item 10: slides sobre o deck da E2 (mesmas cores e layout), só quando o Henrique liberar.
+6. Item 11: pacote final.
+
+## Resultados dos itens 12 a 15 (campanha de 28/10, jobs aprovados)
+
+- **12, dispersão.** O COV das medidas (uma cópia) tem mediana de 3,1% a 6,1% por host. O COV entre jobs tem
+  mediana de 0,9% a 2,0%. Em 1 KiB, a Tupi4 tem COV de 19,8% e a Lunaris, de 5,3%. Em 256 MiB, todos ficam abaixo de 1%.
+- **13, boxplot.** Lunaris e Sirius (AMD) ficam isoladas em 1 KiB, perto de 40 µs. Em 256 MiB a ordem acompanha o
+  enlace. Pontos extremos aparecem em todos os hosts e nenhum foi excluído.
+- **14, average configuration.** O "host médio" (média das 11 médias) não representa nenhum host real:
+  - Em 40 das 160 condições, nenhum host fica a ±10% dele; a mediana é 1 host de 11.
+  - Em 1 KiB, o host médio leva 13,6 µs; o mais rápido leva 3,6 (poti2) e o mais lento, 41,9 (lunaris).
+  - A mediana dos 11 é sempre um host real, mas são 7 hosts diferentes conforme a condição.
+  - Decisão: manter os hosts separados. A pergunta é qual host copia mais rápido, e uma média de hosts apaga a
+    resposta (Aula 20: a mediana caracteriza a configuração típica, não cria um host).
+- **15, aquecimento.** A 1ª repetição tem 5,3% de medidas extremas; as demais têm mediana de 2,9%.
+  - Sem a 1ª repetição, 1756 de 1760 posições ficam iguais e o 1º lugar fica igual em 158 de 160 condições.
+  - As únicas trocas são poti2 ↔ tupi4 em pageable H2D, com mudança de até 0,3%.
+  - 1758 de 1760 médias ficam dentro do IC original; a maior mudança é de 2,7%.
+  - Decisão: manter as 30 repetições como resultado principal (o plano foi fixado antes da coleta) e relatar a
+    sensibilidade.

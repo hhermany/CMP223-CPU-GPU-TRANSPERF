@@ -1,3 +1,5 @@
+> **Retomada da entrega final (21/11/2026): ler `entrega-e3/CHECKLIST.md` primeiro.** Ele lista cada peça, sua base nas aulas, o estado e a ordem de trabalho.
+
 > **Prioridade 21/11/2026:** ler `docs/CONTINUIDADE-CODEX-CLAUDE-ETAPA3.md` e `docs/AULAS-16-18-NOV-2026.md` antes das passagens históricas. Contrato atual do autor: **10 minutos e 6–8 slides totais**, substituindo o número anterior. Manter fontes, dados, evidências e alterações de outra sessão.
 
 # Continuar o CMP223 sem reiniciar o trabalho

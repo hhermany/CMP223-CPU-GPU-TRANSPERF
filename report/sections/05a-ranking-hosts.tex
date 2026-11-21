@@ -1,0 +1,68 @@
+% Resposta direta da Etapa 3: qual host copia mais rápido em cada condição (feedback da Etapa 2; Aulas 20 a 22).
+% Números gerados por entrega-e3/construir.sbatch (campanha formal de 28/10, jobs aprovados pela verificação da Seção~\ref{sec:verificacao}).
+\subsection{Qual host copia mais rápido}\label{sec:ranking}
+Para cada uma das 160 condições, ordenamos os onze hosts pela média do tempo de uma transferência, com a média de cada job como unidade e IC95\% t com $J-1$ graus de liberdade. A diferença entre cada host e o seguinte foi testada por Welch nas médias de job. Não há pareamento entre hosts: os jobs de hosts diferentes rodaram em momentos diferentes e com $J$ diferente, e por isso as comparações entre hosts são observacionais.
+
+A Figura~\ref{fig:ranking} mostra o recorte central: memória pinned, CPU$\rightarrow$GPU e uma chamada. O host mais rápido depende do tamanho da cópia:
+\begin{itemize}
+\item de 1~KiB a 1~MiB, Poti2: 3,56 $\pm$ 0,03~$\mu$s em 1~KiB;
+\item de 4 a 16~MiB, Grace2;
+\item de 64 a 256~MiB, Sirius: 9,57~ms em 256~MiB, cerca de 28~GB/s.
+\end{itemize}
+Nos três casos o líder se distingue do segundo colocado pelo IC95\% da diferença. De 1~KiB a 1~MiB, porém, a vantagem da Poti2 sobre a Tupi4 é pequena, de 0,06 a 0,40~$\mu$s.
+
+No conjunto das 160 condições, os primeiros lugares ficam assim: Poti2 em 102, Tupi4 em 23, Lunaris em 15, Sirius em 13 e Grace2 em 7. Os seis hosts com enlace Gen2 ou Gen3 não ficam em 1º em nenhuma condição. Em 128 das 160 condições, o líder se distingue do segundo; nas demais, a diferença não foi detectada, o que não prova igualdade. Os testes não foram corrigidos para comparações múltiplas e servem como descrição. Em 1~KiB, as duas GPUs AMD (Lunaris e Sirius) levam cerca de 40~$\mu$s, onze vezes o tempo da Poti2, embora liderem nos tamanhos grandes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/e3/F1-ranking-pinned-H2D-K1.pdf}
+\caption{Tempo médio de uma transferência por host e tamanho (pinned, CPU$\rightarrow$GPU, K = 1), com IC95\% entre médias de job. Hosts na ordem do enlace PCIe, do pior para o melhor (Tabela~\ref{tab:ambiente}); eixo a partir de zero. As 16 combinações de memória, direção e K estão no atlas \texttt{entrega-e3/figuras/A1-ranking-todas-condicoes.pdf}.}
+\label{fig:ranking}
+\end{figure}
+
+\paragraph{Forma das medidas, média ou mediana.} Antes de resumir as medidas, olhamos a forma delas (Figura~\ref{fig:histogramas}). A Aula 20 manda escolher o índice de tendência central por três critérios:
+\begin{itemize}
+\item o tipo da variável: o tempo é contínuo;
+\item o significado do total: a soma dos tempos é o tempo gasto em cópias e tem significado, o que indica a média~\cite{jain1991};
+\item a forma: há cauda à direita, com assimetria maior que 1 em 1.438 das 1.760 combinações host $\times$ condição.
+\end{itemize}
+Mantivemos a média como estimativa principal e mostramos a mediana ao lado. A escolha não muda a resposta: o líder é o mesmo pela média e pela mediana em 151 das 160 condições, e a posição de cada host é a mesma em 1.712 das 1.760 combinações. O boxplot (Figura~\ref{fig:boxplot}) resume as mesmas medidas por mediana e quartis; ele fica ao lado do histograma, e não no lugar dele, porque, onde há dois picos, ele os esconderia. A Tabela~\ref{tab:dispersao} traz cada média com o seu IC e cada mediana com a sua dispersão: a mediana vem com o SIQR, metade da distância entre o 1º e o 3º quartis, e as medidas vêm com o COV, o desvio padrão dividido pela média. O COV das medidas tem mediana de 3,1\% a 6,1\% conforme o host; o COV entre médias de job, de 0,9\% a 2,0\%.
+
+\rascunho{Interpretação do autor: por que o tempo é assimétrico à direita, o que a diferença entre média e mediana significa para quem usa a GPU e por que a média continua sendo a resposta certa para o custo total.}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/e3/F2-histogramas-media-mediana.pdf}
+\caption{Histogramas de todas as repetições dos jobs aprovados (pinned, CPU$\rightarrow$GPU, K = 1) em 1~KiB e 256~MiB, com 40 classes e eixo x próprio de cada host. Linha cheia: média; tracejada: mediana.}
+\label{fig:histogramas}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/e3/F3-boxplot-hosts.pdf}
+\caption{Boxplot das mesmas medidas da Figura~\ref{fig:histogramas}. A caixa vai do 1º ao 3º quartil, o traço é a mediana e os pontos estão além de 1,5 IQR; nenhum foi excluído. O eixo começa em zero.}
+\label{fig:boxplot}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Recorte central (pinned, CPU$\rightarrow$GPU, K = 1), com os jobs aprovados. A média vem com a semi-amplitude do IC95\% entre médias de job; a mediana, o SIQR e o COV são das medidas.}
+\label{tab:dispersao}
+\small
+\input{tabelas/e3/tabela-dispersao.tex}
+\end{table*}
+
+\paragraph{Uma configuração média não responde à pergunta.} A Aula 20 usa a mediana para descrever uma configuração típica. Testamos se um ``host médio'', a média das onze médias de host, representa algum host real. O critério, fixado antes de ver o resultado, foi um host ficar a até $\pm$10\% desse valor.
+\begin{itemize}
+\item Em 40 das 160 condições, nenhum host fica a $\pm$10\% do host médio; em mediana, só um.
+\item Em 1~KiB, o host médio leva 13,6~$\mu$s, entre 3,6 (Poti2) e 41,9 (Lunaris), e nenhum host real fica a $\pm$10\% dele (Tabela~\ref{tab:configmedia}).
+\item A mediana dos onze é sempre um host real, mas sete hosts diferentes ocupam esse lugar, conforme a condição.
+\end{itemize}
+Como a pergunta é qual host copia mais rápido, mantemos os hosts separados em todos os resultados.
+
+\begin{table}[t]
+\caption{``Host médio'' (média das onze médias de host) contra os hosts reais; pinned, CPU$\rightarrow$GPU, K = 1, tempo em $\mu$s.}
+\label{tab:configmedia}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tabelas/e3/configuracao-media.tex}
+\end{table}

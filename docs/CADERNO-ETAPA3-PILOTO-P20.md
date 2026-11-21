@@ -515,3 +515,39 @@ retidos da formal nas 44 combinações; NVIDIA fixada, 0,4% a 5,0% (`analysis/va
 **Integridade:** 3.960.000 medições em todas as campanhas, todas PASS, salvo a última medição incompleta dos 3 jobs com
 tempo esgotado de propósito (`analysis/auditar_saidas.py`). **Slurm:** 10 de 260 jobs com falha desde 01/11, todos
 explicados e sem efeito sobre dados (tabela na avaliação).
+
+## Aulas de 16 e 18/11 aplicadas: verificação, campanha 2 e pasta de entrega — 21/11/2026
+
+**Pergunta:** as 30 repetições de cada condição se comportam como réplicas (Aulas 20 a 22), e a entrega responde à
+pergunta da E3 (qual host copia mais rápido, em cada condição, com IC)?
+
+**Feito:**
+
+- Verificação das medidas dentro do workload e campanha formal 2, como réplica da de 28/10
+  (`docs/VERIFICACAO-MEDIDAS-E-CAMPANHA-FORMAL2.md`; commits 539d0e9 e ad1aa8f).
+  - Na campanha de 28/10, 36 de 442 jobs foram reprovados (8,1%).
+  - A Saúde deriva dentro do job nas duas campanhas.
+- Pasta única de entrega `entrega-e3/`, gerada por `construir.sbatch` (commits 81ca086 a 9d097f9). Contém o ranking
+  (F1), as tabelas de hosts e de fatores, os histogramas com a decisão média × mediana (F2) e a ficha por host.
+- Itens das anotações de aula (job 839312, `entrega-e3/complementos.sbatch`):
+  - COV, quartis e SIQR junto de cada média (Aula 20);
+  - boxplot por host (F3);
+  - "average configuration": não usar; o host médio não representa nenhum host real;
+  - aquecimento: a 1ª repetição tem 5,3% de medidas extremas, contra 2,9%; sem ela, o ranking praticamente não muda.
+
+  Os números estão em `entrega-e3/CHECKLIST.md`.
+
+**Decisões:**
+
+- Manter as 30 repetições: o aquecimento é real, mas pequeno no resultado; a sensibilidade é relatada.
+- Manter os hosts separados (sem "configuração média").
+- A média por job é a estimativa principal, com a mediana ao lado.
+
+**Pendente** (ordem em `entrega-e3/CHECKLIST.md`):
+
+- relatório ACM;
+- campanha 2 e a comparação entre as campanhas;
+- modelo, após as aulas 23 a 30/11;
+- caderno final com a interpretação do Henrique;
+- slides com a identidade visual da E1/E2 (a versão de 21/11 foi rejeitada pelo Henrique);
+- pacote final.

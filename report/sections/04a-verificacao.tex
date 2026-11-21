@@ -1,0 +1,29 @@
+% Verificação das medidas (Aulas 21 e 22) e campanha formal 2. Fonte: docs/VERIFICACAO-MEDIDAS-E-CAMPANHA-FORMAL2.md.
+\subsection{Verificação das medidas e taxa de rejeição}\label{sec:verificacao}
+As 30 repetições de uma condição só contam como réplicas se forem independentes, se não formarem uma série no tempo e se não vierem de um host com problema. A Aula 22 confere isso com quatro gráficos: sequência, lag, histograma e QQ. O arquivo \texttt{transfer.csv} grava a repetição e a ordem sorteada de cada condição; a posição de cada medida na execução é $(\textit{repetição}-1)\times 160 + \textit{ordem}$, e isso permite fazer os gráficos de sequência e de lag. A conferência numérica usa duas regras, fixadas antes da campanha formal 2 e calibradas na de 28/10:
+\begin{itemize}
+\item \textbf{R1, dentro do job:} o job é reprovado se mais de 10\% das 160 condições têm tendência (Spearman entre ordem e tempo, $|\rho| > 0{,}467$, 1\%) ou dependência (autocorrelação de lag~1, $|r_1| > 2{,}576/\sqrt{30}$).
+\item \textbf{R2, entre jobs:} com 5 ou mais jobs anteriores no mesmo host, o job é reprovado se a média dele cai fora de $[Q_1 - 3\,\mathrm{IQR},\ Q_3 + 3\,\mathrm{IQR}]$ das médias desses jobs em mais de 10\% das condições.
+\end{itemize}
+Um job reprovado não é apagado: ele fica arquivado, e a estimativa principal usa só os aprovados.
+
+Na campanha de 28/10 foram reprovados 36 de 442 jobs (8,1\%): 26 por R1 e 12 por R2. A Saúde reprovou 9 de 22, porque o tempo deriva ao longo do job; a Cidia, 9 de 41. Draco3, Grace2 e Sirius não tiveram nenhum job reprovado. A tendência aparece em 3,0\% das combinações job $\times$ condição, contra cerca de 1\% esperado por acaso. A dependência de lag~1 aparece em 1,0\%, o que é compatível com repetições independentes.
+
+A escolha entre a base só com jobs aprovados e a base com todos os jobs quase não mexe no resultado: o líder é o mesmo em 159 das 160 condições, e a posição de cada host é a mesma em 1.746 das 1.760 combinações. Com os jobs aprovados, a meta de precisão (IC95\% de até $\pm$5\% da média) foi atingida em 1.742 das 1.760 combinações.
+
+\paragraph{Aquecimento.} Cada condição tem 5 execuções de aquecimento fora da janela cronometrada. Mesmo assim, a 1ª repetição medida tem mais medidas extremas que as outras (Figura~\ref{fig:aquecimento}): 5,3\%, contra uma mediana de 2,9\% nas repetições 2 a 30. Uma medida é extrema quando fica acima de $Q_3 + 3\,\mathrm{IQR}$ da mesma condição no mesmo job. Para medir o efeito disso, refizemos médias, ICs e ranking sem a 1ª repetição:
+\begin{itemize}
+\item a posição de cada host fica igual em 1.756 das 1.760 combinações, e o 1º lugar, em 158 das 160 condições;
+\item as únicas trocas são entre Poti2 e Tupi4, em pageable H2D, com mudança de até 0,3\%;
+\item 1.758 das 1.760 médias ficam dentro do IC original, e a maior mudança é de 2,7\%.
+\end{itemize}
+O resultado principal mantém as 30 repetições, como no plano registrado antes da coleta, e a sensibilidade fica declarada aqui.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/e3/F4-aquecimento-por-repeticao.pdf}
+\caption{Fração de medidas extremas (acima de $Q_3 + 3\,\mathrm{IQR}$ da mesma condição no mesmo job) por repetição, nos jobs aprovados.}
+\label{fig:aquecimento}
+\end{figure}
+
+\paragraph{Campanha formal 2.} Por decisão do autor, todos os jobs estão sendo refeitos numa campanha nova (semente base 3010000), sem apagar a de 28/10. A verificação acima roda dentro do workload: ao fim de cada job, o próprio nó confere o \texttt{transfer.csv}. Se o job for reprovado, ele fica arquivado e outro é agendado para repô-lo, até 25\% de $J$ por host. \acompletar{comparação entre as duas campanhas quando a campanha 2 terminar.}

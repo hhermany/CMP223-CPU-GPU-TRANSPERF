@@ -27,6 +27,14 @@ R "$E/R/tabela_hosts.R" "$HW" "$TAB"
 R "$E/R/figuras.R" "$TAB/ranking-host-condicao.csv" "$HW" "$FIG"
 R "$E/R/histogramas.R" "$DADOS" "$HW" "$TAB" "$FIG"
 R "$E/R/ficha.R" "$DADOS" "$HW" "$TAB" "$FIG"
+R "$E/R/dispersao.R" "$DADOS" "$HW" "$TAB"                      # item 2: COV, quartis, SIQR (Aula 20)
+R "$E/R/configuracao_media.R" "$TAB/ranking-host-condicao.csv" "$TAB"   # item 4: average configuration
+R "$E/R/aquecimento.R" "$DADOS" "$TAB" "$FIG"                   # item 5: sensibilidade sem a 1ª repetição (Aula 22)
+R "$E/R/boxplot.R" "$DADOS" "$HW" "$FIG"                        # item 3: boxplot por host
 R analysis/verificacao_graficos.R "$DADOS" "$(paste -sd, <(tail -n +2 "$HW" | cut -d, -f1))"
+# Copia para o relatório ACM (report/) as figuras e tabelas da E3 que ele usa.
+mkdir -p report/figuras/e3 report/tabelas/e3
+cp $FIG/F1-ranking-pinned-H2D-K1.pdf $FIG/F2-histogramas-media-mediana.pdf $FIG/F3-boxplot-hosts.pdf $FIG/F4-aquecimento-por-repeticao.pdf report/figuras/e3/
+cp $TAB/tabela-dispersao.tex $TAB/configuracao-media.tex report/tabelas/e3/
 echo "$NOME" > "$E/CAMPANHA-USADA.txt"
 echo "ENTREGA_E3_DADOS_OK"
