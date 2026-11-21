@@ -551,3 +551,32 @@ pergunta da E3 (qual host copia mais rápido, em cada condição, com IC)?
 - caderno final com a interpretação do Henrique;
 - slides com a identidade visual da E1/E2 (a versão de 21/11 foi rejeitada pelo Henrique);
 - pacote final.
+
+## Blocking por diferença, dificuldades, caderno final e cópia limpa — 21/11/2026, tarde
+
+**Por que:** a revisão dos critérios em que a E2 perdeu nota (LITERAL 4, DIFF 0, REPRO 6) e da Aula 21 ("blocking pela
+diferença B − A, nunca pela razão") mostrou três problemas no relatório:
+
+- as comparações entre memória, direção e K usavam razão de tempos no eixo;
+- não havia seção de dificuldades;
+- a reprodução nunca tinha sido testada numa cópia limpa.
+
+**Feito:**
+
+- `entrega-e3/R/contrastes.R` calcula, no mesmo job, a diferença em unidade de tempo, com IC95% entre jobs
+  aprovados.
+  - Pageable − pinned: 711 positivos, 161 negativos e 8 não detectados. São as mesmas contagens do caderno de
+    modelos com Holm, uma conferência independente.
+  - D2H − H2D: 378 positivos, 426 negativos e 76 não detectados.
+  - K − 1: 1.311 positivos, 7 negativos e 2 não detectados.
+  - As figuras G1 a G3 vêm em duas faixas de tamanho; numa só, a diferença dos tamanhos pequenos ficaria
+    invisível.
+  - As seções 5.6 a 5.8 do relatório, o resumo e as conclusões passaram a citar diferenças em µs/ms.
+- Nova seção 6.x, "Dificuldades encontradas e como foram resolvidas".
+- O caderno final `entrega-e3/caderno/caderno-e3.Rmd` é renderizado pelo `construir.sbatch` e deixa campos marcados
+  para a interpretação do autor.
+- O teste de cópia limpa (job 839322) achou duas falhas reais:
+  - os temporários iam para o `/tmp` do nó, que é limpo quando outro job do mesmo usuário termina no mesmo nó;
+  - o vroom, lendo `.csv.gz` com várias threads, deu segfault intermitente (job 839328).
+
+  As duas foram corrigidas (commit 6c6b754). O novo teste está no job 839331.

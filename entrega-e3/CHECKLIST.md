@@ -8,7 +8,8 @@ base (aula ou feedback). Cada lote fechado também ganha uma entrada datada em `
 Tudo o que vai para a entrega fica nesta pasta. Tudo o que é de dados é gerado por um comando:
 
 - `sbatch entrega-e3/construir.sbatch [dir-campanha]`: tudo, a partir dos dados brutos;
-- `sbatch entrega-e3/complementos.sbatch [dir-campanha]`: só os itens 12 a 15, sobre uma verificação já feita.
+- `sbatch entrega-e3/complementos.sbatch [dir-campanha]`: só os itens 12 a 19, sobre uma verificação já feita;
+- `sbatch entrega-e3/testar-copia-limpa.sbatch`: clona o Git numa pasta nova, roda tudo e compara as tabelas.
 
 Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. Não vale ter só um texto sobre ela.
 
@@ -31,6 +32,10 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 13 | Boxplot por host (ao lado do histograma, não no lugar) | Anotação de aula; Aula 20 | `figuras/F3-boxplot-hosts.pdf` | ✔ campanha 28/10 |
 | 14 | "Vale a pena usar average configuration?" Resposta com os dados: não | Anotação de aula 16/11 | `tabelas/configuracao-media.tex`, `tabelas/configuracao-media-resumo.csv` | ✔ campanha 28/10 |
 | 15 | Aquecimento: efeito na 1ª repetição e sensibilidade sem ela | Aula 22 | `figuras/F4-aquecimento-por-repeticao.pdf`, `tabelas/decisao-aquecimento.csv` | ✔ campanha 28/10 |
+| 17 | Comparações por diferença no mesmo job (blocking), nunca por razão: memória, direção e K | Aula 21; feedback E2 (sem razão no eixo) | `R/contrastes.R` → `figuras/G1-*`, `G2-*`, `G3-*`, `tabelas/contraste-*.csv` | ✔ campanha 28/10 · no relatório (seções 5.6 a 5.8) |
+| 18 | Seção de dificuldades e soluções no relatório | Critério DIFF (nota 0 na E2) | `report/sections/06a-dificuldades.tex` | ✔ |
+| 19 | Caderno final renderizado (código + espaço para a interpretação do Henrique) | Critérios LIT e DSBOX | `caderno/caderno-e3.html` | ✔ estrutura · falta o texto do Henrique |
+| 20 | Reprodução numa cópia limpa do Git, com um comando | Critério REPRO (nota 6 na E2) | `testar-copia-limpa.sbatch` | em teste · 1ª tentativa achou 2 falhas, já corrigidas |
 | 16 | Campanha 2: verificação, comparação com a de 28/10, precisão com aprovados, refazer 1-15 | Aula 22; decisão de 21/11 | — | rodando · checagem agendada |
 
 ## Ordem de trabalho (não pular, não desfazer)
@@ -42,6 +47,15 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 4. Item 8: caderno final com espaço para a interpretação do Henrique.
 5. Item 10: slides sobre o deck da E2 (mesmas cores e layout), só quando o Henrique liberar.
 6. Item 11: pacote final.
+
+## Pendências para o corte do relatório (decidir com o Henrique)
+
+- O relatório tem 31 páginas.
+- Ainda há figuras antigas com razão no eixo y:
+  - `fig-meia-banda` (throughput/β);
+  - `fig-validacao-cruzada` (razão entre instrumentos);
+  - `fig-numa` (razão de tempos).
+- Essas três são as primeiras candidatas a sair, ou a virar diferença.
 
 ## Resultados dos itens 12 a 15 (campanha de 28/10, jobs aprovados)
 
