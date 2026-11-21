@@ -1,3 +1,5 @@
+> **Prioridade 21/11/2026:** ler `docs/CONTINUIDADE-CODEX-CLAUDE-ETAPA3.md` e `docs/AULAS-16-18-NOV-2026.md` antes das passagens históricas. Contrato atual do autor: **10 minutos e 6–8 slides totais**, substituindo o número anterior. Manter fontes, dados, evidências e alterações de outra sessão.
+
 # Leia primeiro
 
 **Estado atual e retomada: `docs/RETOMADA-ETAPA3-20261101.md`, branch `etapa3`.** O texto abaixo é o guia do Codex de 26/10/2026, mantido como histórico; onde divergir do RETOMADA e do caderno datado (`docs/CADERNO-ETAPA3-PILOTO-P20.md`), valem estes.

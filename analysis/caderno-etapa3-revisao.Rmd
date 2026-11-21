@@ -1,0 +1,96 @@
+---
+title: "Etapa 3: comparar plataformas e alternativas, com incerteza e distribuições"
+date: "Revisão iniciada em 21/11/2026"
+output:
+  html_document:
+    self_contained: true
+    toc: true
+    code_folding: show
+params:
+  out: !r Sys.getenv("CMP223_E3_OUTPUT", "manuscript/etapa3-revisao-20261121")
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=TRUE,message=FALSE,warning=FALSE)
+suppressPackageStartupMessages({library(readr);library(dplyr);library(tidyr);library(jsonlite)})
+source('analysis/etapa3-estatistica.R')
+O <- params$out
+```
+
+## Pergunta, unidade amostral e escolha do sumário
+
+Como o tempo de transferir o mesmo B varia entre os 11 sistemas e entre memória, direção e K? Qual configuração é mais adequada em cada situação medida? Tempo é contínuo e sua soma representa custo total; a média aritmética de latência permanece o estimando principal. Mediana, quantis, COV e distribuições mostram o comportamento típico e as caudas que a média não resume. Não criamos uma plataforma média.
+
+Cada job é resumido por condição; os jobs recebem pesos iguais dentro do host. N=30 repetições internas não são trinta jobs independentes. IC t95% entre jobs estima a incerteza da média sob o modelo; o desvio padrão e o boxplot descrevem dispersão. Os intervalos são individuais. As hipóteses de independência/estabilidade precisam dos diagnósticos; não são provadas pelo número de linhas.
+
+## Entradas e verificações
+
+```{r entradas}
+pre <- fromJSON(file.path(O,'inputs/preflight.json'))
+run <- fromJSON(file.path(O,'resumo-execucao.json'))
+d <- read_csv(file.path(O,'inputs/medias-por-job.csv'),show_col_types=FALSE)
+s <- read_csv(file.path(O,'sumarios-e-ranking-descritivo.csv'),show_col_types=FALSE)
+qc <- read_csv(file.path(O,'diagnosticos-todas-1760-condicoes.csv'),show_col_types=FALSE)
+stopifnot(pre$removed_observations==0,nrow(d)==70720,nrow(s)==1760)
+knitr::kable(data.frame(jobs=pre$jobs,observacoes=pre$rows,celulas=nrow(d),condicoes=nrow(s),exclusoes=pre$removed_observations))
+```
+
+**Interpretação.** A validação técnica confere dados, cobertura, integridade e hashes; ela permite usar os insumos, mas não aprova automaticamente inferência ou mecanismo causal. Observações lentas são mantidas. Flags estatísticos não alteram a coorte.
+
+## Comparação em tempo absoluto
+
+```{r conferir-sumarios}
+replica <- d |> group_by(node,bytes,memory,direction,k) |> group_modify(~ic_media(.x$mean_ms)) |> ungroup()
+check <- replica |> inner_join(s,by=c('node','bytes','memory','direction','k'),suffix=c('_novo','_salvo'))
+stopifnot(max(abs(check$mean_ms_novo-check$mean_ms_salvo))<1e-10,
+          max(abs(check$lo_ms_novo-check$lo_ms_salvo))<1e-10)
+knitr::kable(s |> filter(k==1,memory=='pinned',direction=='H2D',bytes %in% c(1024,268435456)) |>
+               select(bytes,node,J,mean_ms,lo_ms,hi_ms,rank_descritivo) |> arrange(bytes,rank_descritivo),digits=5)
+```
+
+**Interpretação.** A menor média observada muda com B: em H2D pinned/K=1 e 1 KiB, Poti2 tem cerca de 3,56 us e Tupi4 3,69 us; em 256 MiB, Sirius tem cerca de 9,57 ms e Lunaris 9,65 ms. Isso responde a recortes concretos da pergunta e indica que não existe vencedor universal demonstrado por estes dados. A ordenação descritiva não substitui os contrastes, e as comparações são entre sistemas completos.
+
+```{r tempos, echo=FALSE, out.width='100%'}
+knitr::include_graphics(file.path(O,c('tempos-absolutos-pequenas.png','tempos-absolutos-grandes.png')),rel_path=FALSE)
+```
+
+Todos os pontos são médias de job; jitter só desloca horizontalmente. O intervalo vermelho é da média, não SD. A ordem horizontal é fixa pela capacidade de referência do enlace observado; os demais componentes de hardware permanecem descritos na tabela.
+
+## Blocking: diferenças sob o mesmo contexto
+
+```{r bloquear}
+w <- d |> filter(node=='poti2',bytes==1024,direction=='H2D',k==1) |>
+  select(job,memory,mean_ms) |> pivot_wider(names_from=memory,values_from=mean_ms)
+knitr::kable(ic_diferenca_pareada(w$pinned,w$pageable),digits=7)
+```
+
+**Interpretação.** Cada linha relaciona duas condições medidas no mesmo job do Poti2. Diff = pageable - pinned: valor negativo favorece pageable; positivo favorece pinned. Subtrair controla o componente comum ao job sob o modelo aditivo, mas não garante que a variância da diferença seja sempre menor, nem elimina dependência da ordem. Um IC que contém zero não demonstra igualdade.
+
+```{r mostrar-blocking, echo=FALSE, out.width='100%'}
+knitr::include_graphics(file.path(O,'blocking-memoria.png'),rel_path=FALSE)
+```
+
+Os CSVs completos usam Holm separadamente nas famílias memória, fracionamento e direção. Entre hosts, a análise usa Welch sobre médias de job, sem parear índices. Holm considera os 55 pares dentro de cada condição; a análise é exploratória e não controla simultaneamente as 8.800 comparações. As barras desenhadas são ICs individuais, não intervalos simultâneos corrigidos.
+
+## Distribuições, COV e sequência
+
+```{r variabilidade}
+knitr::kable(qc |> group_by(node) |> summarise(condicoes=n(),precision_flags=sum(flag_precision),dependency_flags=sum(flag_dependency),drift_flags=sum(flag_drift),maior_COV_bruto=max(raw_cv),maior_COV_jobs=max(cv_job)),digits=4)
+```
+
+**Interpretação.** COV bruto e COV das médias de job respondem a perguntas diferentes: dispersão das observações e dispersão entre execuções. Valores altos ou associação temporal indicam onde examinar os gráficos; não provam automaticamente bimodalidade ou uma causa. Nem o maior COV nem um ponto fora dos bigodes autoriza remover dados.
+
+```{r boxplot, echo=FALSE, out.width='100%'}
+knitr::include_graphics(file.path(O,'boxplots-jobs-pequenas.png'),rel_path=FALSE)
+```
+
+O boxplot mostra mediana e IQR entre médias de job e mantém todos os pontos no jitter. Não substitui a análise da forma. O companion `diagnosticos-por-host.pdf` mostra o maior COV de cada host e o caso histórico do Lunaris/pageable/D2H/256 KiB/K=1. Cada caso tem histograma completo, zoom declarado nos quantis 0,5%–99,5% com contagem fora da janela, ECDF e sequência/lag. As classes e janelas ficam em `classes-e-janelas-histogramas.csv`; não há remoção dos pontos na análise. `qq-medias-de-job.pdf` examina a forma entre jobs, sem certificar normalidade. O atlas contém as 160 condições com os 11 hosts separados, sem exclusões ou truncamento. Histogramas agrupam repetições dentro de um host/condição para descrever a forma; a inferência continua entre jobs.
+
+## Conclusão deste lote e limites
+
+O lote acrescenta a comparação em tempo absoluto solicitada pelo professor, bloqueio válido dentro do job e diagnóstico de todas as condições. A seleção dos casos ilustrados é pós-observação e exploratória. As evidências já permitem recomendar atenção ao regime de tamanho e ao host; a revisão científica de cada caso sinalizado, a síntese final por host, os modelos e a integração ao artigo serão continuados no diário compartilhado. Este caderno é uma revisão intermediária, não uma declaração de trabalho final aprovado.
+
+```{r proveniencia}
+run
+sessionInfo()
+```

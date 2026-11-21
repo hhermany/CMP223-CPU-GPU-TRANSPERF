@@ -1,0 +1,6 @@
+job=838991 node=draco2 commit=942a4126de5b8636c7275405679cf7c0f52a3bf7 script=analysis/test-etapa3-estatistica.R
+e6dfbc4a318d3d55e394ae2c23e4c6240edaf2fe957b2ffad408416920371d99  analysis/test-etapa3-estatistica.R
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+PAIRED_AND_WELCH_SEMANTICS_PASS
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory

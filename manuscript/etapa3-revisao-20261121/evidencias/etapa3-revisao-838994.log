@@ -1,0 +1,66 @@
+job=838994 node=draco2 commit=942a4126de5b8636c7275405679cf7c0f52a3bf7 start=2026-11-21T06:05:39Z
+ M AGENTS.md
+ M CONTINUAR-AQUI.md
+ M analysis/caderno-etapa3-complementares.Rmd
+ M scripts/reconstruir_resultados.sbatch
+?? analysis/caderno-etapa3-revisao.Rmd
+?? analysis/etapa3-estatistica.R
+?? analysis/etapa3-revisao.R
+?? analysis/test-etapa3-estatistica.R
+?? docs/AULAS-16-18-NOV-2026.md
+?? docs/CONTINUIDADE-CODEX-CLAUDE-ETAPA3.md
+?? docs/FLUXO-ETAPA3-ANALISE.md
+?? docs/ROTEIRO-FINAL-7-SLIDES.md
+?? manuscript/etapa3-revisao-20261121/
+?? scripts/preparar_dados_etapa3.py
+?? scripts/renderizar_revisao_etapa3.R
+?? scripts/test_preparar_dados_etapa3.py
+?? scripts/validar_saidas_etapa3.py
+?? workflow/etapa3-melhoria.json
+?? workflow/etapa3-revisao.sbatch
+?? workflow/fontes-aulas-20261121.json
+bb19bd74676e30c82c79a574a61a91a6d1f809609e793b1bd6e9a4ed2509a9cb  scripts/preparar_dados_etapa3.py
+33f01c7e72b89b03ef34beb5e4d6543b9e31364a19717c6628781927435b35da  analysis/etapa3-estatistica.R
+b92c87aa8af03fc3abdd627b116bb92319f6fb13aa813a2ad0f485effddff59a  analysis/etapa3-revisao.R
+{"status": "TECHNICAL_INPUT_PASS_REQUIRES_SCIENTIFIC_REVIEW", "campaign": "CMP223-E3-FORMAL", "registry_sha256": "5ed4c5b2c93cbc921dfb07245599b3c690df764b43b0ed2dee9ab41d401a23d8", "jobs": 442, "N": 30, "rows": 2121600, "job_condition_cells": 70720, "conditions_per_host": 160, "source_sha256_counts": {"ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6": 402, "0464fad00c2e3183020180e41d724f02a621ea0c7f2c3eed2c2b139842b3f604": 40}, "removed_observations": 0, "statistical_flags_do_not_remove_data": true}
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+null device 
+          1 
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+{
+  "input_rows": 2121600,
+  "jobs": 442,
+  "job_condition_rows": 70720,
+  "conditions": 1760,
+  "host_contrasts": 8800,
+  "paired_memory": 880,
+  "paired_k": 1320,
+  "paired_direction": 880,
+  "technical_rejections": 0,
+  "removed_points": 0,
+  "jitter_seed": 22321,
+  "diagnostic_cases": 12,
+  "precision_flags": 10,
+  "dependency_flags": 191,
+  "drift_flags": 16,
+  "distribution_review": "REQUIRED_HUMAN_REVIEW_NOT_AUTOMATICALLY_APPROVED",
+  "hardware_order": ["beagle", "draco3", "blaise", "cidia", "hype5", "saude", "grace2", "lunaris", "poti2", "sirius", "tupi4"],
+  "atlas": true
+} 
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+Error in normalizePath(a[1], mustWork = TRUE) : 
+  path[1]="manuscript/etapa3-revisao-20261121": No such file or directory
+Calls: <Anonymous> -> knit_params_get -> normalizePath
+Execution halted
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory

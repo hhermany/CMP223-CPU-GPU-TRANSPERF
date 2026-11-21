@@ -1,0 +1,13 @@
+node,bytes,memory,direction,k,observations,zoom_lower_ms,zoom_upper_ms,below_zoom,above_zoom,zoom_classes,zoom_classwidth_ms,zoom_rule
+beagle,1024,pageable,H2D,1,570,0.006928760000000001,0.011753134999999932,3,3,60,8.040624999999885e-5,quantis 0.5-99.5%; FD no centro com 5-60 classes; vista completa preservada
+blaise,1024,pageable,H2D,1,390,0.007634075000000001,0.014608225000000113,2,2,60,1.1623583333333521e-4,quantis 0.5-99.5%; FD no centro com 5-60 classes; vista completa preservada
+cidia,1024,pageable,H2D,1,1230,0.004984725,0.009851215000000003,7,7,60,8.110816666666672e-5,quantis 0.5-99.5%; FD no centro com 5-60 classes; vista completa preservada
+draco3,4096,pinned,H2D,1,2790,0.011636,0.023414144999999963,13,14,60,1.9630241666666605e-4,quantis 0.5-99.5%; FD no centro com 5-60 classes; vista completa preservada
+grace2,65536,pinned,D2H,1,3450,0.010047245,0.012207565000000005,18,18,51,4.235921568627462e-5,quantis 0.5-99.5%; FD no centro com 5-60 classes; vista completa preservada
+hype5,16384,pinned,D2H,1,690,0.009797015,0.02108662499999995,4,4,44,2.565820454545443e-4,quantis 0.5-99.5%; FD no centro com 5-60 classes; vista completa preservada
+lunaris,16384,pinned,H2D,4,840,0.09274985,0.11682325499999997,5,5,26,9.259001923076915e-4,quantis 0.5-99.5%; FD no centro com 5-60 classes; vista completa preservada
+poti2,4096,pinned,D2H,1,750,0.0032549600000000003,0.008004569999999999,4,4,60,7.916016666666664e-5,quantis 0.5-99.5%; FD no centro com 5-60 classes; vista completa preservada
+saude,4096,pageable,D2H,1,660,0.008551605,0.009780085,4,4,19,6.465684210526319e-5,quantis 0.5-99.5%; FD no centro com 5-60 classes; vista completa preservada
+sirius,65536,pinned,H2D,1,360,0.02914439,0.10247232999999996,2,2,60,0.0012221323333333326,quantis 0.5-99.5%; FD no centro com 5-60 classes; vista completa preservada
+tupi4,65536,pageable,H2D,16,1530,0.05152207,0.079570335,8,8,60,4.6747108333333335e-4,quantis 0.5-99.5%; FD no centro com 5-60 classes; vista completa preservada
+lunaris,262144,pageable,D2H,1,840,0.028435755,0.0882982,5,5,60,9.977074166666665e-4,quantis 0.5-99.5%; FD no centro com 5-60 classes; vista completa preservada

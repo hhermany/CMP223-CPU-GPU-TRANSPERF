@@ -1,0 +1,30 @@
+[
+  {
+    "file": "aula20-stat.pdf",
+    "url": "https://moodle.ufrgs.br/pluginfile.php/8719762/mod_resource/content/1/aula20-stat.pdf",
+    "sha256": "7e04a65ddc43c7f4139f48962069cd7034f73dfaef4c02df0da6cc63b292e0c9",
+    "physical_pages": 39,
+    "read_date": "2026-11-21"
+  },
+  {
+    "file": "3_introduction_to_statistics_part1.pdf",
+    "url": "https://moodle.ufrgs.br/pluginfile.php/8719763/mod_resource/content/3/3_introduction_to_statistics_part1.pdf",
+    "sha256": "3ab306491cadd53df79d61798180bcaeb50e21429724f720c984635813c15f55",
+    "physical_pages": 20,
+    "read_date": "2026-11-21"
+  },
+  {
+    "file": "3_introduction_to_statistics_part2.pdf",
+    "url": "https://moodle.ufrgs.br/pluginfile.php/8719765/mod_resource/content/1/3_introduction_to_statistics_part2.pdf",
+    "sha256": "9782bbcc035f6122f3b8f8a922610d8e772351cbb61fa9864665aa5e4c64deb5",
+    "physical_pages": 30,
+    "read_date": "2026-11-21"
+  },
+  {
+    "file": "Cronograma_2026-2.pdf",
+    "url": "https://moodle.ufrgs.br/pluginfile.php/8719720/mod_resource/content/32/Cronograma_2026-2.pdf",
+    "sha256": "23742cccce03d10993c08ecae69bce7504372b5e63fa2b0f0ce6f1dfadcd4b00",
+    "physical_pages": 1,
+    "read_date": "2026-11-21"
+  }
+]

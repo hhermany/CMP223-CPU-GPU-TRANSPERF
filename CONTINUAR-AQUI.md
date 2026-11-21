@@ -1,3 +1,5 @@
+> **Prioridade 21/11/2026:** ler `docs/CONTINUIDADE-CODEX-CLAUDE-ETAPA3.md` e `docs/AULAS-16-18-NOV-2026.md` antes das passagens históricas. Contrato atual do autor: **10 minutos e 6–8 slides totais**, substituindo o número anterior. Manter fontes, dados, evidências e alterações de outra sessão.
+
 # Continuar o CMP223 sem reiniciar o trabalho
 
 **Leia primeiro: [docs/RETOMADA-ETAPA3-20261101.md](docs/RETOMADA-ETAPA3-20261101.md)** — estado em 01/11/2026 22h, onde está cada coisa, como acessar o PCAD e o GitHub, campanhas em andamento, comandos para acompanhar e analisar, estado do relatório final e pendências.

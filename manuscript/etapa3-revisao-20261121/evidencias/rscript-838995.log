@@ -1,0 +1,26 @@
+job=838995 node=draco1 commit=942a4126de5b8636c7275405679cf7c0f52a3bf7 script=scripts/renderizar_revisao_etapa3.R
+4ff0c9e5cfb84a76c24bb6f45cc63a8020ebc0173713df81d6f41f4d27db4b15  scripts/renderizar_revisao_etapa3.R
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+
+
+processing file: caderno-etapa3-revisao.Rmd
+1/18                    
+2/18 [setup]            
+3/18                    
+4/18 [entradas]         
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+5/18                    
+6/18 [conferir-sumarios]
+7/18                    
+8/18 [tempos]           
+Error in `knitr::include_graphics()`:
+! Cannot find the file(s): "../manuscript/etapa3-revisao-20261121/tempos-absolutos-pequenas.png"; "../manuscript/etapa3-revisao-20261121/tempos-absolutos-grandes.png"
+Backtrace:
+    ▆
+ 1. └─knitr::include_graphics(...)
+
+Quitting from caderno-etapa3-revisao.Rmd:53-55 [tempos]
+Execution halted
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory

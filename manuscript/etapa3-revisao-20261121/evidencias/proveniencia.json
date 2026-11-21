@@ -1,0 +1,32 @@
+{
+  "source_base_commit": "ad1aa8fbca5409110c30d89c5f7bddb45dc6cbc3",
+  "analysis_job": 838994,
+  "render_job": 838996,
+  "r_tests_job": 838991,
+  "output_contract": "PASS",
+  "end_to_end_after_last_render_fix": false,
+  "human_review": "PENDING",
+  "source_sha256": {
+    "AGENTS.md": "21ebb0f284949cd6d8c98a89be00cf161273cc6096a6ee9ba57c3594919ae3c6",
+    "CONTINUAR-AQUI.md": "1dd98b0ee7d494c7c111fc1d5a6999996964b77977735df50fbce09032cc1332",
+    "analysis/caderno-etapa3-complementares.Rmd": "d8c655747125d3d8c463925fa7ed1515cbc52cc425e1d685e530cd56136e426c",
+    "analysis/caderno-etapa3-revisao.Rmd": "6923a84b02270f7e1bf25225ede7b347d88cebeb6f90217628d4584b858a2b33",
+    "analysis/etapa3-estatistica.R": "33f01c7e72b89b03ef34beb5e4d6543b9e31364a19717c6628781927435b35da",
+    "analysis/etapa3-revisao.R": "b92c87aa8af03fc3abdd627b116bb92319f6fb13aa813a2ad0f485effddff59a",
+    "analysis/test-etapa3-estatistica.R": "e6dfbc4a318d3d55e394ae2c23e4c6240edaf2fe957b2ffad408416920371d99",
+    "docs/AULAS-16-18-NOV-2026.md": "098f3fa93eadb4b1ba67026b60a717ac48924dcf3ac07f686934e89e84d4ea5b",
+    "docs/CONTINUIDADE-CODEX-CLAUDE-ETAPA3.md": "d90b85b5f95934ae34fbea2475a1d6fe510e2a458a5534e585bdcb95ab80a447",
+    "docs/FLUXO-ETAPA3-ANALISE.md": "fa019740df7b4dc032bdb4af7eb6ccfa444ee30bb3256d024ff03d42667e1376",
+    "docs/RESULTADOS-REVISAO-20261121.md": "9c7ef29383c1d9bd129834414fe1feb81f9f64ef59982b4e7962de121fd653d0",
+    "docs/ROTEIRO-FINAL-7-SLIDES.md": "0c84d8f9fc926bc325f1b27fe6dc06ce336d4f110aed9ce62dd71d51fd1dfe4c",
+    "manuscript/etapa3-revisao-20261121/.gitignore": "1691e1c2df054c30db49fef6aa886bcc51c993582f9eaac053d4c36e3a7dce1d",
+    "scripts/preparar_dados_etapa3.py": "bb19bd74676e30c82c79a574a61a91a6d1f809609e793b1bd6e9a4ed2509a9cb",
+    "scripts/reconstruir_resultados.sbatch": "b09d448e9a37c856bf9e10db775039c33defa628c5451711517d62b4d6cd7962",
+    "scripts/renderizar_revisao_etapa3.R": "4ff0c9e5cfb84a76c24bb6f45cc63a8020ebc0173713df81d6f41f4d27db4b15",
+    "scripts/test_preparar_dados_etapa3.py": "2fa310d215a354475b0211ea6bc6b096933f145541aa7cfdb78ad740a0a94d7f",
+    "scripts/validar_saidas_etapa3.py": "42e389e49753fc404c1dcf9f0e5a0b22559d854e5e5749ad48b46f7a319b6ec8",
+    "workflow/etapa3-melhoria.json": "18818611199781a8367e8896a8a651df43f08905feef0f2c80c7b09e3917c9d4",
+    "workflow/etapa3-revisao.sbatch": "a80460713e25bd8387dd78ac71eb77a92f1876c12355c6044edf843a182d1618",
+    "workflow/fontes-aulas-20261121.json": "8ac6f5549bcd28760386ea4324dc81476d0687b0bd15a6efebcc4f0bc50fda52"
+  }
+}

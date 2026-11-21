@@ -1,0 +1,20 @@
+{
+  "input_rows": 2121600,
+  "jobs": 442,
+  "job_condition_rows": 70720,
+  "conditions": 1760,
+  "host_contrasts": 8800,
+  "paired_memory": 880,
+  "paired_k": 1320,
+  "paired_direction": 880,
+  "technical_rejections": 0,
+  "removed_points": 0,
+  "jitter_seed": 22321,
+  "diagnostic_cases": 12,
+  "precision_flags": 10,
+  "dependency_flags": 191,
+  "drift_flags": 16,
+  "distribution_review": "REQUIRED_HUMAN_REVIEW_NOT_AUTOMATICALLY_APPROVED",
+  "hardware_order": ["beagle", "draco3", "blaise", "cidia", "hype5", "saude", "grace2", "lunaris", "poti2", "sirius", "tupi4"],
+  "atlas": true
+}

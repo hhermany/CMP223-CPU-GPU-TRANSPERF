@@ -1,0 +1,89 @@
+job=838993 node=draco2 commit=942a4126de5b8636c7275405679cf7c0f52a3bf7 start=2026-11-21T05:52:47Z
+ M AGENTS.md
+ M CONTINUAR-AQUI.md
+ M analysis/caderno-etapa3-complementares.Rmd
+?? analysis/caderno-etapa3-revisao.Rmd
+?? analysis/etapa3-estatistica.R
+?? analysis/etapa3-revisao.R
+?? analysis/test-etapa3-estatistica.R
+?? docs/AULAS-16-18-NOV-2026.md
+?? docs/CONTINUIDADE-CODEX-CLAUDE-ETAPA3.md
+?? manuscript/etapa3-revisao-20261121/
+?? scripts/preparar_dados_etapa3.py
+?? scripts/renderizar_revisao_etapa3.R
+?? scripts/test_preparar_dados_etapa3.py
+?? scripts/validar_saidas_etapa3.py
+?? workflow/etapa3-melhoria.json
+?? workflow/etapa3-revisao.sbatch
+?? workflow/fontes-aulas-20261121.json
+bb19bd74676e30c82c79a574a61a91a6d1f809609e793b1bd6e9a4ed2509a9cb  scripts/preparar_dados_etapa3.py
+33f01c7e72b89b03ef34beb5e4d6543b9e31364a19717c6628781927435b35da  analysis/etapa3-estatistica.R
+0c41380bb851e8a805543e548254581d6210b6109b1af09926839b2de129c7f1  analysis/etapa3-revisao.R
+{"status": "TECHNICAL_INPUT_PASS_REQUIRES_SCIENTIFIC_REVIEW", "campaign": "CMP223-E3-FORMAL", "registry_sha256": "5ed4c5b2c93cbc921dfb07245599b3c690df764b43b0ed2dee9ab41d401a23d8", "jobs": 442, "N": 30, "rows": 2121600, "job_condition_cells": 70720, "conditions_per_host": 160, "source_sha256_counts": {"ecf6d4675fd5ad546d29c9889d4f6f8f228a5c4dc303772a265dc5dc23ebdff6": 402, "0464fad00c2e3183020180e41d724f02a621ea0c7f2c3eed2c2b139842b3f604": 40}, "removed_observations": 0, "statistical_flags_do_not_remove_data": true}
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+null device 
+          1 
+null device 
+          1 
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+{
+  "input_rows": 2121600,
+  "jobs": 442,
+  "job_condition_rows": 70720,
+  "conditions": 1760,
+  "host_contrasts": 8800,
+  "paired_memory": 880,
+  "paired_k": 1320,
+  "paired_direction": 880,
+  "technical_rejections": 0,
+  "removed_points": 0,
+  "precision_flags": 10,
+  "dependency_flags": 191,
+  "drift_flags": 16,
+  "distribution_review": "REQUIRED_HUMAN_REVIEW_NOT_AUTOMATICALLY_APPROVED",
+  "hardware_order": ["beagle", "draco3", "blaise", "cidia", "hype5", "saude", "grace2", "lunaris", "poti2", "sirius", "tupi4"],
+  "atlas": true
+} 
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+
+
+processing file: caderno-etapa3-revisao.Rmd
+1/18                    
+2/18 [setup]            
+3/18                    
+4/18 [entradas]         
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+5/18                    
+6/18 [conferir-sumarios]
+7/18                    
+8/18 [tempos]           
+9/18                    
+10/18 [bloquear]         
+11/18                    
+12/18 [mostrar-blocking] 
+13/18                    
+14/18 [variabilidade]    
+15/18                    
+16/18 [boxplot]          
+17/18                    
+18/18 [proveniencia]     
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+output file: caderno-etapa3-revisao.knit.md
+
+/home/users/hhermany/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008/bin/pandoc +RTS -K512m -RTS caderno-etapa3-revisao.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output /home/users/hhermany/cmp223-etapa3/manuscript/etapa3-revisao-20261121/caderno-etapa3-revisao.html --lua-filter /gnu/store/qc6y44w4c37waav4ka7hyh6j8ks03hhx-r-rmarkdown-2.30/site-library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /gnu/store/qc6y44w4c37waav4ka7hyh6j8ks03hhx-r-rmarkdown-2.30/site-library/rmarkdown/rmarkdown/lua/latex-div.lua --embed-resources --standalone --variable bs3=TRUE --section-divs --table-of-contents --toc-depth 3 --template /gnu/store/qc6y44w4c37waav4ka7hyh6j8ks03hhx-r-rmarkdown-2.30/site-library/rmarkdown/rmd/h/default.html --no-highlight --variable highlightjs=1 --variable theme=bootstrap --mathjax --variable 'mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML' --include-in-header /tmp/Rtmprk9ju5/rmarkdown-str72f247173367c.html --variable code_folding=show --variable code_menu=1 
+[WARNING] Could not fetch resource manuscript/etapa3-revisao-20261121/tempos-absolutos-pequenas.png
+[WARNING] Could not fetch resource manuscript/etapa3-revisao-20261121/tempos-absolutos-grandes.png
+[WARNING] Could not fetch resource manuscript/etapa3-revisao-20261121/blocking-memoria.png
+[WARNING] Could not fetch resource manuscript/etapa3-revisao-20261121/boxplots-jobs-pequenas.png
+
+Output created: manuscript/etapa3-revisao-20261121/caderno-etapa3-revisao.html
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+TECHNICAL_OUTPUT_PASS; revisar graficos, distribuicoes e conclusoes antes de integrar ao relatorio
+ETAPA3_REVISAO_TECHNICAL_PASS_SCIENTIFIC_REVIEW_REQUIRED fim=2026-11-21T06:02:23Z

@@ -1,0 +1,1 @@
+TECHNICAL_OUTPUT_PASS; revisar graficos, distribuicoes e conclusoes antes de integrar ao relatorio

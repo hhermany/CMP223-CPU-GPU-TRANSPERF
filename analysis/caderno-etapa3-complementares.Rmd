@@ -70,7 +70,7 @@ ggplot(rc, aes(bytes / 1024, razao, colour = factor(dentro, levels = c(1, 0), la
   labs(x = "volume B (bytes, escala log)", y = "média da replicação / média formal", title = "Replicação temporal por condição") + tema
 ```
 
-**Interpretação.** _A escrever com os dados finais (a campanha estava em curso quando este caderno foi gerado; ver "Estado das coletas")._
+**Interpretação (integração em 21/11/2026, dados finais reanalisados).** Os 55 jobs planejados foram concluídos, cinco por host. Pela média, dez hosts têm cobertura de 89,4% a 97,5% do intervalo de predição. O Poti2 tem 78,125%, abaixo do limiar de 85% registrado, portanto há mudança pela regra; a magnitude é pequena: razão mediana 0,9961, com médias novas menores em 75% das condições. Isso não identifica a causa. Não afirmar que nada mudou nem que a cobertura observada demonstra equivalência. Pela mediana, Tupi4 tem 83,1%; esse é um estimando secundário e deve ser separado da regra principal.
 
 ## 2. Validação cruzada do instrumento (CMP223-E3-XVAL)
 
@@ -85,7 +85,7 @@ ggplot(xv, aes(bytes / 1024, razao, colour = memory, linetype = direction)) + ge
   labs(x = "volume B (bytes, escala log)", y = "banda por eventos / banda do estudo (log)", linetype = NULL, title = "Validação cruzada por host") + tema
 ```
 
-**Interpretação.** _A escrever com os dados finais. Observação parcial registrada no caderno de 01/11: no Sirius (AMD), a razão fica acima de 1 também com B ≥ 4 MiB._
+**Interpretação (integração em 21/11/2026, dados finais reanalisados).** Os 33 jobs foram concluídos. Em pinned e B ≥ 4 MiB, as medianas por host/direção das razões de throughput eventos/host ficam aproximadamente entre 0,978 e 1,013 nas NVIDIA. Isso é um resumo entre tamanhos, não uma garantia de erro máximo por observação. Nas AMD, a razão é cerca de 1,01 em vários casos, mas chega a 1,096 no Sirius D2H; em pageable grande, chega a 1,163. Nas cópias pequenas AMD, as medianas das razões ficam em torno de 2,2–2,7. As janelas medem serviços diferentes: eventos GPU não incluem todos os custos vistos pelo host. A comparação é descritiva, sem aprovação universal do instrumento.
 
 ## 3. Diagnóstico da alocação lenta do Lunaris (CMP223-E3-LUNDIAG)
 
@@ -131,7 +131,7 @@ read_csv(file.path(dir_("numa"), "numa-colocacao.csv"), show_col_types = FALSE) 
   knitr::kable(digits = 3, caption = "Conferência: CPU usada, nó dela e fração das alocações (numa_hit) no nó da GPU durante o job")
 ```
 
-**Interpretação.** _A escrever com os dados finais._
+**Interpretação (integração em 21/11/2026, dados finais reanalisados).** Os 40 jobs foram concluídos, cinco por nível/host. Na regra principal de pinned e B ≥ 4 MiB, a razão mediana CPU0/local é 1,083 no Cidia, 1,051 no Hype5, 1,005 no Draco3 e 1,014 no Grace2. Cidia e Hype5 atendem a regra de relevância registrada; diferença detectável não implica relevância prática nos demais. A razão 1,083 significa 8,3% de tempo extra em CPU0 ou cerca de 7,7% de redução ao trocar para local, bases diferentes. A análise exploratória pageable D2H no Grace2 chega a cerca de 2,18, distinta do alvo principal. A topologia e os contadores de alocação não comprovam isoladamente a residência de cada buffer; não atribuir todo o efeito a um mecanismo não medido.
 
 ## Proveniência
 

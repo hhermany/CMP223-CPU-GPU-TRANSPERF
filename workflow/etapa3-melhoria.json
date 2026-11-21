@@ -1,0 +1,53 @@
+{
+  "updated_date": "2026-11-21",
+  "stage": "ETAPA3_FIRST_IMPROVEMENT_BATCH",
+  "read_first": "docs/CONTINUIDADE-CODEX-CLAUDE-ETAPA3.md",
+  "lessons": "docs/AULAS-16-18-NOV-2026.md",
+  "scope": "Reanalise CPU-only dos dados existentes, figuras e interpretacao; sem nova campanha GPU",
+  "presentation": {
+    "duration_minutes": 10,
+    "min_slides": 6,
+    "max_slides": 8,
+    "proposed_slides": 7,
+    "status": "NOT_REBUILT"
+  },
+  "estimand": "media aritmetica de latencia por condicao/job, media com pesos iguais entre jobs",
+  "uncertainty": "IC t95% entre jobs; condicional aos pressupostos; individual",
+  "dispersion": [
+    "COV dentro de job",
+    "COV entre medias de job",
+    "mediana",
+    "quantis R type=7",
+    "IQR",
+    "SIQR"
+  ],
+  "blocking": "alternativas dentro do mesmo job/host; nao parear indices de jobs entre hosts",
+  "host_comparisons": "Welch sobre medias de job, Holm dos 55 pares por condicao, exploratorio sem cobertura global",
+  "paired_comparisons": "diferencas aritmeticas, Holm global separado por familia memoria/K/direcao",
+  "hardware_order": "capacidade de referencia do enlace observado crescente; empates por nome; nao e ranking total de hardware",
+  "filtering": "zero exclusoes estatisticas; falha tecnica interrompe a coorte",
+  "entrypoint": "workflow/etapa3-revisao.sbatch",
+  "default_output": "manuscript/etapa3-revisao-20261121",
+  "execution": {
+    "status": "TECHNICAL_STAGES_PASS_AFTER_RENDER_RECOVERY",
+    "analysis_job_id": 838994,
+    "render_job_id": 838996,
+    "r_semantics_test_job": 838991,
+    "failed_render_jobs": [
+      838994,
+      838995
+    ],
+    "output_contract": "PASS_INCLUDING_EMBEDDED_IMAGES",
+    "end_to_end_rerun_after_last_render_fix": false,
+    "visual_review": "FIVE_FIGURES_12_DIAGNOSTICS_12_BIN_SENSITIVITY_ONE_QQ_REVIEWED",
+    "atlas_scientific_review": "PENDING",
+    "human_scientific_review": "PENDING"
+  },
+  "pending": [
+    "revisao do atlas e dos flags",
+    "integracao ao artigo ACM apos revisar contrastes centrais",
+    "executar reconstrucao total ja integrada com retorno de falha",
+    "slides finais e ensaio",
+    "pacote e acesso do avaliador"
+  ]
+}

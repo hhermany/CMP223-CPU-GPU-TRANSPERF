@@ -37,7 +37,7 @@ DIRS="$P $F/medias-por-job $A $F/ambiente $F/distribuicao $F/efeitos-20261030 $F
       presentation/etapa2/figuras/banda-h2d-k1-cidia-formal.csv presentation/etapa2/figuras/banda-h2d-k1-cidia-formal.png
       presentation/etapa2/figuras/enlace-banda-hosts.csv presentation/etapa2/figuras/enlace-banda-hosts.png
       presentation/etapa2/figuras/variabilidade-lunaris.csv presentation/etapa2/figuras/variabilidade-pico.csv
-      presentation/etapa2/figuras/variabilidade-dois-tipos.png report/tabelas report/figuras presentation/etapa2-final/CMP223-Etapa2-Apresentacao.pptx"
+      presentation/etapa2/figuras/variabilidade-dois-tipos.png report/tabelas report/figuras presentation/etapa2-final/CMP223-Etapa2-Apresentacao.pptx manuscript/etapa3-revisao-20261121"
 ALVO=$(git ls-files $DIRS | grep -E '\.(csv|json|jsonl|tex|txt|html|pdf|png|pptx)$' | grep -v -e SHA256SUMS -e '\.log$')
 echo "commit=$(git rev-parse HEAD) no=$(hostname) inicio=$(date -u +%FT%TZ) saidas_apagadas=$(echo "$ALVO" | wc -l)"
 echo "$ALVO" | xargs rm -f
@@ -61,7 +61,8 @@ passo "17 tabelas do relatório"         "python3 analysis/tabelas_relatorio.py 
 passo "18 figuras do relatório"         "R 'Rscript --vanilla analysis/figuras_relatorio.R report/figuras' >/dev/null 2>&1"
 passo "19 auditoria das saídas"         "python3 analysis/auditar_saidas.py >/dev/null"
 passo "20 deck da Etapa 2"              "python3 scripts/montar_deck_etapa2.py >/dev/null"
-passo "21 comparação com o Git" 'true'
+passo "21 revisao E3 com diagnosticos e blocking" 'bash workflow/etapa3-revisao.sbatch manuscript/etapa3-revisao-20261121 true'
+passo "22 comparação com o Git" 'true'
 OUT="$REPO/reproducibility/reconstrucao"; mkdir -p "$OUT"; REL="$OUT/RELATORIO-$ID.txt"
 # Metadados de execução que mudam a cada rodada por construção (data de geração e caminho de leitura dos dados).
 META='["generated_utc", "snapshot"]'
@@ -92,3 +93,10 @@ PY
 for c in IDÊNTICO IDÊNTICO-META DIFERENTE "NÃO REGENERADO" GERADO; do echo "$c: $(grep -c "^$c " "$REL" || true)"; done
 grep -E "^(DIFERENTE|NÃO REGENERADO)" "$REL" || true
 echo "passos com falha: ${FALHAS[*]:-nenhum}"
+
+# O estado do Slurm deve refletir falha real; um relatório de falha não é sucesso.
+if ((${#FALHAS[@]} > 0)) || grep -qE '^(DIFERENTE|NÃO REGENERADO) ' "$REL"; then
+  echo "RECONSTRUCTION_FAIL: consultar $REL"
+  exit 1
+fi
+echo "RECONSTRUCTION_TECHNICAL_PASS_SCIENTIFIC_REVIEW_REQUIRED"
