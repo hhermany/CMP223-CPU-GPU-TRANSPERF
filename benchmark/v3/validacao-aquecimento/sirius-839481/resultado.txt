@@ -1,0 +1,8 @@
+PASS 1_R0_igual_ao_binario_anterior_csv
+PASS 1_R0_igual_ao_binario_anterior_stderr
+PASS 2_ordem_formal_igual_com_R
+PASS 3_formal_sem_aquecimento
+PASS 4_aquecimento_completo
+PASS 5_aquecimento_com_gerador_proprio
+C=160 N=3 R=2 linhas_formais=480 linhas_aquecimento=320
+VALIDACAO_AQUECIMENTO_OK

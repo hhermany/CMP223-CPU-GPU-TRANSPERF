@@ -186,7 +186,7 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
         os.environ.pop(key,None)
     cmd=[sys.executable,str(root/'scripts/coletar_campanha.py'),'--project-root',str(out),
         '--benchmark',str(binary),'--benchmark-source',str(source),'--label',plan.get('label_prefix','p20')+'-'+a.node+'-'+job,
-        '--repetitions',str(plan['N']),'--warmup',str(plan['warmup']),
+        '--repetitions',str(plan['N']),'--warmup',str(plan['warmup']),'--warmup-rounds',str(plan.get('warmup_rounds',0)),
         '--seed',str(plan['seed_base']+index+100*cfg['seed_group']),
         '--source-git-commit',metadata['commit'],'--source-git-branch',metadata['branch'],
         '--source-git-dirty','false','--memory-modes','pageable','pinned','--k-levels','1','4','16','64',
@@ -203,11 +203,22 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
     expected={(str(b),m,d,str(k),str(n)) for b in plan['B_bytes'] for m in ['pageable','pinned']
               for d in ['H2D','D2H'] for k in [1,4,16,64] for n in range(1,plan['N']+1)}
     if unique!=expected or len(unique)!=len(rows):raise ValueError('Missing/duplicate condition/repetition')
+    # Rodadas de aquecimento (v3.1): ficam só em warmup-rounds.csv, nunca no transfer.csv formal.
+    R=int(plan.get('warmup_rounds',0));wfile=campaigns[0].parent/'warmup-rounds.csv'
+    if R>0:
+        if not wfile.exists():raise ValueError('warmup-rounds.csv ausente')
+        wrows=list(csv.DictReader(wfile.open()))
+        if len(wrows)!=160*R or any(int(r['repetition'])>0 or r['integrity_status']!='PASS' or r['operation_status']!='OK' for r in wrows):
+            raise ValueError('Warm-up rounds invalid')
+        if {(r['bytes'],r['host_memory'],r['direction'],r['k'],r['repetition']) for r in wrows}!={(b,m,d,k,str(n)) for (b,m,d,k,_) in expected for n in range(1-R,1)}:
+            raise ValueError('Warm-up grid incomplete')
+    elif wfile.exists():raise ValueError('warmup-rounds.csv sem warmup_rounds no plano')
     result=dict(status=plan['phase'].upper()+'_COMPLETE_REVIEW_PENDING',phase=plan['phase'],node=a.node,
         job_id=job,array_job_id=os.environ.get('SLURM_ARRAY_JOB_ID'),index=index,N=plan['N'],rows=len(rows),
         protocol=plan['protocol'],source_commit=metadata['commit'],source_sha256=sha(source),
         binary_sha256=sha(binary),csv=str(campaigns[0].relative_to(root)),csv_sha256=sha(campaigns[0]),
         seed=plan['seed_base']+index+100*cfg['seed_group'],
+        warmup_rounds=R,warmup_csv_sha256=sha(wfile) if R>0 else None,
         cpu_allowed_before=allowed,cpu_bound=bound,cpu_bound_numa_node=numa_node_of(bound),gpu_numa_node=gpu_node,
         numa_level=numa_level,completed_utc=datetime.now(timezone.utc).isoformat(),
         controls=plan['controls'],formal_authorized=plan['phase']=='formal')

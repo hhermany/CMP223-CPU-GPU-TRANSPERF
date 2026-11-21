@@ -318,7 +318,8 @@ def protocol_metadata(stderr: str) -> dict:
     fields = {}
     for line in stderr.splitlines():
         key, separator, value = line.partition("=")
-        if separator and key in ("protocol", "integrity", "warmup_semantics", "timed_operation"):
+        if separator and key in ("protocol", "integrity", "warmup_semantics", "timed_operation",
+                                    "warmup_rounds", "warmup_rounds_semantics", "protocol_revision"):
             if key in fields and fields[key] != value:
                 raise ValueError("Conflicting benchmark metadata: " + key)
             fields[key] = value
@@ -329,6 +330,9 @@ def protocol_metadata(stderr: str) -> dict:
         "timed_operation": fields.get("timed_operation", "unreported; inspect preserved source"),
         "integrity": fields.get("integrity", "unreported; inspect preserved source"),
         "warmup_semantics": fields.get("warmup_semantics", "unreported; inspect preserved source"),
+        "warmup_rounds": fields.get("warmup_rounds", "unreported (binary before v3.1-warmup-rounds)"),
+        "warmup_rounds_semantics": fields.get("warmup_rounds_semantics", "unreported"),
+        "protocol_revision": fields.get("protocol_revision", "unreported (before v3.1-warmup-rounds)"),
     }
 
 
@@ -341,6 +345,10 @@ def main() -> int:
     parser.add_argument("--repetitions", type=int, required=True)
     parser.add_argument("--warmup", type=int, required=True)
     parser.add_argument("--seed", type=int, required=True)
+    # Rodadas de aquecimento (v3.1, 21/11): R passadas completas pela grade antes
+    # das repeticoes formais. As linhas vao para warmup-rounds.csv, nunca para
+    # transfer.csv. 0 = comportamento anterior.
+    parser.add_argument("--warmup-rounds", type=int, default=0)
     parser.add_argument("--source-git-commit", default=None)
     parser.add_argument("--source-git-branch", default=None)
     parser.add_argument("--source-git-dirty", choices=["true", "false"], default=None)
@@ -355,6 +363,8 @@ def main() -> int:
     )
     args = parser.parse_args()
 
+    if not 0 <= args.warmup_rounds <= 1000:
+        parser.error("--warmup-rounds deve estar entre 0 e 1000")
     if args.repetitions <= 0 or args.warmup < 0 or any(size <= 0 for size in args.sizes):
         parser.error("repetitions deve ser > 0, warmup >= 0 e tamanhos devem ser > 0")
     if any(mode not in ("pageable", "pinned") for mode in args.memory_modes):
@@ -397,6 +407,9 @@ def main() -> int:
         # benchmark.stderr" com benchmark.stderr vazio).
         "--sizes", *[str(size) for size in args.sizes],
     ]
+    if args.warmup_rounds > 0:
+        benchmark_command += ["--warmup-rounds", str(args.warmup_rounds),
+                              "--warmup-out", str((campaign_dir / "warmup-rounds.csv").resolve())]
 
     # Usar capture_git_info se --source-git-commit não for passado
     if args.source_git_commit is not None:
@@ -422,6 +435,8 @@ def main() -> int:
         "parameters": {
             "repetitions": args.repetitions,
             "warmup": args.warmup,
+            "warmup_rounds": args.warmup_rounds,
+            "warmup_rounds_file": "warmup-rounds.csv (excluded from all formal analysis)" if args.warmup_rounds > 0 else None,
             "seed": args.seed,
             "sizes_bytes": args.sizes,
             "memory_modes": args.memory_modes,

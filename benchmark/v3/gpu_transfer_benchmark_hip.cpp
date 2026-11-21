@@ -88,6 +88,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <cstring>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <limits>
@@ -113,6 +114,10 @@ struct Options {
     std::vector<std::size_t> sizes;
     std::vector<std::string> memory_modes{"pinned"};
     std::vector<int> k_levels{1};
+    // Rodadas de aquecimento (protocolo v3.1, 21/11/2026): passadas completas pela grade
+    // antes das repetições formais, fora dos dados formais. 0 = comportamento v3 original.
+    int warmup_rounds = 0;
+    std::string warmup_out;
 };
 
 // Uma condição agora é a combinação completa (bytes, memory_mode, k,
@@ -175,6 +180,7 @@ static void usage(const char* program) {
               << " REPETITIONS WARMUP SEED"
               << " [--memory-modes MODE [MODE ...]]"
               << " [--k-levels K [K ...]]"
+              << " [--warmup-rounds R --warmup-out PATH]"
               << " [--sizes] BYTES [BYTES ...]\n";
 }
 
@@ -265,6 +271,28 @@ static bool parse_options(int argc, char** argv, Options& options) {
         // pelo laço de --k-levels acima (todo token sem "--" na frente vira
         // nível de k), deixando options.sizes vazio sem nenhuma mensagem de
         // erro clara.
+        if (token == "--warmup-rounds") {
+            std::uint64_t rounds = 0;
+            if (i + 1 >= argc || !parse_u64(argv[i + 1], rounds) ||
+                rounds > 1000) {
+                std::cerr << "--warmup-rounds requires an integer in [0, 1000]\n";
+                return false;
+            }
+            options.warmup_rounds = static_cast<int>(rounds);
+            i += 2;
+            continue;
+        }
+
+        if (token == "--warmup-out") {
+            if (i + 1 >= argc || is_flag(argv[i + 1])) {
+                std::cerr << "--warmup-out requires a path\n";
+                return false;
+            }
+            options.warmup_out = argv[i + 1];
+            i += 2;
+            continue;
+        }
+
         if (token == "--sizes") {
             ++i;
             const int start = i;
@@ -303,6 +331,11 @@ static bool parse_options(int argc, char** argv, Options& options) {
                      "--memory-modes right before the sizes on the command "
                      "line, put --sizes in front of them instead: it removes "
                      "the ambiguity between size and k values\n";
+        return false;
+    }
+    if (options.warmup_rounds > 0 && options.warmup_out.empty()) {
+        std::cerr << "--warmup-rounds > 0 requires --warmup-out PATH "
+                     "(warm-up rows never go to the formal CSV)\n";
         return false;
     }
     return true;
@@ -431,7 +464,13 @@ static void prepare_pattern(void* expected_buffer, void* sentinel_buffer,
         sentinel[pos] = expected[pos] ^ 0xff;
 }
 
+static const char* const kCsvHeader =
+    "gpu_name,pci_bus_id,host_memory,bytes,k,direction,"
+    "repetition,condition_order,elapsed_ms,GBps,"
+    "operation_status,integrity_status\n";
+
 static void print_row(
+    std::ostream& out,
     const hipDeviceProp_t& property,
     const char* pci_bus_id,
     const std::string& host_memory,
@@ -442,7 +481,7 @@ static void print_row(
     int condition_order,
     const Measurement& measurement,
     const char* integrity_status) {
-    std::cout << '"' << property.name << "\","
+    out << '"' << property.name << "\","
               << '"' << pci_bus_id << "\","
               << host_memory << ',' << bytes << ',' << k << ',' << direction << ','
               << repetition << ',' << condition_order << ','
@@ -512,6 +551,11 @@ int main(int argc, char** argv) {
               << "sizes_bytes=" << join(options.sizes) << '\n'
               << "repetitions=" << options.repetitions << '\n'
               << "warmup=" << options.warmup << '\n'
+              << "warmup_rounds=" << options.warmup_rounds << '\n'
+              << "warmup_rounds_semantics=full-grid-rounds-before-formal-repetitions; "
+                 "same per-condition procedure; separate RNG stream (formal order for a "
+                 "seed is unchanged); rows only in warmup-out, repetition<=0\n"
+              << "protocol_revision=v3.1-warmup-rounds\n"
               << "seed=" << options.seed << '\n'
               << "conditions_per_repetition=" << conditions_per_repetition << '\n'
               << "timer=std::chrono::steady_clock\n"
@@ -523,9 +567,7 @@ int main(int argc, char** argv) {
                  "alternated by repetition parity, not randomized)\n"
               << "pcie_metadata=collect_with_external_preflight\n";
 
-    std::cout << "gpu_name,pci_bus_id,host_memory,bytes,k,direction,"
-              << "repetition,condition_order,elapsed_ms,GBps,"
-              << "operation_status,integrity_status\n";
+    std::cout << kCsvHeader;
 
     // base_conditions agora é o cruzamento completo B x M x K x D -- cada
     // direção é uma condição própria, não mais um par medido dentro da
@@ -541,7 +583,139 @@ int main(int argc, char** argv) {
         }
     }
 
-    prepare_trace_buffer(base_conditions.size(), options.repetitions);
+    prepare_trace_buffer(base_conditions.size(), options.repetitions + options.warmup_rounds);
+
+    // Uma condição completa: alocação, aquecimento por condição, preparação, janela
+    // cronometrada, pós-check e linha no CSV `out`. Usada igual nas rodadas de
+    // aquecimento e nas repetições formais (protocolo v3.1).
+    auto run_condition = [&](const Condition& condition, int repetition,
+                             int condition_order, std::uint64_t generation,
+                             std::ostream& out, bool formal) -> int {
+        if (formal) trace_condition("condition_begin", repetition, condition_order);
+        const std::size_t bytes = condition.bytes;
+        const std::string& memory_mode = condition.memory_mode;
+        const int k = condition.k;
+        const bool pinned = (memory_mode == "pinned");
+        const bool is_h2d = (condition.direction == "H2D");
+
+        void* h_src = nullptr;
+        void* h_dst = nullptr;
+        void* d_buffer = nullptr;
+
+        if (pinned) {
+            HIP_CHECK(hipHostMalloc(&h_src, bytes, hipHostMallocDefault));
+            HIP_CHECK(hipHostMalloc(&h_dst, bytes, hipHostMallocDefault));
+        } else {
+            h_src = std::malloc(bytes);
+            h_dst = std::malloc(bytes);
+            if (h_src == nullptr || h_dst == nullptr) {
+                std::cerr << "malloc failed for pageable host buffer, bytes="
+                          << bytes << '\n';
+                return 1;
+            }
+        }
+        HIP_CHECK(hipMalloc(&d_buffer, bytes));
+
+        std::memset(h_src, 0xA5, bytes);
+        std::memset(h_dst, 0x00, bytes);
+
+        // Aquecimento: não entra no CSV. Continua cobrindo as duas
+        // direções mesmo quando a condição atual só mede uma -- o
+        // objetivo do aquecimento é estabilizar o estado do driver/
+        // alocador para este (bytes, memory_mode), não só para a
+        // direção que será medida.
+        for (int w = 0; w < options.warmup; ++w) {
+            HIP_CHECK(hipMemcpy(
+                d_buffer, h_src, bytes, hipMemcpyHostToDevice));
+            HIP_CHECK(hipMemcpy(
+                h_dst, d_buffer, bytes, hipMemcpyDeviceToHost));
+        }
+        HIP_CHECK(hipDeviceSynchronize());
+
+        // v3: independent expected bytes and complementary destination.
+        // The generation is computed by the caller (formal or warm-up stream).
+        prepare_pattern(h_src, h_dst, bytes, generation);
+        HIP_CHECK(hipMemcpy(d_buffer, is_h2d ? h_dst : h_src, bytes,
+                              hipMemcpyHostToDevice));
+        HIP_CHECK(hipDeviceSynchronize());
+
+        if (is_h2d) {
+            HIP_CHECK(hipDeviceSynchronize());
+            const Measurement h2d = measure_copy_chunked(
+                d_buffer, h_src, bytes, hipMemcpyHostToDevice, k);
+
+            // Verificação pós-H2D, fora da janela cronometrada.
+            HIP_CHECK(hipMemcpy(
+                h_dst, d_buffer, bytes, hipMemcpyDeviceToHost));
+            const bool h2d_integrity_ok =
+                (std::memcmp(h_src, h_dst, bytes) == 0);
+            if (!h2d_integrity_ok) {
+                std::cerr << "verification=FAIL bytes=" << bytes
+                          << " stage=H2D_post_check\n";
+                return 4;
+            }
+            print_row(out, property, pci_bus_id, memory_mode, bytes, k, "H2D",
+                      repetition, condition_order, h2d, "PASS");
+        } else {
+            HIP_CHECK(hipDeviceSynchronize());
+            const Measurement d2h = measure_copy_chunked(
+                h_dst, d_buffer, bytes, hipMemcpyDeviceToHost, k);
+            const bool valid = std::memcmp(h_src, h_dst, bytes) == 0;
+            print_row(out, property, pci_bus_id, memory_mode, bytes, k, "D2H",
+                      repetition, condition_order, d2h,
+                      valid ? "PASS" : "FAIL");
+            if (!valid) {
+                std::cerr << "verification=FAIL bytes=" << bytes
+                          << " direction=D2H repetition=" << repetition << '\n';
+                return 4;
+            }
+        }
+
+        HIP_CHECK(hipFree(d_buffer));
+        if (pinned) {
+            HIP_CHECK(hipHostFree(h_src));
+            HIP_CHECK(hipHostFree(h_dst));
+        } else {
+            std::free(h_src);
+            std::free(h_dst);
+        }
+        if (formal) trace_condition("condition_end", repetition, condition_order);
+        return 0;
+    };
+
+    // Rodadas de aquecimento: passadas completas pela grade, em ordem sorteada por
+    // um gerador próprio, ANTES das repetições formais. As linhas vão só para
+    // --warmup-out (repetição <= 0). A ordem formal para uma semente não muda.
+    if (options.warmup_rounds > 0) {
+        std::ofstream warm(options.warmup_out);
+        if (!warm) {
+            std::cerr << "cannot open --warmup-out " << options.warmup_out << '\n';
+            return 2;
+        }
+        warm << kCsvHeader;
+        const std::uint64_t warm_seed = options.seed ^ 0x5741524D55505244ULL;
+        std::mt19937_64 warm_engine(warm_seed);
+        for (int round = 1; round <= options.warmup_rounds; ++round) {
+            std::vector<Condition> ordered_conditions = base_conditions;
+            std::shuffle(ordered_conditions.begin(), ordered_conditions.end(), warm_engine);
+            int condition_order = 0;
+            for (const Condition& condition : ordered_conditions) {
+                ++condition_order;
+                const std::uint64_t generation = warm_seed +
+                    (static_cast<std::uint64_t>(round) - 1ULL) * conditions_per_repetition +
+                    static_cast<std::uint64_t>(condition_order);
+                const int status = run_condition(condition, round - options.warmup_rounds,
+                                                 condition_order, generation, warm, false);
+                if (status != 0) return status;
+            }
+        }
+        warm.flush();
+        if (!warm) {
+            std::cerr << "write error on --warmup-out\n";
+            return 2;
+        }
+        std::cerr << "warmup_rounds_completed=" << options.warmup_rounds << '\n';
+    }
 
     for (int repetition = 1;
          repetition <= options.repetitions;
@@ -552,98 +726,12 @@ int main(int argc, char** argv) {
         int condition_order = 0;
         for (const Condition& condition : ordered_conditions) {
             ++condition_order;
-            trace_condition("condition_begin", repetition, condition_order);
-            const std::size_t bytes = condition.bytes;
-            const std::string& memory_mode = condition.memory_mode;
-            const int k = condition.k;
-            const bool pinned = (memory_mode == "pinned");
-            const bool is_h2d = (condition.direction == "H2D");
-
-            void* h_src = nullptr;
-            void* h_dst = nullptr;
-            void* d_buffer = nullptr;
-
-            if (pinned) {
-                HIP_CHECK(hipHostMalloc(&h_src, bytes, hipHostMallocDefault));
-                HIP_CHECK(hipHostMalloc(&h_dst, bytes, hipHostMallocDefault));
-            } else {
-                h_src = std::malloc(bytes);
-                h_dst = std::malloc(bytes);
-                if (h_src == nullptr || h_dst == nullptr) {
-                    std::cerr << "malloc failed for pageable host buffer, bytes="
-                              << bytes << '\n';
-                    return 1;
-                }
-            }
-            HIP_CHECK(hipMalloc(&d_buffer, bytes));
-
-            std::memset(h_src, 0xA5, bytes);
-            std::memset(h_dst, 0x00, bytes);
-
-            // Aquecimento: não entra no CSV. Continua cobrindo as duas
-            // direções mesmo quando a condição atual só mede uma -- o
-            // objetivo do aquecimento é estabilizar o estado do driver/
-            // alocador para este (bytes, memory_mode), não só para a
-            // direção que será medida.
-            for (int w = 0; w < options.warmup; ++w) {
-                HIP_CHECK(hipMemcpy(
-                    d_buffer, h_src, bytes, hipMemcpyHostToDevice));
-                HIP_CHECK(hipMemcpy(
-                    h_dst, d_buffer, bytes, hipMemcpyDeviceToHost));
-            }
-            HIP_CHECK(hipDeviceSynchronize());
-
-            // v3: independent expected bytes and complementary destination.
-            // The seed and per-window index identify the generation.
             const std::uint64_t generation = options.seed ^
                 ((static_cast<std::uint64_t>(repetition) - 1ULL) *
                  conditions_per_repetition + static_cast<std::uint64_t>(condition_order));
-            prepare_pattern(h_src, h_dst, bytes, generation);
-            HIP_CHECK(hipMemcpy(d_buffer, is_h2d ? h_dst : h_src, bytes,
-                                  hipMemcpyHostToDevice));
-            HIP_CHECK(hipDeviceSynchronize());
-
-            if (is_h2d) {
-                HIP_CHECK(hipDeviceSynchronize());
-                const Measurement h2d = measure_copy_chunked(
-                    d_buffer, h_src, bytes, hipMemcpyHostToDevice, k);
-
-                // Verificação pós-H2D, fora da janela cronometrada.
-                HIP_CHECK(hipMemcpy(
-                    h_dst, d_buffer, bytes, hipMemcpyDeviceToHost));
-                const bool h2d_integrity_ok =
-                    (std::memcmp(h_src, h_dst, bytes) == 0);
-                if (!h2d_integrity_ok) {
-                    std::cerr << "verification=FAIL bytes=" << bytes
-                              << " stage=H2D_post_check\n";
-                    return 4;
-                }
-                print_row(property, pci_bus_id, memory_mode, bytes, k, "H2D",
-                          repetition, condition_order, h2d, "PASS");
-            } else {
-                HIP_CHECK(hipDeviceSynchronize());
-                const Measurement d2h = measure_copy_chunked(
-                    h_dst, d_buffer, bytes, hipMemcpyDeviceToHost, k);
-                const bool valid = std::memcmp(h_src, h_dst, bytes) == 0;
-                print_row(property, pci_bus_id, memory_mode, bytes, k, "D2H",
-                          repetition, condition_order, d2h,
-                          valid ? "PASS" : "FAIL");
-                if (!valid) {
-                    std::cerr << "verification=FAIL bytes=" << bytes
-                              << " direction=D2H repetition=" << repetition << '\n';
-                    return 4;
-                }
-            }
-
-            HIP_CHECK(hipFree(d_buffer));
-            if (pinned) {
-                HIP_CHECK(hipHostFree(h_src));
-                HIP_CHECK(hipHostFree(h_dst));
-            } else {
-                std::free(h_src);
-                std::free(h_dst);
-            }
-            trace_condition("condition_end", repetition, condition_order);
+            const int status = run_condition(condition, repetition, condition_order,
+                                             generation, std::cout, true);
+            if (status != 0) return status;
         }
     }
 
