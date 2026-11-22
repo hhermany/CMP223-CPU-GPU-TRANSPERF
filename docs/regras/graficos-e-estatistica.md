@@ -3,6 +3,21 @@
 Cada regra cita a aula ou o feedback de origem. Uma regra só muda se o autor decidir, e a decisão fica registrada no
 caderno datado.
 
+## Regra dos eixos: vale para TODA figura, sem exceção implícita
+
+Cobrada pelo professor na sabatina da E2 e violada de novo em 21/11 (gráficos de verificação com posição negativa e
+desvio em %, histogramas começando no quantil 0,5%, tamanho em escala log). Antes de qualquer figura sair:
+
+1. **Os dois eixos começam em zero** sempre que a grandeza não pode ser negativa: tempo, vazão, bytes, contagem,
+   repetição, posição na execução, quantil em µs.
+2. **No eixo vai a grandeza medida**, na unidade dela (µs, ms, GB/s). Nunca razão, desvio relativo, normalização nem
+   escala log.
+3. **Tamanho do buffer** entra como categoria ordenada (1 KiB, 4 KiB, … 256 MiB), nunca como eixo log.
+4. **Diferenças** (B − A, blocking) podem ser negativas: o eixo mostra o zero, com a linha do zero desenhada.
+5. **Exceção** só com justificativa escrita na legenda da figura e registro no caderno datado (checklist da Aula 19:
+   "origem em (0, 0), ou a exceção justificada"). Sem isso, a figura não sai.
+6. **Conferência:** abrir o PNG de cada figura gerada e olhar a origem dos dois eixos antes do commit.
+
 ## Gráficos (Aula 19, checklist de bons gráficos, feedback da E2)
 
 1. O eixo y mostra uma grandeza **medida** (tempo em µs ou ms, ou vazão em GB/s) e **começa em zero**. Não se usa

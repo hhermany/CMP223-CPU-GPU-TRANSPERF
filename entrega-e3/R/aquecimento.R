@@ -36,6 +36,7 @@ dec <- tibble(
   mudanca_rel_max_abs = max(abs(cmp$mudanca_rel)))
 write_csv(dec, file.path(tab, "decisao-aquecimento.csv"))
 p <- ggplot(por_rep, aes(repeticao, 100 * taxa)) + geom_col(fill = "grey55") +
+  scale_x_continuous(limits = c(0, 31), breaks = c(0, 1, 5, 10, 15, 20, 25, 30), expand = c(0, 0)) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   labs(x = "repetição dentro do job (1 a 30)", y = "medidas extremas (%)",
        caption = "Extrema = acima de Q3 + 3·IQR da mesma condição no mesmo job. Jobs aprovados, 11 hosts, 160 condições.") +

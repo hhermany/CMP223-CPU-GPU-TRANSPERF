@@ -2,83 +2,67 @@
 # para já validar se o experimento deve ser considerado ou não"). Roda no fim de cada job, dentro do workload.
 #
 # Uso: Rscript graficos_verificacao_job.R <transfer.csv> <warmup-rounds.csv|-> <saida-sem-extensao> <titulo> <decisao>
-#   <decisao>: texto com o resultado das regras R1/R2 (calculado por scripts/verificar_medidas.py), escrito na figura.
+#   <decisao>: resultado das regras R1/R2 (scripts/verificar_medidas.py), escrito na figura.
 #
-# Uma medida é comparada com a mediana da própria condição no mesmo job: desvio = (t - mediana) / mediana, em %.
-# Assim as 160 condições, com tempos de 1 µs a 10 ms, cabem no mesmo gráfico. É verificação, não resultado:
-# o resultado continua em tempo, com eixo a partir de zero.
-#
-# Painéis (Aula 22): sequência, lag, histograma, QQ normal; e o perfil por repetição, que mostra o aquecimento
-# (repetições <= 0 vêm de warmup-rounds.csv e ficam fora dos dados formais).
+# Regra dos eixos (docs/regras/graficos-e-estatistica.md): a grandeza medida (tempo, em µs) no eixo, e todo eixo de
+# grandeza não negativa começa em zero. Sem desvio relativo, sem posição negativa.
+# Quatro condições representativas (as mesmas em todos os jobs), uma por coluna; quatro gráficos por condição:
+#   sequência (tempo por execução; aquecimento em vermelho nas primeiras execuções), lag 1, histograma e QQ contra a
+#   normal ajustada (quantis em µs nos dois eixos). R1/R2 continuam calculadas sobre as 160 condições.
 suppressMessages({library(readr); library(dplyr); library(tidyr); library(ggplot2); library(grid)})
 
 a <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(a) == 5)
 le <- function(f) read_csv(f, show_col_types = FALSE, progress = FALSE)
 formal <- le(a[1]) %>% mutate(fase = "formal")
-dados <- if (a[2] != "-" && file.exists(a[2])) bind_rows(formal, le(a[2]) %>% mutate(fase = "aquecimento")) else formal
-C <- n_distinct(formal %>% select(host_memory, bytes, k, direction))
+dados <- if (a[2] != "-" && file.exists(a[2])) bind_rows(le(a[2]) %>% mutate(fase = "aquecimento"), formal) else formal
+R <- sum(unique(dados$repetition) <= 0)
 
-# Tabela tidy: uma linha por medida, com posição na execução e desvio da mediana formal da condição.
+rotulo <- function(b) ifelse(b >= 2^20, paste(b / 2^20, "MiB"), paste(b / 2^10, "KiB"))
+escolha <- tibble(host_memory = c("pinned", "pinned", "pinned", "pageable"),
+                  bytes = c(1024, 1048576, 268435456, 268435456),
+                  direction = c("H2D", "H2D", "H2D", "D2H"), k = 1)
 dfgg <- dados %>%
-  group_by(host_memory, bytes, k, direction) %>%
-  mutate(mediana = median(elapsed_ms[fase == "formal"]),
-         desvio = 100 * (elapsed_ms - mediana) / mediana) %>%
-  ungroup() %>%
-  mutate(posicao = (repetition - 1) * C + condition_order) %>%
-  arrange(posicao)
+  semi_join(escolha, by = c("host_memory", "bytes", "direction", "k")) %>%
+  mutate(us = 1000 * elapsed_ms,
+         execucao = repetition + R,  # aquecimento = execuções 1..R; formais = R+1..R+N
+         condicao = factor(paste(host_memory, ifelse(direction == "H2D", "CPU→GPU", "GPU→CPU"), rotulo(bytes), "K=1"),
+                           levels = paste(escolha$host_memory, ifelse(escolha$direction == "H2D", "CPU→GPU", "GPU→CPU"),
+                                          rotulo(escolha$bytes), "K=1"))) %>%
+  arrange(condicao, execucao)
+formais <- filter(dfgg, fase == "formal")
+cores <- c(aquecimento = "#C60000", formal = "#1E1E1E")
+tema <- theme_bw(base_size = 8) + theme(legend.position = "none", plot.title = element_text(size = 9, face = "bold"),
+                                         strip.text = element_text(size = 7))
+zero <- list(expand_limits(x = 0, y = 0), scale_x_continuous(expand = expansion(mult = c(0, .04))),
+             scale_y_continuous(expand = expansion(mult = c(0, .04))))
+painel <- function(g) g + facet_wrap(~condicao, nrow = 1, scales = "free") + zero + tema
 
-lim <- quantile(dfgg$desvio[dfgg$fase == "formal"], c(.005, .995))
-fora <- sum(dfgg$fase == "formal" & (dfgg$desvio < lim[1] | dfgg$desvio > lim[2]))
-cores <- c(formal = "#1E1E1E", aquecimento = "#C60000")
-tema <- theme_bw(base_size = 9) + theme(legend.position = "bottom", plot.title = element_text(size = 9, face = "bold"))
-
-g1 <- ggplot(dfgg, aes(posicao, desvio, colour = fase)) +
-  geom_hline(yintercept = 0, colour = "grey60") +
-  geom_point(size = .3, alpha = .25) +
-  geom_smooth(data = filter(dfgg, fase == "formal"), method = "loess", formula = y ~ x, se = FALSE,
-              colour = "#C60000", linewidth = .6) +
-  coord_cartesian(ylim = lim) + scale_colour_manual(values = cores) +
-  labs(title = "Sequência: nível e espalhamento constantes?", x = "posição na execução (aquecimento < 0)",
-       y = "desvio da mediana da condição (%)", colour = NULL) + tema
-
-lagdf <- dfgg %>% filter(fase == "formal") %>% arrange(host_memory, bytes, k, direction, repetition) %>%
-  group_by(host_memory, bytes, k, direction) %>% mutate(anterior = lag(desvio)) %>% ungroup() %>%
-  filter(!is.na(anterior))
-g2 <- ggplot(lagdf, aes(anterior, desvio)) + geom_point(size = .3, alpha = .25) +
-  coord_cartesian(xlim = lim, ylim = lim) +
-  labs(title = "Lag 1: nuvem sem estrutura?", x = "desvio na repetição anterior (%)",
-       y = "desvio nesta repetição (%)") + tema
-
-g3 <- ggplot(filter(dfgg, fase == "formal", desvio >= lim[1], desvio <= lim[2]), aes(desvio)) +
-  geom_histogram(bins = 40, fill = "grey40") +
-  labs(title = sprintf("Histograma: %d medidas fora de 0,5%%-99,5%%", fora),
-       x = "desvio da mediana da condição (%)", y = "medidas") + tema
-
-g4 <- ggplot(filter(dfgg, fase == "formal"), aes(sample = desvio)) + stat_qq(size = .3, alpha = .25) +
-  stat_qq_line(colour = "#C60000") + coord_cartesian(ylim = lim) +
-  labs(title = "QQ normal", x = "quantil teórico", y = "desvio (%)") + tema
-
-dfsum <- dfgg %>% group_by(fase, repetition) %>%
-  summarise(media = mean(desvio), ep = sd(desvio) / sqrt(n()), .groups = "drop")
-g5 <- ggplot(dfsum, aes(repetition, media, colour = fase)) +
-  geom_hline(yintercept = 0, colour = "grey60") +
-  geom_errorbar(aes(ymin = media - 2 * ep, ymax = media + 2 * ep), width = .3) + geom_point(size = 1) +
+g1 <- painel(ggplot(dfgg, aes(execucao, us, colour = fase)) + geom_point(size = .8) +
   scale_colour_manual(values = cores) +
-  labs(title = "Perfil por repetição: aquecimento (<= 0) e formais", x = "repetição",
-       y = "desvio médio (%), ± 2 EP", colour = NULL) + tema
+  labs(title = sprintf("Sequência: nível e espalhamento constantes? (vermelho: %d passadas de aquecimento, fora dos dados)", R),
+       x = "execução no job", y = "tempo de uma cópia (µs)"))
+lagdf <- formais %>% group_by(condicao) %>% mutate(anterior = lag(us)) %>% ungroup() %>% filter(!is.na(anterior))
+g2 <- painel(ggplot(lagdf, aes(anterior, us)) + geom_point(size = .8) +
+  labs(title = "Lag 1: nuvem sem estrutura? (só medidas formais)", x = "tempo na repetição anterior (µs)",
+       y = "tempo nesta repetição (µs)"))
+g3 <- painel(ggplot(formais, aes(us)) + geom_histogram(bins = 30, fill = "grey40", boundary = 0) +
+  labs(title = "Histograma das medidas formais (30 classes)", x = "tempo de uma cópia (µs)", y = "medidas"))
+qq <- formais %>% group_by(condicao) %>% arrange(us, .by_group = TRUE) %>%
+  mutate(teorico = qnorm(ppoints(n()), mean(us), sd(us))) %>% ungroup()
+g4 <- painel(ggplot(qq, aes(teorico, us)) + geom_abline(colour = "#C60000") + geom_point(size = .8) +
+  labs(title = "QQ contra a normal ajustada: pontos sobre a reta?", x = "quantil da normal ajustada (µs)",
+       y = "quantil medido (µs)"))
 
 desenha <- function() {
   grid.newpage()
-  pushViewport(viewport(layout = grid.layout(3, 3, heights = unit(c(.09, .455, .455), "npc"))))
-  grid.text(a[4], y = .7, gp = gpar(fontsize = 11, fontface = "bold"), vp = viewport(layout.pos.row = 1, layout.pos.col = 1:3))
+  pushViewport(viewport(layout = grid.layout(5, 1, heights = unit(c(.08, .23, .23, .23, .23), "npc"))))
+  grid.text(a[4], y = .72, gp = gpar(fontsize = 11, fontface = "bold"), vp = viewport(layout.pos.row = 1))
   grid.text(a[5], y = .25, gp = gpar(fontsize = 10, col = if (grepl("REPROVADO", a[5])) "#C60000" else "#1E1E1E"),
-            vp = viewport(layout.pos.row = 1, layout.pos.col = 1:3))
-  pos <- list(c(2, 1), c(2, 2), c(2, 3), c(3, 1), c(3, 2:3))
-  for (i in seq_along(pos)) print(list(g1, g2, g3, g4, g5)[[i]],
-                                  vp = viewport(layout.pos.row = pos[[i]][1], layout.pos.col = pos[[i]][-1]))
+            vp = viewport(layout.pos.row = 1))
+  for (i in 1:4) print(list(g1, g2, g3, g4)[[i]], vp = viewport(layout.pos.row = i + 1))
 }
-pdf(paste0(a[3], ".pdf"), width = 11, height = 7.5); desenha(); invisible(dev.off())
-png(paste0(a[3], ".png"), width = 1650, height = 1125, res = 150); desenha(); invisible(dev.off())
-write_csv(dfsum, paste0(a[3], "-perfil-repeticao.csv"))
+pdf(paste0(a[3], ".pdf"), width = 11, height = 11); desenha(); invisible(dev.off())
+png(paste0(a[3], ".png"), width = 1650, height = 1650, res = 150); desenha(); invisible(dev.off())
+write_csv(dfgg %>% select(condicao, fase, repetition, execucao, us), paste0(a[3], "-condicoes.csv"))
 cat("graficos_ok", a[3], "\n")

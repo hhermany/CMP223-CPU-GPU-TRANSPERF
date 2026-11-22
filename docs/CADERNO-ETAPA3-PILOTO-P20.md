@@ -669,3 +669,19 @@ para fechar 15.
   os hosts; pior caso beagle, 1.793 s para 45 min. Com R = 10 a beagle iria a cerca de 2.400 s, e o novo limite é
   3.900 s.
 - Planos antigos (sem aquecimento, sem checagem, sem gráficos) mantêm o mesmo tempo.
+
+## 21/11/2026, 21:40: teste integrado e regra dos eixos
+
+- **Validação funcional v3.2:** 264 falhas injetadas e 7 controles (inclusive aquecimento separado, GPU por endereço
+  PCI e endereço inválido recusado). Passou na cidia (CUDA, job 839511) e na sirius (HIP, job 839512). Saída em
+  `~/cmp223-etapa3-runs/validacao-v32-20261121`.
+- **Teste integrado** (`~/cmp223-etapa3-runs/teste-integrado-20261121`, N = 30, R = 3, J = 1): beagle 839513, lunaris
+  839514 e blaise 839515 terminaram aprovados, com checagem do host, GPU fixada por endereço PCI, aquecimento só em
+  `warmup-rounds.csv`, R1/R2 e gráficos em R. Fora de qualquer estimativa.
+- **Erro de 21/11 corrigido (crítica do autor):** os gráficos de verificação tinham desvio em % e posição negativa, os
+  histogramas começavam no quantil 0,5% e o tamanho estava em escala log. Agora os dois eixos começam em zero, a
+  grandeza é o tempo em µs, e o tamanho é categoria ordenada. A regra dos eixos foi para o topo de
+  `docs/regras/graficos-e-estatistica.md`, com conferência visual obrigatória antes do commit.
+- **Pendente:** as 11 figuras antigas da E2 no relatório (`fig-*.pdf`: 1 no corpo, 10 no material complementar)
+  violam a regra (log, razão no eixo). E, com o eixo em zero, os histogramas de 256 MiB perdem a forma: o autor
+  decide se aceita isso ou declara a exceção.

@@ -11,22 +11,23 @@ am <- read_csv(file.path(ver, "verificacao-amostras.csv.gz"), show_col_types = F
 x <- am |> filter(memoria == "pinned", direcao == "H2D", k == 1, bytes %in% c(1024, 268435456)) |>
   mutate(host = factor(host, levels = ordem_hw), tamanho = factor(ifelse(bytes == 1024, "1 KiB", "256 MiB"), c("1 KiB", "256 MiB")))
 lin <- x |> group_by(host, tamanho) |> summarise(media = mean(us), mediana = median(us), .groups = "drop")
-# Janela de cada painel: do quantil 0,5% ao 99,5% do próprio host. Sem ela, poucos valores extremos comprimem o
-# histograma numa barra só e escondem a forma (e eventuais dois picos). Nada é excluído: média e mediana usam todas as
-# medidas, e o número de medidas fora da janela é escrito em cada painel.
-jan <- x |> group_by(host, tamanho) |> summarise(lo = quantile(us, .005), hi = quantile(us, .995),
-  fora = sum(us < quantile(us, .005) | us > quantile(us, .995)), n = n(), .groups = "drop")
+# Eixo x a partir de zero (regra dos eixos; checklist da Aula 19: origem em (0, 0)). Só a cauda acima do quantil 99,5%
+# do próprio host fica fora do painel, para que poucos valores extremos não esmaguem o resto. Nada é excluído: média e
+# mediana usam todas as medidas, e o número acima da janela está escrito em cada painel.
+jan <- x |> group_by(host, tamanho) |> summarise(lo = 0, hi = quantile(us, .995),
+  fora = sum(us > quantile(us, .995)), n = n(), .groups = "drop")
 xw <- x |> inner_join(jan, by = c("host", "tamanho")) |> filter(us >= lo, us <= hi)
 lin <- lin |> inner_join(jan, by = c("host", "tamanho"))
 p <- ggplot(xw, aes(us)) + geom_histogram(bins = 40, fill = "grey55") +
-  geom_text(data = jan, aes(x = Inf, y = Inf, label = paste0(fora, " de ", n, "\nfora")), hjust = 1.05, vjust = 1.2, size = 2, inherit.aes = FALSE) +
+  geom_text(data = jan, aes(x = Inf, y = Inf, label = paste0(fora, " de ", n, "\nacima")), hjust = 1.05, vjust = 1.2, size = 2, inherit.aes = FALSE) +
   geom_vline(data = lin, aes(xintercept = media, colour = "média"), linewidth = .5) +
   geom_vline(data = lin, aes(xintercept = mediana, colour = "mediana"), linewidth = .5, linetype = "dashed") +
   facet_wrap(tamanho ~ host, scales = "free", ncol = 6) +   # 4 linhas de 6: legível na largura de uma página
+  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03))) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   scale_colour_manual(values = c("média" = "#b2182b", "mediana" = "#2166ac")) +
   labs(x = "tempo de uma transferência (µs)", y = "número de medidas", colour = NULL,
-       caption = "Linha cheia = média; tracejada = mediana (de todas as medidas). 40 classes; janela do quantil 0,5% ao 99,5% de cada host; o número fora da janela está no painel.") +
+       caption = "Linha cheia = média; tracejada = mediana (de todas as medidas). 40 classes; eixo x a partir de zero até o quantil 99,5% de cada host; o número acima dele está no painel.") +
   theme_bw(base_size = 9) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
 ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 10, height = 8, device = cairo_pdf)
 ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 10, height = 8, dpi = 170)
@@ -37,6 +38,7 @@ ps <- ggplot(xs, aes(us)) + geom_histogram(bins = 40, fill = "grey55") +
   geom_vline(data = ls, aes(xintercept = media, colour = "média"), linewidth = .7) +
   geom_vline(data = ls, aes(xintercept = mediana, colour = "mediana"), linewidth = .7, linetype = "dashed") +
   facet_wrap(tamanho ~ host, scales = "free", ncol = 4) +
+  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03))) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   scale_colour_manual(values = c("média" = "#b2182b", "mediana" = "#2166ac")) +
   labs(x = "tempo de uma transferência (µs)", y = "medidas", colour = NULL) +
@@ -48,8 +50,9 @@ sens <- bind_rows(xw |> filter(tamanho == "1 KiB") |> mutate(classes = "20 class
 ps2 <- ggplot(mapping = aes(us)) +
   geom_histogram(data = filter(sens, classes == "20 classes"), bins = 20, fill = "grey55") +
   geom_histogram(data = filter(sens, classes == "80 classes"), bins = 80, fill = "grey55") +
-  facet_grid(classes ~ host, scales = "free") + scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
-  labs(x = "tempo de uma cópia de 1 KiB (µs), janela do quantil 0,5% ao 99,5%", y = "número de medidas",
+  facet_grid(classes ~ host, scales = "free") + scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03))) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
+  labs(x = "tempo de uma cópia de 1 KiB (µs), de zero ao quantil 99,5%", y = "número de medidas",
        caption = "Mesmas medidas da F2 com 20 e 80 classes. Um pico que aparece numa largura e some na outra não sustenta conclusão.") +
   theme_bw(base_size = 8) + theme(axis.text.x = element_text(angle = 60, hjust = 1))
 ggsave(file.path(fig, "F2c-histogramas-sensibilidade-classes.pdf"), ps2, width = 16, height = 4.5, device = cairo_pdf)

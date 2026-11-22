@@ -37,12 +37,14 @@ graf <- function(d, cor, nome_cor, ytit, arq, legenda) {
   graf1(d |> filter(bytes >= 1048576), cor, nome_cor, ytit, paste0(arq, "-b-grandes"), paste(legenda, "Tamanhos de 1 MiB a 256 MiB."))
 }
 graf1 <- function(d, cor, nome_cor, ytit, arq, legenda) {
-  nb <- sort(unique(d$bytes)); eixo_x <- scale_x_continuous(trans = "log2", breaks = nb, labels = rot(nb))
-  p <- ggplot(d |> mutate(host = factor(host, ordem_hw)), aes(bytes, dif_us, colour = .data[[cor]])) +
+  # Tamanho como categoria ordenada (1 KiB ... 256 MiB): sem escala log no eixo x. A linha do zero fica sempre no eixo y.
+  nb <- sort(unique(d$bytes)); eixo_x <- scale_x_discrete()
+  d <- d |> mutate(tam = factor(rot(bytes), levels = rot(nb)))
+  p <- ggplot(d |> mutate(host = factor(host, ordem_hw)), aes(tam, dif_us, colour = .data[[cor]], group = .data[[cor]])) +
     geom_hline(yintercept = 0, colour = "grey30") +
     geom_ribbon(aes(ymin = ic_inf, ymax = ic_sup, fill = .data[[cor]]), alpha = .25, colour = NA) +
     geom_line() + geom_point(size = .8) + facet_wrap(~ host, scales = "free_y", ncol = 4) + eixo_x +
-    labs(x = "tamanho total B (escala log2)", y = ytit, colour = nome_cor, fill = nome_cor, caption = legenda) +
+    labs(x = "tamanho total B", y = ytit, colour = nome_cor, fill = nome_cor, caption = legenda) +
     theme_bw(base_size = 9) + theme(legend.position = "top", axis.text.x = element_text(angle = 30, hjust = 1))
   ggsave(file.path(fig, paste0(arq, ".pdf")), p, width = 10, height = 6.5, device = cairo_pdf)
   ggsave(file.path(fig, paste0(arq, ".png")), p, width = 10, height = 6.5, dpi = 150)
