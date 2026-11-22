@@ -17,6 +17,8 @@ Ordem de leitura:
 8. `auditoria-eixos.md`: cada figura, os dois eixos, se começa em zero e a justificativa da única exceção.
 9. `verificacao-dos-jobs.md`: como cada job é aprovado ou reprovado (regras R1/R2, sem IA e sem olho), reposição,
    reprodução da decisão e os testes que provam que funciona.
+10. `desenho-e-comparacoes.md`: o fatorial (160 condições × 11 hosts × J jobs × 30 repetições), o que é comparado com o
+    quê, e por que bastam poucos gráficos.
 
 Estado do trabalho: **só** `entrega-e3/CHECKLIST.md`. Histórico datado de decisões: `docs/CADERNO-ETAPA3-PILOTO-P20.md`.
 

@@ -96,9 +96,20 @@ lenta a cada chamada, então o tempo cresce ao longo do job. Confere que:
 - o job de reposição é pedido ao Slurm no mesmo host (índice seguinte);
 - `reverificar_campanha.py` refaz a decisão gravada, tanto no job bom quanto no reprovado.
 
-No PCAD (job 839566, bali2, nó compartilhado), até o job sem defeito do teste foi reprovado: 23% das condições com
-tendência, pela deriva real da CPU que o CUDA falso usa para copiar. Por isso a aprovação de um job limpo é provada
-no teste sintético (1), e não no teste do fluxo.
+Num job do teste com o CUDA **falso**, mesmo sem defeito injetado, a verificação pode reprovar. A cópia falsa é um
+`memcpy` de buffers pequenos na CPU, numa máquina compartilhada (o teste não pede nó exclusivo), e a deriva dessa CPU
+aparece como tendência. Isso foi visto:
+
+- no PCAD: job 839566, bali2, partição shared, 23% das condições com tendência;
+- fora do PCAD: na máquina de desenvolvimento do teste local, numa das execuções.
+
+Logo, **não é uma característica do PCAD nem das GPUs**: é do teste falso, que roda sem isolamento. Mostra que a
+verificação pega deriva real e por que a campanha pede nó exclusivo. Por isso a aprovação de um job limpo é provada no
+teste sintético (1), e não no teste do fluxo.
+
+O que o PCAD mostrou de fato, em nós exclusivos e GPUs reais (campanha de 28/10,
+`docs/VERIFICACAO-MEDIDAS-E-CAMPANHA-FORMAL2.md`): 8,1% dos jobs reprovados. A taxa varia por host: draco3 e grace2
+0%, beagle 21% e cidia 22%. Essa é a característica verificada do PCAD, e a taxa por host vai para o relatório.
 
 **3. No PCAD, depois de uma campanha: `python3 scripts/reverificar_campanha.py <snapshot>`**
 

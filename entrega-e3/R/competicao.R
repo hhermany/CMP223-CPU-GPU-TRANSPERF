@@ -83,4 +83,46 @@ p9 <- ggplot(d9, aes(tamanho, host, fill = grp)) +
   tema_cmp223(9) + theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank())
 ggsave(file.path(out, "F9-posicao-por-tamanho.pdf"), p9, width = 11, height = 7, device = cairo_pdf)
 ggsave(file.path(out, "F9-posicao-por-tamanho.png"), p9, width = 11, height = 7, dpi = 170)
+
+# F10: o tempo, em leitura direta (pedido do autor, 22/11: "o tempo é a unidade decisiva"). Para cada tamanho, uma
+# barra por host com o tempo médio a partir de zero, do mais rápido (topo) ao mais lento, o valor escrito na barra e
+# quanto tempo a mais cada host leva que o 1º (diferença em µs ou ms, nunca razão). Aula 19: barras para comparar
+# categorias, ordem do melhor para o pior, IC95% na média, rótulo direto; anotação de 18/11: cada job como ponto.
+# 11 barras passam em 1 o limite de 10 da Aula 19 (Jain): são os 11 hosts do estudo, nenhum pode sair.
+fmt_t <- function(us) ifelse(us >= 1000, sprintf("%s ms", formatC(us / 1000, format = "f", digits = 2, decimal.mark = ",")),
+                             sprintf("%s µs", formatC(us, format = "f", digits = 1, decimal.mark = ",")))
+eixo_t <- function(x) ifelse(is.na(x), NA, ifelse(x >= 1000, paste(format(x / 1000, decimal.mark = ","), "ms"), paste(format(x, decimal.mark = ","), "µs")))
+f10 <- function(m, dd, tamanhos, titulo) {
+  d <- g |> filter(memoria == m, direcao == dd, bytes %in% tamanhos) |> group_by(bytes) |>
+    mutate(dif = media - min(media), y = factor(paste(host, bytes), levels = paste(host, bytes)[order(-rank)]),
+           txt = ifelse(rank == 1, paste0(fmt_t(media), "  (1º)"), paste0(fmt_t(media), "  (+", fmt_t(dif), ")")),
+           lider = ifelse(grupo == 1, "1º grupo (diferença entre eles não detectada)", "demais"),
+           painel = factor(paste("B =", rot(bytes)), levels = paste("B =", rot(sort(unique(bytes)))))) |> ungroup()
+  j <- pj |> filter(k == 1, memoria == m, direcao == dd, bytes %in% tamanhos, !reprovado) |>
+    inner_join(d |> select(host, bytes, y, painel), by = c("host", "bytes"))
+  ggplot(d, aes(media, y)) +
+    geom_col(aes(fill = lider), width = .7) +
+    geom_jitter(data = j, aes(media_job, y), height = .15, width = 0, size = .4, colour = "grey30", alpha = .6) +
+    geom_errorbarh(aes(xmin = ic_inf, xmax = ic_sup), height = .35, linewidth = .35) +
+    geom_text(aes(x = ic_sup, label = txt), hjust = -0.05, size = 2.5) +
+    facet_wrap(~painel, scales = "free", ncol = length(tamanhos)) +
+    scale_y_discrete(labels = function(x) sub(" [0-9]+$", "", x)) +
+    scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .55)), labels = eixo_t) +
+    scale_fill_manual(values = c("1º grupo (diferença entre eles não detectada)" = "#C60000", "demais" = "grey70")) +
+    labs(x = "tempo médio da transferência (cada painel com a sua escala, sempre a partir de zero)", y = NULL, fill = NULL,
+         title = titulo,
+         caption = legenda("Barra = média das médias de job (jobs aprovados); traço = IC95%; pontos = cada job. Texto = tempo médio e, entre parênteses,",
+                           "quanto tempo a mais que o 1º colocado. Hosts do mais rápido (topo) ao mais lento em cada tamanho.", largura = 120)) +
+    tema_cmp223(9) + theme(panel.grid.major.y = element_blank())
+}
+tres <- c(4096, 2^20, max(g$bytes))
+p10 <- f10("pinned", "H2D", tres, "Quanto tempo cada host leva para copiar CPU→GPU (pinned, K = 1)")
+ggsave(file.path(out, "F10-tempo-3-tamanhos.pdf"), p10, width = 12, height = 5, device = cairo_pdf)
+ggsave(file.path(out, "F10-tempo-3-tamanhos.png"), p10, width = 12, height = 5, dpi = 170)
+# Atlas: os 10 tamanhos, para cada memória × direção (uma página cada).
+cairo_pdf(file.path(out, "A10-tempo-todos-tamanhos.pdf"), width = 14, height = 9, onefile = TRUE)
+for (m in c("pinned", "pageable")) for (dd in c("H2D", "D2H"))
+  print(f10(m, dd, sort(unique(g$bytes)), sprintf("Tempo por host: %s, %s, K = 1", m, ifelse(dd == "H2D", "CPU→GPU", "GPU→CPU"))) +
+        facet_wrap(~painel, scales = "free", ncol = 5))
+invisible(dev.off())
 cat("COMPETICAO_OK\n")

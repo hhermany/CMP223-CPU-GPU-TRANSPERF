@@ -771,10 +771,11 @@ para fechar 15.
   - o job reprovou por R1 (100% das condições com tendência);
   - o pacote e o `.sha256` ficaram guardados e o registro marca o job como reprovado;
   - o próprio job pediu ao Slurm o índice 2 no mesmo host;
-  - no PCAD (job 839566, bali2, nó compartilhado), o job *sem* defeito da parte 4 também foi reprovado por R1: 23% das
-    condições com tendência, pela deriva real da CPU que o CUDA falso usa para copiar. É a verificação funcionando, e
-    mostra por que a campanha pede nó exclusivo. O teste passou a conferir só que a decisão foi gravada e é coerente; o
-    job limpo controlado fica no teste sintético.
+  - correção (22/11, 00:50): o job **sem** defeito da parte 4 também pode reprovar. Isso aconteceu no PCAD (839566,
+    bali2, shared, 23% com tendência) e numa das execuções na máquina do teste local. A causa é o CUDA falso: ele copia
+    na CPU de uma máquina compartilhada, sem nó exclusivo. **Não é característica do PCAD nem das GPUs.** O teste
+    passou a conferir só que a decisão foi gravada e é coerente; o job limpo controlado fica no teste sintético.
+    Característica verificada do PCAD, em nós exclusivos: taxa de reprovação por host na campanha de 28/10 (0% a 22%).
   - TESTE_HOSTS_AUTO_OK.
 - **Decisão reproduzível:** `scripts/reverificar_campanha.py` refaz a decisão de cada job a partir dos dados guardados e
   compara com a gravada (REVERIFICACAO_OK nos dois snapshots do teste). Roda no PCAD sobre cada campanha nova.
@@ -792,3 +793,23 @@ para fechar 15.
     (ordem do hardware, `geom_jitter`, IC da diferença contendo zero = diferença não detectada).
   - Protótipo local com a campanha de 28/10.
   - Uso no relatório e nos slides: decisão do autor.
+
+## 22/11/2026, 00:55: gráfico em tempo e desenho do experimento
+
+- **Crítica do autor ao F9:** é difícil de bater o olho, e nenhuma figura mostra em **tempo** quanto cada host é
+  melhor. Nos tamanhos pequenos não se vê quem tem vantagem.
+- **Resposta: F10.**
+  - Barras de tempo a partir de zero, do mais rápido ao mais lento, em 4 KiB, 1 MiB e 256 MiB (pinned, CPU→GPU,
+    K = 1).
+  - O tempo vai escrito na barra, com "+x µs/ms" em relação ao 1º; IC95% e cada job como ponto.
+  - Atlas A10 com os 10 tamanhos em cada memória × direção.
+  - Base: Aula 19 (barras para categorias, do melhor para o pior, IC, zero, rótulo direto) e anotação de 18/11
+    (jitter, experimentos visíveis).
+  - F8 e F9 ficam como apoio.
+- **Correção de fonte:** o "dot plot" da aula 19 é a distribuição de uma variável, não o ponto por host. O ponto por
+  host (F8) é escolha do projeto, justificada por Cleveland e McGill. Corrigido em `graficos-e-estatistica.md`.
+- **Desenho do experimento explicado** em `docs/regras/desenho-e-comparacoes.md`:
+  - 160 condições × 11 hosts = 1.760 células;
+  - J jobs por célula, 30 repetições por job;
+  - comparação entre hosts sempre na mesma condição: 160 rankings;
+  - efeito de cada fator dentro do host, pela diferença no mesmo job.

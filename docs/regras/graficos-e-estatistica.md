@@ -118,28 +118,46 @@ Critério ARTE. Cada figura passa por esta lista, e o que não passar é corrigi
 ## Comparar os 11 hosts no mesmo espaço (pedido do autor, 22/11; feedback da apresentação da E2)
 
 Pergunta da turma e do professor: qual host é melhor, em qual momento (tamanho), em pageable ou pinned. A resposta
-precisa mostrar os 11 hosts juntos, sem quebrar as regras acima. Por isso ela usa **pontos e posições**, nunca 11
-curvas:
+mostra os 11 hosts juntos e lê-se em **tempo**, a grandeza medida.
 
-- **"Menos de 6 curvas por gráfico"** (Aula 19) vale para curvas, isto é, linhas que se cruzam. Com 11 hosts
-  numa categoria, a forma certa é um **ponto por host numa escala comum**: o dot plot da Aula 19, `aula19_deck3`.
-  - Posição numa escala comum é a leitura mais precisa para comparar valores (Cleveland e McGill, 1984; fonte de fora do material do curso, citada no relatório).
-  - Os 11 pontos não se cruzam, então todos cabem num painel.
-- **Ordem do melhor para o pior** (checklist da Aula 19, `aula19-pdf2`, "Annotations", item 6) dentro de cada painel. Assim, a
-  posição na vertical já é o ranking.
-- **Rótulo direto** (Aula 19): host · GPU · enlace no próprio eixo, sem legenda para decifrar.
-- **IC95% em toda média** e **cada job como ponto claro** (`geom_jitter`, anotação de 18/11: "gráfico mostrando os
-  experimentos").
-- **"Empate" não existe.** Os hosts seguidos no ranking cuja diferença não foi detectada (IC95% de Welch contém zero,
-  anotação de 18/11) formam um **grupo**. O 1º grupo aparece em vermelho.
-- **Em qual momento:** um mapa de posições, com tamanho (categoria ordenada) × host (ordem fixa do enlace) e a
-  posição escrita em cada célula, colorida pelo grupo. Mostra onde o líder muda sem desenhar nenhuma curva.
-- Figuras: **F8** (`F8-competicao-grande`, 256 MiB, vazão a partir de zero com o teto do enlace;
-  `F8-competicao-pequeno`, 4 KiB, tempo a partir de zero) e **F9** (`F9-posicao-por-tamanho`).
-  - Script: `entrega-e3/R/competicao.R`.
-  - Para slides, F8 grande + F8 pequeno + F9 respondem "quem, quando e com qual memória" em 3 slides.
-- F5 (vazão por tamanho, um painel por host) e F6 (grupos da mesma GPU) continuam: mostram a forma da curva de cada
-  host e isolam uma comparação. Não são o gráfico de competição.
+O que está **nas aulas**, e é seguido ao pé da letra:
+
+- Aula 19 (`aula19-viz`, Jain):
+  - "Bar or pie charts are better for categorical comparisons (e.g., CPU types)": host é categoria, então a
+    comparação é em barras;
+  - "Line chart → max of 6 curves" e "Bar/column chart → max of 10 bars". Com 11 hosts, a figura principal usa
+    **barras, não curvas**. São 11 barras, uma acima do limite de 10: são os 11 hosts do estudo e nenhum pode sair,
+    e isso fica dito.
+- Aula 19 (`aula19-pdf2`, checklist):
+  - "order of bars ... from the best to the worse" ("Annotations", item 6);
+  - "If the vertical axis shows averages, it should indicate error bars";
+  - "Origin is (0, 0)".
+- Aula 19 (`aula19-viz`): rótulo direto em vez de legenda.
+- Anotação de 18/11:
+  - `geom_jitter` para comparar as máquinas do PCAD, e "gráfico mostrando os experimentos" (cada job como ponto);
+  - IC da diferença que contém zero = diferença não detectada.
+- Feedback e regra do projeto: diferença B − A, nunca razão.
+
+O que **não** está nas aulas e é escolha do projeto, declarada:
+
+- O ponto por host numa escala comum (dot plot "de Cleveland", F8).
+  - O "dot plot" da aula 19 (`aula19_deck3`, OpenIntro) é outra coisa: a distribuição de uma variável só.
+  - A justificativa vem de fora do curso: a posição numa escala comum é a leitura mais precisa para comparar valores
+    (Cleveland e McGill, 1984).
+- O mapa de posições (F9): é um resumo; não serve para ler valores.
+
+Figuras (`entrega-e3/R/competicao.R`, geradas por `construir.sbatch` e `complementos.sbatch`):
+
+| Figura | O que responde | Leitura |
+|---|---|---|
+| **F10** `F10-tempo-3-tamanhos` (4 KiB, 1 MiB, 256 MiB; pinned, CPU→GPU, K = 1) | quanto tempo cada host leva e quanto a mais que o 1º | barras do mais rápido ao mais lento, a partir de zero, com o tempo escrito na barra e "+x µs/ms" em relação ao 1º. **É a figura principal para os slides.** |
+| A10 `A10-tempo-todos-tamanhos.pdf` | o mesmo para os 10 tamanhos, em cada memória × direção | atlas de 4 páginas, para o anexo |
+| F8 `F8-competicao-grande` / `-pequeno` | quem é mais rápido em 256 MiB (vazão e teto do enlace) e em 4 KiB (tempo) | um ponto por host, do mais rápido ao mais lento |
+| F9 `F9-posicao-por-tamanho` | em que tamanho o líder muda | posições e grupos; não serve para ler valores |
+
+Regras comuns: "empate" não existe. Hosts seguidos no ranking cuja diferença não foi detectada (IC95% de Welch contém
+zero) formam um grupo, e o 1º grupo aparece em vermelho. F5 (vazão por tamanho, um painel por host) e F6 (mesma GPU)
+continuam para mostrar a forma de cada host.
 
 ## Verificação gráfica de cada job (Aula 22, `aula22-3`; anotação de 18/11)
 
