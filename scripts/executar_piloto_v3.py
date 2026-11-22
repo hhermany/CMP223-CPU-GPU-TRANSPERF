@@ -110,9 +110,11 @@ def main():
     for relative,expected in metadata['files'].items():
         if sha(root/relative)!=expected:
             raise ValueError('Snapshot changed: '+relative)
-    plan=json.loads(a.plan.read_text());cfg=plan['platforms'][a.node]
+    # Configuração do host: hosts.json do snapshot (descoberta do Slurm + o que o plano fixar; scripts/hosts_auto.py).
+    sys.path.insert(0,str(root/'scripts'));import hosts_auto
+    plan=json.loads(a.plan.read_text());cfg=dict(hosts_auto.carregar_hosts(root,plan)[a.node])
     index=int(os.environ['SLURM_ARRAY_TASK_ID'])
-    J_target=plan['J_per_platform'][a.node] if isinstance(plan['J_per_platform'],dict) else plan['J_per_platform']
+    J_target=hosts_auto.J_de(plan,a.node)
     if plan['phase'] not in ('pilot_p20','confirmation','formal','replication','diagnostic','numa') or not 1<=index<=J_target+reposicao_max(plan,a.node,J_target):
         raise ValueError('This worker only executes a fixed P20 pilot, confirmation or formal plan')
     if plan['phase']=='formal' and not plan.get('formal_authorized'):
@@ -123,7 +125,14 @@ def main():
         raise ValueError('Index already completed in this snapshot')
     if os.uname().nodename!=a.node:
         raise ValueError('Unexpected physical node')
-    report=root/'validation'/('validation-'+cfg['validation_node'])/'result.json'
+    # Backend (CUDA ou HIP) pelo fabricante da GPU lido do sistema; se o plano fixou, tem de bater.
+    import preflight_host
+    detectado=hosts_auto.backend_detectado(preflight_host.gpus())
+    if cfg.get('backend') and cfg['backend']!=detectado:
+        raise ValueError(f"Backend do plano {cfg['backend']} difere do detectado {detectado}")
+    cfg['backend']=detectado
+    report=(root/'validation'/('validation-'+cfg['validation_node'])/'result.json' if cfg.get('validation_node')
+            else hosts_auto.validacao_para(root,cfg['backend']))
     validated=json.loads(report.read_text())
     if not validated['all_passed'] or validated['backend']!=cfg['backend']:
         raise ValueError('Backend validation missing/failed')
@@ -134,7 +143,7 @@ def main():
     job=os.environ['SLURM_JOB_ID'];out=root/'results'/a.node/job_name(a.node,index,job,started,plan.get('campaign',CAMPAIGN))
     out.mkdir(parents=True,exist_ok=False)
     ident=dict(campaign=plan.get('campaign',CAMPAIGN),campaign_record='CAMPANHA.json',phase=plan['phase'],protocol=plan['protocol'],
-        node=a.node,partition=cfg['partition'],backend=cfg['backend'],index=index,J_target=J_target,N=plan['N'],
+        node=a.node,partition=cfg['partition'],backend=cfg['backend'],host_config=cfg,index=index,J_target=J_target,N=plan['N'],
         seed=plan['seed_base']+index+100*cfg['seed_group'],slurm_job_id=job,slurm_array_job_id=os.environ.get('SLURM_ARRAY_JOB_ID'),
         user=os.environ.get('USER'),directory=str(out.relative_to(root)),started_utc=started.isoformat(),
         source_commit=metadata['commit'],source_branch=metadata['branch'],plan_sha256=sha(a.plan),worker_sha256=sha(__file__),
@@ -180,7 +189,7 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
     if plan.get('preflight'):
         sys.path.insert(0,str(root/'scripts'));import preflight_host as pf_mod
         refs=json.loads((root/plan['preflight']['reference']).read_text())
-        ref=refs.get(a.node);pf=pf_mod.preflight(out,cfg['backend'],ref)
+        pf=pf_mod.preflight(out,cfg['backend'],refs.get(a.node));ref=pf['referencia']
         if not pf['ok']:
             raise RuntimeError('Preflight failed: '+'; '.join(c['checagem']+' ('+c['detalhe']+')' for c in pf['checagens'] if not c['ok']))
     run([compiler,'--version'],'compiler')
@@ -207,7 +216,8 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
     campaigns=list((out/'campaigns').glob('*/transfer.csv'))
     if len(campaigns)!=1:raise ValueError('Campaign ambiguous')
     rows=list(csv.DictReader(campaigns[0].open()))
-    if len(rows)!=160*plan['N'] or any(r['integrity_status']!='PASS' or r['operation_status']!='OK' or float(r['elapsed_ms'])<=0 for r in rows):
+    C=len(plan['B_bytes'])*2*2*4  # condições da grade: tamanhos × memória × direção × K (160 na campanha formal)
+    if len(rows)!=C*plan['N'] or any(r['integrity_status']!='PASS' or r['operation_status']!='OK' or float(r['elapsed_ms'])<=0 for r in rows):
         raise ValueError('Grid/status invalid')
     unique={(r['bytes'],r['host_memory'],r['direction'],r['k'],r['repetition']) for r in rows}
     expected={(str(b),m,d,str(k),str(n)) for b in plan['B_bytes'] for m in ['pageable','pinned']
@@ -221,7 +231,7 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
     if R>0:
         if not wfile.exists():raise ValueError('warmup-rounds.csv ausente')
         wrows=list(csv.DictReader(wfile.open()))
-        if len(wrows)!=160*R or any(int(r['repetition'])>0 or r['integrity_status']!='PASS' or r['operation_status']!='OK' for r in wrows):
+        if len(wrows)!=C*R or any(int(r['repetition'])>0 or r['integrity_status']!='PASS' or r['operation_status']!='OK' for r in wrows):
             raise ValueError('Warm-up rounds invalid')
         if {(r['bytes'],r['host_memory'],r['direction'],r['k'],r['repetition']) for r in wrows}!={(b,m,d,k,str(n)) for (b,m,d,k,_) in expected for n in range(1-R,1)}:
             raise ValueError('Warm-up grid incomplete')

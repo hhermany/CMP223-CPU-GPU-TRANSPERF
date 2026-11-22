@@ -725,3 +725,26 @@ para fechar 15.
      algum host, a decisão volta ao autor com o gráfico F7.
 - **Observação do teste integrado (1 job por host, R = 3, só indício):** na beagle e na blaise a 1ª repetição formal
   ficou acima do nível normal mesmo depois de 3 passadas. O piloto, com 5 jobs por host, decide.
+
+## 22/11/2026, 00:30: workload sem lista fixa de hosts
+
+- **Pedido do autor:** o workload mostra os hosts disponíveis; o autor escolhe hosts ou partições; o resto é automático.
+- **Como ficou** (`workflow/COMO-RODAR.md`):
+  - `scripts/hosts_auto.py listar` lê o Slurm e mostra os nós com GPU no ar e os fora do ar, com o motivo;
+  - a escolha vai no plano (`hosts`, `particoes` ou `"auto"`) ou na preparação (`--hosts`, `--particoes`);
+  - a preparação grava no snapshot, com hash, a descoberta, a escolha e a configuração resolvida de cada host, com a
+    origem de cada valor;
+  - cada job lê as GPUs do sistema, decide CUDA (NVIDIA) ou HIP (AMD), escolhe a validação e o compilador, fixa a GPU
+    (a da referência; num host novo, a 1ª do fabricante pelo endereço PCI, com a referência criada no próprio job),
+    checa, mede e verifica.
+- **Teste antes do PCAD** (`scripts/testar_hosts_auto.sh`, numa máquina sem GPU e sem Slurm, com sinfo, /sys e CUDA
+  falsos): lista, escolha por host e por partição, recusa de host fora do ar, preparação, simulação da submissão e um
+  job completo de host novo, que terminou com referência criada, GPU certa em todas as linhas, aquecimento separado,
+  semente certa e pacote com .sha256 válido. TESTE_HOSTS_AUTO_OK.
+- **Não muda o que funcionava:**
+  - o plano do piloto em andamento, com a lista fixa, resolve exatamente para a mesma partição, backend, validação,
+    grupo de semente e J;
+  - sementes, hash, pacote, job separado e encadeamento continuam iguais.
+- **Muda de propósito:**
+  - um host escolhido que está fora do ar para a preparação, antes de submeter, em vez de ficar na fila;
+  - a grade deixa de ter 160 escrito fixo no workload: o número de condições sai do plano.

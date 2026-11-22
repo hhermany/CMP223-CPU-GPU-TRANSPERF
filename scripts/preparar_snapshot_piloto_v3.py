@@ -13,10 +13,12 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 
 BASE = ['benchmark/v3/gpu_transfer_benchmark.cu', 'benchmark/v3/gpu_transfer_benchmark_hip.cpp',
         'benchmark/v3/README.md', 'scripts/executar_piloto_v3.py', 'scripts/rastreio_piloto_v3.py',
-        'scripts/coletar_campanha.py', 'scripts/submeter_piloto_v3.py', 'scripts/estado_piloto_v3.py']
+        'scripts/coletar_campanha.py', 'scripts/submeter_piloto_v3.py', 'scripts/estado_piloto_v3.py',
+        'scripts/hosts_auto.py', 'scripts/preflight_host.py']
 P20_PLAN, P20_RELEASE = 'workflow/piloto-v3-p20-20261027.json', 'workflow/liberacao-piloto-p20-20261027.json'
 FILES = BASE + [P20_PLAN, P20_RELEASE, 'workflow/janelas-v3-20261026.json']  # snapshot do piloto P20
 
@@ -36,6 +38,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('repo'); p.add_argument('dest')
     p.add_argument('--plan', default=P20_PLAN); p.add_argument('--release', default=P20_RELEASE)
+    p.add_argument('--hosts', help='nós escolhidos pelo autor, separados por vírgula (substitui "hosts" do plano)')
+    p.add_argument('--particoes', help='partições escolhidas, separadas por vírgula (substitui "particoes" do plano)')
     a = p.parse_args()
     repo, dest = Path(a.repo).resolve(), Path(a.dest)
     files, plan = files_for(repo, a.plan, a.release)
@@ -44,8 +48,19 @@ def main():
     dest.mkdir(parents=True, exist_ok=False)
     for rel in files:
         (dest/rel).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(repo/rel, dest/rel)
+    # Hosts: descoberta do Slurm agora (sinfo), registrada no snapshot com hash; o plano só fixa o que quiser.
+    sys.path.insert(0, str(dest/'scripts')); import hosts_auto
+    descoberta = hosts_auto.descobrir()
+    escolha = dict(hosts=a.hosts.split(',') if a.hosts else None, particoes=a.particoes.split(',') if a.particoes else None)
+    if a.hosts or a.particoes:  # a escolha da linha de comando vale e fica registrada no hosts.json
+        plan = dict(plan, hosts=escolha['hosts'], particoes=escolha['particoes'])
+    plats = hosts_auto.plataformas(plan, descoberta)
+    (dest/'hosts.json').write_text(json.dumps(dict(gerado_utc=datetime.now(timezone.utc).isoformat(), descoberta=descoberta,
+                                                    escolha_linha_de_comando=escolha, plataformas=plats), indent=2, ensure_ascii=False) + '\n')
+    files = files + ['hosts.json']
     validations = Path(plan.get('validation_snapshot') or plan['prior_jobs']['snapshot'])
-    for backend in {c['validation_node'] for c in plan['platforms'].values()}:
+    nos_validacao = set((plan.get('validation_nodes') or {}).values()) or {c['validation_node'] for c in plan['platforms'].values()}
+    for backend in nos_validacao:
         shutil.copytree(validations/'validation'/('validation-' + backend), dest/'validation'/('validation-' + backend))
         v = json.loads((dest/'validation'/('validation-' + backend)/'result.json').read_text())
         src = 'gpu_transfer_benchmark.cu' if v['backend'] == 'cuda' else 'gpu_transfer_benchmark_hip.cpp'
@@ -60,7 +75,7 @@ def main():
     campaign = dict(campaign=campaign_id, title=plan.get('title', 'Piloto P20 v3: variabilidade entre jobs por plataforma (Etapa 3)'),
         created_utc=datetime.now(timezone.utc).isoformat(), snapshot=str(dest), source_commit=meta['commit'],
         source_branch=meta['branch'], plan=a.plan, plan_sha256=meta['files'][a.plan], release=a.release,
-        platforms=sorted(plan['platforms']), J_per_platform=plan['J_per_platform'], N=plan['N'],
+        platforms=sorted(plats), hosts_fora_do_ar=descoberta['fora'], J_per_platform=plan['J_per_platform'], N=plan['N'],
         prior_jobs=plan.get('prior_jobs'), registry=plan.get('registry', 'registro-p20.jsonl'),
         layout=dict(job_directory=f'results/<host>/{campaign_id}_<host>_i<NN>_job<SLURM_JOB_ID>_<inicio UTC>/',
             identification='IDENTIFICACAO.json em cada diretório de job', archive='archives/<host>/<nome do diretório>.tar.gz + .sha256',

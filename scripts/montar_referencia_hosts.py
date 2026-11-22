@@ -29,6 +29,11 @@ for d in sorted(Path("workflow/hosts-referencia").glob("*/descricao.json")):
     desc = json.loads(d.read_text())
     host = desc["host"]
     usadas = medidas.get(host, {})
+    if not usadas:
+        # Host novo: usa a referência criada no 1º job dele (preflight_host.py, regra da 1ª GPU pelo endereço PCI).
+        criadas = sorted(f for camp in sys.argv[1:] for f in glob.glob(f"{camp}/results/{host}/*/referencia-criada.json"))
+        if criadas:
+            usadas = collections.Counter({json.loads(Path(criadas[0]).read_text())["gpu_medida"].lower(): 0})
     if len(usadas) != 1:
         problemas.append(f"{host}: GPUs medidas nas campanhas = {dict(usadas)}")
         continue

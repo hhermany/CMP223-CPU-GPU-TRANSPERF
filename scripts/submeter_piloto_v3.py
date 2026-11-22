@@ -25,6 +25,10 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hosts_auto
 
 LIMIT = 25  # MaxSubmitJobsPU da QoS short; a corrente usa no máximo 2 por host (22 para 11 hosts)
 QOS = 'short'  # MaxWall 2 h; os jobs do piloto levam de 4 a 30 min
@@ -67,14 +71,15 @@ def main():
         submit(a, root)
 
 
-def state_of(root, plan, prefix, exclude=None):
+def state_of(root, plan, prefix, exclude=None, nodes=None):
     """Índices completos, tarefas na fila (exceto `exclude`) e hosts com falha pendente."""
-    done = {n: set((plan.get('prior_jobs') or {}).get('completed_indices', {}).get(n, [])) for n in plan['platforms']}
-    rejected = {n: set() for n in plan['platforms']}
+    nodes = nodes if nodes is not None else list(plan['platforms'])
+    done = {n: set((plan.get('prior_jobs') or {}).get('completed_indices', {}).get(n, [])) for n in nodes}
+    rejected = {n: set() for n in nodes}
     for f in root.glob('results/*/*/result.json'):
-        r = json.loads(f.read_text()); done[r['node']].add(r['index'])
+        r = json.loads(f.read_text()); done.setdefault(r['node'], set()).add(r['index'])
         if (r.get('verificacao') or {}).get('reprovado'):
-            rejected[r['node']].add(r['index'])
+            rejected.setdefault(r['node'], set()).add(r['index'])
     queue = [line.split() for line in subprocess.check_output(
         ['squeue', '-r', '-h', '-u', getpass.getuser(), '-o', '%A %j %K'], text=True).splitlines()]
     def by_node(entries):
@@ -90,7 +95,7 @@ def state_of(root, plan, prefix, exclude=None):
     records = json.loads(path.read_text())['records'] if path.exists() else []
     failed = {}
     for r in records:
-        if r['returncode'] == 0 and r['index'] not in done[r['node']] and r['index'] not in present.get(r['node'], ()):
+        if r['returncode'] == 0 and r['index'] not in done.get(r['node'], set()) and r['index'] not in present.get(r['node'], ()):
             failed.setdefault(r['node'], []).append(dict(index=r['index'], job=r['stdout'].strip()))
     return done, queue, queued, present, failed, records, rejected
 
@@ -108,16 +113,17 @@ def submit(a, root):
             raise SystemExit('Campanha formal sem autorização explícita do autor na liberação')
     else:
         assert plan['phase'] in ('pilot_p20', 'confirmation', 'replication', 'diagnostic', 'crossvalidation', 'numa') and not plan['formal_authorized'] and release.get('formal_campaign_hold')
-    J_of = (lambda n: plan['J_per_platform'][n]) if isinstance(plan['J_per_platform'], dict) else (lambda n: plan['J_per_platform'])
+    plats = hosts_auto.carregar_hosts(root, plan)  # descoberta do Slurm gravada no snapshot + o que o plano fixar
+    J_of = lambda n: hosts_auto.J_de(plan, n)
     prefix = plan.get('job_prefix', 'cmp223-p20-')
     source = plan['walltime'].get('measured_source')
     windows = {r['node']: r for r in json.loads((root/source).read_text())['nodes'] if 'requested_seconds' in r} if source else {}
     fixed = plan['walltime'].get('seconds_by_node', {})
-    done, queue, queued, present, failed, records, rejected = state_of(root, plan, prefix, exclude=a.successor_of or a.chain_after)
+    done, queue, queued, present, failed, records, rejected = state_of(root, plan, prefix, exclude=a.successor_of or a.chain_after, nodes=list(plats))
     slots = max(0, LIMIT - len(queue))
     new, skipped = [], {}
-    for node in a.node or list(plan['platforms']):
-        cfg = plan['platforms'][node]
+    for node in a.node or sorted(plats):
+        cfg = plats[node]
         busy = ({a.index} if a.successor_of else set()) | (present.get(node, set()) - {None})
         # Verificação no workload: cada job reprovado abre um índice de reposição, até o teto do plano.
         J = J_of(node); extra = 0

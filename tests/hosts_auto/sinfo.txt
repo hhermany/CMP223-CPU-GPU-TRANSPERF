@@ -1,0 +1,7 @@
+beagle|beagle|gpu:2|idle
+draco3|shared*|gpu:1|idle
+blaise|blaise|gpu:4|mix
+poti2|poti|gpu:1|down*
+gppd-hpc|login|(null)|idle
+vm|novo|gpu:nvidia:2|idle
+vm|shared*|gpu:nvidia:2|idle

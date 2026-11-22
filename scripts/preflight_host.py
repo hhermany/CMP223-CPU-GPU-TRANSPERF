@@ -19,6 +19,7 @@ from pathlib import Path
 VENDORS = {"0x10de": "nvidia", "0x1002": "amd"}
 BACKEND = {"nvidia": "cuda", "amd": "hip"}
 COMPILER = {"cuda": "nvcc", "hip": "hipcc"}
+SYSFS = Path(os.environ.get("CMP223_SYSFS", "/sys"))  # teste local: árvore /sys falsa
 SECRET = re.compile(r"TOKEN|SECRET|PASS|KEY|CRED|AUTH", re.I)
 INVENTORY = {
     "uname.txt": ["uname", "-a"],
@@ -47,7 +48,7 @@ def read(path):
 def gpus():
     """GPUs vistas pelo sistema (classe de vídeo 0x03xx de NVIDIA ou AMD), com o enlace PCIe máximo e atual."""
     found = []
-    for dev in sorted(Path("/sys/bus/pci/devices").glob("*")):
+    for dev in sorted((SYSFS / "bus/pci/devices").glob("*")):
         vendor, cls = read(dev / "vendor"), read(dev / "class") or ""
         if vendor in VENDORS and cls.startswith("0x03"):
             found.append({
@@ -68,8 +69,12 @@ def node_jobs(node):
     return None if r.returncode else [l for l in r.stdout.split() if l]
 
 
+def hostname():
+    return os.environ.get("CMP223_HOSTNAME") or socket.gethostname().split(".")[0]
+
+
 def describe():
-    host = socket.gethostname().split(".")[0]
+    host = hostname()
     g = gpus()
     return {"host": host, "gpus": [{k: x[k] for k in ("bus_id", "vendor", "device_id", "numa_node",
                                                       "max_link_speed", "max_link_width",
@@ -100,7 +105,7 @@ def ldd(binary, dest):
 
 def preflight(out, backend, reference=None):
     """Grava out/preflight.json e out/host-inventario/. ok=False impede a medição."""
-    host = socket.gethostname().split(".")[0]
+    host = hostname()
     det = gpus()
     vendors = sorted({g["vendor"] for g in det})
     checks = []
@@ -118,8 +123,14 @@ def preflight(out, backend, reference=None):
     check("no_exclusivo", jobs is not None and set(jobs) == {mine},
           f"jobs em execução no nó: {jobs}")
     if reference is None:
-        check("referencia_do_host", False, f"{host} não está em workflow/hosts-referencia.json; rodar --descrever")
-    else:
+        # Host novo: a referência é criada aqui e fica gravada no job (referencia-criada.json). Regra da GPU a medir:
+        # a primeira GPU do fabricante do backend pelo endereço PCI. scripts/montar_referencia_hosts.py incorpora.
+        cand = sorted(g["bus_id"] for g in det if BACKEND.get(g["vendor"]) == backend)
+        reference = dict(describe(), gpu_medida=cand[0] if cand else "",
+                         regra="host novo: 1ª GPU do fabricante pelo endereço PCI; referência criada neste job")
+        (Path(out) / "referencia-criada.json").write_text(json.dumps(reference, indent=2, ensure_ascii=False) + "\n")
+        check("referencia_do_host", cand, f"{host} sem referência anterior: criada neste job, GPU {reference['gpu_medida']}")
+    if reference is not None:
         now = describe()["gpus"]
         exp = reference.get("gpus", [])
         key = lambda g: (g["bus_id"], g["vendor"], g["device_id"], g["max_link_speed"], g["max_link_width"])
@@ -132,9 +143,9 @@ def preflight(out, backend, reference=None):
               f"GPU {alvo}: x{largura} agora, x{esperada} na referência (a velocidade atual cai em repouso e só é registrada)")
         check("hardware_igual_a_referencia", sorted(map(key, now)) == sorted(map(key, exp)),
               f"detectado {sorted(map(key, now))}; referência {sorted(map(key, exp))}")
-    clock = read("/sys/devices/system/clocksource/clocksource0/current_clocksource")
+    clock = read(SYSFS / "devices/system/clocksource/clocksource0/current_clocksource")
     check("clocksource_legivel", clock, f"clocksource {clock}")
-    result = {"host": host, "backend": backend, "gpus": det, "checagens": checks,
+    result = {"host": host, "backend": backend, "gpus": det, "checagens": checks, "referencia": reference,
               "ok": all(c["ok"] for c in checks),
               "inventario": inventory(Path(out) / "host-inventario")}
     (Path(out) / "preflight.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
