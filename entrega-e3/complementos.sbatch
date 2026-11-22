@@ -29,6 +29,7 @@ R "$E/R/aquecimento.R" "$DADOS" "$TAB" "$FIG"
 R "$E/R/boxplot.R" "$DADOS" "$HW" "$FIG"
 R "$E/R/contrastes.R" "$DADOS" "$HW" "$TAB" "$FIG"                # blocking por diferença, nunca razão (Aula 21)
 R "$E/R/banda.R" "$TAB/ranking-host-condicao.csv" "$HW" "$FIG"  # F5 vazão por tamanho, F6 mesma GPU (eixos a partir de zero)
+R "$E/R/competicao.R" "$TAB/ranking-host-condicao.csv" "$TAB/medias-por-job.csv" "$HW" "$FIG"  # F8/F9 comparação dos 11 hosts no mesmo espaço
 R "$E/R/robustez.R" "$DADOS" "$HW" "$TAB"                       # influência de um job, lag entre jobs, falhas de precisão
 R "$E/R/caderno.R" "$DADOS" "$HW"                               # caderno final (LIT/DSBOX)
 # Copia para o relatório ACM (report/) as figuras e tabelas da E3 que ele usa.

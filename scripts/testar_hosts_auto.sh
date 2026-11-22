@@ -2,7 +2,8 @@
 # Teste do workload automático numa máquina SEM GPU e SEM Slurm, antes de qualquer job no PCAD.
 # Simula: sinfo (tests/hosts_auto/sinfo.txt), squeue, /sys com GPUs, nvcc (g++ sobre um runtime CUDA falso).
 # Confere: lista de hosts, escolha por hosts e por partições, recusa de host fora do ar, preparação do snapshot,
-# simulação da submissão e um job completo de um HOST NOVO (sem lista e sem referência).
+# simulação da submissão, um job completo de um HOST NOVO (sem lista e sem referência) e, com um defeito injetado
+# (tempo crescendo ao longo do job), que a verificação reprova o job, guarda os dados e pede o job de reposição.
 # Uso (da raiz do repositório, com tudo commitado): bash scripts/testar_hosts_auto.sh
 set -u
 R=$(git rev-parse --show-toplevel); T=$(mktemp -d); F=$R/tests/hosts_auto; falhas=0
@@ -18,6 +19,8 @@ src=""; out=""; while [ \$# -gt 0 ]; do case "\$1" in -o) out=\$2; shift 2;; -cc
 exec g++ -std=c++17 -O1 -Wno-comment -I$F -x c++ "\$src" -o "\$out"
 NV
 printf '#!/bin/bash\nfor a in "$@"; do [ "$a" = "-w" ] && { echo "$SLURM_JOB_ID"; exit 0; }; done; exit 0\n' > $T/bin/squeue
+# sbatch falso: só registra o pedido (a reposição de um job reprovado chama o submetedor de dentro do job)
+printf '#!/bin/bash\necho "$@" >> %s/sbatch.log\necho 900099\n' $T > $T/bin/sbatch
 chmod +x $T/bin/*
 mk(){ d=$T/sys/bus/pci/devices/$1; mkdir -p $d; echo $2 > $d/vendor; echo $3 > $d/class; echo $4 > $d/device; echo $5 > $d/numa_node
       echo "$6" > $d/max_link_speed; echo $7 > $d/max_link_width; echo "2.5 GT/s PCIe" > $d/current_link_speed; echo $8 > $d/current_link_width; }
@@ -64,7 +67,7 @@ p = dict(schema_version=1, phase='diagnostic', formal_authorized=False, campaign
          validation_nodes={'cuda': 'cidia', 'hip': 'sirius'}, validation_snapshot=str(T/'valid'),
          walltime=dict(seconds_by_node={}, provisional_unmeasured_seconds=1800, extra_job_seconds=300),
          controls={}, preflight=dict(reference='workflow/hosts-referencia.json'),
-         verificacao=dict(json.load(open('workflow/piloto-aquecimento-20261122.json'))['verificacao'], graficos=False),
+         verificacao=dict(json.load(open('workflow/piloto-aquecimento-20261122.json'))['verificacao'], graficos=False, reposicao_max_frac=1),
          extra_files=['scripts/verificar_medidas.py', 'workflow/hosts-referencia.json'])
 (T/'plano.json').write_text(json.dumps(p)); (T/'lib.json').write_text(json.dumps(dict(submissions_allowed=True, formal_campaign_hold=True)))
 for no, be, src in (('cidia', 'cuda', 'benchmark/v3/gpu_transfer_benchmark.cu'), ('sirius', 'hip', 'benchmark/v3/gpu_transfer_benchmark_hip.cpp')):
@@ -94,9 +97,33 @@ assert {x['pci_bus_id'].lower() for x in rows} == {'0000:05:00.0'} and all(int(x
 w = list(csv.DictReader(open(c.replace('transfer.csv', 'warmup-rounds.csv')))); assert w and all(int(x['repetition']) <= 0 for x in w)
 assert r['seed'] == 9900000 + 1 + 100 * 6, r['seed']   # host novo: grupo 6, o próximo livre depois de 5
 assert all(c['ok'] or c['checagem'] in ('compilador_presente',) for c in pf['checagens']), pf['checagens']
+assert r['verificacao']['reprovado'] is False, r['verificacao']   # job sem defeito: aprovado
 PY
 A=$(ls $T/run/archives/*/*.tar.gz 2>/dev/null | head -1)
 checa "pacote .tar.gz com .sha256 válido" "[ -n '$A' ] && (cd \$(dirname $A) && sha256sum -c \$(basename $A).sha256 >/dev/null)"
+
+
+echo "== 5. defeito injetado: o tempo cresce ao longo do job; a verificação tem de reprovar e pedir reposição"
+cd $T/repo && python3 scripts/preparar_snapshot_piloto_v3.py . $T/run2 --plan workflow/teste-local.json --release workflow/liberacao-teste-local.json --hosts $NO > /dev/null
+( export CMP223_SYSFS=$T/sys SLURM_JOB_ID=900002 SLURM_ARRAY_TASK_ID=1 SLURM_JOB_PARTITION=novo CMP223_FAKE_TENDENCIA=10
+  cd $T && timeout 1200 python3 run2/scripts/executar_piloto_v3.py --plan run2/workflow/teste-local.json --node $NO > job2.out 2> job2.err ); rc=$?
+checa "job com defeito terminou e se registrou (rc=$rc)" "[ $rc -eq 0 ]"
+J2=$(ls -d $T/run2/results/$NO/*/ 2>/dev/null | head -1)
+python3 - "$J2" <<'PY' && ok "verificação reprovou o job por R1 (tendência), com a decisão gravada em verificacao.json e result.json" || { ruim "verificação do job com defeito"; tail -20 $T/job2.err; }
+import json, sys
+J = sys.argv[1]; r = json.load(open(J + 'result.json')); v = json.load(open(J + 'verificacao.json'))
+assert r['verificacao']['reprovado'] is True and r['verificacao']['R1'] is True, r['verificacao']
+assert v['frac_tendencia'] > 0.5 and v['reprovado'] is True
+print('  R1_frac =', v['R1_frac'], '| frac_tendencia =', v['frac_tendencia'])
+PY
+A2=$(ls $T/run2/archives/*/*.tar.gz 2>/dev/null | head -1)
+checa "dados do job reprovado guardados: pacote .tar.gz com .sha256 válido e registro" "[ -n '$A2' ] && (cd \$(dirname $A2) && sha256sum -c \$(basename $A2).sha256 >/dev/null) && grep -q reprovado $T/run2/registro-teste-local.jsonl"
+checa "reposição pedida: sbatch do índice 2 no mesmo host" "grep -q -- '--array=2 ' $T/sbatch.log && grep -q -- '--nodelist=$NO ' $T/sbatch.log"
+[ -f $T/sbatch.log ] && sed 's/ --wrap .*//' $T/sbatch.log | sed 's/^/  sbatch /'
+for s in run run2; do
+  checa "decisão reproduzível: reverificar_campanha.py refaz a decisão gravada em $s" "python3 $R/scripts/reverificar_campanha.py $T/$s | tee -a $T/rev.txt | grep -q REVERIFICACAO_OK"
+done
+sed 's/^/  /' $T/rev.txt
 
 echo; [ $falhas -eq 0 ] && echo "TESTE_HOSTS_AUTO_OK" || echo "TESTE_HOSTS_AUTO_FALHOU ($falhas)"
 rm -rf $T; exit $falhas

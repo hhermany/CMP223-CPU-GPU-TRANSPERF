@@ -115,6 +115,32 @@ Critério ARTE. Cada figura passa por esta lista, e o que não passar é corrigi
 7. Para comparar as máquinas do PCAD, `geom_jitter` é melhor que `geom_point`, e o gráfico mostra os experimentos.
 8. O workflow gera os gráficos em R que decidem se cada experimento entra ou não (ver a próxima seção).
 
+## Comparar os 11 hosts no mesmo espaço (pedido do autor, 22/11; feedback da apresentação da E2)
+
+Pergunta da turma e do professor: qual host é melhor, em qual momento (tamanho), em pageable ou pinned. A resposta
+precisa mostrar os 11 hosts juntos, sem quebrar as regras acima. Por isso ela usa **pontos e posições**, nunca 11
+curvas:
+
+- **"Menos de 6 curvas por gráfico"** (Aula 19) vale para curvas, isto é, linhas que se cruzam. Com 11 hosts
+  numa categoria, a forma certa é um **ponto por host numa escala comum**: o dot plot da Aula 19, `aula19_deck3`.
+  - Posição numa escala comum é a leitura mais precisa para comparar valores (Cleveland e McGill, 1984; fonte de fora do material do curso, citada no relatório).
+  - Os 11 pontos não se cruzam, então todos cabem num painel.
+- **Ordem do melhor para o pior** (checklist da Aula 19, `aula19-pdf2`, "Annotations", item 6) dentro de cada painel. Assim, a
+  posição na vertical já é o ranking.
+- **Rótulo direto** (Aula 19): host · GPU · enlace no próprio eixo, sem legenda para decifrar.
+- **IC95% em toda média** e **cada job como ponto claro** (`geom_jitter`, anotação de 18/11: "gráfico mostrando os
+  experimentos").
+- **"Empate" não existe.** Os hosts seguidos no ranking cuja diferença não foi detectada (IC95% de Welch contém zero,
+  anotação de 18/11) formam um **grupo**. O 1º grupo aparece em vermelho.
+- **Em qual momento:** um mapa de posições, com tamanho (categoria ordenada) × host (ordem fixa do enlace) e a
+  posição escrita em cada célula, colorida pelo grupo. Mostra onde o líder muda sem desenhar nenhuma curva.
+- Figuras: **F8** (`F8-competicao-grande`, 256 MiB, vazão a partir de zero com o teto do enlace;
+  `F8-competicao-pequeno`, 4 KiB, tempo a partir de zero) e **F9** (`F9-posicao-por-tamanho`).
+  - Script: `entrega-e3/R/competicao.R`.
+  - Para slides, F8 grande + F8 pequeno + F9 respondem "quem, quando e com qual memória" em 3 slides.
+- F5 (vazão por tamanho, um painel por host) e F6 (grupos da mesma GPU) continuam: mostram a forma da curva de cada
+  host e isolam uma comparação. Não são o gráfico de competição.
+
 ## Verificação gráfica de cada job (Aula 22, `aula22-3`; anotação de 18/11)
 
 Repetições só são réplicas se forem independentes (**cuidado com o aquecimento**), se não formarem uma série no
@@ -131,6 +157,7 @@ gráficos e o que cada um precisa mostrar:
 - Os gráficos são gerados **no workflow, no fim de cada job**, e mostram a decisão (aprovado ou reprovado) e a
   regra que a tomou.
 - Um job reprovado é guardado e reposto, nunca apagado.
+- Quem decide é a conta (R1/R2), não o gráfico nem uma IA: `verificacao-dos-jobs.md`.
 - **Aquecimento** não entra nos dados formais. As passadas de aquecimento ficam num arquivo próprio
   (`warmup-rounds.csv`, benchmark v3.1), e o número de passadas sai de um piloto, não de chute.
 - **Medidas extremas** (Aula 22): não existe definição matemática de outlier. A regra é declarada antes de ver o

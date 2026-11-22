@@ -14,6 +14,7 @@ am <- read_csv(file.path(ver, "verificacao-amostras.csv.gz"), show_col_types = F
 por_job <- am |> group_by(host, indice, memoria, bytes, direcao, k) |>
   summarise(media_job = mean(us), mediana_job = median(us), .groups = "drop") |>
   left_join(jobs, by = c("host", "indice"))
+write_csv(por_job, file.path(out, "medias-por-job.csv"))   # para os gráficos que mostram cada job (anotação de 18/11)
 forma <- am |> semi_join(jobs |> filter(!reprovado), by = c("host", "indice")) |>
   group_by(host, memoria, bytes, direcao, k) |>
   summarise(assimetria = { x <- us; m <- mean(x); mean((x - m)^3) / mean((x - m)^2)^1.5 },

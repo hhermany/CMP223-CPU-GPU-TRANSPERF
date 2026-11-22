@@ -15,6 +15,8 @@ Ordem de leitura:
    anotações do autor, feedback do professor).
 7. `mapa-fontes.md`: cada arquivo do material do curso e a regra em que ele virou.
 8. `auditoria-eixos.md`: cada figura, os dois eixos, se começa em zero e a justificativa da única exceção.
+9. `verificacao-dos-jobs.md`: como cada job é aprovado ou reprovado (regras R1/R2, sem IA e sem olho), reposição,
+   reprodução da decisão e os testes que provam que funciona.
 
 Estado do trabalho: **só** `entrega-e3/CHECKLIST.md`. Histórico datado de decisões: `docs/CADERNO-ETAPA3-PILOTO-P20.md`.
 

@@ -27,6 +27,9 @@ exceção fica no material complementar, com a justificativa escrita na legenda.
 | F4 aquecimento por repetição | relatório 4.x | repetição, de 0 | medidas extremas (%) | sim | |
 | F5 vazão por tamanho | relatório 5 (substitui `fig-banda-volume`) | tamanho (categoria) | vazão (GB/s) | sim | mesma escala em todos os hosts |
 | F6 mesma GPU | material complementar (substitui `fig-mesma-gpu`) | tamanho (categoria) | vazão (GB/s) | sim | |
+| F8 competição, 256 MiB | proposta para relatório e slides | vazão (GB/s), de 0 | host (categoria, do mais rápido ao mais lento) | sim | teto do enlace marcado; cada job como ponto |
+| F8 competição, 4 KiB | proposta para relatório e slides | tempo (µs), de 0 | host (categoria, do mais rápido ao mais lento) | sim | em 4 KiB a vazão de todos fica perto de zero; por isso o eixo é o tempo |
+| F9 posição por tamanho | proposta para relatório e slides | tamanho (categoria) | host (categoria) | não se aplica: os dois eixos são categorias | número = posição; cor = grupo sem diferença detectada |
 | G1–G3 diferenças B − A | relatório e complementar | tamanho (categoria) | diferença (µs) | linha do zero desenhada | diferença pode ser negativa |
 | Verificação por job | workload, fim de cada job | execução, de 0 / tempo, de 0 | tempo (µs) / medidas / quantil (µs) | sim | 4 condições representativas |
 

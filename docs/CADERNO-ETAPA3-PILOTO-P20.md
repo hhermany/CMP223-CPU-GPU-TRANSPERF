@@ -748,3 +748,42 @@ para fechar 15.
 - **Muda de propósito:**
   - um host escolhido que está fora do ar para a preparação, antes de submeter, em vez de ficar na fila;
   - a grade deixa de ter 160 escrito fixo no workload: o número de condições sai do plano.
+
+## 22/11/2026, 01:00: prova da verificação dos jobs e gráfico de competição
+
+- **Pedido do autor:** a validação dos jobs tem de estar provada e bem descrita. Pergunta: depende de IA ou de olho?
+  - **Resposta:** não depende. Uma conta pré-registrada (R1/R2) decide dentro do job. O gráfico em R mostra a mesma
+    evidência com a decisão escrita, para auditoria.
+  - Descrição completa: `docs/regras/verificacao-dos-jobs.md` (regra 9).
+- **Prova com dados sintéticos** (`tests/verificacao/testar_verificacao.py`; 10 casos e mais 100 jobs limpos; semente
+  fixa; TESTE_VERIFICACAO_OK):
+  - limpo → aprovado;
+  - tendência em todas as condições → R1;
+  - tendência em 5% → aprovado; em 20% → R1;
+  - AR(1) com φ = 0,8 → R1;
+  - média +50% contra 6 anteriores → R2; contra só 4 anteriores → R2 não se aplica;
+  - +50% em 5% das condições → aprovado;
+  - um anterior ruim não reprova um job bom;
+  - 0 de 100 jobs limpos reprovados;
+  - limites do código iguais aos do plano.
+- **Prova no fluxo inteiro** (`scripts/testar_hosts_auto.sh`, parte 5): o CUDA falso fica mais lento a cada cópia
+  (tempo crescendo ao longo do job). Resultado:
+  - o job reprovou por R1 (100% das condições com tendência);
+  - o pacote e o `.sha256` ficaram guardados e o registro marca o job como reprovado;
+  - o próprio job pediu ao Slurm o índice 2 no mesmo host;
+  - o job sem defeito da parte 4 ficou aprovado.
+  - TESTE_HOSTS_AUTO_OK.
+- **Decisão reproduzível:** `scripts/reverificar_campanha.py` refaz a decisão de cada job a partir dos dados guardados e
+  compara com a gravada (REVERIFICACAO_OK nos dois snapshots do teste). Roda no PCAD sobre cada campanha nova.
+- **Comparação competitiva dos 11 hosts** (`entrega-e3/R/competicao.R`).
+  - **Pergunta do autor:** como mostrar quem é melhor, em qual tamanho e com qual memória, no mesmo espaço e em
+    poucos slides.
+  - **Proposta:**
+    - F8: um ponto por host numa escala comum, do mais rápido ao mais lento, com IC95%, cada job como ponto e o
+      1º grupo, sem diferença detectada, em vermelho. Em 256 MiB o eixo é a vazão a partir de zero, com o teto do
+      enlace; em 4 KiB, o tempo a partir de zero.
+    - F9: a posição de cada host em cada tamanho, colorida pelo grupo.
+  - Base: Aula 19 (dot plot, ordem do melhor ao pior, rótulo direto, menos de 6 *curvas*); anotações de 16 e 18/11
+    (ordem do hardware, `geom_jitter`, IC da diferença contendo zero = diferença não detectada).
+  - Protótipo local com a campanha de 28/10.
+  - Uso no relatório e nos slides: decisão do autor.
