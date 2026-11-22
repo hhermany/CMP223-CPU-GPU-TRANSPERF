@@ -900,3 +900,22 @@ para fechar 15.
     gráficos gerados, `.sha256` OK.
   - **sirius** (839560, tratada como host novo): HIP detectado, `referencia-criada.json` com GPU 0000:0b:00.0 (a
     mesma das campanhas), preflight sem falha, aprovado, `.sha256` OK.
+
+## 22/11/2026, 14:00: critério para o número de passadas de aquecimento, ANTES de calcular
+
+- **Decisão do autor (13:52):** como a regra do piloto deu "indefinido", a escolha segue um método publicado, e não
+  preferência. As aulas só dizem "take care of warm-up" e "remover o que se identifica como aquecimento" (Aula 22),
+  sem dar um número nem um método.
+- **Método adotado:** Jain (1991), cap. 25, remoção do transiente, "Initial Data Deletion":
+  - as réplicas são os jobs do piloto de cada host;
+  - a observação j é a j-ésima execução do job: 1 a 5 são passadas de aquecimento e 6 a 35 as repetições formais;
+  - x_ij é o tempo médio da execução j no job i, com cada condição dividida pela mediana dela nas repetições 11 a 30
+    do mesmo job, para que as 160 condições pesem igual;
+  - para cada l, calcula-se a média geral sem as l primeiras execuções; o joelho é a duração do transiente.
+- **Joelho, critério fixado agora:** o menor l tal que descartar até mais 10 execuções muda a média geral em no
+  máximo 0,5%, um décimo da meta de precisão (±5%).
+  - R do host = l, limitado às 5 passadas medidas; R da campanha 3 = o maior entre os hosts.
+  - Se l passar de 5, isso é relatado.
+- **Script:** `entrega-e3/R/aquecimento_jain.R`, testado com dados sintéticos de transiente conhecido antes de rodar
+  nos dados do piloto. A grace2 entra quando o piloto dela terminar; se ela mudar o R, o resultado é refeito pelo
+  mesmo critério.
