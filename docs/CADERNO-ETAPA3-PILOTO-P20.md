@@ -940,3 +940,22 @@ para fechar 15.
 - **R-011:** `verificacao-dos-jobs.md` agora separa as contas que decidem (tendência e lag 1 em R1; deslocamento em
   R2) das informativas (histograma, QQ, aquecimento, bimodalidade, outliers, COV). Diz também que a aprovação não
   certifica normalidade, independência nem ausência de aquecimento. Nenhum veto novo; nenhuma campanha reclassificada.
+
+## 22/11/2026, 19:00: campanha 3, preparação
+
+- **Decisão do autor (18:30):** os mesmos 11 hosts desde a E1; host fora do ar ou ocupado fica esperando na fila,
+  como nas outras campanhas.
+- **Plano:** `workflow/campanha3-etapa3-20261122.json` e a liberação correspondente.
+  - Mesma grade, N = 30, os 5 aquecimentos por condição e os mesmos J da formal de 28/10.
+  - R = 0 passadas completas (Jain).
+  - Verificação R1/R2 com gráficos; reposição até 25% de J.
+  - Sementes na faixa 3300000.
+- **Workload, ajustes feitos antes de submeter (testados localmente e no PCAD):**
+  - `esperar_fora_do_ar`: um host escolhido que está fora do ar entra se o plano diz a partição dele; os jobs esperam
+    na fila. Host inexistente continua recusado.
+  - `seed_group_stride`: o passo entre grupos de semente vem do plano (1000 na campanha 3). A preparação recusa um
+    passo que não passe do maior índice possível (J + reposições).
+  - **Achado:** nas campanhas de 28/10 e formal2 o passo era 100, e a grace2 (J = 115) podia repetir a semente da
+    lunaris (índice 101 da grace2 = índice 1 da lunaris). A semente só fixa a ordem sorteada das condições, e cada
+    job roda numa máquina diferente; fica declarado como limitação dessas campanhas.
+- **grace2:** só é submetida depois do piloto de aquecimento dela, pelo critério de Jain registrado.

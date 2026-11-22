@@ -1,0 +1,184 @@
+{
+ "schema_version": 1,
+ "phase": "formal",
+ "formal_authorized": true,
+ "campaign": "CMP223-E3-CAMPANHA3",
+ "title": "Campanha 3 da Etapa 3: os mesmos 11 hosts, grade e J da formal de 28/10, com o workload corrigido (aquecimento por passadas, GPU fixada por PCI, checagem do host, verificação R1/R2 e gráficos no job)",
+ "label_prefix": "c3",
+ "job_prefix": "cmp223-c3-",
+ "registry": "registro-campanha3.jsonl",
+ "protocol": "completion-sync-v3-integrity",
+ "authority": "Henrique Hermany, 22/11/2026 18:30: \"Lista de host os mesmos 11 que estamos trabalhando desde a etapa 1 e etapa 2 ... Se algum não estiver no ar ou não disponível nós esperamos\"",
+ "decision_record": "docs/CADERNO-ETAPA3-PILOTO-P20.md (22/11/2026: aquecimento por Jain; R-001 a R-012)",
+ "question": "Para cada configuração e cada uma das 160 condições B × M × D × K, qual é a latência média até a conclusão da cópia, com IC95% de semi-amplitude relativa ≤ 5% (meta da Etapa 1, Jain cap. 13)?",
+ "N": 30,
+ "warmup": 5,
+ "warmup_rounds": 0,
+ "warmup_rounds_nota": "R = 0 pelo método de Jain (Initial Data Deletion), critério registrado antes de calcular (39a91ca), nos 4 hosts completos do piloto; a grace2 só é submetida depois do piloto dela, pelo mesmo critério",
+ "B_bytes": [
+  1024,
+  4096,
+  16384,
+  65536,
+  262144,
+  1048576,
+  4194304,
+  16777216,
+  67108864,
+  268435456
+ ],
+ "seed_base": 3300000,
+ "seed_group_stride": 1000,
+ "seed_rule": "seed_base + índice + 1000*seed_group; o passo 1000 passa do maior índice possível (grace2: 115 + 29 reposições = 144), então nenhum host repete semente (nas campanhas de 28/10 e formal2 o passo era 100 e a grace2 podia repetir a semente da lunaris); faixa 3300000 distinta das anteriores",
+ "J_per_platform": {
+  "sirius": 12,
+  "blaise": 13,
+  "beagle": 19,
+  "saude": 22,
+  "hype5": 23,
+  "poti2": 25,
+  "lunaris": 28,
+  "cidia": 41,
+  "tupi4": 51,
+  "draco3": 93,
+  "grace2": 115
+ },
+ "J_rule": "Por host, o maior entre o J conservador do estimando principal e o do secundário, na pior das 160 condições: menor J com t(0,975; J−1)·CV_sup/√J ≤ 0,05, com CV_sup do desvio entre jobs no limite superior 95% (qui-quadrado) estimado no piloto P20 (manuscript/etapa3-piloto-p20/analise-final-20261028/). Tupi4: a meta da média é inviável (J > 2000); J definido pelo estimando secundário.",
+ "estimands": {
+  "primary": "Média entre jobs, com pesos iguais, das médias das N repetições de cada job, por condição e host; IC t de Jain entre as J médias de job",
+  "secondary": "Média entre jobs, com pesos iguais, das medianas das N repetições de cada job, por condição e host; mesmo IC t entre as J medianas de job. Não é a mediana das J × N observações juntas (pseudorreplicação)",
+  "target": "semi-amplitude relativa ≤ 5% do IC95% individual por condição, para os dois estimandos; relatar a precisão atingida em todas as condições, inclusive as que não cumprirem a meta",
+  "bandwidth": "B / estimando de latência, em GB/s decimais, como transformação; não é evidência independente"
+ },
+ "analysis": "analysis/verificar_campanha.py e analysis/verificacao_graficos.R (verificação); estimativas e ranking só com os jobs aprovados, com e sem os reprovados como análise de sensibilidade",
+ "hosts": [
+  "beagle",
+  "blaise",
+  "cidia",
+  "draco3",
+  "grace2",
+  "hype5",
+  "lunaris",
+  "poti2",
+  "saude",
+  "sirius",
+  "tupi4"
+ ],
+ "esperar_fora_do_ar": true,
+ "walltime": {
+  "seconds_by_node": {
+   "beagle": 2700,
+   "blaise": 1200,
+   "cidia": 1500,
+   "draco3": 2100,
+   "grace2": 900,
+   "hype5": 1500,
+   "lunaris": 600,
+   "poti2": 600,
+   "saude": 1500,
+   "sirius": 600,
+   "tupi4": 600
+  },
+  "reason": "Máximo observado no piloto × 1,3 + 120 s, arredondado a 5 min, entre 10 min e 2 h (QoS short)",
+  "extra_job_seconds": 300,
+  "timeouts": "TEMPO_ESGOTADO identificado, empacotado e registrado; não conta como job completo"
+ },
+ "stop_rule": "J fixado por host antes da coleta (o mesmo da formal de 28/10). Cada job reprovado pela verificação abre um índice de reposição, até 25% de J (arredondado para cima). Sem parada antecipada por IC. Falha ou tempo esgotado interrompe o host até revisão.",
+ "validation_snapshot": "/home/users/hhermany/cmp223-etapa3-runs/validacao-v32-20261121",
+ "controls": {
+  "allocation": "nó exclusivo, uma GPU, um job por vez por plataforma",
+  "cpu": "uma CPU permitida registrada e fixada; proximidade com a GPU não é afirmada",
+  "clock_and_power": "observados antes/depois; sem fixar clocks ou potência",
+  "trace": "off",
+  "independence": "não decorre dos IDs de job; inspecionar ordem e deriva temporal"
+ },
+ "platforms": {
+  "cidia": {
+   "partition": "cidia",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 1
+  },
+  "sirius": {
+   "partition": "sirius",
+   "backend": "hip",
+   "validation_node": "sirius",
+   "seed_group": 2
+  },
+  "saude": {
+   "partition": "saude",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 3
+  },
+  "draco3": {
+   "partition": "shared",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 4
+  },
+  "beagle": {
+   "partition": "beagle",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 5
+  },
+  "poti2": {
+   "partition": "poti",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 6
+  },
+  "tupi4": {
+   "partition": "tupi",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 7
+  },
+  "grace2": {
+   "partition": "grace",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 8
+  },
+  "lunaris": {
+   "partition": "lunaris",
+   "backend": "hip",
+   "validation_node": "sirius",
+   "seed_group": 9
+  },
+  "hype5": {
+   "partition": "hype",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 10
+  },
+  "blaise": {
+   "partition": "blaise",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 11
+  }
+ },
+ "preflight": {
+  "reference": "workflow/hosts-referencia.json"
+ },
+ "verificacao": {
+  "script": "scripts/verificar_medidas.py",
+  "versao": "verificacao-medidas-v1",
+  "R1": "reprova o job se mais de 10% das 160 condições têm tendência (|Spearman| > 0,467) ou dependência (|lag-1| > 2,576/√30), ambos a 1%",
+  "R2": "com 5 ou mais jobs anteriores do host: reprova se a média do job sai de [Q1−3·IQR, Q3+3·IQR] das médias anteriores em mais de 10% das condições",
+  "calibracao": "regras fixadas em 21/11/2026 sobre a campanha formal de 28/10 (8,1% dos jobs reprovados: 26 por R1, 12 por R2)",
+  "acao": "job reprovado fica arquivado e registrado (nada é apagado); o workload agenda um índice de reposição",
+  "reposicao_max_frac": 0.25,
+  "graficos": true
+ },
+ "replicates": "dados/campanhas/formal-20261028 e ~/cmp223-etapa3-runs/formal2-20261121 (interrompida)",
+ "extra_files": [
+  "scripts/verificar_medidas.py",
+  "scripts/preflight_host.py",
+  "workflow/hosts-referencia.json",
+  "analysis/graficos_verificacao_job.R",
+  "workflow/rscript-guix.sbatch"
+ ]
+}

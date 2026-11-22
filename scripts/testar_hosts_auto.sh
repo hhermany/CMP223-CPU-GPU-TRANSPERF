@@ -48,6 +48,24 @@ except SystemExit as e: assert 'poti2' in str(e)
 p = h.plataformas({'hosts': ['draco3', no], 'seed_groups': {'draco3': 4}}, d)
 assert p['draco3']['partition'] == 'shared' and p['draco3']['seed_group'] == 4 and p[no]['seed_group'] == 5
 PY
+python3 - <<'PY' && ok "sementes: passo do plano (seed_group_stride) e índice máximo com reposições" || ruim "sementes"
+import sys; sys.path.insert(0, 'scripts'); import hosts_auto as h
+assert h.semente({'seed_base': 10}, {'seed_group': 2}, 3) == 213                       # planos antigos: passo 100
+assert h.semente({'seed_base': 10, 'seed_group_stride': 1000}, {'seed_group': 2}, 3) == 2013
+plano = {'J_per_platform': {'grace2': 115}, 'verificacao': {'reposicao_max_frac': 0.25}}
+assert h.indice_maximo(plano, 'grace2') == 144                                           # 115 + ceil(28,75)
+PY
+python3 - <<'PY' && ok "host fora do ar entra só com esperar_fora_do_ar e partição no plano (campanha com os hosts fixos)" || ruim "esperar host fora do ar"
+import sys; sys.path.insert(0, 'scripts'); import hosts_auto as h
+d = h.descobrir()
+plano = {'hosts': ['beagle', 'poti2'], 'platforms': {'poti2': {'partition': 'poti'}}}
+try: h.selecionar(plano, d); raise AssertionError('poti2 fora do ar aceito sem esperar_fora_do_ar')
+except SystemExit: pass
+assert h.selecionar(dict(plano, esperar_fora_do_ar=True), d) == ['beagle', 'poti2']
+assert h.plataformas(dict(plano, esperar_fora_do_ar=True), d)['poti2']['partition'] == 'poti'
+try: h.selecionar({'hosts': ['poti2'], 'esperar_fora_do_ar': True}, d); raise AssertionError('sem partição aceito')
+except SystemExit: pass
+PY
 python3 - <<'PY' && ok "API pela placa: NVIDIA→CUDA, AMD→HIP; misto só com o do plano (R-004); nenhum recusado" || ruim "API pela placa"
 import sys; sys.path.insert(0, 'scripts'); import hosts_auto as h
 assert h.backend_detectado([{'vendor': 'nvidia'}]) == 'cuda' and h.backend_detectado([{'vendor': 'amd'}]) == 'hip'

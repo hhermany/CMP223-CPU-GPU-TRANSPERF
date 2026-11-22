@@ -74,6 +74,11 @@ def main():
     meta = dict(commit=git('rev-parse', 'HEAD'), branch=git('branch', '--show-current'), files={rel: sha(dest/rel) for rel in files})
     (dest/'source.json').write_text(json.dumps(meta, indent=2) + '\n')
     campaign_id = plan.get('campaign', 'CMP223-E3-P20')
+    # Sementes distintas entre hosts: o passo entre grupos tem de passar do maior índice possível de cada host.
+    passo = plan.get('seed_group_stride', 100)
+    maior = {n: hosts_auto.indice_maximo(plan, n) for n in plats}
+    if max(maior.values()) >= passo:
+        raise SystemExit(f'seed_group_stride={passo} não separa os hosts: maior índice possível {max(maior.values())} ({maior})')
     campaign = dict(campaign=campaign_id, title=plan.get('title', 'Piloto P20 v3: variabilidade entre jobs por plataforma (Etapa 3)'),
         created_utc=datetime.now(timezone.utc).isoformat(), snapshot=str(dest), source_commit=meta['commit'],
         source_branch=meta['branch'], plan=a.plan, plan_sha256=meta['files'][a.plan], release=a.release,

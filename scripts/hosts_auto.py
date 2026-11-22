@@ -69,6 +69,12 @@ def selecionar(plan, descoberta):
     if h is None and not plan.get('particoes'):
         nos |= set(plan.get('platforms', {}))
     ruins = {n: descoberta['fora'].get(n, 'não aparece no Slurm com GPU') for n in nos if n not in descoberta['hosts']}
+    # Campanha com hosts fixos (os 11 do estudo): com "esperar_fora_do_ar": true, um host escolhido que está fora do ar
+    # entra assim mesmo, desde que o plano diga a partição dele. Os jobs ficam na fila do Slurm até ele voltar, como
+    # nas campanhas anteriores. Host que não existe no Slurm continua recusado.
+    if plan.get('esperar_fora_do_ar'):
+        ruins = {n: m for n, m in ruins.items()
+                 if not (n in descoberta['fora'] and 'partition' in plan.get('platforms', {}).get(n, {}))}
     if ruins:
         raise SystemExit('Hosts escolhidos indisponíveis: ' + json.dumps(ruins, ensure_ascii=False))
     if not nos:
@@ -128,6 +134,20 @@ def plataformas(plan, descoberta):
         c['origem'] = origem
         out[no] = c
     return out
+
+
+def semente(plan, cfg, index):
+    """Semente do job: seed_base + índice + passo × seed_group. O passo vem do plano (seed_group_stride; 100 nos planos
+    antigos). O passo precisa ser maior que o maior índice possível (J mais reposições), senão dois hosts repetem
+    semente; preparar_snapshot_piloto_v3.py confere isso antes de preparar."""
+    return plan['seed_base'] + index + plan.get('seed_group_stride', 100) * cfg['seed_group']
+
+
+def indice_maximo(plan, no):
+    """Maior índice que um host pode usar: J mais as reposições permitidas (arredondadas para cima)."""
+    import math
+    J = J_de(plan, no)
+    return J + math.ceil(J * (plan.get('verificacao') or {}).get('reposicao_max_frac', 0))
 
 
 def J_de(plan, no):

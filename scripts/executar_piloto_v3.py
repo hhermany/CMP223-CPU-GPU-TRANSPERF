@@ -14,6 +14,7 @@ import sys
 import time
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+import hosts_auto  # mesma pasta do script (scripts/ do snapshot)
 from rastreio_piloto_v3 import CAMPAIGN,archive_and_register,job_name,write_identification
 
 
@@ -145,7 +146,7 @@ def main():
     out.mkdir(parents=True,exist_ok=False)
     ident=dict(campaign=plan.get('campaign',CAMPAIGN),campaign_record='CAMPANHA.json',phase=plan['phase'],protocol=plan['protocol'],
         node=a.node,partition=cfg['partition'],backend=cfg['backend'],host_config=cfg,index=index,J_target=J_target,N=plan['N'],
-        seed=plan['seed_base']+index+100*cfg['seed_group'],slurm_job_id=job,slurm_array_job_id=os.environ.get('SLURM_ARRAY_JOB_ID'),
+        seed=hosts_auto.semente(plan,cfg,index),slurm_job_id=job,slurm_array_job_id=os.environ.get('SLURM_ARRAY_JOB_ID'),
         user=os.environ.get('USER'),directory=str(out.relative_to(root)),started_utc=started.isoformat(),
         source_commit=metadata['commit'],source_branch=metadata['branch'],plan_sha256=sha(a.plan),worker_sha256=sha(__file__),
         source_sha256=sha(source),status='EM_EXECUCAO')
@@ -207,7 +208,7 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
         '--benchmark',str(binary),'--benchmark-source',str(source),'--label',plan.get('label_prefix','p20')+'-'+a.node+'-'+job,
         '--repetitions',str(plan['N']),'--warmup',str(plan['warmup']),'--warmup-rounds',str(plan.get('warmup_rounds',0)),
         *(['--pci-bus-id',ref['gpu_medida']] if pf_mod else []),
-        '--seed',str(plan['seed_base']+index+100*cfg['seed_group']),
+        '--seed',str(hosts_auto.semente(plan,cfg,index)),
         '--source-git-commit',metadata['commit'],'--source-git-branch',metadata['branch'],
         '--source-git-dirty','false','--memory-modes','pageable','pinned','--k-levels','1','4','16','64',
         '--sizes',*map(str,plan['B_bytes'])]
@@ -241,7 +242,7 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
         job_id=job,array_job_id=os.environ.get('SLURM_ARRAY_JOB_ID'),index=index,N=plan['N'],rows=len(rows),
         protocol=plan['protocol'],source_commit=metadata['commit'],source_sha256=sha(source),
         binary_sha256=sha(binary),csv=str(campaigns[0].relative_to(root)),csv_sha256=sha(campaigns[0]),
-        seed=plan['seed_base']+index+100*cfg['seed_group'],
+        seed=hosts_auto.semente(plan,cfg,index),
         warmup_rounds=R,warmup_csv_sha256=sha(wfile) if R>0 else None,
         cpu_allowed_before=allowed,cpu_bound=bound,cpu_bound_numa_node=numa_node_of(bound),gpu_numa_node=gpu_node,
         numa_level=numa_level,completed_utc=datetime.now(timezone.utc).isoformat(),
