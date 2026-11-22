@@ -685,3 +685,18 @@ para fechar 15.
 - **Pendente:** as 11 figuras antigas da E2 no relatório (`fig-*.pdf`: 1 no corpo, 10 no material complementar)
   violam a regra (log, razão no eixo). E, com o eixo em zero, os histogramas de 256 MiB perdem a forma: o autor
   decide se aceita isso ou declara a exceção.
+
+## 21/11/2026, 22:00: origem em zero em todas as figuras
+
+- **Por que o professor cobra:** checklist da Aula 19 ("Origin is (0, 0), if not it should be clearly justified") e
+  `aula19-viz`, no slide "Using Nonzero Origins to Emphasize the Difference": a origem fora do zero faz uma alternativa
+  parecer muito melhor ou igual à outra. Na E2 ele cobrou isso junto com "qual host é melhor".
+- **Decisão:** toda figura do relatório e dos slides tem origem em zero e a grandeza medida no eixo; o tamanho é
+  categoria, sem escala log. A única exceção é a F2z (forma em 256 MiB), só no material complementar e com a
+  justificativa na legenda: com o eixo em zero cada histograma de 256 MiB vira uma barra, porque a dispersão é menor
+  que 1% do tempo.
+- **O que mudou:** F5 (vazão por tamanho) substitui a `fig-banda-volume` do corpo; F6 substitui a `fig-mesma-gpu`;
+  saíram 7 figuras da E2 com razão ou log no eixo (precisão, distribuição, variabilidade, validação cruzada, NUMA,
+  meia-banda, memcpy); a legenda da F2 diz que em 256 MiB o painel é quase uma barra. Auditoria completa em
+  `docs/regras/auditoria-eixos.md`.
+- **Achado da F2z:** em 256 MiB a draco3 tem três picos e a cidia e a hype5 têm dois (item 4 do checklist).

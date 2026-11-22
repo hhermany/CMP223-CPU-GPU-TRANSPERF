@@ -14,6 +14,7 @@ Ordem de leitura:
 6. `coleta-e-controle.md`: regras de coleta, controle da plataforma, registro e checagem do workload (aulas 1 a 13,
    anotações do autor, feedback do professor).
 7. `mapa-fontes.md`: cada arquivo do material do curso e a regra em que ele virou.
+8. `auditoria-eixos.md`: cada figura, os dois eixos, se começa em zero e a justificativa da única exceção.
 
 Estado do trabalho: **só** `entrega-e3/CHECKLIST.md`. Histórico datado de decisões: `docs/CADERNO-ETAPA3-PILOTO-P20.md`.
 

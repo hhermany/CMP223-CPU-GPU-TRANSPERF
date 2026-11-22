@@ -76,3 +76,20 @@ writeLines(c("% Gerado por entrega-e3/R/histogramas.R (Aula 20: tipo, significad
              paste0(d$criterio, " & ", gsub("%", "\\\\%", d$evidencia), " \\\\"), "\\bottomrule", "\\end{tabular}"),
            file.path(tab, "decisao-media-mediana.tex"))
 print(d$evidencia)
+# F2z: EXCEÇÃO DECLARADA à regra da origem em zero (checklist da Aula 19: "Origin is (0, 0), if not it should be
+# clearly justified"). Só no material complementar e só para a pergunta da forma: em 256 MiB a dispersão é menor que 1%
+# do tempo, e com o eixo em zero cada histograma vira uma barra (F2). Para ver se há dois picos (hype5, cidia, draco3),
+# o eixo x vai do quantil 0,5% ao 99,5% do host, e a legenda diz isso. Nenhuma comparação entre hosts é feita aqui:
+# cada painel tem a própria escala.
+xz <- x |> filter(tamanho == "256 MiB", host %in% c("draco3", "cidia", "hype5")) |> mutate(host = droplevels(host)) |>
+  group_by(host) |> filter(us >= quantile(us, .005), us <= quantile(us, .995)) |> ungroup()
+pz <- ggplot(xz, aes(us / 1000)) + geom_histogram(bins = 60, fill = "grey55") +
+  facet_wrap(~host, scales = "free", ncol = 3) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
+  labs(x = "tempo de uma cópia de 256 MiB (ms) — eixo NÃO começa em zero", y = "número de medidas",
+       caption = paste("Exceção declarada à origem em zero: com o eixo em zero (F2) cada painel é uma barra, porque a dispersão",
+                       "é menor que 1% do tempo.\nAqui o eixo vai do quantil 0,5% ao 99,5% do host, só para ver a forma (dois picos?).",
+                       "Escala própria por host: não compare hosts por esta figura.")) +
+  theme_bw(base_size = 9)
+ggsave(file.path(fig, "F2z-histogramas-256MiB-forma.pdf"), pz, width = 10, height = 3.5, device = cairo_pdf)
+ggsave(file.path(fig, "F2z-histogramas-256MiB-forma.png"), pz, width = 10, height = 3.5, dpi = 170)

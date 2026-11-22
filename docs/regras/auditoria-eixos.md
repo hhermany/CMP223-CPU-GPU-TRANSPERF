@@ -1,0 +1,56 @@
+# Auditoria dos eixos de todas as figuras (21/11/2026)
+
+## De onde vem a regra e por que o professor cobra tanto
+
+- Checklist de bons gráficos da Aula 19 (`aula19-pdf2`), item "Annotations 5": *"Origin is (0, 0), if not it should
+  be clearly justified"*.
+- `aula19-viz` (*Use Commonly Accepted Conventions*): *"Origin at (0,0) unless there's a reason not to"*.
+- O motivo está no slide *"Using Nonzero Origins to Emphasize the Difference"*, na parte dos truques visuais (Jain):
+  com a origem fora do zero, o mesmo dado pode mostrar que "MINE is much much better than YOURS" ou que "MINE and
+  YOURS are almost the same". A diferença entre alternativas parece maior ou menor do que é.
+- Na E2, o professor cobrou exatamente isso: eixo em zero e qual host é melhor em cada regime. Uma comparação entre
+  hosts com eixo fora do zero é a forma mais direta de enganar o leitor.
+
+**Aplicação no trabalho.** Toda figura do relatório e dos slides tem origem em zero e a grandeza medida no eixo. A única
+exceção fica no material complementar, com a justificativa escrita na legenda.
+
+## Figuras da E3 (geradas por `entrega-e3/construir.sbatch`)
+
+| Figura | Onde | Eixo x | Eixo y | Zero | Observação |
+|---|---|---|---|---|---|
+| F1 ranking (pinned, H2D, K=1) e A1 atlas | relatório 5.1; atlas | host (categoria, ordem do enlace) | tempo (µs) | sim | IC95% por host |
+| F2 histogramas 1 KiB e 256 MiB | relatório 5.1 | tempo (µs), de 0 ao quantil 99,5% | medidas | sim | em 256 MiB cada painel é quase uma barra: dispersão < 1% do tempo; dito na legenda |
+| F2c sensibilidade a 20 e 80 classes | atlas | tempo (µs), de 0 | medidas | sim | |
+| F2s versão para slide | slides | tempo (µs), de 0 | medidas | sim | |
+| **F2z forma em 256 MiB** | material complementar | tempo (ms), quantil 0,5% a 99,5% | medidas | **não: exceção declarada** | legenda diz por quê: em zero vira uma barra; serve só para ver um ou dois picos; não compara hosts |
+| F3 boxplot | relatório 5.1 | host (categoria) | tempo (µs) | sim | |
+| F4 aquecimento por repetição | relatório 4.x | repetição, de 0 | medidas extremas (%) | sim | |
+| F5 vazão por tamanho | relatório 5 (substitui `fig-banda-volume`) | tamanho (categoria) | vazão (GB/s) | sim | mesma escala em todos os hosts |
+| F6 mesma GPU | material complementar (substitui `fig-mesma-gpu`) | tamanho (categoria) | vazão (GB/s) | sim | |
+| G1–G3 diferenças B − A | relatório e complementar | tamanho (categoria) | diferença (µs) | linha do zero desenhada | diferença pode ser negativa |
+| Verificação por job | workload, fim de cada job | execução, de 0 / tempo, de 0 | tempo (µs) / medidas / quantil (µs) | sim | 4 condições representativas |
+
+## Figuras antigas da E2 que estavam no relatório
+
+| Figura | Problema | Decisão |
+|---|---|---|
+| `fig-banda-volume` (corpo) | tamanho em escala log | refeita como F5 |
+| `fig-mesma-gpu` | tamanho em escala log | refeita como F6 |
+| `fig-precisao` | eixo x em escala log | retirada; a precisão está na tabela e em `precisao-falhas.csv` |
+| `fig-distribuicao` | tempo relativo à mediana, em escala log | retirada; F2, F2z e F3 mostram a forma |
+| `fig-variabilidade` | tempo relativo à mediana | retirada; o texto mantém os números |
+| `fig-validacao-cruzada` | razão entre instrumentos no eixo | retirada; o texto mantém os números |
+| `fig-numa` | razão de tempos no eixo | retirada; o texto mantém os números |
+| `fig-meia-banda` | razão nos dois eixos, escala log | retirada |
+| `fig-memcpy` | escala log-log | retirada; o texto mantém os números |
+| `fig-dimensionamento` | barras de J a partir de zero | mantida |
+| `fig-alocacao-variacao` | porcentagem de 0 a 100 | mantida |
+
+## Pendente (não é eixo, mas é a mesma regra no texto)
+
+O material complementar ainda tem comparações escritas como razão ("2,2 vezes mais lenta"). Pela regra de comparação
+por diferença, elas precisam virar diferença em µs ou ms com IC. Isso entra na revisão do texto (item 9 do checklist).
+
+## Conferência obrigatória
+
+Antes de qualquer commit com figura: abrir o PNG e olhar a origem dos dois eixos. Uma figura nova entra nesta tabela.

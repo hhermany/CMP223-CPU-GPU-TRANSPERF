@@ -1,0 +1,46 @@
+# F5: vazão efetiva (GB/s) pelo tamanho do buffer, por host. Substitui a fig-banda-volume da E2 (tamanho em escala log).
+# Regra dos eixos (docs/regras/graficos-e-estatistica.md): tamanho como categoria ordenada, vazão a partir de zero,
+# mesma escala em todos os hosts para comparar. Vazão = B / tempo médio; o IC95% da vazão vem do IC95% do tempo
+# (B / ic_sup, B / ic_inf), com as médias de job como unidade.
+# Uso: Rscript entrega-e3/R/banda.R <ranking-host-condicao.csv> <hardware.csv> <saida-figuras>
+suppressMessages({library(readr); library(dplyr); library(ggplot2)})
+a <- commandArgs(trailingOnly = TRUE)
+r <- read_csv(a[1], show_col_types = FALSE); ordem <- read_csv(a[2], show_col_types = FALSE)$host; out <- a[3]
+rot <- function(b) ifelse(b >= 2^20, paste(b / 2^20, "MiB"), paste(b / 2^10, "KiB"))
+gbs <- function(b, us) b / (us * 1e3)   # bytes / (µs × 1000) = GB/s
+d <- r |> filter(k == 1) |>
+  mutate(host = factor(host, levels = ordem), tamanho = factor(rot(bytes), levels = rot(sort(unique(bytes)))),
+         vazao = gbs(bytes, media), v_inf = gbs(bytes, ic_sup), v_sup = gbs(bytes, ic_inf),
+         serie = paste(memoria, ifelse(direcao == "H2D", "CPU→GPU", "GPU→CPU")))
+p <- ggplot(d, aes(tamanho, vazao, colour = serie, group = serie)) +
+  geom_line(linewidth = .4) + geom_point(size = .9) +
+  geom_errorbar(aes(ymin = v_inf, ymax = v_sup), width = .3, linewidth = .3) +
+  facet_wrap(~host, ncol = 4) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
+  scale_colour_manual(values = c("pinned CPU→GPU" = "#C60000", "pinned GPU→CPU" = "#F08080",
+                                 "pageable CPU→GPU" = "#1E1E1E", "pageable GPU→CPU" = "grey60")) +
+  labs(x = "tamanho do buffer B", y = "vazão efetiva B / tempo (GB/s)", colour = NULL,
+       caption = "K = 1. Ponto = B dividido pela média das médias de job (jobs aprovados); traço = IC95%. Mesma escala em todos os hosts, a partir de zero. Hosts do pior para o melhor enlace.") +
+  theme_bw(base_size = 9) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
+ggsave(file.path(out, "F5-vazao-por-tamanho.pdf"), p, width = 10, height = 7, device = cairo_pdf)
+ggsave(file.path(out, "F5-vazao-por-tamanho.png"), p, width = 10, height = 7, dpi = 170)
+cat("BANDA_OK\n")
+# F6: a mesma GPU em enlaces diferentes e GPUs diferentes no mesmo enlace (substitui a fig-mesma-gpu da E2, que tinha
+# o tamanho em escala log). Pinned, CPU→GPU, K = 1; mesmas regras de eixo da F5.
+grupos <- bind_rows(
+  tibble(grupo = "A. GTX 1080 Ti em enlaces diferentes", host = c("beagle", "saude")),
+  tibble(grupo = "B. RX 7900 XT no mesmo enlace (Gen4 ×16)", host = c("lunaris", "sirius")),
+  tibble(grupo = "C. GPUs diferentes no mesmo enlace (Gen4 ×16)", host = c("grace2", "lunaris", "poti2", "sirius", "tupi4")))
+d6 <- d |> filter(memoria == "pinned", direcao == "H2D") |> mutate(host = as.character(host)) |>
+  inner_join(grupos, by = "host", relationship = "many-to-many") |> mutate(host = factor(host, levels = ordem))
+p6 <- ggplot(d6, aes(tamanho, vazao, colour = host, group = host)) +
+  geom_line(linewidth = .4) + geom_point(size = .9) +
+  geom_errorbar(aes(ymin = v_inf, ymax = v_sup), width = .3, linewidth = .3) +
+  facet_wrap(~grupo, ncol = 3) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
+  labs(x = "tamanho do buffer B", y = "vazão efetiva B / tempo (GB/s)", colour = NULL,
+       caption = "Pinned, CPU→GPU, K = 1; ponto = B dividido pela média das médias de job (jobs aprovados); traço = IC95%. Mesma escala nos três painéis, a partir de zero.") +
+  theme_bw(base_size = 9) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
+ggsave(file.path(out, "F6-mesma-gpu.pdf"), p6, width = 10, height = 4, device = cairo_pdf)
+ggsave(file.path(out, "F6-mesma-gpu.png"), p6, width = 10, height = 4, dpi = 170)
+cat("MESMA_GPU_OK\n")

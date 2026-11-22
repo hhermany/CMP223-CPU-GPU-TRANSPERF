@@ -40,7 +40,7 @@ Mantivemos a média como estimativa principal e mostramos a mediana ao lado. A e
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{figuras/e3/F2-histogramas-media-mediana.pdf}
-\caption{Histogramas de todas as repetições dos jobs aprovados (pinned, CPU$\rightarrow$GPU, K = 1) em 1~KiB e 256~MiB, com 40 classes. Cada painel mostra do quantil 0,5\% ao 99,5\% do próprio host, para que poucos valores extremos não comprimam a forma; o número de medidas fora da janela está no painel. Linha cheia: média; tracejada: mediana, ambas de todas as medidas. A sensibilidade a 20 e 80 classes está em \texttt{entrega-e3/figuras/F2c-histogramas-sensibilidade-classes.pdf}.}
+\caption{Histogramas de todas as repetições dos jobs aprovados (pinned, CPU$\rightarrow$GPU, K = 1) em 1~KiB e 256~MiB, com 40 classes. O eixo x começa em zero e vai até o quantil 99,5\% do host; o número de medidas acima dele está no painel. Em 256~MiB cada painel é quase uma barra só: a dispersão é menor que 1\% do tempo. A forma em 256~MiB, com a exceção à origem em zero declarada, está na Figura~\ref{C-fig:forma256} do material complementar. Linha cheia: média; tracejada: mediana, ambas de todas as medidas. A sensibilidade a 20 e 80 classes está em \texttt{entrega-e3/figuras/F2c-histogramas-sensibilidade-classes.pdf}.}
 \label{fig:histogramas}
 \end{figure*}
 
