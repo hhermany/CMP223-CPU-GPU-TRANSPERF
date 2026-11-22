@@ -96,6 +96,10 @@ lenta a cada chamada, então o tempo cresce ao longo do job. Confere que:
 - o job de reposição é pedido ao Slurm no mesmo host (índice seguinte);
 - `reverificar_campanha.py` refaz a decisão gravada, tanto no job bom quanto no reprovado.
 
+No PCAD (job 839566, bali2, nó compartilhado), até o job sem defeito do teste foi reprovado: 23% das condições com
+tendência, pela deriva real da CPU que o CUDA falso usa para copiar. Por isso a aprovação de um job limpo é provada
+no teste sintético (1), e não no teste do fluxo.
+
 **3. No PCAD, depois de uma campanha: `python3 scripts/reverificar_campanha.py <snapshot>`**
 
 Refaz todas as decisões a partir dos dados guardados. Tem de terminar em `REVERIFICACAO_OK`.

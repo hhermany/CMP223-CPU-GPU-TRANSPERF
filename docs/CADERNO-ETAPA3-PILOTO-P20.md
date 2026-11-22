@@ -771,10 +771,15 @@ para fechar 15.
   - o job reprovou por R1 (100% das condições com tendência);
   - o pacote e o `.sha256` ficaram guardados e o registro marca o job como reprovado;
   - o próprio job pediu ao Slurm o índice 2 no mesmo host;
-  - o job sem defeito da parte 4 ficou aprovado.
+  - no PCAD (job 839566, bali2, nó compartilhado), o job *sem* defeito da parte 4 também foi reprovado por R1: 23% das
+    condições com tendência, pela deriva real da CPU que o CUDA falso usa para copiar. É a verificação funcionando, e
+    mostra por que a campanha pede nó exclusivo. O teste passou a conferir só que a decisão foi gravada e é coerente; o
+    job limpo controlado fica no teste sintético.
   - TESTE_HOSTS_AUTO_OK.
 - **Decisão reproduzível:** `scripts/reverificar_campanha.py` refaz a decisão de cada job a partir dos dados guardados e
   compara com a gravada (REVERIFICACAO_OK nos dois snapshots do teste). Roda no PCAD sobre cada campanha nova.
+  - No PCAD (job 839567, draco1), sobre as campanhas reais: teste integrado (3 jobs), teste de hosts sem lista
+    (1 job até agora) e piloto do aquecimento (17 jobs, 1 reprovado): 0 decisões diferentes da gravada.
 - **Comparação competitiva dos 11 hosts** (`entrega-e3/R/competicao.R`).
   - **Pergunta do autor:** como mostrar quem é melhor, em qual tamanho e com qual memória, no mesmo espaço e em
     poucos slides.

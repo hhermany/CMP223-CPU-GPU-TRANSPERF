@@ -97,12 +97,16 @@ assert {x['pci_bus_id'].lower() for x in rows} == {'0000:05:00.0'} and all(int(x
 w = list(csv.DictReader(open(c.replace('transfer.csv', 'warmup-rounds.csv')))); assert w and all(int(x['repetition']) <= 0 for x in w)
 assert r['seed'] == 9900000 + 1 + 100 * 6, r['seed']   # host novo: grupo 6, o próximo livre depois de 5
 assert all(c['ok'] or c['checagem'] in ('compilador_presente',) for c in pf['checagens']), pf['checagens']
-assert r['verificacao']['reprovado'] is False, r['verificacao']   # job sem defeito: aprovado
+v = r['verificacao']   # verificação rodou e gravou a decisão coerente com os próprios números
+assert v['reprovado'] == (v['R1_frac'] > 0.10 or bool(v['R2'])), v
+# Sem assert de aprovação: o CUDA falso copia na CPU de um nó compartilhado, e a deriva real dessa CPU pode reprovar o
+# job (no PCAD, bali2 em 22/11: 23% das condições com tendência). Job limpo controlado: tests/verificacao/.
 PY
 A=$(ls $T/run/archives/*/*.tar.gz 2>/dev/null | head -1)
 checa "pacote .tar.gz com .sha256 válido" "[ -n '$A' ] && (cd \$(dirname $A) && sha256sum -c \$(basename $A).sha256 >/dev/null)"
 
 
+rm -f $T/sbatch.log   # a parte 5 confere só o pedido de reposição dela
 echo "== 5. defeito injetado: o tempo cresce ao longo do job; a verificação tem de reprovar e pedir reposição"
 cd $T/repo && python3 scripts/preparar_snapshot_piloto_v3.py . $T/run2 --plan workflow/teste-local.json --release workflow/liberacao-teste-local.json --hosts $NO > /dev/null
 ( export CMP223_SYSFS=$T/sys SLURM_JOB_ID=900002 SLURM_ARRAY_TASK_ID=1 SLURM_JOB_PARTITION=novo CMP223_FAKE_TENDENCIA=10
@@ -113,7 +117,7 @@ python3 - "$J2" <<'PY' && ok "verificação reprovou o job por R1 (tendência), 
 import json, sys
 J = sys.argv[1]; r = json.load(open(J + 'result.json')); v = json.load(open(J + 'verificacao.json'))
 assert r['verificacao']['reprovado'] is True and r['verificacao']['R1'] is True, r['verificacao']
-assert v['frac_tendencia'] > 0.5 and v['reprovado'] is True
+assert v['frac_tendencia'] >= 0.9 and v['reprovado'] is True   # bem acima da deriva do nó (até ~25%)
 print('  R1_frac =', v['R1_frac'], '| frac_tendencia =', v['frac_tendencia'])
 PY
 A2=$(ls $T/run2/archives/*/*.tar.gz 2>/dev/null | head -1)
