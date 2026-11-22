@@ -1,0 +1,9 @@
+{
+ "schema_version": 1,
+ "date": "2026-11-22",
+ "submissions_allowed": true,
+ "formal_campaign_hold": true,
+ "plan": "workflow/teste-hosts-auto-20261122.json",
+ "scope": "Teste em hardware do workload sem lista fixa: beagle e sirius, 1 job cada. Não é campanha formal.",
+ "autorizado_por": "Henrique Hermany, 21/11/2026 23:43: workload que lista, deixa escolher e decide sozinho"
+}

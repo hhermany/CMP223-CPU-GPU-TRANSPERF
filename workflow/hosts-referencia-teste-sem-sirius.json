@@ -1,0 +1,202 @@
+{
+ "beagle": {
+  "gpu_medida": "0000:05:00.0",
+  "jobs_com_essa_gpu": 21,
+  "gpus": [
+   {
+    "bus_id": "0000:05:00.0",
+    "vendor": "nvidia",
+    "device_id": "0x1b06",
+    "numa_node": "0",
+    "max_link_speed": "5.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "8"
+   },
+   {
+    "bus_id": "0000:42:00.0",
+    "vendor": "nvidia",
+    "device_id": "0x1b06",
+    "numa_node": "1",
+    "max_link_speed": "5.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   }
+  ],
+  "fonte": "workflow/hosts-referencia/beagle/descricao.json"
+ },
+ "blaise": {
+  "gpu_medida": "0000:05:00.0",
+  "jobs_com_essa_gpu": 17,
+  "gpus": [
+   {
+    "bus_id": "0000:05:00.0",
+    "vendor": "nvidia",
+    "device_id": "0x15f9",
+    "numa_node": "0",
+    "max_link_speed": "8.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   },
+   {
+    "bus_id": "0000:06:00.0",
+    "vendor": "nvidia",
+    "device_id": "0x15f9",
+    "numa_node": "0",
+    "max_link_speed": "8.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   },
+   {
+    "bus_id": "0000:84:00.0",
+    "vendor": "nvidia",
+    "device_id": "0x15f9",
+    "numa_node": "1",
+    "max_link_speed": "8.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   },
+   {
+    "bus_id": "0000:85:00.0",
+    "vendor": "nvidia",
+    "device_id": "0x15f9",
+    "numa_node": "1",
+    "max_link_speed": "8.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   }
+  ],
+  "fonte": "workflow/hosts-referencia/blaise/descricao.json"
+ },
+ "cidia": {
+  "gpu_medida": "0000:af:00.0",
+  "jobs_com_essa_gpu": 46,
+  "gpus": [
+   {
+    "bus_id": "0000:af:00.0",
+    "vendor": "nvidia",
+    "device_id": "0x1e04",
+    "numa_node": "1",
+    "max_link_speed": "8.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   },
+   {
+    "bus_id": "0000:d8:00.0",
+    "vendor": "nvidia",
+    "device_id": "0x1e04",
+    "numa_node": "1",
+    "max_link_speed": "8.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   }
+  ],
+  "fonte": "workflow/hosts-referencia/cidia/descricao.json"
+ },
+ "draco3": {
+  "gpu_medida": "0000:42:00.0",
+  "jobs_com_essa_gpu": 40,
+  "gpus": [
+   {
+    "bus_id": "0000:42:00.0",
+    "vendor": "nvidia",
+    "device_id": "0x1028",
+    "numa_node": "1",
+    "max_link_speed": "5.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   }
+  ],
+  "fonte": "workflow/hosts-referencia/draco3/descricao.json"
+ },
+ "grace2": {
+  "gpu_medida": "0012:01:00.0",
+  "jobs_com_essa_gpu": 118,
+  "gpus": [
+   {
+    "bus_id": "0012:01:00.0",
+    "vendor": "nvidia",
+    "device_id": "0x26b9",
+    "numa_node": "1",
+    "max_link_speed": "16.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   }
+  ],
+  "fonte": "workflow/hosts-referencia/grace2/descricao.json"
+ },
+ "hype5": {
+  "gpu_medida": "0000:83:00.0",
+  "jobs_com_essa_gpu": 24,
+  "gpus": [
+   {
+    "bus_id": "0000:83:00.0",
+    "vendor": "nvidia",
+    "device_id": "0x102d",
+    "numa_node": "1",
+    "max_link_speed": "8.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   },
+   {
+    "bus_id": "0000:84:00.0",
+    "vendor": "nvidia",
+    "device_id": "0x102d",
+    "numa_node": "1",
+    "max_link_speed": "8.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   }
+  ],
+  "fonte": "workflow/hosts-referencia/hype5/descricao.json"
+ },
+ "lunaris": {
+  "gpu_medida": "0000:43:00.0",
+  "jobs_com_essa_gpu": 29,
+  "gpus": [
+   {
+    "bus_id": "0000:03:00.0",
+    "vendor": "amd",
+    "device_id": "0x744c",
+    "numa_node": "-1",
+    "max_link_speed": "16.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   },
+   {
+    "bus_id": "0000:43:00.0",
+    "vendor": "amd",
+    "device_id": "0x744c",
+    "numa_node": "-1",
+    "max_link_speed": "16.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   }
+  ],
+  "fonte": "workflow/hosts-referencia/lunaris/descricao.json"
+ },
+ "saude": {
+  "gpu_medida": "0000:05:00.0",
+  "jobs_com_essa_gpu": 28,
+  "gpus": [
+   {
+    "bus_id": "0000:05:00.0",
+    "vendor": "nvidia",
+    "device_id": "0x1b06",
+    "numa_node": "0",
+    "max_link_speed": "8.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   },
+   {
+    "bus_id": "0000:06:00.0",
+    "vendor": "nvidia",
+    "device_id": "0x1b06",
+    "numa_node": "0",
+    "max_link_speed": "8.0 GT/s PCIe",
+    "max_link_width": "16",
+    "current_link_width": "16"
+   }
+  ],
+  "fonte": "workflow/hosts-referencia/saude/descricao.json"
+ }
+}
