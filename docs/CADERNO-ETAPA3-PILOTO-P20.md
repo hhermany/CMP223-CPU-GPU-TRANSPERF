@@ -822,3 +822,13 @@ para fechar 15.
 - **Host como 5º fator:** declarar no desenho os 4 fatores manipulados e o host como fator observado, que não é
   sorteado. A comparação entre hosts é lida por condição por causa da interação host × tamanho. Ver
   `desenho-e-comparacoes.md`; item 34 do checklist.
+
+## 22/11/2026, 01:05: versão escolhida das figuras de comparação; "latência"
+
+- **Escolha do autor:** F10 + A10, F8 grande, F8 pequeno e F5 são a versão atual. O F9 sai do corpo. Ajustes pequenos
+  no item 33.
+- **"Latência":** o benchmark mede só o tempo do buffer inteiro, de ponta a ponta até a sincronização final. Não
+  mede latência à parte. Em buffers pequenos, esse tempo é quase todo custo fixo por chamada. As legendas foram
+  corrigidas para não chamar isso de latência.
+- **Para as entregas (item 34):** a leitura do host por condição, por causa da interação host × tamanho, vai para a
+  seção 4 do relatório e para um slide, com as diferenças em µs/ms.

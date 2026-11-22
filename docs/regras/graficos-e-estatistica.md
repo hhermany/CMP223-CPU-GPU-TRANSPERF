@@ -133,13 +133,25 @@ Critério ARTE. Cada figura passa por esta lista, e o que não passar é corrigi
     (H) ou na GPU (D).
   - nvbandwidth (NVIDIA): tabela de GB/s num tamanho grande fixo (512 MiB por padrão).
 - **Padrão comum:**
-  - tamanhos pequenos são lidos como **tempo** (latência);
+  - tamanhos pequenos são lidos como **tempo**: os benchmarks chamam de latência; aqui é o tempo da cópia inteira de um
+    buffer pequeno, dominado pelo custo fixo de cada chamada;
   - tamanhos grandes, como **vazão**;
   - a varredura de tamanho é um painel por sistema, com poucas curvas.
 - **Onde diferem das aulas:** usam o eixo do tamanho em escala log (potências de 2) e às vezes a vazão em log. Aqui o
   tamanho é categoria ordenada, igualmente espaçada (o mesmo desenho, declarado como categoria), e a vazão e o tempo
   começam em zero.
-- O levantamento completo e a escolha final das figuras são o item 33 do checklist.
+- **"Latência" no nosso texto:** o benchmark mede uma única grandeza, o **tempo T de transferir o buffer inteiro**
+  (do início da 1ª chamada até a sincronização final), visto pelo host. Não há teste de latência separado (ping-pong
+  ou cópia de 0 byte). Nos tamanhos pequenos, T é quase todo custo fixo por chamada, e o modelo
+  t = c0 + αK + B/β estima esse custo (c0, α). Nas figuras e no texto: "tempo" ou "custo fixo por chamada", nunca
+  "latência" como se fosse outra medida.
+- **Versão escolhida (autor, 22/11, 01:00):**
+  - F10 (tempo por host em 4 KiB, 1 MiB e 256 MiB), com o atlas A10;
+  - F8 grande (vazão em 256 MiB com o teto do enlace) e F8 pequeno (tempo em 4 KiB);
+  - F5 (varredura de tamanho, um painel por host, como no Comm|Scope).
+
+  O F9 sai do corpo. Faltam ajustes pequenos (item 33): rodar na campanha 3; conferir as legendas; declarar as 11
+  barras na F10; decidir qual delas vai para os slides.
 
 ## Comparar os 11 hosts no mesmo espaço (pedido do autor, 22/11; feedback da apresentação da E2)
 

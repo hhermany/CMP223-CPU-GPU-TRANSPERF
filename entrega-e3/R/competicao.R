@@ -34,7 +34,7 @@ g <- r |> filter(k == 1) |> group_by(memoria, bytes, direcao) |> arrange(rank, .
 write_csv(g |> select(memoria, direcao, bytes, host, rank, grupo, vazao, v_inf, v_sup, J), file.path(out, "competicao-grupos.csv"))
 
 # Tamanho grande: a grandeza que importa é a vazão (GB/s), com o teto do enlace. Tamanho pequeno: a vazão fica perto de
-# zero em todos (o tempo é dominado pela latência), então o eixo passa a ser o tempo medido (µs), menor = melhor.
+# zero em todos (o tempo é dominado pelo custo fixo de cada chamada, não pelo enlace), então o eixo passa a ser o tempo medido (µs), menor = melhor.
 f8 <- function(B, vazao_no_eixo) {
   d <- g |> filter(bytes == B) |>
     mutate(x = if (vazao_no_eixo) vazao else media, x_inf = if (vazao_no_eixo) v_inf else ic_inf,
@@ -56,7 +56,7 @@ f8 <- function(B, vazao_no_eixo) {
     labs(x = if (vazao_no_eixo) "vazão efetiva B / tempo (GB/s)" else "tempo médio da transferência (µs)", y = NULL, colour = NULL,
          title = sprintf("Quem transfere mais rápido com B = %s (K = 1)", rot(B)),
          caption = legenda(if (vazao_no_eixo) "Ponto = B dividido pela média das médias de job (jobs aprovados); traço = IC95%; pontos cinza = cada job. Barra vertical cinza = banda de referência do enlace PCIe negociado."
-                           else "Ponto = média das médias de job (jobs aprovados); traço = IC95%; pontos cinza = cada job. Em buffers pequenos o tempo é dominado pela latência, por isso o eixo é o tempo (menor = melhor).",
+                           else "Ponto = média das médias de job (jobs aprovados); traço = IC95%; pontos cinza = cada job. Em buffers pequenos o tempo é dominado pelo custo fixo de cada chamada, por isso o eixo é o tempo (menor = melhor).",
                            "Hosts do mais rápido (topo) ao mais lento em cada painel; vermelho = hosts sem diferença detectada para o primeiro.",
                            largura = 120)) +
     tema_cmp223(9) + theme(panel.grid.major.y = element_blank())
