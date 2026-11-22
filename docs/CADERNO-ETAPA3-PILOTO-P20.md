@@ -959,3 +959,9 @@ para fechar 15.
     lunaris (índice 101 da grace2 = índice 1 da lunaris). A semente só fixa a ordem sorteada das condições, e cada
     job roda numa máquina diferente; fica declarado como limitação dessas campanhas.
 - **grace2:** só é submetida depois do piloto de aquecimento dela, pelo critério de Jain registrado.
+
+## 22/11/2026, 18:45: campanha 3 submetida
+
+- Snapshot `~/cmp223-etapa3-runs/campanha3-20261122` (commit da86695; 11 hosts em hosts.json; poti2 e hype4 fora do ar na preparação).
+- Submetidos 10 hosts, índice 1 de cada, com encadeamento automático: jobs 839633 (beagle) a 839642 (tupi4). A poti2 espera na fila (nó fora do ar).
+- A grace2 fica retida até o piloto de aquecimento dela terminar e passar pelo critério de Jain.
