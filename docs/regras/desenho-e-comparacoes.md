@@ -68,9 +68,9 @@ pinned": mudaram dois fatores, e não se sabe qual causou a diferença.
 
 **2. Dentro do host: o efeito de cada fator** (a pergunta da proposta)
 
-- Memória: pinned − pageable no mesmo host, mesmo job, mesmo B, D e K → G1.
+- Memória: t(pageable) − t(pinned) no mesmo host, mesmo job, mesmo B, D e K → G1 (positivo = pinned mais rápida; R-007).
 - Direção: D2H − H2D → G2.
-- Granularidade: K = 64 − K = 1 → G3.
+- Granularidade: t(K) − t(K = 1), para K = 4, 16 e 64 → G3.
 - Diferença com IC, nunca razão (`entrega-e3/R/contrastes.R`).
 
 ## Como isso vira poucos gráficos

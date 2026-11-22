@@ -26,7 +26,8 @@ Também dá para escolher na hora, sem mudar o plano: `--hosts beagle,blaise` ou
 Um nó escolhido que está fora do ar ou não existe no Slurm faz a preparação parar com o motivo, antes de qualquer
 submissão.
 
-O plano só precisa fixar o que é decisão do estudo: N, J (`J_per_platform` por host ou `J_default`), passadas de
+O plano só precisa fixar o que é decisão do estudo: N, J (`J_per_platform` por host, um número único, ou só
+`J_default`; R-005), passadas de
 aquecimento, sementes e verificação. Partição, grupo de semente de um host novo e backend saem da descoberta.
 
 ## 3. Preparar e conferir, sem submeter
@@ -55,7 +56,8 @@ Cada job, ao começar, põe o próximo do mesmo host na fila. Um job por host po
 
 1. **GPUs:** lidas do sistema (sysfs), com fabricante, modelo, endereço PCI, NUMA e enlace (geração e largura).
 2. **API:** NVIDIA → CUDA (`nvcc`); AMD → HIP (`hipcc`). Se o plano fixou o backend e ele não bate, o job para. Nó com
-   GPUs dos dois fabricantes exige o backend no plano.
+   GPUs dos dois fabricantes exige o backend no plano (`"backend"` do host); com ele, mede a GPU desse fabricante
+   (R-004, coberto por `scripts/testar_hosts_auto.sh`).
 3. **Validação:** usa a validação funcional do mesmo backend; o fonte compilado tem de ter o mesmo hash.
 4. **GPU a medir:**
    - host conhecido: a da referência (`workflow/hosts-referencia.json`), a mesma das campanhas anteriores;
@@ -64,7 +66,9 @@ Cada job, ao começar, põe o próximo do mesmo host na fila. Um job por host po
 5. **Checagem antes de medir:**
    - GPU presente, fabricante coerente com a API, compilador presente;
    - nó exclusivo, sem job de outro usuário;
-   - hardware igual à referência e clocksource legível.
+   - hardware igual à referência e clocksource legível;
+   - campo obrigatório ilegível (por exemplo, a largura do enlace) nunca aprova, nem quando a referência também está
+     ilegível (R-002).
    Se algo falhar, o job não mede e registra o motivo.
 6. **Inventário do host:** `lscpu`, `lstopo`, `lspci`, `lsmem`, `lsmod`, `numactl`, `nvidia-smi` ou `rocm-smi`,
    `ldd` do binário e ambiente sem credenciais.

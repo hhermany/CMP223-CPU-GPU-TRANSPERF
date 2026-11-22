@@ -193,8 +193,9 @@ Figuras (`entrega-e3/R/competicao.R`, geradas por `construir.sbatch` e `compleme
 | F8 `F8-competicao-grande` / `-pequeno` | quem é mais rápido em 256 MiB (vazão e teto do enlace) e em 4 KiB (tempo) | um ponto por host, do mais rápido ao mais lento |
 | F9 `F9-posicao-por-tamanho` | em que tamanho o líder muda | posições e grupos; não serve para ler valores |
 
-Regras comuns: "empate" não existe. Hosts seguidos no ranking cuja diferença não foi detectada (IC95% de Welch contém
-zero) formam um grupo, e o 1º grupo aparece em vermelho. F5 (vazão por tamanho, um painel por host) e F6 (mesma GPU)
+Regras comuns: "empate" não existe. O **1º grupo** é o líder mais os hosts sem diferença detectada **para o líder**:
+Welch nas médias de job, com correção de Holm na família da condição (R-001). Os vizinhos não são encadeados, porque
+A ≈ B e B ≈ C não implica A ≈ C (R-003). O 1º grupo aparece em vermelho. F5 (vazão por tamanho, um painel por host) e F6 (mesma GPU)
 continuam para mostrar a forma de cada host.
 
 ## Verificação gráfica de cada job (Aula 22, `aula22-3`; anotação de 18/11)

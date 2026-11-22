@@ -851,3 +851,24 @@ para fechar 15.
   `sec:variabilidade`) apareciam como "??". Corrigidas.
 - **Compilação local:** sem referência indefinida. Corpo cerca de 0,6 página maior; o corte para 15 páginas continua
   no item 9.
+
+## 22/11/2026, 02:30: correção dos achados R-001 a R-012 (revisão do commit 8bde98b)
+
+- **R-001 e R-003, grupos.** Entram na conta:
+  - Welch com correção de Holm em cada condição, em duas famílias: vizinhos no ranking e cada host contra o líder;
+  - o 1º grupo = o líder e os hosts sem diferença detectada para ele (sem encadear vizinhos).
+  - Resultado na campanha de 28/10: o líder se distingue do 2º em 124 de 160 condições (antes, sem correção, 128); o
+    1º grupo tem 1 host em 127 condições, 2 em 31 e 3 em 2. Relatório 5.1 atualizado.
+- **R-002, preflight.** Campo obrigatório ilegível não aprova, nem com a referência também ilegível. As
+  referências dos 9 hosts descritos têm todos os campos (conferido antes de mudar).
+- **R-004, nó com NVIDIA e AMD.** Aceito com o backend fixado no plano, desde que haja GPU desse fabricante.
+- **R-005, J.** O plano pode trazer só `J_default`.
+- **R-006, reverificação.** Falha quando o plano pede verificação e um job completo não tem a decisão gravada.
+- **R-007.** A documentação de G1 passou a dizer t(pageable) − t(pinned), como no código.
+- **R-008 e R-009, F2z.** Cada painel traz J, n e as medidas fora da janela; a nova F2zc mostra 20 e 80 classes em
+  256 MiB.
+- **R-010 e R-011.** Documentados as quatro condições fixas dos gráficos de cada job e os limites de R1/R2. Os
+  critérios não mudaram.
+- **R-012.** Os gráficos de cada job usam o tema e a legenda comuns; a preparação copia `tema.R` para o snapshot.
+- **Testes locais:** TESTE_VERIFICACAO_OK e TESTE_HOSTS_AUTO_OK, com quatro casos negativos novos. O primeiro teste
+  pegou um erro meu (variável fora de escopo no worker) antes de qualquer envio ao PCAD.

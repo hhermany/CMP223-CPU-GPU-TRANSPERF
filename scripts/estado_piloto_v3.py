@@ -11,6 +11,7 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 
 def main():
@@ -18,9 +19,11 @@ def main():
     root = p.parse_args().root.resolve()
     campaign = json.loads((root/'CAMPANHA.json').read_text())
     plan = json.loads((root/campaign['plan']).read_text())
-    J_of = (lambda n: plan['J_per_platform'][n]) if isinstance(plan['J_per_platform'], dict) else (lambda n: plan['J_per_platform'])
+    sys.path.insert(0, str(root/'scripts')); import hosts_auto
+    plats = hosts_auto.carregar_hosts(root, plan)
+    J_of = lambda n: hosts_auto.J_de(plan, n)   # R-005: J_per_platform ou J_default
     prefix = plan.get('job_prefix', 'cmp223-p20-')
-    done = {n: set(plan.get('prior_jobs', {}).get('completed_indices', {}).get(n, [])) for n in plan['platforms']}
+    done = {n: set(plan.get('prior_jobs', {}).get('completed_indices', {}).get(n, [])) for n in plats}
     for f in root.glob('results/*/*/result.json'):
         r = json.loads(f.read_text()); done[r['node']].add(r['index'])
     failures = {}
@@ -35,7 +38,7 @@ def main():
         if name.startswith(prefix):
             queue.setdefault(name.removeprefix(prefix), []).append((int(task), st, reason, used))
     total = 0
-    for node in plan['platforms']:
+    for node in sorted(plats):
         J = J_of(node); n = len(done[node]); total += n; q = sorted(queue.get(node, []))
         running = [x for x in q if x[1] == 'RUNNING']; pending = [x for x in q if x[1] == 'PENDING']
         if n >= J: situation = 'COMPLETO'
@@ -45,7 +48,7 @@ def main():
         elif pending: situation = f'AGUARDANDO NÓ: i{pending[0][0]} ({pending[0][2]})'
         else: situation = 'PARADO: retomar com submeter_piloto_v3.py --root ' + str(root)
         print(f'{node:8s} {n:3d}/{J:<3d} {situation}')
-    print(f'total    {total}/{sum(J_of(n) for n in plan["platforms"])}')
+    print(f'total    {total}/{sum(J_of(n) for n in plats)}')
 
 
 if __name__ == '__main__':

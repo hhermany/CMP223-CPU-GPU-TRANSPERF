@@ -48,12 +48,37 @@ except SystemExit as e: assert 'poti2' in str(e)
 p = h.plataformas({'hosts': ['draco3', no], 'seed_groups': {'draco3': 4}}, d)
 assert p['draco3']['partition'] == 'shared' and p['draco3']['seed_group'] == 4 and p[no]['seed_group'] == 5
 PY
-python3 - <<'PY' && ok "API pela placa: NVIDIA→CUDA, AMD→HIP, misto e nenhum recusados" || ruim "API pela placa"
+python3 - <<'PY' && ok "API pela placa: NVIDIA→CUDA, AMD→HIP; misto só com o do plano (R-004); nenhum recusado" || ruim "API pela placa"
 import sys; sys.path.insert(0, 'scripts'); import hosts_auto as h
 assert h.backend_detectado([{'vendor': 'nvidia'}]) == 'cuda' and h.backend_detectado([{'vendor': 'amd'}]) == 'hip'
-for g in ([{'vendor': 'nvidia'}, {'vendor': 'amd'}], []):
-    try: h.backend_detectado(g); raise AssertionError(g)
+misto = [{'vendor': 'nvidia'}, {'vendor': 'amd'}]
+assert h.backend_detectado(misto, 'hip') == 'hip' and h.backend_detectado(misto, 'cuda') == 'cuda'
+for g, plano in ((misto, None), ([], None), ([{'vendor': 'nvidia'}], 'hip')):
+    try: h.backend_detectado(g, plano); raise AssertionError((g, plano))
     except ValueError: pass
+PY
+python3 - <<'PY' && ok "J do plano: por host, número único ou só J_default (R-005); sem J recusado" || ruim "J do plano"
+import sys; sys.path.insert(0, 'scripts'); import hosts_auto as h
+assert h.J_de({'J_per_platform': {'a': 3}, 'J_default': 2}, 'a') == 3 and h.J_de({'J_per_platform': {'a': 3}, 'J_default': 2}, 'b') == 2
+assert h.J_de({'J_default': 4}, 'x') == 4 and h.J_de({'J_per_platform': 7}, 'x') == 7
+try: h.J_de({}, 'x'); raise AssertionError('sem J aceito')
+except SystemExit: pass
+PY
+python3 - "$T" <<'PY' && ok "preflight: largura do enlace ilegível não aprova, nem com a referência também ilegível (R-002); misto só com backend do plano" || ruim "preflight com campo ilegível"
+import json, os, shutil, sys, tempfile
+from pathlib import Path
+T = Path(sys.argv[1]); s = T/'sys-ilegivel'; shutil.copytree(T/'sys', s)
+(s/'bus/pci/devices/0000:05:00.0/current_link_width').unlink()          # campo ilegível na GPU medida
+os.environ['CMP223_SYSFS'] = str(s); sys.path.insert(0, 'scripts'); import preflight_host as pf
+ref = dict(pf.describe(), gpu_medida='0000:05:00.0')                     # referência também com None
+out = Path(tempfile.mkdtemp()); r = pf.preflight(out, 'cuda', ref)
+c = {x['checagem']: x['ok'] for x in r['checagens']}
+assert c['largura_negociada_igual'] is False and r['ok'] is False, c
+d = s/'bus/pci/devices/0000:81:00.0'; d.mkdir()                          # nó misto: acrescenta uma AMD
+for k, v in dict(vendor='0x1002', **{'class': '0x030000'}, device='0x744c', numa_node='1', max_link_speed='16.0 GT/s PCIe',
+                 max_link_width='16', current_link_speed='16.0 GT/s PCIe', current_link_width='16').items(): (d/k).write_text(v)
+assert {x['checagem']: x['ok'] for x in pf.preflight(out, 'cuda', None)['checagens']}['fabricante_coerente_com_backend'] is False
+assert {x['checagem']: x['ok'] for x in pf.preflight(out, 'cuda', None, backend_do_plano=True)['checagens']}['fabricante_coerente_com_backend'] is True
 PY
 
 echo "== 3. preparação e simulação da submissão"
@@ -128,6 +153,12 @@ for s in run run2; do
   checa "decisão reproduzível: reverificar_campanha.py refaz a decisão gravada em $s" "python3 $R/scripts/reverificar_campanha.py $T/$s | tee -a $T/rev.txt | grep -q REVERIFICACAO_OK"
 done
 sed 's/^/  /' $T/rev.txt
+# R-006: um job completo sem decisão gravada num plano com verificação tem de fazer a reverificação falhar
+cp -r $T/run2 $T/run3 && python3 - "$T/run3" <<'PY'
+import json, glob, sys
+f = glob.glob(sys.argv[1] + '/results/*/*/result.json')[0]; r = json.load(open(f)); r.pop('verificacao'); json.dump(r, open(f, 'w'))
+PY
+checa "reverificação falha quando um job completo não tem decisão gravada (R-006)" "! python3 $R/scripts/reverificar_campanha.py $T/run3 > $T/rev3.txt && grep -q SEM_DECISAO $T/rev3.txt"
 
 echo; [ $falhas -eq 0 ] && echo "TESTE_HOSTS_AUTO_OK" || echo "TESTE_HOSTS_AUTO_FALHOU ($falhas)"
 rm -rf $T; exit $falhas

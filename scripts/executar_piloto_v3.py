@@ -127,10 +127,11 @@ def main():
         raise ValueError('Unexpected physical node')
     # Backend (CUDA ou HIP) pelo fabricante da GPU lido do sistema; se o plano fixou, tem de bater.
     import preflight_host
-    detectado=hosts_auto.backend_detectado(preflight_host.gpus())
-    if cfg.get('backend') and cfg['backend']!=detectado:
-        raise ValueError(f"Backend do plano {cfg['backend']} difere do detectado {detectado}")
-    cfg['backend']=detectado
+    backend_do_plano=cfg.get('backend')
+    detectado=hosts_auto.backend_detectado(preflight_host.gpus(),backend_do_plano)  # R-004: misto exige o do plano
+    if backend_do_plano and backend_do_plano!=detectado:
+        raise ValueError(f"Backend do plano {backend_do_plano} difere do detectado {detectado}")
+    cfg['backend']=detectado;cfg['backend_do_plano']=bool(backend_do_plano)
     report=(root/'validation'/('validation-'+cfg['validation_node'])/'result.json' if cfg.get('validation_node')
             else hosts_auto.validacao_para(root,cfg['backend']))
     validated=json.loads(report.read_text())
@@ -189,7 +190,7 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
     if plan.get('preflight'):
         sys.path.insert(0,str(root/'scripts'));import preflight_host as pf_mod
         refs=json.loads((root/plan['preflight']['reference']).read_text())
-        pf=pf_mod.preflight(out,cfg['backend'],refs.get(a.node));ref=pf['referencia']
+        pf=pf_mod.preflight(out,cfg['backend'],refs.get(a.node),backend_do_plano=cfg.get('backend_do_plano',False));ref=pf['referencia']
         if not pf['ok']:
             raise RuntimeError('Preflight failed: '+'; '.join(c['checagem']+' ('+c['detalhe']+')' for c in pf['checagens'] if not c['ok']))
     run([compiler,'--version'],'compiler')

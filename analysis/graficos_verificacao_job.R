@@ -6,10 +6,13 @@
 #
 # Regra dos eixos (docs/regras/graficos-e-estatistica.md): a grandeza medida (tempo, em µs) no eixo, e todo eixo de
 # grandeza não negativa começa em zero. Sem desvio relativo, sem posição negativa.
-# Quatro condições representativas (as mesmas em todos os jobs), uma por coluna; quatro gráficos por condição:
+# Quatro condições fixas (as mesmas em todos os jobs; R-010), uma por coluna; quatro gráficos por condição:
 #   sequência (tempo por execução; aquecimento em vermelho nas primeiras execuções), lag 1, histograma e QQ contra a
 #   normal ajustada (quantis em µs nos dois eixos). R1/R2 continuam calculadas sobre as 160 condições.
 suppressMessages({library(readr); library(dplyr); library(tidyr); library(ggplot2); library(grid)})
+# R-012: tema e legenda comuns do projeto (entrega-e3/R/tema.R, copiado para o snapshot junto deste script).
+.aqui <- dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)))
+source(file.path(.aqui, "..", "entrega-e3", "R", "tema.R"))
 
 a <- commandArgs(trailingOnly = TRUE)
 stopifnot(length(a) == 5)
@@ -32,8 +35,13 @@ dfgg <- dados %>%
   arrange(condicao, execucao)
 formais <- filter(dfgg, fase == "formal")
 cores <- c(aquecimento = "#C60000", formal = "#1E1E1E")
-tema <- theme_bw(base_size = 8) + theme(legend.position = "none", plot.title = element_text(size = 9, face = "bold"),
-                                         strip.text = element_text(size = 7))
+tema <- tema_cmp223(8) + theme(legend.position = "none", plot.title = element_text(size = 9, face = "bold", hjust = 0.5),
+                               strip.text = element_text(size = 7))
+# R-010: as quatro condições são fixas e as mesmas em todo job; a figura mostra evidência, não decide.
+rodape <- legenda("Quatro condições fixas, as mesmas em todo job: pinned CPU→GPU com 1 KiB, 1 MiB e 256 MiB, e pageable GPU→CPU com",
+                  "256 MiB, todas com K = 1. A decisão R1/R2 escrita no topo é calculada sobre as 160 condições por",
+                  "scripts/verificar_medidas.py; estes gráficos mostram a evidência dessas quatro e não decidem nada.",
+                  "Eixos de tempo a partir de zero.", largura = 120)
 zero <- list(expand_limits(x = 0, y = 0), scale_x_continuous(expand = expansion(mult = c(0, .04))),
              scale_y_continuous(expand = expansion(mult = c(0, .04))))
 painel <- function(g) g + facet_wrap(~condicao, nrow = 1, scales = "free") + zero + tema
@@ -56,11 +64,12 @@ g4 <- painel(ggplot(qq, aes(teorico, us)) + geom_abline(colour = "#C60000") + ge
 
 desenha <- function() {
   grid.newpage()
-  pushViewport(viewport(layout = grid.layout(5, 1, heights = unit(c(.08, .23, .23, .23, .23), "npc"))))
+  pushViewport(viewport(layout = grid.layout(6, 1, heights = unit(c(.07, .21, .21, .21, .21, .09), "npc"))))
   grid.text(a[4], y = .72, gp = gpar(fontsize = 11, fontface = "bold"), vp = viewport(layout.pos.row = 1))
   grid.text(a[5], y = .25, gp = gpar(fontsize = 10, col = if (grepl("REPROVADO", a[5])) "#C60000" else "#1E1E1E"),
             vp = viewport(layout.pos.row = 1))
   for (i in 1:4) print(list(g1, g2, g3, g4)[[i]], vp = viewport(layout.pos.row = i + 1))
+  grid.text(rodape, y = .5, gp = gpar(fontsize = 8, lineheight = 1.2), vp = viewport(layout.pos.row = 6))
 }
 pdf(paste0(a[3], ".pdf"), width = 11, height = 11); desenha(); invisible(dev.off())
 png(paste0(a[3], ".png"), width = 1650, height = 1650, res = 150); desenha(); invisible(dev.off())

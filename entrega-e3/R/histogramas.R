@@ -82,15 +82,28 @@ print(d$evidencia)
 # do tempo, e com o eixo em zero cada histograma vira uma barra (F2). Para ver se há dois picos (hype5, cidia, draco3),
 # o eixo x vai do quantil 0,5% ao 99,5% do host, e a legenda diz isso. Nenhuma comparação entre hosts é feita aqui:
 # cada painel tem a própria escala.
-xz <- x |> filter(tamanho == "256 MiB", host %in% c("draco3", "cidia", "hype5")) |> mutate(host = droplevels(host)) |>
-  group_by(host) |> filter(us >= quantile(us, .005), us <= quantile(us, .995)) |> ungroup()
-pz <- ggplot(xz, aes(us / 1000)) + geom_histogram(bins = 60, fill = "grey55") +
+z0 <- x |> filter(tamanho == "256 MiB", host %in% c("draco3", "cidia", "hype5")) |> mutate(host = droplevels(host)) |>
+  group_by(host) |> mutate(dentro = us >= quantile(us, .005) & us <= quantile(us, .995)) |> ungroup()
+# R-008: base declarada em cada painel: J (jobs aprovados), n (medidas) e quantas ficaram abaixo e acima da janela.
+cont <- z0 |> group_by(host) |> summarise(J = n_distinct(indice), n = n(), abaixo = sum(us < quantile(us, .005)),
+                                          acima = sum(us > quantile(us, .995)), .groups = "drop") |>
+  mutate(rotulo = sprintf("J = %d jobs, n = %d\nfora da janela: %d abaixo, %d acima", J, n, abaixo, acima))
+write_csv(cont, file.path(tab, "F2z-contagens-janela.csv"))
+xz <- z0 |> filter(dentro)
+# R-009: sensibilidade à largura das classes também em 256 MiB (20, 60 e 80 classes), como a regra 5 pede.
+pz <- function(classes) ggplot(xz, aes(us / 1000)) + geom_histogram(bins = classes, fill = "grey55") +
+  geom_text(data = cont, aes(x = Inf, y = Inf, label = rotulo), hjust = 1.03, vjust = 1.15, size = 2.3, inherit.aes = FALSE) +
   facet_wrap(~host, scales = "free", ncol = 3) +
-  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .25))) +
   labs(x = "tempo de uma cópia de 256 MiB (ms) — eixo NÃO começa em zero", y = "número de medidas",
+       subtitle = sprintf("%d classes", classes),
        caption = legenda("Exceção declarada à origem em zero: com o eixo em zero (F2) cada painel é uma barra, porque a dispersão",
                        "é menor que 1% do tempo.\nAqui o eixo vai do quantil 0,5% ao 99,5% do host, só para ver a forma (dois picos?).",
+                       "Pinned, CPU→GPU, K = 1, jobs aprovados; nada é excluído das estatísticas.",
                        "Escala própria por host: não compare hosts por esta figura.", largura = 110)) +
   tema_cmp223(9)
-ggsave(file.path(fig, "F2z-histogramas-256MiB-forma.pdf"), pz, width = 10, height = 3.5, device = cairo_pdf)
-ggsave(file.path(fig, "F2z-histogramas-256MiB-forma.png"), pz, width = 10, height = 3.5, dpi = 170)
+ggsave(file.path(fig, "F2z-histogramas-256MiB-forma.pdf"), pz(60), width = 10, height = 3.7, device = cairo_pdf)
+ggsave(file.path(fig, "F2z-histogramas-256MiB-forma.png"), pz(60), width = 10, height = 3.7, dpi = 170)
+cairo_pdf(file.path(fig, "F2zc-histogramas-256MiB-sensibilidade-classes.pdf"), width = 10, height = 3.7, onefile = TRUE)
+for (cl in c(20, 80)) print(pz(cl) + labs(subtitle = sprintf("%d classes (sensibilidade; a F2z usa 60)", cl)))
+invisible(dev.off())

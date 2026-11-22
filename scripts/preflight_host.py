@@ -103,7 +103,7 @@ def ldd(binary, dest):
         (dest / "ldd-benchmark.txt").write_text(r.stdout + r.stderr)
 
 
-def preflight(out, backend, reference=None):
+def preflight(out, backend, reference=None, backend_do_plano=False):
     """Grava out/preflight.json e out/host-inventario/. ok=False impede a medição."""
     host = hostname()
     det = gpus()
@@ -114,8 +114,10 @@ def preflight(out, backend, reference=None):
         checks.append({"checagem": name, "ok": bool(ok), "detalhe": detail})
 
     check("gpu_presente", det, f"{len(det)} GPU(s) no sysfs: " + ", ".join(g["bus_id"] for g in det))
-    check("fabricante_coerente_com_backend", len(vendors) == 1 and BACKEND.get(vendors[0]) == backend,
-          f"fabricante(s) {vendors}, backend do plano {backend}")
+    # Um fabricante: tem de ser o do backend. Dois fabricantes: só com o backend fixado no plano e com GPU dele (R-004).
+    coerente = any(BACKEND.get(v) == backend for v in vendors) and (len(vendors) == 1 or backend_do_plano)
+    check("fabricante_coerente_com_backend", coerente,
+          f"fabricante(s) {vendors}, backend {backend}" + (" (fixado no plano)" if backend_do_plano else " (detectado)"))
     comp = shutil.which(COMPILER.get(backend, ""))
     check("compilador_presente", comp, f"{COMPILER.get(backend)} em {comp}")
     jobs = node_jobs(host)
@@ -139,10 +141,16 @@ def preflight(out, backend, reference=None):
               f"GPU a medir {alvo}; presentes {[g['bus_id'] for g in now]}")
         largura = {g["bus_id"].lower(): g["current_link_width"] for g in now}.get(alvo.lower())
         esperada = {g["bus_id"].lower(): g.get("current_link_width") for g in exp}.get(alvo.lower())
-        check("largura_negociada_igual", largura == esperada,
-              f"GPU {alvo}: x{largura} agora, x{esperada} na referência (a velocidade atual cai em repouso e só é registrada)")
-        check("hardware_igual_a_referencia", sorted(map(key, now)) == sorted(map(key, exp)),
-              f"detectado {sorted(map(key, now))}; referência {sorted(map(key, exp))}")
+        # R-002: campo ilegível (None ou vazio) nunca aprova, nem quando a referência também está ilegível.
+        legivel = lambda v: v not in (None, "")
+        check("largura_negociada_igual", legivel(largura) and legivel(esperada) and largura == esperada,
+              f"GPU {alvo}: x{largura} agora, x{esperada} na referência (a velocidade atual cai em repouso e só é registrada)"
+              + ("" if legivel(largura) and legivel(esperada) else "; campo ilegível: não aprova"))
+        ilegiveis = sorted({f"{g['bus_id']}:{c}" for g in now + exp for c in ("vendor", "device_id", "max_link_speed", "max_link_width")
+                            if not legivel(g.get(c))})
+        check("hardware_igual_a_referencia", not ilegiveis and bool(exp) and sorted(map(key, now)) == sorted(map(key, exp)),
+              f"detectado {sorted(map(key, now))}; referência {sorted(map(key, exp))}"
+              + (f"; campos ilegíveis: {ilegiveis}" if ilegiveis else "") + ("" if exp else "; referência sem GPUs"))
     clock = read(SYSFS / "devices/system/clocksource/clocksource0/current_clocksource")
     check("clocksource_legivel", clock, f"clocksource {clock}")
     result = {"host": host, "backend": backend, "gpus": det, "checagens": checks, "referencia": reference,

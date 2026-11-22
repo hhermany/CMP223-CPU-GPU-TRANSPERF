@@ -22,16 +22,16 @@ exceção fica no material complementar, com a justificativa escrita na legenda.
 | F2 histogramas 1 KiB e 256 MiB | relatório 5.1 | tempo (µs), de 0 ao quantil 99,5% | medidas | sim | em 256 MiB cada painel é quase uma barra: dispersão < 1% do tempo; dito na legenda |
 | F2c sensibilidade a 20 e 80 classes | atlas | tempo (µs), de 0 | medidas | sim | |
 | F2s versão para slide | slides | tempo (µs), de 0 | medidas | sim | |
-| **F2z forma em 256 MiB** | material complementar | tempo (ms), quantil 0,5% a 99,5% | medidas | **não: exceção declarada** | legenda diz por quê: em zero vira uma barra; serve só para ver um ou dois picos; não compara hosts |
+| **F2z forma em 256 MiB** (e F2zc, 20 e 80 classes) | material complementar | tempo (ms), quantil 0,5% a 99,5% | medidas | **não: exceção declarada** | legenda diz por quê: em zero vira uma barra; serve só para ver um ou dois picos; não compara hosts; J, n e contagem fora da janela em cada painel (R-008, R-009) |
 | F3 boxplot | relatório 5.1 | host (categoria) | tempo (µs) | sim | |
 | F4 aquecimento por repetição | relatório 4.x | repetição, de 0 | medidas extremas (%) | sim | |
 | F5 vazão por tamanho | relatório 5 (substitui `fig-banda-volume`) | tamanho (categoria) | vazão (GB/s) | sim | mesma escala em todos os hosts |
 | F6 mesma GPU | material complementar (substitui `fig-mesma-gpu`) | tamanho (categoria) | vazão (GB/s) | sim | |
 | F8 competição, 256 MiB | proposta para relatório e slides | vazão (GB/s), de 0 | host (categoria, do mais rápido ao mais lento) | sim | teto do enlace marcado; cada job como ponto |
 | F8 competição, 4 KiB | proposta para relatório e slides | tempo (µs), de 0 | host (categoria, do mais rápido ao mais lento) | sim | em 4 KiB a vazão de todos fica perto de zero; por isso o eixo é o tempo |
-| F9 posição por tamanho | proposta para relatório e slides | tamanho (categoria) | host (categoria) | não se aplica: os dois eixos são categorias | número = posição; cor = grupo sem diferença detectada |
+| F9 posição por tamanho | só material complementar (fora do corpo, decisão do autor) | tamanho (categoria) | host (categoria) | não se aplica: os dois eixos são categorias | número = posição; vermelho = 1º grupo (Welch com Holm contra o líder) |
 | G1–G3 diferenças B − A | relatório e complementar | tamanho (categoria) | diferença (µs) | linha do zero desenhada | diferença pode ser negativa |
-| Verificação por job | workload, fim de cada job | execução, de 0 / tempo, de 0 | tempo (µs) / medidas / quantil (µs) | sim | 4 condições representativas |
+| Verificação por job | workload, fim de cada job | execução, de 0 / tempo, de 0 | tempo (µs) / medidas / quantil (µs) | sim | 4 condições fixas (pinned CPU→GPU 1 KiB, 1 MiB, 256 MiB; pageable GPU→CPU 256 MiB; K = 1); tema e legenda comuns (R-012) |
 
 ## Figuras antigas da E2 que estavam no relatório
 

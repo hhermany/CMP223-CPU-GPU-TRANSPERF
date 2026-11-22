@@ -131,10 +131,13 @@ def plataformas(plan, descoberta):
 
 
 def J_de(plan, no):
-    J = plan['J_per_platform']
+    """J do host: J_per_platform[nó] (ou um número único em J_per_platform); senão J_default (R-005)."""
+    J = plan.get('J_per_platform')
     if isinstance(J, dict):
-        return J.get(no, plan.get('J_default')) or _erro(f'{no}: sem J no plano e sem J_default')
-    return J
+        J = J.get(no)
+    if J is None:
+        J = plan.get('J_default')
+    return J or _erro(f'{no}: sem J no plano (J_per_platform ou J_default)')
 
 
 def _erro(msg):
@@ -149,14 +152,25 @@ def carregar_hosts(root, plan):
     return plan['platforms']
 
 
-def backend_detectado(gpus):
-    """CUDA para NVIDIA, HIP para AMD. Mais de um fabricante no mesmo nó: o plano precisa dizer qual medir."""
+BACKEND_DE = {'nvidia': 'cuda', 'amd': 'hip'}
+
+
+def backend_detectado(gpus, do_plano=None):
+    """CUDA para NVIDIA, HIP para AMD (R-004).
+    - Um fabricante só: o backend dele; se o plano fixou outro, erro.
+    - Dois fabricantes no nó: vale o backend do plano, desde que exista GPU desse fabricante; sem ele, erro.
+    - Nenhuma GPU NVIDIA ou AMD: erro."""
     fab = sorted({g['vendor'] for g in gpus})
     if not fab:
         raise ValueError('nenhuma GPU NVIDIA ou AMD no sysfs')
+    possiveis = {BACKEND_DE[f] for f in fab}
+    if do_plano:
+        if do_plano not in possiveis:
+            raise ValueError(f'backend do plano {do_plano} sem GPU desse fabricante no nó (fabricantes {fab})')
+        return do_plano
     if len(fab) > 1:
         raise ValueError(f'fabricantes diferentes no nó {fab}: declarar "backend" do host no plano')
-    return {'nvidia': 'cuda', 'amd': 'hip'}[fab[0]]
+    return BACKEND_DE[fab[0]]
 
 
 def validacao_para(root, backend):

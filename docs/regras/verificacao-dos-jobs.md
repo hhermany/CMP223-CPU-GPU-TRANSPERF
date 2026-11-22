@@ -117,14 +117,47 @@ Refaz todas as decisões a partir dos dados guardados. Tem de terminar em `REVER
 
 ## O que o gráfico de verificação é e o que não é
 
-O gráfico em R de cada job (`verificacao-graficos.pdf`) é a forma visual da mesma conta. Mostra:
+O gráfico em R de cada job (`verificacao-graficos.pdf`, `analysis/graficos_verificacao_job.R`) mostra a evidência
+visual da Aula 22 em **quatro condições fixas, as mesmas em todo job** (R-010). Não mostra "as condições com
+problema":
 
-- sequence plot e lag plot das condições com problema;
-- histograma e QQ;
-- a decisão R1/R2, escrita na própria figura.
+- pinned, CPU→GPU, 1 KiB, K = 1;
+- pinned, CPU→GPU, 1 MiB, K = 1;
+- pinned, CPU→GPU, 256 MiB, K = 1;
+- pageable, GPU→CPU, 256 MiB, K = 1.
 
-Serve para a auditoria humana e para o relatório. Ele **não** decide nada: se a figura e a conta discordarem, vale a
-conta, e a discordância é um defeito a corrigir no script do gráfico.
+Para cada uma, quatro gráficos, com a decisão R1/R2 escrita no topo da figura e a legenda comum do projeto (R-012):
+
+- sequência, com as passadas de aquecimento em vermelho;
+- lag 1;
+- histograma;
+- QQ contra a normal ajustada.
+
+A decisão é calculada sobre as 160 condições. A figura serve para a auditoria humana e para o relatório, e **não**
+decide nada. As condições que pesaram na decisão estão em `verificacao.json` (`condicoes_detalhe`, com ρ, r1 e as
+marcações de cada uma).
+
+## Limites da aprovação (R-011)
+
+As regras foram fixadas antes da coleta e não mudam depois de ver os resultados. O que elas **não** garantem fica
+declarado:
+
+- **R1 olha o conjunto do job.** Um problema em poucas condições (até 10% delas) não reprova o job. Essas condições
+  continuam marcadas em `verificacao.json`, e a robustez do ranking (retirar um job de cada vez) mede o peso delas.
+- **R1 vê dois padrões.** Pega a tendência monotônica no tempo (Spearman) e a dependência entre repetições seguidas
+  (lag 1). Não foi feito para padrões periódicos nem para um salto isolado no meio do job; o sequence plot e o
+  histograma são a evidência visual desses casos.
+- **Falso alarme esperado.** Cada teste é a 1%, então cerca de 2% das condições de um job limpo saem marcadas. O
+  limite de 10% fica bem acima disso: 0 de 100 jobs limpos sintéticos foram reprovados.
+- **R2 só começa a valer no 6º job de cada host.** Os 5 primeiros jobs de um host são julgados só por R1.
+- **A referência de R2 inclui os jobs reprovados.** Com isso, um host com dois regimes não reprova em cascata. Em
+  troca, se metade ou mais dos jobs anteriores estiver deslocada, o deslocamento vira referência.
+- **R2 compara a média do job com a faixa [Q1 − 3·IQR, Q3 + 3·IQR] dos anteriores.** Um deslocamento pequeno, dentro
+  dessa faixa, não reprova; ele entra na variância entre jobs e, por isso, no IC.
+- **O que R1/R2 não substituem:**
+  - a verificação do hardware antes de medir (preflight);
+  - o nó exclusivo;
+  - a comparação entre campanhas.
 
 ## Taxa de rejeição
 

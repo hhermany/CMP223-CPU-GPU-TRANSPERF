@@ -7,7 +7,8 @@ campanha e este script, chega à mesma decisão, sem IA e sem olhar gráfico. Us
 (scripts/verificar_medidas.py do snapshot) e a mesma referência (jobs anteriores do host, por índice).
 
 Uso: python3 scripts/reverificar_campanha.py <raiz-do-snapshot> [--saida reverificacao.csv]
-Sai com código 1 se alguma decisão refeita diferir da gravada.
+Sai com código 1 se alguma decisão refeita diferir da gravada, se nenhum job tiver decisão, ou se o plano pede verificação
+e algum job completo não tem a decisão gravada (R-006).
 """
 import argparse
 import csv
@@ -36,11 +37,17 @@ def main():
     root = a.root.resolve()
     sys.path.insert(0, str(root / 'scripts'))  # o verificador do snapshot, o mesmo que rodou nos jobs
     from verificar_medidas import verificar, VERSAO
-    linhas, difs = [], 0
+    # R-006: um job completo sem decisão gravada não pode passar em silêncio. Se o plano da campanha pede verificação,
+    # isso é falha; num snapshot antigo, sem verificação no plano, os jobs são só contados.
+    campanha = json.loads((root / 'CAMPANHA.json').read_text()) if (root / 'CAMPANHA.json').exists() else {}
+    plano = json.loads((root / campanha['plan']).read_text()) if campanha.get('plan') else {}
+    exige = bool(plano.get('verificacao'))
+    linhas, difs, sem_decisao = [], 0, []
     for f in sorted(root.glob('results/*/*/result.json')):
         r = json.loads(f.read_text())
         gravada = r.get('verificacao')
         if not gravada:
+            sem_decisao.append(str(f.parent.relative_to(root)))
             continue
         v = verificar(root / r['csv'], anteriores(root, r['node'], r['index']))
         iguais = all((round(v[k], 9) if isinstance(v[k], float) else v[k]) ==
@@ -54,12 +61,16 @@ def main():
         with open(a.saida, 'w', newline='') as h:
             w = csv.DictWriter(h, fieldnames=list(linhas[0]) if linhas else ['host']); w.writeheader(); w.writerows(linhas)
     rep = sum(x['refeita_reprovado'] for x in linhas)
-    print(f'verificador {VERSAO}: {len(linhas)} jobs refeitos, {rep} reprovados, {difs} decisões diferentes da gravada')
+    print(f'verificador {VERSAO}: {len(linhas)} jobs refeitos, {rep} reprovados, {difs} decisões diferentes da gravada, '
+          f'{len(sem_decisao)} jobs completos sem decisão gravada (plano {"exige" if exige else "não exige"} verificação)')
     for x in linhas:
         if not x['igual']:
             print('DIFERENTE', json.dumps(x, ensure_ascii=False))
-    print('REVERIFICACAO_OK' if not difs and linhas else 'REVERIFICACAO_FALHOU')
-    sys.exit(0 if not difs and linhas else 1)
+    for d in sem_decisao:
+        print('SEM_DECISAO', d)
+    ok = bool(linhas) and not difs and not (exige and sem_decisao)
+    print('REVERIFICACAO_OK' if ok else 'REVERIFICACAO_FALHOU')
+    sys.exit(0 if ok else 1)
 
 
 if __name__ == '__main__':

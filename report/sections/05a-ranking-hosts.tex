@@ -11,7 +11,7 @@ A Figura~\ref{fig:ranking} mostra o recorte central: memória pinned, CPU$\right
 \end{itemize}
 Nos três casos o líder se distingue do segundo colocado pelo IC95\% da diferença. De 1~KiB a 1~MiB, porém, a vantagem da Poti2 sobre a Tupi4 é pequena, de 0,06 a 0,40~$\mu$s.
 
-No conjunto das 160 condições, os primeiros lugares ficam assim: Poti2 em 102, Tupi4 em 23, Lunaris em 15, Sirius em 13 e Grace2 em 7. Os seis hosts com enlace Gen2 ou Gen3 não ficam em 1º em nenhuma condição. Em 128 das 160 condições, o líder se distingue do segundo; nas demais, a diferença não foi detectada, o que não prova igualdade. Os testes não foram corrigidos para comparações múltiplas e servem como descrição. Em 1~KiB, as duas GPUs AMD (Lunaris e Sirius) levam cerca de 40~$\mu$s, onze vezes o tempo da Poti2, embora liderem nos tamanhos grandes.
+No conjunto das 160 condições, os primeiros lugares ficam assim: Poti2 em 102, Tupi4 em 23, Lunaris em 15, Sirius em 13 e Grace2 em 7. Os seis hosts com enlace Gen2 ou Gen3 não ficam em 1º em nenhuma condição. Os testes de Welch de cada condição levam correção de Holm, em duas famílias: entre vizinhos no ranking e de cada host contra o líder. Em 124 das 160 condições, o líder se distingue do segundo; nas demais, a diferença não foi detectada, o que não prova igualdade. O 1º grupo de cada condição é o líder mais os hosts sem diferença detectada para ele. Em 1~KiB, as duas GPUs AMD (Lunaris e Sirius) levam cerca de 40~$\mu$s, contra 3,56~$\mu$s da Poti2, embora liderem nos tamanhos grandes.
 
 \begin{figure}[t]
 \centering

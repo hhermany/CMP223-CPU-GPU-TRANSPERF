@@ -31,6 +31,8 @@ def files_for(repo, plan_rel, release_rel):
     plan = json.loads((repo/plan_rel).read_text())
     extra = [plan['walltime']['measured_source']] if plan['walltime'].get('measured_source') else []
     extra += plan.get('extra_files', [])
+    if 'analysis/graficos_verificacao_job.R' in extra and 'entrega-e3/R/tema.R' not in extra:
+        extra.append('entrega-e3/R/tema.R')   # R-012: os gráficos do job usam o tema comum do projeto
     return BASE + [plan_rel, release_rel] + extra, plan
 
 
@@ -75,7 +77,7 @@ def main():
     campaign = dict(campaign=campaign_id, title=plan.get('title', 'Piloto P20 v3: variabilidade entre jobs por plataforma (Etapa 3)'),
         created_utc=datetime.now(timezone.utc).isoformat(), snapshot=str(dest), source_commit=meta['commit'],
         source_branch=meta['branch'], plan=a.plan, plan_sha256=meta['files'][a.plan], release=a.release,
-        platforms=sorted(plats), hosts_fora_do_ar=descoberta['fora'], J_per_platform=plan['J_per_platform'], N=plan['N'],
+        platforms=sorted(plats), hosts_fora_do_ar=descoberta['fora'], J_per_platform={n: hosts_auto.J_de(plan, n) for n in sorted(plats)}, N=plan['N'],
         prior_jobs=plan.get('prior_jobs'), registry=plan.get('registry', 'registro-p20.jsonl'),
         layout=dict(job_directory=f'results/<host>/{campaign_id}_<host>_i<NN>_job<SLURM_JOB_ID>_<inicio UTC>/',
             identification='IDENTIFICACAO.json em cada diretório de job', archive='archives/<host>/<nome do diretório>.tar.gz + .sha256',

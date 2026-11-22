@@ -30,15 +30,26 @@ resumo <- function(d) d |> group_by(host, memoria, bytes, direcao, k) |>
 s_aprov <- resumo(por_job |> filter(!reprovado)) |> mutate(base = "aprovados")
 s_todos <- resumo(por_job) |> mutate(base = "todos")
 
-# Ranking por condição: menor média = 1. Diferença para o host seguinte por Welch nas médias de job.
+# Ranking por condição: menor média = 1. Diferença para o host seguinte e para o líder por Welch nas médias de job,
+# com correção de Holm em cada família da condição (R-001). O 1º grupo é o líder mais os hosts sem diferença
+# detectada para ele (R-003): não se encadeiam vizinhos.
 welch_prox <- function(d, pj) {
   d <- arrange(d, media); d$dif_prox <- NA_real_; d$dif_inf <- NA_real_; d$dif_sup <- NA_real_
+  d$p_prox <- NA_real_; d$dif_lider <- 0; d$p_lider <- NA_real_
+  xl <- pj$media_job[pj$host == d$host[1]]
   for (i in seq_len(nrow(d) - 1)) {
     x <- pj$media_job[pj$host == d$host[i]]; y <- pj$media_job[pj$host == d$host[i + 1]]
     t <- t.test(y, x, var.equal = FALSE)
-    d$dif_prox[i] <- mean(y) - mean(x); d$dif_inf[i] <- t$conf.int[1]; d$dif_sup[i] <- t$conf.int[2]
+    d$dif_prox[i] <- mean(y) - mean(x); d$dif_inf[i] <- t$conf.int[1]; d$dif_sup[i] <- t$conf.int[2]; d$p_prox[i] <- t$p.value
+    # Cada host contra o 1º (R-003): o 1º grupo é o líder mais os hosts sem diferença detectada PARA O LÍDER.
+    tl <- t.test(y, xl, var.equal = FALSE); d$dif_lider[i + 1] <- mean(y) - mean(xl); d$p_lider[i + 1] <- tl$p.value
   }
-  d |> mutate(rank = row_number(), distinguivel_do_proximo = dif_inf > 0)
+  # Correção de Holm na família de cada condição (regra 5 de graficos-e-estatistica.md; R-001): os 10 testes entre
+  # vizinhos formam uma família e os 10 testes contra o líder, outra.
+  d |> mutate(rank = row_number(),
+              p_prox_holm = p.adjust(p_prox, "holm"), p_lider_holm = p.adjust(p_lider, "holm"),
+              distinguivel_do_proximo = !is.na(p_prox_holm) & p_prox_holm < 0.05 & dif_prox > 0,
+              primeiro_grupo = rank == 1 | (!is.na(p_lider_holm) & p_lider_holm >= 0.05))
 }
 rank_de <- function(s, pj) s |> group_by(memoria, bytes, direcao, k) |>
   group_modify(~ welch_prox(.x, pj |> semi_join(.y, by = c("memoria", "bytes", "direcao", "k")))) |> ungroup()
@@ -62,7 +73,9 @@ dec <- tibble(
   lider_igual_aprovados_todos = sum(final$rank == 1 & final$rank_todos == 1),
   posicoes_iguais_media_mediana = sum(final$rank == final$rank_mediana),
   posicoes_iguais_aprovados_todos = sum(final$rank == final$rank_todos),
-  lider_distinguivel_do_segundo = sum(final$rank == 1 & final$distinguivel_do_proximo, na.rm = TRUE))
+  lider_distinguivel_do_segundo = sum(final$rank == 1 & final$distinguivel_do_proximo, na.rm = TRUE),
+  hosts_no_primeiro_grupo_mediana = median(table(paste(final$memoria, final$bytes, final$direcao, final$k)[final$primeiro_grupo])),
+  correcao = "Welch com Holm por condição (vizinhos e contra o líder)")
 write_csv(dec, file.path(out, "decisoes-ranking.csv"))
 precisao <- final |> group_by(host) |>
   summarise(J_aprovados = max(J), condicoes = n(), na_meta = sum(meta_5pct), pior_precisao = max(precisao_rel), .groups = "drop")
