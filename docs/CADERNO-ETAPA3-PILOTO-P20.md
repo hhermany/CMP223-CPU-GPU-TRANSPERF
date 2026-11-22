@@ -965,3 +965,27 @@ para fechar 15.
 - Snapshot `~/cmp223-etapa3-runs/campanha3-20261122` (commit da86695; 11 hosts em hosts.json; poti2 e hype4 fora do ar na preparação).
 - Submetidos 10 hosts, índice 1 de cada, com encadeamento automático: jobs 839633 (beagle) a 839642 (tupi4). A poti2 espera na fila (nó fora do ar).
 - A grace2 fica retida até o piloto de aquecimento dela terminar e passar pelo critério de Jain.
+
+## 22/11/2026, 19:20: itens 23, 33 e 11 (preparação); item 9 fica para depois da campanha 3
+
+- **Item 33 e item 23:**
+  - a F10 entra no corpo no lugar da F1 (seção 5.1) e mostra cada job como ponto;
+  - legenda com as 11 barras declaradas;
+  - `geom_errorbarh` trocado por `geom_errorbar(orientation = "y")`, porque está obsoleto no ggplot2 4.0 do Guix;
+  - o pipeline copia F10, F8 e F2zc para o relatório;
+  - no texto da 5.1, "empate prático" trocado por "diferença pequena, que não resiste à retirada de um job" e
+    corrigido um `\\%` que quebrava a linha.
+- **Item 11:** `scripts/empacotar_dados_etapa3.py` agora inclui a campanha 3, o piloto de aquecimento, os testes do
+  workload e a validação v3.2.
+  - Uma pasta sem `archives/`, como a da validação, é copiada inteira.
+  - Testado localmente com snapshots falsos: pacote, SHA256SUMS, extração e verificação dos hashes deram PASS.
+  - Roda no PCAD quando a campanha 3 terminar.
+- **Item 9, razões no texto:** fica para depois da campanha 3. Os números do texto vão mudar, e reescrevê-los agora
+  seria digitar à mão números que vão ser regenerados.
+  - Frases a trocar por diferença (µs/ms):
+    - seção 3: "2,2 vezes mais lenta no Grace2, 1,17 no Hype5 e 1,12 no Draco3";
+    - seção 5: "chegam a 1,75 vez";
+    - seção 6: "(2,2 vezes)" e "39% menos";
+    - seção 7: "39% menos" e "a metade do throughput".
+  - Razões que são métricas de modelo (observado/previsto, 0,79–1,25; erro em dados novos/retidos, 0,69–1,21) ficam,
+    declaradas como tal.
