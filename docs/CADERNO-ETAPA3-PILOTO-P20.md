@@ -707,3 +707,21 @@ para fechar 15.
   (`tema_cmp223()` e `legenda()`): legenda centralizada, quebrada em linhas legíveis e com espaço em relação ao gráfico;
   título centralizado. Regra em `docs/regras/graficos-e-estatistica.md`. Figuras regeneradas por `construir.sbatch`
   (job 839529, ENTREGA_E3_DADOS_OK) e conferidas visualmente.
+
+## 22/11/2026: piloto do aquecimento, plano registrado ANTES da coleta
+
+- **Pergunta:** quantas passadas completas pela grade (R) são necessárias antes das 30 repetições formais para que a
+  1ª repetição formal fique no nível das demais (Aula 22: réplicas independentes; cuidado com o aquecimento).
+- **Plano:** `workflow/piloto-aquecimento-20261122.json`. Hosts beagle (Gen2), blaise (Gen3, P100), grace2 (Gen4,
+  ARM), sirius e lunaris (AMD; a lunaris teve desvio negativo na 1ª repetição em 28/10). 5 jobs por host, N = 30,
+  5 passadas gravadas em `warmup-rounds.csv`, semente 3120000. Workload v3.2 completo (checagem do host, GPU por
+  endereço PCI, verificação R1/R2 e gráficos). Não entra em nenhuma estimativa.
+- **Regra de decisão (`entrega-e3/R/escolher_aquecimento.R`):**
+  1. referência de cada job e condição = repetições formais 11 a 30; extrema = acima de Q3 + 3·IQR dela;
+  2. taxa de extremas por execução, na ordem real: passadas 1 a 5, depois repetições formais;
+  3. nível normal do host = maior taxa entre as repetições 11 a 30;
+  4. R do host = menor r (0 a 5) tal que todas as execuções de r + 1 até a 1ª repetição formal ficam no nível normal;
+  5. R da campanha 3 = maior R entre os hosts. Se com 5 passadas a 1ª repetição formal ainda passar do nível normal em
+     algum host, a decisão volta ao autor com o gráfico F7.
+- **Observação do teste integrado (1 job por host, R = 3, só indício):** na beagle e na blaise a 1ª repetição formal
+  ficou acima do nível normal mesmo depois de 3 passadas. O piloto, com 5 jobs por host, decide.
