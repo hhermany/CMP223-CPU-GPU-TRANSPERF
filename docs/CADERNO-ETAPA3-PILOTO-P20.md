@@ -989,3 +989,19 @@ para fechar 15.
     - seção 7: "39% menos" e "a metade do throughput".
   - Razões que são métricas de modelo (observado/previsto, 0,79–1,25; erro em dados novos/retidos, 0,69–1,21) ficam,
     declaradas como tal.
+
+## 22/11/2026, 19:10: R-014, R-015 e R-016 (auditoria do atlas pelo revisor)
+
+- **R-016, robustez.** `entrega-e3/R/robustez.R` agora responde à pergunta do texto: uma retirada só, de um job, de
+  qualquer host.
+  - O líder é estável se nenhuma retirada isolada o troca. Resultado com os aprovados de 28/10: 149 de 160 estáveis;
+    as 11 exceções são 10 entre Poti2 e Tupi4 e 1 entre Tupi4 e Lunaris.
+  - O critério antigo, que combina a pior retirada do líder com a melhor do 2º, fica como coluna mais conservadora
+    (`lider_robusto_combinado`) e sinaliza 12.
+  - Os mesmos números da auditoria (`comparacao-definicoes-robustez.csv`). Texto da 5.1 alinhado.
+- **R-014 e R-015, atlas de 160 páginas.** É apoio histórico (442 jobs completos, eixos automáticos, sem J/n por
+  página) e não entra na entrega; o original fica preservado. Regra registrada em `docs/regras/auditoria-eixos.md`.
+- **Para o texto do autor (não escrito aqui):**
+  - separar estrutura entre jobs e dentro do job;
+  - registrar as falhas de precisão e a sensibilidade;
+  - não atribuir causa física (NUMA, clock, driver) aos picos sem teste controlado.
