@@ -2,6 +2,7 @@
 # medidas (histograma) e aplicar os três critérios: tipo da variável, significado do total e forma.
 # Uso: Rscript entrega-e3/R/histogramas.R <dir-verificacao> <hardware.csv> <dir-tabelas> <dir-figuras>
 suppressMessages({library(readr); library(dplyr); library(ggplot2)})
+source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "tema.R"))
 a <- commandArgs(trailingOnly = TRUE); ver <- a[1]; ordem_hw <- read_csv(a[2], show_col_types = FALSE)$host
 tab <- a[3]; fig <- a[4]
 jobs <- read_csv(file.path(ver, "verificacao-jobs.csv"), show_col_types = FALSE) |> filter(!reprovado) |> select(host, indice)
@@ -27,8 +28,8 @@ p <- ggplot(xw, aes(us)) + geom_histogram(bins = 40, fill = "grey55") +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   scale_colour_manual(values = c("média" = "#b2182b", "mediana" = "#2166ac")) +
   labs(x = "tempo de uma transferência (µs)", y = "número de medidas", colour = NULL,
-       caption = "Linha cheia = média; tracejada = mediana (de todas as medidas). 40 classes; eixo x a partir de zero até o quantil 99,5% de cada host; o número acima dele está no painel.") +
-  theme_bw(base_size = 9) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
+       caption = legenda("Linha cheia = média; tracejada = mediana (de todas as medidas). 40 classes; eixo x a partir de zero até o quantil 99,5% de cada host; o número acima dele está no painel.", largura = 110)) +
+  tema_cmp223(9) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
 ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 10, height = 8, device = cairo_pdf)
 ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 10, height = 8, dpi = 170)
 # F2s: versão para slide, 4 hosts (os três líderes do recorte central e um com dois picos), letras maiores.
@@ -42,7 +43,7 @@ ps <- ggplot(xs, aes(us)) + geom_histogram(bins = 40, fill = "grey55") +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   scale_colour_manual(values = c("média" = "#b2182b", "mediana" = "#2166ac")) +
   labs(x = "tempo de uma transferência (µs)", y = "medidas", colour = NULL) +
-  theme_bw(base_size = 15) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
+  tema_cmp223(15) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
 ggsave(file.path(fig, "F2s-histogramas-slide.png"), ps, width = 12, height = 5, dpi = 170)
 # Sensibilidade à largura das classes (Aula 19: a largura da classe pode esconder ou criar picos): 1 KiB, 20 e 80 classes.
 sens <- bind_rows(xw |> filter(tamanho == "1 KiB") |> mutate(classes = "20 classes"),
@@ -53,8 +54,8 @@ ps2 <- ggplot(mapping = aes(us)) +
   facet_grid(classes ~ host, scales = "free") + scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03))) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   labs(x = "tempo de uma cópia de 1 KiB (µs), de zero ao quantil 99,5%", y = "número de medidas",
-       caption = "Mesmas medidas da F2 com 20 e 80 classes. Um pico que aparece numa largura e some na outra não sustenta conclusão.") +
-  theme_bw(base_size = 8) + theme(axis.text.x = element_text(angle = 60, hjust = 1))
+       caption = legenda("Mesmas medidas da F2 com 20 e 80 classes. Um pico que aparece numa largura e some na outra não sustenta conclusão.", largura = 110)) +
+  tema_cmp223(8) + theme(axis.text.x = element_text(angle = 60, hjust = 1))
 ggsave(file.path(fig, "F2c-histogramas-sensibilidade-classes.pdf"), ps2, width = 16, height = 4.5, device = cairo_pdf)
 ggsave(file.path(fig, "F2c-histogramas-sensibilidade-classes.png"), ps2, width = 16, height = 4.5, dpi = 150)
 # Tabela da decisão com os números de todas as 1.760 combinações host × condição.
@@ -87,9 +88,9 @@ pz <- ggplot(xz, aes(us / 1000)) + geom_histogram(bins = 60, fill = "grey55") +
   facet_wrap(~host, scales = "free", ncol = 3) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   labs(x = "tempo de uma cópia de 256 MiB (ms) — eixo NÃO começa em zero", y = "número de medidas",
-       caption = paste("Exceção declarada à origem em zero: com o eixo em zero (F2) cada painel é uma barra, porque a dispersão",
+       caption = legenda("Exceção declarada à origem em zero: com o eixo em zero (F2) cada painel é uma barra, porque a dispersão",
                        "é menor que 1% do tempo.\nAqui o eixo vai do quantil 0,5% ao 99,5% do host, só para ver a forma (dois picos?).",
-                       "Escala própria por host: não compare hosts por esta figura.")) +
-  theme_bw(base_size = 9)
+                       "Escala própria por host: não compare hosts por esta figura.", largura = 110)) +
+  tema_cmp223(9)
 ggsave(file.path(fig, "F2z-histogramas-256MiB-forma.pdf"), pz, width = 10, height = 3.5, device = cairo_pdf)
 ggsave(file.path(fig, "F2z-histogramas-256MiB-forma.png"), pz, width = 10, height = 3.5, dpi = 170)

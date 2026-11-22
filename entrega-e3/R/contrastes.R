@@ -7,6 +7,7 @@
 # IC que inclui zero = diferença não detectada (não é prova de igualdade).
 # Uso: Rscript entrega-e3/R/contrastes.R <dir-verificacao> <hardware.csv> <dir-tabelas> <dir-figuras>
 suppressMessages({library(readr); library(dplyr); library(tidyr); library(ggplot2)})
+source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "tema.R"))
 a <- commandArgs(trailingOnly = TRUE); ver <- a[1]; ordem_hw <- read_csv(a[2], show_col_types = FALSE)$host; tab <- a[3]; fig <- a[4]
 jobs <- read_csv(file.path(ver, "verificacao-jobs.csv"), show_col_types = FALSE) |> filter(!reprovado) |> select(host, indice)
 mj <- read_csv(file.path(ver, "verificacao-amostras.csv.gz"), show_col_types = FALSE) |>
@@ -36,7 +37,7 @@ graf <- function(d, cor, nome_cor, ytit, arq, legenda) {
   graf1(d |> filter(bytes <= 262144), cor, nome_cor, ytit, paste0(arq, "-a-pequenos"), paste(legenda, "Tamanhos de 1 KiB a 256 KiB."))
   graf1(d |> filter(bytes >= 1048576), cor, nome_cor, ytit, paste0(arq, "-b-grandes"), paste(legenda, "Tamanhos de 1 MiB a 256 MiB."))
 }
-graf1 <- function(d, cor, nome_cor, ytit, arq, legenda) {
+graf1 <- function(d, cor, nome_cor, ytit, arq, legenda_txt) {
   # Tamanho como categoria ordenada (1 KiB ... 256 MiB): sem escala log no eixo x. A linha do zero fica sempre no eixo y.
   nb <- sort(unique(d$bytes)); eixo_x <- scale_x_discrete()
   d <- d |> mutate(tam = factor(rot(bytes), levels = rot(nb)))
@@ -44,8 +45,8 @@ graf1 <- function(d, cor, nome_cor, ytit, arq, legenda) {
     geom_hline(yintercept = 0, colour = "grey30") +
     geom_ribbon(aes(ymin = ic_inf, ymax = ic_sup, fill = .data[[cor]]), alpha = .25, colour = NA) +
     geom_line() + geom_point(size = .8) + facet_wrap(~ host, scales = "free_y", ncol = 4) + eixo_x +
-    labs(x = "tamanho total B", y = ytit, colour = nome_cor, fill = nome_cor, caption = legenda) +
-    theme_bw(base_size = 9) + theme(legend.position = "top", axis.text.x = element_text(angle = 30, hjust = 1))
+    labs(x = "tamanho total B", y = ytit, colour = nome_cor, fill = nome_cor, caption = legenda(legenda_txt, largura = 110)) +
+    tema_cmp223(9) + theme(legend.position = "top", axis.text.x = element_text(angle = 30, hjust = 1))
   ggsave(file.path(fig, paste0(arq, ".pdf")), p, width = 10, height = 6.5, device = cairo_pdf)
   ggsave(file.path(fig, paste0(arq, ".png")), p, width = 10, height = 6.5, dpi = 150)
 }

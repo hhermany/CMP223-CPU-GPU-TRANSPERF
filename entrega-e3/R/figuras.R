@@ -3,6 +3,7 @@
 # hosts sempre na mesma ordem, do pior para o melhor enlace; o mais rápido destacado.
 # Uso: Rscript entrega-e3/R/figuras.R <ranking-host-condicao.csv> <hardware.csv> <saida-figuras>
 suppressMessages({library(readr); library(dplyr); library(ggplot2)})
+source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "tema.R"))
 a <- commandArgs(trailingOnly = TRUE)
 r <- read_csv(a[1], show_col_types = FALSE); ordem <- read_csv(a[2], show_col_types = FALSE)$host; out <- a[3]
 dir.create(out, showWarnings = FALSE, recursive = TRUE)
@@ -18,8 +19,8 @@ painel <- function(d, titulo, base = 10) {
     scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .08))) +
     scale_fill_manual(values = c("mais rápido" = "#1b7837", "demais" = "grey65")) +
     labs(x = NULL, y = "tempo médio da transferência (µs)", fill = NULL, title = titulo,
-         caption = "Barra = média das médias por job (jobs aprovados na verificação); traço = IC95%. Hosts do pior para o melhor enlace PCIe.") +
-    theme_bw(base_size = base) +
+         caption = legenda("Barra = média das médias por job (jobs aprovados na verificação); traço = IC95%. Hosts do pior para o melhor enlace PCIe.", largura = 110)) +
+    tema_cmp223(base) +
     theme(axis.text.x = element_text(angle = 60, hjust = 1), legend.position = "top", panel.grid.major.x = element_blank())
 }
 # F1: a figura central (cópia CPU→GPU, memória pinned, uma chamada).

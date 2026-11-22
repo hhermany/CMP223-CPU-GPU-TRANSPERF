@@ -18,6 +18,13 @@ desvio em %, histogramas começando no quantil 0,5%, tamanho em escala log). Ant
    "origem em (0, 0), ou a exceção justificada"). Sem isso, a figura não sai.
 6. **Conferência:** abrir o PNG de cada figura gerada e olhar a origem dos dois eixos antes do commit.
 
+## Legendas dentro da figura (pedido do autor, 21/11)
+
+- Toda figura usa o tema comum `entrega-e3/R/tema.R` (`tema_cmp223()`), nunca `theme_bw()` sozinho.
+- O texto da legenda passa por `legenda(..., largura = N)`: centralizado, quebrado em linhas legíveis, sem cortar
+  palavras e com espaço em relação ao gráfico. O título também é centralizado.
+- Nada de uma linha longa alinhada à direita. A conferência visual antes do commit inclui a legenda.
+
 ## Gráficos (Aula 19, checklist de bons gráficos, feedback da E2)
 
 1. O eixo y mostra uma grandeza **medida** (tempo em µs ou ms, ou vazão em GB/s) e **começa em zero**. Não se usa

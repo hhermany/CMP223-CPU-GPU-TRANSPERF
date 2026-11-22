@@ -4,6 +4,7 @@
 # pontos fora dos bigodes mostrados, nenhum excluído.
 # Uso: Rscript entrega-e3/R/boxplot.R <dir-verificacao> <hardware.csv> <dir-figuras>
 suppressMessages({library(readr); library(dplyr); library(ggplot2)})
+source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "tema.R"))
 a <- commandArgs(trailingOnly = TRUE); ver <- a[1]; ordem_hw <- read_csv(a[2], show_col_types = FALSE)$host; fig <- a[3]
 jobs <- read_csv(file.path(ver, "verificacao-jobs.csv"), show_col_types = FALSE) |> filter(!reprovado) |> select(host, indice)
 x <- read_csv(file.path(ver, "verificacao-amostras.csv.gz"), show_col_types = FALSE) |>
@@ -17,8 +18,8 @@ p <- ggplot(x, aes(host, valor)) +
   facet_wrap(~ painel, scales = "free_y", ncol = 2) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   labs(x = "host (do pior para o melhor enlace PCIe)", y = "tempo de uma transferência",
-       caption = "CPU→GPU, pinned, 1 chamada; todas as repetições dos jobs aprovados. Caixa = Q1 a Q3; traço = mediana; pontos = além de 1,5·IQR (não excluídos).") +
-  theme_bw(base_size = 11) + theme(axis.text.x = element_text(angle = 45, hjust = 1))
+       caption = legenda("CPU→GPU, pinned, 1 chamada; todas as repetições dos jobs aprovados. Caixa = Q1 a Q3; traço = mediana; pontos = além de 1,5·IQR (não excluídos).", largura = 95)) +
+  tema_cmp223(11) + theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ggsave(file.path(fig, "F3-boxplot-hosts.pdf"), p, width = 10, height = 4, device = cairo_pdf)
 ggsave(file.path(fig, "F3-boxplot-hosts.png"), p, width = 10, height = 4, dpi = 170)
 cat("F3 ok:", nrow(x), "medidas\n")

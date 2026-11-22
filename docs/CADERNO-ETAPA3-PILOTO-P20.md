@@ -700,3 +700,10 @@ para fechar 15.
   meia-banda, memcpy); a legenda da F2 diz que em 256 MiB o painel é quase uma barra. Auditoria completa em
   `docs/regras/auditoria-eixos.md`.
 - **Achado da F2z:** em 256 MiB a draco3 tem três picos e a cidia e a hype5 têm dois (item 4 do checklist).
+
+## 21/11/2026, 22:15: legendas dentro das figuras
+
+- Pedido do autor: legendas centralizadas e bem formatadas. Todas as figuras usam o tema comum `entrega-e3/R/tema.R`
+  (`tema_cmp223()` e `legenda()`): legenda centralizada, quebrada em linhas legíveis e com espaço em relação ao gráfico;
+  título centralizado. Regra em `docs/regras/graficos-e-estatistica.md`. Figuras regeneradas por `construir.sbatch`
+  (job 839529, ENTREGA_E3_DADOS_OK) e conferidas visualmente.

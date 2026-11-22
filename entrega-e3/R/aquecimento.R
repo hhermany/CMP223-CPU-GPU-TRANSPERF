@@ -5,6 +5,7 @@
 # "Medida extrema" = acima de Q3 + 3·IQR das medidas da mesma condição no mesmo job (mesma regra da verificação).
 # Uso: Rscript entrega-e3/R/aquecimento.R <dir-verificacao> <dir-tabelas> <dir-figuras>
 suppressMessages({library(readr); library(dplyr); library(ggplot2)})
+source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "tema.R"))
 a <- commandArgs(trailingOnly = TRUE); ver <- a[1]; tab <- a[2]; fig <- a[3]
 jobs <- read_csv(file.path(ver, "verificacao-jobs.csv"), show_col_types = FALSE) |> filter(!reprovado) |> select(host, indice)
 am <- read_csv(file.path(ver, "verificacao-amostras.csv.gz"), show_col_types = FALSE) |>
@@ -39,8 +40,8 @@ p <- ggplot(por_rep, aes(repeticao, 100 * taxa)) + geom_col(fill = "grey55") +
   scale_x_continuous(limits = c(0, 31), breaks = c(0, 1, 5, 10, 15, 20, 25, 30), expand = c(0, 0)) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   labs(x = "repetição dentro do job (1 a 30)", y = "medidas extremas (%)",
-       caption = "Extrema = acima de Q3 + 3·IQR da mesma condição no mesmo job. Jobs aprovados, 11 hosts, 160 condições.") +
-  theme_bw(base_size = 11)
+       caption = legenda("Extrema = acima de Q3 + 3·IQR da mesma condição no mesmo job. Jobs aprovados, 11 hosts, 160 condições.", largura = 80)) +
+  tema_cmp223(11)
 ggsave(file.path(fig, "F4-aquecimento-por-repeticao.pdf"), p, width = 7, height = 3.2, device = cairo_pdf)
 ggsave(file.path(fig, "F4-aquecimento-por-repeticao.png"), p, width = 7, height = 3.2, dpi = 170)
 print(dec, width = 200); print(por_rep, n = 30)
