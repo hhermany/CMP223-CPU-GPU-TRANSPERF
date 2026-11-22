@@ -927,3 +927,16 @@ para fechar 15.
 - Trajetória média (tempo da execução dividido pela mediana estável da condição): beagle 1,026 na 1ª passada contra 1,005 nas execuções 16 a 35; blaise 1,021 contra 1,007; lunaris e sirius sem excesso. O efeito existe na 1ª execução, mas é de 1% a 2% numa execução de 35 e não altera a estimativa.
 - Cada condição continua com os 5 aquecimentos próprios antes de ser medida (protocolo da E2, `warmup` do plano). R = 0 significa nenhuma passada completa extra pela grade.
 - A grace2 (piloto na fila) entra quando terminar, pelo mesmo critério; se o joelho dela passar de 0, o R da campanha muda.
+
+## 22/11/2026, 18:40: R-001 e R-011 (conferência de e9aa92d)
+
+- **R-001:** a família de Holm agora são os 55 pares de hosts de cada condição, corrigidos uma vez e antes de
+  selecionar pelo ranking. As decisões contra o vizinho e contra o líder leem o p ajustado do par. Os IC95% desenhados
+  são individuais.
+  - Evidência: `tests/ranking/simular_holm.R` (4.000 condições com 11 hosts iguais, semente fixa): falso positivo
+    3,52% com Holm-55, contra 13,35% na regra anterior (Holm só nos 10 pares escolhidos).
+  - Campanha de 28/10: o líder se distingue do 2º em 124 de 160 condições (igual); o 1º grupo tem 1 host em 124
+    condições, 2 em 34 e 3 em 2 (antes, 127/31/2). As 3 mudanças são todas com K > 1, como a revisão apontou.
+- **R-011:** `verificacao-dos-jobs.md` agora separa as contas que decidem (tendência e lag 1 em R1; deslocamento em
+  R2) das informativas (histograma, QQ, aquecimento, bimodalidade, outliers, COV). Diz também que a aprovação não
+  certifica normalidade, independência nem ausência de aquecimento. Nenhum veto novo; nenhuma campanha reclassificada.
