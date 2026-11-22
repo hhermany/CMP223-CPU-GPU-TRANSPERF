@@ -1,6 +1,34 @@
 \section{Projeto experimental}
 \subsection{Fatores e ordem}
-Fatorial completo, com os fatores da proposta: tamanho total B com 10 níveis (1~KiB a 256~MiB, razão 4), memória host M com 2 (pageable, pinned), direção D com 2 (H2D, D2H) e granularidade K com 4 (1, 4, 16 e 64 chamadas), totalizando 160 condições. K divide o mesmo B. Cada job mede as 160 condições N = 30 vezes, numa ordem embaralhada a cada repetição por semente registrada, depois de cinco aquecimentos por condição. A tabela do projeto é gerada por código (\texttt{analysis/projeto\_experimental.R}) e conferida contra o realizado: os 442 jobs formais têm as sementes do plano, e as 13.260 repetições são permutações válidas e distintas das 160 condições. A posição na ordem muda o tempo em menos de 1\% em média, e o número da repetição, em até 2\%. B, M, D e K são manipulados e sorteados dentro de cada job; por isso seus efeitos têm interpretação causal dentro de cada configuração. A configuração não é manipulada nem sorteada: as comparações entre configurações são observacionais e descrevem sistemas completos.
+O projeto tem cinco fatores de dois tipos (Tabela~\ref{tab:fatores}). Os quatro da proposta são manipulados: o projeto escolhe o nível e sorteia a ordem. Por isso o efeito deles tem interpretação causal dentro de cada configuração. O quinto, a configuração (o host), é observado: não se sorteia, e GPU, enlace PCIe, CPU, driver e sistema mudam juntos com ela; as comparações entre configurações são observacionais e descrevem sistemas completos.
+
+\begin{table}[h]
+\caption{Fatores do projeto. Os quatro primeiros formam as 160 condições, medidas em todas as configurações.}
+\label{tab:fatores}
+\small
+\begin{tabular}{llll}
+\toprule
+Fator & Tipo & Níveis & Quantos \\
+\midrule
+Tamanho total B & manipulado, sorteado & 1~KiB a 256~MiB, razão 4 & 10 \\
+Memória host M & manipulado, sorteado & pageable, pinned & 2 \\
+Direção D & manipulado, sorteado & H2D, D2H & 2 \\
+Granularidade K & manipulado, sorteado & 1, 4, 16, 64 chamadas que dividem o mesmo B & 4 \\
+Configuração (host) & observado, não sorteado & as 11 da Tabela~\ref{tab:ambiente} & 11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fatorial completo: as 10 $\times$ 2 $\times$ 2 $\times$ 4 = 160 condições da proposta, as mesmas em todas as configurações. Cada job mede as 160 condições N = 30 vezes, numa ordem embaralhada a cada repetição por semente registrada, depois de cinco aquecimentos por condição. A tabela do projeto é gerada por código (\texttt{analysis/projeto\_experimental.R}) e conferida contra o realizado: os 442 jobs formais têm as sementes do plano, e as 13.260 repetições são permutações válidas e distintas das 160 condições. A posição na ordem muda o tempo em menos de 1\% em média, e o número da repetição, em até 2\%.
+
+\subsection{Estratégia de análise}\label{sec:estrategia}
+As 160 condições nas 11 configurações dão 1.760 combinações, cada uma com J jobs; as figuras não as mostram uma a uma. Cada análise muda um fator e mantém os outros fixos (Figura~\ref{C-fig:desenho} do material complementar):
+\begin{itemize}
+\item \emph{Entre configurações}, na mesma condição: em cada uma das 160 condições, as 11 configurações são ordenadas pelo tempo médio, com IC95\%, e a diferença para a seguinte é testada (Seção~\ref{sec:ranking}). Configurações nunca são comparadas em condições diferentes. A comparação é feita condição a condição, e não por uma média geral da configuração, porque o efeito da configuração depende de B: o líder muda com o tamanho (Seção~\ref{sec:ranking}), e uma média geral esconderia essa troca.
+\item \emph{Dentro de cada configuração}, no mesmo job: o efeito de M, D e K é a diferença B $-$ A medida no mesmo job (blocking), em $\mu$s ou ms (Seção~\ref{sec:resposta}).
+\item \emph{Condição de referência}: pinned, H2D, K = 1, a cópia mais simples na direção que é o foco da proposta. As figuras principais fixam essa condição e variam B; as demais mostram o que muda com M, D e K. As 1.760 combinações completas estão no material complementar.
+\end{itemize}
+
 
 \subsection{Unidade amostral e meta de precisão}
 A unidade amostral é o job (uma alocação, a replicação da proposta): as 30 repetições de uma condição dentro de um job não são réplicas independentes. O estimando principal é a média, entre jobs com pesos iguais, das médias de cada job; o secundário, definido antes da coleta formal, é a média entre jobs das medianas de cada job, robusta a picos raros dentro do job. A meta da proposta é um IC95\% individual por condição com meia-largura relativa $h_{95,\%} = 100\, t_{0,975;J-1}\, s/(\sqrt{J}\,\bar{x}) \le 5\%$~\cite{jain1991}, com $s$ o desvio-padrão entre as J médias (ou medianas) de job; nas tabelas e figuras, $h$.

@@ -832,3 +832,22 @@ para fechar 15.
   corrigidas para não chamar isso de latência.
 - **Para as entregas (item 34):** a leitura do host por condição, por causa da interação host × tamanho, vai para a
   seção 4 do relatório e para um slide, com as diferenças em µs/ms.
+
+## 22/11/2026, 01:25: item 34, desenho do experimento no relatório
+
+- **Seção 4.1 do relatório:**
+  - Tabela dos 5 fatores: B, M, D e K manipulados e sorteados; a configuração (host) observada e não sorteada.
+  - O texto diz que o efeito de B, M, D e K é causal dentro da configuração e que a comparação entre configurações
+    descreve sistemas completos.
+- **Nova seção 4.2, "Estratégia de análise":**
+  - entre configurações, sempre na mesma condição (160 rankings), por causa da interação configuração × B;
+  - dentro da configuração, pela diferença no mesmo job;
+  - condição de referência pinned, H2D, K = 1;
+  - o fatorial completo fica no complementar.
+- **Diagrama D1** (`entrega-e3/R/diagrama_doe.R`, J lido de `precisao-por-host.csv`):
+  - no material complementar, para não aumentar o corpo;
+  - fica para o slide do DOE.
+- **Correção pré-existente:** duas referências do corpo ao complementar sem o prefixo `C-` (`sec:enlace`,
+  `sec:variabilidade`) apareciam como "??". Corrigidas.
+- **Compilação local:** sem referência indefinida. Corpo cerca de 0,6 página maior; o corte para 15 páginas continua
+  no item 9.

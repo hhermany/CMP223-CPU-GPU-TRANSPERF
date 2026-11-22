@@ -30,10 +30,11 @@ R "$E/R/boxplot.R" "$DADOS" "$HW" "$FIG"
 R "$E/R/contrastes.R" "$DADOS" "$HW" "$TAB" "$FIG"                # blocking por diferença, nunca razão (Aula 21)
 R "$E/R/banda.R" "$TAB/ranking-host-condicao.csv" "$HW" "$FIG"  # F5 vazão por tamanho, F6 mesma GPU (eixos a partir de zero)
 R "$E/R/competicao.R" "$TAB/ranking-host-condicao.csv" "$TAB/medias-por-job.csv" "$HW" "$FIG"  # F8/F9 comparação dos 11 hosts no mesmo espaço
+R "$E/R/diagrama_doe.R" "$TAB/precisao-por-host.csv" "$FIG"   # D1 desenho do experimento (item 34)
 R "$E/R/robustez.R" "$DADOS" "$HW" "$TAB"                       # influência de um job, lag entre jobs, falhas de precisão
 R "$E/R/caderno.R" "$DADOS" "$HW"                               # caderno final (LIT/DSBOX)
 # Copia para o relatório ACM (report/) as figuras e tabelas da E3 que ele usa.
 mkdir -p report/figuras/e3 report/tabelas/e3
-cp $FIG/F1-ranking-pinned-H2D-K1.pdf $FIG/F2-histogramas-media-mediana.pdf $FIG/F3-boxplot-hosts.pdf $FIG/F4-aquecimento-por-repeticao.pdf $FIG/G1-memoria-a-pequenos.pdf $FIG/G1-memoria-b-grandes.pdf $FIG/G2-direcao-b-grandes.pdf $FIG/G3-granularidade-a-pequenos.pdf $FIG/F5-vazao-por-tamanho.pdf $FIG/F6-mesma-gpu.pdf $FIG/F2z-histogramas-256MiB-forma.pdf report/figuras/e3/
+cp $FIG/F1-ranking-pinned-H2D-K1.pdf $FIG/F2-histogramas-media-mediana.pdf $FIG/F3-boxplot-hosts.pdf $FIG/F4-aquecimento-por-repeticao.pdf $FIG/G1-memoria-a-pequenos.pdf $FIG/G1-memoria-b-grandes.pdf $FIG/G2-direcao-b-grandes.pdf $FIG/G3-granularidade-a-pequenos.pdf $FIG/F5-vazao-por-tamanho.pdf $FIG/F6-mesma-gpu.pdf $FIG/F2z-histogramas-256MiB-forma.pdf $FIG/D1-desenho-do-experimento.pdf report/figuras/e3/
 cp $TAB/tabela-dispersao.tex $TAB/configuracao-media.tex report/tabelas/e3/
 echo "ENTREGA_E3_COMPLEMENTOS_OK"
