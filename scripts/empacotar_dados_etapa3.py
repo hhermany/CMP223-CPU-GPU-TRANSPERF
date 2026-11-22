@@ -26,6 +26,12 @@ SNAPSHOTS = {
     'confirmacao-cidia-n100-j10': HOME/'cmp223-etapa3-piloto-runs/conf-cidia-n100-20261027',
     'teste-sigterm-1': HOME/'cmp223-etapa3-piloto-runs/teste-sigterm-lunaris-20261028',
     'teste-sigterm-2': HOME/'cmp223-etapa3-piloto-runs/teste-sigterm-lunaris-20261028b',
+    # Etapa 3, workload corrigido (22/11): campanha 3, piloto de aquecimento, testes e validação v3.2
+    'campanha3': HOME/'cmp223-etapa3-runs/campanha3-20261122',
+    'piloto-aquecimento': HOME/'cmp223-etapa3-runs/piloto-aquecimento-20261122',
+    'teste-hosts-auto': HOME/'cmp223-etapa3-runs/teste-hosts-auto-20261122',
+    'teste-integrado': HOME/'cmp223-etapa3-runs/teste-integrado-20261121',
+    'validacao-v32': HOME/'cmp223-etapa3-runs/validacao-v32-20261121',
 }
 ANALISE = 'manuscript/etapa3-formal/analise-final-20261030T0200Z'
 
@@ -49,10 +55,14 @@ def main():
     inventory = {}
     for name, snap in SNAPSHOTS.items():
         dst = out/name
-        shutil.copytree(snap/'archives', dst/'archives')
-        for f in ['CAMPANHA.json', 'source.json'] + [x.name for x in snap.glob('registro-*.jsonl')]:
-            shutil.copy2(snap/f, dst/f)
-        inventory[name] = dict(snapshot=str(snap), job_archives=len(list((dst/'archives').glob('*/*.tar.gz'))))
+        if (snap/'archives').exists():          # campanha: os pacotes por job com .sha256 e os registros
+            shutil.copytree(snap/'archives', dst/'archives')
+            for f in ['CAMPANHA.json', 'source.json', 'hosts.json'] + [x.name for x in snap.glob('registro-*.jsonl')]:
+                if (snap/f).exists():
+                    shutil.copy2(snap/f, dst/f)
+        else:                                   # validação funcional: a pasta inteira (pequena, sem pacotes por job)
+            shutil.copytree(snap, dst)
+        inventory[name] = dict(snapshot=str(snap), job_archives=len(list((dst/'archives').glob('*/*.tar.gz'))) if (dst/'archives').exists() else 0)
     meta = dict(generated_utc=datetime.now(timezone.utc).isoformat(), source_commit=git('rev-parse', 'HEAD'),
                 source_branch=git('branch', '--show-current'), campaigns=inventory,
                 reproduce='python3 scripts/reproduzir_formal_de_brutos.py --dados formal --analise ' + ANALISE + ' --out <dir> (no checkout do repositório)')

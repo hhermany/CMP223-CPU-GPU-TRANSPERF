@@ -3,26 +3,26 @@
 \subsection{Qual host copia mais rápido}\label{sec:ranking}
 Para cada uma das 160 condições, ordenamos os onze hosts pela média do tempo de uma transferência, com a média de cada job como unidade e IC95\% t com $J-1$ graus de liberdade. A diferença entre cada host e o seguinte foi testada por Welch nas médias de job. Não há pareamento entre hosts: os jobs de hosts diferentes rodaram em momentos diferentes e com $J$ diferente, e por isso as comparações entre hosts são observacionais.
 
-A Figura~\ref{fig:ranking} mostra o recorte central: memória pinned, CPU$\rightarrow$GPU e uma chamada. O host mais rápido depende do tamanho da cópia:
+A Figura~\ref{fig:ranking} mostra o recorte central (memória pinned, CPU$\rightarrow$GPU, uma chamada) em três tamanhos: 4~KiB, 1~MiB e 256~MiB. O host mais rápido depende do tamanho da cópia:
 \begin{itemize}
 \item de 1~KiB a 1~MiB, Poti2: 3,56 $\pm$ 0,03~$\mu$s em 1~KiB;
 \item de 4 a 16~MiB, Grace2;
 \item de 64 a 256~MiB, Sirius: 9,57~ms em 256~MiB, cerca de 28~GB/s.
 \end{itemize}
-Nos três casos o líder se distingue do segundo colocado pelo IC95\% da diferença. De 1~KiB a 1~MiB, porém, a vantagem da Poti2 sobre a Tupi4 é pequena, de 0,06 a 0,40~$\mu$s.
+Nos três casos o líder se distingue do segundo colocado (Welch com correção de Holm). De 1~KiB a 1~MiB, porém, a vantagem da Poti2 sobre a Tupi4 é pequena, de 0,06 a 0,40~$\mu$s.
 
-No conjunto das 160 condições, os primeiros lugares ficam assim: Poti2 em 102, Tupi4 em 23, Lunaris em 15, Sirius em 13 e Grace2 em 7. Os seis hosts com enlace Gen2 ou Gen3 não ficam em 1º em nenhuma condição. Em cada condição, os 55 pares de configurações são testados por Welch e corrigidos por Holm numa única família, antes de qualquer seleção pelo ranking; as decisões entre vizinhos e contra o líder usam esses valores ajustados, e os IC95\\% das diferenças são individuais. Em 124 das 160 condições, o líder se distingue do segundo; nas demais, a diferença não foi detectada, o que não prova igualdade. O 1º grupo de cada condição é o líder mais os hosts sem diferença detectada para ele. Em 1~KiB, as duas GPUs AMD (Lunaris e Sirius) levam cerca de 40~$\mu$s, contra 3,56~$\mu$s da Poti2, embora liderem nos tamanhos grandes.
+No conjunto das 160 condições, os primeiros lugares ficam assim: Poti2 em 102, Tupi4 em 23, Lunaris em 15, Sirius em 13 e Grace2 em 7. Os seis hosts com enlace Gen2 ou Gen3 não ficam em 1º em nenhuma condição. Em cada condição, os 55 pares de configurações são testados por Welch e corrigidos por Holm numa única família, antes de qualquer seleção pelo ranking; as decisões entre vizinhos e contra o líder usam esses valores ajustados, e os IC95\% das diferenças são individuais. Em 124 das 160 condições, o líder se distingue do segundo; nas demais, a diferença não foi detectada, o que não prova igualdade. O 1º grupo de cada condição é o líder mais os hosts sem diferença detectada para ele. Em 1~KiB, as duas GPUs AMD (Lunaris e Sirius) levam cerca de 40~$\mu$s, contra 3,56~$\mu$s da Poti2, embora liderem nos tamanhos grandes.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{figuras/e3/F1-ranking-pinned-H2D-K1.pdf}
-\caption{Tempo médio de uma transferência por host e tamanho (pinned, CPU$\rightarrow$GPU, K = 1), com IC95\% entre médias de job. Hosts na ordem do enlace PCIe, do pior para o melhor (Tabela~\ref{tab:ambiente}); eixo a partir de zero. As 16 combinações de memória, direção e K estão no atlas \texttt{entrega-e3/figuras/A1-ranking-todas-condicoes.pdf}.}
+\includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{figuras/e3/F10-tempo-3-tamanhos.pdf}
+\caption{Quanto tempo cada host leva para copiar, em três tamanhos (pinned, CPU$\rightarrow$GPU, K = 1): barras do mais rápido ao mais lento, a partir de zero, com o tempo médio escrito e, entre parênteses, quanto tempo a mais que o 1º. Barra = média das médias de job (jobs aprovados); traço = IC95\%; pontos = cada job. Vermelho = líder e hosts sem diferença detectada para ele (Welch, Holm nos 55 pares da condição). São 11 barras, uma acima do limite de 10 da Aula 19, porque são os 11 hosts do estudo. Os 10 tamanhos, nas quatro combinações de memória e direção, estão no atlas \texttt{entrega-e3/figuras/A10-tempo-todos-tamanhos.pdf}, e as 16 combinações com K, em \texttt{A1-ranking-todas-condicoes.pdf}.}
 \label{fig:ranking}
 \end{figure}
 
 \paragraph{Quanto confiar no ranking.} O IC por si só não responde a três perguntas, que verificamos à parte nos jobs aprovados (\texttt{entrega-e3/R/robustez.R}).
 \begin{itemize}
-\item \emph{Um único job decide o resultado?} Retiramos um job de cada vez. A maior mudança de uma média foi de 6,6\%, no Lunaris em pageable D2H, sempre pela retirada do mesmo job (índice 13); a mudança mediana foi de 0,13\%. O 1º lugar continua à frente do 2º, seja qual for o job retirado de qualquer host, em 148 das 160 condições. Onze das 12 exceções são disputas entre Poti2 e Tupi4, que devem ser lidas como empate prático entre os dois.
+\item \emph{Um único job decide o resultado?} Retiramos um job de cada vez. A maior mudança de uma média foi de 6,6\%, no Lunaris em pageable D2H, sempre pela retirada do mesmo job (índice 13); a mudança mediana foi de 0,13\%. O 1º lugar continua à frente do 2º, seja qual for o job retirado de qualquer host, em 148 das 160 condições. Onze das 12 exceções são disputas entre Poti2 e Tupi4, cuja diferença é pequena e não resiste à retirada de um job.
 \item \emph{As médias de job são independentes?} O IC t supõe que sim. A autocorrelação de lag~1 das médias de job, na ordem de execução, passou do limite de 1\% em 31 das 1.760 combinações, contra cerca de 18 esperadas por acaso. O excesso está na Tupi4 (13 combinações, quase todas em 64 e 256~MiB, com $r_1$ de 0,44 a 0,75) e na Grace2 (10). Nesses casos as médias derivam ao longo da campanha, e o IC subestima a incerteza.
 \item \emph{A meta de precisão foi atingida?} Em 1.742 das 1.760 combinações, sim. As 18 exceções estão listadas em \texttt{entrega-e3/tabelas/precisao-falhas.csv}. Sete delas são do Lunaris em pageable D2H, com IC de até $\pm$13,8\%, e nenhuma é um 1º lugar.
 \end{itemize}

@@ -46,7 +46,7 @@ f8 <- function(B, vazao_no_eixo) {
   p <- ggplot(d, aes(x, y)) +
     geom_jitter(data = j, height = .18, width = 0, size = .5, colour = "grey70")
   if (vazao_no_eixo) p <- p + geom_point(aes(teto, y), shape = "|", size = 3, colour = "grey40")
-  p + geom_errorbarh(aes(xmin = x_inf, xmax = x_sup), height = .4, linewidth = .4) +
+  p + geom_errorbar(aes(xmin = x_inf, xmax = x_sup), width = .4, linewidth = .4, orientation = "y") +
     geom_point(aes(colour = lider), size = 1.8) +
     facet_wrap(~painel, scales = "free_y", ncol = 2) +
     scale_y_discrete(limits = rev, labels = function(x) sub("@.*", "", x)) +
@@ -102,7 +102,7 @@ f10 <- function(m, dd, tamanhos, titulo) {
   ggplot(d, aes(media, y)) +
     geom_col(aes(fill = lider), width = .7) +
     geom_jitter(data = j, aes(media_job, y), height = .15, width = 0, size = .4, colour = "grey30", alpha = .6) +
-    geom_errorbarh(aes(xmin = ic_inf, xmax = ic_sup), height = .35, linewidth = .35) +
+    geom_errorbar(aes(xmin = ic_inf, xmax = ic_sup), width = .35, linewidth = .35, orientation = "y") +
     geom_text(aes(x = ic_sup, label = txt), hjust = -0.05, size = 2.5) +
     facet_wrap(~painel, scales = "free", ncol = length(tamanhos)) +
     scale_y_discrete(labels = function(x) sub(" [0-9]+$", "", x)) +
@@ -111,7 +111,8 @@ f10 <- function(m, dd, tamanhos, titulo) {
     labs(x = "tempo médio da transferência (cada painel com a sua escala, sempre a partir de zero)", y = NULL, fill = NULL,
          title = titulo,
          caption = legenda("Barra = média das médias de job (jobs aprovados); traço = IC95%; pontos = cada job. Texto = tempo médio e, entre parênteses,",
-                           "quanto tempo a mais que o 1º colocado. Hosts do mais rápido (topo) ao mais lento em cada tamanho.", largura = 120)) +
+                           "quanto tempo a mais que o 1º colocado. Hosts do mais rápido (topo) ao mais lento em cada tamanho.",
+                           "São 11 barras, uma acima do limite de 10 da Aula 19: são os 11 hosts do estudo.", largura = 120)) +
     tema_cmp223(9) + theme(panel.grid.major.y = element_blank())
 }
 tres <- c(4096, 2^20, max(g$bytes))
