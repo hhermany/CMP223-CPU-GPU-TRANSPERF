@@ -14,6 +14,17 @@ gráficos. Números da campanha de 28/10 (`entrega-e3/tabelas/ranking-host-condi
 | Granularidade K | 4: 1, 4, 16, 64 chamadas que somam B | o projeto (controlado) |
 | **Host** | 11: beagle, draco3, blaise, cidia, hype5, saude, grace2, lunaris, poti2, sirius, tupi4 | **não dá para sortear**: é a plataforma; GPU, geração e largura do PCIe vêm junto com o host (fator observado) |
 
+**Host é o 5º fator, de outro tipo** (Jain, aula 9, usa "CPU type" como exemplo de fator):
+
+- B, M, D e K são **fatores manipulados**: o projeto escolhe o nível e sorteia a ordem. Por isso o efeito deles,
+  dentro de um host, é causal.
+- Host é um **fator de plataforma, observado**: não se sorteia, e GPU, geração, lanes, CPU, driver e sistema
+  mudam todos juntos. Por isso a comparação entre hosts **descreve sistemas completos** e não diz qual peça causa a
+  diferença.
+- O relatório já diz isso na seção 4 ("a configuração não é manipulada nem sorteada: as comparações entre
+  configurações são observacionais"). O ajuste pendente é declarar, na tabela do projeto, os 5 fatores: 4
+  manipulados + host observado.
+
 - **Condição (tratamento)** = uma combinação de B × M × D × K. Fatorial completo: 10 × 2 × 2 × 4 = **160 condições**.
   As mesmas 160 em todo host.
 - **Célula** = host × condição: 11 × 160 = **1.760 células**.
@@ -48,6 +59,10 @@ pinned": mudaram dois fatores, e não se sabe qual causou a diferença.
 - Em **cada condição**, os 11 hosts são comparados entre si: um ranking com IC95%, e a diferença de cada host para o
   seguinte pelo teste de Welch (`entrega-e3/R/sumarios.R`).
 - São **160 rankings** de 11 hosts, um por condição. Não são 160 × 11 gráficos nem 160 × 160 comparações.
+- Por que por condição, e não "o host mais rápido no geral": host interage fortemente com B. O líder muda com o
+  tamanho, e as AMD são as mais lentas em 1 KiB e as mais rápidas em 256 MiB. Com interação forte, uma média geral
+  do host esconde o resultado. Por isso o efeito do host é lido **em cada nível dos outros fatores** (Aula 9:
+  "effect of one factor depends on level of the other factor (Interaction!)").
 - Exemplo com dois hosts: poti2 contra tupi4 é feito em cada uma das 160 condições, sempre na **mesma** condição dos
   dois lados (pinned, H2D, 4 KiB, K = 1 contra pinned, H2D, 4 KiB, K = 1, e assim por diante). São 160 diferenças.
 

@@ -115,6 +115,32 @@ Critério ARTE. Cada figura passa por esta lista, e o que não passar é corrigi
 7. Para comparar as máquinas do PCAD, `geom_jitter` é melhor que `geom_point`, e o gráfico mostra os experimentos.
 8. O workflow gera os gráficos em R que decidem se cada experimento entra ou não (ver a próxima seção).
 
+## Escolher a figura pelo que a turma vai concluir dela (lição de 22/11)
+
+- **O erro:** o mapa de posições (F9) levou o autor a ler que a sirius e a lunaris eram as melhores em 1 a 16 KiB.
+  Eram as piores: 40 µs contra 3,8 µs. Uma figura que permite a leitura errada não serve, por mais correta que seja.
+- **Regra:** antes de propor uma figura, escrever a frase que a turma deve tirar dela e conferir se é essa a frase que
+  se tira olhando. Valores que importam (tempo, vazão) vão em escala e escritos, não só em cor ou posição.
+- **Este trabalho é um benchmark.** A base são as figuras que os benchmarks de transferência CPU↔GPU usam para a mesma
+  medida; o que muda é aplicar as técnicas das aulas (eixo do zero, ordem, IC, rótulo direto, diferença em vez de
+  razão).
+- **Levantamento preliminar (22/11):**
+  - Comm|Scope (Pearson et al., ICPE 2019): vazão (GB/s) contra o tamanho; um painel por sistema, poucas curvas
+    (local/remoto, pageable/pinned em painéis separados).
+  - Tartan (Li et al., TPDS 2019): latência (µs) e vazão (GB/s) **em painéis separados** contra o tamanho; um painel
+    por plataforma; mapas de calor só para pares de GPUs num tamanho fixo.
+  - OSU Micro-Benchmarks: um teste de **latência** e outro de **banda**, cada um varrendo o tamanho; buffers no host
+    (H) ou na GPU (D).
+  - nvbandwidth (NVIDIA): tabela de GB/s num tamanho grande fixo (512 MiB por padrão).
+- **Padrão comum:**
+  - tamanhos pequenos são lidos como **tempo** (latência);
+  - tamanhos grandes, como **vazão**;
+  - a varredura de tamanho é um painel por sistema, com poucas curvas.
+- **Onde diferem das aulas:** usam o eixo do tamanho em escala log (potências de 2) e às vezes a vazão em log. Aqui o
+  tamanho é categoria ordenada, igualmente espaçada (o mesmo desenho, declarado como categoria), e a vazão e o tempo
+  começam em zero.
+- O levantamento completo e a escolha final das figuras são o item 33 do checklist.
+
 ## Comparar os 11 hosts no mesmo espaço (pedido do autor, 22/11; feedback da apresentação da E2)
 
 Pergunta da turma e do professor: qual host é melhor, em qual momento (tamanho), em pageable ou pinned. A resposta

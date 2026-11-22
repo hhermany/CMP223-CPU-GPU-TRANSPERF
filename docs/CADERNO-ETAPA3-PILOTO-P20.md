@@ -813,3 +813,12 @@ para fechar 15.
   - J jobs por célula, 30 repetições por job;
   - comparação entre hosts sempre na mesma condição: 160 rankings;
   - efeito de cada fator dentro do host, pela diferença no mesmo job.
+
+## 22/11/2026, 01:10: lição sobre escolha de figura; host como fator
+
+- **Lição (autor):** a figura certa é a que leva à conclusão certa. O F9 levou a ler as AMD como melhores em
+  tamanhos pequenos, quando eram as piores. Este trabalho é um benchmark: a base são as figuras dos benchmarks de
+  transferência, com as técnicas das aulas. Regra registrada em `graficos-e-estatistica.md`; item 33 do checklist.
+- **Host como 5º fator:** declarar no desenho os 4 fatores manipulados e o host como fator observado, que não é
+  sorteado. A comparação entre hosts é lida por condição por causa da interação host × tamanho. Ver
+  `desenho-e-comparacoes.md`; item 34 do checklist.
