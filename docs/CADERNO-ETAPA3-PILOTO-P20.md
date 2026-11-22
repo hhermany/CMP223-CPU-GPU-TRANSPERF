@@ -872,3 +872,31 @@ para fechar 15.
 - **R-012.** Os gráficos de cada job usam o tema e a legenda comuns; a preparação copia `tema.R` para o snapshot.
 - **Testes locais:** TESTE_VERIFICACAO_OK e TESTE_HOSTS_AUTO_OK, com quatro casos negativos novos. O primeiro teste
   pegou um erro meu (variável fora de escopo no worker) antes de qualquer envio ao PCAD.
+
+## 22/11/2026, 13:20: resultado do piloto do aquecimento e do teste em hardware
+
+- **Piloto do aquecimento** (`~/cmp223-etapa3-runs/piloto-aquecimento-20261122`):
+  - beagle, blaise, lunaris e sirius completos, 5 jobs cada (1 job da blaise reprovado por R1/R2, mantido);
+  - grace2 ainda na fila (job 839543, pendente);
+  - análise pela regra registrada antes da coleta (`entrega-e3/R/escolher_aquecimento.R`, job 839618; F7 e CSVs em
+    `analise/`).
+- **Resultado da regra, sem mudá-la:** `R_CAMPANHA3=indefinido`. Com 5 passadas, a 1ª repetição formal ainda fica
+  acima do nível normal em dois hosts. Pela regra, a decisão volta ao autor.
+
+  | host | R pela regra | extremas na 1ª formal | nível normal (reps 11–30) |
+  |---|---|---|---|
+  | beagle | indefinido | 6,62% | 6,00% |
+  | blaise | indefinido | 6,25% | 5,00% |
+  | lunaris | 1 | 1,00% | 1,38% |
+  | sirius | 0 | 1,38% | 2,25% |
+
+- **O que a F7 mostra (fato, sem interpretação):**
+  - na beagle e na blaise, a 1ª passada de aquecimento tem 12% e 14% de medidas extremas;
+  - da 2ª passada em diante, a taxa fica perto de 6–8%, e depois cai devagar ao longo das repetições formais 1 a 10;
+  - na lunaris e na sirius não há efeito visível.
+- **Teste em hardware do workload sem lista fixa:**
+  - **beagle** (839559, host conhecido): CUDA, referência existente (GPU 0000:05:00.0, sem referência criada),
+    preflight sem falha, a mesma GPU nas 4.800 linhas, aquecimento separado (320 linhas), aprovado (R1 1,25%),
+    gráficos gerados, `.sha256` OK.
+  - **sirius** (839560, tratada como host novo): HIP detectado, `referencia-criada.json` com GPU 0000:0b:00.0 (a
+    mesma das campanhas), preflight sem falha, aprovado, `.sha256` OK.
