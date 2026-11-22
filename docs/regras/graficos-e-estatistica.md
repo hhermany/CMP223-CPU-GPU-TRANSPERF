@@ -194,7 +194,8 @@ Figuras (`entrega-e3/R/competicao.R`, geradas por `construir.sbatch` e `compleme
 | F9 `F9-posicao-por-tamanho` | em que tamanho o líder muda | posições e grupos; não serve para ler valores |
 
 Regras comuns: "empate" não existe. O **1º grupo** é o líder mais os hosts sem diferença detectada **para o líder**:
-Welch nas médias de job, com correção de Holm na família da condição (R-001). Os vizinhos não são encadeados, porque
+Welch nas médias de job; a família da condição são os 55 pares de hosts, corrigidos por Holm uma vez, antes de
+selecionar pelo ranking (R-001). Os IC95% desenhados são individuais; a classificação usa os p ajustados. Os vizinhos não são encadeados, porque
 A ≈ B e B ≈ C não implica A ≈ C (R-003). O 1º grupo aparece em vermelho. F5 (vazão por tamanho, um painel por host) e F6 (mesma GPU)
 continuam para mostrar a forma de cada host.
 

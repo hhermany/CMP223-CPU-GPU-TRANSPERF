@@ -11,7 +11,7 @@
 #     Buffer grande (256 MiB): vazão a partir de zero, com o teto do enlace. Buffer pequeno (4 KiB): tempo a partir de
 #     zero (a vazão de todos fica perto de zero). São pontos, não curvas: os 11 hosts cabem sem cruzar.
 # F9: em qual momento: posição (1 a 11) de cada host em cada tamanho; em vermelho o 1º grupo (sem diferença detectada
-#     para o líder, Welch com Holm). Fora do corpo do relatório (decisão do autor, 22/11).
+#     para o líder, Welch, Holm nos 55 pares). Fora do corpo do relatório (decisão do autor, 22/11).
 # Uso: Rscript entrega-e3/R/competicao.R <ranking-host-condicao.csv> <medias-por-job.csv> <hardware.csv> <saida>
 suppressMessages({library(readr); library(dplyr); library(ggplot2)})
 source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "tema.R"))
@@ -25,7 +25,7 @@ nome <- hw |> transmute(host, rotulo = sprintf("%s · %s · Gen%d ×%d", host, g
 cond <- function(m, d) paste(m, ifelse(d == "H2D", "CPU→GPU", "GPU→CPU"))
 
 # 1º grupo (R-001, R-003): o líder e os hosts sem diferença detectada PARA O LÍDER (Welch com correção de Holm na
-# família da condição), calculado em sumarios.R (coluna primeiro_grupo). Não se formam grupos encadeando vizinhos.
+# família dos 55 pares da condição), calculado em sumarios.R (coluna primeiro_grupo). Não se formam grupos encadeando vizinhos.
 g <- r |> filter(k == 1) |> mutate(grupo = ifelse(primeiro_grupo, 1L, 2L)) |>
   left_join(nome, by = "host") |>
   mutate(vazao = gbs(bytes, media), v_inf = gbs(bytes, ic_sup), v_sup = gbs(bytes, ic_inf),
@@ -39,7 +39,7 @@ f8 <- function(B, vazao_no_eixo) {
     mutate(x = if (vazao_no_eixo) vazao else media, x_inf = if (vazao_no_eixo) v_inf else ic_inf,
            x_sup = if (vazao_no_eixo) v_sup else ic_sup) |> group_by(painel) |>
     mutate(y = factor(paste(rotulo, painel, sep = "@"), levels = paste(rotulo, painel, sep = "@")[order(rank)])) |> ungroup() |>
-    mutate(lider = ifelse(grupo == 1, "1º grupo (sem diferença detectada para o líder; Welch com Holm)", "demais"))
+    mutate(lider = ifelse(grupo == 1, "1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)", "demais"))
   j <- pj |> filter(k == 1, bytes == B, !reprovado) |> mutate(painel = cond(memoria, direcao),
                                                               x = if (vazao_no_eixo) gbs(bytes, media_job) else media_job) |>
     inner_join(d |> select(host, painel, y), by = c("host", "painel"))
@@ -51,12 +51,12 @@ f8 <- function(B, vazao_no_eixo) {
     facet_wrap(~painel, scales = "free_y", ncol = 2) +
     scale_y_discrete(limits = rev, labels = function(x) sub("@.*", "", x)) +
     scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03))) +
-    scale_colour_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch com Holm)" = "#C60000", "demais" = "#1E1E1E")) +
+    scale_colour_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = "#C60000", "demais" = "#1E1E1E")) +
     labs(x = if (vazao_no_eixo) "vazão efetiva B / tempo (GB/s)" else "tempo médio da transferência (µs)", y = NULL, colour = NULL,
          title = sprintf("Quem transfere mais rápido com B = %s (K = 1)", rot(B)),
          caption = legenda(if (vazao_no_eixo) "Ponto = B dividido pela média das médias de job (jobs aprovados); traço = IC95%; pontos cinza = cada job. Barra vertical cinza = banda de referência do enlace PCIe negociado."
                            else "Ponto = média das médias de job (jobs aprovados); traço = IC95%; pontos cinza = cada job. Em buffers pequenos o tempo é dominado pelo custo fixo de cada chamada, por isso o eixo é o tempo (menor = melhor).",
-                           "Hosts do mais rápido (topo) ao mais lento em cada painel; vermelho = líder e hosts sem diferença detectada para ele (Welch com correção de Holm por condição).",
+                           "Hosts do mais rápido (topo) ao mais lento em cada painel; vermelho = líder e hosts sem diferença detectada para ele (Welch, Holm nos 55 pares da condição).",
                            largura = 120)) +
     tema_cmp223(9) + theme(panel.grid.major.y = element_blank())
 }
@@ -77,7 +77,7 @@ p9 <- ggplot(d9, aes(tamanho, host, fill = grp)) +
   labs(x = "tamanho do buffer B", y = "host (do pior enlace, embaixo, ao melhor, em cima)", fill = NULL,
        title = "Posição de cada host em cada tamanho (K = 1)",
        caption = legenda("Número = posição no ranking pela média das médias de job (jobs aprovados; 1 = mais rápido).",
-                         "Vermelho = 1º grupo: o líder e os hosts sem diferença detectada para ele (Welch nas médias de job, correção de Holm por condição).",
+                         "Vermelho = 1º grupo: o líder e os hosts sem diferença detectada para ele (Welch nas médias de job, Holm nos 55 pares da condição).",
                          largura = 120)) +
   tema_cmp223(9) + theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank())
 ggsave(file.path(out, "F9-posicao-por-tamanho.pdf"), p9, width = 11, height = 7, device = cairo_pdf)
@@ -95,7 +95,7 @@ f10 <- function(m, dd, tamanhos, titulo) {
   d <- g |> filter(memoria == m, direcao == dd, bytes %in% tamanhos) |> group_by(bytes) |>
     mutate(dif = media - min(media), y = factor(paste(host, bytes), levels = paste(host, bytes)[order(-rank)]),
            txt = ifelse(rank == 1, paste0(fmt_t(media), "  (1º)"), paste0(fmt_t(media), "  (+", fmt_t(dif), ")")),
-           lider = ifelse(grupo == 1, "1º grupo (sem diferença detectada para o líder; Welch com Holm)", "demais"),
+           lider = ifelse(grupo == 1, "1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)", "demais"),
            painel = factor(paste("B =", rot(bytes)), levels = paste("B =", rot(sort(unique(bytes)))))) |> ungroup()
   j <- pj |> filter(k == 1, memoria == m, direcao == dd, bytes %in% tamanhos, !reprovado) |>
     inner_join(d |> select(host, bytes, y, painel), by = c("host", "bytes"))
@@ -107,7 +107,7 @@ f10 <- function(m, dd, tamanhos, titulo) {
     facet_wrap(~painel, scales = "free", ncol = length(tamanhos)) +
     scale_y_discrete(labels = function(x) sub(" [0-9]+$", "", x)) +
     scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .55)), labels = eixo_t) +
-    scale_fill_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch com Holm)" = "#C60000", "demais" = "grey70")) +
+    scale_fill_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = "#C60000", "demais" = "grey70")) +
     labs(x = "tempo médio da transferência (cada painel com a sua escala, sempre a partir de zero)", y = NULL, fill = NULL,
          title = titulo,
          caption = legenda("Barra = média das médias de job (jobs aprovados); traço = IC95%; pontos = cada job. Texto = tempo médio e, entre parênteses,",

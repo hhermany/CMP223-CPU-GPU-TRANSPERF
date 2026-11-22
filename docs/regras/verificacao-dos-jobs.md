@@ -30,8 +30,18 @@ Na Aula 22, as 30 repetições de uma condição só contam como réplicas se fo
 - sem aquecimento;
 - vindas de uma máquina sem problema.
 
-Isso se vê em quatro gráficos: sequence plot, lag plot, histograma e normal probability plot. O workload transforma
-cada gráfico numa conta com limite fixo, para a decisão não depender de quem olha.
+Isso se vê em quatro gráficos: sequence plot, lag plot, histograma e normal probability plot. Só **duas** contas
+decidem (R-011):
+
+- tendência (Spearman), do sequence plot;
+- dependência (lag 1), do lag plot.
+
+Elas entram em R1. A média do job contra os jobs anteriores entra em R2. Histograma, QQ, aquecimento, bimodalidade,
+outliers e COV também são calculados e gravados, mas são **informativos**: não reprovam nada.
+
+Por isso, um job aprovado **não** fica certificado como normal, independente ou sem aquecimento. A aprovação só diz
+que ele não passou dos limites fixados de tendência, dependência (R1) e deslocamento (R2). As demais propriedades
+ficam declaradas pelos números informativos e pelos gráficos.
 
 ## As contas (por condição: memória × tamanho × direção × K; 30 repetições na ordem em que rodaram)
 
@@ -39,9 +49,9 @@ cada gráfico numa conta com limite fixo, para a decisão não depender de quem 
 |---|---|---|
 | Sequence plot plano | tendência: correlação de Spearman entre a ordem de execução e o tempo | \|ρ\| > 0,467 (1%, n = 30) |
 | Lag plot sem desenho | dependência: autocorrelação entre repetições seguidas (lag 1) | \|r1\| > 2,576/√30 = 0,470 (1%) |
-| Aquecimento | 1ª repetição acima de Q3 + 3·IQR das outras | informativo |
-| Histograma | assimetria, bimodalidade, outliers de Tukey | informativo |
-| Variabilidade | COV = desvio / média | informativo |
+| Aquecimento | 1ª repetição acima de Q3 + 3·IQR das outras | informativo (não decide) |
+| Histograma e QQ | assimetria, bimodalidade, outliers de Tukey | informativo (não decide) |
+| Variabilidade | COV = desvio / média | informativo (não decide) |
 
 ## As regras de reprovação
 
