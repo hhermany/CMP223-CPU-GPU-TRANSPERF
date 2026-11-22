@@ -1,6 +1,9 @@
 # Robustez das conclusões (Aulas 21 e 22): três perguntas que o IC por si só não responde.
-#  1. Influência de um job: o resultado depende de um único job? Retira-se cada job (leave-one-job-out) e mede-se a
-#     maior mudança da média; o 1º lugar é "robusto" se, retirando qualquer job de qualquer host, continua à frente do 2º.
+#  1. Influência de um job: o resultado depende de um único job? Retira-se UM job de cada vez, de qualquer host
+#     (leave-one-job-out), e mede-se a maior mudança da média. O 1º lugar é "estável" se nenhuma retirada isolada troca o
+#     líder (R-016): nem tirar um job do líder o deixa atrás de outro host, nem tirar um job de outro host o põe à
+#     frente do líder. Como critério mais conservador, também se registra o antigo, que combina duas retiradas
+#     simultâneas (a pior do líder e a melhor do 2º): loo_max(líder) < loo_min(2º).
 #  2. Dependência entre jobs: o IC t supõe médias de job independentes. Mede-se a autocorrelação de lag 1 das médias de
 #     job na ordem de execução de cada host (só onde J >= 10); limite de 1%: |r1| > 2,576/sqrt(J).
 #  3. Meta de precisão: lista nominal de cada host × condição que não atingiu IC95% de até ±5% da média.
@@ -20,7 +23,11 @@ loo <- mj |> group_by(host, across(all_of(cond))) |>
             job_mais_influente = indice[which.max(abs((sum(m) - m) / (J - 1) - mean(m)))], .groups = "drop") |>
   mutate(mudanca_max_rel = pmax(media - loo_min, loo_max - media) / media)
 lid <- loo |> group_by(across(all_of(cond))) |> arrange(media, .by_group = TRUE) |>
-  summarise(lider = host[1], segundo = host[2], lider_robusto = loo_max[1] < loo_min[2], .groups = "drop")
+  summarise(lider = host[1], segundo = host[2],
+            # R-016: uma retirada só, de qualquer host
+            lider_estavel_um_job = loo_max[1] < min(media[-1]) & all(loo_min[-1] > media[1]),
+            # critério combinado (duas retiradas ao mesmo tempo), mais conservador; mantido e declarado como tal
+            lider_robusto_combinado = loo_max[1] < loo_min[2], .groups = "drop")
 write_csv(loo, file.path(tab, "robustez-loo.csv")); write_csv(lid, file.path(tab, "robustez-lider.csv"))
 
 # 2. lag 1 entre médias de job, na ordem de execução
@@ -48,7 +55,7 @@ res <- tibble(
   host_condicao = nrow(loo),
   loo_mudanca_max_mediana = median(loo$mudanca_max_rel), loo_mudanca_max = max(loo$mudanca_max_rel),
   loo_acima_5pct = sum(loo$mudanca_max_rel > 0.05),
-  condicoes = nrow(lid), lider_robusto_loo = sum(lid$lider_robusto),
+  condicoes = nrow(lid), lider_estavel_um_job = sum(lid$lider_estavel_um_job), lider_robusto_combinado = sum(lid$lider_robusto_combinado),
   lag_testadas = sum(!is.na(dep$r1)), lag_dependentes = sum(dep$dependente), lag_esperado_1pct = round(0.01 * sum(!is.na(dep$r1)), 1),
   precisao_falhas = nrow(falhas))
 write_csv(res, file.path(tab, "robustez-resumo.csv"))

@@ -57,3 +57,18 @@ por diferença, elas precisam virar diferença em µs ou ms com IC. Isso entra n
 ## Conferência obrigatória
 
 Antes de qualquer commit com figura: abrir o PNG e olhar a origem dos dois eixos. Uma figura nova entra nesta tabela.
+
+## Atlas histórico de 160 páginas (R-014, R-015; decisão de 22/11)
+
+O atlas de 160 páginas (uma por condição) gerado por `analysis/etapa3-revisao.R` é **apoio histórico** da revisão de
+21/11. Ele **não entra** no relatório, no material complementar nem nos slides:
+
+- usa os 442 jobs completos da campanha de 28/10, enquanto a base da E3 são os 406 aprovados;
+- tem eixos automáticos, sem origem em zero;
+- não declara campanha, filtro, J e n em cada página.
+
+O original fica preservado, sem regenerar. Um painel dele só pode ser usado se for regerado pelas regras vigentes
+(origem em zero, ou exceção declarada) e com campanha, base (todos ou aprovados), J e n na própria figura, sem
+misturar as duas bases. Exemplo de por que não misturar: na p. 157, Hype5/Cidia/Draco3 têm J = 23/41/93 no atlas e
+22/32/93 na F2, que usa os aprovados.
+
