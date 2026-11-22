@@ -919,3 +919,11 @@ para fechar 15.
 - **Script:** `entrega-e3/R/aquecimento_jain.R`, testado com dados sintéticos de transiente conhecido antes de rodar
   nos dados do piloto. A grace2 entra quando o piloto dela terminar; se ela mudar o R, o resultado é refeito pelo
   mesmo critério.
+
+## 22/11/2026, 14:10: resultado do critério de Jain (registrado às 14:00)
+
+- Job: `entrega-e3/R/aquecimento_jain.R` nos 4 hosts completos do piloto (5 jobs cada); saídas `jain-*.csv` e `F7b` em `analise/`.
+- **Resultado: joelho em l = 0 nos 4 hosts, R_CAMPANHA3 = 0.** Descartar o início do job muda a média geral em menos de 0,5% em todos.
+- Trajetória média (tempo da execução dividido pela mediana estável da condição): beagle 1,026 na 1ª passada contra 1,005 nas execuções 16 a 35; blaise 1,021 contra 1,007; lunaris e sirius sem excesso. O efeito existe na 1ª execução, mas é de 1% a 2% numa execução de 35 e não altera a estimativa.
+- Cada condição continua com os 5 aquecimentos próprios antes de ser medida (protocolo da E2, `warmup` do plano). R = 0 significa nenhuma passada completa extra pela grade.
+- A grace2 (piloto na fila) entra quando terminar, pelo mesmo critério; se o joelho dela passar de 0, o R da campanha muda.
