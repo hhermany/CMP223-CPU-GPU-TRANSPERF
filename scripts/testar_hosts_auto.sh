@@ -178,5 +178,15 @@ f = glob.glob(sys.argv[1] + '/results/*/*/result.json')[0]; r = json.load(open(f
 PY
 checa "reverificação falha quando um job completo não tem decisão gravada (R-006)" "! python3 $R/scripts/reverificar_campanha.py $T/run3 > $T/rev3.txt && grep -q SEM_DECISAO $T/rev3.txt"
 
+echo "== 6. nó ARM (como a grace2): o pacote R não roda; o job mede, decide e termina, e o gráfico fica adiado"
+python3 - $T/repo/workflow/teste-local.json <<'PY'
+import json, sys; p = json.load(open(sys.argv[1])); p['verificacao']['graficos'] = True; json.dump(p, open(sys.argv[1], 'w'))
+PY
+(cd $T/repo && git add -A && git -c user.email=t@t -c user.name=t commit -qm 'teste parte 6: graficos ligados')
+cd $T/repo && python3 scripts/preparar_snapshot_piloto_v3.py . $T/run4 --plan workflow/teste-local.json --release workflow/liberacao-teste-local.json --hosts $NO > /dev/null 2>&1 || ruim "preparação da parte 6"
+( export CMP223_SYSFS=$T/sys SLURM_JOB_ID=900004 SLURM_ARRAY_TASK_ID=1 SLURM_JOB_PARTITION=novo CMP223_ARCH=aarch64
+  cd $T && timeout 1200 python3 run4/scripts/executar_piloto_v3.py --plan run4/workflow/teste-local.json --node $NO > job4.out 2> job4.err ); rc=$?
+checa "job no nó ARM terminou (rc=$rc), com decisão gravada e gráfico adiado" "[ $rc -eq 0 ] && python3 -c \"import json,glob;r=json.load(open(glob.glob('$T/run4/results/*/*/result.json')[0]));v=r['verificacao'];assert v['graficos'].startswith('adiado') and 'reprovado' in v\" && ls $T/run4/results/*/*/verificacao-graficos.args.json > /dev/null"
+
 echo; [ $falhas -eq 0 ] && echo "TESTE_HOSTS_AUTO_OK" || echo "TESTE_HOSTS_AUTO_FALHOU ($falhas)"
 rm -rf $T; exit $falhas

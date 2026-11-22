@@ -261,13 +261,22 @@ def collect(a,root,metadata,plan,cfg,index,job,out,source):
                 ('não aplicada: menos de 5 jobs anteriores' if v['R2_frac'] is None else pc(v['R2_frac'])+' das condições (limite '+pc(LIMITE_R2)+')')
             titulo=a.node+' · job '+job+' · índice '+str(index)+' · '+plan.get('campaign',CAMPAIGN)
             wf=campaigns[0].parent/'warmup-rounds.csv'
-            g=subprocess.run(['bash',str(root/'workflow/rscript-guix.sbatch'),str(root/'analysis/graficos_verificacao_job.R'),
-                str(campaigns[0]),str(wf) if wf.exists() else '-',str(out/'verificacao-graficos'),titulo,dec],
-                capture_output=True,text=True)
-            (out/'verificacao-graficos.log').write_text(g.stdout+g.stderr)
-            if g.returncode or not (out/'verificacao-graficos.png').exists():
-                raise RuntimeError('Verification plots failed; see verificacao-graficos.log')
-            result['verificacao']['graficos']='verificacao-graficos.pdf'
+            (out/'verificacao-graficos.args.json').write_text(json.dumps(dict(titulo=titulo,decisao=dec),ensure_ascii=False)+'\n')
+            # Os gráficos mostram a evidência e não decidem (R1/R2 já estão gravados acima). Por isso uma falha aqui não
+            # derruba o job: a medição e a decisão ficam, e o gráfico é gerado depois num nó x86_64 por
+            # workflow/graficos-pendentes.sbatch. O pacote R (Guix) é x86_64; num nó ARM (grace2) nem se tenta.
+            import platform
+            arq=os.environ.get('CMP223_ARCH') or platform.machine()   # CMP223_ARCH: só para o teste local
+            if arq!='x86_64':
+                (out/'verificacao-graficos.log').write_text(f'pacote R x86_64 indisponível em {arq}; gráfico adiado\n')
+                result['verificacao']['graficos']='adiado: arquitetura '+arq
+            else:
+                g=subprocess.run(['bash',str(root/'workflow/rscript-guix.sbatch'),str(root/'analysis/graficos_verificacao_job.R'),
+                    str(campaigns[0]),str(wf) if wf.exists() else '-',str(out/'verificacao-graficos'),titulo,dec],
+                    capture_output=True,text=True)
+                (out/'verificacao-graficos.log').write_text(g.stdout+g.stderr)
+                ok=not g.returncode and (out/'verificacao-graficos.png').exists()
+                result['verificacao']['graficos']='verificacao-graficos.pdf' if ok else 'falhou: ver verificacao-graficos.log; gerar depois'
     (out/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 

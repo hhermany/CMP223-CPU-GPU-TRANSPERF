@@ -1005,3 +1005,31 @@ para fechar 15.
   - separar estrutura entre jobs e dentro do job;
   - registrar as falhas de precisão e a sensibilidade;
   - não atribuir causa física (NUMA, clock, driver) aos picos sem teste controlado.
+
+## 22/11/2026, 19:40: conferência da campanha 3; falha da grace2 no piloto e correção
+
+- **Campanha 3, primeira conferência:** 59 jobs completos em 8 hosts (beagle 3, blaise 6, cidia 5, draco3 3,
+  lunaris 14, saude 7, sirius 12, tupi4 9). Em todos:
+  - preflight sem falha, a mesma GPU nas 4.800 linhas e nenhuma passada extra de aquecimento (R = 0);
+  - semente = 3300000 + índice + 1000 × grupo;
+  - pacote com `.sha256` válido e gráficos de verificação gerados;
+  - o próximo índice encadeado na fila.
+  - A sirius já completou os 12 jobs, todos aprovados.
+  - Reprovados por R1/R2 até aqui: 10 de 59 (blaise 2, draco3 2, lunaris 2, saude 3, tupi4 1), guardados e com
+    reposição automática. A taxa por host vai para o relatório; nenhum critério foi mudado.
+  - A poti2 continua fora do ar, e a hype5 espera recurso.
+- **Piloto da grace2 (job 839543):** mediu tudo, mas o job falhou nos gráficos de verificação.
+  - Causa: o pacote R do Guix é x86_64 e a grace2 é ARM (aarch64).
+  - Pela regra "falha interrompe o host", os outros 4 jobs não rodaram. A campanha 3 da grace2 teria o mesmo problema.
+- **Correção do workload:**
+  - os gráficos não decidem (R-011), então uma falha neles não derruba mais o job: a medição e a decisão R1/R2 ficam
+    gravadas;
+  - num nó que não é x86_64 o gráfico é adiado sem tentar, e `workflow/graficos-pendentes.sbatch` gera depois, num nó
+    x86_64, os gráficos que faltarem, com `.sha256` próprio e fora do pacote selado do job;
+  - teste novo (parte 6 de `testar_hosts_auto.sh`): job num nó ARM simulado termina com a decisão gravada e o gráfico
+    adiado.
+- **Próximo:**
+  1. novo snapshot do piloto só da grace2, com o código corrigido;
+  2. Jain na grace2;
+  3. se o joelho for 0, snapshot da campanha 3 só da grace2 (mesmo plano, mesmas sementes) e submissão.
+  - Os dados do job 839543, que falhou, ficam guardados e não entram na análise do piloto.
