@@ -1040,3 +1040,15 @@ para fechar 15.
 - **Taxa de reprovação alta na saude (13 de 23) e na blaise (8 de 17).** Na campanha de 28/10 a saude já reprovava 9 de 22 por deriva ao longo do job. A reposição é limitada a 25% de J; se o host terminar com menos jobs aprovados que J, a precisão alcançada é declarada. Nenhum critério foi mudado.
 - **Piloto da grace2** (snapshot novo, código 4c0f2b1): 5 jobs completos, aprovados, gráficos adiados (ARM). Jain: joelho em l = 0, R = 0 (trajetória 1,004 na 1ª execução). R = 0 vale para os 5 hosts do piloto.
 - **Grace2 na campanha 3:** snapshot `~/cmp223-etapa3-runs/campanha3-grace2-20261122` (mesmo plano, mesmas sementes, só grace2), job 839824 encadeado. Gráficos pendentes do piloto da grace2: job 839825 (nó x86_64).
+
+## 22/11/2026, 23:10: saude e blaise precisam de ajuste? Diagnóstico das reprovações
+
+Conta: `analysis/diagnostico_reprovacoes.py` (só lê os dados; saída em `campanha3-20261122/diagnostico/`). Base: jobs com decisão até 23/11 03:00 UTC.
+
+- **Por que reprovam:** quase só R1, por tendência. Na saude, 16 de 28 jobs; nos reprovados, mediana de 17,8% das condições com tendência (o acaso daria ~1%). Na blaise, 8 de 17; mediana de 11,6%.
+- **Onde:** o tempo cai ao longo do job (ρ < 0 em 301 de 406 marcações na saude e em 138 de 162 na blaise), sobretudo nos tamanhos pequenos (saude: 277 pequenos, 139 médios, 51 grandes). É um padrão do host, não ruído.
+- **Tamanho prático:** a deriva (10 últimas menos 10 primeiras repetições) tem mediana de 2,0% (saude) e 2,8% (blaise) nas condições marcadas, abaixo da meta de 5%. O Spearman detecta que há tendência, não o tamanho dela.
+- **Viés da exclusão:** média dos reprovados menos média dos aprovados, por condição: mediana -0,00% na saude (p10 -0,5%, p90 0,7%) e +0,19% na blaise (p90 1,4%). Excluir os reprovados não desloca a estimativa; só custa precisão.
+- **Precisão (meta do plano: semi-amplitude do IC95% <= 5%):** com os aprovados, 159 de 160 condições na saude (12 jobs; pior 6,3%) e 160 de 160 na blaise (9 jobs; pior 4,0%). Com todos os jobs, 160 de 160 nos dois.
+
+**Decisão:** nenhum ajuste na campanha 3. Critérios: (1) as regras R1/R2 e o teto de reposição foram fixados antes da coleta; mudar depois de ver os dados é decisão post hoc (Simmons et al. 2011; Gelman e Loken 2013) e não é feito; (2) a meta de precisão do plano é atingida; (3) a exclusão não enviesa a estimativa. Vai para o relatório: a taxa de reprovação por host, o padrão (queda do tempo ao longo do job nos tamanhos pequenos), a condição da saude fora da meta e a análise de sensibilidade com todos os jobs (já prevista no plano). Limite declarado de R1: reprova por significância estatística, não por tamanho do efeito.
