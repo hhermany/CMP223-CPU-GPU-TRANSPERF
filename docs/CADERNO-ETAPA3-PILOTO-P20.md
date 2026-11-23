@@ -1033,3 +1033,10 @@ para fechar 15.
   2. Jain na grace2;
   3. se o joelho for 0, snapshot da campanha 3 só da grace2 (mesmo plano, mesmas sementes) e submissão.
   - Os dados do job 839543, que falhou, ficam guardados e não entram na análise do piloto.
+
+## 22/11/2026, 21:45: campanha 3 (2ª conferência) e grace2
+
+- **Campanha 3:** nenhum job falhou. Completos/reprovados por host: beagle 10/1, blaise 17/8, cidia 16/1, draco3 11/4, lunaris 32/4, saude 23/13, sirius 12/0, tupi4 40/6. Em todos: preflight sem falha, mesma GPU nas 4.800 linhas, semente pela regra, `.sha256` OK e gráficos gerados. A poti2 segue fora do ar e a hype5 espera recurso.
+- **Taxa de reprovação alta na saude (13 de 23) e na blaise (8 de 17).** Na campanha de 28/10 a saude já reprovava 9 de 22 por deriva ao longo do job. A reposição é limitada a 25% de J; se o host terminar com menos jobs aprovados que J, a precisão alcançada é declarada. Nenhum critério foi mudado.
+- **Piloto da grace2** (snapshot novo, código 4c0f2b1): 5 jobs completos, aprovados, gráficos adiados (ARM). Jain: joelho em l = 0, R = 0 (trajetória 1,004 na 1ª execução). R = 0 vale para os 5 hosts do piloto.
+- **Grace2 na campanha 3:** snapshot `~/cmp223-etapa3-runs/campanha3-grace2-20261122` (mesmo plano, mesmas sementes, só grace2), job 839824 encadeado. Gráficos pendentes do piloto da grace2: job 839825 (nó x86_64).
