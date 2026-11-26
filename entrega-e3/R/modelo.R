@@ -123,14 +123,17 @@ write_csv(uso, file.path(tab, "modelo-predicao-64KiB.csv"))
 #     M6: tempo × K com B = 1 KiB (regime das chamadas: inclinação = α), eixos a partir de zero.
 banda <- function(dados, grade, xvar, escala) {
   dados |> group_by(host) |> group_modify(function(g, key) {
-    f <- ajusta(g); nd <- grade
+    # modelo corrigido (seção 7): custo por chamada por classe de tamanho do pedaço
+    g <- g |> mutate(cls = factor(pmin(pmax(round(log(bytes / k / 1024, 4)), 0), 5), levels = 0:5))
+    f <- lm(us ~ k:cls + bytes, data = g, weights = 1 / us^2)
+    nd <- grade |> mutate(cls = factor(pmin(pmax(round(log(bytes / k / 1024, 4)), 0), 5), levels = 0:5))
     pf <- predict(f, nd); w <- 1 / pf^2
     ic <- predict(f, nd, interval = "confidence"); ip <- predict(f, nd, interval = "prediction", weights = w)
     tibble(nd, fit = ic[, 1], ic_inf = ic[, 2], ic_sup = ic[, 3], ip_inf = ip[, 2], ip_sup = ip[, 3])
   }) |> ungroup() |> mutate(across(c(fit, ic_inf, ic_sup, ip_inf, ip_sup), ~ .x / escala), host = factor(host, ordem))
 }
 ph <- mj |> filter(memoria == "pinned", direcao == "H2D")
-legm <- function(...) legenda(..., "Pinned, CPU→GPU, jobs aprovados; ajuste ponderado (peso 1/t²) com todos os jobs. Ponto = média de um job; linha = modelo; faixa escura = IC95% da média; faixa clara = intervalo de predição de 95% para a próxima cópia. Só dentro da faixa medida.", largura = 120)
+legm <- function(...) legenda(..., "Pinned, CPU→GPU, jobs aprovados; modelo corrigido (custo por chamada por classe de tamanho do pedaço), ajuste ponderado (peso 1/t²) com todos os jobs. Ponto = média de um job; linha = modelo; faixa escura = IC95% da média; faixa clara = intervalo de predição de 95% para a próxima cópia. Só dentro da faixa medida.", largura = 120)
 g5 <- banda(ph, data.frame(k = 1, bytes = seq(2^20, 2^28, length.out = 60)), "bytes", 1000) |> mutate(MiB = bytes / 2^20)
 p5 <- ggplot(g5, aes(MiB)) +
   geom_ribbon(aes(ymin = pmax(ip_inf, 0), ymax = ip_sup), fill = "#F4B6B6") + geom_ribbon(aes(ymin = pmax(ic_inf, 0), ymax = ic_sup), fill = "#C60000", alpha = .5) +
