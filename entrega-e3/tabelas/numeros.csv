@@ -364,6 +364,9 @@ nXvalPagMax,"4,0",xval-vs-formal.csv (etapa3-formal)
 nXvalPequenoNVIDIAMediana,"1,1",xval-vs-formal.csv (etapa3-formal)
 nXvalPequenoAMDMin,"19,6",xval-vs-formal.csv (etapa3-formal)
 nXvalPequenoAMDMax,"25,7",xval-vs-formal.csv (etapa3-formal)
+nLimiarPUmN,1,limiar-P1.csv
+nLimiarPUmTotal,1,limiar-P1.csv
+nLimiarPUmLista,"Grace2 (de 20 a 24~KiB, 0,51~$\mu$s)",limiar-P1.csv
 nCampanha,campanha3-20261122,argumento
 nJobsAprovados,428,precisao-por-host.csv
 nJMin,9,precisao-por-host.csv
