@@ -63,8 +63,38 @@ desvio em %, histogramas começando no quantil 0,5%, tamanho em escala log). Ant
    campanha 2).
 9. **Picos múltiplos.** Separar picos entre jobs de picos dentro do job. Nunca atribuir uma causa física (NUMA,
    clock, driver) sem um teste controlado.
-10. **Modelo de custo** t = c0 + α·K + B/β: só vale como aproximação. Mudanças de regime, como a Draco3 com
-    parcelas de 16 KiB, e o diagnóstico de resíduos entram depois das aulas de regressão (23 a 30/11).
+10. **Modelo de custo** t = c0 + α·K + B/β (regras da seção "Regressão" abaixo, Aulas 23 a 25). Só vale como
+    aproximação dentro da faixa medida. Mudanças de regime, como a Draco3 com parcelas de 16 KiB ou a pageable com
+    dois regimes, são testadas como modelos aninhados, não escolhidas a olho.
+
+## Regressão e modelo linear (Aulas 23, 24 e 25; Jain, caps. 14 e 15)
+
+O que as aulas pedem e como se aplica ao modelo t = c0 + α·K + B/β (`entrega-e3/R/modelo.R`):
+
+1. **Mínimos quadrados em y** (Aula 23): o projeto controla B e K e mede o tempo com ruído; por isso `lm(t ~ k + bytes)`.
+   O modelo é linear nos parâmetros: c0 é o intercepto (custo fixo), α o coeficiente de K (custo por chamada) e 1/β
+   o coeficiente de B (tempo por byte). A forma vem do conhecimento do sistema (custo fixo + tamanho/banda), não de um
+   polinômio escolhido porque ajusta (Aula 25, parcimônia).
+2. **Heterocedasticidade** (Aulas 24 e 25): o tempo vai de microssegundos a centenas de milissegundos e o ruído é
+   relativo; o resíduo em escala absoluta forma um funil. Remédio da aula: mínimos quadrados ponderados com peso
+   1/t² (erro relativo constante). É o ajuste já usado; o diagnóstico mostra se o peso resolveu.
+3. **Quatro gráficos de diagnóstico** (Aula 24), sobre os resíduos padronizados do ajuste ponderado: resíduo × valor
+   ajustado (linearidade), Q-Q normal (normalidade), escala-locação (variância) e resíduo × ordem de execução do job
+   (independência). Sem esses gráficos, o modelo não é usado. Um R² alto não valida o modelo (Anscombe).
+4. **IC dos coeficientes** com `confint()` (Aula 23) só quando o diagnóstico não mostrar violação forte; caso
+   contrário, a qualidade é julgada pelo erro de previsão em jobs não usados no ajuste (validação já adotada).
+5. **IC da média × intervalo de predição** (Aula 24): para dizer "quanto vai levar a próxima cópia", usar o intervalo
+   de predição (`predict(..., interval = "prediction")`), que nunca fica mais estreito que o ruído do sistema.
+6. **Não extrapolar** (Aula 24): o modelo só vale de 1 KiB a 256 MiB e K de 1 a 64. Fora disso, medir.
+7. **Host como preditor categórico e interação** (Aula 25, exemplo das duas redes: intercepto ≈ latência,
+   inclinação ≈ 1/banda): `t ~ (k + bytes) * host`, com `factor(host)`, contra o modelo aditivo `t ~ k + bytes + host`,
+   por teste F entre modelos aninhados (`anova(m1, m2)`) e AIC. Interação significativa = cada host tem o seu custo
+   fixo e a sua banda; é a justificativa formal de ler o host em cada condição (item 34).
+8. **Parcimônia** (Aula 25): um termo só fica se removê-lo piora o ajuste (teste F entre aninhados, R² ajustado,
+   AIC). Vale para os dois regimes da memória pageable.
+9. **Fatores como `factor()`** (Aula 25): B e K na alocação de variação entram como categorias, nunca como 1, 2, 3.
+   O fatorial é uma regressão; a alocação de variação é a coluna Sum Sq de `anova()`.
+10. A Aula 25 é de 30/11: o material foi recebido antes; o que vier dela é conferido depois da aula.
 
 ## Arte de apresentar dados (Aula 19, `aula19-viz`)
 

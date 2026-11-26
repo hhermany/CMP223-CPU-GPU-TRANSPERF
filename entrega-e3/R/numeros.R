@@ -166,6 +166,35 @@ put("nVazaoCidia", virg(vz[["cidia"]], 1), "ficha-hosts.csv"); put("nVazaoSaude"
 put("nVazaoSaudeMenosCidia", virg(vz[["saude"]] - vz[["cidia"]], 1), "ficha-hosts.csv")
 put("nMetaAtingidaPct", pct(dec$meta_5pct_atingida / dec$host_condicao), "decisoes-ranking.csv")
 
+# Modelo linear (modelo.R, Aulas 23 a 25)
+if (file.exists(file.path(tab, "modelo-coeficientes.csv"))) {
+  mc <- rd("modelo-coeficientes.csv"); nv <- mc |> filter(memoria == "pinned", !host %in% amd)
+  am <- mc |> filter(memoria == "pinned", host %in% amd)
+  put("nModAlfaMin", virg(min(mc$alfa_us[mc$memoria == "pinned"]), 1), "modelo-coeficientes.csv")
+  put("nModAlfaMax", virg(max(mc$alfa_us[mc$memoria == "pinned"]), 1), "modelo-coeficientes.csv")
+  put("nModBetaMin", virg(min(mc$beta_GBs[mc$memoria == "pinned"]), 1), "modelo-coeficientes.csv")
+  put("nModBetaMax", virg(max(mc$beta_GBs[mc$memoria == "pinned"]), 1), "modelo-coeficientes.csv")
+  for (d in c("H2D", "D2H")) {
+    dn <- c(H2D = "HtwoD", D2H = "DtwoH")[d]; x <- nv |> filter(direcao == d)
+    put(paste0("nModErroNVIDIA", dn, "Min"), pct(min(x$erro_rel_mediano_retidos)), "modelo-coeficientes.csv")
+    put(paste0("nModErroNVIDIA", dn, "Max"), pct(max(x$erro_rel_mediano_retidos)), "modelo-coeficientes.csv")
+  }
+  put("nModErroAMDMin", pct(min(am$erro_rel_mediano_retidos)), "modelo-coeficientes.csv")
+  put("nModErroAMDMax", pct(max(am$erro_rel_mediano_retidos)), "modelo-coeficientes.csv")
+  put("nModErroNVIDIAMaxGeral", pct(max(nv$erro_rel_mediano_retidos)), "modelo-coeficientes.csv")
+  put("nModAlfaICLarguraMax", pct(max((nv$alfa_sup - nv$alfa_inf) / 2 / nv$alfa_us)), "modelo-coeficientes.csv")
+  mi <- rd("modelo-interacao-host.csv")
+  put("nModInteracaoFMin", virg(min(mi$F), 0), "modelo-interacao-host.csv")
+  pm <- max(mi$p); put("nModInteracaoPMax", if (pm < 1e-6) "$< 10^{-6}$" else virg(pm, 3), "modelo-interacao-host.csv")
+  put("nModInteracaoAICMenor", sum(mi$AIC_interacao < mi$AIC_aditivo), "modelo-interacao-host.csv")
+  mr <- rd("modelo-regimes-pageable.csv")
+  put("nModRegimesMelhor", sum(mr$p < 0.01 & mr$AIC_dois < mr$AIC_um), "modelo-regimes-pageable.csv")
+  put("nModRegimesTotal", nrow(mr), "modelo-regimes-pageable.csv")
+  dgn <- rd("modelo-diagnostico.csv") |> filter(memoria == "pinned", direcao == "H2D")
+  put("nModResAcimaDoisMax", pct(max(dgn$frac_res_acima_2)), "modelo-diagnostico.csv")
+  put("nModCorOrdemMaxAbs", virg(max(abs(dgn$cor_res_ordem)), 2), "modelo-diagnostico.csv")
+}
+
 # Aquecimento: sensibilidade sem a 1ª repetição (aquecimento.R)
 put("nAqPosicoesIguais", int(sum(aq$rank_30 == aq$rank_sem_rep1)), "aquecimento-sensibilidade.csv")
 put("nAqDentroIC", int(sum(aq$dentro_do_ic)), "aquecimento-sensibilidade.csv")

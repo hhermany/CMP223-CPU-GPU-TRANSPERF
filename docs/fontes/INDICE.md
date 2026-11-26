@@ -25,7 +25,7 @@ grep -il "blocking" ~/cmp223-fontes/texto/*.txt
 
 ## Aulas: encontro do cronograma × arquivo
 
-Os números nos nomes dos arquivos não coincidem com os números dos encontros. Vale a data do cronograma.
+Até a aula 22, os números nos nomes dos arquivos não coincidem com os números dos encontros; a partir da aula 23, coincidem. Vale sempre a data do cronograma: as anotações do autor têm a data no nome (`AULA dd-mm`), e o cronograma liga a data ao encontro e ao PDF.
 
 | Data | Enc. | Assunto | Arquivos (`texto/` tem o .txt de cada um) |
 |---|---|---|---|
@@ -44,9 +44,9 @@ Os números nos nomes dos arquivos não coincidem com os números dos encontros.
 | 26/10 | 17 | A arte da apresentação de dados; checklist de bons gráficos | `aula19-viz`, `aula19-pdf2` (checklist), `aula19-pdf3`, `aula19_deck3`, `aula19_deck3-2` |
 | 16/11 | 21 | Sumário de dados medidos: média, mediana, COV, SIQR, quantis | `aula20-stat`, `aula20-introduction_to_statistics_part1` |
 | 18/11 | 22 | Comparar alternativas com IC; blocking; verificação das medidas | `aula21-introduction_to_statistics_part1`, `aula21-Art-reppar2016`, `aula22-3_introduction_to_statistics_part2` |
-| 23/11 | 23 | Regressão linear simples | a receber |
-| 25/11 | 24 | Diagnóstico do modelo linear | a receber |
-| 30/11 | 25 | Modelos lineares múltiplos; fatorial 2^k como regressão | a receber |
+| 23/11 | 23 | Regressão linear simples: mínimos quadrados em y, `lm()`, hipóteses do erro, IC dos coeficientes, linearizar com conhecimento do domínio (ex.: n³) | `original/Aulas/aula23-regressao-linear-pt-br.pdf` (o número do arquivo é o do encontro) |
+| 25/11 | 24 | Diagnóstico e uso do modelo: 4 gráficos de resíduos (× x/ajustado, Q-Q, escala-locação, × ordem de execução), R² não valida o modelo, Anscombe, IC da média × intervalo de predição, não extrapolar | `original/Aulas/aula24-diagnostico-modelo-linear-pt-br.pdf` |
+| 30/11 | 25 | Modelos lineares múltiplos: fórmulas do R, preditor categórico (`factor`), interação (intercepto ≈ latência, inclinação ≈ 1/banda), 2^k como regressão, log-log, heterocedasticidade (log, pesos, réplicas), parcimônia (R² ajustado, AIC, teste F entre modelos aninhados), multicolinearidade, LOESS só para explorar | `original/Aulas/aula25-modelos-lineares-pt-br.pdf` (material recebido antes da aula) |
 | 02 a 09/12 | 26 a 28 | Simulação, SimGrid | a receber (fora do escopo do trabalho, que é de medição) |
 
 ## Anotações do autor (`original/Anotacoes/`)
@@ -63,3 +63,5 @@ Os números nos nomes dos arquivos não coincidem com os números dos encontros.
 ## Livro-base
 
 Jain, R. *The Art of Computer Systems Performance Analysis*. Wiley, 1991. ISBN 0471503363.
+
+Anotações dos encontros 23 (23/11) e 24 (25/11): nenhum arquivo `AULA 23-11` ou `AULA 25-11` recebido até 26/11.

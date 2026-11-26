@@ -1,0 +1,113 @@
+# Modelo linear de custo t = c0 + α·K + B/β, revisto com as Aulas 23, 24 e 25 (Jain, caps. 14 e 15).
+# Regras em docs/regras/graficos-e-estatistica.md, seção "Regressão e modelo linear".
+#  - unidade: média de cada job aprovado em cada condição (B, K), por host × memória × direção;
+#  - ajuste por mínimos quadrados ponderados, peso 1/t² (erro relativo constante; remédio da heterocedasticidade);
+#  - ajuste nos jobs de índice ímpar, erro de previsão nos de índice par (validação fora do ajuste);
+#  - IC95% dos coeficientes (confint), R² e R² ajustado (só como descrição: R² não valida o modelo);
+#  - diagnóstico dos resíduos padronizados: × tamanho (linearidade), Q-Q (normalidade), escala-locação (variância),
+#    × ordem de execução do job (independência);
+#  - host como fator categórico: interação (k + bytes) × host contra o aditivo, teste F entre aninhados e AIC;
+#  - memória pageable: um regime contra dois regimes de tamanho (corte escolhido por AIC nos jobs de ajuste), teste F;
+#  - exemplo de uso: intervalo de predição contra IC da média num tamanho dentro da faixa medida.
+# Uso: Rscript entrega-e3/R/modelo.R <dir-verificacao> <hardware.csv> <tabelas> <figuras>
+invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))
+suppressMessages({library(readr); library(dplyr); library(tidyr); library(ggplot2)})
+source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "tema.R"))
+a <- commandArgs(trailingOnly = TRUE); ver <- a[1]; ordem <- read_csv(a[2], show_col_types = FALSE)$host; tab <- a[3]; fig <- a[4]
+ok <- read_csv(file.path(ver, "verificacao-jobs.csv"), show_col_types = FALSE) |> filter(!reprovado) |> select(host, indice)
+mj <- read_csv(file.path(ver, "verificacao-amostras.csv.gz"), show_col_types = FALSE) |>
+  semi_join(ok, by = c("host", "indice")) |>
+  group_by(host, indice, memoria, direcao, bytes, k) |> summarise(us = mean(ms) * 1000, .groups = "drop") |>
+  mutate(ajuste = indice %% 2 == 1)
+ajusta <- function(d) lm(us ~ k + bytes, data = d, weights = 1 / us^2)
+
+# 1. Coeficientes, IC, R² e erro de previsão nos jobs retidos
+coefs <- mj |> group_by(host, memoria, direcao) |> group_modify(function(g, key) {
+  f <- ajusta(g |> filter(ajuste)); ci <- suppressMessages(confint(f)); s <- summary(f)
+  te <- g |> filter(!ajuste); er <- abs(predict(f, te) - te$us) / te$us
+  tibble(n_ajuste = sum(g$ajuste), n_retidos = nrow(te),
+         c0_us = coef(f)[["(Intercept)"]], c0_inf = ci["(Intercept)", 1], c0_sup = ci["(Intercept)", 2],
+         alfa_us = coef(f)[["k"]], alfa_inf = ci["k", 1], alfa_sup = ci["k", 2],
+         beta_GBs = 1e-3 / coef(f)[["bytes"]], beta_inf = 1e-3 / ci["bytes", 2], beta_sup = 1e-3 / ci["bytes", 1],
+         r2 = s$r.squared, r2_aj = s$adj.r.squared,
+         erro_rel_mediano_retidos = median(er), erro_rel_p90_retidos = quantile(er, .9))
+}) |> ungroup()
+write_csv(coefs, file.path(tab, "modelo-coeficientes.csv"))
+virg <- function(x, d = 1) formatC(x, format = "f", digits = d, decimal.mark = ",")
+tb <- coefs |> filter(memoria == "pinned") |> select(host, direcao, alfa_us, alfa_inf, alfa_sup, beta_GBs, erro_rel_mediano_retidos) |>
+  pivot_wider(names_from = direcao, values_from = c(alfa_us, alfa_inf, alfa_sup, beta_GBs, erro_rel_mediano_retidos)) |>
+  mutate(host = factor(host, ordem)) |> arrange(host)
+linhas <- with(tb, sprintf("%s & %s [%s; %s] & %s & %s\\%% & %s [%s; %s] & %s & %s\\%% \\\\", host,
+  virg(alfa_us_H2D), virg(alfa_inf_H2D), virg(alfa_sup_H2D), virg(beta_GBs_H2D), virg(100 * erro_rel_mediano_retidos_H2D),
+  virg(alfa_us_D2H), virg(alfa_inf_D2H), virg(alfa_sup_D2H), virg(beta_GBs_D2H), virg(100 * erro_rel_mediano_retidos_D2H)))
+writeLines(c("% Gerado por entrega-e3/R/modelo.R (memória pinned; ajuste nos jobs ímpares, erro nos pares; jobs aprovados).",
+  "\\begin{tabular}{lrrrrrr}", "\\toprule",
+  " & \\multicolumn{3}{c}{CPU$\\rightarrow$GPU (H2D)} & \\multicolumn{3}{c}{GPU$\\rightarrow$CPU (D2H)} \\\\",
+  "Host & $\\alpha$ ($\\mu$s, IC95\\%) & $\\beta$ (GB/s) & Erro & $\\alpha$ ($\\mu$s, IC95\\%) & $\\beta$ (GB/s) & Erro \\\\ \\midrule",
+  linhas, "\\bottomrule", "\\end{tabular}"), file.path(tab, "modelo.tex"))
+
+# 2. Diagnóstico dos resíduos padronizados (pinned, H2D; os demais casos ficam na tabela de resumo)
+dg <- mj |> filter(ajuste) |> group_by(host, memoria, direcao) |> group_modify(function(g, key) {
+  f <- ajusta(g); tibble(g, ajustado = fitted(f), res = rstandard(f))
+}) |> ungroup()
+resd <- dg |> group_by(host, memoria, direcao) |>
+  summarise(frac_res_acima_2 = mean(abs(res) > 2), frac_res_acima_3 = mean(abs(res) > 3),
+            cor_res_ordem = cor(res, indice, method = "spearman"),
+            cor_absres_ajustado = cor(abs(res), ajustado, method = "spearman"), .groups = "drop")
+write_csv(resd, file.path(tab, "modelo-diagnostico.csv"))
+tamanhos <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB", "4 MiB", "16 MiB", "64 MiB", "256 MiB")
+pd <- dg |> filter(memoria == "pinned", direcao == "H2D") |>
+  mutate(host = factor(host, ordem), tam = factor(tamanhos[log(bytes / 1024, 4) + 1], tamanhos), K = factor(k))
+leg <- function(...) legenda(..., "Resíduo padronizado do ajuste ponderado (peso 1/t²) nos jobs de índice ímpar; pinned, CPU→GPU; jobs aprovados.", largura = 120)
+p1 <- ggplot(pd, aes(tam, res, colour = K)) + geom_hline(yintercept = c(-2, 2), colour = "grey60", linetype = 2) + geom_hline(yintercept = 0, colour = "grey30") +
+  geom_jitter(width = .15, height = 0, size = .5, alpha = .5) + facet_wrap(~host, ncol = 4) +
+  labs(x = "tamanho do buffer (categoria)", y = "resíduo padronizado", colour = "K",
+       caption = leg("Linearidade: sem padrão em U ao longo do tamanho; a linha tracejada marca ±2.")) + tema_cmp223(9) +
+  theme(axis.text.x = element_text(angle = 90, vjust = .5, hjust = 1))
+p2 <- ggplot(pd, aes(sample = res)) + stat_qq(size = .5, alpha = .5) + stat_qq_line(colour = "#C60000") + facet_wrap(~host, ncol = 4) +
+  labs(x = "quantil teórico da normal", y = "quantil do resíduo padronizado",
+       caption = leg("Normalidade: pontos sobre a reta; curva nas pontas = caudas pesadas.")) + tema_cmp223(9)
+p3 <- ggplot(pd, aes(indice, res)) + geom_hline(yintercept = 0, colour = "grey30") + geom_point(size = .5, alpha = .4) +
+  facet_wrap(~host, ncol = 4, scales = "free_x") + scale_x_continuous(limits = c(0, NA)) +
+  labs(x = "ordem de execução (índice do job)", y = "resíduo padronizado",
+       caption = leg("Independência: sem ondas nem tendência ao longo da campanha.")) + tema_cmp223(9)
+p4 <- ggplot(pd, aes(ajustado / 1000, sqrt(abs(res)))) + geom_point(size = .5, alpha = .4) + facet_wrap(~host, ncol = 4, scales = "free_x") +
+  scale_x_continuous(limits = c(0, NA)) + scale_y_continuous(limits = c(0, NA)) +
+  labs(x = "tempo ajustado (ms)", y = "√|resíduo padronizado|",
+       caption = leg("Escala-locação: faixa de altura constante = variância relativa constante, o que o peso 1/t² pretende.")) + tema_cmp223(9)
+for (x in list(list(p1, "M1-residuo-por-tamanho"), list(p2, "M2-residuo-qq"), list(p3, "M3-residuo-por-ordem"), list(p4, "M4-escala-locacao"))) {
+  ggsave(file.path(fig, paste0(x[[2]], ".pdf")), x[[1]], width = 10, height = 7, device = cairo_pdf)
+  ggsave(file.path(fig, paste0(x[[2]], ".png")), x[[1]], width = 10, height = 7, dpi = 150)
+}
+
+# 3. Host como fator: interação (k + bytes) × host contra o modelo aditivo (Aula 25)
+inter <- mj |> filter(ajuste) |> mutate(host = factor(host)) |> group_by(memoria, direcao) |> group_modify(function(g, key) {
+  m_ad <- lm(us ~ k + bytes + host, data = g, weights = 1 / us^2)
+  m_in <- lm(us ~ (k + bytes) * host, data = g, weights = 1 / us^2)
+  av <- anova(m_ad, m_in)
+  tibble(F = av$F[2], gl_num = av$Df[2], gl_den = av$Res.Df[2], p = av$`Pr(>F)`[2],
+         AIC_aditivo = AIC(m_ad), AIC_interacao = AIC(m_in), r2aj_aditivo = summary(m_ad)$adj.r.squared, r2aj_interacao = summary(m_in)$adj.r.squared)
+}) |> ungroup()
+write_csv(inter, file.path(tab, "modelo-interacao-host.csv"))
+
+# 4. Pageable: um regime contra dois (corte em B escolhido por AIC nos jobs de ajuste), teste F entre aninhados
+cortes <- 4^(1:8) * 1024
+reg <- mj |> filter(ajuste, memoria == "pageable") |> group_by(host, direcao) |> group_modify(function(g, key) {
+  m1 <- ajusta(g)
+  cand <- lapply(cortes, function(cc) { g$grande <- g$bytes >= cc; list(cc = cc, m = lm(us ~ (k + bytes) * grande, data = g, weights = 1 / us^2)) })
+  best <- cand[[which.min(sapply(cand, function(x) AIC(x$m)))]]
+  av <- anova(m1, best$m)
+  tibble(corte_bytes = best$cc, AIC_um = AIC(m1), AIC_dois = AIC(best$m), F = av$F[2], p = av$`Pr(>F)`[2])
+}) |> ungroup()
+write_csv(reg, file.path(tab, "modelo-regimes-pageable.csv"))
+
+# 5. Uso: IC da média contra intervalo de predição (Aula 24), pinned H2D K = 1, num tamanho dentro da faixa (64 KiB)
+uso <- mj |> filter(memoria == "pinned", direcao == "H2D") |> group_by(host) |> group_modify(function(g, key) {
+  f <- ajusta(g); nd <- data.frame(k = 1, bytes = 65536)
+  ic <- predict(f, nd, interval = "confidence", weights = 1 / predict(f, nd)^2)
+  ip <- predict(f, nd, interval = "prediction", weights = 1 / predict(f, nd)^2)
+  med <- mean(g$us[g$bytes == 65536 & g$k == 1])
+  tibble(previsto_us = ic[1], ic_inf = ic[2], ic_sup = ic[3], ip_inf = ip[2], ip_sup = ip[3], medido_media_us = med)
+}) |> ungroup()
+write_csv(uso, file.path(tab, "modelo-predicao-64KiB.csv"))
+cat("MODELO_OK\n"); print(inter); print(coefs |> filter(memoria == "pinned") |> select(host, direcao, alfa_us, beta_GBs, erro_rel_mediano_retidos) , n = 30)

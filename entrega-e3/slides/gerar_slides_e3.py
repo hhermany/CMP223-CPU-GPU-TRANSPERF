@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Slides da Etapa 3 (8 slides, 10 minutos) a partir do deck da Etapa 2, com a mesma identidade visual.
+
+Regras (docs/regras/slides.md e e-mail do professor de 24/11/2026):
+  - parte do arquivo presentation/etapa2-final/CMP223-Etapa2-Apresentacao.pptx: mantém fundo, rótulo vermelho,
+    título, rodapé, logo do INF e faixa com "n/8"; troca só o conteúdo;
+  - no máximo 8 slides, pouco texto, fonte grande (corpo >= 14 pt, título >= 24 pt);
+  - nenhum número digitado à mão: todos vêm de entrega-e3/tabelas/numeros.csv (gerado por entrega-e3/R/numeros.R);
+  - toda ferramenta citada aponta para o arquivo no repositório (o professor não achou o .Rmd nem o pack Guix na E2);
+  - um slide próprio de dificuldades (DIFF 0 na E2);
+  - nenhuma razão nem linha de referência em 1 (pergunta do professor no slide 8 da E2);
+  - resposta direta a "qual placa copia mais rápido".
+A fala de cada slide vai nas notas, com o tempo sugerido. A interpretação é do autor: as notas trazem a fala de
+apresentação dos resultados; o autor revisa e reescreve com as próprias palavras.
+
+Uso: python3 entrega-e3/slides/gerar_slides_e3.py [--saida entrega-e3/slides/CMP223-E3-Apresentacao.pptx]
+"""
+import argparse
+import copy
+import csv
+from pathlib import Path
+
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.text import PP_ALIGN
+from pptx.util import Emu, Pt
+
+RAIZ = Path(__file__).resolve().parents[2]
+BASE = RAIZ / 'presentation/etapa2-final/CMP223-Etapa2-Apresentacao.pptx'
+FIG = RAIZ / 'entrega-e3/figuras'
+NUM = RAIZ / 'entrega-e3/tabelas/numeros.csv'
+ESCURO, VERMELHO, BRANCO, CINZA, VERM_CLARO = '1E1E1E', 'C60000', 'FFFFFF', '5A5A5A', 'FF8A80'
+MOLDURA = {2, 3, 4, 5, 6, 13, 20}          # faixa, rótulo, título, rodapés, logo, "n/N" (iguais em todo slide da E2)
+X0, LARG = Emu(503999), Emu(10872000)       # margem e largura úteis do deck da E2
+Y0, YMAX = Emu(1260000), Emu(6300000)
+
+
+def numeros():
+    n = {}
+    for r in csv.DictReader(open(NUM, encoding='utf-8')):
+        v = r['valor'].replace('~', ' ').replace('$-$', '−').replace('\\%', '%')
+        n[r['macro']] = v
+    return n
+
+
+def rgb(h):
+    return RGBColor.from_string(h)
+
+
+def texto(slide, x, y, w, h, paragrafos, fundo=None, tam=16):
+    """paragrafos: lista de (texto, cor, negrito, tamanho opcional)."""
+    tb = slide.shapes.add_textbox(x, y, w, h)
+    if fundo:
+        tb.fill.solid(); tb.fill.fore_color.rgb = rgb(fundo)
+    tf = tb.text_frame; tf.word_wrap = True
+    for m in ('margin_left', 'margin_right'):
+        setattr(tf, m, Emu(144000))
+    tf.margin_top = tf.margin_bottom = Emu(90000)
+    for i, p in enumerate(paragrafos):
+        t, cor, neg = p[:3]; sz = p[3] if len(p) > 3 else tam
+        par = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        par.space_after = Pt(6)
+        r = par.add_run(); r.text = t
+        r.font.name = 'Arial'; r.font.size = Pt(sz); r.font.bold = neg; r.font.color.rgb = rgb(cor)
+    return tb
+
+
+def figura(slide, nome, x, y, w=None, h=None):
+    f = FIG / nome
+    if not f.exists():
+        raise SystemExit(f'figura ausente: {f} (rodar entrega-e3/construir.sbatch antes)')
+    return slide.shapes.add_picture(str(f), x, y, w, h)
+
+
+def moldura(slide, rotulo, titulo, n, total):
+    for sh in list(slide.shapes):
+        if sh.shape_id not in MOLDURA:
+            sh._element.getparent().remove(sh._element)
+    for sh in slide.shapes:
+        if not sh.has_text_frame:
+            continue
+        tf = sh.text_frame
+        if sh.shape_id == 3:
+            tf.paragraphs[0].runs[0].text = rotulo
+        elif sh.shape_id == 4:
+            tf.paragraphs[0].runs[0].text = titulo
+            for r in tf.paragraphs[0].runs:
+                r.font.size = Pt(24)
+        elif sh.shape_id == 5:
+            tf.paragraphs[0].runs[0].text = 'CMP223 — Análise de Desempenho de Sistemas Computacionais · Etapa 3'
+        elif sh.shape_id == 20:
+            tf.paragraphs[0].runs[0].text = f'{n}/{total}'
+    if slide.has_notes_slide:
+        slide.notes_slide.notes_text_frame.text = ''
+
+
+def notas(slide, tempo, fala):
+    slide.notes_slide.notes_text_frame.text = f'TEMPO SUGERIDO: {tempo}\nFala ({tempo}): {fala}'
+
+
+def montar(saida):
+    N = numeros()
+    prs = Presentation(str(BASE))
+    total = 8
+    # Remove os slides 9 e 10 da E2; os 8 primeiros são reaproveitados como moldura (fundo, rodapé, logo).
+    ids = prs.slides._sldIdLst
+    for sid in list(ids)[8:]:
+        prs.part.drop_rel(sid.rId); ids.remove(sid)
+    S = list(prs.slides)
+    W = LARG
+
+    # 1. Capa: pergunta, pergunta da E3 e take away
+    s = S[0]; moldura(s, 'CMP223 · ETAPA 3 · FINAL', 'Custo de transferência entre RAM e GPURAM em 11 máquinas do PCAD', 1, total)
+    texto(s, X0, Y0, W, Emu(1150000), [
+        ('Pergunta de pesquisa (a mesma da proposta)', VERM_CLARO, True, 16),
+        ('Como o custo da transferência RAM→GPURAM varia com o tamanho do buffer, o modo da memória host e a '
+         'granularidade das cópias nas plataformas do PCAD, e como se compara à direção inversa?', BRANCO, False, 15)], fundo=ESCURO)
+    texto(s, X0, Emu(2600000), W, Emu(700000), [
+        ('E a pergunta que faltou na Etapa 2: qual máquina copia mais rápido?', VERMELHO, True, 20)])
+    texto(s, X0, Emu(3400000), W, Emu(2300000), [
+        ('Resposta (take away)', VERM_CLARO, True, 16),
+        (f'Depende do tamanho da cópia: {N["nFaixasLider"]}.', BRANCO, True, 18),
+        (f'Em cópias pequenas manda o custo fixo de cada chamada; em grandes, o enlace PCIe. '
+         f'{N["nNuncaLideramLista"]} não lideram em nenhuma das 160 condições.', BRANCO, False, 15)], fundo=ESCURO)
+    notas(s, '60 s', 'Meu trabalho mede quanto tempo leva copiar dados entre a RAM e a memória da GPU nas máquinas do '
+          'PCAD. A pergunta é a mesma da proposta. Na Etapa 2 faltou responder a pergunta mais direta: qual máquina copia '
+          'mais rápido. A resposta é que depende do tamanho da cópia, e os próximos slides mostram por quê e com que '
+          'confiança.')
+
+    # 2. Ambiente e projeto experimental
+    s = S[1]; moldura(s, 'AMBIENTE E PROJETO EXPERIMENTAL', '11 máquinas, 160 condições, cada job conferido antes de entrar', 2, total)
+    figura(s, 'D1-desenho-do-experimento.png', X0, Y0, w=Emu(7000000))
+    texto(s, Emu(7700000), Y0, Emu(3700000), Emu(4600000), [
+        ('O que se mede', VERM_CLARO, True, 16),
+        ('Tempo de copiar o buffer inteiro, visto pelo host, num microbenchmark próprio (CUDA e HIP).', BRANCO, False, 14),
+        ('Fatores', VERM_CLARO, True, 16),
+        ('Tamanho (10) × memória (2) × direção (2) × chamadas K (4) = 160 condições, em ordem sorteada, 30 vezes por job.', BRANCO, False, 14),
+        ('Réplica = job', VERM_CLARO, True, 16),
+        (f'De {N["nJMin"]} a {N["nJMax"]} jobs aprovados por máquina, dimensionados por piloto.', BRANCO, False, 14)], fundo=ESCURO)
+    notas(s, '70 s', 'São 11 máquinas, de Gen2 a Gen4. Cada job mede as 160 condições juntas, em ordem sorteada, 30 vezes. '
+          'A unidade estatística é o job. A máquina é um fator observado: GPU, CPU, enlace e driver mudam juntos, então a '
+          'comparação entre máquinas é de sistemas completos.')
+
+    # 3. Verificação dos jobs
+    s = S[2]; moldura(s, 'VERIFICAÇÃO DAS MEDIDAS', f'Cada job é conferido no próprio nó: {N["nVerReprovados"]} de {N["nVerJobs"]} reprovados e repostos', 3, total)
+    texto(s, X0, Y0, Emu(5300000), Emu(4700000), [
+        ('Regras fixadas antes da coleta (Aula 22)', VERM_CLARO, True, 16),
+        ('R1: tendência ou dependência entre repetições em mais de 10% das condições.', BRANCO, False, 15),
+        ('R2: média do job fora da faixa dos jobs anteriores em mais de 10% das condições.', BRANCO, False, 15),
+        ('Reprovado não é apagado: fica guardado e o workload agenda outro job.', BRANCO, False, 15),
+        ('Quem decide é a conta, não um gráfico nem uma IA: scripts/verificar_medidas.py.', BRANCO, False, 15)], fundo=ESCURO)
+    texto(s, Emu(6000000), Y0, Emu(5300000), Emu(4700000), [
+        ('Reprovados por máquina', VERMELHO, True, 16),
+        (N['nVerPorHost'], ESCURO, False, 14),
+        ('A exclusão não desloca as médias (reprovados e aprovados medem o mesmo, dentro da precisão); custa só precisão.', ESCURO, False, 14),
+        (f'Meta de ±5% atingida em {N["nMetaAtingida"]} das 1.760 combinações.', ESCURO, True, 14)])
+    notas(s, '70 s', 'Na Etapa 2 as repetições foram aceitas sem conferência. Agora cada job confere, no fim, se as 30 '
+          'repetições são réplicas: sem tendência e sem dependência, e se a média não fugiu dos jobs anteriores. As regras '
+          'foram fixadas antes. O job reprovado fica guardado e outro é agendado.')
+
+    # 4. Resposta central
+    s = S[3]; moldura(s, 'RESULTADO CENTRAL', 'Qual máquina copia mais rápido depende do tamanho da cópia', 4, total)
+    figura(s, 'F10-tempo-3-tamanhos.png', X0, Y0, h=Emu(4300000))
+    texto(s, X0, Emu(5650000), W, Emu(600000), [
+        (f'1 KiB: {N["nLiderUmKiB"]} em {N["nTempoLiderUmKiB"]} µs · 256 MiB: {N["nLiderDuzentosMiB"]} em '
+         f'{N["nTempoLiderDuzentosMiB"]} ms ({N["nVazaoLiderDuzentosMiB"]} GB/s). Barras a partir de zero, IC95%, cada ponto é um job.', ESCURO, True, 15)])
+    notas(s, '90 s', 'Esta é a resposta. Tempo de uma cópia, memória pinned, CPU para GPU, uma chamada, em três tamanhos. '
+          'Em cópias pequenas, ganha quem tem o menor custo fixo por chamada; em grandes, quem tem o enlace mais largo. As '
+          'GPUs AMD são as mais lentas em 1 KiB e as mais rápidas em 256 MiB. Em vermelho, o líder e quem não se distingue '
+          'dele.')
+
+    # 5. Forma das medidas e confiança no ranking
+    s = S[4]; moldura(s, 'FORMA DAS MEDIDAS', 'Histograma antes da média: a escolha da média não muda o líder', 5, total)
+    figura(s, 'F2-histogramas-media-mediana.png', X0, Y0, w=Emu(6600000))
+    texto(s, Emu(7300000), Y0, Emu(4100000), Emu(4700000), [
+        ('Média ou mediana?', VERM_CLARO, True, 16),
+        ('Cauda à direita; o total dos tempos tem significado, então a média, com a mediana ao lado (Aula 20).', BRANCO, False, 14),
+        (f'Líder igual pelas duas em {N["nLiderIgualMediaMediana"]} de 160 condições.', BRANCO, True, 14),
+        ('Um job decide?', VERM_CLARO, True, 16),
+        (f'Retirando um job de cada vez, o líder não muda em {N.get("nLiderEstavelUmJob", "?")} de 160.', BRANCO, False, 14)], fundo=ESCURO)
+    notas(s, '60 s', 'Antes de resumir, olhamos a forma. Há cauda à direita. A média responde o custo total, e a mediana fica '
+          'ao lado. A escolha não muda o líder.')
+
+    # 6. Pinned × pageable e fracionamento
+    s = S[5]; moldura(s, 'MEMÓRIA E GRANULARIDADE', 'Pinned compensa nas cópias grandes; dividir cópias pequenas custa caro', 6, total)
+    figura(s, 'G1-memoria-b-grandes.png', X0, Y0, w=Emu(5300000))
+    figura(s, 'G3-granularidade-a-pequenos.png', Emu(6000000), Y0, w=Emu(5300000))
+    texto(s, X0, Emu(4700000), W, Emu(1500000), [
+        (f'Em 256 MiB, a memória pinned economiza de {N["nGanhoPinnedHtwoDMin"]} a {N["nGanhoPinnedHtwoDMax"]} ms por cópia '
+         f'CPU→GPU; até 16 KiB nas NVIDIA, a pageable é mais rápida por {N["nPageableVenceMin"]} a {N["nPageableVenceMax"]} µs.', BRANCO, False, 15),
+        (f'Dividir 1 KiB em 64 chamadas custa de {N["nFracUmKiBMin"]} µs a {N["nFracUmKiBMax"]} ms a mais: agrupe cópias pequenas.', BRANCO, False, 15),
+        ('Comparação pela diferença medida no mesmo job (blocking), nunca pela razão.', VERM_CLARO, True, 14)], fundo=ESCURO)
+    notas(s, '70 s', 'Dentro de cada máquina, comparo as alternativas no mesmo job, pela diferença em tempo. Pinned ganha '
+          'dezenas de milissegundos nas cópias grandes e perde por frações de microssegundo nas pequenas. Fracionar uma '
+          'cópia pequena custa caro.')
+
+    # 7. Dificuldades e soluções (DIFF 0 na E2)
+    s = S[6]; moldura(s, 'DIFICULDADES E SOLUÇÕES', 'O que deu errado no caminho e como foi resolvido', 7, total)
+    itens = [
+        ('Repetições aceitas sem conferência (E2)', 'Verificação R1/R2 dentro de cada job, com reposição', 'scripts/verificar_medidas.py'),
+        ('Aquecimento misturado às medidas', 'Passadas de aquecimento à parte; número escolhido por piloto (Jain, cap. 25)', 'entrega-e3/R/aquecimento_jain.R'),
+        ('Pacote da E2 sem o .Rmd e o pack Guix', 'Pacote = diretório inteiro; script confere cada arquivo citado', 'scripts/conferir_citacoes_pacote.py'),
+        ('Grace2 é ARM: o R do Guix não roda lá', 'Gráficos do job adiados e gerados num nó x86', 'workflow/graficos-pendentes.sbatch'),
+    ]
+    y = Y0
+    for prob, sol, ev in itens:
+        texto(s, X0, y, Emu(3500000), Emu(1000000), [(prob, BRANCO, True, 15)], fundo=ESCURO)
+        texto(s, Emu(4100000), y, Emu(4000000), Emu(1000000), [(sol, ESCURO, False, 15)])
+        texto(s, Emu(8200000), y, Emu(3200000), Emu(1000000), [(ev, VERMELHO, False, 13)])
+        y += Emu(1150000)
+    notas(s, '60 s', 'Quatro dificuldades, cada uma com a solução e o arquivo que a comprova no repositório.')
+
+    # 8. Take away, recomendações e reprodução
+    s = S[7]; moldura(s, 'CONCLUSÃO E REPRODUÇÃO', 'Take away: meça na sua máquina e escolha pelo tamanho da cópia', 8, total)
+    texto(s, X0, Y0, W, Emu(2400000), [
+        ('Take away', VERM_CLARO, True, 16),
+        (f'O mais rápido depende do tamanho: {N["nFaixasLider"]}.', BRANCO, True, 17),
+        ('Cópias pequenas: agrupe. Cópias grandes: use memória pinned. Comparar máquinas: meça, não use a ficha técnica.', BRANCO, False, 15)], fundo=ESCURO)
+    texto(s, X0, Emu(3800000), W, Emu(2300000), [
+        ('Reproduzir tudo com um comando', VERMELHO, True, 16),
+        ('sbatch entrega-e3/construir.sbatch dados/campanhas/campanha3-20261122', ESCURO, True, 15),
+        ('R no ambiente Guix fixado (reproducibility/guix-pack-832008/, workflow/rscript-guix.sbatch); caderno RMarkdown em entrega-e3/caderno/.', ESCURO, False, 14),
+        ('Uso de IA: declaração com os 6 itens do enunciado na Seção 9 do relatório.', CINZA, False, 12)])
+    notas(s, '60 s', 'Resumo: a máquina mais rápida depende do tamanho da cópia. Tudo o que mostrei sai de um comando, a partir '
+          'dos dados brutos, num ambiente fixado; os arquivos estão no pacote entregue.')
+
+    prs.save(str(saida))
+    print('SLIDES_OK', saida)
+
+
+if __name__ == '__main__':
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    a.add_argument('--saida', type=Path, default=RAIZ / 'entrega-e3/slides/CMP223-E3-Apresentacao.pptx')
+    montar(a.parse_args().saida)

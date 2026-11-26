@@ -28,6 +28,9 @@ outros já listados.
 | `aula20-*` | média, mediana, COV, SIQR, quantis | `graficos-e-estatistica.md` (Estatística) |
 | `aula21-introduction_to_statistics_part1`, `aula21-Art-reppar2016` | IC, comparação, blocking; DoE parcimonioso | `graficos-e-estatistica.md` (Estatística; anotação de 18/11) |
 | `aula22-3_statistics_part2` | hipóteses das réplicas; 4 gráficos de verificação; extremos; roteiro de Jain | `graficos-e-estatistica.md` (Verificação gráfica) |
+| `aula23-regressao-linear-pt-br` (23/11) | mínimos quadrados em y, `lm()`, hipóteses, IC dos coeficientes, linearizar pelo domínio | `graficos-e-estatistica.md` (Regressão) |
+| `aula24-diagnostico-modelo-linear-pt-br` (25/11) | 4 gráficos de resíduos, R² não valida, Anscombe, IC × predição, extrapolação | `graficos-e-estatistica.md` (Regressão) |
+| `aula25-modelos-lineares-pt-br` (30/11; recebido antes) | fórmulas, `factor`, interação, 2^k como regressão, log, pesos, parcimônia, AIC, teste F | `graficos-e-estatistica.md` (Regressão) |
 | Anotações das aulas 1 a 6 e 9 | métodos, fatores, cpufreq/turbo, Guix, pinning/NUMA, DoE, sementes | `coleta-e-controle.md` |
 | `Anotacoes Aula 13` | registrar tudo do hardware a cada experimento; pinning; stdout/stderr; pré-análise; proveniência; RNP | `coleta-e-controle.md` |
 | `AULA 14-10-26`, `AULA 16-11`, `AULA 18-11` | gramática dos gráficos; resumo de dados; comparar hardware | `graficos-e-estatistica.md` |
