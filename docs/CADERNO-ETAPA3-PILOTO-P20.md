@@ -1173,3 +1173,8 @@ Detalhe completo em `docs/INVESTIGACAO-RESIDUOS-20261126.md`.
 
 - **Grace2 (5 de 5 jobs; análise pelo `analysis/limiar_pedaco.R`, job 841411):** o maior salto do custo entre pedaços vizinhos (pinned, H2D, K = 1) fica de 20 para 24 KiB, 0,51 µs, com IC95% acima de zero: **P1 confirmada no Grace2** (regra registrada: maior salto detectado entre 16 e 32 KiB). Saídas em `manuscript/etapa3-campanha3/limiar-pedaco-20261126/`; o texto do relatório (5.5) lê o resultado por macro e se atualiza quando os outros hosts NVIDIA completarem.
 - **P2 (AMD, SDMA ligado e desligado):** Lunaris e Sirius têm só 2 de 5 jobs; o plano exige 5, então nada é concluído ainda.
+
+## 26/11/2026, 14:10: A/B das versões do benchmark no Poti2
+
+- **Job 841311 (Poti2), as duas versões no mesmo job, 180 medidas por condição:** pinned H2D de 256 MiB dá 18,92 GB/s com a versão da campanha 3 e 18,91 com a de 28/10; as outras 7 condições também coincidem (`manuscript/etapa3-campanha3/ab-versoes-20261126/`).
+- **Decisão, pela regra registrada antes (INVESTIGACAO-RESIDUOS, seção 4):** o código não é a causa; o nó mudou entre 03/11 e 22/11, fora do que o job registra. A campanha 3 vale para o estado atual do nó; nada é refeito. Relatório 06 atualizado; a causa só pode ser verificada com os administradores. O A/B do Tupi4 (841310) segue na fila e só confirma.

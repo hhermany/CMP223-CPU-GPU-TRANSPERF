@@ -61,3 +61,5 @@ trataram como fator. Isso merece ser apresentado junto.
   físicas (µs, GB/s). O log entra só na alocação de variação, onde o que importa são os efeitos relativos.
 
 **Atualização de A2 (26/11, 12:20):** o teste do limiar, com regra registrada antes da coleta, confirmou no Grace2 o maior salto do custo entre pedaços vizinhos de 20 para 24 KiB (0,51 µs, IC95% acima de zero; P1, job 841411). Os outros hosts NVIDIA e o teste AMD (P2, SDMA) seguem em coleta.
+
+**Atualização de A6 (26/11, 14:10):** A/B no Poti2 (job 841311): as duas versões do benchmark medem 18,9 GB/s (pinned H2D, 256 MiB). Pela regra registrada, a causa é o nó, não o código; a campanha 3 vale para o estado atual. Relatório 06 atualizado.
