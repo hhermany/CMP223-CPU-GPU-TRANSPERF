@@ -205,7 +205,7 @@ def montar(saida):
           f'{N["nLiderIgualMediaMediana"]} de 160 condições (histogramas no material complementar).')
 
     # 6. Pinned × pageable e fracionamento
-    s = S[5]; moldura(s, 'MEMÓRIA E GRANULARIDADE', 'Pinned compensa nas cópias grandes; dividir cópias pequenas custa caro', 6, total)
+    s = S[5]; moldura(s, 'MEMÓRIA E GRANULARIDADE', 'Pinned compensa no grande; dividir no pequeno custa caro', 6, total)
     figura(s, 'G1-memoria-b-grandes.png', X0, Y0, w=Emu(5300000))
     figura(s, 'G3-granularidade-a-pequenos.png', Emu(6000000), Y0, w=Emu(5300000))
     texto(s, X0, Emu(4700000), W, Emu(1500000), [
