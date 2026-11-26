@@ -1,0 +1,332 @@
+{
+  "gerado_utc": "2026-11-22T21:35:48.702846+00:00",
+  "descoberta": {
+    "hosts": {
+      "beagle": {
+        "particoes": [
+          "beagle"
+        ],
+        "gres": "gpu:nvidia_geforce_gtx_1080_ti:2(S:0-1)",
+        "estado": "idle"
+      },
+      "blaise": {
+        "particoes": [
+          "blaise"
+        ],
+        "gres": "gpu:p100:4",
+        "estado": "idle"
+      },
+      "cidia": {
+        "particoes": [
+          "cidia"
+        ],
+        "gres": "gpu:nvidia_geforce_rtx_2080_ti:2(S:1)",
+        "estado": "idle"
+      },
+      "draco1": {
+        "particoes": [
+          "shared"
+        ],
+        "gres": "gpu:k20m:1(S:1)",
+        "estado": "idle"
+      },
+      "draco2": {
+        "particoes": [
+          "shared"
+        ],
+        "gres": "gpu:k20m:1(S:1)",
+        "estado": "idle"
+      },
+      "draco3": {
+        "particoes": [
+          "shared"
+        ],
+        "gres": "gpu:k20m:1(S:1)",
+        "estado": "idle"
+      },
+      "draco4": {
+        "particoes": [
+          "shared"
+        ],
+        "gres": "gpu:k20m:1(S:1)",
+        "estado": "idle"
+      },
+      "draco5": {
+        "particoes": [
+          "shared"
+        ],
+        "gres": "gpu:k20m:1(S:0)",
+        "estado": "idle"
+      },
+      "draco6": {
+        "particoes": [
+          "shared"
+        ],
+        "gres": "gpu:k20m:1(S:1)",
+        "estado": "idle"
+      },
+      "draco7": {
+        "particoes": [
+          "shared"
+        ],
+        "gres": "gpu:k20m:2(S:0-1)",
+        "estado": "idle"
+      },
+      "grace1": {
+        "particoes": [
+          "grace"
+        ],
+        "gres": "gpu:l40s:1",
+        "estado": "idle"
+      },
+      "grace2": {
+        "particoes": [
+          "grace"
+        ],
+        "gres": "gpu:l40s:1",
+        "estado": "idle"
+      },
+      "hype5": {
+        "particoes": [
+          "hype"
+        ],
+        "gres": "gpu:k80:2(S:1)",
+        "estado": "alloc"
+      },
+      "lunaris": {
+        "particoes": [
+          "lunaris"
+        ],
+        "gres": "gpu:amd_radeon_rx_7900_xt:2",
+        "estado": "idle"
+      },
+      "poti1": {
+        "particoes": [
+          "poti"
+        ],
+        "gres": "gpu:nvidia_geforce_rtx_4070:1",
+        "estado": "alloc"
+      },
+      "poti3": {
+        "particoes": [
+          "poti"
+        ],
+        "gres": "gpu:nvidia_geforce_rtx_4070:1",
+        "estado": "alloc"
+      },
+      "poti4": {
+        "particoes": [
+          "poti"
+        ],
+        "gres": "gpu:nvidia_geforce_rtx_4070:1",
+        "estado": "alloc"
+      },
+      "poti5": {
+        "particoes": [
+          "poti"
+        ],
+        "gres": "gpu:nvidia_geforce_rtx_4070:1",
+        "estado": "alloc"
+      },
+      "saude": {
+        "particoes": [
+          "saude"
+        ],
+        "gres": "gpu:nvidia_geforce_gtx_1080_ti:2(S:0)",
+        "estado": "idle"
+      },
+      "sirius": {
+        "particoes": [
+          "sirius"
+        ],
+        "gres": "gpu:amd_radeon_rx_7900_xt:1",
+        "estado": "idle"
+      },
+      "tupi1": {
+        "particoes": [
+          "tupi"
+        ],
+        "gres": "gpu:nvidia_geforce_rtx_4090:1(S:0)",
+        "estado": "alloc"
+      },
+      "tupi2": {
+        "particoes": [
+          "tupi"
+        ],
+        "gres": "gpu:nvidia_geforce_rtx_4090:1",
+        "estado": "alloc"
+      },
+      "tupi3": {
+        "particoes": [
+          "tupi"
+        ],
+        "gres": "gpu:nvidia_geforce_rtx_4090:1(S:0)",
+        "estado": "alloc"
+      },
+      "tupi4": {
+        "particoes": [
+          "tupi"
+        ],
+        "gres": "gpu:nvidia_geforce_rtx_4090:1",
+        "estado": "alloc"
+      },
+      "tupi5": {
+        "particoes": [
+          "tupi"
+        ],
+        "gres": "gpu:nvidia_geforce_rtx_4090:1",
+        "estado": "alloc"
+      },
+      "tupi6": {
+        "particoes": [
+          "tupi"
+        ],
+        "gres": "gpu:nvidia_geforce_rtx_4090:1",
+        "estado": "alloc"
+      }
+    },
+    "fora": {
+      "hype4": "estado Slurm inval",
+      "poti2": "estado Slurm down"
+    },
+    "comando": "sinfo -h -N -o %N|%P|%G|%t"
+  },
+  "escolha_linha_de_comando": {
+    "hosts": null,
+    "particoes": null
+  },
+  "plataformas": {
+    "beagle": {
+      "partition": "beagle",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 5,
+      "origem": {
+        "partition": "plano",
+        "backend": "plano",
+        "validation_node": "plano",
+        "seed_group": "plano"
+      }
+    },
+    "blaise": {
+      "partition": "blaise",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 11,
+      "origem": {
+        "partition": "plano",
+        "backend": "plano",
+        "validation_node": "plano",
+        "seed_group": "plano"
+      }
+    },
+    "cidia": {
+      "partition": "cidia",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 1,
+      "origem": {
+        "partition": "plano",
+        "backend": "plano",
+        "validation_node": "plano",
+        "seed_group": "plano"
+      }
+    },
+    "draco3": {
+      "partition": "shared",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 4,
+      "origem": {
+        "partition": "plano",
+        "backend": "plano",
+        "validation_node": "plano",
+        "seed_group": "plano"
+      }
+    },
+    "grace2": {
+      "partition": "grace",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 8,
+      "origem": {
+        "partition": "plano",
+        "backend": "plano",
+        "validation_node": "plano",
+        "seed_group": "plano"
+      }
+    },
+    "hype5": {
+      "partition": "hype",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 10,
+      "origem": {
+        "partition": "plano",
+        "backend": "plano",
+        "validation_node": "plano",
+        "seed_group": "plano"
+      }
+    },
+    "lunaris": {
+      "partition": "lunaris",
+      "backend": "hip",
+      "validation_node": "sirius",
+      "seed_group": 9,
+      "origem": {
+        "partition": "plano",
+        "backend": "plano",
+        "validation_node": "plano",
+        "seed_group": "plano"
+      }
+    },
+    "poti2": {
+      "partition": "poti",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 6,
+      "origem": {
+        "partition": "plano",
+        "backend": "plano",
+        "validation_node": "plano",
+        "seed_group": "plano"
+      }
+    },
+    "saude": {
+      "partition": "saude",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 3,
+      "origem": {
+        "partition": "plano",
+        "backend": "plano",
+        "validation_node": "plano",
+        "seed_group": "plano"
+      }
+    },
+    "sirius": {
+      "partition": "sirius",
+      "backend": "hip",
+      "validation_node": "sirius",
+      "seed_group": 2,
+      "origem": {
+        "partition": "plano",
+        "backend": "plano",
+        "validation_node": "plano",
+        "seed_group": "plano"
+      }
+    },
+    "tupi4": {
+      "partition": "tupi",
+      "backend": "cuda",
+      "validation_node": "cidia",
+      "seed_group": 7,
+      "origem": {
+        "partition": "plano",
+        "backend": "plano",
+        "validation_node": "plano",
+        "seed_group": "plano"
+      }
+    }
+  }
+}

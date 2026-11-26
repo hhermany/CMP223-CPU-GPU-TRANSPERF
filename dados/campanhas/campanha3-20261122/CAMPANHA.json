@@ -1,0 +1,50 @@
+{
+  "campaign": "CMP223-E3-CAMPANHA3",
+  "title": "Campanha 3 da Etapa 3: os mesmos 11 hosts, grade e J da formal de 28/10, com o workload corrigido (aquecimento por passadas, GPU fixada por PCI, checagem do host, verificação R1/R2 e gráficos no job)",
+  "created_utc": "2026-11-22T21:35:51.074588+00:00",
+  "snapshot": "/home/users/hhermany/cmp223-etapa3-runs/campanha3-20261122",
+  "source_commit": "da86695d77e273510fe95241f2f131d5adbe4a0e",
+  "source_branch": "etapa3",
+  "plan": "workflow/campanha3-etapa3-20261122.json",
+  "plan_sha256": "31c8121ea3613a13e94578a43809fbc3f8a076cff35146554349d42e4f2feb2f",
+  "release": "workflow/liberacao-campanha3-etapa3-20261122.json",
+  "platforms": [
+    "beagle",
+    "blaise",
+    "cidia",
+    "draco3",
+    "grace2",
+    "hype5",
+    "lunaris",
+    "poti2",
+    "saude",
+    "sirius",
+    "tupi4"
+  ],
+  "hosts_fora_do_ar": {
+    "hype4": "estado Slurm inval",
+    "poti2": "estado Slurm down"
+  },
+  "J_per_platform": {
+    "beagle": 19,
+    "blaise": 13,
+    "cidia": 41,
+    "draco3": 93,
+    "grace2": 115,
+    "hype5": 23,
+    "lunaris": 28,
+    "poti2": 25,
+    "saude": 22,
+    "sirius": 12,
+    "tupi4": 51
+  },
+  "N": 30,
+  "prior_jobs": null,
+  "registry": "registro-campanha3.jsonl",
+  "layout": {
+    "job_directory": "results/<host>/CMP223-E3-CAMPANHA3_<host>_i<NN>_job<SLURM_JOB_ID>_<inicio UTC>/",
+    "identification": "IDENTIFICACAO.json em cada diretório de job",
+    "archive": "archives/<host>/<nome do diretório>.tar.gz + .sha256",
+    "registry": "uma linha JSON por job, inclusive falhas, com SHA256 do pacote e do CSV"
+  }
+}

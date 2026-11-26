@@ -1,0 +1,33 @@
+{
+  "gerado_utc": "2026-11-26T03:36:22.199732+00:00",
+  "partes": [
+    {
+      "snapshot": "/home/users/hhermany/cmp223-etapa3-runs/campanha3-20261122",
+      "registro": "registro-campanha3.jsonl",
+      "jobs": 369,
+      "hosts": [
+        "beagle",
+        "blaise",
+        "cidia",
+        "draco3",
+        "hype5",
+        "lunaris",
+        "poti2",
+        "saude",
+        "sirius",
+        "tupi4"
+      ],
+      "plano_sha256": "31c8121ea3613a13e94578a43809fbc3f8a076cff35146554349d42e4f2feb2f"
+    },
+    {
+      "snapshot": "/home/users/hhermany/cmp223-etapa3-runs/campanha3-grace2-20261122",
+      "registro": "registro-campanha3.jsonl",
+      "jobs": 116,
+      "hosts": [
+        "grace2"
+      ],
+      "plano_sha256": "31c8121ea3613a13e94578a43809fbc3f8a076cff35146554349d42e4f2feb2f"
+    }
+  ],
+  "regra": "mesmo plano, mesmas sementes e mesma verificação; grace2 em snapshot próprio (caderno, 22/11)"
+}
