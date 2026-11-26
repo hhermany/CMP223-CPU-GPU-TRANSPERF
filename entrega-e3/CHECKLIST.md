@@ -27,7 +27,7 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 8 | Caderno final Rmd (código + interpretação do Henrique) | Critério LIT | — | pendente |
 | 9 | Relatório ACM: resposta da E3 integrada, compila sem erro, no máximo 15 páginas sem as referências | Critérios RESUL, RELAT, FORM; decisão do autor (15 páginas) | `report/relatorio.tex` + `report/material-complementar.tex` | em andamento: corpo com ~16,3 páginas (era 31). O que saiu foi para o material complementar, sem perda. O resto do corte vem da reescrita do autor: Discussão até 1 página, Conclusões até 0,75, Uso de IA até 0,75 |
 | 10 | Slides: refazer com a identidade visual da E1/E2 e a pergunta de pesquisa | Crítica do Henrique, 21/11 | `slides/` | ✗ versão atual rejeitada · adiado pelo Henrique |
-| 11 | Pacote .tgz final conferido numa cópia limpa | Entrega | — | pendente |
+| 11 | Pacote .tgz final conferido numa cópia limpa | Entrega | `scripts/empacotar_etapa3_final.sbatch` | teste PACOTE_OK (job 841385, commit 8f62549: hashes, dados brutos, reexecução e 130 citações) · falta só `report/relatorio.pdf`, depois das seções 07 e 09 do autor; então refazer |
 | 12 | COV, quartis e SIQR junto de toda média e mediana | Aula 20 | `tabelas/tabela-dispersao.tex`, `tabelas/dispersao-host-condicao.csv`, `tabelas/dispersao-por-host.csv` | ✔ campanha 28/10 |
 | 13 | Boxplot por host (ao lado do histograma, não no lugar) | Anotação de aula; Aula 20 | `figuras/F3-boxplot-hosts.pdf` | ✔ campanha 28/10 |
 | 14 | "Vale a pena usar average configuration?" Resposta com os dados: não | Anotação de aula 16/11 | `tabelas/configuracao-media.tex`, `tabelas/configuracao-media-resumo.csv` | ✔ campanha 28/10 |

@@ -1166,3 +1166,5 @@ Detalhe completo em `docs/INVESTIGACAO-RESIDUOS-20261126.md`.
   com tamanhos de 1 KiB a 256 MiB, uma diferença em µs não resume as condições; continua sendo diferença, não razão
   entre alternativas.
 
+
+- **Teste do pacote final (841385, commit 8f62549): PACOTE_OK.** 6.509 arquivos no inventário e extraídos, hashes OK, dados brutos OK, reexecução idêntica, 130 citações todas no pacote. Única falta: `report/relatorio.pdf`, que entra quando o autor fechar as seções 07 e 09; então o pacote é refeito com o mesmo script.
