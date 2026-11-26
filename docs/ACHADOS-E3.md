@@ -59,3 +59,5 @@ trataram como fator. Isso merece ser apresentado junto.
   resolver. A Aula 25 entra pela alocação de variação e pelas interações.
 - Transformar y em log para o ajuste (Aula 24): o remédio escolhido foi o peso 1/t², que mantém α e β em unidades
   físicas (µs, GB/s). O log entra só na alocação de variação, onde o que importa são os efeitos relativos.
+
+**Atualização de A2 (26/11, 12:20):** o teste do limiar, com regra registrada antes da coleta, confirmou no Grace2 o maior salto do custo entre pedaços vizinhos de 20 para 24 KiB (0,51 µs, IC95% acima de zero; P1, job 841411). Os outros hosts NVIDIA e o teste AMD (P2, SDMA) seguem em coleta.
