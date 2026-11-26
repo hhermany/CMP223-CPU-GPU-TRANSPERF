@@ -147,6 +147,14 @@ nAlocBKMax,10,modelo-alocacao-variacao.csv
 nAlocBKMediana,6,modelo-alocacao-variacao.csv
 nAlocMDMax,"1,2",modelo-alocacao-variacao.csv
 nAlocDMax,"0,1",modelo-alocacao-variacao.csv
+nAlocInteracoesTop,"B $\times$ K (5,9%), B $\times$ M (0,2%), M $\times$ D (0,0%)",modelo-interacoes-dois-fatores.csv
+nPedModMelhorAIC,22,modelo-pedaco-comparacao.csv
+nPedModTotal,22,modelo-pedaco-comparacao.csv
+nPedModMelhorErro,21,modelo-pedaco-comparacao.csv
+nPedModErroNVIDIAMax,"4,8",modelo-pedaco-comparacao.csv
+nPedModErroAMDMin,"1,0",modelo-pedaco-comparacao.csv
+nPedModErroAMDMax,"7,9",modelo-pedaco-comparacao.csv
+nPedModPiorLista,Draco3 H2D,modelo-pedaco-comparacao.csv
 nModInteracaoFMin,2.047,modelo-interacao-host.csv
 nModInteracaoPMax,$< 10^{-6}$,modelo-interacao-host.csv
 nModInteracaoAICMenor,4,modelo-interacao-host.csv
@@ -154,6 +162,21 @@ nModRegimesMelhor,22,modelo-regimes-pageable.csv
 nModRegimesTotal,22,modelo-regimes-pageable.csv
 nModResAcimaDoisMax,"10,0",modelo-diagnostico.csv
 nModCorOrdemMaxAbs,"0,07",modelo-diagnostico.csv
+nModCookMax,"0,10",modelo-diagnostico.csv
+nResSinalCond,507,modelo-residuo-sinal-por-condicao.csv
+nResSinalConcMediana,100,modelo-residuo-sinal-por-condicao.csv
+nPedacoNVIDIAPequenoMin,"3,3",custo-por-pedaco-faixas.csv
+nPedacoNVIDIAPequenoMax,"10,6",custo-por-pedaco-faixas.csv
+nPedacoNVIDIAGrandeMin,"4,6",custo-por-pedaco-faixas.csv
+nPedacoNVIDIAGrandeMax,"11,7",custo-por-pedaco-faixas.csv
+nPedacoAMDPequenoMin,"19,5",custo-por-pedaco-faixas.csv
+nPedacoAMDPequenoMax,"21,0",custo-por-pedaco-faixas.csv
+nPedacoAMDGrandeMin,"10,4",custo-por-pedaco-faixas.csv
+nPedacoAMDGrandeMax,"11,3",custo-por-pedaco-faixas.csv
+nPedacoNVIDIASobe,9,custo-por-pedaco-faixas.csv
+nPedacoNVIDIATotal,9,custo-por-pedaco-faixas.csv
+nPedReprodCor,"0,996",contraste-granularidade.csv × campanha de 28/10
+nPedReprodPares,660,contraste-granularidade.csv × campanha de 28/10
 nHolmMemTotal,880,contraste-memoria.csv
 nHolmGranTotal,1.320,contraste-granularidade.csv
 nHolmMemPageable,168,contraste-memoria.csv
