@@ -15,5 +15,5 @@ RUNTIME=${CMP223_RUNTIME:-$HOME/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRAN
 PROFILE=$(readlink "$RUNTIME/bin" | sed "s#/bin\$##")
 echo "job=$SLURM_JOB_ID node=$(hostname) commit=$(git rev-parse HEAD) script=$1"; sha256sum "$1"
 ARGS=$(printf ' %q' "$@")
-env -i HOME="$HOME" PATH="$RUNTIME/bin:/usr/bin:/bin" R_LIBS_SITE="/$PROFILE/site-library" LC_ALL=C.UTF-8 LANG=C.UTF-8 \
+env -i HOME="$HOME" PATH="$RUNTIME/bin:/usr/bin:/bin" R_LIBS_SITE="/$PROFILE/site-library" LC_ALL=C.UTF-8 LANG=C.UTF-8 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VROOM_THREADS=1 \
   unshare --user --map-root-user --mount sh -c "mount --make-rprivate / && mount --bind \"$RUNTIME/gnu/store\" /gnu/store && exec Rscript --vanilla$ARGS"
