@@ -1,0 +1,206 @@
+# Todos os números citados no texto do relatório, gerados a partir das tabelas do pipeline (nenhum digitado à mão).
+# Saída: tabelas/numeros.tex (um \newcommand por número, usado em report/sections/*.tex) e tabelas/numeros.csv
+# (o mesmo, legível, com a tabela de origem de cada número).
+# Motivo: feedback do professor (24/11) sobre afirmações sem respaldo; regra "todo número sai do construir.sbatch".
+# Uso: Rscript entrega-e3/R/numeros.R <tabelas> <hardware.csv> [campanha]
+invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))
+suppressMessages({library(readr); library(dplyr); library(tidyr)})
+a <- commandArgs(trailingOnly = TRUE); tab <- a[1]; hw <- read_csv(a[2], show_col_types = FALSE)
+campanha <- if (length(a) >= 3) a[3] else "campanha"
+rd <- function(f) read_csv(file.path(tab, f), show_col_types = FALSE)
+rk <- rd("ranking-host-condicao.csv"); dec <- rd("decisoes-ranking.csv"); lid <- rd("lideres.csv")
+rob <- rd("robustez-resumo.csv"); loo <- rd("robustez-loo.csv"); rl <- rd("robustez-lider.csv")
+falhas <- rd("precisao-falhas.csv"); prec <- rd("precisao-por-host.csv"); disp <- rd("dispersao-por-host.csv")
+cm <- rd("configuracao-media-resumo.csv"); ctr <- rd("contrastes-resumo.csv"); aq <- rd("aquecimento-sensibilidade.csv")
+
+nome <- c(beagle = "Beagle", draco3 = "Draco3", blaise = "Blaise", cidia = "Cidia", hype5 = "Hype5", saude = "Saude",
+          grace2 = "Grace2", lunaris = "Lunaris", poti2 = "Poti2", sirius = "Sirius", tupi4 = "Tupi4")
+virg <- function(x, d = 1) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = ".")
+int <- function(x) formatC(x, format = "d", big.mark = ".", decimal.mark = ",")
+pct <- function(x, d = 1) virg(100 * x, d)
+tam <- function(b) ifelse(b >= 2^20, paste0(b / 2^20, "~MiB"), paste0(b / 2^10, "~KiB"))
+N <- list(); orig <- list()
+put <- function(k, v, de) { N[[k]] <<- v; orig[[k]] <<- de }
+
+# Recorte central: pinned, H2D, K = 1
+rc <- rk |> filter(memoria == "pinned", direcao == "H2D", k == 1)
+lider_b <- rc |> filter(rank == 1) |> arrange(bytes)
+for (b in c(1024, 4096, 2^20, 2^28)) {
+  l <- lider_b |> filter(bytes == b); s <- rc |> filter(bytes == b, rank == 2)
+  sfx <- c(`1024` = "UmKiB", `4096` = "QuatroKiB", `1048576` = "UmMiB", `268435456` = "DuzentosMiB")[as.character(b)]
+  put(paste0("nLider", sfx), nome[l$host], "ranking-host-condicao.csv")
+  put(paste0("nTempoLider", sfx), if (b >= 2^24) virg(l$media / 1000, 2) else virg(l$media, 2), "ranking-host-condicao.csv")
+  put(paste0("nSemiLider", sfx), if (b >= 2^24) virg(l$semi_ic / 1000, 2) else virg(l$semi_ic, 2), "ranking-host-condicao.csv")
+  put(paste0("nSegundo", sfx), nome[s$host], "ranking-host-condicao.csv")
+}
+put("nVazaoLiderDuzentosMiB", virg(2^28 / (lider_b$media[lider_b$bytes == 2^28] * 1e-6) / 1e9, 1), "ranking-host-condicao.csv")
+# Faixas de tamanho em que cada host lidera (recorte central), em ordem de tamanho: "Poti2 de 1~KiB a 1~MiB; ..."
+fx <- lider_b |> mutate(g = cumsum(host != lag(host, default = first(host)))) |> group_by(g, host) |>
+  summarise(de = min(bytes), ate = max(bytes), .groups = "drop") |>
+  mutate(txt = ifelse(de == ate, paste0(nome[host], " em ", tam(de)), paste0(nome[host], " de ", tam(de), " a ", tam(ate))))
+put("nFaixasLider", paste(fx$txt, collapse = "; "), "ranking-host-condicao.csv")
+# Vantagem do líder sobre o 2º nos tamanhos pequenos (≤ 1 MiB) do recorte central, em µs
+v <- lider_b |> filter(bytes <= 2^20)
+put("nVantagemPequenosMin", virg(min(v$dif_prox), 2), "ranking-host-condicao.csv")
+put("nVantagemPequenosMax", virg(max(v$dif_prox), 2), "ranking-host-condicao.csv")
+amd <- rc |> filter(bytes == 1024, host %in% c("lunaris", "sirius"))
+put("nTempoAMDUmKiBMin", virg(min(amd$media), 1), "ranking-host-condicao.csv")
+put("nTempoAMDUmKiBMax", virg(max(amd$media), 1), "ranking-host-condicao.csv")
+
+# Todas as 160 condições
+lid <- lid |> arrange(desc(condicoes_em_1o))
+put("nLideresLista", paste0(nome[lid$host], " em ", lid$condicoes_em_1o, collapse = ", "), "lideres.csv")
+nunca <- setdiff(hw$host, lid$host)
+put("nNuncaLideram", length(nunca), "lideres.csv"); put("nNuncaLideramLista", paste(nome[nunca], collapse = ", "), "lideres.csv")
+put("nLiderDistinguivel", dec$lider_distinguivel_do_segundo, "decisoes-ranking.csv")
+put("nLiderNaoDistinguivel", dec$condicoes - dec$lider_distinguivel_do_segundo, "decisoes-ranking.csv")
+put("nLiderIgualMediaMediana", dec$lider_igual_media_mediana, "decisoes-ranking.csv")
+put("nPosicoesIguaisMediaMediana", int(dec$posicoes_iguais_media_mediana), "decisoes-ranking.csv")
+put("nLiderIgualAprovadosTodos", dec$lider_igual_aprovados_todos, "decisoes-ranking.csv")
+put("nPosicoesIguaisAprovadosTodos", int(dec$posicoes_iguais_aprovados_todos), "decisoes-ranking.csv")
+put("nMetaAtingida", int(dec$meta_5pct_atingida), "decisoes-ranking.csv")
+put("nMetaFalhas", int(dec$host_condicao - dec$meta_5pct_atingida), "decisoes-ranking.csv")
+put("nAssimetricas", int(sum(rk$assimetria > 1, na.rm = TRUE)), "ranking-host-condicao.csv")
+
+# Robustez (robustez.R)
+mx <- loo |> slice_max(mudanca_max_rel, n = 1, with_ties = FALSE)
+put("nLooMax", pct(mx$mudanca_max_rel), "robustez-loo.csv")
+put("nLooMaxHost", nome[mx$host], "robustez-loo.csv")
+put("nLooMaxCond", paste(mx$memoria, mx$direcao, tam(mx$bytes)), "robustez-loo.csv")
+put("nLooMaxJob", mx$job_mais_influente, "robustez-loo.csv")
+put("nLooMediana", pct(median(loo$mudanca_max_rel), 2), "robustez-loo.csv")
+if ("lider_estavel_um_job" %in% names(rl)) {
+  put("nLiderEstavelUmJob", sum(rl$lider_estavel_um_job), "robustez-lider.csv")
+  put("nLiderSensivelUmJob", sum(!rl$lider_estavel_um_job), "robustez-lider.csv")
+}
+if ("lider_estavel_um_job" %in% names(rl)) {
+  pr <- rl |> filter(!lider_estavel_um_job) |> mutate(par = paste(nome[lider], "e", nome[segundo])) |> count(par, sort = TRUE)
+  put("nLiderSensivelPares", if (nrow(pr)) paste0(pr$n, " entre ", pr$par, collapse = ", ") else "nenhuma", "robustez-lider.csv")
+}
+lagh <- read_csv(file.path(tab, "robustez-lag-por-host.csv"), show_col_types = FALSE) |> filter(dependentes >= 5) |>
+  arrange(desc(dependentes))
+put("nLagHostsExcesso", if (nrow(lagh)) paste0(nome[lagh$host], " (", lagh$dependentes, ")", collapse = ", ") else "nenhum host", "robustez-lag-por-host.csv")
+fh <- falhas |> count(host, sort = TRUE)
+put("nFalhasPorHost", if (nrow(fh)) paste0(nome[fh$host], " (", fh$n, ")", collapse = ", ") else "nenhum", "precisao-falhas.csv")
+if ("lider_robusto_combinado" %in% names(rl)) put("nLiderSinalizadoCombinado", sum(!rl$lider_robusto_combinado), "robustez-lider.csv")
+put("nLagDependentes", rob$lag_dependentes, "robustez-resumo.csv")
+put("nLagEsperado", round(rob$lag_esperado_1pct), "robustez-resumo.csv")
+put("nFalhasPrecisao", nrow(falhas), "precisao-falhas.csv")
+put("nFalhasPrecisaoPior", pct(max(falhas$precisao_rel)), "precisao-falhas.csv")
+put("nFalhasPrecisaoLider", sum(falhas$rank == 1), "precisao-falhas.csv")
+
+# Dispersão (dispersao.R)
+put("nCovMedidasMin", pct(min(disp$cov_medidas_mediano)), "dispersao-por-host.csv")
+put("nCovMedidasMax", pct(max(disp$cov_medidas_mediano)), "dispersao-por-host.csv")
+put("nCovJobsMin", pct(min(disp$cov_jobs_mediano)), "dispersao-por-host.csv")
+put("nCovJobsMax", pct(max(disp$cov_jobs_mediano)), "dispersao-por-host.csv")
+
+# Configuração média (configuracao_media.R)
+put("nConfMediaSemHost", cm$sem_host_a_10pct_da_media, "configuracao-media-resumo.csv")
+put("nConfMediaHostsMedianos", cm$hosts_diferentes_como_mediano, "configuracao-media-resumo.csv")
+
+# Contrastes no mesmo job (contrastes.R)
+for (i in seq_len(nrow(ctr))) {
+  s <- c(`D2H - H2D` = "Direcao", `K - 1` = "Granularidade", `pageable - pinned` = "Memoria")[ctr$contraste[i]]
+  if (is.na(s)) next
+  put(paste0("nContraste", s, "Positivo"), int(ctr$positivo[i]), "contrastes-resumo.csv")
+  put(paste0("nContraste", s, "Negativo"), int(ctr$negativo[i]), "contrastes-resumo.csv")
+  put(paste0("nContraste", s, "NaoDetectada"), int(ctr$`nao detectada`[i]), "contrastes-resumo.csv")
+  put(paste0("nContraste", s, "Total"), int(ctr$positivo[i] + ctr$negativo[i] + ctr$`nao detectada`[i]), "contrastes-resumo.csv")
+}
+
+# Seção 5: vazão, memória, granularidade e direção (ficha.R, contrastes.R), jobs aprovados
+fi <- rd("ficha-hosts.csv")
+amd <- c("lunaris", "sirius")
+mn <- fi |> slice_min(vazao_256MiB_GBs, n = 1); mxv <- fi |> slice_max(vazao_256MiB_GBs, n = 1)
+put("nVazaoMin", virg(mn$vazao_256MiB_GBs, 1), "ficha-hosts.csv"); put("nVazaoMinHost", nome[mn$host], "ficha-hosts.csv")
+put("nVazaoMax", virg(mxv$vazao_256MiB_GBs, 1), "ficha-hosts.csv"); put("nVazaoMaxHost", nome[mxv$host], "ficha-hosts.csv")
+put("nAlfaMin", virg(min(fi$alfa_us_por_chamada), 1), "ficha-hosts.csv"); put("nAlfaMax", virg(max(fi$alfa_us_por_chamada), 1), "ficha-hosts.csv")
+put("nNVIDIA", sum(!fi$host %in% amd), "ficha-hosts.csv")
+cmem <- rd("contraste-memoria.csv")
+peq <- cmem |> filter(!host %in% amd, direcao == "H2D", k == 1, bytes <= 16384)
+put("nPageableVencePequenos", sum(peq$sinal == "negativo"), "contraste-memoria.csv"); put("nPageablePequenosTotal", nrow(peq), "contraste-memoria.csv")
+put("nPageableVenceMin", virg(min(-peq$dif_us[peq$sinal == "negativo"]), 2), "contraste-memoria.csv")
+put("nPageableVenceMax", virg(max(-peq$dif_us[peq$sinal == "negativo"]), 2), "contraste-memoria.csv")
+ex <- peq |> filter(sinal != "negativo")
+put("nPageablePequenosExcecoes", if (nrow(ex)) paste0(nome[ex$host], " em ", tam(ex$bytes), " (", gsub("nao detectada", "diferença não detectada", ex$sinal), ")", collapse = "; ") else "nenhuma", "contraste-memoria.csv")
+put("nPinnedNuncaPerdeAMD", sum(cmem$host %in% amd & cmem$sinal == "negativo") == 0, "contraste-memoria.csv")
+for (d in c("H2D", "D2H")) {
+  g <- cmem |> filter(bytes == 2^28, k == 1, direcao == d)
+  a1 <- g |> slice_min(dif_us, n = 1); a2 <- g |> slice_max(dif_us, n = 1)
+  dn <- c(H2D = "HtwoD", D2H = "DtwoH")[d]
+  put(paste0("nGanhoPinned", dn, "Min"), virg(a1$dif_us / 1000, 2), "contraste-memoria.csv"); put(paste0("nGanhoPinned", dn, "MinHost"), nome[a1$host], "contraste-memoria.csv")
+  put(paste0("nGanhoPinned", dn, "Max"), virg(a2$dif_us / 1000, 1), "contraste-memoria.csv"); put(paste0("nGanhoPinned", dn, "MaxHost"), nome[a2$host], "contraste-memoria.csv")
+}
+cg <- rd("contraste-granularidade.csv") |> filter(memoria == "pinned", direcao == "H2D", k == 64)
+g1 <- cg |> filter(bytes == 1024); gmn <- g1 |> slice_min(dif_us, n = 1); gmx <- g1 |> slice_max(dif_us, n = 1)
+put("nFracUmKiBMin", virg(gmn$dif_us, 0), "contraste-granularidade.csv"); put("nFracUmKiBMinHost", nome[gmn$host], "contraste-granularidade.csv")
+put("nFracUmKiBMax", virg(gmx$dif_us / 1000, 2), "contraste-granularidade.csv"); put("nFracUmKiBMaxHost", nome[gmx$host], "contraste-granularidade.csv")
+put("nFracPorChamadaMin", virg(min(g1$dif_us) / 63, 1), "contraste-granularidade.csv"); put("nFracPorChamadaMax", virg(max(g1$dif_us) / 63, 1), "contraste-granularidade.csv")
+g2 <- cg |> filter(bytes == 2^28)
+put("nFracGrandeMin", virg(min(g2$dif_us) / 1000, 2), "contraste-granularidade.csv"); put("nFracGrandeMax", virg(max(g2$dif_us) / 1000, 2), "contraste-granularidade.csv")
+cgall <- rd("contraste-granularidade.csv")
+put("nFracMaisRapido", sum(cgall$sinal == "negativo"), "contraste-granularidade.csv"); put("nFracNaoDetectada", sum(cgall$sinal == "nao detectada"), "contraste-granularidade.csv")
+cd <- rd("contraste-direcao.csv") |> filter(bytes == 2^28, k == 1)
+pin <- cd |> filter(memoria == "pinned", !host %in% c(amd, "grace2"))
+put("nDirPinnedDtwoHMaisRapido", sum(pin$sinal == "negativo"), "contraste-direcao.csv"); put("nDirPinnedNVIDIAxSeis", nrow(pin), "contraste-direcao.csv")
+put("nDirPinnedMin", virg(min(-pin$dif_us) / 1000, 1), "contraste-direcao.csv"); put("nDirPinnedMax", virg(max(-pin$dif_us) / 1000, 1), "contraste-direcao.csv")
+put("nDirPinnedMaxHost", nome[pin$host[which.max(-pin$dif_us)]], "contraste-direcao.csv")
+pag <- cd |> filter(memoria == "pageable") |> arrange(desc(dif_us))
+put("nDirPageableLista", paste0(nome[pag$host], " (", ifelse(pag$dif_us > 0, "+", "$-$"), virg(abs(pag$dif_us) / 1000, 1), "~ms)", collapse = ", "), "contraste-direcao.csv")
+
+# Afinidade NUMA (analysis/numa_diferencas.py, campanha de 02/11): CPU 0 contra CPU do nó da GPU
+if (file.exists(file.path(tab, "numa-diferencas-destaques.csv"))) {
+  nu <- rd("numa-diferencas-destaques.csv")
+  for (h in nu$host) {
+    r <- nu |> filter(host == h); H <- gsub("[0-9]", "", nome[h]); H <- paste0(H, c(cidia = "", draco3 = "Tres", grace2 = "Dois", hype5 = "Cinco")[h])
+    put(paste0("nNumaPinnedRel", H), pct(r$pinned_ge4MiB_dif_rel_mediana), "numa-diferencas-destaques.csv")
+    put(paste0("nNumaPagLocal", H), virg(r$pageable_D2H_256MiB_local_ms, 1), "numa-diferencas-destaques.csv")
+    put(paste0("nNumaPagCpuZero", H), virg(r$pageable_D2H_256MiB_cpu0_ms, 1), "numa-diferencas-destaques.csv")
+    put(paste0("nNumaPagDif", H), virg(r$pageable_D2H_256MiB_dif_ms, 1), "numa-diferencas-destaques.csv")
+  }
+}
+# Mesmo enlace Gen3 x16, throughput diferente (ficha.R)
+vz <- setNames(fi$vazao_256MiB_GBs, fi$host)
+put("nVazaoCidia", virg(vz[["cidia"]], 1), "ficha-hosts.csv"); put("nVazaoSaude", virg(vz[["saude"]], 1), "ficha-hosts.csv")
+put("nVazaoSaudeMenosCidia", virg(vz[["saude"]] - vz[["cidia"]], 1), "ficha-hosts.csv")
+put("nMetaAtingidaPct", pct(dec$meta_5pct_atingida / dec$host_condicao), "decisoes-ranking.csv")
+
+# Aquecimento: sensibilidade sem a 1ª repetição (aquecimento.R)
+put("nAqPosicoesIguais", int(sum(aq$rank_30 == aq$rank_sem_rep1)), "aquecimento-sensibilidade.csv")
+put("nAqDentroIC", int(sum(aq$dentro_do_ic)), "aquecimento-sensibilidade.csv")
+da <- rd("decisao-aquecimento.csv")
+put("nAqTaxaRepUm", pct(da$taxa_extremas_rep1), "decisao-aquecimento.csv")
+put("nAqTaxaOutras", pct(da$taxa_extremas_rep2_30_mediana), "decisao-aquecimento.csv")
+put("nAqLiderIgual", da$lider_igual, "decisao-aquecimento.csv")
+put("nAqMudancaMax", pct(max(abs(aq$mudanca_rel))), "aquecimento-sensibilidade.csv")
+
+# Verificação dos jobs (analysis/verificar_campanha.py): campanha atual e, se dada, a anterior, para comparar
+verif <- function(d, pre) {
+  if (is.na(d) || !file.exists(file.path(d, "verificacao-jobs.csv"))) return(invisible())
+  jb <- read_csv(file.path(d, "verificacao-jobs.csv"), show_col_types = FALSE)
+  put(paste0(pre, "Jobs"), int(nrow(jb)), "verificacao-jobs.csv"); put(paste0(pre, "Reprovados"), int(sum(jb$reprovado)), "verificacao-jobs.csv")
+  put(paste0(pre, "TaxaRejeicao"), pct(mean(jb$reprovado)), "verificacao-jobs.csv")
+  put(paste0(pre, "PorRUm"), int(sum(jb$R1)), "verificacao-jobs.csv"); put(paste0(pre, "PorRDois"), int(sum(jb$R2)), "verificacao-jobs.csv")
+  ph <- jb |> group_by(host) |> summarise(jobs = n(), rep = sum(reprovado), .groups = "drop") |> arrange(desc(rep / jobs), desc(rep))
+  put(paste0(pre, "PorHost"), paste0(nome[ph$host], " ", ph$rep, " de ", ph$jobs, collapse = ", "), "verificacao-jobs.csv")
+  zero <- ph$host[ph$rep == 0]
+  put(paste0(pre, "SemReprovacao"), if (length(zero)) paste(nome[zero], collapse = ", ") else "nenhum host", "verificacao-jobs.csv")
+  put(paste0(pre, "FracTendencia"), pct(mean(jb$frac_tendencia)), "verificacao-jobs.csv")
+  put(paste0(pre, "FracDependencia"), pct(mean(jb$frac_dependencia)), "verificacao-jobs.csv")
+}
+verif(if (length(a) >= 4) a[4] else NA, "nVer")
+verif(if (length(a) >= 5) a[5] else NA, "nVerAnt")
+
+# Base
+put("nCampanha", gsub("_", "\\\\_", campanha), "argumento")
+put("nJobsAprovados", int(sum(prec$J_aprovados)), "precisao-por-host.csv")
+put("nJMin", min(prec$J_aprovados), "precisao-por-host.csv"); put("nJMax", max(prec$J_aprovados), "precisao-por-host.csv")
+
+stopifnot(!any(grepl("[^A-Za-z]", names(N))))   # nome de macro LaTeX: só letras
+esc <- function(x) gsub("%", "\\\\%", as.character(x))
+linhas <- c("% Gerado por entrega-e3/R/numeros.R a partir de entrega-e3/tabelas/. Não editar à mão.",
+            sprintf("\\providecommand{\\%s}{}\\renewcommand{\\%s}{%s}", names(N), names(N), vapply(N, esc, "")))
+writeLines(linhas, file.path(tab, "numeros.tex"))
+write_csv(tibble(macro = names(N), valor = unlist(lapply(N, as.character)), origem = unlist(orig)), file.path(tab, "numeros.csv"))
+cat(sprintf("NUMEROS_OK %d macros\n", length(N)))
