@@ -1168,3 +1168,8 @@ Detalhe completo em `docs/INVESTIGACAO-RESIDUOS-20261126.md`.
 
 
 - **Teste do pacote final (841385, commit 8f62549): PACOTE_OK.** 6.509 arquivos no inventário e extraídos, hashes OK, dados brutos OK, reexecução idêntica, 130 citações todas no pacote. Única falta: `report/relatorio.pdf`, que entra quando o autor fechar as seções 07 e 09; então o pacote é refeito com o mesmo script.
+
+## 26/11/2026, 12:20: teste do limiar, primeiro host completo
+
+- **Grace2 (5 de 5 jobs; análise pelo `analysis/limiar_pedaco.R`, job 841411):** o maior salto do custo entre pedaços vizinhos (pinned, H2D, K = 1) fica de 20 para 24 KiB, 0,51 µs, com IC95% acima de zero: **P1 confirmada no Grace2** (regra registrada: maior salto detectado entre 16 e 32 KiB). Saídas em `manuscript/etapa3-campanha3/limiar-pedaco-20261126/`; o texto do relatório (5.5) lê o resultado por macro e se atualiza quando os outros hosts NVIDIA completarem.
+- **P2 (AMD, SDMA ligado e desligado):** Lunaris e Sirius têm só 2 de 5 jobs; o plano exige 5, então nada é concluído ainda.

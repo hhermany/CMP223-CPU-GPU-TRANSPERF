@@ -368,6 +368,15 @@ if (file.exists(file.path(tab, "complementares-valores.csv"))) {
   cv <- read_csv(file.path(tab, "complementares-valores.csv"), col_types = cols(.default = "c"))
   for (i in seq_len(nrow(cv))) put(cv$macro[i], cv$valor[i], cv$origem[i])
 }
+# Teste do limiar do pedaço (plano workflow/limiar-pedaco-20261126.md; analysis/limiar_pedaco.R), se já analisado
+fl <- "manuscript/etapa3-campanha3/limiar-pedaco-20261126/limiar-P1.csv"
+if (file.exists(fl)) {
+  l1 <- read_csv(fl, show_col_types = FALSE)
+  ok <- l1 |> filter(P1)
+  put("nLimiarPUmN", nrow(ok), "limiar-P1.csv"); put("nLimiarPUmTotal", nrow(l1), "limiar-P1.csv")
+  put("nLimiarPUmLista", if (nrow(ok)) paste0(nome[ok$host], " (de ", ok$maior_de / 1024, " a ", ok$maior_para / 1024, "~KiB, ",
+                                              virg(ok$maior_us, 2), "~$\\mu$s)", collapse = "; ") else "nenhum host", "limiar-P1.csv")
+}
 # Tabela de precisão por host (campanha atual), na ordem do enlace
 ordem <- intersect(hw$host, prec$host)
 pt <- prec |> left_join(th |> select(host, gpu), by = "host") |> mutate(host = factor(host, ordem)) |> arrange(host)
