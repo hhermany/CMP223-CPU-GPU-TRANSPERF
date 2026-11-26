@@ -8,6 +8,27 @@ O ponto de partida é o que foi entregue na E2 (`original/Etapas/Etapa 2 - Mater
 A E3 melhora essa entrega. Não cria outra. O material das aulas é a ferramenta para corrigir cada falha. O que já
 funcionou fica como está.
 
+## As causas reais das notas, segundo o professor (e-mail de 24/11/2026)
+
+Esta seção vale mais que as hipóteses anteriores da tabela abaixo. O professor disse que olha **a entrega da E3**,
+e não reconsidera a E2.
+
+| Critério | Nota | Causa dada pelo professor | O que a E3 garante (verificável no .tgz) |
+|---|---|---|---|
+| DIFF | 0 | esperava **um slide** sobre as dificuldades encontradas | um slide próprio de dificuldades, apresentado, com problema → solução → evidência; e a seção no relatório |
+| REPRO | 6 | o pack Guix (job 832008) e o script Slurm citados nos slides **não estavam no pacote entregue** | o .tgz é o diretório inteiro (`git archive` do commit final, com `.git`); conferência antes do envio: `reproducibility/guix-pack-*`, todos os `.sbatch`, dados e README com o comando único |
+| LITERAL | 4 | os slides citam RMarkdown (.Rmd), mas **o .Rmd não estava no material** | o caderno .Rmd da E3 vai no .tgz e é renderizado pelo pipeline; cada gráfico é seguido do texto do autor |
+| PRES e OPIN | 6 | sem segurança do aprendizado efetivo: slides densos e com **fonte pequena**; afirmações **sem respaldo no repositório**; "por que uma linha horizontal em 1?" (era razão 1×); não soube responder **"qual placa copia mais rápido?"** | no máximo 8 slides, fonte grande, pouco texto; toda afirmação de slide aponta para um arquivo do .tgz; nenhuma razão nem linha de referência em 1; a resposta "qual placa é mais rápida, por faixa de tamanho" decorada e ensaiada; apresentar com calma |
+
+**Causa raiz de REPRO e LITERAL:** o pacote da E2 tinha só 52 arquivos (recorte feito por
+`scripts/empacotar_etapa2_final.sbatch`); o commit de origem tinha 5.059, com 7 `.Rmd`, o pack Guix e os scripts.
+O GitHub mostra o branch `main`, parado em 11/09. Por isso:
+
+1. **Toda afirmação dos slides e do relatório precisa existir no .tgz.** Antes do envio, um script confere cada
+   caminho citado nos slides e no relatório contra a lista do .tgz (`tar tzf`). Falta um arquivo → não envia.
+2. O .tgz é testado numa cópia limpa extraída dele mesmo (não do repositório).
+3. O branch padrão do GitHub tem de mostrar a E3 (decisão do autor: merge em `main` ou mudar o padrão).
+
 ## O que a E2 entregou e o que precisa mudar
 
 | Critério (peso na E2) | Nota | O que a E2 entregou (evidência) | O que falhou | O que a E3 faz |
@@ -29,10 +50,13 @@ funcionou fica como está.
    no slide 1. Muda o conteúdo, não o visual (`slides.md`).
 2. **Relatório:** parte do relatório da E2 (9 páginas, ACM). Cresce só com o que responde às falhas acima, até 15
    páginas sem as referências.
-3. **DIFF:** o slide 9 foi apresentado (Henrique, 21/11) e a nota foi 0. A causa não está nas notas. Na E3 as
-   dificuldades vêm com poucas palavras, cada uma com o problema, a solução e a evidência, no slide e no relatório.
+3. **DIFF:** o slide 9 foi apresentado (Henrique, 21/11) e a nota foi 0. Causa (professor, 24/11): ele esperava um
+   slide sobre as dificuldades. Na E3 as dificuldades têm um slide próprio, com poucas palavras, cada uma com o
+   problema, a solução e a evidência, e a seção no relatório.
 4. **O que o professor cobrou na sabatina da E2** (Henrique, 21/11):
    - eixo começando em zero;
    - qual host é o melhor, em qual regime de tamanho e em qual modo (pageable ou pinned).
+   - por que há uma linha horizontal em 1 (era a referência de razão 1×);
+   - "qual é a placa que copia mais rápido?", que o autor não soube responder.
    A E2 não fazia essa comparação entre hosts. Ela é a resposta central da E3 (ranking com IC por condição).
 5. Nenhuma peça nova entra se não corrigir uma linha desta tabela ou responder à pergunta.

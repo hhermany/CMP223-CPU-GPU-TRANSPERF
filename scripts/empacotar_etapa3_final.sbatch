@@ -39,11 +39,16 @@ sha256sum -c --quiet "$OUT/$N-inventario.sha256" && hashes=OK || hashes=FALHOU
 dados=$(python3 scripts/verificar_dados_git.py . | tail -1)
 python3 analysis/resposta_pergunta.py > /dev/null; python3 analysis/tabela_complementares.py > /dev/null
 grep -v "dados/VERIFICACAO.json" "$OUT/$N-inventario.sha256" | sha256sum -c --quiet - && reexec=IDENTICO || reexec=DIFERENTE
+# Tudo o que relatório, slides e README citam tem de estar no pacote (feedback do professor, 24/11: na E2 faltaram
+# o pack Guix, o sbatch e os .Rmd citados nos slides).
+python3 scripts/conferir_citacoes_pacote.py . --saida "$OUT/$N-citacoes.csv" > "$OUT/$N-citacoes.log" && citacoes=OK || citacoes=FALHOU
+tail -3 "$OUT/$N-citacoes.log"
 cat > "$OUT/$N-validacao.json" <<J
 {"pacote": "$N", "commit": "$CF", "validado_utc": "$(date -u +%FT%TZ)", "no": "$(hostname)",
  "arquivos_no_inventario": $n_inv, "arquivos_extraidos": $n_ext, "hashes_apos_extracao": "$hashes",
- "dados_brutos": "$dados", "reexecucao_resposta_e_complementares": "$reexec",
+ "dados_brutos": "$dados", "reexecucao_resposta_e_complementares": "$reexec", "citacoes_no_pacote": "$citacoes",
  "pdf_do_relatorio": "$([ -f report/relatorio.pdf ] && echo incluido || echo ausente)",
  "tamanho_principal_bytes": $(stat -c %s "$OUT/$N.tgz"), "tamanho_dados_bytes": $(stat -c %s "$OUT/$N-dados-brutos.tgz")}
 J
 cat "$OUT/$N-validacao.json"; ls -la "$OUT"
+[ "$hashes" = OK ] && [ "$reexec" = IDENTICO ] && [ "$citacoes" = OK ] && echo PACOTE_OK || { echo PACOTE_COM_FALHA; exit 1; }

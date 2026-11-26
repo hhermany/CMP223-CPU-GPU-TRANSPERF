@@ -26,10 +26,13 @@ Meta: E3 ≥ 8,5. Abaixo de 7,57 o conceito final cai para C.
 
 Onde a E2 perdeu nota, e por quê:
 
-- **DIFF 0:** o slide 9 de dificuldades existia (tabela com 9 itens), e mesmo assim a nota foi 0. Ver `norte-etapa2.md`.
-- **LITERAL 4:** a interpretação foi escrita por agentes e não pelo autor.
-- **REPRO 6:** não havia um comando único e testado.
-- **PRES 6 e OPIN 6:** slides densos, razões no eixo, sem take away, respostas fracas na sabatina.
+Causas dadas pelo professor por e-mail em 24/11 (detalhe em `norte-etapa2.md`):
+
+- **DIFF 0:** ele esperava um slide sobre as dificuldades encontradas.
+- **REPRO 6:** o pack Guix (job 832008) e o script Slurm citados nos slides não estavam no pacote entregue.
+- **LITERAL 4:** os slides citam RMarkdown, mas o .Rmd não estava no material entregue.
+- **PRES 6 e OPIN 6:** slides densos com fonte pequena, afirmações sem respaldo no repositório, a linha horizontal em 1
+  e a pergunta "qual placa copia mais rápido?" sem resposta.
 
 ## Exigências do enunciado que valem para toda a entrega (`Projeto.pdf`)
 
