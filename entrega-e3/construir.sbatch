@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Gera TODA a parte de dados da entrega da E3 a partir dos dados brutos: verificação, sumários, ranking, tabelas e figuras.
 # Uso, na raiz do repositório:  sbatch entrega-e3/construir.sbatch [dir-campanha]
-# Padrão: campanha formal de 28/10. Quando a campanha formal 2 terminar, passar o diretório dela.
+# Padrão: a campanha de entrega-e3/CAMPANHA-FINAL.txt (campanha 3). Outra campanha só com CMP223_OUTRA_CAMPANHA=1.
 #SBATCH --job-name=cmp223-e3
 #SBATCH --partition=shared
 #SBATCH --qos=medium
@@ -11,7 +11,8 @@
 #SBATCH --exclude=bali2
 #SBATCH --output=logs-r/entrega-e3-%j.log
 set -euo pipefail
-CAMP=${1:-dados/campanhas/formal-20261028}
+CAMP=${1:-$(cat entrega-e3/CAMPANHA-FINAL.txt)}   # campanha da entrega: um lugar só (entrega-e3/CAMPANHA-FINAL.txt)
+[ "$CAMP" = "$(cat entrega-e3/CAMPANHA-FINAL.txt)" ] || [ "${CMP223_OUTRA_CAMPANHA:-}" = 1 ] || { echo "ERRO: campanha $CAMP difere de entrega-e3/CAMPANHA-FINAL.txt (CMP223_OUTRA_CAMPANHA=1 para forçar)"; exit 1; }
 NOME=$(basename "$CAMP")
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1   # 1 CPU pedida: sem threads de BLAS disputando o nó (841307: R com 21 threads num nó com carga 42)
 export CMP223_CAMPANHA="$NOME"   # proveniência na legenda de cada figura (tema.R)
