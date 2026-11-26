@@ -1,2 +1,2 @@
-condicoes,host_condicao,meta_5pct_atingida,lider_igual_media_mediana,lider_igual_aprovados_todos,posicoes_iguais_media_mediana,posicoes_iguais_aprovados_todos,lider_distinguivel_do_segundo
-160,1760,1742,151,159,1712,1746,128
+condicoes,host_condicao,meta_5pct_atingida,lider_igual_media_mediana,lider_igual_aprovados_todos,posicoes_iguais_media_mediana,posicoes_iguais_aprovados_todos,lider_distinguivel_do_segundo,hosts_no_primeiro_grupo_mediana,correcao
+160,1760,1751,157,159,1714,1736,134,1,Welch com Holm sobre os 55 pares de hosts de cada condição
