@@ -21,6 +21,8 @@ Configuração (host) & observado, não sorteado & as 11 da Tabela~\ref{tab:ambi
 
 Fatorial completo: as 10 $\times$ 2 $\times$ 2 $\times$ 4 = 160 condições da proposta, as mesmas em todas as configurações. Cada job mede as 160 condições N = 30 vezes, numa ordem embaralhada a cada repetição por semente registrada, depois de cinco aquecimentos por condição. A tabela do projeto é gerada por código (\texttt{analysis/projeto\_experimental.R}) e conferida contra o realizado: na campanha de 28/10, os \nVerAntJobs{} jobs têm as sementes do plano, e as \nVerAntRepeticoes{} repetições são permutações válidas e distintas das 160 condições. Nela, a posição na ordem muda o tempo em menos de 1\% em média, e o número da repetição, em até 2\%.
 
+O tamanho de cada pedaço, $c = B/K$, é um fator derivado: não é sorteado à parte, mas o fatorial completo cobre $c$ de 16~B a 64~MiB, e a análise o usa como fator (Seção~\ref{sec:modelo}).
+
 \subsection{Estratégia de análise}\label{sec:estrategia}
 As 160 condições nas 11 configurações dão 1.760 combinações, cada uma com J jobs; as figuras não as mostram uma a uma. Cada análise muda um fator e mantém os outros fixos (Figura~\ref{C-fig:desenho} do material complementar):
 \begin{itemize}

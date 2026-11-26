@@ -193,6 +193,15 @@ if (file.exists(file.path(tab, "modelo-coeficientes.csv"))) {
   nomes <- c(B = "B", K = "K", memoria = "M", direcao = "D")
   rot <- vapply(strsplit(i2$termo, ":"), function(x) paste(nomes[x], collapse = " $\\times$ "), "")
   put("nAlocInteracoesTop", paste0(rot, " (", pct(i2$med), "%)", collapse = ", "), "modelo-interacoes-dois-fatores.csv")
+  if (file.exists(file.path(tab, "modelo-pedaco-comparacao.csv"))) {
+    mp <- rd("modelo-pedaco-comparacao.csv"); amdh <- mp$host %in% amd
+    put("nPedModMelhorAIC", sum(mp$AIC_pedaco < mp$AIC_3par), "modelo-pedaco-comparacao.csv"); put("nPedModTotal", nrow(mp), "modelo-pedaco-comparacao.csv")
+    put("nPedModMelhorErro", sum(mp$erro_pedaco < mp$erro_3par), "modelo-pedaco-comparacao.csv")
+    put("nPedModErroNVIDIAMax", pct(max(mp$erro_pedaco[!amdh])), "modelo-pedaco-comparacao.csv")
+    put("nPedModErroAMDMin", pct(min(mp$erro_pedaco[amdh])), "modelo-pedaco-comparacao.csv"); put("nPedModErroAMDMax", pct(max(mp$erro_pedaco[amdh])), "modelo-pedaco-comparacao.csv")
+    pior <- mp[mp$erro_pedaco > mp$erro_3par, ]
+    put("nPedModPiorLista", if (nrow(pior)) paste0(nome[pior$host], " ", pior$direcao, collapse = ", ") else "nenhuma", "modelo-pedaco-comparacao.csv")
+  }
   mi <- rd("modelo-interacao-host.csv")
   put("nModInteracaoFMin", virg(min(mi$F), 0), "modelo-interacao-host.csv")
   pm <- max(mi$p); put("nModInteracaoPMax", if (pm < 1e-6) "$< 10^{-6}$" else virg(pm, 3), "modelo-interacao-host.csv")
@@ -204,6 +213,32 @@ if (file.exists(file.path(tab, "modelo-coeficientes.csv"))) {
   put("nModResAcimaDoisMax", pct(max(dgn$frac_res_acima_2)), "modelo-diagnostico.csv")
   put("nModCorOrdemMaxAbs", virg(max(abs(dgn$cor_res_ordem)), 2), "modelo-diagnostico.csv")
   put("nModCookMax", virg(max(dgn$cook_max), 2), "modelo-diagnostico.csv")
+  if (file.exists(file.path(tab, "modelo-residuo-sinal-por-condicao.csv"))) {
+    sg <- rd("modelo-residuo-sinal-por-condicao.csv") |> filter(abs(media) >= 1)   # condições com resíduo médio de 1 desvio ou mais
+    put("nResSinalCond", int(nrow(sg)), "modelo-residuo-sinal-por-condicao.csv")
+    put("nResSinalConcMediana", pct(median(sg$conc), 0), "modelo-residuo-sinal-por-condicao.csv")
+  }
+}
+
+# Custo por chamada pelo tamanho do pedaço (custo_por_pedaco.R; achado dos resíduos do modelo)
+if (file.exists(file.path(tab, "custo-por-pedaco-faixas.csv"))) {
+  fx <- rd("custo-por-pedaco-faixas.csv")
+  for (f in c("NVIDIA", "AMD")) for (z in c("pequeno", "grande")) {
+    x <- fx$us[fx$fam == f & fx$faixa == z]
+    put(paste0("nPedaco", f, ifelse(z == "pequeno", "Pequeno", "Grande"), "Min"), virg(min(x)), "custo-por-pedaco-faixas.csv")
+    put(paste0("nPedaco", f, ifelse(z == "pequeno", "Pequeno", "Grande"), "Max"), virg(max(x)), "custo-por-pedaco-faixas.csv")
+  }
+  sob <- fx |> filter(fam == "NVIDIA") |> group_by(host) |> summarise(d = us[faixa == "grande"] - us[faixa == "pequeno"], .groups = "drop")
+  put("nPedacoNVIDIASobe", sum(sob$d > 0), "custo-por-pedaco-faixas.csv"); put("nPedacoNVIDIATotal", nrow(sob), "custo-por-pedaco-faixas.csv")
+}
+
+# Reprodutibilidade do custo por chamada entre campanhas (investigação dos resíduos, 26/11): campanha de 28/10 × atual
+fa28 <- "manuscript/etapa3-campanha3/investigacao-residuos/contraste-granularidade-formal-20261028.csv"
+if (file.exists(fa28)) {
+  pcf <- function(x) x |> filter(memoria == "pinned") |> mutate(pc = dif_us / (k - 1)) |> select(host, direcao, bytes, k, pc)
+  rr <- inner_join(pcf(read_csv(fa28, show_col_types = FALSE)), pcf(rd("contraste-granularidade.csv")), by = c("host", "direcao", "bytes", "k"))
+  put("nPedReprodCor", virg(cor(rr$pc.x, rr$pc.y), 3), "contraste-granularidade.csv × campanha de 28/10")
+  put("nPedReprodPares", int(nrow(rr)), "contraste-granularidade.csv × campanha de 28/10")
 }
 
 # Correção de Holm por família (contrastes.R dá J, diferença e meia-largura do IC t; o p sai do mesmo t)

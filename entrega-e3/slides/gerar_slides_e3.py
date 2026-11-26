@@ -170,17 +170,39 @@ def montar(saida):
           'GPUs AMD são as mais lentas em 1 KiB e as mais rápidas em 256 MiB. Em vermelho, o líder e quem não se distingue '
           'dele.')
 
-    # 5. Forma das medidas e confiança no ranking
-    s = S[4]; moldura(s, 'FORMA DAS MEDIDAS', 'Histograma antes da média: a escolha da média não muda o líder', 5, total)
-    figura(s, 'F2-histogramas-media-mediana.png', X0, Y0, w=Emu(6600000))
-    texto(s, Emu(7300000), Y0, Emu(4100000), Emu(4700000), [
-        ('Média ou mediana?', VERM_CLARO, True, 16),
-        ('Cauda à direita; o total dos tempos tem significado, então a média, com a mediana ao lado (Aula 20).', BRANCO, False, 14),
-        (f'Líder igual pelas duas em {N["nLiderIgualMediaMediana"]} de 160 condições.', BRANCO, True, 14),
-        ('Um job decide?', VERM_CLARO, True, 16),
-        (f'Retirando um job de cada vez, o líder não muda em {N.get("nLiderEstavelUmJob", "?")} de 160.', BRANCO, False, 14)], fundo=ESCURO)
-    notas(s, '60 s', 'Antes de resumir, olhamos a forma. Há cauda à direita. A média responde o custo total, e a mediana fica '
-          'ao lado. A escolha não muda o líder.')
+    # 5. Os resíduos acusam o experimento ou o modelo? (Aulas 23 e 24; investigação de 26/11)
+    s = S[4]; moldura(s, 'VERIFICAÇÃO PELO MODELO (AULAS 23 E 24)', 'O modelo errava: o problema era do modelo, não do experimento', 5, total)
+    linhas = [
+        ('Teste', 'Acusaria o experimento se…', 'Resultado'),
+        ('1. Resíduo pela ordem dos jobs (11 máquinas)', 'houvesse tendência na campanha', f'sem tendência (|ρ| ≤ {N.get("nModCorOrdemMaxAbs", "?")})'),
+        ('2. Verificação de cada job (R1/R2)', 'muitos reprovados, com viés', f'{N["nVerReprovados"]} de {N["nVerJobs"]}, sem deslocar a média'),
+        ('3. Jobs na mesma condição', 'sinais espalhados', f'mesmo sinal em {N.get("nResSinalConcMediana", "?")}% dos jobs'),
+        ('4. Repete em outra campanha?', 'não se repetisse', f'repete: correlação {N.get("nPedReprodCor", "?")} com 28/10'),
+        ('5. Fator B/K no modelo', 'não melhorasse', f'AIC menor em {N.get("nPedModMelhorAIC", "?")} de {N.get("nPedModTotal", "?")}'),
+    ]
+    tab = s.shapes.add_table(len(linhas), 3, X0, Y0, Emu(7300000), Emu(3300000)).table
+    larg = [Emu(2900000), Emu(2000000), Emu(2400000)]
+    for c, w in enumerate(larg):
+        tab.columns[c].width = w
+    for r, lin in enumerate(linhas):
+        for c, t in enumerate(lin):
+            cel = tab.cell(r, c); cel.text = ''
+            run = cel.text_frame.paragraphs[0].add_run(); run.text = t
+            run.font.name = 'Arial'; run.font.size = Pt(14); run.font.bold = (r == 0 or c == 2)
+            run.font.color.rgb = rgb(BRANCO if r == 0 else ESCURO)
+            cel.fill.solid(); cel.fill.fore_color.rgb = rgb(VERMELHO if r == 0 else ('F2F2F2' if r % 2 else 'FFFFFF'))
+    figura(s, 'G4s-custo-por-pedaco-slide.png', Emu(7950000), Y0, h=Emu(3400000))
+    texto(s, X0, Emu(4700000), W, Emu(1500000), [
+        ('Causa: o custo de cada chamada depende do tamanho do pedaço B/K (figura). Nas NVIDIA, o degrau entre 16 e 64 KiB '
+         'coincide com a troca de caminho do driver em 24 KiB (Yan et al., 2026).', BRANCO, False, 15),
+        (f'Modelo corrigido, testado em jobs que o ajuste não viu: erro menor em {N.get("nPedModMelhorErro", "?")} de '
+         f'{N.get("nPedModTotal", "?")}. Nenhum job descartado.', VERM_CLARO, True, 15)], fundo=ESCURO)
+    notas(s, '90 s', 'Usei o modelo como verificação, como nas aulas 23 e 24. Os resíduos tinham forma. Resíduo mistura erro do '
+          'experimento e erro do modelo, então fiz cinco testes, cada um com o resultado que acusaria o experimento escrito '
+          'antes. Os cinco apontam para o modelo: a forma se repete numa campanha feita um mês antes, não tem tendência pela '
+          'ordem dos jobs e some quando o tamanho de cada pedaço entra no modelo. O experimento está bom; o modelo de três '
+          'parâmetros é que estava incompleto. Média ou mediana: a escolha não muda o líder em '
+          f'{N["nLiderIgualMediaMediana"]} de 160 condições (histogramas no material complementar).')
 
     # 6. Pinned × pageable e fracionamento
     s = S[5]; moldura(s, 'MEMÓRIA E GRANULARIDADE', 'Pinned compensa nas cópias grandes; dividir cópias pequenas custa caro', 6, total)

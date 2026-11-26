@@ -56,6 +56,11 @@ resd <- dg |> group_by(host, memoria, direcao) |>
             cor_absres_ajustado = cor(abs(res), ajustado, method = "spearman"),
             cook_max = max(cook), frac_cook_acima_4n = mean(cook > 4 / n_aj), .groups = "drop")   # pontos influentes (Aula 24)
 write_csv(resd, file.path(tab, "modelo-diagnostico.csv"))
+# Teste 3 da investigação dos resíduos (26/11): numa mesma condição, os resíduos dos jobs têm o mesmo sinal?
+# Erro de medida espalharia os sinais; um comportamento do sistema que o modelo não descreve dá o mesmo sinal a todos.
+sinal <- dg |> group_by(host, memoria, direcao, bytes, k) |>
+  summarise(n = n(), media = mean(res), conc = mean(sign(res) == sign(mean(res))), .groups = "drop")
+write_csv(sinal, file.path(tab, "modelo-residuo-sinal-por-condicao.csv"))
 tamanhos <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB", "4 MiB", "16 MiB", "64 MiB", "256 MiB")
 pd <- dg |> filter(memoria == "pinned", direcao == "H2D") |>
   mutate(host = factor(host, ordem), tam = factor(tamanhos[log(bytes / 1024, 4) + 1], tamanhos), K = factor(k))
@@ -162,4 +167,16 @@ inter2 <- mj |> mutate(B = factor(bytes), K = factor(k)) |> group_by(host) |> gr
   tibble(termo = names(dois), frac = dois / sum(ss))
 }) |> ungroup()
 write_csv(inter2, file.path(tab, "modelo-interacoes-dois-fatores.csv"))
+# 7. Modelo corrigido: o custo de cada chamada depende do tamanho do pedaço c = B/K (achado dos resíduos, 26/11;
+#    Aula 25: fator categórico com interação). Classes de c em potências de 4 KiB: <= 1 KiB, 4 KiB, ..., >= 1 MiB.
+#    t = c0 + Σ α_classe · K + B/β. Comparado ao de 3 parâmetros por teste F (aninhados), AIC e erro nos jobs pares.
+pc <- mj |> filter(memoria == "pinned") |>
+  mutate(cls = factor(pmin(pmax(round(log(bytes / k / 1024, 4)), 0), 5))) |> group_by(host, direcao) |> group_modify(function(g, key) {
+  tr <- g |> filter(ajuste); te <- g |> filter(!ajuste)
+  m0 <- lm(us ~ k + bytes, data = tr, weights = 1 / us^2); m1 <- lm(us ~ k:cls + bytes, data = tr, weights = 1 / us^2)
+  er <- function(m) median(abs(predict(m, te) - te$us) / te$us); av <- anova(m0, m1)
+  tibble(erro_3par = er(m0), erro_pedaco = er(m1), AIC_3par = AIC(m0), AIC_pedaco = AIC(m1), F = av$F[2], p = av$`Pr(>F)`[2],
+         frac_res2_3par = mean(abs(rstandard(m0)) > 2), frac_res2_pedaco = mean(abs(rstandard(m1)) > 2))
+}) |> ungroup()
+write_csv(pc, file.path(tab, "modelo-pedaco-comparacao.csv"))
 cat("MODELO_OK\n"); print(inter); print(coefs |> filter(memoria == "pinned") |> select(host, direcao, alfa_us, beta_GBs, erro_rel_mediano_retidos) , n = 30)

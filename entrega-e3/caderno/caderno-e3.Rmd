@@ -184,7 +184,7 @@ par(mfrow = c(2, 2)); plot(fit)
 Diagnóstico dos resíduos nos onze hosts (Aula 24): linearidade, normalidade, independência pela ordem de execução e variância.
 
 ```{r modelo-diag, out.width = "100%", echo = FALSE}
-knitr::include_graphics(p(file.path(params$fig, c("M1-residuo-por-tamanho.png", "M2-residuo-qq.png", "M3-residuo-por-ordem.png", "M4-escala-locacao.png", "M5-modelo-predicao-tamanho.png", "M6-modelo-predicao-chamadas.png"))))
+knitr::include_graphics(p(file.path(params$fig, c("M1-residuo-por-tamanho.png", "M2-residuo-qq.png", "M3-residuo-por-ordem.png", "M4-escala-locacao.png", "M5-modelo-predicao-tamanho.png", "M6-modelo-predicao-chamadas.png", "G4-custo-por-pedaco-a-htod.png", "G4-custo-por-pedaco-b-dtoh.png"))))
 ```
 
 ```{r modelo-testes}

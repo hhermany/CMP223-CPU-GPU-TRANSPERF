@@ -13,6 +13,7 @@
 set -euo pipefail
 CAMP=${1:-dados/campanhas/formal-20261028}
 NOME=$(basename "$CAMP")
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1   # 1 CPU pedida: sem threads de BLAS disputando o nó (841307: R com 21 threads num nó com carga 42)
 export CMP223_CAMPANHA="$NOME"   # proveniência na legenda de cada figura (tema.R)
 E=entrega-e3; DADOS=$E/dados/$NOME; TAB=$E/tabelas; FIG=$E/figuras
 HW=manuscript/etapa3-revisao-20261121/hardware-ordem-e-controles.csv
@@ -35,6 +36,7 @@ R "$E/R/aquecimento.R" "$DADOS" "$TAB" "$FIG"                   # item 5: sensib
 R "$E/R/boxplot.R" "$DADOS" "$HW" "$FIG"                        # item 3: boxplot por host
 R analysis/verificacao_graficos.R "$DADOS" "$(paste -sd, <(tail -n +2 "$HW" | cut -d, -f1))"
 R "$E/R/contrastes.R" "$DADOS" "$HW" "$TAB" "$FIG"                # blocking por diferença, nunca razão (Aula 21)
+R "$E/R/custo_por_pedaco.R" "$TAB" "$HW" "$FIG"                  # G4: custo por chamada pelo tamanho do pedaço (achado dos resíduos, 26/11)
 R "$E/R/modelo.R" "$DADOS" "$HW" "$TAB" "$FIG"                   # modelo linear revisto (Aulas 23 a 25): IC, diagnóstico, interação host, regimes
 R "$E/R/banda.R" "$TAB/ranking-host-condicao.csv" "$HW" "$FIG"  # F5 vazão por tamanho, F6 mesma GPU (eixos a partir de zero)
 R "$E/R/competicao.R" "$TAB/ranking-host-condicao.csv" "$TAB/medias-por-job.csv" "$HW" "$FIG"  # F8/F9 comparação dos 11 hosts no mesmo espaço
@@ -45,7 +47,7 @@ R "$E/R/numeros.R" "$TAB" "$HW" "$NOME" "$DADOS" "${CMP223_CAMPANHA_ANTERIOR:-$E
 R "$E/R/caderno.R" "$DADOS" "$HW"                               # caderno final (LIT/DSBOX)
 # Copia para o relatório ACM (report/) as figuras e tabelas da E3 que ele usa.
 mkdir -p report/figuras/e3 report/tabelas/e3
-cp $FIG/F1-ranking-pinned-H2D-K1.pdf $FIG/F2-histogramas-media-mediana.pdf $FIG/F3-boxplot-hosts.pdf $FIG/F4-aquecimento-por-repeticao.pdf $FIG/G1-memoria-a-pequenos.pdf $FIG/G1-memoria-b-grandes.pdf $FIG/G2-direcao-b-grandes.pdf $FIG/G3-granularidade-a-pequenos.pdf $FIG/F5-vazao-por-tamanho.pdf $FIG/F6-mesma-gpu.pdf $FIG/F2z-histogramas-256MiB-forma.pdf $FIG/D1-desenho-do-experimento.pdf $FIG/F10-tempo-3-tamanhos.pdf $FIG/F8-competicao-grande.pdf $FIG/F8-competicao-pequeno.pdf $FIG/F2zc-histogramas-256MiB-sensibilidade-classes.pdf $FIG/M1-residuo-por-tamanho.pdf $FIG/M2-residuo-qq.pdf $FIG/M3-residuo-por-ordem.pdf $FIG/M4-escala-locacao.pdf $FIG/M5-modelo-predicao-tamanho.pdf $FIG/M6-modelo-predicao-chamadas.pdf report/figuras/e3/
+cp $FIG/F1-ranking-pinned-H2D-K1.pdf $FIG/F2-histogramas-media-mediana.pdf $FIG/F3-boxplot-hosts.pdf $FIG/F4-aquecimento-por-repeticao.pdf $FIG/G1-memoria-a-pequenos.pdf $FIG/G1-memoria-b-grandes.pdf $FIG/G2-direcao-b-grandes.pdf $FIG/G3-granularidade-a-pequenos.pdf $FIG/F5-vazao-por-tamanho.pdf $FIG/F6-mesma-gpu.pdf $FIG/F2z-histogramas-256MiB-forma.pdf $FIG/D1-desenho-do-experimento.pdf $FIG/F10-tempo-3-tamanhos.pdf $FIG/F8-competicao-grande.pdf $FIG/F8-competicao-pequeno.pdf $FIG/F2zc-histogramas-256MiB-sensibilidade-classes.pdf $FIG/M1-residuo-por-tamanho.pdf $FIG/M2-residuo-qq.pdf $FIG/M3-residuo-por-ordem.pdf $FIG/M4-escala-locacao.pdf $FIG/M5-modelo-predicao-tamanho.pdf $FIG/M6-modelo-predicao-chamadas.pdf $FIG/G4-custo-por-pedaco-a-htod.pdf $FIG/G4-custo-por-pedaco-b-dtoh.pdf report/figuras/e3/
 cp $TAB/tabela-dispersao.tex $TAB/configuracao-media.tex $TAB/numeros.tex $TAB/modelo.tex report/tabelas/e3/
 # Todo número citado no relatório tem de existir em numeros.tex (nenhum número digitado à mão).
 FALTAM=$(comm -23 <(grep -ohE '\\n[A-Z][A-Za-z]+' report/sections/*.tex | sed 's/^.//' | sort -u) <(cut -d, -f1 "$TAB/numeros.csv" | tail -n +2 | sort -u))

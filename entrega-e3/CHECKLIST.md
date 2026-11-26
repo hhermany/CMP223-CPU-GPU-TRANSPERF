@@ -55,6 +55,7 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 36 | Auditoria do atlas pelo revisor: R-016 (robustez: uma retirada isolada; critério combinado mantido como conservador) e R-014/R-015 (atlas de 160 páginas como apoio histórico, fora da entrega) | Revisão de 22/11 (`~/cmp223-revisao/auditoria-atlas-20261122/`) | `entrega-e3/R/robustez.R`, relatório 5.1, `docs/regras/auditoria-eixos.md` | pronta para revisão · commit 4f85fa9 · 149/160 estáveis com uma retirada (11 sensíveis), 12 no critério combinado, igual à auditoria |
 | 37 | Nenhum número de resultado digitado à mão no relatório: auditoria no build | Feedback E2 (afirmações sem respaldo); regra "todo número sai do pipeline" | `scripts/auditar_numeros_digitados.py`, `docs/regras/numeros-permitidos.csv` | AUDITORIA_NUMEROS_OK (commit 46c4911) · pronta para revisão |
 | 38 | Aulas 23 a 25: regressão, diagnóstico, host como fator, alocação de variação | Aulas 23, 24 e 25; Jain, caps. 14, 15 e 18 | `entrega-e3/R/modelo.R`, relatório 5.7, material complementar (M1 a M4), caderno 7b | código pronto · validar com a campanha 3 (build 841302) · Aula 25 a confirmar depois de 30/11 |
+| 39 | Registro dos achados importantes, com evidência, estado e onde cada um é apresentado | Pedido do autor (26/11): anotar e apresentar os achados de todos os hosts | `docs/ACHADOS-E3.md` | em uso · A2 (custo por pedaço, G4) e A6 (Poti2/Tupi4, teste A/B) abertos em 26/11 |
 
 ## Ordem de trabalho (não pular, não desfazer; vigente desde 21/11, 19:40)
 

@@ -1079,3 +1079,45 @@ Conta: `analysis/diagnostico_reprovacoes.py` (só lê os dados; saída em `campa
   contagem real é refeita com as figuras da campanha 3.
 - **Correção de texto:** "nenhuma observação foi removida" deixou de valer com a verificação R1/R2. Agora: nenhuma
   medida isolada foi removida, e os jobs reprovados ficam fora das estimativas, guardados.
+
+## 26/11/2026, 01:00 a 01:20: build da campanha 3 (841302) conferido; dois achados
+
+- **Build 841302:** ENTREGA_E3_DADOS_OK, com 231 macros. Commits: 48766aa (dados brutos da campanha 3, 485 jobs),
+  9b73c05 (saídas do build), dcbae00 (anotações de 23/11 e 25/11). Novo build com tudo junto: 841307.
+- **Achado 1: Poti2 e Tupi4 mais lentos na campanha 3.** Em pinned H2D de 256 MiB, os dois entregam 18,7 GB/s em
+  todos os jobs (29 e 57), contra cerca de 24 GB/s na campanha de 28/10. Grace2, Lunaris e Sirius não mudaram.
+  - O que os jobs registraram e é igual nas duas campanhas: driver 590.44.01, CUDA 13.1, kernel, nvcc 12.4, mesmas
+    flags de compilação, enlace Gen4 x16 (`analysis/comparar_ambiente_campanhas.py`; `pcie_query.txt`).
+  - O código do benchmark mudou (v3.2: seleção da GPU pelo endereço PCI e aquecimento em passadas), mas o trecho
+    cronometrado é o mesmo (diff de `benchmark_source.cu` entre os pacotes).
+  - Teste para separar código de nó: `scripts/ab_versoes_benchmark.sbatch`, que roda as duas versões no mesmo job,
+    em ordem alternada (blocking). Jobs 841310 (tupi4, na fila) e 841311 (poti2, nó fora do ar; espera).
+  - Até o resultado, o texto não atribui causa.
+- **Achado 2: os resíduos do modelo (M1, dados reais) têm forma.** Na ordem de execução (M3), não aparece tendência
+  em nenhum host: a independência se sustenta, e a falta de controle ao longo da campanha não explica a forma. Pelo
+  tamanho (M1), os resíduos se agrupam por condição: com K > 1 e tamanhos médios (16 KiB a 1 MiB), ficam positivos,
+  perto de +3 em vários hosts; em Poti2 e Tupi4, ondulam (positivos de 1 a 16 MiB, negativos em 64 e 256 MiB).
+  - Leitura possível (anotação de 25/11: "fator não incorporado"): o custo de cada chamada depende do tamanho de cada
+    pedaço (B/K), e o throughput de saturação não é constante nos tamanhos grandes.
+  - A interação B × K já aparece na alocação de variação. A interpretação fica com o autor (pergunta-guia).
+- **Erro de previsão (jobs pares):** NVIDIA de 0,6% a 9,9% (o maior em Poti2 e Tupi4, H2D); AMD de 11% a 21%.
+- **Páginas:** com as figuras reais, as referências começam na página 18; o corpo tem cerca de 17 páginas.
+
+## 26/11/2026, 01:30 a 02:10: os resíduos invalidam o experimento? Investigação
+
+Detalhe completo em `docs/INVESTIGACAO-RESIDUOS-20261126.md`.
+
+- **Pergunta (autor):** os resíduos com forma vêm de um experimento ruim (controle, métrica, fator) ou do modelo?
+- **Cinco testes, cada um com o resultado que acusaria o experimento:**
+  1. resíduo × ordem de execução: sem tendência;
+  2. verificação R1/R2: taxa baixa e sem viés;
+  3. resíduos agrupados por condição, com o mesmo sinal em todos os jobs;
+  4. o perfil do custo por chamada se repete na campanha de 28/10 (r = 0,996, 660 pares);
+  5. pôr o tamanho do pedaço no modelo baixa o AIC em 22 de 22 e o erro nos jobs não usados no ajuste em 21 de 22.
+- **Decisão:** o experimento é válido, e o modelo de 3 parâmetros estava incompleto. O modelo corrigido (α por classe
+  de B/K) entra no pipeline (`modelo.R`, seção 7) e no relatório (5.5). Nenhum job é descartado.
+- **Mecanismo NVIDIA:** compatível com a troca de caminho do driver em 24 KiB (inline DMA → motor de cópia; Yan, Karlin
+  e Grant, arXiv 2604.26889). No caso AMD, o mecanismo fica como hipótese; o teste possível é `HSA_ENABLE_SDMA=0`.
+- **Poti2 e Tupi4:** fica uma onda nos tamanhos grandes, por outra causa (queda de vazão a partir de 1 MiB, nova na
+  campanha 3). O estado registrado do nó não mudou (`diff_estado_jobs.py`). A decisão depende do teste A/B e foi
+  registrada antes do resultado.
