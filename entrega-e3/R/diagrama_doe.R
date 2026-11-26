@@ -40,4 +40,11 @@ p1 <- ggplot(cx) +
         plot.background = element_rect(fill = "white", colour = NA))
 ggsave(file.path(out, "D1-desenho-do-experimento.pdf"), p1, width = 9, height = 4.6, device = cairo_pdf)
 ggsave(file.path(out, "D1-desenho-do-experimento.png"), p1, width = 9, height = 4.6, dpi = 200)
+# Versão para slide: sem legenda (vai nas notas) e com texto maior em relação à figura
+p2 <- p1 + labs(caption = NULL)
+quebra <- function(t, w) paste(unlist(lapply(strsplit(t, "\n")[[1]], strwrap, width = w)), collapse = "\n")
+p2$layers[[2]]$aes_params$size <- 4.0
+p2$layers[[3]] <- geom_text(data = cx |> mutate(lab = sapply(texto, quebra, w = 44)),
+                            aes(x, y - .15, label = lab, colour = escura), size = 3.4, lineheight = .95, vjust = .5)
+ggsave(file.path(out, "D1s-desenho-slide.png"), p2 + theme(plot.margin = margin(2, 2, 2, 2)), width = 9, height = 5.6, dpi = 170)
 cat("DIAGRAMA_OK\n")

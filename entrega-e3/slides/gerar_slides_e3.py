@@ -130,8 +130,8 @@ def montar(saida):
 
     # 2. Ambiente e projeto experimental
     s = S[1]; moldura(s, 'AMBIENTE E PROJETO EXPERIMENTAL', '11 máquinas, 160 condições, cada job conferido antes de entrar', 2, total)
-    figura(s, 'D1-desenho-do-experimento.png', X0, Y0, w=Emu(7000000))
-    texto(s, Emu(7700000), Y0, Emu(3700000), Emu(4600000), [
+    figura(s, 'D1s-desenho-slide.png', X0, Y0, h=Emu(4700000))
+    texto(s, Emu(8100000), Y0, Emu(3280000), Emu(4700000), [
         ('O que se mede', VERM_CLARO, True, 16),
         ('Tempo de copiar o buffer inteiro, visto pelo host, num microbenchmark próprio (CUDA e HIP).', BRANCO, False, 14),
         ('Fatores', VERM_CLARO, True, 16),
@@ -140,7 +140,8 @@ def montar(saida):
         (f'De {N["nJMin"]} a {N["nJMax"]} jobs aprovados por máquina, dimensionados por piloto.', BRANCO, False, 14)], fundo=ESCURO)
     notas(s, '70 s', 'São 11 máquinas, de Gen2 a Gen4. Cada job mede as 160 condições juntas, em ordem sorteada, 30 vezes. '
           'A unidade estatística é o job. A máquina é um fator observado: GPU, CPU, enlace e driver mudam juntos, então a '
-          'comparação entre máquinas é de sistemas completos.')
+          'comparação entre máquinas é de sistemas completos. No diagrama, as caixas claras são os níveis da coleta e as '
+          'escuras, as duas comparações: entre hosts na mesma condição, e dentro do host pela diferença no mesmo job.')
 
     # 3. Verificação dos jobs
     s = S[2]; moldura(s, 'VERIFICAÇÃO DAS MEDIDAS', f'Cada job é conferido no próprio nó: {N["nVerReprovados"]} de {N["nVerJobs"]} reprovados e repostos', 3, total)
@@ -206,16 +207,17 @@ def montar(saida):
 
     # 6. Pinned × pageable e fracionamento
     s = S[5]; moldura(s, 'MEMÓRIA E GRANULARIDADE', 'Pinned compensa no grande; dividir no pequeno custa caro', 6, total)
-    figura(s, 'G1-memoria-b-grandes.png', X0, Y0, w=Emu(5300000))
-    figura(s, 'G3-granularidade-a-pequenos.png', Emu(6000000), Y0, w=Emu(5300000))
-    texto(s, X0, Emu(4700000), W, Emu(1500000), [
+    figura(s, 'G1s-memoria-slide.png', X0, Y0, w=Emu(5350000))
+    figura(s, 'G3s-granularidade-slide.png', Emu(6020000), Y0, w=Emu(5350000))
+    texto(s, X0, Emu(4820000), W, Emu(1450000), [
         (f'Em 256 MiB, a memória pinned economiza de {N["nGanhoPinnedHtwoDMin"]} a {N["nGanhoPinnedHtwoDMax"]} ms por cópia '
          f'CPU→GPU; até 16 KiB nas NVIDIA, a pageable é mais rápida por {N["nPageableVenceMin"]} a {N["nPageableVenceMax"]} µs.', BRANCO, False, 15),
         (f'Dividir 1 KiB em 64 chamadas custa de {N["nFracUmKiBMin"]} µs a {N["nFracUmKiBMax"]} ms a mais: agrupe cópias pequenas.', BRANCO, False, 15),
         ('Comparação pela diferença medida no mesmo job (blocking), nunca pela razão.', VERM_CLARO, True, 14)], fundo=ESCURO)
     notas(s, '70 s', 'Dentro de cada máquina, comparo as alternativas no mesmo job, pela diferença em tempo. Pinned ganha '
           'dezenas de milissegundos nas cópias grandes e perde por frações de microssegundo nas pequenas. Fracionar uma '
-          'cópia pequena custa caro.')
+          'cópia pequena custa caro. Os gráficos mostram três hosts representativos (Cidia, Grace2 e Sirius); os 11 estão no '
+          'relatório.')
 
     # 7. Dificuldades e soluções (DIFF 0 na E2)
     s = S[6]; moldura(s, 'DIFICULDADES E SOLUÇÕES', 'O que deu errado no caminho e como foi resolvido', 7, total)
