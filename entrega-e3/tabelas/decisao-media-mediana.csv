@@ -1,7 +1,7 @@
 criterio,evidencia
 1. Tipo da variável,Tempo de transferência: numérica e contínua (não categórica)
 2. O total tem significado?,"Sim: a soma dos tempos é o tempo total gasto em cópias; pelo Jain, total com significado → média"
-3. Forma (assimetria),"Assimetria > 1 (cauda à direita) em 1356 de 1760 combinações; mediana da assimetria = 5,25"
-Consequência no ranking: 1º lugar,Mesmo host em 1º pela média e pela mediana em 157 de 160 condições
-Consequência no ranking: todas as posições,Mesma posição pela média e pela mediana em 1714 de 1760 combinações
+3. Forma (assimetria),"Assimetria > 1 (cauda à direita) em 1438 de 1760 combinações; mediana da assimetria = 5,57"
+Consequência no ranking: 1º lugar,Mesmo host em 1º pela média e pela mediana em 151 de 160 condições
+Consequência no ranking: todas as posições,Mesma posição pela média e pela mediana em 1712 de 1760 combinações
 Decisão,"Média por job como estimativa principal, com IC95%; mediana mostrada junto e diferenças declaradas"
