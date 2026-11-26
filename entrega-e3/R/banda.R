@@ -13,7 +13,14 @@ d <- r |> filter(k == 1) |>
   mutate(host = factor(host, levels = ordem), tamanho = factor(rot(bytes), levels = rot(sort(unique(bytes)))),
          vazao = gbs(bytes, media), v_inf = gbs(bytes, ic_sup), v_sup = gbs(bytes, ic_inf),
          serie = paste(memoria, ifelse(direcao == "H2D", "CPU→GPU", "GPU→CPU")))
+# Teto teórico do enlace de cada host (tabela_hosts.R: geração e largura lidas na GPU usada), como referência:
+# o benchmark compara o medido com o anunciado (feedback do professor na E1: "a placa diz x16 ... tu não chega").
+teto <- read_csv(file.path(dirname(a[1]), "tabela-hosts.csv"), col_types = cols(.default = col_character())) |>
+  transmute(host = factor(host, levels = ordem), teto = as.numeric(sub(",", ".", trimws(banda_ref))),
+            rotulo = paste0("teto ", gsub("\\$\\\\times\\$", "×", pcie), ": ", formatC(teto, format = "f", digits = 1, decimal.mark = ","), " GB/s"))
 p <- ggplot(d, aes(tamanho, vazao, colour = serie, group = serie)) +
+  geom_hline(data = teto, aes(yintercept = teto), linetype = "dashed", colour = "grey45", linewidth = .35) +
+  geom_text(data = teto |> mutate(tamanho = factor(levels(d$tamanho)[1], levels = levels(d$tamanho))), aes(x = tamanho, y = teto, label = rotulo), inherit.aes = FALSE, hjust = 0, vjust = 1.5, size = 2.6, colour = "grey30") +
   geom_line(linewidth = .4) + geom_point(size = .9) +
   geom_errorbar(aes(ymin = v_inf, ymax = v_sup), width = .3, linewidth = .3) +
   facet_wrap(~host, ncol = 4) +
@@ -21,7 +28,7 @@ p <- ggplot(d, aes(tamanho, vazao, colour = serie, group = serie)) +
   scale_colour_manual(values = c("pinned CPU→GPU" = "#C60000", "pinned GPU→CPU" = "#F08080",
                                  "pageable CPU→GPU" = "#1E1E1E", "pageable GPU→CPU" = "grey60")) +
   labs(x = "tamanho do buffer B", y = "vazão efetiva B / tempo (GB/s)", colour = NULL,
-       caption = legenda("K = 1. Ponto = B dividido pela média das médias de job (jobs aprovados); traço = IC95%. Mesma escala em todos os hosts, a partir de zero. Hosts do pior para o melhor enlace.", largura = 110)) +
+       caption = legenda("K = 1. Ponto = B dividido pela média das médias de job (jobs aprovados); traço = IC95%. Tracejado = teto teórico do enlace PCIe do host (geração e largura lidas na GPU usada). Mesma escala em todos os hosts, a partir de zero. Hosts do pior para o melhor enlace.", largura = 110)) +
   tema_cmp223(9) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
 ggsave(file.path(out, "F5-vazao-por-tamanho.pdf"), p, width = 10, height = 7, device = cairo_pdf)
 ggsave(file.path(out, "F5-vazao-por-tamanho.png"), p, width = 10, height = 7, dpi = 170)

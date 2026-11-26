@@ -1052,3 +1052,30 @@ Conta: `analysis/diagnostico_reprovacoes.py` (só lê os dados; saída em `campa
 - **Precisão (meta do plano: semi-amplitude do IC95% <= 5%):** com os aprovados, 159 de 160 condições na saude (12 jobs; pior 6,3%) e 160 de 160 na blaise (9 jobs; pior 4,0%). Com todos os jobs, 160 de 160 nos dois.
 
 **Decisão:** nenhum ajuste na campanha 3. Critérios: (1) as regras R1/R2 e o teto de reposição foram fixados antes da coleta; mudar depois de ver os dados é decisão post hoc (Simmons et al. 2011; Gelman e Loken 2013) e não é feito; (2) a meta de precisão do plano é atingida; (3) a exclusão não enviesa a estimativa. Vai para o relatório: a taxa de reprovação por host, o padrão (queda do tempo ao longo do job nos tamanhos pequenos), a condição da saude fora da meta e a análise de sensibilidade com todos os jobs (já prevista no plano). Limite declarado de R1: reprova por significância estatística, não por tamanho do efeito.
+
+## 26/11/2026, 00:15 a 01:00: Aulas 23 a 25 aplicadas; auditoria dos números do relatório
+
+- **Fontes:** aula23 (regressão linear simples, 23/11), aula24 (diagnóstico, 25/11) e aula25 (modelos lineares
+  múltiplos, 30/11, ainda não dada) em `~/cmp223-fontes/original/Aulas/`, com texto em `texto/` e linhas novas no
+  `INDICE.md`. Não há anotação do autor para 23/11 nem 25/11.
+- **O que se aplica (regras em `docs/regras/graficos-e-estatistica.md`, seção "Regressão e modelo linear"):**
+  `entrega-e3/R/modelo.R`, chamado pelo `construir.sbatch`, faz:
+  - ajuste por mínimos quadrados ponderados (peso 1/t²), com IC95% dos coeficientes;
+  - os 4 gráficos de resíduos (M1 a M4), incluindo o resíduo pela ordem de execução dos jobs, e a distância de Cook;
+  - o host como fator, com teste F e AIC entre o modelo com interação e o aditivo;
+  - memória pageable com um regime contra dois;
+  - IC da média contra intervalo de predição;
+  - alocação de variação no log do tempo.
+  O que vem da Aula 25 é conferido depois de 30/11.
+- **Achado (auditoria):** o relatório ainda trazia números da campanha de 28/10 digitados à mão: 442 jobs, 13.260
+  repetições, n½, K = 64, Holm, alocação de variação, host médio, direção e afinidade. Viraram macros da campanha
+  final. `scripts/auditar_numeros_digitados.py` roda no build com `--estrito`; as exceções (constantes do desenho,
+  especificação PCIe, identificadores) estão justificadas uma a uma em `docs/regras/numeros-permitidos.csv`.
+- **Holm** agora vem do pipeline (teste t das médias de job, o mesmo do IC). Na campanha de 28/10 ele dá 157
+  comparações em que a pageable é mais rápida, e não as 161 do caderno de modelos (que usava outro teste); o texto
+  passa a usar só o valor do pipeline. Ponto para o revisor.
+- **Páginas:** compilado localmente com figuras de marcação, o relatório tem 18 páginas e as referências começam na
+  18 (antes, 19). Os detalhes de ambiente, dimensionamento e comparações foram para o material complementar. A
+  contagem real é refeita com as figuras da campanha 3.
+- **Correção de texto:** "nenhuma observação foi removida" deixou de valer com a verificação R1/R2. Agora: nenhuma
+  medida isolada foi removida, e os jobs reprovados ficam fora das estimativas, guardados.

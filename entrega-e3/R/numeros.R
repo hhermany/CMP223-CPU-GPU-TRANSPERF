@@ -189,6 +189,10 @@ if (file.exists(file.path(tab, "modelo-coeficientes.csv"))) {
     put(paste0("nAloc", v, "Mediana"), pct(median(x), 0), "modelo-alocacao-variacao.csv") }
   put("nAlocMDMax", pct(max(al$frac_max_termo_M_ou_D)), "modelo-alocacao-variacao.csv")
   put("nAlocDMax", pct(max(al$frac_D)), "modelo-alocacao-variacao.csv")
+  i2 <- rd("modelo-interacoes-dois-fatores.csv") |> group_by(termo) |> summarise(med = median(frac), .groups = "drop") |> arrange(desc(med)) |> head(3)
+  nomes <- c(B = "B", K = "K", memoria = "M", direcao = "D")
+  rot <- vapply(strsplit(i2$termo, ":"), function(x) paste(nomes[x], collapse = " $\\times$ "), "")
+  put("nAlocInteracoesTop", paste0(rot, " (", pct(i2$med), "%)", collapse = ", "), "modelo-interacoes-dois-fatores.csv")
   mi <- rd("modelo-interacao-host.csv")
   put("nModInteracaoFMin", virg(min(mi$F), 0), "modelo-interacao-host.csv")
   pm <- max(mi$p); put("nModInteracaoPMax", if (pm < 1e-6) "$< 10^{-6}$" else virg(pm, 3), "modelo-interacao-host.csv")
@@ -199,6 +203,7 @@ if (file.exists(file.path(tab, "modelo-coeficientes.csv"))) {
   dgn <- rd("modelo-diagnostico.csv") |> filter(memoria == "pinned", direcao == "H2D")
   put("nModResAcimaDoisMax", pct(max(dgn$frac_res_acima_2)), "modelo-diagnostico.csv")
   put("nModCorOrdemMaxAbs", virg(max(abs(dgn$cor_res_ordem)), 2), "modelo-diagnostico.csv")
+  put("nModCookMax", virg(max(dgn$cook_max), 2), "modelo-diagnostico.csv")
 }
 
 # Correção de Holm por família (contrastes.R dá J, diferença e meia-largura do IC t; o p sai do mesmo t)

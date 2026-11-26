@@ -38,7 +38,8 @@ Y0, YMAX = Emu(1260000), Emu(6300000)
 def numeros():
     n = {}
     for r in csv.DictReader(open(NUM, encoding='utf-8')):
-        v = r['valor'].replace('~', ' ').replace('$-$', '−').replace('\\%', '%')
+        v = r['valor'].replace('~', ' ').replace('$-$', '−').replace('\\%', '%').replace('$\\mu$', 'µ').replace('$< 10^{-6}$', '< 10⁻⁶').replace('\\_', '_').replace(' $\\times$ ', ' × ')
+        assert '$' not in v and '\\' not in v, (r['macro'], v)   # nenhum LaTeX nos slides
         n[r['macro']] = v
     return n
 

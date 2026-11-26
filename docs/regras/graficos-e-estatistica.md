@@ -81,6 +81,9 @@ O que as aulas pedem e como se aplica ao modelo t = c0 + α·K + B/β (`entrega-
 3. **Quatro gráficos de diagnóstico** (Aula 24), sobre os resíduos padronizados do ajuste ponderado: resíduo × valor
    ajustado (linearidade), Q-Q normal (normalidade), escala-locação (variância) e resíduo × ordem de execução do job
    (independência). Sem esses gráficos, o modelo não é usado. Um R² alto não valida o modelo (Anscombe).
+   Pontos influentes (resíduo × leverage, Aula 24): a distância de Cook de cada ponto vai para
+   `modelo-diagnostico.csv` (máximo e fração acima de 4/n). A alocação de variação (Aula 25; Jain, cap. 18) usa o
+   modelo saturado com os 4 fatores como categóricos no log do tempo (`modelo-alocacao-variacao.csv`).
 4. **IC dos coeficientes** com `confint()` (Aula 23) só quando o diagnóstico não mostrar violação forte; caso
    contrário, a qualidade é julgada pelo erro de previsão em jobs não usados no ajuste (validação já adotada).
 5. **IC da média × intervalo de predição** (Aula 24): para dizer "quanto vai levar a próxima cópia", usar o intervalo

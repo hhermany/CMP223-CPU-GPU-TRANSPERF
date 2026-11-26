@@ -48,12 +48,13 @@ writeLines(c("% Gerado por entrega-e3/R/modelo.R (memória pinned; ajuste nos jo
 
 # 2. Diagnóstico dos resíduos padronizados (pinned, H2D; os demais casos ficam na tabela de resumo)
 dg <- mj |> filter(ajuste) |> group_by(host, memoria, direcao) |> group_modify(function(g, key) {
-  f <- ajusta(g); tibble(g, ajustado = fitted(f), res = rstandard(f))
+  f <- ajusta(g); tibble(g, ajustado = fitted(f), res = rstandard(f), cook = cooks.distance(f), n_aj = nrow(g))
 }) |> ungroup()
 resd <- dg |> group_by(host, memoria, direcao) |>
   summarise(frac_res_acima_2 = mean(abs(res) > 2), frac_res_acima_3 = mean(abs(res) > 3),
             cor_res_ordem = cor(res, indice, method = "spearman"),
-            cor_absres_ajustado = cor(abs(res), ajustado, method = "spearman"), .groups = "drop")
+            cor_absres_ajustado = cor(abs(res), ajustado, method = "spearman"),
+            cook_max = max(cook), frac_cook_acima_4n = mean(cook > 4 / n_aj), .groups = "drop")   # pontos influentes (Aula 24)
 write_csv(resd, file.path(tab, "modelo-diagnostico.csv"))
 tamanhos <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB", "4 MiB", "16 MiB", "64 MiB", "256 MiB")
 pd <- dg |> filter(memoria == "pinned", direcao == "H2D") |>
@@ -110,6 +111,40 @@ uso <- mj |> filter(memoria == "pinned", direcao == "H2D") |> group_by(host) |> 
   tibble(previsto_us = ic[1], ic_inf = ic[2], ic_sup = ic[3], ip_inf = ip[2], ip_sup = ip[3], medido_media_us = med)
 }) |> ungroup()
 write_csv(uso, file.path(tab, "modelo-predicao-64KiB.csv"))
+# 5b. Figura do modelo em uso (Aula 24, slide 20; anotação de 25/11: "bom modelo para as medições dos 11 hosts"):
+#     pontos = média de cada job aprovado; linha = modelo ajustado; faixa escura = IC95% da média; faixa clara =
+#     intervalo de predição de 95% (próxima cópia). Só dentro da faixa medida. Pinned, CPU→GPU, um painel por host.
+#     M5: tempo × B com K = 1, de 1 MiB a 256 MiB (regime do enlace: inclinação = 1/β), eixos a partir de zero.
+#     M6: tempo × K com B = 1 KiB (regime das chamadas: inclinação = α), eixos a partir de zero.
+banda <- function(dados, grade, xvar, escala) {
+  dados |> group_by(host) |> group_modify(function(g, key) {
+    f <- ajusta(g); nd <- grade
+    pf <- predict(f, nd); w <- 1 / pf^2
+    ic <- predict(f, nd, interval = "confidence"); ip <- predict(f, nd, interval = "prediction", weights = w)
+    tibble(nd, fit = ic[, 1], ic_inf = ic[, 2], ic_sup = ic[, 3], ip_inf = ip[, 2], ip_sup = ip[, 3])
+  }) |> ungroup() |> mutate(across(c(fit, ic_inf, ic_sup, ip_inf, ip_sup), ~ .x / escala), host = factor(host, ordem))
+}
+ph <- mj |> filter(memoria == "pinned", direcao == "H2D")
+legm <- function(...) legenda(..., "Pinned, CPU→GPU, jobs aprovados; ajuste ponderado (peso 1/t²) com todos os jobs. Ponto = média de um job; linha = modelo; faixa escura = IC95% da média; faixa clara = intervalo de predição de 95% para a próxima cópia. Só dentro da faixa medida.", largura = 120)
+g5 <- banda(ph, data.frame(k = 1, bytes = seq(2^20, 2^28, length.out = 60)), "bytes", 1000) |> mutate(MiB = bytes / 2^20)
+p5 <- ggplot(g5, aes(MiB)) +
+  geom_ribbon(aes(ymin = pmax(ip_inf, 0), ymax = ip_sup), fill = "#F4B6B6") + geom_ribbon(aes(ymin = pmax(ic_inf, 0), ymax = ic_sup), fill = "#C60000", alpha = .5) +
+  geom_line(aes(y = fit), colour = "#7A0000", linewidth = .4) +
+  geom_point(data = ph |> filter(k == 1, bytes >= 2^20) |> mutate(host = factor(host, ordem), MiB = bytes / 2^20), aes(MiB, us / 1000), size = .5, alpha = .5) +
+  facet_wrap(~host, ncol = 4, scales = "free_y") + scale_x_continuous(limits = c(0, NA)) + scale_y_continuous(limits = c(0, NA)) +
+  labs(x = "tamanho do buffer B (MiB)", y = "tempo da cópia (ms)", caption = legm("K = 1, B de 1 a 256 MiB: a inclinação é 1/β.")) + tema_cmp223(9)
+g6 <- banda(ph, data.frame(k = seq(1, 64, length.out = 64), bytes = 1024), "k", 1)
+p6 <- ggplot(g6, aes(k)) +
+  geom_ribbon(aes(ymin = pmax(ip_inf, 0), ymax = ip_sup), fill = "#F4B6B6") + geom_ribbon(aes(ymin = pmax(ic_inf, 0), ymax = ic_sup), fill = "#C60000", alpha = .5) +
+  geom_line(aes(y = fit), colour = "#7A0000", linewidth = .4) +
+  geom_point(data = ph |> filter(bytes == 1024) |> mutate(host = factor(host, ordem)), aes(k, us), size = .5, alpha = .5) +
+  facet_wrap(~host, ncol = 4, scales = "free_y") + scale_x_continuous(limits = c(0, NA), breaks = c(1, 4, 16, 64)) + scale_y_continuous(limits = c(0, NA)) +
+  labs(x = "número de chamadas K", y = "tempo da cópia (µs)", caption = legm("B = 1 KiB, K de 1 a 64: a inclinação é α, o custo de cada chamada.")) + tema_cmp223(9)
+for (x in list(list(p5, "M5-modelo-predicao-tamanho"), list(p6, "M6-modelo-predicao-chamadas"))) {
+  ggsave(file.path(fig, paste0(x[[2]], ".pdf")), x[[1]], width = 10, height = 7, device = cairo_pdf)
+  ggsave(file.path(fig, paste0(x[[2]], ".png")), x[[1]], width = 10, height = 7, dpi = 150)
+}
+
 # 6. Alocação de variação (Jain, cap. 18; Aula 25): soma de quadrados de cada fator e interação no log do tempo,
 #    modelo saturado com os 4 fatores como categóricos, por host, sobre as médias dos jobs aprovados
 aloc <- mj |> mutate(B = factor(bytes), K = factor(k)) |> group_by(host) |> group_modify(function(g, key) {
@@ -120,4 +155,11 @@ aloc <- mj |> mutate(B = factor(bytes), K = factor(k)) |> group_by(host) |> grou
          frac_residuo = ss[["Residuals"]] / tot)
 }) |> ungroup()
 write_csv(aloc, file.path(tab, "modelo-alocacao-variacao.csv"))
+# Todas as interações de dois fatores (anotação de 23/11: dizer no relatório quais fatores "conversam entre si")
+inter2 <- mj |> mutate(B = factor(bytes), K = factor(k)) |> group_by(host) |> group_modify(function(g, key) {
+  av <- anova(lm(log(us) ~ B * memoria * direcao * K, data = g)); ss <- setNames(av$`Sum Sq`, trimws(rownames(av)))
+  dois <- ss[lengths(regmatches(names(ss), gregexpr(":", names(ss)))) == 1]
+  tibble(termo = names(dois), frac = dois / sum(ss))
+}) |> ungroup()
+write_csv(inter2, file.path(tab, "modelo-interacoes-dois-fatores.csv"))
 cat("MODELO_OK\n"); print(inter); print(coefs |> filter(memoria == "pinned") |> select(host, direcao, alfa_us, beta_GBs, erro_rel_mediano_retidos) , n = 30)

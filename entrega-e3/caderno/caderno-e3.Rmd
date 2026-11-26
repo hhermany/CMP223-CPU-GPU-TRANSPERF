@@ -156,6 +156,47 @@ read_csv(p(file.path(params$tab, "ficha-hosts.csv")), show_col_types = FALSE) |>
 
 **Interpretação do autor:** _[o que α e β significam para quem programa; quando o modelo falha (AMD)]_
 
+# 7b. Modelo linear revisto: IC, diagnóstico, host como fator e alocação de variação (Aulas 23, 24 e 25)
+
+O ajuste é por mínimos quadrados ponderados (peso $1/t^2$), nos jobs de índice ímpar; o erro de previsão é medido nos de índice par (`entrega-e3/R/modelo.R`).
+
+```{r modelo-coef}
+read_csv(p(file.path(params$tab, "modelo-coeficientes.csv")), show_col_types = FALSE) |>
+  filter(memoria == "pinned") |>
+  transmute(host, direcao, alfa_us = paste0(v(alfa_us), " [", v(alfa_inf), "; ", v(alfa_sup), "]"),
+            beta_GBs = v(beta_GBs), erro_mediano_pct = v(100 * erro_rel_mediano_retidos), r2_aj = v(r2_aj, 4)) |>
+  knitr::kable()
+```
+
+Como cada IC sai do R (Aula 23, slide 24; anotação de 23/11), num host, e os quatro gráficos de diagnóstico de uma vez com `plot()` (Aula 24, slide 8):
+
+```{r modelo-exemplo, fig.height = 7}
+ver <- p(params$dados)
+ok <- read_csv(file.path(ver, "verificacao-jobs.csv"), show_col_types = FALSE) |> filter(!reprovado) |> select(host, indice)
+ex <- read_csv(file.path(ver, "verificacao-amostras.csv.gz"), show_col_types = FALSE) |>
+  filter(host == "poti2", memoria == "pinned", direcao == "H2D") |> semi_join(ok, by = c("host", "indice")) |>
+  group_by(indice, bytes, k) |> summarise(us = mean(ms) * 1000, .groups = "drop")
+fit <- lm(us ~ k + bytes, data = ex, weights = 1 / us^2)
+summary(fit); confint(fit)
+par(mfrow = c(2, 2)); plot(fit)
+```
+
+Diagnóstico dos resíduos nos onze hosts (Aula 24): linearidade, normalidade, independência pela ordem de execução e variância.
+
+```{r modelo-diag, out.width = "100%", echo = FALSE}
+knitr::include_graphics(p(file.path(params$fig, c("M1-residuo-por-tamanho.png", "M2-residuo-qq.png", "M3-residuo-por-ordem.png", "M4-escala-locacao.png", "M5-modelo-predicao-tamanho.png", "M6-modelo-predicao-chamadas.png"))))
+```
+
+```{r modelo-testes}
+read_csv(p(file.path(params$tab, "modelo-diagnostico.csv")), show_col_types = FALSE) |> knitr::kable(digits = 3)
+read_csv(p(file.path(params$tab, "modelo-interacao-host.csv")), show_col_types = FALSE) |> knitr::kable(digits = 4)
+read_csv(p(file.path(params$tab, "modelo-regimes-pageable.csv")), show_col_types = FALSE) |> knitr::kable(digits = 4)
+read_csv(p(file.path(params$tab, "modelo-predicao-64KiB.csv")), show_col_types = FALSE) |> knitr::kable(digits = 2)
+read_csv(p(file.path(params$tab, "modelo-alocacao-variacao.csv")), show_col_types = FALSE) |> knitr::kable(digits = 4)
+```
+
+**Interpretação do autor:** _[se o resíduo tem forma (curva, funil, tendência pela ordem), o modelo não capturou tudo: falta um fator, faltou controle ou a forma está errada (anotação de 25/11). Qual é o caso em cada host? Os resíduos sustentam o uso dos IC? A interação com o host é necessária, e o que isso diz sobre ler o ranking por condição? Quando usar o intervalo de predição em vez do IC da média?]_
+
 # 8. Conclusão e recomendações
 
 **Take away (autor):** _[uma frase que responde à pergunta]_

@@ -65,3 +65,12 @@ Até a aula 22, os números nos nomes dos arquivos não coincidem com os número
 Jain, R. *The Art of Computer Systems Performance Analysis*. Wiley, 1991. ISBN 0471503363.
 
 Anotações dos encontros 23 (23/11) e 24 (25/11): nenhum arquivo `AULA 23-11` ou `AULA 25-11` recebido até 26/11.
+
+## Anotações do autor de 23/11 e 25/11 (cruzadas pelo cronograma; recebidas em 26/11)
+
+| Data | Encontro | PDF da aula | Anotação | Pontos que viraram trabalho (ver `docs/regras/anotacoes-x-entrega.md`) |
+|---|---|---|---|---|
+| 23/11 | 23 | `aula23-regressao-linear-pt-br` | `original/Anotacoes/AULA 23-11` | y em função de x; eixos em zero; `+` e `*` nas fórmulas; dizer no relatório quais fatores interagem; modelo simples; mostrar como o IC sai do R (slide 24); heterocedasticidade: identificar o motivo |
+| 25/11 | 24 | `aula24-diagnostico-modelo-linear-pt-br` | `original/Anotacoes/AULA 25-11` | usar o modelo para prever; resíduo com forma = modelo inadequado, falta de controle ou fator ausente; gráfico de resíduos por ordem, um por máquina (11); `plot()` com os 4 gráficos; gráfico do slide 20 (IC e predição) para os 11 hosts; plotar tudo antes; extrapolação pode errar |
+
+O arquivo `AULA_23_12` recebido é cópia idêntica de `AULA 23-11` (mesmo conteúdo, data 23/11 no texto); não foi duplicado. A anotação de 23/11 registra também: aula de 02/12 remota.
