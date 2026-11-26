@@ -43,8 +43,11 @@ ggsave(file.path(out, "D1-desenho-do-experimento.png"), p1, width = 9, height = 
 # Versão para slide: sem legenda (vai nas notas) e com texto maior em relação à figura
 p2 <- p1 + labs(caption = NULL)
 quebra <- function(t, w) paste(unlist(lapply(strsplit(t, "\n")[[1]], strwrap, width = w)), collapse = "\n")
-p2$layers[[2]]$aes_params$size <- 4.0
+# Títulos mais curtos e um pouco menores: no nó, a fonte do R (DejaVu) é mais larga que a de teste
+p2$layers[[2]] <- geom_text(data = cx |> mutate(titulo = sub("160 condições, ordem sorteada a cada repetição",
+                                                             "160 condições sorteadas a cada repetição", titulo, fixed = TRUE)),
+                            aes(x, y + h / 2 - .28, label = titulo, colour = escura), fontface = "bold", size = 3.6, vjust = 1)
 p2$layers[[3]] <- geom_text(data = cx |> mutate(lab = sapply(texto, quebra, w = 44)),
-                            aes(x, y - .15, label = lab, colour = escura), size = 3.4, lineheight = .95, vjust = .5)
+                            aes(x, y - .15, label = lab, colour = escura), size = 3.1, lineheight = .95, vjust = .5)
 ggsave(file.path(out, "D1s-desenho-slide.png"), p2 + theme(plot.margin = margin(2, 2, 2, 2)), width = 9, height = 5.6, dpi = 170)
 cat("DIAGRAMA_OK\n")
