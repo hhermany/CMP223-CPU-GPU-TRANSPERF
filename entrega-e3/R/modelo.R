@@ -160,9 +160,23 @@ aloc <- mj |> mutate(B = factor(bytes), K = factor(k)) |> group_by(host) |> grou
   md <- ss[grepl("memoria|direcao", names(ss))]
   tibble(frac_B = ss[["B"]] / tot, frac_K = ss[["K"]] / tot, frac_BK = ss[["B:K"]] / tot,
          frac_M = ss[["memoria"]] / tot, frac_D = ss[["direcao"]] / tot, frac_max_termo_M_ou_D = max(md) / tot,
-         frac_residuo = ss[["Residuals"]] / tot)
+         frac_MD_todos = sum(md) / tot, frac_residuo = ss[["Residuals"]] / tot)
 }) |> ungroup()
 write_csv(aloc, file.path(tab, "modelo-alocacao-variacao.csv"))
+# Figura da alocação (material complementar): barras empilhadas por host, a partir de zero, na ordem do enlace
+ga <- aloc |> transmute(host, `B` = frac_B, `K` = frac_K, `B × K` = frac_BK, `termos com M ou D` = frac_MD_todos,
+                        `resíduo (inclui jobs)` = frac_residuo) |>
+  tidyr::pivot_longer(-host, names_to = "termo", values_to = "frac") |>
+  mutate(host = factor(host, rev(ordem)), termo = factor(termo, c("B", "K", "B × K", "termos com M ou D", "resíduo (inclui jobs)")))
+pa <- ggplot(ga, aes(100 * frac, host, fill = termo)) + geom_col(width = .7) +
+  scale_fill_manual(values = c("B" = "#1E1E1E", "K" = "#C60000", "B × K" = "#2C7FB8",
+                               "termos com M ou D" = "grey65", "resíduo (inclui jobs)" = "#F4A460")) +
+  scale_x_continuous(limits = c(0, 100.5), expand = c(0, 0)) +
+  labs(x = "% da soma de quadrados do log do tempo", y = NULL, fill = NULL,
+       caption = legenda("Modelo saturado B × M × D × K (fatores categóricos) sobre o log das médias dos jobs aprovados, por host; sem termo de job, cuja variação fica no resíduo. B, K e B × K somam o resto; os termos com M ou D incluem as interações deles.", largura = 110)) +
+  tema_cmp223(9) + theme(legend.position = "bottom")
+ggsave(file.path(fig, "M7-alocacao-variacao.pdf"), pa, width = 8, height = 5, device = cairo_pdf)
+ggsave(file.path(fig, "M7-alocacao-variacao.png"), pa, width = 8, height = 5, dpi = 150)
 # Todas as interações de dois fatores (anotação de 23/11: dizer no relatório quais fatores "conversam entre si")
 inter2 <- mj |> mutate(B = factor(bytes), K = factor(k)) |> group_by(host) |> group_modify(function(g, key) {
   av <- anova(lm(log(us) ~ B * memoria * direcao * K, data = g)); ss <- setNames(av$`Sum Sq`, trimws(rownames(av)))

@@ -319,6 +319,65 @@ verif <- function(d, pre) {
 verif(if (length(a) >= 4) a[4] else NA, "nVer")
 verif(if (length(a) >= 5) a[5] else NA, "nVerAnt")
 
+# Material complementar (c1): números por host da campanha atual e tabela de precisão (antes, c1 tinha números
+# digitados da campanha de 28/10; auditoria de 26/11)
+hm <- c(beagle = "Beagle", draco3 = "DracoTres", blaise = "Blaise", cidia = "Cidia", hype5 = "HypeCinco", saude = "Saude",
+        grace2 = "GraceDois", lunaris = "Lunaris", poti2 = "PotiDois", sirius = "Sirius", tupi4 = "TupiQuatro")
+th <- read_csv(file.path(tab, "tabela-hosts.csv"), col_types = cols(.default = "c"))   # banda_ref "4,0": ler como texto
+fc <- rd("ficha-hosts.csv") |> left_join(th |> select(host, gpu, pcie, banda_ref), by = "host") |>
+  mutate(ref = as.numeric(sub(",", ".", trimws(banda_ref))), eta = vazao_256MiB_GBs / ref,
+         cls = gsub("[^A-Za-z0-9]", "", pcie),
+         nmeio = (c0_us + alfa_us_por_chamada) * beta_GBs * 1e3)
+pag <- rk |> filter(memoria == "pageable", direcao == "H2D", k == 1, bytes == 2^28) |>
+  transmute(host, vazao_pag = 2^28 / (media * 1e-6) / 1e9)
+fc <- fc |> left_join(pag, by = "host")
+for (i in seq_len(nrow(fc))) {
+  h <- hm[[fc$host[i]]]
+  put(paste0("nVazaoFicha", h), virg(fc$vazao_256MiB_GBs[i]), "ficha-hosts.csv")
+  put(paste0("nVazaoPag", h), virg(fc$vazao_pag[i]), "ranking-host-condicao.csv")
+  put(paste0("nLatUmKiB", h), virg(fc$lat_1KiB_us[i]), "ficha-hosts.csv")
+  put(paste0("nEta", h), pct(fc$eta[i], 0), "ficha-hosts.csv + tabela-hosts.csv")
+  put(paste0("nAlfa", h), virg(fc$alfa_us_por_chamada[i]), "ficha-hosts.csv")
+}
+cl <- c(Gen4times16 = "GenQuatroXDezesseis", Gen3times16 = "GenTresXDezesseis", Gen2times16 = "GenDoisXDezesseis", Gen2times8 = "GenDoisXOito")
+for (k in names(cl)) {
+  x <- fc |> filter(cls == k, host != "cidia")       # Cidia: caso à parte, discutido no texto
+  put(paste0("nVazaoClasse", cl[[k]], "Min"), virg(min(x$vazao_256MiB_GBs)), "ficha-hosts.csv + tabela-hosts.csv")
+  put(paste0("nVazaoClasse", cl[[k]], "Max"), virg(max(x$vazao_256MiB_GBs)), "ficha-hosts.csv + tabela-hosts.csv")
+}
+e24 <- fc |> filter(grepl("^Gen[24]", cls))
+put("nEtaGenDoisQuatroMin", pct(min(e24$eta), 0), "ficha-hosts.csv + tabela-hosts.csv")
+put("nEtaGenDoisQuatroMax", pct(max(e24$eta), 0), "ficha-hosts.csv + tabela-hosts.csv")
+put("nEtaMin", pct(min(fc$eta), 0), "ficha-hosts.csv + tabela-hosts.csv"); put("nEtaMax", pct(max(fc$eta), 0), "ficha-hosts.csv + tabela-hosts.csv")
+put("nPagSaudeMenosCidia", virg(fc$vazao_pag[fc$host == "saude"] - fc$vazao_pag[fc$host == "cidia"]), "ranking-host-condicao.csv")
+put("nVazaoSiriusMenosLunaris", virg(fc$vazao_256MiB_GBs[fc$host == "sirius"] - fc$vazao_256MiB_GBs[fc$host == "lunaris"], 2), "ficha-hosts.csv")
+put("nVazaoGraceDoisMenosTupiQuatro", virg(fc$vazao_256MiB_GBs[fc$host == "grace2"] - fc$vazao_256MiB_GBs[fc$host == "tupi4"]), "ficha-hosts.csv")
+put("nLatGraceDoisMenosTupiQuatro", virg(fc$lat_1KiB_us[fc$host == "grace2"] - fc$lat_1KiB_us[fc$host == "tupi4"]), "ficha-hosts.csv")
+put("nLatTupiQuatroMenosPotiDois", virg(fc$lat_1KiB_us[fc$host == "tupi4"] - fc$lat_1KiB_us[fc$host == "poti2"], 2), "ficha-hosts.csv")
+put("nAlfaAMDMinC", virg(min(fc$alfa_us_por_chamada[fc$host %in% c("lunaris", "sirius")])), "ficha-hosts.csv")
+put("nAlfaAMDMaxC", virg(max(fc$alfa_us_por_chamada[fc$host %in% c("lunaris", "sirius")])), "ficha-hosts.csv")
+if (exists("al")) {
+  put("nAlocResiduoMax", pct(max(al$frac_residuo), 3), "modelo-alocacao-variacao.csv")
+  put("nAlocKLunaris", pct(al$frac_K[al$host == "lunaris"], 0), "modelo-alocacao-variacao.csv")
+  put("nAlocKSirius", pct(al$frac_K[al$host == "sirius"], 0), "modelo-alocacao-variacao.csv")
+  put("nAlocBKMinHost", nome[[al$host[which.min(al$frac_BK)]]], "modelo-alocacao-variacao.csv")
+  put("nAlocBKMaxHost", nome[[al$host[which.max(al$frac_BK)]]], "modelo-alocacao-variacao.csv")
+}
+# Campanha de 28/10 e campanhas complementares (entrega-e3/R/complementares.R), por diferença
+if (file.exists(file.path(tab, "complementares-valores.csv"))) {
+  cv <- read_csv(file.path(tab, "complementares-valores.csv"), col_types = cols(.default = "c"))
+  for (i in seq_len(nrow(cv))) put(cv$macro[i], cv$valor[i], cv$origem[i])
+}
+# Tabela de precisão por host (campanha atual), na ordem do enlace
+ordem <- intersect(hw$host, prec$host)
+pt <- prec |> left_join(th |> select(host, gpu), by = "host") |> mutate(host = factor(host, ordem)) |> arrange(host)
+tl <- c("% Gerado por entrega-e3/R/numeros.R a partir de precisao-por-host.csv. Não editar à mão.",
+        "\\begin{tabular}{llrrr}", "\\toprule",
+        "Host & GPU & J aprovados & Na meta (de 160) & Maior $h$ (\\%) \\\\", "\\midrule",
+        sprintf("%s & %s & %d & %d & %s \\\\", nome[as.character(pt$host)], pt$gpu, pt$J_aprovados, pt$na_meta, virg(100 * pt$pior_precisao, 2)),
+        "\\midrule", sprintf("Total & & %s & %s & \\\\", int(sum(pt$J_aprovados)), int(sum(pt$na_meta))), "\\bottomrule", "\\end{tabular}")
+writeLines(tl, file.path(tab, "precisao-hosts.tex"))
+
 # Base
 put("nCampanha", gsub("_", "\\\\_", campanha), "argumento")
 put("nJobsAprovados", int(sum(prec$J_aprovados)), "precisao-por-host.csv")

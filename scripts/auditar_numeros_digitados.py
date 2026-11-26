@@ -15,13 +15,14 @@ estrito = '--estrito' in sys.argv
 DESENHO = {'1', '2', '3', '4', '5', '8', '10', '11', '16', '20', '25', '30', '50', '64', '95', '99', '100', '160', '256', '1.760', '1024'}
 PADROES = [r'\d+(,\d+)?~?\\?,?(KiB|MiB|GiB|bytes)', r'\b\d{1,2}/\d{1,2}(/\d{4})?\b', r'\b20\d\d\b', r'\b8[34]\d{4}\b',
            r'Gen\d', r'\\times\s*\d+', r'\$[A-Za-z]\s*=\s*\d+\$', r'\b[A-Za-z]+\d+\b', r'\d+\s*(º|ª)', r'K\s*=\s*\d+', r'N\s*=\s*\d+',
-           r'\bcap(ítulo|s?\.)\s*\d+', r'Aula~?\s*\d+', r'Aulas~?\s*\d+( a \d+)?', r'Seção~?\s*\d+', r'\d+:\d+(\.\d+)?']
+           r'\bcap(ítulo|s?\.)\s*\d+', r'Aula~?\s*\d+', r'Aulas~?\s*\d+( a \d+)?', r'Seção~?\s*\d+', r'\d+:\d+(\.\d+)?',
+           r'(GTX|RTX|RX|Silver|Core i)\s*\d+', r'\bCPU \d+', r'NUMA \d+', r'p\{0\.\d+', r'\^\{\d+\}', r'\(0,0\)']
 perm = set()
 pf = raiz / 'docs/regras/numeros-permitidos.csv'
 if pf.exists():
     perm = {(r['arquivo'], r['numero']) for r in csv.DictReader(open(pf, encoding='utf-8'))}
 achados = 0
-for f in sorted((raiz / 'report/sections').glob('0*.tex')):
+for f in sorted(list((raiz / 'report/sections').glob('0*.tex')) + list((raiz / 'report/sections').glob('c1*.tex'))):   # c1 incluído em 26/11
     for n, linha in enumerate(f.read_text(encoding='utf-8').splitlines(), 1):
         t = re.sub(r'(?<!\\)%.*', '', linha)
         t = re.sub(r'\\(label|ref|eqref|input|includegraphics|texttt|citep?|citet|url|href|caption\*?)(\[[^]]*\])?\{[^}]*\}', ' ', t)
