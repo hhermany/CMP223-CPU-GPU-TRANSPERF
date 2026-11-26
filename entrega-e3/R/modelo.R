@@ -110,4 +110,14 @@ uso <- mj |> filter(memoria == "pinned", direcao == "H2D") |> group_by(host) |> 
   tibble(previsto_us = ic[1], ic_inf = ic[2], ic_sup = ic[3], ip_inf = ip[2], ip_sup = ip[3], medido_media_us = med)
 }) |> ungroup()
 write_csv(uso, file.path(tab, "modelo-predicao-64KiB.csv"))
+# 6. Alocação de variação (Jain, cap. 18; Aula 25): soma de quadrados de cada fator e interação no log do tempo,
+#    modelo saturado com os 4 fatores como categóricos, por host, sobre as médias dos jobs aprovados
+aloc <- mj |> mutate(B = factor(bytes), K = factor(k)) |> group_by(host) |> group_modify(function(g, key) {
+  av <- anova(lm(log(us) ~ B * memoria * direcao * K, data = g)); ss <- setNames(av$`Sum Sq`, trimws(rownames(av))); tot <- sum(ss)
+  md <- ss[grepl("memoria|direcao", names(ss))]
+  tibble(frac_B = ss[["B"]] / tot, frac_K = ss[["K"]] / tot, frac_BK = ss[["B:K"]] / tot,
+         frac_M = ss[["memoria"]] / tot, frac_D = ss[["direcao"]] / tot, frac_max_termo_M_ou_D = max(md) / tot,
+         frac_residuo = ss[["Residuals"]] / tot)
+}) |> ungroup()
+write_csv(aloc, file.path(tab, "modelo-alocacao-variacao.csv"))
 cat("MODELO_OK\n"); print(inter); print(coefs |> filter(memoria == "pinned") |> select(host, direcao, alfa_us, beta_GBs, erro_rel_mediano_retidos) , n = 30)

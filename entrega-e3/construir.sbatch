@@ -49,5 +49,6 @@ cp $TAB/tabela-dispersao.tex $TAB/configuracao-media.tex $TAB/numeros.tex $TAB/m
 # Todo número citado no relatório tem de existir em numeros.tex (nenhum número digitado à mão).
 FALTAM=$(comm -23 <(grep -ohE '\\n[A-Z][A-Za-z]+' report/sections/*.tex | sed 's/^.//' | sort -u) <(cut -d, -f1 "$TAB/numeros.csv" | tail -n +2 | sort -u))
 [ -z "$FALTAM" ] || { echo "MACROS_SEM_VALOR: $FALTAM"; exit 1; }
+python3 scripts/auditar_numeros_digitados.py . --estrito   # nenhum número de resultado digitado à mão no texto (exceções: docs/regras/numeros-permitidos.csv)
 echo "$NOME" > "$E/CAMPANHA-USADA.txt"
 echo "ENTREGA_E3_DADOS_OK"

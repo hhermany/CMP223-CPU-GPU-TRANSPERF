@@ -1,0 +1,44 @@
+arquivo,numero,justificativa
+00-resumo.tex,1080,nome do modelo da GPU (GTX 1080 Ti)
+00-resumo.tex,"11,7",diagnóstico do Cidia (campanha complementar de 02/11; kernel lendo memória do host); fonte no material complementar
+07-conclusoes.tex,"11,7",idem 00-resumo
+03-objeto-ambiente-metricas.tex,9,expoente da unidade (10^-9)
+03-objeto-ambiente-metricas.tex,128,codificação PCIe 128b/130b (especificação)
+03-objeto-ambiente-metricas.tex,130,codificação PCIe 128b/130b (especificação)
+03-objeto-ambiente-metricas.tex,"4,0",teto teórico PCIe Gen2 x8 (especificação)
+03-objeto-ambiente-metricas.tex,"8,0",teto teórico PCIe Gen2 x16 (especificação)
+03-objeto-ambiente-metricas.tex,"15,75",teto teórico PCIe Gen3 x16 (especificação)
+03-objeto-ambiente-metricas.tex,"31,51",teto teórico PCIe Gen4 x16 (especificação)
+03-objeto-ambiente-metricas.tex,0,identificador de CPU e de nó NUMA (CPU 0)
+05-resultados.tex,0,identificador de CPU (CPU 0)
+07-conclusoes.tex,0,identificador de CPU (CPU 0)
+04-projeto-experimental.tex,"0,975",quantil da distribuição t no IC95%
+04a-verificacao.tex,"0,467",limite crítico de Spearman (n = 30; 1%) da regra R1 registrada antes
+04a-verificacao.tex,"2,576",quantil normal de 1% bilateral da regra R1/R2 registrada antes
+05-resultados.tex,"0,01",nível do teste F
+05a-ranking-hosts.tex,55,número de pares entre 11 configurações (11 x 10 / 2)
+05a-ranking-hosts.tex,"1,6",esperado ao acaso: 160 condições x 1%
+05a-ranking-hosts.tex,80,número de classes do histograma na análise de sensibilidade
+05a-ranking-hosts.tex,"1,5",convenção do boxplot (1,5 IQR)
+04-projeto-experimental.tex,220,desenho: piloto de 20 jobs x 11 configurações (26/10); dimensionamento herdado pela campanha 3
+04-projeto-experimental.tex,12,desenho: J mínimo do dimensionamento (piloto de 26/10) / hosts com menos jobs na campanha de 28/10
+04-projeto-experimental.tex,115,desenho: J máximo do dimensionamento (piloto de 26/10)
+04-projeto-experimental.tex,2.039,desenho: J que a média exigiria no Tupi4 (piloto de 26/10)
+04-projeto-experimental.tex,51,desenho: J do Tupi4 pela mediana (piloto de 26/10)
+04-projeto-experimental.tex,159,confirmação registrada no Lunaris antes da campanha de 28/10 (histórico declarado)
+04-projeto-experimental.tex,13,campanha de 28/10 declarada no texto: J do Blaise e redução da meia-largura pelo bootstrap
+04-projeto-experimental.tex,4.000,número de reamostragens do bootstrap (parâmetro)
+06a-dificuldades.tex,12,desenho: J mínimo (piloto de 26/10)
+06a-dificuldades.tex,115,desenho: J máximo (piloto de 26/10)
+06a-dificuldades.tex,2.039,desenho: J que a média exigiria no Tupi4 (piloto de 26/10)
+06a-dificuldades.tex,40,tamanho do diagnóstico registrado (40 jobs novos; campanha complementar)
+06-discussao-limitacoes.tex,"2,2",validação cruzada (campanha complementar de 01/11); fonte no material complementar
+06-discussao-limitacoes.tex,01,data (01 a 03/11/2026)
+07-conclusoes.tex,18,expoente: faixa de B de 2^10 a 2^28
+07-conclusoes.tex,"3,17",diagnóstico do Beagle por GPU (campanha complementar); texto do autor
+07-conclusoes.tex,"6,22",diagnóstico do Beagle por GPU (campanha complementar); texto do autor
+07-conclusoes.tex,512,valor de registro PCIe (MaxReadReq)
+07-conclusoes.tex,128,valor de registro PCIe (MaxPayload)
+09-uso-de-ia.tex,"2,2",texto do autor: erro histórico do assistente citado como exemplo
+09-uso-de-ia.tex,22,texto do autor: erro histórico do assistente citado como exemplo
+09-uso-de-ia.tex,21,texto do autor: erro histórico do assistente citado como exemplo

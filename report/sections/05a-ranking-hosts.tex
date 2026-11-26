@@ -54,8 +54,8 @@ Mantivemos a média como estimativa principal e mostramos a mediana ao lado. A e
 
 \paragraph{Uma configuração média não responde à pergunta.} A Aula 20 usa a mediana para descrever uma configuração típica. Testamos se um ``host médio'', a média das onze médias de host, representa algum host real. O critério, fixado antes de ver o resultado, foi um host ficar a até $\pm$10\% desse valor.
 \begin{itemize}
-\item Em 40 das 160 condições, nenhum host fica a $\pm$10\% do host médio; em mediana, só um.
-\item Em 1~KiB, o host médio leva 13,6~$\mu$s, entre 3,6 (Poti2) e 41,9 (Lunaris), e nenhum host real fica a $\pm$10\% dele (Tabela~\ref{C-tab:configmedia} do material complementar).
+\item Em \nConfMediaSemHost{} das 160 condições, nenhum host fica a $\pm$10\% do host médio; em mediana, só um.
+\item Em 1~KiB, o host médio leva \nCfgUmKiBMedia~$\mu$s, entre \nCfgUmKiBMin{} (\nCfgUmKiBMinHost) e \nCfgUmKiBMax{} (\nCfgUmKiBMaxHost), e nenhum host real fica a $\pm$10\% dele (Tabela~\ref{C-tab:configmedia} do material complementar).
 \item A mediana dos onze é sempre um host real, mas sete hosts diferentes ocupam esse lugar, conforme a condição.
 \end{itemize}
 Como a pergunta é qual host copia mais rápido, mantemos os hosts separados em todos os resultados.

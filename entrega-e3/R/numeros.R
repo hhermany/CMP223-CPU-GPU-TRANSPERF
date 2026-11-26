@@ -183,6 +183,12 @@ if (file.exists(file.path(tab, "modelo-coeficientes.csv"))) {
   put("nModErroAMDMax", pct(max(am$erro_rel_mediano_retidos)), "modelo-coeficientes.csv")
   put("nModErroNVIDIAMaxGeral", pct(max(nv$erro_rel_mediano_retidos)), "modelo-coeficientes.csv")
   put("nModAlfaICLarguraMax", pct(max((nv$alfa_sup - nv$alfa_inf) / 2 / nv$alfa_us)), "modelo-coeficientes.csv")
+  al <- rd("modelo-alocacao-variacao.csv")
+  for (v in c("B", "K", "BK")) { x <- al[[paste0("frac_", v)]]
+    put(paste0("nAloc", v, "Min"), pct(min(x), 0), "modelo-alocacao-variacao.csv"); put(paste0("nAloc", v, "Max"), pct(max(x), 0), "modelo-alocacao-variacao.csv")
+    put(paste0("nAloc", v, "Mediana"), pct(median(x), 0), "modelo-alocacao-variacao.csv") }
+  put("nAlocMDMax", pct(max(al$frac_max_termo_M_ou_D)), "modelo-alocacao-variacao.csv")
+  put("nAlocDMax", pct(max(al$frac_D)), "modelo-alocacao-variacao.csv")
   mi <- rd("modelo-interacao-host.csv")
   put("nModInteracaoFMin", virg(min(mi$F), 0), "modelo-interacao-host.csv")
   pm <- max(mi$p); put("nModInteracaoPMax", if (pm < 1e-6) "$< 10^{-6}$" else virg(pm, 3), "modelo-interacao-host.csv")
@@ -194,6 +200,48 @@ if (file.exists(file.path(tab, "modelo-coeficientes.csv"))) {
   put("nModResAcimaDoisMax", pct(max(dgn$frac_res_acima_2)), "modelo-diagnostico.csv")
   put("nModCorOrdemMaxAbs", virg(max(abs(dgn$cor_res_ordem)), 2), "modelo-diagnostico.csv")
 }
+
+# Correção de Holm por família (contrastes.R dá J, diferença e meia-largura do IC t; o p sai do mesmo t)
+holm <- function(f) { d <- rd(f); se <- d$semi / qt(.975, d$J - 1); p <- 2 * pt(-abs(d$dif_us / se), d$J - 1)
+  d$sig <- p.adjust(p, "holm") < 0.05; d }
+hm <- holm("contraste-memoria.csv"); hg <- holm("contraste-granularidade.csv")
+put("nHolmMemTotal", int(nrow(hm)), "contraste-memoria.csv"); put("nHolmGranTotal", int(nrow(hg)), "contraste-granularidade.csv")
+put("nHolmMemPageable", int(sum(hm$sig & hm$dif_us < 0)), "contraste-memoria.csv")
+put("nHolmMemPinned", int(sum(hm$sig & hm$dif_us > 0)), "contraste-memoria.csv")
+put("nHolmGranMaisLento", int(sum(hg$sig & hg$dif_us > 0)), "contraste-granularidade.csv")
+h2 <- hm |> filter(!host %in% amd, direcao == "H2D", bytes <= 16384)
+put("nHolmHdoisKUm", sum(h2$sig & h2$dif_us < 0 & h2$k == 1), "contraste-memoria.csv"); put("nHolmHdoisKUmTotal", sum(h2$k == 1), "contraste-memoria.csv")
+put("nHolmHdoisKMais", sum(h2$sig & h2$dif_us < 0 & h2$k > 1), "contraste-memoria.csv"); put("nHolmHdoisKMaisTotal", sum(h2$k > 1), "contraste-memoria.csv")
+
+# Tamanho de meia banda n1/2 = (c0 + alfa) * beta e granularidade K = 64 em 1 KiB (ficha.R: pinned, H2D)
+fi <- rd("ficha-hosts.csv") |> mutate(nmeio = (c0_us + alfa_us_por_chamada) * beta_GBs * 1e3)
+kb <- function(b) ifelse(b >= 2^20, paste0(virg(b / 2^20, 1), "~MiB"), paste0(virg(b / 2^10, 0), "~KiB"))
+put("nNMeioMin", kb(min(fi$nmeio)), "ficha-hosts.csv"); put("nNMeioMinHost", nome[fi$host[which.min(fi$nmeio)]], "ficha-hosts.csv")
+put("nNMeioMax", kb(max(fi$nmeio)), "ficha-hosts.csv"); put("nNMeioMaxHost", nome[fi$host[which.max(fi$nmeio)]], "ficha-hosts.csv")
+us <- function(x) ifelse(x >= 1000, paste0(virg(x / 1000, 2), "~ms"), paste0(virg(x, 0), "~$\\mu$s"))
+gk <- rd("contraste-granularidade.csv") |> filter(memoria == "pinned", direcao == "H2D", bytes == 1024, k == 64)
+for (q in c("Min", "Max")) {
+  h <- fi$host[if (q == "Min") which.min(fi$alfa_us_por_chamada) else which.max(fi$alfa_us_por_chamada)]
+  put(paste0("nKSesQuatro", q, "Host"), nome[h], "ficha-hosts.csv")
+  put(paste0("nKSesQuatro", q, "Prev"), us(63 * fi$alfa_us_por_chamada[fi$host == h]), "ficha-hosts.csv")
+  put(paste0("nKSesQuatro", q, "Med"), us(gk$dif_us[gk$host == h]), "contraste-granularidade.csv")
+}
+# Mesmo chip ou mesma GPU em sistemas diferentes (ficha.R): GTX 1080 Ti (Beagle, Saude); AD102 (Tupi4 RTX 4090, Grace2 L40S)
+for (h in c("beagle", "saude", "cidia")) put(paste0("nVazaoFicha", nome[[h]]), virg(fi$vazao_256MiB_GBs[fi$host == h]), "ficha-hosts.csv")
+for (h in c("tupi4", "grace2", "lunaris", "sirius")) put(paste0("nLatUmKiB", gsub("[0-9]", "", nome[[h]]), c(tupi4 = "Quatro", grace2 = "Dois", lunaris = "", sirius = "")[[h]]),
+                                                    virg(fi$lat_1KiB_us[fi$host == h]), "ficha-hosts.csv")
+fa <- fi |> filter(host %in% amd)
+put("nLatUmKiBAMDMin", virg(min(fa$lat_1KiB_us), 0), "ficha-hosts.csv"); put("nLatUmKiBAMDMax", virg(max(fa$lat_1KiB_us), 0), "ficha-hosts.csv")
+put("nAlfaAMDMin", virg(min(fa$alfa_us_por_chamada), 0), "ficha-hosts.csv"); put("nAlfaAMDMax", virg(max(fa$alfa_us_por_chamada), 0), "ficha-hosts.csv")
+# NUMA: Grace2, pageable H2D 256 MiB com CPU local (campanha de afinidade; numa_diferencas.py)
+nd <- rd("numa-diferencas.csv") |> filter(host == "grace2", memoria == "pageable", direcao == "H2D", bytes == 268435456, k == 1)
+put("nNumaPagLocalHtwoDGraceDois", virg(nd$media_local_ms), "numa-diferencas.csv")
+
+# Configuração média em 1 KiB (pinned, H2D, K = 1)
+cu <- rd("configuracao-media.csv") |> filter(memoria == "pinned", direcao == "H2D", k == 1, bytes == 1024)
+put("nCfgUmKiBMedia", virg(cu$media_dos_hosts), "configuracao-media.csv")
+put("nCfgUmKiBMin", virg(cu$min), "configuracao-media.csv"); put("nCfgUmKiBMinHost", nome[cu$min_host], "configuracao-media.csv")
+put("nCfgUmKiBMax", virg(cu$max), "configuracao-media.csv"); put("nCfgUmKiBMaxHost", nome[cu$max_host], "configuracao-media.csv")
 
 # Aquecimento: sensibilidade sem a 1ª repetição (aquecimento.R)
 put("nAqPosicoesIguais", int(sum(aq$rank_30 == aq$rank_sem_rep1)), "aquecimento-sensibilidade.csv")
@@ -217,6 +265,16 @@ verif <- function(d, pre) {
   put(paste0(pre, "SemReprovacao"), if (length(zero)) paste(nome[zero], collapse = ", ") else "nenhum host", "verificacao-jobs.csv")
   put(paste0(pre, "FracTendencia"), pct(mean(jb$frac_tendencia)), "verificacao-jobs.csv")
   put(paste0(pre, "FracDependencia"), pct(mean(jb$frac_dependencia)), "verificacao-jobs.csv")
+  dt <- as.Date(substr(as.character(jb$inicio), 1, 10))
+  put(paste0(pre, "Inicio"), format(min(dt), "%d/%m/%Y"), "verificacao-jobs.csv"); put(paste0(pre, "Fim"), format(max(dt), "%d/%m/%Y"), "verificacao-jobs.csv")
+  fa <- file.path(d, "verificacao-amostras.csv.gz")
+  if (file.exists(fa)) {   # contagens da coleta inteira (todos os jobs, aprovados ou não)
+    am <- read_csv(fa, col_select = c(host, indice, repeticao, k), show_col_types = FALSE)
+    put(paste0(pre, "Medicoes"), int(nrow(am)), "verificacao-amostras.csv.gz")
+    put(paste0(pre, "Repeticoes"), int(nrow(distinct(am, host, indice, repeticao))), "verificacao-amostras.csv.gz")
+    put(paste0(pre, "RepPorJob"), max(am$repeticao), "verificacao-amostras.csv.gz")
+    put(paste0(pre, "CopiasMilhoes"), virg(sum(as.numeric(am$k)) / 1e6, 0), "verificacao-amostras.csv.gz")
+  }
 }
 verif(if (length(a) >= 4) a[4] else NA, "nVer")
 verif(if (length(a) >= 5) a[5] else NA, "nVerAnt")
