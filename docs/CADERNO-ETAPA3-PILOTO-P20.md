@@ -1141,3 +1141,28 @@ Detalhe completo em `docs/INVESTIGACAO-RESIDUOS-20261126.md`.
   - slide 7 sem as dificuldades desta noite.
 - **M5/M6:** passaram a usar o modelo corrigido. O intervalo de predição estreitou; continua largo no Draco3, na Poti2,
   na Tupi4 e no Lunaris, onde há falta de ajuste conhecida.
+
+## 26/11/2026, 09:00 a 10:30: material complementar auditado e build preso à campanha 3
+
+- **Achado (erro do construtor):** os builds 841348, 841350 e 841377 rodaram a campanha de 28/10, porque o
+  `construir.sbatch` usava 28/10 quando nenhuma campanha era passada. As saídas de 841348 e 841350 foram commitadas
+  como se fossem da campanha 3 (88e9cc0, 39b83b0). Os dados brutos e o código não foram afetados.
+- **Correção definitiva:** a campanha da entrega fica num lugar só, `entrega-e3/CAMPANHA-FINAL.txt`
+  (`dados/campanhas/campanha3-20261122`); o build lê esse arquivo e para com erro se receber outra campanha sem
+  `CMP223_OUTRA_CAMPANHA=1` (3ab4b17). Build 841378 refeito sobre a campanha 3 e commitado (bae44ff): 485 jobs,
+  428 aprovados, meta atingida em 1.751 das 1.760 combinações.
+- **Material complementar:** tinha 205 números digitados, fora da auditoria, e parte vinha da campanha de 28/10
+  (tabelas de precisão, ficha, resposta e complementares; figura de alocação). Agora:
+  - números da campanha final saem de `numeros.R` como macros, inclusive a tabela de precisão;
+  - números da campanha de 28/10 e das campanhas complementares saem de `entrega-e3/R/complementares.R`, por
+    diferença (job lento do Lunaris em ms a mais por tamanho de cópia; validação cruzada em GB/s e µs; replicação em
+    diferença relativa), e cada parágrafo diz de que campanha vem;
+  - números de diagnóstico (auditoria do enlace, Cidia, piloto) ficam com a fonte em `docs/regras/numeros-permitidos.csv`;
+  - a auditoria de números digitados cobre o c1; a alocação de variação ganhou a figura M7 da campanha 3 e o texto
+    deixou de dizer que o job entra como bloco (o modelo não tem termo de job).
+- **Slides:** deck novo no Git (`entrega-e3/slides/CMP223-E3-Apresentacao`); o deck rejeitado de 21/11 foi movido para
+  `entrega-e3/slides/arquivo-rejeitado-20261121/` sem apagar.
+- **Diferença relativa em vez de unidades**, em três lugares (replicação, efeito NUMA, inflação da média pelos picos):
+  com tamanhos de 1 KiB a 256 MiB, uma diferença em µs não resume as condições; continua sendo diferença, não razão
+  entre alternativas.
+
