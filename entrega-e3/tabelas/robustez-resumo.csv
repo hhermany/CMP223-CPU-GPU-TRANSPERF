@@ -1,2 +1,2 @@
 host_condicao,loo_mudanca_max_mediana,loo_mudanca_max,loo_acima_5pct,condicoes,lider_estavel_um_job,lider_robusto_combinado,lag_testadas,lag_dependentes,lag_esperado_1pct,precisao_falhas
-1760,0.0012628162822999533,0.06596900591278883,3,160,149,148,1760,31,17.6,18
+1760,0.0011556540014021112,0.03969580032171616,0,160,155,153,1600,15,16,9
