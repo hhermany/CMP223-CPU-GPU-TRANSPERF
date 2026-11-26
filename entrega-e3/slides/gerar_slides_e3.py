@@ -224,14 +224,19 @@ def montar(saida):
         ('Aquecimento misturado às medidas', 'Passadas de aquecimento à parte; número escolhido por piloto (Jain, cap. 25)', 'entrega-e3/R/aquecimento_jain.R'),
         ('Pacote da E2 sem o .Rmd e o pack Guix', 'Pacote = diretório inteiro; script confere cada arquivo citado', 'scripts/conferir_citacoes_pacote.py'),
         ('Grace2 é ARM: o R do Guix não roda lá', 'Gráficos do job adiados e gerados num nó x86', 'workflow/graficos-pendentes.sbatch'),
+        ('Resíduos do modelo com forma, não ruído', '5 testes: experimento válido; modelo ganhou o tamanho do pedaço B/K', 'docs/INVESTIGACAO-RESIDUOS-20261126.md'),
+        ('Build travado no R (34 threads num nó cheio)', 'Threads fixadas em 1 dentro do env -i; build completo', 'entrega-e3/construir.sbatch'),
     ]
     y = Y0
+    passo = Emu((YMAX - Y0) // len(itens))
     for prob, sol, ev in itens:
-        texto(s, X0, y, Emu(3500000), Emu(1000000), [(prob, BRANCO, True, 15)], fundo=ESCURO)
-        texto(s, Emu(4100000), y, Emu(4000000), Emu(1000000), [(sol, ESCURO, False, 15)])
-        texto(s, Emu(8200000), y, Emu(3200000), Emu(1000000), [(ev, VERMELHO, False, 13)])
-        y += Emu(1150000)
-    notas(s, '60 s', 'Quatro dificuldades, cada uma com a solução e o arquivo que a comprova no repositório.')
+        texto(s, X0, y, Emu(3500000), Emu(passo - 80000), [(prob, BRANCO, True, 13)], fundo=ESCURO)
+        texto(s, Emu(4100000), y, Emu(4000000), Emu(passo - 80000), [(sol, ESCURO, False, 13)])
+        texto(s, Emu(8200000), y, Emu(3200000), Emu(passo - 80000), [(ev, VERMELHO, False, 11)])
+        y += passo
+    notas(s, '60 s', 'Seis dificuldades, cada uma com a solução e o arquivo que a comprova no repositório. As duas últimas '
+          'são desta etapa: os resíduos do modelo tinham forma, e os cinco testes mostraram que o experimento é válido e que '
+          'faltava ao modelo o tamanho de cada pedaço; e o build travava porque o R abria 34 threads num nó ocupado.')
 
     # 8. Take away, recomendações e reprodução
     s = S[7]; moldura(s, 'CONCLUSÃO E REPRODUÇÃO', 'Take away: meça na sua máquina e escolha pelo tamanho da cópia', 8, total)
