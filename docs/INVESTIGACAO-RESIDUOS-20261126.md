@@ -22,7 +22,7 @@ resultado acusaria o experimento.
 |---|---|---|---|
 | T1. Resíduo × ordem de execução dos jobs (M3), 11 hosts | tendência ou ondas ao longo da campanha | nada pela ordem | nenhuma tendência; \|ρ\| ≤ 0,07 |
 | T2. Verificação de cada job (R1/R2, regras registradas antes) | muitos jobs com tendência ou dependência | taxa baixa, sem relação com a forma | 57 de 485 reprovados, guardados e repostos; a média dos reprovados não difere da dos aprovados além da precisão |
-| T3. Resíduos de jobs diferentes na mesma condição (M1) | espalhados, de sinais diferentes | agrupados, mesmo sinal em todos os jobs | agrupados: cada condição forma um bloco estreito |
+| T3. Resíduos de jobs diferentes na mesma condição (M1) | espalhados, de sinais diferentes | agrupados, mesmo sinal em todos os jobs | agrupados: nas 507 condições com resíduo médio de 1 desvio ou mais, a mediana da fração de jobs com o mesmo sinal é 100% |
 | T4. A forma se repete numa campanha independente (28/10 × 22/11)? | não: ruído não se repete | sim: comportamento do sistema | sim: correlação 0,996 entre os acréscimos por chamada das duas campanhas (660 pares: memória pinned, 11 hosts, 2 direções, 10 tamanhos, K = 4, 16 e 64) |
 | T5. Pôr o fator suspeito no modelo melhora a previsão de jobs que o ajuste não viu? | não (seria sobreajuste) | sim | sim: AIC menor em 22 de 22 casos; erro nos jobs pares menor em 21 de 22 |
 
