@@ -1121,3 +1121,23 @@ Detalhe completo em `docs/INVESTIGACAO-RESIDUOS-20261126.md`.
 - **Poti2 e Tupi4:** fica uma onda nos tamanhos grandes, por outra causa (queda de vazão a partir de 1 MiB, nova na
   campanha 3). O estado registrado do nó não mudou (`diff_estado_jobs.py`). A decisão depende do teste A/B e foi
   registrada antes do resultado.
+
+## 26/11/2026, 02:00 a 04:10: builds travados, correções e build completo da campanha 3
+
+- **841307 e 841318 travaram no `modelo.R`:** o R abria 34 threads de BLAS num nó com carga 42 em 32 núcleos (draco6).
+  O `env -i` do wrapper Guix apagava `OPENBLAS_NUM_THREADS`. Correção no próprio wrapper do `construir.sbatch` e do
+  `workflow/rscript-guix.sbatch` (089b8e9). Rodado localmente com os dados reais, o `modelo.R` inteiro leva 15 s.
+- **841334 e 841336 falharam no caderno:** `include_graphics` com vetor de caminhos, e depois `rel_path`. Corrigido e
+  conferido renderizando o caderno localmente com os dados reais (c81b060, 33c4bfc).
+- **841337 completo:** CADERNO_OK, AUDITORIA_NUMEROS_OK, ENTREGA_E3_DADOS_OK, 254 macros. Números da investigação
+  dos resíduos, saídos do pipeline:
+  - teste 3: 507 condições com resíduo médio de 1 desvio ou mais, com mediana de 100% de concordância de sinal entre jobs;
+  - teste 4: r = 0,996 em 660 pares;
+  - teste 5: AIC menor em 22 de 22 e erro menor em 21 de 22; AMD de 1,0% a 7,9%, NVIDIA até 4,8%.
+- **Relatório:** compilado com as figuras e os números reais, sem erros e sem referência indefinida; referências na
+  página 19. **Slides:** 8, gerados e conferidos renderizados. Pendências:
+  - slide 6 com figuras de 11 painéis, densas para slide;
+  - slide 2 com o diagrama pequeno;
+  - slide 7 sem as dificuldades desta noite.
+- **M5/M6:** passaram a usar o modelo corrigido. O intervalo de predição estreitou; continua largo no Draco3, na Poti2,
+  na Tupi4 e no Lunaris, onde há falta de ajuste conhecida.
