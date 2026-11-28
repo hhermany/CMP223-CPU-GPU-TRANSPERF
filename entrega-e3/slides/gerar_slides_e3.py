@@ -38,7 +38,7 @@ Y0, YMAX = Emu(1260000), Emu(6300000)
 def numeros():
     n = {}
     for r in csv.DictReader(open(NUM, encoding='utf-8')):
-        v = r['valor'].replace('~', ' ').replace('$-$', '−').replace('\\%', '%').replace('$\\mu$', 'µ').replace('$< 10^{-6}$', '< 10⁻⁶').replace('\\_', '_').replace(' $\\times$ ', ' × ')
+        v = r['valor'].replace('~', ' ').replace('$-$', '−').replace('\\%', '%').replace('$\\mu$', 'µ').replace('$< 10^{-6}$', '< 10⁻⁶').replace('\\_', '_').replace(' $\\times$ ', ' × ').replace('$\\rightarrow$', '→')
         assert '$' not in v and '\\' not in v, (r['macro'], v)   # nenhum LaTeX nos slides
         n[r['macro']] = v
     return n
@@ -195,7 +195,8 @@ def montar(saida):
     figura(s, 'G4s-custo-por-pedaco-slide.png', Emu(7950000), Y0, h=Emu(3400000))
     texto(s, X0, Emu(4700000), W, Emu(1500000), [
         ('Causa: o custo de cada chamada depende do tamanho do pedaço B/K (figura). Nas NVIDIA, o degrau entre 16 e 64 KiB '
-         'coincide com a troca de caminho do driver em 24 KiB (Yan et al., 2026).', BRANCO, False, 15),
+         'é compatível com a troca de caminho do driver em 24 KiB (Yan et al., 2026); no teste dirigido, o salto caiu na faixa '
+         f'prevista em {N.get("nLimiarPUmN", "?")} de {N.get("nLimiarPUmTotal", "?")} hosts: causa não confirmada.', BRANCO, False, 14),
         (f'Modelo corrigido, testado em jobs que o ajuste não viu: erro menor em {N.get("nPedModMelhorErro", "?")} de '
          f'{N.get("nPedModTotal", "?")}. Nenhum job descartado.', VERM_CLARO, True, 15)], fundo=ESCURO)
     notas(s, '90 s', 'Usei o modelo como verificação, como nas aulas 23 e 24. Os resíduos tinham forma. Resíduo mistura erro do '
@@ -238,7 +239,9 @@ def montar(saida):
         y += passo
     notas(s, '60 s', 'Seis dificuldades, cada uma com a solução e o arquivo que a comprova no repositório. As duas últimas '
           'são desta etapa: os resíduos do modelo tinham forma, e os cinco testes mostraram que o experimento é válido e que '
-          'faltava ao modelo o tamanho de cada pedaço; e o build travava porque o R abria 34 threads num nó ocupado.')
+          'faltava ao modelo o tamanho de cada pedaço; e o build travava porque o R abria 34 threads num nó ocupado. '
+          f'Se perguntarem do Poti2 e do Tupi4 ({N.get("nVazaoFichaPotiDois", "?")} GB/s, abaixo de 28/10): o teste A/B no mesmo job mediu o mesmo com as duas '
+          'versões do benchmark, então mudou o nó, não o código.')
 
     # 8. Take away, recomendações e reprodução
     s = S[7]; moldura(s, 'CONCLUSÃO E REPRODUÇÃO', 'Take away: meça na sua máquina e escolha pelo tamanho da cópia', 8, total)
