@@ -42,10 +42,40 @@ Três comparações contrastam a GPU e o sistema (Figura~\ref{fig:mesmagpu}; pin
 
 \subsection{Variabilidade entre execuções}
 
+Forma das medidas e dispersão no recorte central, movidas do relatório (Seção~\ref{R-sec:ranking}) para caber no limite de páginas: histogramas (Figura~\ref{fig:histogramas}), boxplot (Figura~\ref{fig:boxplot}), dispersão (Tabela~\ref{tab:dispersao}) e medidas extremas por repetição (Figura~\ref{fig:aquecimento}, Seção~\ref{R-sec:verificacao}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{figuras/e3/F2-histogramas-media-mediana.pdf}
+\caption{Histogramas de todas as repetições dos jobs aprovados (pinned, CPU$\rightarrow$GPU, K = 1) em 1~KiB e 256~MiB, com 40 classes. O eixo x começa em zero e vai até o quantil 99,5\% do host; o número de medidas acima dele está no painel. Em 256~MiB cada painel é quase uma barra só: a dispersão é menor que 1\% do tempo. A forma em 256~MiB, com a exceção à origem em zero declarada, está na Figura~\ref{fig:forma256} abaixo. Linha cheia: média; tracejada: mediana, ambas de todas as medidas. A sensibilidade a 20 e 80 classes está em \texttt{entrega-e3/figuras/F2c-histogramas-sensibilidade-classes.pdf}.}
+\label{fig:histogramas}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth,height=0.24\textheight,keepaspectratio]{figuras/e3/F3-boxplot-hosts.pdf}
+\caption{Boxplot das mesmas medidas da Figura~\ref{fig:histogramas}. A caixa vai do 1º ao 3º quartil, o traço é a mediana e os pontos estão além de 1,5 IQR; nenhum foi excluído. O eixo começa em zero.}
+\label{fig:boxplot}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Recorte central (pinned, CPU$\rightarrow$GPU, K = 1), com os jobs aprovados. A média vem com a semi-amplitude do IC95\% entre médias de job; a mediana, o SIQR e o COV são das medidas.}
+\label{tab:dispersao}
+\small
+\input{tabelas/e3/tabela-dispersao.tex}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\linewidth]{figuras/e3/F4-aquecimento-por-repeticao.pdf}
+\caption{Fração de medidas extremas (acima de $Q_3 + 3\,\mathrm{IQR}$ da mesma condição no mesmo job) por repetição, nos jobs aprovados.}
+\label{fig:aquecimento}
+\end{figure}
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figuras/e3/F2z-histogramas-256MiB-forma.pdf}
-\caption{\textbf{Exceção declarada à origem em zero} (checklist da Aula 19: a origem é (0,0) ou a exceção é justificada). Com o eixo em zero (Figura~\ref{R-fig:histogramas} do relatório), cada histograma de 256~MiB é uma barra só, porque a dispersão é menor que 1\% do tempo. Aqui o eixo vai do quantil 0,5\% ao 99,5\% de cada host, só para ver a forma (dois picos ou um). Pinned, CPU$\rightarrow$GPU, K = 1, jobs aprovados. Cada painel tem a própria escala: esta figura não compara hosts.}
+\caption{\textbf{Exceção declarada à origem em zero} (checklist da Aula 19: a origem é (0,0) ou a exceção é justificada). Com o eixo em zero (Figura~\ref{fig:histogramas}), cada histograma de 256~MiB é uma barra só, porque a dispersão é menor que 1\% do tempo. Aqui o eixo vai do quantil 0,5\% ao 99,5\% de cada host, só para ver a forma (dois picos ou um). Pinned, CPU$\rightarrow$GPU, K = 1, jobs aprovados. Cada painel tem a própria escala: esta figura não compara hosts.}
 \label{fig:forma256}
 \end{figure}
 Na campanha de 28/10, comparamos a distribuição das repetições dentro do job e das médias de job entre jobs, em relação à mediana. Nas duas, a maior parte fica a até 1\% da mediana, com assimetria à direita: de \nCaudaMin\% a \nCaudaMax\% das repetições passam de 1,5 vez a mediana do job (limiar de detecção de pico, não comparação entre alternativas). Esses picos raros deixam a média do job, em mediana, \nInflacaoMediana\% acima da mediana (no máximo \nInflacaoMax\%), e são o motivo de a média das medianas por job ser o estimando secundário.

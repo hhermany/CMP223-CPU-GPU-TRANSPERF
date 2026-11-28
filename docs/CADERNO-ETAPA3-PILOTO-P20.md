@@ -1184,3 +1184,7 @@ Detalhe completo em `docs/INVESTIGACAO-RESIDUOS-20261126.md`.
 - **A/B Tupi4 (841310):** as duas versões medem 18,77 GB/s (pinned H2D, 256 MiB); confirma o Poti2: a causa é o nó, não o código.
 - **P1 (job 841723):** maior salto na faixa de 16 a 32 KiB e detectado no Grace2 (20 a 24 KiB) e no Saude (16 a 20 KiB); no Tupi4 o maior salto fica de 20 a 24 KiB, mas sem diferença detectada; no Cidia, fora da faixa (8 a 12 KiB). **2 de 4: pelo critério registrado (3 de 4), P1 não se confirma.** O texto da 5.5 diz que a troca de mecanismo do driver fica compatível, não confirmada (o que foi escrito às 12:20 de 26/11 com só o Grace2 foi corrigido).
 - **P2 Lunaris (5 jobs):** desligar o SDMA reduz o degrau entre 16 e 64 KiB (H2D: de -26,1 para -11,5 µs) mas o IC não inclui zero: P2 não se confirma no Lunaris; causa AMD em aberto. Sirius com 2 de 5 jobs: **quando completar, revisar a frase da 5.5** (com 2 jobs, o sinal com SDMA desligado era positivo).
+
+## 28/11/2026, 05:40: corte do relatório (meta de 15 páginas)
+
+- Movidos para o material complementar (Seção Variabilidade), sem apagar nada: histogramas F2, boxplot F3, Tabela de dispersão e figura F4 do aquecimento. O texto do corpo mantém os números e remete ao complementar. Corpo de 18 para 16 páginas (compilado local). A página restante depende das seções 07 e 09, do autor.
