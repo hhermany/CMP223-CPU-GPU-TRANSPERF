@@ -376,6 +376,19 @@ if (file.exists(fl)) {
   put("nLimiarPUmN", nrow(ok), "limiar-P1.csv"); put("nLimiarPUmTotal", nrow(l1), "limiar-P1.csv")
   put("nLimiarPUmLista", if (nrow(ok)) paste0(nome[ok$host], " (de ", ok$maior_de / 1024, " a ", ok$maior_para / 1024, "~KiB, ",
                                               virg(ok$maior_us, 2), "~$\\mu$s)", collapse = "; ") else "nenhum host", "limiar-P1.csv")
+  no <- l1 |> filter(!P1)
+  put("nLimiarPUmOutros", if (nrow(no)) paste0(nome[no$host], ifelse(no$dentro_16_32,
+        paste0(" com o maior salto de ", no$maior_de / 1024, " a ", no$maior_para / 1024, "~KiB, sem diferença detectada"),
+        paste0(" com o maior salto fora da faixa, de ", no$maior_de / 1024, " a ", no$maior_para / 1024, "~KiB")), collapse = "; ") else "", "limiar-P1.csv")
+  f2 <- sub("P1", "P2", fl)
+  if (file.exists(f2)) {
+    l2 <- read_csv(f2, show_col_types = FALSE, col_types = cols(sdma = "c")) |> filter(J >= 5, direcao == "H2D")
+    hs <- unique(l2$host); sv <- function(x) ifelse(x < 0, paste0("$-$", virg(-x)), virg(x))
+    put("nLimiarPDoisLista", paste0(sapply(hs, function(h) { a <- l2 |> filter(host == h)
+      a1 <- a[a$sdma == "1", ]; a0 <- a[a$sdma == "0", ]
+      paste0(nome[[h]], ", CPU$\\rightarrow$GPU: de ", sv(a1$m), "~$\\mu$s com o motor ligado para ", sv(a0$m),
+             "~$\\mu$s desligado, IC95% de ", sv(a0$inf), " a ", sv(a0$sup)) }), collapse = "; "), "limiar-P2.csv")
+  }
 }
 # Tabela de precisão por host (campanha atual), na ordem do enlace
 ordem <- intersect(hw$host, prec$host)

@@ -1178,3 +1178,9 @@ Detalhe completo em `docs/INVESTIGACAO-RESIDUOS-20261126.md`.
 
 - **Job 841311 (Poti2), as duas versões no mesmo job, 180 medidas por condição:** pinned H2D de 256 MiB dá 18,92 GB/s com a versão da campanha 3 e 18,91 com a de 28/10; as outras 7 condições também coincidem (`manuscript/etapa3-campanha3/ab-versoes-20261126/`).
 - **Decisão, pela regra registrada antes (INVESTIGACAO-RESIDUOS, seção 4):** o código não é a causa; o nó mudou entre 03/11 e 22/11, fora do que o job registra. A campanha 3 vale para o estado atual do nó; nada é refeito. Relatório 06 atualizado; a causa só pode ser verificada com os administradores. O A/B do Tupi4 (841310) segue na fila e só confirma.
+
+## 28/11/2026, 05:30: limiar (4 NVIDIA e Lunaris completos) e A/B do Tupi4
+
+- **A/B Tupi4 (841310):** as duas versões medem 18,77 GB/s (pinned H2D, 256 MiB); confirma o Poti2: a causa é o nó, não o código.
+- **P1 (job 841723):** maior salto na faixa de 16 a 32 KiB e detectado no Grace2 (20 a 24 KiB) e no Saude (16 a 20 KiB); no Tupi4 o maior salto fica de 20 a 24 KiB, mas sem diferença detectada; no Cidia, fora da faixa (8 a 12 KiB). **2 de 4: pelo critério registrado (3 de 4), P1 não se confirma.** O texto da 5.5 diz que a troca de mecanismo do driver fica compatível, não confirmada (o que foi escrito às 12:20 de 26/11 com só o Grace2 foi corrigido).
+- **P2 Lunaris (5 jobs):** desligar o SDMA reduz o degrau entre 16 e 64 KiB (H2D: de -26,1 para -11,5 µs) mas o IC não inclui zero: P2 não se confirma no Lunaris; causa AMD em aberto. Sirius com 2 de 5 jobs: **quando completar, revisar a frase da 5.5** (com 2 jobs, o sinal com SDMA desligado era positivo).

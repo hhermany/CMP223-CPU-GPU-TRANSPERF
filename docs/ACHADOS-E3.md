@@ -63,3 +63,5 @@ trataram como fator. Isso merece ser apresentado junto.
 **Atualização de A2 (26/11, 12:20):** o teste do limiar, com regra registrada antes da coleta, confirmou no Grace2 o maior salto do custo entre pedaços vizinhos de 20 para 24 KiB (0,51 µs, IC95% acima de zero; P1, job 841411). Os outros hosts NVIDIA e o teste AMD (P2, SDMA) seguem em coleta.
 
 **Atualização de A6 (26/11, 14:10):** A/B no Poti2 (job 841311): as duas versões do benchmark medem 18,9 GB/s (pinned H2D, 256 MiB). Pela regra registrada, a causa é o nó, não o código; a campanha 3 vale para o estado atual. Relatório 06 atualizado.
+
+**Atualização de A2 e A6 (28/11, 05:30):** P1 em 2 de 4 hosts NVIDIA (Grace2, Saude), abaixo do critério registrado de 3 de 4: a causa NVIDIA fica compatível, não confirmada. P2 não se confirma no Lunaris (o degrau diminui sem sumir); Sirius em coleta. A/B do Tupi4 confirma o do Poti2 (nó, não código).
