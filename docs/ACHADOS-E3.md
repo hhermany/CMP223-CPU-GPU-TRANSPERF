@@ -65,3 +65,5 @@ trataram como fator. Isso merece ser apresentado junto.
 **Atualização de A6 (26/11, 14:10):** A/B no Poti2 (job 841311): as duas versões do benchmark medem 18,9 GB/s (pinned H2D, 256 MiB). Pela regra registrada, a causa é o nó, não o código; a campanha 3 vale para o estado atual. Relatório 06 atualizado.
 
 **Atualização de A2 e A6 (28/11, 05:30):** P1 em 2 de 4 hosts NVIDIA (Grace2, Saude), abaixo do critério registrado de 3 de 4: a causa NVIDIA fica compatível, não confirmada. P2 não se confirma no Lunaris (o degrau diminui sem sumir); Sirius em coleta. A/B do Tupi4 confirma o do Poti2 (nó, não código).
+
+**Atualização de A2 (28/11, 22:20):** P2 também não se confirma no Sirius: com o SDMA desligado o degrau inverte de sinal (-10,4 para +4,6 µs, H2D), sem incluir zero. Teste do limiar encerrado: causas NVIDIA e AMD compatíveis/parciais, não confirmadas.

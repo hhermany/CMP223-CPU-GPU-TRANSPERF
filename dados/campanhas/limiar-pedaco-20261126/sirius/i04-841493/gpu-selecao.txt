@@ -1,0 +1,1 @@
+selecao_gpu=--pci-bus-id 0000:0b:00.0

@@ -1188,3 +1188,8 @@ Detalhe completo em `docs/INVESTIGACAO-RESIDUOS-20261126.md`.
 ## 28/11/2026, 05:40: corte do relatório (meta de 15 páginas)
 
 - Movidos para o material complementar (Seção Variabilidade), sem apagar nada: histogramas F2, boxplot F3, Tabela de dispersão e figura F4 do aquecimento. O texto do corpo mantém os números e remete ao complementar. Corpo de 18 para 16 páginas (compilado local). A página restante depende das seções 07 e 09, do autor.
+
+## 28/11/2026, 22:20: limiar completo (Sirius 5 de 5, jobs 841405, 841493, 841543, todos LIMIAR_OK em 28/11 15:19)
+
+- **P2 Sirius (análise 841825):** com o SDMA ligado, H2D -10,4 µs (IC -10,8 a -10,0); desligado, +4,6 µs (IC 4,1 a 5,2). O degrau inverte de sinal, mas o IC não inclui zero: pela regra registrada, P2 não se confirma no Sirius, como no Lunaris (que só diminui). Leitura: o motor de DMA participa do degrau AMD sem explicá-lo sozinho; causa AMD em aberto. Texto da 5.5 ajustado ("muda o degrau ... mas não o elimina").
+- Teste do limiar encerrado: P1 2 de 4 (não confirmada), P2 0 de 2 (não confirmada). Nada muda na campanha 3, no ranking nem no modelo corrigido (regra do plano).
