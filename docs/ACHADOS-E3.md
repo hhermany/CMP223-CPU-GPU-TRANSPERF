@@ -67,3 +67,6 @@ trataram como fator. Isso merece ser apresentado junto.
 **Atualização de A2 e A6 (28/11, 05:30):** P1 em 2 de 4 hosts NVIDIA (Grace2, Saude), abaixo do critério registrado de 3 de 4: a causa NVIDIA fica compatível, não confirmada. P2 não se confirma no Lunaris (o degrau diminui sem sumir); Sirius em coleta. A/B do Tupi4 confirma o do Poti2 (nó, não código).
 
 **Atualização de A2 (28/11, 22:20):** P2 também não se confirma no Sirius: com o SDMA desligado o degrau inverte de sinal (-10,4 para +4,6 µs, H2D), sem incluir zero. Teste do limiar encerrado: causas NVIDIA e AMD compatíveis/parciais, não confirmadas.
+
+### A13 (28/11): dois picos têm três origens identificáveis e um resto sem associação
+Campanha 3, `entrega-e3/R/picos.R`, build 841831: 250 de 1760 combinações host × condição têm dois picos (161 pageable): condição anterior 96, entre jobs 30, deriva 10, sem associação detectada 114 (59 no Hype5). Não muda nenhuma conclusão sobre médias (ordem sorteada); muda a leitura de tempo típico. Exploratório. Seção 05a e material complementar.

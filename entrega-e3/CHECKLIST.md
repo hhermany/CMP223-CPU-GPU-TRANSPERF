@@ -20,13 +20,13 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 1 | Gráfico central: ranking dos 11 hosts, tempo desde zero, IC95%, ordem de hardware | Feedback E2; Aula 19 | `figuras/F1-ranking-pinned-H2D-K1.pdf`, atlas `figuras/A1-ranking-todas-condicoes.pdf` | ✔ campanha 28/10 · refazer com campanha 2 |
 | 2 | Tabelas do ambiente: hosts do pior para o melhor enlace; fatores controlados, observados e não controlados | Anotação de aula | `tabelas/tabela-hosts.tex`, `tabelas/tabela-fatores.tex` | ✔ campanha 28/10 |
 | 3 | Média ou mediana: histogramas + 3 critérios + decisão | Aula 20 | `figuras/F2-histogramas-media-mediana.pdf`, `tabelas/decisao-media-mediana.tex` | ✔ · falta o parágrafo do Henrique |
-| 4 | Causa das distribuições com dois picos | Aula 22; feedback E2 | — | Codex · pista: Hype5, Cidia, Draco3 em 256 MiB |
+| 4 | Causa das distribuições com dois picos | Aula 22; feedback E2 | — | pronta para revisão (2ff43c7, build 841831): `R/picos.R`, 05a, P1/P2 |
 | 5 | Ficha de cada host: 1 KiB, 256 MiB, modelo t = c0 + α·K + B/β, ganho do pinned por blocking | Aula 21 | `tabelas/ficha-hosts.tex` | ✔ · modelo revisto com as Aulas 23 e 24 (`R/modelo.R`: WLS, IC, resíduos M1 a M4, Cook, predição); Aula 25 aplicada e a confirmar depois de 30/11 · pronta para revisão |
 | 6 | Precisão por host só com jobs aprovados (meta ±5%) | Aula 21 | `tabelas/precisao-por-host.csv` | ✔ campanha 28/10 · refazer com campanha 2 |
 | 7 | Verificação das medidas: gráficos V1-V4 e taxa de rejeição | Aula 22 | `dados/<campanha>/verificacao-*.png` | ✔ campanha 28/10 · campanha 2 rodando |
 | 8 | Caderno final Rmd (código + interpretação do Henrique) | Critério LIT | — | pendente |
 | 9 | Relatório ACM: resposta da E3 integrada, compila sem erro, no máximo 15 páginas sem as referências | Critérios RESUL, RELAT, FORM; decisão do autor (15 páginas) | `report/relatorio.tex` + `report/material-complementar.tex` | em andamento: corpo com ~16,3 páginas (era 31). O que saiu foi para o material complementar, sem perda. O resto do corte vem da reescrita do autor: Discussão até 1 página, Conclusões até 0,75, Uso de IA até 0,75 |
-| 10 | Slides: refazer com a identidade visual da E1/E2 e a pergunta de pesquisa | Crítica do Henrique, 21/11 | `slides/` | ✗ versão atual rejeitada · adiado pelo Henrique |
+| 10 | Slides: refazer com a identidade visual da E1/E2 e a pergunta de pesquisa | Crítica do Henrique, 21/11 | `slides/` | refeitos sobre o deck da E2 (`slides/CMP223-E3-Apresentacao.pptx`) · pronta para revisão |
 | 11 | Pacote .tgz final conferido numa cópia limpa | Entrega | `scripts/empacotar_etapa3_final.sbatch` | teste PACOTE_OK (job 841385, commit 8f62549: hashes, dados brutos, reexecução e 130 citações) · falta só `report/relatorio.pdf`, depois das seções 07 e 09 do autor; então refazer |
 | 12 | COV, quartis e SIQR junto de toda média e mediana | Aula 20 | `tabelas/tabela-dispersao.tex`, `tabelas/dispersao-host-condicao.csv`, `tabelas/dispersao-por-host.csv` | ✔ campanha 28/10 |
 | 13 | Boxplot por host (ao lado do histograma, não no lugar) | Anotação de aula; Aula 20 | `figuras/F3-boxplot-hosts.pdf` | ✔ campanha 28/10 |

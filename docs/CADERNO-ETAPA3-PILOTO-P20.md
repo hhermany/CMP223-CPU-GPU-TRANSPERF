@@ -1193,3 +1193,11 @@ Detalhe completo em `docs/INVESTIGACAO-RESIDUOS-20261126.md`.
 
 - **P2 Sirius (análise 841825):** com o SDMA ligado, H2D -10,4 µs (IC -10,8 a -10,0); desligado, +4,6 µs (IC 4,1 a 5,2). O degrau inverte de sinal, mas o IC não inclui zero: pela regra registrada, P2 não se confirma no Sirius, como no Lunaris (que só diminui). Leitura: o motor de DMA participa do degrau AMD sem explicá-lo sozinho; causa AMD em aberto. Texto da 5.5 ajustado ("muda o degrau ... mas não o elimina").
 - Teste do limiar encerrado: P1 2 de 4 (não confirmada), P2 0 de 2 (não confirmada). Nada muda na campanha 3, no ranking nem no modelo corrigido (regra do plano).
+
+## 28/11/2026, 23:00: por que há dois picos (item 4, feedback da E2)
+
+Pergunta do Lucas na E2: o que causa as distribuições com dois picos e em que circunstâncias aparecem. Feito na campanha 3 (jobs aprovados), com `entrega-e3/R/picos.R`, regras escritas antes de rodar: um pico precisa de 10% das medidas, vale abaixo de 75% do menor pico, picos separados por 2% do tempo, nas três larguras de banda da curva de densidade. Para cada combinação com dois picos testamos, nesta ordem: jobs diferentes (≥50% da variação entre jobs), a cópia anterior no mesmo job (≥16 MiB, outra direção ou outro modo de memória; IC95% da diferença entre jobs sem o zero), deriva (segunda metade do job contra a primeira).
+
+Resultado (build 841831, commit 2ff43c7): 250 de 1760 combinações host × condição têm dois picos (161 pageable): condição anterior 96, entre jobs 30, deriva 10, sem associação detectada 114 (59 no Hype5). Exemplo da condição anterior: Tupi4, 64~KiB, pageable, GPU$\rightarrow$CPU, K = 1, 3,2 µs mais rápida depois de cópia grande (mediana 14,4 µs), o mesmo recorte que a investigação de 28/10 achou no Poti2 e no Tupi4. Exemplo entre jobs: Lunaris, 96% da variação entre jobs.
+
+Leitura: a ordem sorteada distribui a condição anterior igualmente, então a média não tem viés; os dois picos mudam o "tempo típico", por isso a mediana fica ao lado. Exploratório: limiares herdados da investigação de 28/10; causa física não testada. O grupo sem associação concentra-se no Hype5 (K80); hipótese não testada: resolução do relógio. Texto em 05a, Figura P1 no corpo, P2 no material complementar.
