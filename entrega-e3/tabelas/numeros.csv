@@ -369,6 +369,21 @@ nLimiarPUmTotal,4,limiar-P1.csv
 nLimiarPUmLista,"Grace2 (de 20 a 24~KiB, 0,51~$\mu$s); Saude (de 16 a 20~KiB, 0,63~$\mu$s)",limiar-P1.csv
 nLimiarPUmOutros,"Cidia com o maior salto fora da faixa, de 8 a 12~KiB; Tupi4 com o maior salto de 20 a 24~KiB, sem diferença detectada",limiar-P1.csv
 nLimiarPDoisLista,"Lunaris, CPU$\rightarrow$GPU: de $-$26,1~$\mu$s com o motor ligado para $-$11,5~$\mu$s desligado, IC95% de $-$12,2 a $-$10,9; Sirius, CPU$\rightarrow$GPU: de $-$10,4~$\mu$s com o motor ligado para 4,6~$\mu$s desligado, IC95% de 4,1 a 5,2",limiar-P2.csv
+nPicosTotal,250,picos-condicoes.csv
+nPicosCondicoes,1760,picos-condicoes.csv
+nPicosAnterior,96,picos-condicoes.csv
+nPicosEntreJobs,30,picos-condicoes.csv
+nPicosDeriva,10,picos-condicoes.csv
+nPicosSem,114,picos-condicoes.csv
+nPicosSemHypeCinco,59,picos-condicoes.csv
+nPicosPageable,161,picos-condicoes.csv
+nPicosExUmHost,Tupi4,picos-exemplos.csv
+nPicosExUmCond,"64~KiB, pageable, GPU$\rightarrow$CPU, K = 1",picos-exemplos.csv
+nPicosExUmDif,"3,2",picos-exemplos.csv
+nPicosExUmSinal,mais rápida,picos-exemplos.csv
+nPicosExUmMediana,"14,4",picos-exemplos.csv
+nPicosExDoisHost,Lunaris,picos-exemplos.csv
+nPicosExDoisEntre,96,picos-exemplos.csv
 nCampanha,campanha3-20261122,argumento
 nJobsAprovados,428,precisao-por-host.csv
 nJMin,9,precisao-por-host.csv
