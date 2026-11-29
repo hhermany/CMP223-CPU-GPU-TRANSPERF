@@ -8,7 +8,7 @@ output:
     toc_depth: 2
     self_contained: true
 params:
-  dados: "entrega-e3/dados/formal-20261028"
+  dados: "entrega-e3/dados/campanha3-20261122"
   hw: "manuscript/etapa3-revisao-20261121/hardware-ordem-e-controles.csv"
   tab: "entrega-e3/tabelas"
   fig: "entrega-e3/figuras"
@@ -21,10 +21,15 @@ params:
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.width = 10, fig.height = 4.5, dpi = 120)
 library(readr); library(dplyr); library(tidyr); library(ggplot2)
 raiz <- getwd()   # render com knit_root_dir = raiz do repositório
+source(file.path(raiz, "entrega-e3/R/tema.R"))   # tema e legenda comuns a todas as figuras (regra de 21/11)
 p <- function(x) if (startsWith(x, "/")) x else file.path(raiz, x)
 v <- function(x, d = 1) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = ".")
 ordem_hw <- read_csv(p(params$hw), show_col_types = FALSE)$host
+fig <- function(...) knitr::include_graphics(unname(vapply(file.path(params$fig, c(...)), p, "")), rel_path = FALSE)
+tab <- function(f) read_csv(p(file.path(params$tab, f)), show_col_types = FALSE)
 ```
+
+**Como ler este caderno.** Cada bloco de código lê as tabelas que `entrega-e3/construir.sbatch` gera a partir dos dados brutos (campanha `r basename(params$dados)`, jobs aprovados pela verificação, salvo indicação) e mostra o resultado logo abaixo. Nada é digitado à mão. Depois de cada resultado há um campo **Interpretação do autor**, com perguntas-guia entre colchetes: esse texto é do autor (critério LIT) e não é escrito por IA. O índice dos achados está na seção 10.
 
 # 1. A pergunta
 
@@ -64,7 +69,7 @@ aq <- read_csv(p(file.path(params$tab, "aquecimento-taxa-por-repeticao.csv")), s
 dq <- read_csv(p(file.path(params$tab, "decisao-aquecimento.csv")), show_col_types = FALSE)
 ggplot(aq, aes(repeticao, 100 * taxa)) + geom_col(fill = "grey55") +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
-  labs(x = "repetição dentro do job", y = "medidas extremas (%)") + theme_bw()
+  labs(x = "repetição dentro do job", y = "medidas extremas (%)", caption = legenda("Medida extrema = acima de Q3 + 3 IQR da mesma condição no mesmo job.")) + tema_cmp223()
 ```
 
 Sem a 1ª repetição: `r dq$posicoes_iguais` de `r dq$host_condicao` posições iguais, líder igual em
@@ -84,7 +89,9 @@ linhas <- central |> group_by(host, tamanho) |> summarise(media = mean(us), medi
 ggplot(filter(central, tamanho == "1 KiB"), aes(us)) + geom_histogram(bins = 40, fill = "grey55") +
   geom_vline(data = filter(linhas, tamanho == "1 KiB"), aes(xintercept = media), colour = "#b2182b") +
   geom_vline(data = filter(linhas, tamanho == "1 KiB"), aes(xintercept = mediana), colour = "#2166ac", linetype = "dashed") +
-  facet_wrap(~ host, scales = "free", ncol = 6) + labs(x = "tempo de uma cópia de 1 KiB (µs)", y = "medidas") + theme_bw(9)
+  facet_wrap(~ host, scales = "free", ncol = 6) + expand_limits(x = 0) +
+  labs(x = "tempo de uma cópia de 1 KiB (µs)", y = "medidas",
+       caption = legenda("Pinned, CPU→GPU, K = 1, todas as medidas dos jobs aprovados. Vermelho = média; tracejado azul = mediana. Eixo x desde zero.")) + tema_cmp223()
 ```
 
 ```{r decisao}
@@ -104,8 +111,8 @@ c0 <- rk |> filter(memoria == "pinned", direcao == "H2D", k == 1) |>
 ggplot(c0, aes(host, media, fill = rank == 1)) + geom_col() + geom_errorbar(aes(ymin = ic_inf, ymax = ic_sup), width = .3) +
   facet_wrap(~ tamanho, scales = "free_y", nrow = 2) + scale_fill_manual(values = c(`TRUE` = "#1B7837", `FALSE` = "grey65"), guide = "none") +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
-  labs(x = NULL, y = "tempo médio de uma cópia (µs)", caption = "Pinned, CPU→GPU, K = 1. Barra = média dos jobs; traço = IC95%; verde = 1º lugar.") +
-  theme_bw(9) + theme(axis.text.x = element_text(angle = 60, hjust = 1))
+  labs(x = NULL, y = "tempo médio de uma cópia (µs)", caption = legenda("Pinned, CPU→GPU, K = 1. Barra = média dos jobs; traço = IC95%; verde = 1º lugar.")) +
+  tema_cmp223() + theme(axis.text.x = element_text(angle = 60, hjust = 1))
 ```
 
 ```{r lideres}
@@ -118,6 +125,23 @@ read_csv(p(file.path(params$tab, "lideres.csv")), show_col_types = FALSE) |> kni
 **Interpretação do autor:** _[a resposta em uma frase (take away); por que o líder muda com o tamanho: custo fixo da
 chamada nos pequenos, enlace nos grandes; por que as AMD são lentas em 1 KiB e rápidas em 256 MiB]_
 
+## 4b. Os 11 hosts no mesmo espaço, em tempo (F10, F8) e a vazão por tamanho (F5)
+
+Barras do mais rápido ao mais lento, a partir de zero, com o tempo escrito e quanto a mais que o 1º; vermelho = líder e hosts sem diferença detectada para ele (Welch, Holm nos 55 pares da condição). F8 mostra cada job como ponto; F5 é a varredura de tamanho, um painel por host, como nos benchmarks de transferência (Comm|Scope).
+
+```{r competicao, out.width = "100%", echo = FALSE}
+fig("F10-tempo-3-tamanhos.png", "F8-competicao-pequeno.png", "F8-competicao-grande.png", "F5-vazao-por-tamanho.png")
+```
+
+```{r robustez-lider}
+tab("decisoes-ranking.csv") |> knitr::kable(caption = "Decisões que poderiam mudar o ranking: média × mediana, aprovados × todos os jobs")
+tab("robustez-resumo.csv") |> knitr::kable(caption = "Robustez: retirar um job de cada vez, dependência entre jobs, falhas de precisão")
+tab("precisao-por-host.csv") |> knitr::kable(caption = "Meta de precisão (IC95% de até ±5% da média) por host, jobs aprovados")
+tab("precisao-falhas.csv") |> knitr::kable(digits = 3, caption = "Combinações fora da meta")
+```
+
+**Interpretação do autor:** _[a pergunta que ficou sem resposta na E2 — "qual placa copia mais rápido?" — em uma frase por faixa de tamanho; quando o 1º lugar é distinguível do 2º e quando não é (diferença não detectada, não empate); as falhas de precisão mudam alguma conclusão?]_
+
 # 5. Variabilidade junto de cada média (Aula 20)
 
 ```{r dispersao}
@@ -128,11 +152,30 @@ read_csv(p(file.path(params$tab, "dispersao-por-host.csv")), show_col_types = FA
 ```{r boxplot, fig.height = 4}
 ggplot(central, aes(host, ifelse(tamanho == "1 KiB", us, us / 1000))) + geom_boxplot(outlier.size = .4, fill = "grey85") +
   facet_wrap(~ tamanho, scales = "free_y", labeller = labeller(tamanho = c(`1 KiB` = "1 KiB (µs)", `256 MiB` = "256 MiB (ms)"))) +
-  scale_y_continuous(limits = c(0, NA)) + labs(x = NULL, y = "tempo de uma cópia") + theme_bw(9) +
+  scale_y_continuous(limits = c(0, NA)) + labs(x = NULL, y = "tempo de uma cópia", caption = legenda("Pinned, CPU→GPU, K = 1, todas as medidas dos jobs aprovados.")) + tema_cmp223() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
 **Interpretação do autor:** _[o que o boxplot mostra que a média não mostra; onde o histograma é necessário (dois picos)]_
+
+## 5b. Por que algumas condições têm dois picos (pergunta da E2; Aula 22: "várias modas indicam um parâmetro escondido")
+
+Triagem de forma pela curva de densidade em três larguras de banda (um pico precisa de pelo menos 10% das medidas). Para cada combinação com dois picos, três explicações testadas nesta ordem, com regras escritas antes de rodar (`entrega-e3/R/picos.R`): (1) os picos vêm de **jobs diferentes** (≥ 50% da variação do log do tempo entre jobs); (2) a **cópia feita logo antes** no mesmo job muda o tempo (anterior ≥ 16 MiB, na outra direção ou com o outro modo de memória; IC95% da diferença dentro do job, entre jobs, sem o zero); (3) **deriva** ao longo do job (segunda metade contra a primeira).
+
+```{r picos}
+pc <- tab("picos-condicoes.csv")
+tab("picos-resumo.csv") |> knitr::kable(caption = "Combinações host × condição com dois picos, por explicação")
+pc |> filter(dois_picos) |> count(host = factor(host, ordem_hw), memoria) |> pivot_wider(names_from = memoria, values_from = n, values_fill = 0) |>
+  knitr::kable(caption = "Combinações com dois picos por host e memória")
+tab("picos-exemplos.csv") |> select(host, memoria, direcao, bytes, k, J, frac_entre_jobs, dif_anterior_grande_us, ic_inf_us, ic_sup_us) |>
+  knitr::kable(digits = 2, caption = "Os dois exemplos das figuras P1 e P2")
+```
+
+```{r picos-fig, out.width = "100%", echo = FALSE}
+fig("P1-picos-condicao-anterior.png", "P2-picos-entre-jobs.png")
+```
+
+**Interpretação do autor:** _[os dois picos invalidam a média? (a ordem é sorteada a cada repetição, então a condição anterior se distribui igual entre os hosts); o que muda é a leitura de "tempo típico", e por isso a mediana vai ao lado; o que pode haver por trás de "a cópia anterior foi grande" (sem afirmar causa física: não foi testada); por que o resto sem associação se concentra no Hype5]_
 
 # 6. Uma "configuração média" responderia? (anotação da aula de 16/11)
 
@@ -147,6 +190,32 @@ read_csv(p(file.path(params$tab, "configuracao-media.csv")), show_col_types = FA
 Em `r cm$sem_host_a_10pct_da_media` das `r cm$condicoes` condições nenhum host fica a ±10% do host médio.
 
 **Interpretação do autor:** _[por que não usar uma configuração média neste trabalho]_
+
+# 6b. Comparar alternativas no mesmo job: pela diferença, nunca pela razão (Aula 21, blocking)
+
+Memória: t(pageable) − t(pinned); direção: t(D2H) − t(H2D); granularidade: t(K) − t(K = 1). Mesmo host, mesmo job, mesma condição nos dois lados. Se o IC95% da diferença contém o zero, a diferença **não foi detectada** (não é empate).
+
+```{r contrastes}
+tab("contrastes-resumo.csv") |> knitr::kable(caption = "Sinal das diferenças nas combinações host × condição")
+tab("contraste-memoria.csv") |> filter(k == 1, direcao == "H2D", bytes %in% c(1024, 16384, 268435456)) |>
+  mutate(host = factor(host, ordem_hw)) |> arrange(bytes, host) |>
+  transmute(host, bytes, pageable_menos_pinned_us = v(dif_us, 2), ic95 = paste0("[", v(ic_inf, 2), "; ", v(ic_sup, 2), "]"), sinal) |>
+  knitr::kable(caption = "Pageable − pinned (µs), CPU→GPU, K = 1: negativo = pageable mais rápida")
+```
+
+```{r contrastes-fig, out.width = "100%", echo = FALSE}
+fig("G1-memoria-a-pequenos.png", "G1-memoria-b-grandes.png", "G2-direcao-b-grandes.png", "G3-granularidade-a-pequenos.png")
+```
+
+**Interpretação do autor:** _[quando vale usar pinned e quando não vale (em µs ou ms, não em "vezes"); quanto custa dividir uma cópia pequena em 64 chamadas; a direção importa com pageable? (Grace2 e a afinidade NUMA)]_
+
+# 6c. Afinidade NUMA: o mesmo nó com a CPU local e com a CPU 0 (campanha de 01/11)
+
+```{r numa}
+tab("numa-diferencas-destaques.csv") |> knitr::kable(digits = 2, caption = "CPU 0 − CPU local (ms), por diferença no mesmo host")
+```
+
+**Interpretação do autor:** _[por que prender o processo a uma CPU do nó NUMA da GPU; o que isso muda na recomendação]_
 
 # 7. Ficha de cada host e modelo de custo
 
@@ -200,13 +269,53 @@ read_csv(p(file.path(params$tab, "custo-por-pedaco-faixas.csv")), show_col_types
 
 **Interpretação do autor:** _[se o resíduo tem forma (curva, funil, tendência pela ordem), o modelo não capturou tudo: falta um fator, faltou controle ou a forma está errada (anotação de 25/11). Qual é o caso em cada host? Os resíduos sustentam o uso dos IC? A interação com o host é necessária, e o que isso diz sobre ler o ranking por condição? Quando usar o intervalo de predição em vez do IC da média?]_
 
+# 7c. Testes registrados antes da coleta: o limiar do pedaço (A2) e as versões do benchmark (A6)
+
+O resíduo do modelo tinha forma porque o custo de cada chamada depende do tamanho do pedaço B/K (G4). Duas hipóteses foram registradas em commit antes da coleta: **P1**, nas NVIDIA o custo por chamada salta numa faixa fixa de pedaço (critério: 3 de 4 hosts); **P2**, nas AMD o degrau some ao desligar o motor de cópia SDMA. E Poti2 e Tupi4 entregaram 18,7 GB/s na campanha 3, contra cerca de 24 em 28/10: um A/B no mesmo job, com as duas versões do benchmark, decide se a causa é o código ou o nó.
+
+```{r testes-registrados}
+for (f in c(Sys.glob(p("manuscript/etapa3-campanha3/limiar-pedaco-20261126/limiar-P*.csv")),
+            Sys.glob(p("manuscript/etapa3-campanha3/ab-versoes-20261126/*.csv")))) {
+  x <- read_csv(f, show_col_types = FALSE)
+  print(knitr::kable(x, digits = 2, caption = sub(paste0(raiz, "/"), "", f)))
+}
+```
+
+Resultado registrado (`docs/ACHADOS-E3.md`, A2 e A6): P1 em 2 de 4 hosts, abaixo do critério, então a troca de caminho do driver fica **compatível, não confirmada**; P2 não se confirma (o degrau diminui, mas não some); no A/B, as duas versões dão o mesmo resultado no Poti2 e no Tupi4, então a causa é o nó, não o código.
+
+**Interpretação do autor:** _[o que um teste que não confirma a hipótese ensina; por que o modelo com o pedaço é melhor que o de 3 parâmetros, mesmo sem a causa confirmada; o que dizer da mudança de 24 para 18,7 GB/s entre campanhas]_
+
 # 8. Conclusão e recomendações
 
 **Take away (autor):** _[uma frase que responde à pergunta]_
 
 **Recomendações (autor):** _[3 recomendações práticas, cada uma com o número e o IC]_
 
-**Limitações (autor):** _[sistemas completos (GPU, CPU, enlace e driver mudam juntos), Saúde com deriva, caudas, campanha 2]_
+**Limitações (autor):** _[sistemas completos (GPU, CPU, enlace e driver mudam juntos), Saúde e Blaise com deriva, caudas e dois picos, a mudança de Poti2 e Tupi4 entre campanhas, a causa do degrau por pedaço não confirmada]_
+
+# 9. Reprodução
+
+Tudo acima sai de `sbatch entrega-e3/construir.sbatch` (dados brutos → verificação → tabelas → figuras → este caderno), no R do pack Guix fixado (`reproducibility/guix-pack-832008/`, `workflow/rscript-guix.sbatch`). `sbatch entrega-e3/testar-copia-limpa.sbatch` clona o Git numa pasta nova, roda tudo e compara as tabelas.
+
+```{r proveniencia}
+cat("campanha:", basename(params$dados), "\n")
+cat("commit:", tryCatch(system("git rev-parse --short HEAD", intern = TRUE), error = function(e) "?"), "\n")
+cat("jobs:", nrow(jobs), "| aprovados:", sum(!jobs$reprovado), "\n")
+```
+
+# 10. Achados e onde estão
+
+Cada achado que muda o que a entrega diz está em `docs/ACHADOS-E3.md` (A1 a A13, e B1 a B18 recuperados do caderno datado), com a evidência (arquivo gerado), o estado (confirmado, não confirmado, exploratório) e onde aparece (relatório, slides, este caderno).
+
+```{r achados}
+ach <- readLines(p("docs/ACHADOS-E3.md"), warn = FALSE)
+tab_ach <- grep("^\\| [AB][0-9]+", ach, value = TRUE)
+col <- function(l, i) trimws(sapply(strsplit(l, "\\|"), `[`, i))
+tb <- tibble(id = sub("^\\| ([AB][0-9]+).*", "\\1", tab_ach), achado = ifelse(startsWith(id, "B"), col(tab_ach, 4), col(tab_ach, 3)))
+novos <- grep("^### A[0-9]+", ach, value = TRUE)   # achados e atualizações acrescentados depois da tabela
+tb <- bind_rows(tb, tibble(id = sub("^### (A[0-9]+).*", "\\1", novos), achado = sub("^### A[0-9]+ *", "", novos)))
+tb |> mutate(achado = substr(gsub("\\*\\*|`", "", achado), 1, 240)) |> knitr::kable()
+```
 
 ```{r sessao}
 sessionInfo()
