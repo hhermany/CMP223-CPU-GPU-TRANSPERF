@@ -18,13 +18,17 @@ exceção fica no material complementar, com a justificativa escrita na legenda.
 
 | Figura | Onde | Eixo x | Eixo y | Zero | Observação |
 |---|---|---|---|---|---|
-| F1 ranking (pinned, H2D, K=1) e A1 atlas | relatório 5.1; atlas | host (categoria, ordem do enlace) | tempo (µs) | sim | IC95% por host |
-| F2 histogramas 1 KiB e 256 MiB | relatório 5.1 | tempo (µs), de 0 ao quantil 99,5% | medidas | sim | em 256 MiB cada painel é quase uma barra: dispersão < 1% do tempo; dito na legenda |
+| F1 ranking (pinned, H2D, K=1) e A1 atlas | material complementar e atlas histórico (no corpo, substituída pela F10 em 22/11; R-020) | host (categoria, ordem do enlace) | tempo (µs) | sim | IC95% por host |
+| F2 histogramas 1 KiB e 256 MiB | material complementar (movida do relatório 5.1 em 28/11, corte de páginas) | tempo (µs), de 0 ao quantil 99,5% | medidas | sim | em 256 MiB cada painel é quase uma barra: dispersão < 1% do tempo; dito na legenda |
 | F2c sensibilidade a 20 e 80 classes | atlas | tempo (µs), de 0 | medidas | sim | |
 | F2s versão para slide | slides | tempo (µs), de 0 | medidas | sim | |
 | **F2z forma em 256 MiB** (e F2zc, 20 e 80 classes) | material complementar | tempo (ms), quantil 0,5% a 99,5% | medidas | **não: exceção declarada** | legenda diz por quê: em zero vira uma barra; serve só para ver um ou dois picos; não compara hosts; J, n e contagem fora da janela em cada painel (R-008, R-009) |
-| F3 boxplot | relatório 5.1 | host (categoria) | tempo (µs) | sim | |
-| F4 aquecimento por repetição | relatório 4.x | repetição, de 0 | medidas extremas (%) | sim | |
+| F3 boxplot | material complementar (movida do relatório 5.1 em 28/11) | host (categoria) | tempo (µs) | sim | |
+| F4 aquecimento por repetição | material complementar (movida do relatório 4.6 em 28/11) | repetição, de 0 | medidas extremas (%) | sim | |
+| **F10 tempo em 3 tamanhos** | relatório 5.1 (corpo) e slides | host (categoria, do mais rápido ao mais lento, em cada painel) | tempo (µs ou ms), de 0 | sim | uma escala por painel (4 KiB, 1 MiB, 256 MiB), dita na legenda; média de cada job como ponto, média e IC95% entre jobs; tempo escrito e diferença ao 1º; as 11 barras declaradas na legenda (R-017, R-020) |
+| **A10 tempo em todos os tamanhos** | atlas de apoio (fora do relatório e dos slides) | host (categoria) | tempo, de 0 | sim | mesma construção da F10, um painel por tamanho, escala própria por painel |
+| M1–M7 modelo e alocação | material complementar | tamanho, K ou ordem (categoria) / % da soma de quadrados | resíduo relativo / tempo / % | linha do zero desenhada; % de 0 a 100 | resíduos podem ser negativos; M5–M6 com IC e intervalo de predição; M7 de 0 a 100% |
+| G4 custo por pedaço | material complementar e slide (G4s, 3 hosts) | tamanho do pedaço B/K (categoria) | custo de cada chamada a mais (µs) | sim | IC95% entre jobs |
 | F5 vazão por tamanho | relatório 5 (substitui `fig-banda-volume`) | tamanho (categoria) | vazão (GB/s) | sim | mesma escala em todos os hosts |
 | F6 mesma GPU | material complementar (substitui `fig-mesma-gpu`) | tamanho (categoria) | vazão (GB/s) | sim | |
 | F8 competição, 256 MiB | proposta para relatório e slides | vazão (GB/s), de 0 | host (categoria, do mais rápido ao mais lento) | sim | teto do enlace marcado; cada job como ponto |
