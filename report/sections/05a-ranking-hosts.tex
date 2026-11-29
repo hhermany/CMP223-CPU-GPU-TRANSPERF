@@ -31,6 +31,21 @@ Mantivemos a média como estimativa principal e mostramos a mediana ao lado. A e
 
 \rascunho{Interpretação do autor: por que o tempo é assimétrico à direita, o que a diferença entre média e mediana significa para quem usa a GPU e por que a média continua sendo a resposta certa para o custo total.}
 
+\paragraph{Por que algumas condições têm dois picos.} Uma triagem de forma (curva de densidade em três larguras; um pico precisa de pelo menos 10\% das medidas) acha dois picos em \nPicosTotal{} das \nPicosCondicoes{} combinações host $\times$ condição, \nPicosPageable{} delas com memória pageable. Para cada uma, testamos três explicações com regras escritas antes de rodar (\texttt{entrega-e3/R/picos.R}):
+\begin{itemize}
+\item \textbf{a cópia feita logo antes, no mesmo job} (\nPicosAnterior{} combinações): o tempo muda conforme a anterior foi grande (16~MiB ou mais), na outra direção ou com o outro modo de memória. No \nPicosExUmHost, em \nPicosExUmCond, a cópia é \nPicosExUmDif~$\mu$s \nPicosExUmSinal{} depois de uma cópia grande, numa mediana de \nPicosExUmMediana~$\mu$s (Figura~\ref{fig:picos}); o mesmo recorte já mostrava isso no Poti2 e no Tupi4 na campanha de 28/10;
+\item \textbf{jobs diferentes} (\nPicosEntreJobs): cada job fica num pico, como no \nPicosExDoisHost, onde \nPicosExDoisEntre\% da variação está entre jobs (Figura~\ref{C-fig:picosjobs} do material complementar);
+\item \textbf{deriva ao longo do job} (\nPicosDeriva): a segunda metade do job difere da primeira.
+\end{itemize}
+Nas outras \nPicosSem, \nPicosSemHypeCinco{} delas no Hype5, os picos se alternam dentro do job sem associação com nenhuma dessas características. A ordem sorteada a cada repetição distribui a condição anterior igualmente entre os hosts, então a média continua sem viés; o que os dois picos mudam é a leitura de ``tempo típico'', e por isso a mediana vai ao lado da média. A triagem é exploratória: os limiares vêm da investigação feita na campanha de 28/10, e a causa física de cada associação não foi testada.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figuras/e3/P1-picos-condicao-anterior.pdf}
+\caption{Exemplo de dois picos associados à condição anterior: todas as medidas dos jobs aprovados de uma condição, separadas pelo tamanho da cópia feita logo antes no mesmo job. O eixo começa em zero.}
+\label{fig:picos}
+\end{figure}
+
 \paragraph{Uma configuração média não responde à pergunta.} A Aula 20 usa a mediana para descrever uma configuração típica. Testamos se um ``host médio'', a média das onze médias de host, representa algum host real. O critério, fixado antes de ver o resultado, foi um host ficar a até $\pm$10\% desse valor.
 \begin{itemize}
 \item Em \nConfMediaSemHost{} das 160 condições, nenhum host fica a $\pm$10\% do host médio; em mediana, só um.

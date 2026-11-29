@@ -21,6 +21,8 @@ HW=manuscript/etapa3-revisao-20261121/hardware-ordem-e-controles.csv
 echo "job=$SLURM_JOB_ID node=$(hostname) commit=$(git rev-parse HEAD) campanha=$CAMP"
 mkdir -p "$DADOS" "$TAB" "$FIG"
 python3 analysis/verificar_campanha.py "$CAMP" "$DADOS"
+ANT=${CMP223_CAMPANHA_ANTERIOR:-$E/dados/formal-20261028}   # campanha de 28/10, comparada na verificacao (04a)
+test -f "$ANT/verificacao-jobs.csv" || python3 analysis/verificar_campanha.py "dados/campanhas/$(basename "$ANT")" "$ANT"   # copia limpa: gerado, fora do Git (841827)
 RUNTIME=${CMP223_RUNTIME:-$HOME/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008}
 PROFILE=$(readlink "$RUNTIME/bin" | sed "s#/bin\$##")
 # VROOM_THREADS=1: a leitura multithread do .csv.gz pelo vroom deu segfault intermitente no PCAD (job 839328).
@@ -35,6 +37,7 @@ R "$E/R/dispersao.R" "$DADOS" "$HW" "$TAB"                      # item 2: COV, q
 R "$E/R/configuracao_media.R" "$TAB/ranking-host-condicao.csv" "$TAB"   # item 4: average configuration
 R "$E/R/aquecimento.R" "$DADOS" "$TAB" "$FIG"                   # item 5: sensibilidade sem a 1ª repetição (Aula 22)
 R "$E/R/boxplot.R" "$DADOS" "$HW" "$FIG"                        # item 3: boxplot por host
+R "$E/R/picos.R" "$DADOS" "$HW" "$TAB" "$FIG"   # item 4: por que ha dois picos (feedback da E2)
 R analysis/verificacao_graficos.R "$DADOS" "$(paste -sd, <(tail -n +2 "$HW" | cut -d, -f1))"
 R "$E/R/contrastes.R" "$DADOS" "$HW" "$TAB" "$FIG"                # blocking por diferença, nunca razão (Aula 21)
 R "$E/R/custo_por_pedaco.R" "$TAB" "$HW" "$FIG"                  # G4: custo por chamada pelo tamanho do pedaço (achado dos resíduos, 26/11)
@@ -45,11 +48,11 @@ R "$E/R/diagrama_doe.R" "$TAB/precisao-por-host.csv" "$FIG"   # D1 desenho do ex
 R "$E/R/robustez.R" "$DADOS" "$HW" "$TAB"                       # influência de um job, lag entre jobs, falhas de precisão
 python3 analysis/numa_diferencas.py --numa dados/campanhas/numa-20261102 --out "$TAB"   # afinidade NUMA como diferença de tempo (item 9)
 R "$E/R/complementares.R" manuscript/etapa3-formal "$TAB"         # campanha de 28/10 e complementares, por diferença (auditoria do c1, 26/11)
-R "$E/R/numeros.R" "$TAB" "$HW" "$NOME" "$DADOS" "${CMP223_CAMPANHA_ANTERIOR:-$E/dados/formal-20261028}"                         # todo número citado no texto, como macro LaTeX (feedback de 24/11)
+R "$E/R/numeros.R" "$TAB" "$HW" "$NOME" "$DADOS" "$ANT"                         # todo número citado no texto, como macro LaTeX (feedback de 24/11)
 R "$E/R/caderno.R" "$DADOS" "$HW"                               # caderno final (LIT/DSBOX)
 # Copia para o relatório ACM (report/) as figuras e tabelas da E3 que ele usa.
 mkdir -p report/figuras/e3 report/tabelas/e3
-cp $FIG/F1-ranking-pinned-H2D-K1.pdf $FIG/F2-histogramas-media-mediana.pdf $FIG/F3-boxplot-hosts.pdf $FIG/F4-aquecimento-por-repeticao.pdf $FIG/G1-memoria-a-pequenos.pdf $FIG/G1-memoria-b-grandes.pdf $FIG/G2-direcao-b-grandes.pdf $FIG/G3-granularidade-a-pequenos.pdf $FIG/F5-vazao-por-tamanho.pdf $FIG/F6-mesma-gpu.pdf $FIG/F2z-histogramas-256MiB-forma.pdf $FIG/D1-desenho-do-experimento.pdf $FIG/F10-tempo-3-tamanhos.pdf $FIG/F8-competicao-grande.pdf $FIG/F8-competicao-pequeno.pdf $FIG/F2zc-histogramas-256MiB-sensibilidade-classes.pdf $FIG/M1-residuo-por-tamanho.pdf $FIG/M2-residuo-qq.pdf $FIG/M3-residuo-por-ordem.pdf $FIG/M4-escala-locacao.pdf $FIG/M5-modelo-predicao-tamanho.pdf $FIG/M6-modelo-predicao-chamadas.pdf $FIG/G4-custo-por-pedaco-a-htod.pdf $FIG/G4-custo-por-pedaco-b-dtoh.pdf $FIG/M7-alocacao-variacao.pdf report/figuras/e3/
+cp $FIG/F1-ranking-pinned-H2D-K1.pdf $FIG/F2-histogramas-media-mediana.pdf $FIG/F3-boxplot-hosts.pdf $FIG/F4-aquecimento-por-repeticao.pdf $FIG/G1-memoria-a-pequenos.pdf $FIG/G1-memoria-b-grandes.pdf $FIG/G2-direcao-b-grandes.pdf $FIG/G3-granularidade-a-pequenos.pdf $FIG/F5-vazao-por-tamanho.pdf $FIG/F6-mesma-gpu.pdf $FIG/F2z-histogramas-256MiB-forma.pdf $FIG/D1-desenho-do-experimento.pdf $FIG/F10-tempo-3-tamanhos.pdf $FIG/F8-competicao-grande.pdf $FIG/F8-competicao-pequeno.pdf $FIG/F2zc-histogramas-256MiB-sensibilidade-classes.pdf $FIG/M1-residuo-por-tamanho.pdf $FIG/M2-residuo-qq.pdf $FIG/M3-residuo-por-ordem.pdf $FIG/M4-escala-locacao.pdf $FIG/M5-modelo-predicao-tamanho.pdf $FIG/M6-modelo-predicao-chamadas.pdf $FIG/G4-custo-por-pedaco-a-htod.pdf $FIG/G4-custo-por-pedaco-b-dtoh.pdf $FIG/M7-alocacao-variacao.pdf $FIG/P1-picos-condicao-anterior.pdf $FIG/P2-picos-entre-jobs.pdf report/figuras/e3/
 cp $TAB/tabela-dispersao.tex $TAB/configuracao-media.tex $TAB/numeros.tex $TAB/modelo.tex $TAB/precisao-hosts.tex $TAB/ficha-hosts.tex report/tabelas/e3/
 # Todo número citado no relatório tem de existir em numeros.tex (nenhum número digitado à mão).
 FALTAM=$(comm -23 <(grep -ohE '\\n[A-Z][A-Za-z]+' report/sections/*.tex | sed 's/^.//' | sort -u) <(cut -d, -f1 "$TAB/numeros.csv" | tail -n +2 | sort -u))

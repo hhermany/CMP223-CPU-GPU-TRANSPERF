@@ -390,6 +390,30 @@ if (file.exists(fl)) {
              "~$\\mu$s desligado, IC95% de ", sv(a0$inf), " a ", sv(a0$sup)) }), collapse = "; "), "limiar-P2.csv")
   }
 }
+# Dois picos (entrega-e3/R/picos.R; feedback da E2 sobre distribuições bimodais)
+if (file.exists(file.path(tab, "picos-condicoes.csv"))) {
+  pc <- rd("picos-condicoes.csv"); dp <- pc |> filter(dois_picos)
+  cnt <- function(e) sum(dp$explicacao == e)
+  put("nPicosTotal", nrow(dp), "picos-condicoes.csv"); put("nPicosCondicoes", nrow(pc), "picos-condicoes.csv")
+  put("nPicosAnterior", cnt("condição anterior"), "picos-condicoes.csv")
+  put("nPicosEntreJobs", cnt("entre jobs"), "picos-condicoes.csv")
+  put("nPicosDeriva", cnt("deriva ao longo do job"), "picos-condicoes.csv")
+  put("nPicosSem", cnt("dentro do job, sem associação detectada"), "picos-condicoes.csv")
+  put("nPicosSemHypeCinco", sum(dp$explicacao == "dentro do job, sem associação detectada" & dp$host == "hype5"), "picos-condicoes.csv")
+  put("nPicosPageable", sum(dp$memoria == "pageable"), "picos-condicoes.csv")
+  ex <- rd("picos-exemplos.csv")
+  e1 <- ex |> filter(exemplo == "P1")
+  if (nrow(e1)) {
+    put("nPicosExUmHost", nome[[e1$host]], "picos-exemplos.csv")
+    put("nPicosExUmCond", paste0(ifelse(e1$bytes >= 2^20, paste0(e1$bytes / 2^20, "~MiB"), paste0(e1$bytes / 2^10, "~KiB")), ", ", e1$memoria, ", ",
+                                   ifelse(e1$direcao == "H2D", "CPU$\\rightarrow$GPU", "GPU$\\rightarrow$CPU"), ", K = ", e1$k), "picos-exemplos.csv")
+    put("nPicosExUmDif", virg(abs(e1$dif_anterior_grande_us)), "picos-exemplos.csv")
+    put("nPicosExUmSinal", ifelse(e1$dif_anterior_grande_us < 0, "mais rápida", "mais lenta"), "picos-exemplos.csv")
+    put("nPicosExUmMediana", virg(e1$mediana_us), "picos-exemplos.csv")
+  }
+  e2 <- ex |> filter(exemplo == "P2")
+  if (nrow(e2)) { put("nPicosExDoisHost", nome[[e2$host]], "picos-exemplos.csv"); put("nPicosExDoisEntre", pct(e2$frac_entre_jobs, 0), "picos-exemplos.csv") }
+}
 # Tabela de precisão por host (campanha atual), na ordem do enlace
 ordem <- intersect(hw$host, prec$host)
 pt <- prec |> left_join(th |> select(host, gpu), by = "host") |> mutate(host = factor(host, ordem)) |> arrange(host)
