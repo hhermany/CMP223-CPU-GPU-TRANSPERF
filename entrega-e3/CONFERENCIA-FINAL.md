@@ -19,7 +19,7 @@ Legenda: **✔** feito e conferido · **⏳** feito, aguardando revisão ou um p
 | 👤 Henrique | Enviar ao Moodle (até 13/12, 23:59) e apresentar (14 ou 16/12) | 13/12 |
 | Claude | Depois da Aula de 30/11: conferir a alocação de variação (Aula 25) e ajustar o relatório se a aula pedir | 30/11 |
 | Claude | Corrigir o que a revisão do Codex apontar, citando o R-NNN no commit | contínuo |
-| Claude | Slides: aumentar o texto das figuras dos slides 2 e 4 e pôr os 6 itens de uso de IA no slide 8 (seção 4, itens P3 e P4) | depois da sua resposta sobre P3 |
+| Claude | ✔ Slides: texto maior nas figuras dos slides 2 e 4, slide 7 em 14 pt, 6 itens de IA no slide 8 (29/11) | feito |
 | Claude | Depois do seu texto: build, compilar o PDF, `report/relatorio.pdf` no Git, `empacotar_etapa3_final.sbatch` e conferir `PACOTE_OK` | 10 a 12/12 |
 | Codex | Revisar os commits desde 22/11 (R-017 a R-020 estão corrigidos e esperam fechamento) | já |
 
@@ -45,7 +45,7 @@ Legenda: **✔** feito e conferido · **⏳** feito, aguardando revisão ou um p
 | APRES 4: apresentação | ⏳ | 8 slides na identidade da E2, take away no 1º e no último, slide de dificuldades; falta ensaio cronometrado |
 | OPIN 10 | 👤 | domínio na sabatina: seção 6 |
 | Relatório no template ACM Primary Article 2.14, `sample-acmsmall` | ✔ | `report/relatorio.tex` |
-| Uso de IA documentado no relatório **e na apresentação**, com os 6 itens | ⏳ | relatório: seção 9 com os 6 itens (falta o item 5 do autor); slide 8 só remete à seção 9 (ver P4) |
+| Uso de IA documentado no relatório **e na apresentação**, com os 6 itens | ⏳ | relatório: seção 9 com os 6 itens (falta o item 5 do autor); slide 8 com os 6 itens em uma linha cada (29/11) |
 | Entrega: um .tgz com a integralidade do diretório de trabalho | ⏳ | `scripts/empacotar_etapa3_final.sbatch` (git archive do commit, hashes, reexecução, conferência das citações); ver decisões D2 e D3 |
 
 ## 3. Feedback do Lucas sobre a Etapa 2 (e-mail de 24/11 e sabatina)
@@ -55,7 +55,7 @@ Legenda: **✔** feito e conferido · **⏳** feito, aguardando revisão ou um p
 | DIFF 0: esperava um slide de dificuldades | slide 7 "Dificuldades e soluções" (problema → solução → arquivo) e seção 06a | ✔ |
 | REPRO 6: pack Guix e script Slurm citados nos slides não estavam no pacote | pacote = `git archive` do commit inteiro (6.509 arquivos no teste 841385, contra 52 na E2), com `reproducibility/guix-pack-832008/`, os 35 `.sbatch`, dados brutos e o pack de 502 MB; `conferir_citacoes_pacote.py` reprova o pacote se faltar um arquivo citado | ✔ (refazer no fim) |
 | LITERAL 4: slides citam RMarkdown, mas o .Rmd não estava | `entrega-e3/caderno/caderno-e3.Rmd` no Git e no pacote, renderizado pelo build; 9 `.Rmd` no total | ✔ arquivo · ⏳👤 interpretação |
-| PRES 6: fonte pequena, informação densa | 8 slides, a maior parte do texto entre 14 e 20 pt; mas o slide 7 usa 13 e 11 pt, o slide 8 tem uma linha em 12 pt, e o texto dentro das figuras dos slides 2 e 4 é pequeno no projetor | ⏳ (P3) |
+| PRES 6: fonte pequena, informação densa | 8 slides, texto entre 14 e 20 pt em todos (slide 7 passou de 13 e 11 para 14 pt em 29/11); figuras dos slides 2 e 4 refeitas em versão de slide com letra maior (D1s, F10s) | ✔ |
 | PRES 6: afirmações sem respaldo no repositório | cada dificuldade e cada número do slide aponta para um arquivo; números do relatório só por macro (`AUDITORIA_NUMEROS_OK`) | ✔ |
 | "Por que tem uma linha horizontal em 1?" (era razão 1×) | nenhuma razão em eixo nem linha em 1 (conferido nos scripts de figura); comparações por diferença | ✔ |
 | "Qual é a placa que copia mais rápido?" | resposta no slide 1, 4 e 8 e na cola (seção 6) | ✔ · 👤 decorar |
@@ -132,3 +132,10 @@ Base: campanha 3 (22 a 24/11), jobs aprovados. Cada número sai de `entrega-e3/t
 - **"O modelo t = c0 + αK + B/β funciona?"** Nas NVIDIA, com pinned, prevê os jobs que não entraram no ajuste com erro mediano de até 9,9%; nas AMD, de 11% a 21%. O que falta é o tamanho do pedaço: o teste registrado confirmou o salto previsto em 2 de 4 hosts NVIDIA, abaixo do critério de 3, então a causa fica "compatível, não confirmada" (A2, A4).
 - **"Por que prender o processo numa CPU?"** No Grace2, a cópia pageable GPU→CPU de 256 MiB leva 11,2 ms com a CPU do nó NUMA da GPU e 24,5 ms com a CPU 0 (A10).
 - **"Usou IA?"** Sim, Claude Code e ChatGPT/Codex, em autonomia supervisionada: cada resultado em commit, nenhum número sem script, e a interpretação e as decisões são minhas (seção 9 do relatório).
+
+## 7. Trabalho de 29/11 à noite
+
+- **Slides (P3, P4):** versões de slide das figuras com letra maior (`D1s-desenho-slide.png` refeita, `F10s-tempo-3-tamanhos-slide.png` nova, em `entrega-e3/R/diagrama_doe.R` e `competicao.R`); slide 7 em 14 pt; slide 8 com os 6 itens de uso de IA. Deck gerado de novo a partir do build 841913; `validate.py` sem erro.
+- **Seção 08 do relatório:** passou a apontar o caderno da E3 (`entrega-e3/caderno/caderno-e3.Rmd`) e os comandos de reprodução; antes apontava só os cadernos da campanha de 28/10.
+- **Ensaio do pacote (job do `scripts/ensaio_tamanho_pacote.sbatch`):** pacote principal sem `dados/` = 145 MB; sem `dados/`, `manuscript/` (material da E2 e das calibrações) e `reproducibility/evidence-archives` = 43 MB; histórico do Git (`git bundle` do `etapa3`) = 895 MB, verificado. Os dados brutos (727 MB) e o pack Guix (502 MB) já saem em arquivos separados. Para a decisão D2/D3: se o Moodle aceitar 145 MB, o principal vai inteiro; se não, o principal enxuto (43 MB) vai ao Moodle e o resto (dados, pack, histórico e as duas pastas) à RNP, com o link e os SHA-256 no README.
+- **Apoio ao autor:** `docs/PERGUNTAS-GUIA-AUTOR.md` (perguntas e números para 05a, 07, 09 e o caderno) e `docs/PROPOSTA-CORTE-15-PAGINAS.md` (cinco movimentos para o complementar, cerca de 2,3 páginas; o relatório tem 19 páginas e as referências começam na 18).

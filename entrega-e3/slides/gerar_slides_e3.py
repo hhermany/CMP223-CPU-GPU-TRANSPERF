@@ -162,7 +162,7 @@ def montar(saida):
 
     # 4. Resposta central
     s = S[3]; moldura(s, 'RESULTADO CENTRAL', 'Qual máquina copia mais rápido depende do tamanho da cópia', 4, total)
-    figura(s, 'F10-tempo-3-tamanhos.png', X0, Y0, h=Emu(4300000))
+    figura(s, 'F10s-tempo-3-tamanhos-slide.png', X0, Y0, h=Emu(4300000))   # versão de slide, texto maior (feedback da E2)
     texto(s, X0, Emu(5650000), W, Emu(600000), [
         (f'1 KiB: {N["nLiderUmKiB"]} em {N["nTempoLiderUmKiB"]} µs · 256 MiB: {N["nLiderDuzentosMiB"]} em '
          f'{N["nTempoLiderDuzentosMiB"]} ms ({N["nVazaoLiderDuzentosMiB"]} GB/s). Barras a partir de zero, IC95%, cada ponto é um job.', ESCURO, True, 15)])
@@ -233,9 +233,9 @@ def montar(saida):
     y = Y0
     passo = Emu((YMAX - Y0) // len(itens))
     for prob, sol, ev in itens:
-        texto(s, X0, y, Emu(3500000), Emu(passo - 80000), [(prob, BRANCO, True, 13)], fundo=ESCURO)
-        texto(s, Emu(4100000), y, Emu(4000000), Emu(passo - 80000), [(sol, ESCURO, False, 13)])
-        texto(s, Emu(8200000), y, Emu(3200000), Emu(passo - 80000), [(ev, VERMELHO, False, 11)])
+        texto(s, X0, y, Emu(3500000), Emu(passo - 80000), [(prob, BRANCO, True, 14)], fundo=ESCURO)
+        texto(s, Emu(4100000), y, Emu(4000000), Emu(passo - 80000), [(sol, ESCURO, False, 14)])
+        texto(s, Emu(8200000), y, Emu(3200000), Emu(passo - 80000), [(ev, VERMELHO, False, 14)])
         y += passo
     notas(s, '60 s', 'Seis dificuldades, cada uma com a solução e o arquivo que a comprova no repositório. As duas últimas '
           'são desta etapa: os resíduos do modelo tinham forma, e os cinco testes mostraram que o experimento é válido e que '
@@ -249,11 +249,14 @@ def montar(saida):
         ('Take away', VERM_CLARO, True, 16),
         (f'O mais rápido depende do tamanho: {N["nFaixasLider"]}.', BRANCO, True, 17),
         ('Cópias pequenas: agrupe. Cópias grandes: use memória pinned. Comparar máquinas: meça, não use a ficha técnica.', BRANCO, False, 15)], fundo=ESCURO)
-    texto(s, X0, Emu(3800000), W, Emu(2300000), [
+    texto(s, X0, Emu(3500000), W, Emu(2600000), [
         ('Reproduzir tudo com um comando', VERMELHO, True, 16),
         ('sbatch entrega-e3/construir.sbatch dados/campanhas/campanha3-20261122', ESCURO, True, 15),
         ('R no ambiente Guix fixado (reproducibility/guix-pack-832008/, workflow/rscript-guix.sbatch); caderno RMarkdown em entrega-e3/caderno/.', ESCURO, False, 14),
-        ('Uso de IA: declaração com os 6 itens do enunciado na Seção 9 do relatório.', CINZA, False, 12)])
+        ('Uso de IA (os 6 itens do enunciado; detalhe na Seção 9 do relatório)', VERMELHO, True, 14),
+        ('(1) Claude Code e ChatGPT/Codex; (2) autonomia supervisionada, cada passo em commit; (3) dados: o repositório e os '
+         'dados brutos do PCAD; (4) só entra o que o pipeline reproduz; (5) conferi cada número e figura; (6) scripts, figuras '
+         'e rascunhos com IA; interpretação e decisões minhas.', ESCURO, False, 14)])
     notas(s, '60 s', 'Resumo: a máquina mais rápida depende do tamanho da cópia. Tudo o que mostrei sai de um comando, a partir '
           'dos dados brutos, num ambiente fixado; os arquivos estão no pacote entregue.')
 

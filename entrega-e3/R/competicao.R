@@ -91,7 +91,7 @@ ggsave(file.path(out, "F9-posicao-por-tamanho.png"), p9, width = 11, height = 7,
 fmt_t <- function(us) ifelse(us >= 1000, sprintf("%s ms", formatC(us / 1000, format = "f", digits = 2, decimal.mark = ",")),
                              sprintf("%s µs", formatC(us, format = "f", digits = 1, decimal.mark = ",")))
 eixo_t <- function(x) ifelse(is.na(x), NA, ifelse(x >= 1000, paste(format(x / 1000, decimal.mark = ","), "ms"), paste(format(x, decimal.mark = ","), "µs")))
-f10 <- function(m, dd, tamanhos, titulo) {
+f10 <- function(m, dd, tamanhos, titulo, tt = 2.5) {
   d <- g |> filter(memoria == m, direcao == dd, bytes %in% tamanhos) |> group_by(bytes) |>
     mutate(dif = media - min(media), y = factor(paste(host, bytes), levels = paste(host, bytes)[order(-rank)]),
            txt = ifelse(rank == 1, paste0(fmt_t(media), "  (1º)"), paste0(fmt_t(media), "  (+", fmt_t(dif), ")")),
@@ -103,7 +103,7 @@ f10 <- function(m, dd, tamanhos, titulo) {
     geom_col(aes(fill = lider), width = .7) +
     geom_jitter(data = j, aes(media_job, y), height = .15, width = 0, size = .4, colour = "grey30", alpha = .6) +
     geom_errorbar(aes(xmin = ic_inf, xmax = ic_sup), width = .35, linewidth = .35, orientation = "y") +
-    geom_text(aes(x = ic_sup, label = txt), hjust = -0.05, size = 2.5) +
+    geom_text(aes(x = ic_sup, label = txt), hjust = -0.05, size = tt) +
     facet_wrap(~painel, scales = "free", ncol = length(tamanhos)) +
     scale_y_discrete(labels = function(x) sub(" [0-9]+$", "", x)) +
     scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .55)), labels = eixo_t) +
@@ -119,6 +119,15 @@ tres <- c(4096, 2^20, max(g$bytes))
 p10 <- f10("pinned", "H2D", tres, "Quanto tempo cada host leva para copiar CPU→GPU (pinned, K = 1)")
 ggsave(file.path(out, "F10-tempo-3-tamanhos.pdf"), p10, width = 12, height = 5, device = cairo_pdf)
 ggsave(file.path(out, "F10-tempo-3-tamanhos.png"), p10, width = 12, height = 5, dpi = 170)
+# Versão para slide (feedback da E2: "fonte muito pequena"): o mesmo gráfico, texto maior, sem título e sem legenda
+# longa (vão no título do slide e nas notas). Tempo a partir de zero e IC iguais aos da F10.
+p10s <- f10("pinned", "H2D", tres, NULL, tt = 4.4) + labs(caption = NULL, x = "tempo médio (cada painel na sua escala, a partir de zero)") +
+  scale_fill_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = "#C60000", "demais" = "grey70"),
+                    labels = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = "1º grupo: sem diferença detectada para o líder", "demais" = "demais")) +
+  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 1.3)), n.breaks = 3,
+                     labels = function(x) sapply(x, function(v) if (is.na(v)) NA else if (v == 0) "0" else if (v >= 1000) paste(formatC(v / 1000, format = "fg", decimal.mark = ","), "ms") else paste(formatC(v, format = "fg", decimal.mark = ","), "µs"))) +
+  tema_cmp223(16) + theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
+suppressMessages(ggsave(file.path(out, "F10s-tempo-3-tamanhos-slide.png"), p10s, width = 13, height = 5.6, dpi = 170))
 # Atlas: os 10 tamanhos, para cada memória × direção (uma página cada).
 cairo_pdf(file.path(out, "A10-tempo-todos-tamanhos.pdf"), width = 14, height = 9, onefile = TRUE)
 for (m in c("pinned", "pageable")) for (dd in c("H2D", "D2H"))
