@@ -11,7 +11,7 @@
 #SBATCH --exclude=bali2
 #SBATCH --output=logs-r/entrega-e3-limpa-%j.log
 set -euo pipefail
-CAMP=${1:-dados/campanhas/formal-20261028}
+CAMP=${1:-$(cat entrega-e3/CAMPANHA-FINAL.txt)}   # mesma campanha do construir.sbatch
 ORIG=$(pwd); COMMIT=$(git rev-parse HEAD)
 DEST=$HOME/cmp223-copia-limpa-$SLURM_JOB_ID
 echo "job=$SLURM_JOB_ID node=$(hostname) commit=$COMMIT destino=$DEST"
