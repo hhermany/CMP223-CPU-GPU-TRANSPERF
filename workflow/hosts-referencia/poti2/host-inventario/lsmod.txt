@@ -1,0 +1,194 @@
+Module                  Size  Used by
+rdma_ucm               32768  0
+ib_uverbs             172032  1 rdma_ucm
+rdma_cm               139264  1 rdma_ucm
+iw_cm                  61440  1 rdma_cm
+ib_cm                 139264  1 rdma_cm
+ib_core               442368  5 rdma_cm,iw_cm,rdma_ucm,ib_uverbs,ib_cm
+msr                    16384  0
+nvidia_uvm           1806336  0
+overlay               163840  0
+rpcsec_gss_krb5        36864  0
+auth_rpcgss           159744  1 rpcsec_gss_krb5
+nfsv4                1052672  2
+dns_resolver           16384  1 nfsv4
+nfs                   520192  3 nfsv4
+lockd                 131072  1 nfs
+grace                  16384  1 lockd
+fscache               380928  1 nfs
+netfs                  57344  1 fscache
+ip6t_REJECT            16384  1
+nf_reject_ipv6         20480  1 ip6t_REJECT
+xt_hl                  16384  22
+cpufreq_powersave      20480  0
+ipmi_devintf           20480  0
+cpufreq_conservative    16384  0
+cpufreq_ondemand       20480  0
+ipmi_msghandler        77824  1 ipmi_devintf
+cpufreq_userspace      20480  0
+ip6_tables             36864  52
+ip6t_rt                20480  3
+ipt_REJECT             16384  1
+nf_reject_ipv4         16384  1 ipt_REJECT
+xt_LOG                 20480  10
+nf_log_syslog          24576  10
+xt_comment             16384  2
+nft_limit              16384  13
+sunrpc                692224  12 nfsv4,auth_rpcgss,lockd,rpcsec_gss_krb5,nfs
+xt_limit               16384  0
+xt_addrtype            16384  4
+xt_tcpudp              20480  0
+xt_conntrack           16384  16
+nf_conntrack          188416  1 xt_conntrack
+nf_defrag_ipv6         24576  1 nf_conntrack
+nf_defrag_ipv4         16384  1 nf_conntrack
+nft_compat             20480  119
+nf_tables             303104  646 nft_compat,nft_limit
+libcrc32c              16384  2 nf_conntrack,nf_tables
+nfnetlink              20480  2 nft_compat,nf_tables
+binfmt_misc            28672  1
+nls_ascii              16384  1
+nls_cp437              20480  1
+vfat                   24576  1
+fat                    90112  1 vfat
+nvidia_drm            118784  0
+nvidia_modeset       1675264  2 nvidia_drm
+nvidia              14671872  7 nvidia_uvm,nvidia_modeset
+btusb                  69632  0
+btrtl                  28672  1 btusb
+snd_sof_pci_intel_tgl    16384  0
+btbcm                  24576  1 btusb
+snd_sof_intel_hda_common   192512  1 snd_sof_pci_intel_tgl
+btintel                45056  1 btusb
+btmtk                  16384  1 btusb
+soundwire_intel        49152  1 snd_sof_intel_hda_common
+bluetooth             970752  6 btrtl,btmtk,btintel,btbcm,btusb
+soundwire_generic_allocation    16384  1 soundwire_intel
+intel_rapl_msr         20480  0
+soundwire_cadence      40960  1 soundwire_intel
+intel_rapl_common      32768  1 intel_rapl_msr
+snd_sof_intel_hda      20480  1 snd_sof_intel_hda_common
+snd_sof_pci            24576  2 snd_sof_intel_hda_common,snd_sof_pci_intel_tgl
+x86_pkg_temp_thermal    20480  0
+intel_powerclamp       20480  0
+snd_sof_xtensa_dsp     16384  1 snd_sof_intel_hda_common
+snd_sof               278528  2 snd_sof_pci,snd_sof_intel_hda_common
+kvm_intel             380928  0
+iwlmvm                385024  0
+snd_sof_utils          20480  1 snd_sof
+snd_soc_hdac_hda       24576  1 snd_sof_intel_hda_common
+jitterentropy_rng      16384  1
+snd_hda_ext_core       40960  2 snd_sof_intel_hda_common,snd_soc_hdac_hda
+drbg                   45056  1
+hid_generic            16384  0
+snd_soc_acpi_intel_match    81920  2 snd_sof_intel_hda_common,snd_sof_pci_intel_tgl
+usbhid                 65536  0
+kvm                  1146880  1 kvm_intel
+ansi_cprng             16384  0
+snd_soc_acpi           16384  2 snd_soc_acpi_intel_match,snd_sof_intel_hda_common
+mac80211             1175552  1 iwlmvm
+hid                   159744  2 usbhid,hid_generic
+ecdh_generic           16384  1 bluetooth
+snd_soc_core          348160  4 soundwire_intel,snd_sof,snd_sof_intel_hda_common,snd_soc_hdac_hda
+ecc                    40960  1 ecdh_generic
+snd_compress           28672  1 snd_soc_core
+soundwire_bus         102400  3 soundwire_intel,soundwire_generic_allocation,soundwire_cadence
+irqbypass              16384  1 kvm
+snd_hda_codec_realtek   180224  1
+libarc4                16384  1 mac80211
+snd_hda_codec_generic    98304  1 snd_hda_codec_realtek
+ghash_clmulni_intel    16384  0
+sha512_ssse3           49152  1
+ledtrig_audio          16384  1 snd_hda_codec_generic
+snd_hda_codec_hdmi     81920  1
+sha512_generic         16384  1 sha512_ssse3
+sha256_ssse3           32768  0
+snd_hda_intel          61440  0
+sha1_ssse3             32768  0
+snd_intel_dspcfg       36864  3 snd_hda_intel,snd_sof,snd_sof_intel_hda_common
+iwlwifi               360448  1 iwlmvm
+snd_intel_sdw_acpi     20480  2 snd_sof_intel_hda_common,snd_intel_dspcfg
+snd_hda_codec         184320  6 snd_hda_codec_generic,snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec_realtek,snd_soc_hdac_hda,snd_sof_intel_hda
+aesni_intel           393216  0
+snd_hda_core          122880  9 snd_hda_codec_generic,snd_hda_codec_hdmi,snd_hda_intel,snd_hda_ext_core,snd_hda_codec,snd_hda_codec_realtek,snd_sof_intel_hda_common,snd_soc_hdac_hda,snd_sof_intel_hda
+crypto_simd            16384  1 aesni_intel
+cryptd                 28672  2 crypto_simd,ghash_clmulni_intel
+snd_hwdep              16384  1 snd_hda_codec
+snd_pcm               159744  10 snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec,soundwire_intel,snd_sof,snd_sof_intel_hda_common,snd_compress,snd_soc_core,snd_sof_utils,snd_hda_core
+cfg80211             1155072  3 iwlmvm,iwlwifi,mac80211
+rapl                   20480  0
+snd_timer              49152  1 snd_pcm
+intel_cstate           20480  0
+snd                   126976  11 snd_hda_codec_generic,snd_hda_codec_hdmi,snd_hwdep,snd_hda_intel,snd_hda_codec,snd_hda_codec_realtek,snd_sof,snd_timer,snd_compress,snd_soc_core,snd_pcm
+iTCO_wdt               16384  0
+intel_uncore          212992  0
+mei_me                 53248  0
+intel_pmc_bxt          16384  1 iTCO_wdt
+soundcore              16384  1 snd
+mei                   159744  1 mei_me
+drm_kms_helper        212992  1 nvidia_drm
+iTCO_vendor_support    16384  1 iTCO_wdt
+evdev                  28672  4
+watchdog               45056  1 iTCO_wdt
+gigabyte_wmi           24576  0
+rfkill                 40960  4 iwlmvm,bluetooth,cfg80211
+wmi_bmof               16384  0
+pcspkr                 16384  0
+sg                     40960  0
+intel_pmc_core         53248  0
+intel_hid              28672  0
+sparse_keymap          16384  1 intel_hid
+acpi_pad              184320  0
+acpi_cpufreq           32768  0
+acpi_tad               20480  0
+button                 24576  0
+drm                   614400  4 drm_kms_helper,nvidia,nvidia_drm
+coretemp               20480  0
+dm_mod                184320  0
+fuse                  176128  1
+loop                   32768  0
+efi_pstore             16384  0
+configfs               57344  2 rdma_cm
+efivarfs               24576  1
+ip_tables              36864  8
+x_tables               61440  13 xt_conntrack,nft_compat,xt_LOG,xt_tcpudp,xt_addrtype,ip6t_rt,xt_comment,ip6_tables,ipt_REJECT,ip_tables,xt_limit,xt_hl,ip6t_REJECT
+autofs4                53248  2
+ext4                  991232  2
+crc16                  16384  2 bluetooth,ext4
+mbcache                16384  1 ext4
+jbd2                  167936  1 ext4
+crc32c_generic         16384  0
+sd_mod                 65536  1
+xhci_pci               24576  0
+xhci_hcd              315392  1 xhci_pci
+ahci                   49152  1
+nvme                   57344  2
+libahci                49152  1 ahci
+nvme_core             163840  3 nvme
+libata                401408  2 libahci,ahci
+t10_pi                 16384  2 sd_mod,nvme_core
+r8169                  98304  0
+realtek                36864  2
+crc64_rocksoft         20480  1 t10_pi
+mdio_devres            16384  1 r8169
+usbcore               348160  4 xhci_hcd,usbhid,btusb,xhci_pci
+scsi_mod              286720  3 sd_mod,libata,sg
+libphy                180224  3 r8169,mdio_devres,realtek
+crc64                  20480  1 crc64_rocksoft
+crc32_pclmul           16384  0
+intel_lpss_pci         28672  0
+i2c_i801               36864  0
+crc_t10dif             20480  1 t10_pi
+crc32c_intel           24576  5
+crct10dif_generic      16384  0
+intel_lpss             16384  1 intel_lpss_pci
+i2c_smbus              20480  1 i2c_i801
+crct10dif_pclmul       16384  1
+idma64                 20480  0
+scsi_common            16384  3 scsi_mod,libata,sg
+crct10dif_common       16384  3 crct10dif_generic,crc_t10dif,crct10dif_pclmul
+usb_common             16384  2 xhci_hcd,usbcore
+fan                    20480  0
+video                  65536  1 nvidia_modeset
+wmi                    36864  3 video,gigabyte_wmi,wmi_bmof
+pinctrl_alderlake      36864  0

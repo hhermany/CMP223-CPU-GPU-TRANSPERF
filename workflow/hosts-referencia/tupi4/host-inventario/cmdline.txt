@@ -1,0 +1,1 @@
+BOOT_IMAGE=/boot/vmlinuz-6.12.85+deb12-amd64 root=UUID=d414297d-6f1c-42d3-a748-7081f087ffc8 ro quiet intel_pstate=disable

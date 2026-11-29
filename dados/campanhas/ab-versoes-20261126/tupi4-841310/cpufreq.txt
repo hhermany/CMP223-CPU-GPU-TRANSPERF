@@ -1,0 +1,3 @@
+scaling_governor=performance
+scaling_max_freq=3201000
+scaling_cur_freq=3201000

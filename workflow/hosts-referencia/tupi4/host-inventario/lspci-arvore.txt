@@ -1,0 +1,22 @@
+-[0000:00]-+-00.0  Intel Corporation Device a700
+           +-01.0-[01]--+-00.0  NVIDIA Corporation AD102 [GeForce RTX 4090]
+           |            \-00.1  NVIDIA Corporation AD102 High Definition Audio Controller
+           +-06.0-[02]----00.0  Kingston Technology Company, Inc. KC3000/FURY Renegade NVMe SSD [E18]
+           +-14.0  Intel Corporation Raptor Lake USB 3.2 Gen 2x2 (20 Gb/s) XHCI Host Controller
+           +-14.2  Intel Corporation Raptor Lake-S PCH Shared SRAM
+           +-14.3  Intel Corporation Raptor Lake-S PCH CNVi WiFi
+           +-15.0  Intel Corporation Raptor Lake Serial IO I2C Host Controller
+           +-15.1  Intel Corporation Raptor Lake Serial IO I2C Host Controller
+           +-15.2  Intel Corporation Raptor Lake Serial IO I2C Host Controller
+           +-15.3  Intel Corporation Device 7a4f
+           +-16.0  Intel Corporation Raptor Lake CSME HECI
+           +-17.0  Intel Corporation Raptor Lake SATA AHCI Controller
+           +-19.0  Intel Corporation Device 7a7c
+           +-19.1  Intel Corporation Device 7a7d
+           +-1c.0-[03]--
+           +-1c.2-[04]----00.0  Realtek Semiconductor Co., Ltd. RTL8125 2.5GbE Controller
+           +-1d.0-[05]----00.0  Realtek Semiconductor Co., Ltd. RTL8111/8168/8411 PCI Express Gigabit Ethernet Controller
+           +-1f.0  Intel Corporation Raptor Lake LPC/eSPI Controller
+           +-1f.3  Intel Corporation Raptor Lake High Definition Audio Controller
+           +-1f.4  Intel Corporation Raptor Lake-S PCH SMBus Controller
+           \-1f.5  Intel Corporation Raptor Lake SPI (flash) Controller
