@@ -94,7 +94,7 @@ if (nrow(e2)) {
     scale_x_continuous(limits = c(0, quantile(d$us, .995) * 1.05), expand = c(0, 0)) + scale_y_continuous(expand = expansion(mult = c(0, .05))) +
     scale_fill_manual(values = c("anterior ≥ 16 MiB" = "#C60000", "anterior < 16 MiB" = "#1E1E1E")) +
     labs(x = "tempo da cópia (µs)", y = "medidas", fill = NULL,
-         caption = legenda(paste0(nome_c(e2), ". Todas as medidas dos jobs aprovados, separadas pelo tamanho da cópia feita logo antes no mesmo job. Cada pico se associa a uma condição anterior."), largura = 100)) +
+         caption = legenda(paste0(nome_c(e2), ". Todas as medidas dos jobs aprovados, separadas pelo tamanho da cópia feita logo antes no mesmo job. O pico mais rápido aparece depois de cópias de 16 MiB ou mais."), largura = 100)) +
     tema_cmp223(10) + theme(legend.position = "top")
   ggsave(file.path(fig, "P1-picos-condicao-anterior.pdf"), p, width = 7, height = 3.8, device = cairo_pdf)
   ggsave(file.path(fig, "P1-picos-condicao-anterior.png"), p, width = 7, height = 3.8, dpi = 150)
