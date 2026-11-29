@@ -57,3 +57,9 @@ bebbcba Modelo linear revisto (Aulas 23 a 25): WLS com IC, diagnostico de residu
 9469387 Item 9: todo número do relatório vem de numeros.tex (gerado por entrega-e3/R/numeros.R); afinidade NUMA como diferença de tempo; seção de verificação com a campanha 3; construir falha se faltar macro
 3cf1ab9 Regras: causas reais das notas da E2 (e-mail do professor, 24/11); pacote confere que tudo o que relatório, slides e README citam está no .tgz; união dos dois snapshots da campanha 3
 ```
+
+## Achados R-017 a R-020: corrigidos, para fechar
+- R-017: F10 presente no relatorio e compila (build 841833).
+- R-018: secao 06 corrigida (sementes B17), commit a6f6426.
+- R-019: copia limpa com a campanha 3 reproduz: job 841832, tabelas iguais, 0 diferentes. O job 841827 falhou porque a verificacao de 28/10 e gerada e fica fora do Git; corrigido em 8df5ff2 (o build a regenera).
+- R-020: docs/regras/auditoria-eixos.md atualizado, commit a6f6426.
