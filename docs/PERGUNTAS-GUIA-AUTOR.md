@@ -23,6 +23,11 @@ em poucas frases; não precisa responder a todas as perguntas.
 - O que você recomendaria à administração do PCAD (Beagle num slot ×8, Cidia abaixo do enlace)? Isso pode ir para o
   material complementar se faltar espaço.
 - O que você aprendeu sobre avaliação de desempenho que levaria para outro trabalho?
+- **Obrigatório (aula de 30/11): o modelo do experimento na conclusão.** Em uma ou duas frases: o tempo de uma cópia é
+  t = c0 + α·K + B/β, em que o custo de cada chamada α depende do tamanho do pedaço B/K; o modelo prevê os jobs que não
+  entraram no ajuste com erro mediano de 1,6% (contra 8,0% sem o pedaço e 19,1% de um modelo só
+  estatístico). O que isso diz a quem programa: o custo de cada chamada e a banda são os dois números que importam, e o
+  modelo dá os dois para cada máquina (seção 5.7).
 
 ## 3. Relatório, seção 09, item 5 (Verificação humana; marca `\rascunho` na linha 7)
 

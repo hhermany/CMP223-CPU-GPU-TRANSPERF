@@ -171,40 +171,42 @@ def montar(saida):
           'GPUs AMD são as mais lentas em 1 KiB e as mais rápidas em 256 MiB. Em vermelho, o líder e quem não se distingue '
           'dele.')
 
-    # 5. Os resíduos acusam o experimento ou o modelo? (Aulas 23 e 24; investigação de 26/11)
-    s = S[4]; moldura(s, 'VERIFICAÇÃO PELO MODELO (AULAS 23 E 24)', 'O modelo errava: o problema era do modelo, não do experimento', 5, total)
+    # 5. O modelo do experimento (Aulas 23 a 25; aula de 30/11: "construir o modelo é o mais importante da disciplina")
+    s = S[4]; moldura(s, 'MODELO DO EXPERIMENTO (AULAS 23 A 25)', 'O tempo de uma cópia tem uma equação, e ela se confirma', 5, total)
+    texto(s, X0, Y0, Emu(7300000), Emu(900000), [
+        ('t = c₀ + α(B/K) · K + B / β', BRANCO, True, 26),
+        ('custo fixo + custo de cada chamada (depende do tamanho do pedaço B/K) + bytes divididos pela banda', VERM_CLARO, False, 14)], fundo=ESCURO)
     linhas = [
-        ('Teste', 'Acusaria o experimento se…', 'Resultado'),
-        ('1. Resíduo pela ordem dos jobs (11 máquinas)', 'houvesse tendência na campanha', f'sem tendência (|ρ| ≤ {N.get("nModCorOrdemMaxAbs", "?")})'),
-        ('2. Verificação de cada job (R1/R2)', 'muitos reprovados, com viés', f'{N["nVerReprovados"]} de {N["nVerJobs"]}, sem deslocar a média'),
-        ('3. Jobs na mesma condição', 'sinais espalhados', f'mesmo sinal em {N.get("nResSinalConcMediana", "?")}% dos jobs'),
-        ('4. Repete em outra campanha?', 'não se repetisse', f'repete: correlação {N.get("nPedReprodCor", "?")} com 28/10'),
-        ('5. Fator B/K no modelo', 'não melhorasse', f'AIC menor em {N.get("nPedModMelhorAIC", "?")} de {N.get("nPedModTotal", "?")}'),
+        ('Modelo testado', 'Parâmetros', 'Erro nos jobs fora do ajuste'),
+        ('Só estatístico (ANOVA podada)', N.get('nMFParAnovaUm', '?'), N.get('nMFErroAnovaUm', '?') + '%'),
+        ('Físico, 3 parâmetros (sem o pedaço)', N.get('nMFParHockney', '?'), N.get('nMFErroHockney', '?') + '%'),
+        ('Físico, custo por chamada pelo pedaço', N.get('nMFParSeis', '?'), N.get('nMFErroSeis', '?') + '%'),
     ]
-    tab = s.shapes.add_table(len(linhas), 3, X0, Y0, Emu(7300000), Emu(3300000)).table
-    larg = [Emu(2900000), Emu(2000000), Emu(2400000)]
-    for c, w in enumerate(larg):
+    tab = s.shapes.add_table(len(linhas), 3, X0, Emu(2450000), Emu(7300000), Emu(1900000)).table
+    for c, w in enumerate([Emu(3700000), Emu(1400000), Emu(2200000)]):
         tab.columns[c].width = w
     for r, lin in enumerate(linhas):
         for c, t in enumerate(lin):
             cel = tab.cell(r, c); cel.text = ''
             run = cel.text_frame.paragraphs[0].add_run(); run.text = t
-            run.font.name = 'Arial'; run.font.size = Pt(14); run.font.bold = (r == 0 or c == 2)
-            run.font.color.rgb = rgb(BRANCO if r == 0 else ESCURO)
+            run.font.name = 'Arial'; run.font.size = Pt(14); run.font.bold = (r == 0 or r == len(linhas) - 1)
+            run.font.color.rgb = rgb(BRANCO if r == 0 else (VERMELHO if r == len(linhas) - 1 else ESCURO))
             cel.fill.solid(); cel.fill.fore_color.rgb = rgb(VERMELHO if r == 0 else ('F2F2F2' if r % 2 else 'FFFFFF'))
     figura(s, 'G4s-custo-por-pedaco-slide.png', Emu(7950000), Y0, h=Emu(3400000))
     texto(s, X0, Emu(4700000), W, Emu(1500000), [
-        ('Causa: o custo de cada chamada depende do tamanho do pedaço B/K (figura). Nas NVIDIA, o degrau entre 16 e 64 KiB '
-         'é compatível com a troca de caminho do driver em 24 KiB (Yan et al., 2026); no teste dirigido, o salto caiu na faixa '
-         f'prevista em {N.get("nLimiarPUmN", "?")} de {N.get("nLimiarPUmTotal", "?")} hosts: causa não confirmada.', BRANCO, False, 14),
-        (f'Modelo corrigido, testado em jobs que o ajuste não viu: erro menor em {N.get("nPedModMelhorErro", "?")} de '
-         f'{N.get("nPedModTotal", "?")}. Nenhum job descartado.', VERM_CLARO, True, 15)], fundo=ESCURO)
-    notas(s, '90 s', 'Usei o modelo como verificação, como nas aulas 23 e 24. Os resíduos tinham forma. Resíduo mistura erro do '
-          'experimento e erro do modelo, então fiz cinco testes, cada um com o resultado que acusaria o experimento escrito '
-          'antes. Os cinco apontam para o modelo: a forma se repete numa campanha feita um mês antes, não tem tendência pela '
-          'ordem dos jobs e some quando o tamanho de cada pedaço entra no modelo. O experimento está bom; o modelo de três '
-          'parâmetros é que estava incompleto. Média ou mediana: a escolha não muda o líder em '
-          f'{N["nLiderIgualMediaMediana"]} de 160 condições (histogramas no material complementar).')
+        (f'O que pesa: tamanho B {N.get("nMFVarB", "?")}% da variação, chamadas K {N.get("nMFVarK", "?")}%, B × K {N.get("nMFVarBK", "?")}%, '
+         f'máquina {N.get("nMFVarHost", "?")}%. Os resíduos do modelo de 3 parâmetros tinham forma: faltava o pedaço, não era ruído '
+         '(5 testes, nenhum job descartado).', BRANCO, False, 14),
+        ('Exemplo, Poti2 pinned CPU→GPU: cada chamada custa ' + N.get('nMFExAlfaPeq', '?') + ' µs com pedaços de 1 KiB e '
+         + N.get('nMFExAlfaGr', '?') + ' µs com 1 MiB ou mais; banda ' + N.get('nMFExBeta', '?') + ' GB/s. Causa do degrau: não confirmada.',
+         VERM_CLARO, True, 14)], fundo=ESCURO)
+    notas(s, '90 s', 'Este é o modelo do experimento. O tempo de uma cópia é um custo fixo, mais o custo de cada chamada, mais os '
+          'bytes divididos pela banda. Testei um modelo só estatístico, com os fatores como categorias: ele diz o que pesa, o '
+          'tamanho e o número de chamadas, mas erra muito, porque não tem a forma física. O modelo de três parâmetros erra '
+          'menos, mas os resíduos tinham forma; com cinco testes vi que o problema era do modelo e não do experimento: o custo '
+          'de cada chamada muda com o tamanho do pedaço. Com isso, o modelo prevê os jobs que ficaram fora do ajuste com erro '
+          'pequeno. Fiz a escolha por parcimônia, como na aula: um termo a mais só ficou quando reduziu o erro de previsão. A '
+          'causa física do degrau não foi confirmada pelo teste dirigido.')
 
     # 6. Pinned × pageable e fracionamento
     s = S[5]; moldura(s, 'MEMÓRIA E GRANULARIDADE', 'Pinned compensa no grande; dividir no pequeno custa caro', 6, total)

@@ -98,3 +98,7 @@ O norte é a E2 entregue mais as notas dela (`docs/regras/norte-etapa2.md`). Nen
   - 1758 de 1760 médias ficam dentro do IC original; a maior mudança é de 2,7%.
   - Decisão: manter as 30 repetições como resultado principal (o plano foi fixado antes da coleta) e relatar a
     sensibilidade.
+
+## Item 42 (30/11): o modelo do experimento (Aula 25)
+
+Pedido do professor na aula de 30/11: construir e explicar o modelo do experimento, com ele na conclusão. Estado: pronta para revisão (build 842183, commit 7ad3f2e): `entrega-e3/R/modelo_final.R`, seção 5.7, resumo, M9, M8, caderno 7b, slide 5. Falta: revisão do Codex (`docs/PEDIDO-REVISAO-CODEX-MODELO-20261130.md`) e o modelo na conclusão (seção 07, texto do autor; perguntas em `docs/PERGUNTAS-GUIA-AUTOR.md`).

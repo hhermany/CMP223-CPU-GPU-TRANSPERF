@@ -76,3 +76,6 @@ O c1 tinha 205 números digitados e não passava pela auditoria; parte vinha da 
 
 ### A12 (26/11): erro de processo, builds na campanha errada
 Os builds 841348, 841350 e 841377 rodaram por engano a campanha de 28/10 (padrão antigo do `construir.sbatch`), e as saídas de dois deles foram commitadas como campanha 3. Corrigido com a campanha da entrega num lugar só (`entrega-e3/CAMPANHA-FINAL.txt`) e uma trava que para o build; build 841378 refeito na campanha 3. Commits 3ab4b17 e bae44ff.
+
+### A14 (30/11): o modelo do experimento
+t = c0 + α(B/K)·K + B/β, por host × memória × direção, ajustado por mínimos quadrados ponderados: modelo físico com custo por chamada dependente do pedaço B/K (6 classes): erro mediano 1,6% nos jobs fora do ajuste, 352 parâmetros; 3 parâmetros: 8,0%; só estatístico (ANOVA podada em 1%, 140 parâmetros): 19,1%; alocação de log t: B 76,0%, K 10,8%, B×K 5,6%, host 3,8%. Escolha por parcimônia e validação fora do ajuste (`modelo-final-comparacao.csv`). O modelo vale na faixa medida; a causa física da mudança do custo com o pedaço não foi confirmada (A2). Seção 5.7, slide 5, caderno 7b. Pronto para revisão (build 842183).

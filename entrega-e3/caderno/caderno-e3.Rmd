@@ -269,6 +269,25 @@ read_csv(p(file.path(params$tab, "custo-por-pedaco-faixas.csv")), show_col_types
 
 **Interpretação do autor:** _[se o resíduo tem forma (curva, funil, tendência pela ordem), o modelo não capturou tudo: falta um fator, faltou controle ou a forma está errada (anotação de 25/11). Qual é o caso em cada host? Os resíduos sustentam o uso dos IC? A interação com o host é necessária, e o que isso diz sobre ler o ranking por condição? Quando usar o intervalo de predição em vez do IC da média?]_
 
+# 7b. O modelo do experimento (Aula 25, 30/11: "construir o modelo é o mais importante da disciplina")
+
+Qual equação explica o tempo de uma cópia a partir dos fatores, com o menor número de parâmetros que basta? Duas famílias, validadas da mesma forma (ajuste nos jobs ímpares, erro de previsão nos pares): a **estatística** (ANOVA em log t, fatores como categorias, poda pela fração da variação) e a **física** (custo fixo + custo por chamada + bytes/banda, por host × memória × direção, peso 1/t²), sem e com o custo por chamada dependente do tamanho do pedaço B/K (`entrega-e3/R/modelo_final.R`).
+
+```{r modelo-final}
+tab("modelo-final-anova.csv") |> head(12) |> mutate(`% da variação` = v(100 * frac, 3), p = format.pval(p, digits = 2)) |>
+  select(termo, gl, `% da variação`, F, p, signif) |> knitr::kable(digits = 1, caption = "Alocação de variação de log t (os 12 maiores termos)")
+tab("modelo-final-comparacao.csv") |> transmute(modelo, familia, parametros, `erro mediano (%)` = v(100 * erro_mediano, 1),
+  `erro p90 (%)` = v(100 * erro_p90, 1), `melhor AIC (configurações)` = vence_aic) |> knitr::kable(caption = "Comparação dos modelos nos jobs que não entraram no ajuste")
+tab("modelo-final-coeficientes.csv") |> filter(host == "poti2", memoria == "pinned", direcao == "H2D") |>
+  knitr::kable(digits = 2, caption = "Coeficientes do modelo escolhido com IC95%: exemplo Poti2, pinned, CPU→GPU")
+```
+
+```{r modelo-final-fig, out.width = "100%", echo = FALSE}
+fig("M9-escolha-do-modelo.png", "M8-modelo-final-residuos.png")
+```
+
+**Interpretação do autor:** _[em uma frase, o que é o modelo e o que cada termo significa fisicamente; por que o modelo só estatístico erra mais, mesmo com mais parâmetros (ele não tem a forma física); por que o custo de cada chamada depende do tamanho do pedaço e o que isso muda na recomendação; até onde o modelo vale (faixa medida) e o que ele não explica (Lunaris; causa do degrau não confirmada)]_
+
 # 7c. Testes registrados antes da coleta: o limiar do pedaço (A2) e as versões do benchmark (A6)
 
 O resíduo do modelo tinha forma porque o custo de cada chamada depende do tamanho do pedaço B/K (G4). Duas hipóteses foram registradas em commit antes da coleta: **P1**, nas NVIDIA o custo por chamada salta numa faixa fixa de pedaço (critério: 3 de 4 hosts); **P2**, nas AMD o degrau some ao desligar o motor de cópia SDMA. E Poti2 e Tupi4 entregaram 18,7 GB/s na campanha 3, contra cerca de 24 em 28/10: um A/B no mesmo job, com as duas versões do benchmark, decide se a causa é o código ou o nó.
