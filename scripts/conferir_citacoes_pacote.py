@@ -8,7 +8,7 @@ repita: roda sobre a pasta extraída do .tgz (não sobre o repositório) e sai c
 Duas checagens:
   1. Itens obrigatórios da entrega: cadernos .Rmd, pack Guix (manifestos), scripts Slurm do pipeline, comando único,
      README, relatório LaTeX.
-  2. Todo caminho de arquivo citado em report/**/*.tex, presentation/**/*.pptx (texto e notas), README.md e
+  2. Todo caminho de arquivo citado em report/**/*.tex, presentation/**/*.pptx e entrega-e3/**/*.pptx (texto e notas), README.md e
      entrega-e3/**/*.Rmd existe no pacote. Caminho = token com '/' e extensão conhecida, ou pasta do repositório.
 
 Uso: python3 scripts/conferir_citacoes_pacote.py <pasta-extraida-do-pacote> [--saida citacoes.csv]
@@ -49,7 +49,7 @@ def texto_pptx(p):
 def fontes(raiz):
     for p in sorted(raiz.glob('report/**/*.tex')):
         yield p, p.read_text(errors='replace')
-    for p in sorted(raiz.glob('presentation/**/*.pptx')):
+    for p in sorted([*raiz.glob('presentation/**/*.pptx'), *raiz.glob('entrega-e3/**/*.pptx')]):   # slides da E3 (corrigido em 01/12)
         yield p, texto_pptx(p)
     for p in [raiz / 'README.md', *sorted(raiz.glob('entrega-e3/**/*.Rmd'))]:
         if p.exists():
