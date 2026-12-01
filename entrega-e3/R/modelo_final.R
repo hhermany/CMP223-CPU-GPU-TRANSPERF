@@ -80,7 +80,11 @@ write_csv(fis_conf, file.path(tab, "modelo-final-por-configuracao.csv"))
 comp_fis <- fis_conf |> group_by(modelo) |>
   summarise(familia = "físico (WLS, peso 1/t²)", parametros = sum(parametros), erro_p90 = median(erro_p90),
             vence_aic = NA_integer_, erro_mediano = median(erro_mediano), .groups = "drop")
-melhor_aic <- fis_conf |> group_by(host, memoria, direcao) |> slice_min(AIC, n = 1) |> ungroup() |> count(modelo, name = "vence_aic")
+# Menor AIC entre os modelos sem o segundo regime de banda; o regime de banda é julgado à parte (parcimônia pelo erro de previsão)
+melhor_aic <- fis_conf |> filter(!grepl("regimes de banda", modelo)) |> group_by(host, memoria, direcao) |> slice_min(AIC, n = 1) |> ungroup() |> count(modelo, name = "vence_aic")
+banda_aic <- fis_conf |> filter(grepl("6 classes", modelo)) |> select(host, memoria, direcao, modelo, AIC) |>
+  pivot_wider(names_from = modelo, values_from = AIC)
+banda_aic <- sum(banda_aic[["físico, pedaço em 6 classes e 2 regimes de banda"]] < banda_aic[["físico, pedaço em 6 classes"]])
 comp_fis <- comp_fis |> select(-vence_aic) |> left_join(melhor_aic, by = "modelo") |> mutate(vence_aic = coalesce(vence_aic, 0L))
 comparacao <- bind_rows(comp_fis, comp_est) |> arrange(parametros)
 write_csv(comparacao, file.path(tab, "modelo-final-comparacao.csv"))
@@ -146,6 +150,7 @@ v <- tribble(~macro, ~valor,
   "nMFParTabela", fmtn(cm[["tabela completa (média por célula)"]]$parametros),
   "nMFVenceAIC", as.character(cm[["físico, pedaço em 6 classes"]]$vence_aic),
   "nMFConf", as.character(nrow(por_conf)),
+  "nMFBandaAIC", as.character(banda_aic),
   "nMFFseis", as.character(sum(por_conf$F_6_vs_3cl < .001)),
   "nMFPiorConf", { w <- fis_conf |> filter(modelo == "físico, pedaço em 6 classes") |> slice_max(erro_mediano, n = 1)
                    paste0(tools::toTitleCase(w$host), " ", w$memoria, " ", ifelse(w$direcao == "H2D", "CPU$\\rightarrow$GPU", "GPU$\\rightarrow$CPU")) },

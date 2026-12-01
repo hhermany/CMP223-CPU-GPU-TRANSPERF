@@ -24,3 +24,5 @@ de dificuldades 6.1 (DIFF foi 0 na E2), a verificação 4.6 (BOAS) e a declaraç
 
 Se o autor aprovar os itens 1, 2, 3 e 5, eu faço o movimento, rodo o build, compilo e confiro as páginas. O item 4 é
 do autor.
+
+**Atualização (30/11):** com a seção do modelo do experimento (cobrada pelo professor), o relatório passou a 20 páginas. A seção 5.7 nova não deve ser cortada; o item 1 (tabela dos cinco testes dos resíduos) continua o primeiro candidato a ir para o complementar, porque a seção nova já resume o resultado. Corte necessário agora: cerca de 3 páginas.

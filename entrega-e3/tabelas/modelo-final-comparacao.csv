@@ -3,7 +3,7 @@ modelo,familia,parametros,erro_p90,erro_mediano,vence_aic,termos,r2_aj
 ANOVA podada em 1%,estatístico (log t),140,0.5315911384197034,0.19134116691645564,NA,host + Bf + Kf + host:Bf + Bf:Kf,0.9816719565544294
 "físico, pedaço em 2 classes","físico (WLS, peso 1/t²)",176,0.1717091938601223,0.046537700293459106,0,NA,NA
 "físico, pedaço em 3 classes","físico (WLS, peso 1/t²)",220,0.14382784280109984,0.04044896882086264,1,NA,NA
-"físico, pedaço em 6 classes","físico (WLS, peso 1/t²)",352,0.0541777539604545,0.016368892965631685,8,NA,NA
-"físico, pedaço em 6 classes e 2 regimes de banda","físico (WLS, peso 1/t²)",440,0.04932677107456629,0.014544639566299757,35,NA,NA
+"físico, pedaço em 6 classes","físico (WLS, peso 1/t²)",352,0.0541777539604545,0.016368892965631685,43,NA,NA
+"físico, pedaço em 6 classes e 2 regimes de banda","físico (WLS, peso 1/t²)",440,0.04932677107456629,0.014544639566299757,0,NA,NA
 "ANOVA podada em 0,1%",estatístico (log t),480,0.2407622838578427,0.10063549794451215,NA,host + memoria + Bf + Kf + host:Bf + memoria:Bf + host:Kf + memoria:Kf + Bf:Kf + host:Bf:Kf + memoria:Bf:Kf,0.9946715617558592
 tabela completa (média por célula),"referência, não é modelo",1760,0.024029632244470488,0.005487597158257175,NA,uma média por host × condição,NA

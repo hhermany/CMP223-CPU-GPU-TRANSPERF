@@ -250,6 +250,7 @@ def montar(saida):
     texto(s, X0, Y0, W, Emu(2400000), [
         ('Take away', VERM_CLARO, True, 16),
         (f'O mais rápido depende do tamanho: {N["nFaixasLider"]}.', BRANCO, True, 17),
+        ('Modelo do experimento: t = c₀ + α(B/K)·K + B/β, erro de ' + N.get('nMFErroSeis', '?') + '% nos jobs fora do ajuste.', VERM_CLARO, True, 15),
         ('Cópias pequenas: agrupe. Cópias grandes: use memória pinned. Comparar máquinas: meça, não use a ficha técnica.', BRANCO, False, 15)], fundo=ESCURO)
     texto(s, X0, Emu(3500000), W, Emu(2600000), [
         ('Reproduzir tudo com um comando', VERMELHO, True, 16),
@@ -259,7 +260,7 @@ def montar(saida):
         ('(1) Claude Code e ChatGPT/Codex; (2) autonomia supervisionada, cada passo em commit; (3) dados: o repositório e os '
          'dados brutos do PCAD; (4) só entra o que o pipeline reproduz; (5) conferi cada número e figura; (6) scripts, figuras '
          'e rascunhos com IA; interpretação e decisões minhas.', ESCURO, False, 14)])
-    notas(s, '60 s', 'Resumo: a máquina mais rápida depende do tamanho da cópia. Tudo o que mostrei sai de um comando, a partir '
+    notas(s, '60 s', 'Resumo: a máquina mais rápida depende do tamanho da cópia, e o modelo do experimento explica por quê: custo fixo, custo de cada chamada, que depende do tamanho do pedaço, e bytes divididos pela banda. Tudo o que mostrei sai de um comando, a partir '
           'dos dados brutos, num ambiente fixado; os arquivos estão no pacote entregue.')
 
     prs.save(str(saida))

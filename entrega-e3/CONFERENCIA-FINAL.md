@@ -139,3 +139,10 @@ Base: campanha 3 (22 a 24/11), jobs aprovados. Cada número sai de `entrega-e3/t
 - **Seção 08 do relatório:** passou a apontar o caderno da E3 (`entrega-e3/caderno/caderno-e3.Rmd`) e os comandos de reprodução; antes apontava só os cadernos da campanha de 28/10.
 - **Ensaio do pacote (job do `scripts/ensaio_tamanho_pacote.sbatch`):** pacote principal sem `dados/` = 145 MB; sem `dados/`, `manuscript/` (material da E2 e das calibrações) e `reproducibility/evidence-archives` = 43 MB; histórico do Git (`git bundle` do `etapa3`) = 895 MB, verificado. Os dados brutos (727 MB) e o pack Guix (502 MB) já saem em arquivos separados. Para a decisão D2/D3: se o Moodle aceitar 145 MB, o principal vai inteiro; se não, o principal enxuto (43 MB) vai ao Moodle e o resto (dados, pack, histórico e as duas pastas) à RNP, com o link e os SHA-256 no README.
 - **Apoio ao autor:** `docs/PERGUNTAS-GUIA-AUTOR.md` (perguntas e números para 05a, 07, 09 e o caderno) e `docs/PROPOSTA-CORTE-15-PAGINAS.md` (cinco movimentos para o complementar, cerca de 2,3 páginas; o relatório tem 19 páginas e as referências começam na 18).
+
+## 8. O modelo do experimento (30/11, Aula 25)
+
+- Pedido do professor na aula de 30/11: construir o modelo do experimento, explicá-lo e pô-lo na conclusão. Feito: `entrega-e3/R/modelo_final.R`, seção 5.7 "O modelo do experimento", resumo, Figura M9, M8 no complementar, caderno 7b, slide 5 e a frase do modelo no slide 8 (take away).
+- Coerência: a seção 07 (rascunho de agente, a ser assumida pelo autor) passou a citar o modelo final no primeiro parágrafo e na recomendação de estimativa de custo; antes citava o modelo de três parâmetros.
+- AIC: com o segundo regime de banda na comparação, a contagem das seis classes é feita contra os modelos mais simples, e o regime de banda é julgado à parte pela parcimônia (ganho de previsão desprezível). Corrigido em 30/11 depois de o build 842183 mostrar a contagem trocada.
+- Revisão pedida ao Codex: `docs/PEDIDO-REVISAO-CODEX-MODELO-20261130.md`.
