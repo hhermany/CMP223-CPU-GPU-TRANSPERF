@@ -21,6 +21,9 @@ PACK=${CMP223_PACK:-$HOME/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/
 OUT=$HOME/cmp223-entregas/etapa3-final-$T-$C; mkdir -p "$OUT"
 W=$(mktemp -d -p "$HOME" cmp223-pacote-e3-XXXX); V=$(mktemp -d -p "$HOME" cmp223-pacote-e3-XXXX); trap 'rm -rf "$W" "$V"' EXIT
 echo "commit=$CF no=$(hostname) inicio=$(date -u +%FT%TZ)"
+# Marcas de revisão (texto redigido pelo Claude para o autor reescrever; critério FORM: o pacote final não sai com elas)
+MARCAS=$(( $(grep -o '\\rascunho{\|\\acompletar{' report/sections/*.tex | wc -l || true) + $(grep -o '\[REVISAR\]' entrega-e3/caderno/caderno-e3.Rmd | wc -l || true) ))
+[ "$MARCAS" -eq 0 ] || [ "${CMP223_ACEITA_MARCAS:-}" = 1 ] || { echo "PACOTE_COM_MARCAS: $MARCAS marcas de revisão no relatório/caderno; reescrever e tirar antes do pacote final (CMP223_ACEITA_MARCAS=1 só para teste)"; exit 1; }
 [ -n "$(git status --porcelain --untracked-files=no)" ] && echo "aviso: há mudanças não commitadas; o pacote contém só o commit $C"
 [ -f report/relatorio.pdf ] || echo "aviso: report/relatorio.pdf não está no commit; o PDF compilado não entra no pacote"
 git archive --format=tar --prefix=$N/ HEAD | tar -x -C "$W"

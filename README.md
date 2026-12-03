@@ -32,6 +32,21 @@ sbatch entrega-e3/testar-copia-limpa.sbatch        # clona o Git numa pasta nova
 sbatch scripts/empacotar_etapa3_final.sbatch       # pacote .tgz da entrega, conferido extraindo num diretório novo
 ```
 
+### Ferramentas usadas na Etapa 3 (as mesmas citadas no relatório, seção Reprodutibilidade, e no slide 8)
+
+| Ferramenta | Para quê | Onde roda |
+|---|---|---|
+| CUDA (nvcc) e HIP (hipcc) | o benchmark (microbenchmark próprio) | `benchmark/v3/` |
+| Slurm | todos os jobs de medição e de análise, em nó exclusivo | `*.sbatch` |
+| Guix (pack 832008) | todo o R, com versões fixas | `reproducibility/guix-pack-832008/`, `entrega-e3/construir.sbatch` |
+| R + tidyverse (dplyr, tidyr, readr, ggplot2, purrr) | análise, tabelas e figuras | `entrega-e3/R/` |
+| RMarkdown | o caderno da E3, gerado pelo build | `entrega-e3/caderno/caderno-e3.Rmd` |
+| Python 3, só a biblioteca padrão | verificação dos jobs, auditoria dos números, empacotamento | `scripts/`, `analysis/verificar_campanha.py` |
+| Git | versionamento e entrega | branch `etapa3` |
+| LaTeX (template ACM acmsmall) | relatório | `report/` |
+
+Não usados na E3: Snakemake e Nix (só na Etapa 1, `workflow/historico/`, `flake.nix`), Jupyter e Docker.
+
 O R roda no pack Guix fixado, via Slurm (nunca no nó de acesso). Cada número citado no relatório é uma macro gerada por
 `entrega-e3/R/numeros.R`; `scripts/auditar_numeros_digitados.py` reprova o build se houver número de resultado digitado.
 

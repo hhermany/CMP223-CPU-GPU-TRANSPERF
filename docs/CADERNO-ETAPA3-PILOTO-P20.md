@@ -1220,3 +1220,11 @@ campanha 3 (jobs 842776 a 842786, `dados/diagnosticos/relogio-20261202/`); a fic
 parâmetros sem dizer que é o primeiro passo; Snakemake e Nix apareciam como se fossem da E3. Ferramentas da E3 com
 propósito: CUDA/HIP, Slurm, Guix (R), R/tidyverse, RMarkdown, Python stdlib, Git, LaTeX. Não usadas, com motivo:
 Jupyter, Docker, screening fracionário, LOESS, polinômio.
+
+## 03/12/2026: textos do autor redigidos, ferramentas, corte para 15 páginas e relógio (item 44)
+
+A pedido do autor, o Claude redigiu os textos de interpretação (caderno, 05a, 07 e item 5 da seção 9), marcados para o
+autor reescrever. Ferramentas da E3 declaradas iguais no README, no relatório e no slide 8. Corpo do relatório em 15
+páginas, com o que saiu movido para o material complementar. Introdução e discussão alinhadas ao modelo final; H3b
+reformulada por diferença. Relógio: 5 hosts medidos em 02/12, 3 pela sonda de outubro (draco3, poti2, tupi4); beagle,
+grace2 e hype5 com jobs na fila (nós ocupados por outros usuários por 6 a 17 h); o build seguinte inclui o que chegar.

@@ -227,9 +227,9 @@ Plataforma do PCAD & O custo fixo depende do sistema: o mesmo chip AD102 leva \n
 \subsection{Diagnóstico do modelo linear (Aula 24)}\label{sec:diag-modelo}
 Os quatro gráficos de resíduos da Aula~24, para o ajuste ponderado do modelo $t = c_0 + \alpha K + B/\beta$ em memória pinned, CPU$\rightarrow$GPU, nos jobs de índice ímpar da campanha final (\texttt{entrega-e3/R/modelo.R}). O resumo numérico de todas as combinações está em \texttt{entrega-e3/tabelas/modelo-diagnostico.csv}.
 
-\begin{figure*}[h]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M1-residuo-por-tamanho.pdf}\caption{Resíduo padronizado por tamanho (linearidade). Os resíduos se agrupam por condição, com o mesmo sinal em todos os jobs: é a assinatura de um fator que o modelo não tem (o tamanho de cada pedaço B/K; Figura~\ref{fig:pedaco}), e não de ruído, que espalharia os sinais. Teste 3 da Tabela~\ref{R-tab:residuos}.}\label{fig:res-tamanho}\end{figure*}
+\begin{figure*}[h]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M1-residuo-por-tamanho.pdf}\caption{Resíduo padronizado por tamanho (linearidade). Os resíduos se agrupam por condição, com o mesmo sinal em todos os jobs: é a assinatura de um fator que o modelo não tem (o tamanho de cada pedaço B/K; Figura~\ref{fig:pedaco}), e não de ruído, que espalharia os sinais. Teste 3 da Tabela~\ref{tab:residuos}.}\label{fig:res-tamanho}\end{figure*}
 \begin{figure*}[h]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M2-residuo-qq.pdf}\caption{Quantil-quantil normal dos resíduos padronizados (normalidade).}\label{fig:res-qq}\end{figure*}
-\begin{figure*}[h]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M3-residuo-por-ordem.pdf}\caption{Resíduo padronizado pela ordem de execução dos jobs (independência), um painel por host. Sem tendência nem ondas ao longo da campanha: a forma vista na figura anterior não vem de deriva do nó nem de falta de controle durante a coleta. Teste 1 da Tabela~\ref{R-tab:residuos}.}\label{fig:res-ordem}\end{figure*}
+\begin{figure*}[h]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M3-residuo-por-ordem.pdf}\caption{Resíduo padronizado pela ordem de execução dos jobs (independência), um painel por host. Sem tendência nem ondas ao longo da campanha: a forma vista na figura anterior não vem de deriva do nó nem de falta de controle durante a coleta. Teste 1 da Tabela~\ref{tab:residuos}.}\label{fig:res-ordem}\end{figure*}
 \begin{figure*}[h]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M4-escala-locacao.pdf}\caption{Escala-locação: raiz do módulo do resíduo padronizado pelo tempo ajustado (variância).}\label{fig:res-escala}\end{figure*}
 \begin{figure*}[h]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M8-modelo-final-residuos.pdf}\caption{Resíduo padronizado do modelo escolhido (custo por chamada em seis classes de tamanho do pedaço; Seção~\ref{R-sec:modelo}), por tamanho, memória pinned da CPU para a GPU, jobs aprovados. Comparar com a Figura~\ref{fig:res-tamanho}: os agrupamentos por condição somem; sobra a onda de Poti2 e Tupi4 de 1 a 256~MiB, em que a banda efetiva ainda cresce com o tamanho.}\label{fig:res-final}\end{figure*}
 \begin{figure*}[h]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M5-modelo-predicao-tamanho.pdf}\caption{Modelo em uso no regime do enlace (pinned, CPU$\rightarrow$GPU, K = 1, B de 1 a 256~MiB), um painel por host: média de cada job, modelo, IC95\% da média e intervalo de predição de 95\% (Aula 24).}\label{fig:modelo-tamanho}\end{figure*}
@@ -244,3 +244,97 @@ Um piloto de 20 jobs por configuração (220 jobs) estimou o desvio-padrão entr
 
 \subsection{Comparações entre configurações: o que não foi controlado}\label{sec:comparacoes-detalhe}
 O enlace PCIe e o estado da GPU foram lidos ao fim de cada job, e não durante as cópias; fora das cópias o enlace aparece em Gen1, e no diagnóstico do Cidia, amostrado a cada 100~ms durante as cópias, ficou em Gen3 $\times$16. A diferença de throughput entre hosts com o mesmo enlace mostra por que medir: o Cidia entrega \nVazaoCidia~GB/s e o Saude \nVazaoSaude~GB/s no mesmo Gen3 $\times$16 (\nVazaoSaudeMenosCidia~GB/s de diferença, pinned H2D em 256~MiB), e as especificações não indicariam isso; a causa não foi identificada, mas as hipóteses testáveis sem acesso administrativo foram descartadas (Seção~\ref{sec:enlace} do material complementar). Em quatro hosts a CPU atribuída ao processo estava no nó NUMA oposto ao da GPU, uma escolha fixa e registrada mas não orientada pela topologia; seu efeito foi medido à parte (Seção~\ref{R-sec:ambiente}): pequeno com memória pinned, salvo no Cidia (\nNumaPinnedRelCidia\%) e no Hype5 (\nNumaPinnedRelHypeCinco\%), e grande com memória pageable em D2H no Grace2 (\nNumaPagDifGraceDois~ms a mais em 256~MiB). A causa da alocação anômala do Lunaris não foi identificada. Sem acesso administrativo, parte da configuração que afeta a cópia não pode ser lida nem alterada: o modo do IOMMU na BIOS e a frequência do \emph{uncore}; MaxPayload e MaxReadReq só foram conhecidos no Cidia, lidos pelos administradores a pedido.
+
+% Movido do corpo do relatório no corte para 15 páginas (03/12/2026), sem alteração de conteúdo.
+\subsection{Comparações pinned $\times$ pageable com correção de Holm}\label{sec:holm}
+Esses IC são individuais por condição: sem correção, a pageable é mais rápida em \nContrasteMemoriaNegativo{} das \nContrasteMemoriaTotal{} comparações e a pinned em \nContrasteMemoriaPositivo. Com a correção de Holm, que controla a chance de ao menos um falso positivo em cada família (\nHolmMemTotal{} comparações pinned $\times$ pageable e \nHolmGranTotal{} de K contra K = 1; teste t das médias de job, o mesmo do IC), a pageable continua mais rápida em \nHolmMemPageable{} comparações e a pinned em \nHolmMemPinned, e K maior continua mais lento em \nHolmGranMaisLento. Nas NVIDIA, em H2D até 16~KiB, a pageable é mais rápida após a correção em \nHolmHdoisKUm{} das \nHolmHdoisKUmTotal{} combinações com K = 1 e em \nHolmHdoisKMais{} das \nHolmHdoisKMaisTotal{} com K = 4, 16 e 64.
+
+\begin{figure*}[t]
+\includegraphics[width=\linewidth,height=0.30\textheight,keepaspectratio]{figuras/e3/G1-memoria-b-grandes.pdf}
+\caption{Diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$ medida no mesmo job, como na Figura~\ref{R-fig:pinned} do relatório, de 1~MiB a 256~MiB.}
+\label{fig:pinnedb}
+\end{figure*}
+
+\subsection{O custo de cada chamada e o tamanho do pedaço}\label{sec:pedaco-detalhe}
+O modelo supõe o mesmo $\alpha$ em qualquer tamanho, mas os resíduos se agrupam por condição (Figura~\ref{fig:res-tamanho}). Medido no mesmo job, o acréscimo por chamada adicional, $[t(K) - t(1)]/(K-1)$, muda com o tamanho de cada pedaço, B/K (pinned, CPU$\rightarrow$GPU; Figura~\ref{fig:pedaco} do material complementar). Nas configurações NVIDIA, ele vai de \nPedacoNVIDIAPequenoMin{} a \nPedacoNVIDIAPequenoMax~$\mu$s com pedaços de até 1~KiB e de \nPedacoNVIDIAGrandeMin{} a \nPedacoNVIDIAGrandeMax~$\mu$s com pedaços de 256~KiB ou mais, maior em \nPedacoNVIDIASobe{} das \nPedacoNVIDIATotal. Nas duas AMD, o sentido se inverte: cai de \nPedacoAMDPequenoMin{}--\nPedacoAMDPequenoMax~$\mu$s para \nPedacoAMDGrandeMin{}--\nPedacoAMDGrandeMax~$\mu$s a partir de pedaços de 64~KiB. O tamanho do pedaço é, portanto, um fator que o modelo de três parâmetros não tem. Não é ruído nem falta de controle: o mesmo perfil aparece na campanha de 28/10, feita um mês antes (correlação de \nPedReprodCor{} entre os \nPedReprodPares{} acréscimos das duas campanhas), e os resíduos não têm tendência pela ordem de execução dos jobs. Nas NVIDIA, a mudança de patamar entre pedaços de 16 e 64~KiB coincide com a troca de mecanismo descrita para o driver: abaixo de 24~KiB, os dados vão embutidos no fluxo de comandos; acima, a cópia passa ao motor de DMA~\cite{yan2026nvidia}. Nossas GPUs e drivers são outros; por isso um teste dirigido, com regra registrada antes da coleta (pedaços de 8 a 64~KiB, K = 1, 5 jobs por host, \texttt{workflow/limiar-pedaco-20261126.md}), procurou o maior salto do custo entre pedaços vizinhos (pinned, CPU$\rightarrow$GPU): ele ficou na faixa prevista, de 16 a 32~KiB, em \nLimiarPUmN{} de \nLimiarPUmTotal{} hosts NVIDIA, \nLimiarPUmLista; nos outros, \nLimiarPUmOutros. O critério registrado pedia 3 dos 4, então a troca de mecanismo do driver fica como explicação compatível, não confirmada. Nas AMD, desligar o motor de DMA (\texttt{HSA\_ENABLE\_SDMA=0}) muda o degrau entre pedaços de 16 e 64~KiB (\nLimiarPDoisLista), mas não o elimina, como a regra registrada exigia: o motor de DMA participa do degrau sem explicá-lo sozinho, e a causa fica em aberto. Com o custo por chamada dependente da classe de tamanho do pedaço, o modelo tem AIC menor em \nPedModMelhorAIC{} das \nPedModTotal{} combinações de host e direção e erra menos nos jobs que o ajuste não viu em \nPedModMelhorErro; nas AMD, o erro mediano cai para \nPedModErroAMDMin\% a \nPedModErroAMDMax\% (\texttt{modelo-pedaco-comparacao.csv}; investigação em \texttt{docs/INVESTIGACAO-RESIDUOS-20261126.md}).
+
+\subsection{Modelo de três parâmetros, diagnóstico e uso}\label{sec:modelo-detalhe}
+\paragraph{Primeiro passo: o modelo de três parâmetros.} Para cada configuração, memória e direção, o modelo $t = c_0 + \alpha K + B/\beta$ é uma regressão linear nos parâmetros (Aula~23): $c_0$ é o intercepto (custo fixo), $\alpha$ o coeficiente de $K$ (custo de cada chamada) e $1/\beta$ o coeficiente de $B$ (tempo por byte). O projeto controla $B$ e $K$ e mede o tempo com ruído; por isso o ajuste é por mínimos quadrados em $t$. O tempo vai de microssegundos a centenas de milissegundos e o ruído é relativo, o que deixaria os resíduos em funil; seguindo o remédio da Aula~25 para a heterocedasticidade, o ajuste é ponderado, com peso $1/t^2$. A unidade é a média de cada job aprovado em cada condição; o ajuste usa os jobs de índice ímpar e o erro de previsão é medido nos de índice par, que o ajuste não viu (\texttt{entrega-e3/R/modelo.R}).
+
+Com memória pinned, $\alpha$ fica entre \nModAlfaMin{} e \nModAlfaMax~$\mu$s por chamada e $\beta$ entre \nModBetaMin{} e \nModBetaMax~GB/s. O erro relativo mediano nos jobs retidos fica entre \nModErroNVIDIAHtwoDMin\% e \nModErroNVIDIAHtwoDMax\% em H2D e entre \nModErroNVIDIADtwoHMin\% e \nModErroNVIDIADtwoHMax\% em D2H nos hosts NVIDIA, e entre \nModErroAMDMin\% e \nModErroAMDMax\% nas GPUs AMD (Tabela~\ref{tab:modelo}). Um $R^2$ alto não valida o modelo (Aula~24); por isso, antes de usar os intervalos dos coeficientes, conferimos os quatro gráficos de resíduos da Aula~24 (material complementar, Figuras~\ref{fig:res-tamanho} a~\ref{fig:res-escala}): resíduo por tamanho (linearidade), quantil-quantil (normalidade), resíduo pela ordem de execução dos jobs (independência) e escala-locação (variância). Em pinned H2D, no máximo \nModResAcimaDoisMax\% dos resíduos padronizados passam de $\pm 2$, a correlação entre resíduo e ordem de execução fica em até \nModCorOrdemMaxAbs{} em valor absoluto, e a maior distância de Cook (pontos influentes) é \nModCookMax.
+
+\paragraph{Os resíduos acusam o experimento ou o modelo?} Resíduo é a medida menos a previsão e mistura duas fontes: erro do experimento (ruído, deriva do nó ao longo da campanha, falta de controle) e erro do modelo (o sistema faz algo que a fórmula não descreve). Os resíduos do modelo de três parâmetros têm forma (Figura~\ref{fig:res-tamanho}). Para separar as duas fontes, fizemos os cinco testes da Tabela~\ref{tab:residuos}; para cada um, o resultado que acusaria o experimento foi escrito antes de olhar o resultado. Os cinco apontam para o modelo: nenhum job é descartado por causa dos resíduos, e o modelo ganha o fator que faltava, o tamanho de cada pedaço B/K (Seção~\ref{R-sec:granularidade}; \texttt{docs/INVESTIGACAO-RESIDUOS-20261126.md}).
+
+\begin{table}[h]
+\caption{Os resíduos com forma vêm do experimento ou do modelo? Cinco testes, com o resultado que acusaria o experimento escrito antes de olhar o resultado. Campanha final, jobs aprovados, memória pinned.}
+\label{tab:residuos}
+\small
+\begin{tabular}{p{0.30\linewidth}p{0.27\linewidth}p{0.33\linewidth}}
+\toprule
+Teste & Acusaria o experimento se\ldots & Resultado \\ \midrule
+1. Resíduo pela ordem de execução dos jobs, 11 hosts (Figura~\ref{fig:res-ordem}) & houvesse tendência ao longo da campanha & sem tendência; $|\rho| \le$ \nModCorOrdemMaxAbs \\
+2. Verificação de cada job (R1/R2, fixadas antes) & muitos jobs reprovados, com viés & \nVerReprovados{} de \nVerJobs{} reprovados, sem deslocar a média (Seção~\ref{R-sec:verificacao}) \\
+3. Jobs diferentes na mesma condição & os resíduos tivessem sinais espalhados & mesmo sinal em \nResSinalConcMediana\% dos jobs, em mediana, nas \nResSinalCond{} condições com resíduo médio de 1 desvio ou mais \\
+4. A forma se repete numa campanha independente? & não se repetisse (ruído não se repete) & repete: correlação de \nPedReprodCor{} com a campanha de 28/10 (\nPedReprodPares{} pares) \\
+5. Pôr o fator suspeito no modelo melhora a previsão dos jobs que o ajuste não viu? & não melhorasse (seria sobreajuste) & AIC menor em \nPedModMelhorAIC{} de \nPedModTotal; erro menor em \nPedModMelhorErro{} de \nPedModTotal \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{O host muda o custo fixo e a banda.} Com o host como fator categórico (Aula~25, exemplo das duas redes), o modelo com interação $(K + B) \times \mathit{host}$, em que cada host tem o seu custo fixo e a sua banda, foi comparado ao aditivo, em que os hosts só deslocam o tempo. A interação é necessária nas quatro combinações de memória e direção (teste F entre modelos aninhados, $F \ge$ \nModInteracaoFMin, $p$ \nModInteracaoPMax; AIC menor com interação em \nModInteracaoAICMenor{} de 4). É a forma estatística de dizer que a ordem dos hosts muda com o tamanho e de justificar a leitura do ranking em cada condição (Seção~\ref{R-sec:ranking}).
+
+\paragraph{Memória pageable: dois regimes.} Com memória pageable, um único modelo erra mais. Um modelo com dois regimes de tamanho, com o corte escolhido por AIC nos jobs de ajuste, é melhor que o de um regime em \nModRegimesMelhor{} das \nModRegimesTotal{} combinações de host e direção (teste F, $p$ menor que 1\%; \texttt{modelo-regimes-pageable.csv}).
+
+\paragraph{Uso do modelo.} O modelo serve para estimar o custo de uma cópia dentro da faixa medida (1~KiB a 256~MiB, $K$ de 1 a 64). Para a próxima cópia, vale o intervalo de predição, mais largo que o IC da média, porque inclui o ruído de uma execução (Aula~24). As Figuras~\ref{fig:modelo-tamanho} e~\ref{fig:modelo-chamadas} do material complementar mostram, para cada um dos onze hosts, as médias de job, o modelo, o IC da média e o intervalo de predição, no regime do enlace (B de 1 a 256~MiB) e no das chamadas (K de 1 a 64 em 1~KiB). Fora da faixa, o modelo não foi validado.
+
+\begin{table}[h]
+\caption{Modelo $t = c_0 + \alpha K + B/\beta$ com memória pinned (campanha final, jobs aprovados), ajustado por mínimos quadrados ponderados (peso $1/t^2$) nos jobs de índice ímpar: custo de cada chamada adicional $\alpha$ com IC95\% (\texttt{confint}), throughput de saturação $\beta$ e erro relativo mediano da previsão nos jobs de índice par.}
+\label{tab:modelo}
+\small
+\input{tabelas/e3/modelo}
+\end{table}
+
+\subsection{Configuração média}\label{sec:configmedia}
+A Aula 20 usa a mediana para descrever uma configuração típica. Testamos se um ``host médio'', a média das onze médias de host, representa algum host real. O critério, fixado antes de ver o resultado, foi um host ficar a até $\pm$10\% desse valor.
+\begin{itemize}
+\item Em \nConfMediaSemHost{} das 160 condições, nenhum host fica a $\pm$10\% do host médio; em mediana, só um.
+\item Em 1~KiB, o host médio leva \nCfgUmKiBMedia~$\mu$s, entre \nCfgUmKiBMin{} (\nCfgUmKiBMinHost) e \nCfgUmKiBMax{} (\nCfgUmKiBMaxHost), e nenhum host real fica a $\pm$10\% dele (Tabela~\ref{tab:configmedia} do material complementar).
+\item A mediana dos onze é sempre um host real, mas sete hosts diferentes ocupam esse lugar, conforme a condição.
+\end{itemize}
+Como a pergunta é qual host copia mais rápido, mantemos os hosts separados em todos os resultados.
+
+
+\subsection{Recomendações à administração do PCAD}\label{sec:admin-pcad}
+No Beagle, a GPU 05:00.0 está num slot de 8 lanes e entrega 3,17~GB/s, contra 6,22~GB/s da outra GPU do nó (42:00.0), num slot de 16 (diagnóstico de 01/11, material complementar); e as duas GPUs operam em Gen2, embora as portas aceitem Gen3 (o mesmo vale para o Draco3). Vale verificar a configuração desses nós, e quem usa o Beagle deve preferir a GPU 42:00.0. No Cidia, as duas GPUs entregam \nVazaoFichaCidia~GB/s em Gen3 $\times$16 com o motor de cópia, mas um kernel lendo a memória do host chega a 11,7~GB/s pelo mesmo enlace; o MaxReadReq (512 bytes) não explica a diferença, e o MaxPayload está em 128 bytes, embora as GPUs aceitem 256; vale verificar a configuração de PCIe e do driver dessa plataforma, e quem precisa de throughput alto nesse nó pode copiar por um kernel que lê a memória pinned do host. Usuários de nós com várias GPUs também devem registrar o Bus ID da GPU efetivamente usada, como fizemos.
+
+\subsection{Quanto confiar no ranking}\label{sec:confianca}
+O IC por si só não responde a três perguntas, que verificamos à parte nos jobs aprovados (\texttt{entrega-e3/R/robustez.R}).
+\begin{itemize}
+\item \emph{Um único job decide o resultado?} Retiramos um job de cada vez. A maior mudança de uma média foi de \nLooMax\%, no \nLooMaxHost{} em \nLooMaxCond, pela retirada do job de índice \nLooMaxJob; a mudança mediana foi de \nLooMediana\%. Em \nLiderEstavelUmJob{} das 160 condições, nenhuma retirada isolada de um job, de qualquer host, troca o líder. Nas \nLiderSensivelUmJob{} exceções, os pares líder e segundo são: \nLiderSensivelPares. Um critério mais conservador, que combina a pior retirada do líder com a melhor do segundo, sinaliza \nLiderSinalizadoCombinado{} condições (\texttt{robustez-lider.csv}).
+\item \emph{As médias de job são independentes?} O IC t supõe que sim. A autocorrelação de lag~1 das médias de job, na ordem de execução, passou do limite de 1\% em \nLagDependentes{} das 1.760 combinações, contra cerca de \nLagEsperado{} esperadas por acaso. Os hosts com 5 ou mais das 160 combinações dependentes (o esperado por acaso, a 1\%, é menos de 2 por host) são: \nLagHostsExcesso. Nesses casos as médias derivam ao longo da campanha, e o IC subestima a incerteza.
+\item \emph{A meta de precisão foi atingida?} Em \nMetaAtingida{} das 1.760 combinações, sim. As \nMetaFalhas{} exceções estão listadas em \texttt{entrega-e3/tabelas/precisao-falhas.csv}, com semi-amplitude de até $\pm$\nFalhasPrecisaoPior\%; \nFalhasPrecisaoLider{} delas são 1º lugar. Por host: \nFalhasPorHost.
+\end{itemize}
+
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figuras/e3/P1-picos-condicao-anterior.pdf}
+\caption{Exemplo de dois picos associados à condição anterior: todas as medidas dos jobs aprovados de uma condição, separadas pelo tamanho da cópia feita logo antes no mesmo job. O eixo começa em zero.}
+\label{fig:picos}
+\end{figure}
+
+\subsection{Aquecimento}\label{sec:aquecimento}
+Cada condição tem 5 execuções de aquecimento fora da janela cronometrada. Além disso, o número de passadas completas de aquecimento pela grade antes das medidas foi escolhido por um piloto, pelo método de remoção do transiente de Jain (cap.~25), com o critério registrado antes do cálculo: o resultado foi zero passadas nos cinco hosts do piloto. A 1ª repetição medida ainda tem mais medidas extremas que as outras (Figura~\ref{fig:aquecimento} do material complementar): \nAqTaxaRepUm\%, contra uma mediana de \nAqTaxaOutras\% nas repetições 2 a 30. Uma medida é extrema quando fica acima de $Q_3 + 3\,\mathrm{IQR}$ da mesma condição no mesmo job. Para medir o efeito disso, refizemos médias, ICs e ranking sem a 1ª repetição:
+\begin{itemize}
+\item a posição de cada host fica igual em \nAqPosicoesIguais{} das 1.760 combinações, e o 1º lugar, em \nAqLiderIgual{} das 160 condições;
+\item \nAqDentroIC{} das 1.760 médias ficam dentro do IC original, e a maior mudança é de \nAqMudancaMax\%.
+\end{itemize}
+O resultado principal mantém as 30 repetições, como no plano registrado antes da coleta, e a sensibilidade fica declarada aqui.
+
+
+
+\subsection{Direção por host}\label{sec:direcao-detalhe}
+A direção responde por no máximo \nAlocDMax\% da variação, mas tem efeito sistemático nos tamanhos grandes (Figura~\ref{fig:direcao} do material complementar, diferença $t_{\mathrm{D2H}} - t_{\mathrm{H2D}}$ pareada no mesmo job). Com memória pinned, em 256~MiB, D2H é mais rápido em \nDirPinnedDtwoHMaisRapido{} das \nDirPinnedNVIDIAxSeis{} configurações NVIDIA x86, por \nDirPinnedMin{} a \nDirPinnedMax~ms (\nDirPinnedMaxHost). Com memória pageable, a direção depende do host; a diferença $t_{\mathrm{D2H}} - t_{\mathrm{H2D}}$ em 256~MiB é: \nDirPageableLista. No Grace2 a assimetria vem da afinidade (experimento de afinidade de 01/11): com uma CPU do nó da GPU, a cópia pageable D2H de 256~MiB leva \nNumaPagLocalGraceDois~ms, contra \nNumaPagCpuZeroGraceDois~ms com a CPU 0, e passa a ser mais rápida que a H2D (\nNumaPagLocalHtwoDGraceDois~ms; Seção~\ref{R-sec:ambiente}). Poti2 e Tupi4 têm um só soquete, e lá a assimetria não vem da afinidade. Quem move dados nos dois sentidos com memória pageable não deve supor custos simétricos.
+
+
+

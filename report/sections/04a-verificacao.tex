@@ -13,11 +13,4 @@ Onde a taxa de reprovação é alta, o padrão é o mesmo: o tempo cai ao longo 
 
 A escolha entre a base só com jobs aprovados e a base com todos os jobs quase não mexe no resultado: o líder é o mesmo em \nLiderIgualAprovadosTodos{} das 160 condições, e a posição de cada host é a mesma em \nPosicoesIguaisAprovadosTodos{} das 1.760 combinações. Com os jobs aprovados, a meta de precisão (IC95\% de até $\pm$5\% da média) foi atingida em \nMetaAtingida{} das 1.760 combinações.
 
-\paragraph{Aquecimento.} Cada condição tem 5 execuções de aquecimento fora da janela cronometrada. Além disso, o número de passadas completas de aquecimento pela grade antes das medidas foi escolhido por um piloto, pelo método de remoção do transiente de Jain (cap.~25), com o critério registrado antes do cálculo: o resultado foi zero passadas nos cinco hosts do piloto. A 1ª repetição medida ainda tem mais medidas extremas que as outras (Figura~\ref{C-fig:aquecimento} do material complementar): \nAqTaxaRepUm\%, contra uma mediana de \nAqTaxaOutras\% nas repetições 2 a 30. Uma medida é extrema quando fica acima de $Q_3 + 3\,\mathrm{IQR}$ da mesma condição no mesmo job. Para medir o efeito disso, refizemos médias, ICs e ranking sem a 1ª repetição:
-\begin{itemize}
-\item a posição de cada host fica igual em \nAqPosicoesIguais{} das 1.760 combinações, e o 1º lugar, em \nAqLiderIgual{} das 160 condições;
-\item \nAqDentroIC{} das 1.760 médias ficam dentro do IC original, e a maior mudança é de \nAqMudancaMax\%.
-\end{itemize}
-O resultado principal mantém as 30 repetições, como no plano registrado antes da coleta, e a sensibilidade fica declarada aqui.
-
-
+\paragraph{Aquecimento.} Cada condição tem 5 execuções de aquecimento fora da janela cronometrada, e o número de passadas completas antes das medidas, escolhido por piloto pelo método de remoção do transiente de Jain (cap.~25), foi zero. Sem a 1ª repetição medida, o 1º lugar fica igual em \nAqLiderIgual{} das 160 condições e a maior mudança de média é de \nAqMudancaMax\% (Seção~\ref{C-sec:aquecimento} do material complementar).

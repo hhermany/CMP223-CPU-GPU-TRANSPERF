@@ -1,0 +1,4 @@
+host=sirius job=842785 utc=2026-12-03T01:59:44Z commit=12820370be50fed6e229527eda20bd9ecc26192f clocksource=tsc cxx=12.2.0
+rodada=1 is_steady=1 declared_resolution_ns=1 empty_pair_min_positive_ns=10 empty_pair_median_ns=20 empty_pair_p99_ns=30 zero=0 negative=0
+rodada=2 is_steady=1 declared_resolution_ns=1 empty_pair_min_positive_ns=10 empty_pair_median_ns=20 empty_pair_p99_ns=30 zero=0 negative=0
+rodada=3 is_steady=1 declared_resolution_ns=1 empty_pair_min_positive_ns=10 empty_pair_median_ns=20 empty_pair_p99_ns=30 zero=0 negative=0

@@ -25,7 +25,7 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 6 | Precisão por host só com jobs aprovados (meta ±5%) | Aula 21 | `tabelas/precisao-por-host.csv` | ✔ campanha 3, build 841833 · meta em 1.751 de 1.760 |
 | 7 | Verificação das medidas: gráficos V1-V4 e taxa de rejeição | Aula 22 | `dados/<campanha>/verificacao-*.png` | ✔ campanha 3, build 841833 · verificação dentro do job: 57 de 485 reprovados e repostos |
 | 8 | Caderno final Rmd (código + interpretação do Henrique) | Critério LIT | — | pronta para revisão (29/11): `caderno/caderno-e3.Rmd` completo (seções 1 a 10: pergunta, verificação, forma, ranking, competição, dois picos, configuração média, diferenças no mesmo job, NUMA, modelo, testes registrados, reprodução, achados), tema comum e eixos desde zero · falta o texto do autor nos campos "Interpretação do autor" |
-| 9 | Relatório ACM: resposta da E3 integrada, compila sem erro, no máximo 15 páginas sem as referências | Critérios RESUL, RELAT, FORM; decisão do autor (15 páginas) | `report/relatorio.tex` + `report/material-complementar.tex` | em andamento: corpo com ~16,3 páginas (era 31). O que saiu foi para o material complementar, sem perda. O resto do corte vem da reescrita do autor: Discussão até 1 página, Conclusões até 0,75, Uso de IA até 0,75 |
+| 9 | Relatório ACM: resposta da E3 integrada, compila sem erro, no máximo 15 páginas sem as referências | Critérios RESUL, RELAT, FORM; decisão do autor (15 páginas) | `report/relatorio.tex` + `report/material-complementar.tex` | pronta para revisão (03/12): corpo em 15 páginas (referências começam no topo da página 16), compila sem referência indefinida; o que saiu foi para o material complementar (23 páginas), sem perda: Holm e G1b, detalhe do pedaço, modelo de 3 parâmetros com os 5 testes e o uso, confiança no ranking, P1, aquecimento, direção por host, configuração média, administração do PCAD. PDF em `report/relatorio.pdf` e `report/material-complementar.pdf` |
 | 10 | Slides: refazer com a identidade visual da E1/E2 e a pergunta de pesquisa | Crítica do Henrique, 21/11 | `slides/` | refeitos sobre o deck da E2; 29/11: figuras de slide com letra maior (D1s, F10s), slide 7 em 14 pt, 6 itens de IA no slide 8 · pronta para revisão |
 | 11 | Pacote .tgz final conferido numa cópia limpa | Entrega | `scripts/empacotar_etapa3_final.sbatch` | teste PACOTE_OK (job 841385, commit 8f62549: hashes, dados brutos, reexecução e 130 citações) · falta só `report/relatorio.pdf`, depois das seções 07 e 09 do autor; então refazer |
 | 12 | COV, quartis e SIQR junto de toda média e mediana | Aula 20 | `tabelas/tabela-dispersao.tex`, `tabelas/dispersao-host-condicao.csv`, `tabelas/dispersao-por-host.csv` | ✔ campanha 3, build 841833 |
@@ -39,7 +39,7 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 21 | Robustez do ranking: influência de um job, dependência entre jobs, lista das falhas de precisão | Aulas 21 e 22 | `R/robustez.R` → `tabelas/robustez-*.csv`, `tabelas/precisao-falhas.csv` | ✔ campanha 3, build 841833 · no relatório (5.1) e no caderno (4b) |
 | 22 | Histogramas sem compressão pelos extremos (janela do quantil 0,5% ao 99,5%, contagem fora) e sensibilidade a 20 e 80 classes | Aula 19 (largura de classe); Aula 20 | `figuras/F2-*`, `figuras/F2c-*` | ✔ campanha 3, build 841833 |
 | 23 | Ranking com os experimentos visíveis: média de cada job como ponto (`geom_jitter`), junto da média e do IC | Anotação de aula de 18/11 | `figuras/F1-*` | pronta para revisão · F10 no corpo (seção 5.1) mostra cada job como ponto, com média, IC95% e 1º grupo (Welch, Holm nos 55 pares); atlas A10 com os 10 tamanhos; commit dc5c2e3 |
-| 24 | Declaração de uso de IA com os 6 itens do enunciado, no relatório e na apresentação | `Projeto.pdf`, seção 5.3 | `report/`, `slides/` | pendente (rascunho do autor) |
+| 24 | Declaração de uso de IA com os 6 itens do enunciado, no relatório e na apresentação | `Projeto.pdf`, seção 5.3 | `report/`, `slides/` | rascunho escrito pelo Claude (03/12), marcado em azul (`\rascunho`) para o autor revisar: item 5 (verificação humana) e item 6 atualizado; slide 8 com os 6 itens |
 | 25 | Gráficos em R gerados no próprio workflow para validar cada experimento: sequência, lag, histograma, QQ e perfil por repetição, com a decisão R1/R2 na figura | Anotação de aula de 18/11; Aula 22 | `analysis/graficos_verificacao_job.R`, chamado por `scripts/executar_piloto_v3.py` (plano com `verificacao.graficos`) | pronta para revisão · testado no PCAD (jobs 839508 e 839509) |
 | 16 | Campanha 2: verificação, comparação com a de 28/10, precisão com aprovados, refazer 1-15 | Aula 22; decisão de 21/11 | — | interrompida em 21/11 (aquecimento misturado aos dados); substituída pela campanha 3, item 29 |
 | 26 | Aquecimento fora dos dados formais: R passadas completas pela grade, gravadas só em `warmup-rounds.csv` (benchmark v3.1) | Aula 22 (réplicas independentes); decisão do autor de 21/11 | `benchmark/v3/`, `scripts/validar_aquecimento.py`, `benchmark/v3/validar-aquecimento.sbatch` | ✔ validado em GPU: blaise 839480/839505 (CUDA), sirius 839481/839506 (HIP) |
@@ -112,3 +112,19 @@ Corrigido: (1) projeto experimental da campanha final gerado e conferido no buil
 seção 3); (3) ficha e abertura da seção 5 dizem que o modelo de 3 parâmetros é o primeiro passo; (4) Snakemake, Nix e o
 reprodutor da E2 marcados como históricos; (5) caderno com o projeto na seção 2 e numeração 7a/7b; (6) histogramas
 em fração das medidas (checklist da Aula 19). Estado: pronta para revisão.
+
+## Item 44 (03/12): textos do autor redigidos, ferramentas explícitas, corte para 15 páginas, relógio
+
+Pedido do autor (03/12): o Claude escreve os textos de interpretação, marcados para ele reescrever; as ferramentas da
+E3 explícitas e iguais no README, no relatório e nos slides; nada pendente.
+- Textos: 18 campos do caderno (`[REVISAR]`), conclusões (seção 07), interpretação da forma das medidas (05a) e item 5 da
+  seção 9 (`\rascunho`, em azul). Números do caderno lidos de `numeros.csv` (nada digitado).
+- Ferramentas: tabela no `README.md`, parágrafo na seção Reprodutibilidade do relatório e linha no slide 8, com a mesma
+  lista (CUDA/HIP, Slurm, Guix, R/tidyverse, RMarkdown, Python stdlib, Git, LaTeX; Snakemake e Nix só na E1).
+- Corte: corpo em 15 páginas (item 9). Coerência com o modelo final na introdução, na discussão e nas hipóteses (H3b por
+  diferença, não razão).
+- Relógio: `scripts/relogio_importar_sondas.py` importa a sonda de outubro para hosts ainda sem medida de 02/12; os jobs
+  na fila completam os 11 hosts sozinhos no próximo build (a frase da seção 3 diz quantos hosts foram medidos).
+- Trava: `empacotar_moodle.sbatch` avisa e `empacotar_etapa3_final.sbatch` recusa pacote com marcas de revisão.
+Estado: pronto para o autor revisar os textos marcados.
+

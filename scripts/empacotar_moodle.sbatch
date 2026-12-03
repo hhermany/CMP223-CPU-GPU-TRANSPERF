@@ -17,6 +17,9 @@
 set -eu
 CF=$(git rev-parse HEAD); C=${CF:0:7}; T=$(date -u +%Y%m%dT%H%MZ); N=CMP223-Etapa3-HenriqueHermany-$T-$C
 OUT=$HOME/cmp223-entregas/moodle-$T-$C; mkdir -p "$OUT"
+# Marcas de revisão (texto redigido pelo Claude para o autor reescrever; critério FORM: o pacote final não sai com elas)
+MARCAS=$(( $(grep -o '\\rascunho{\|\\acompletar{' report/sections/*.tex | wc -l || true) + $(grep -o '\[REVISAR\]' entrega-e3/caderno/caderno-e3.Rmd | wc -l || true) ))
+[ "$MARCAS" -eq 0 ] || echo "AVISO: $MARCAS marcas de revisão no relatório/caderno (\\rascunho, \\acompletar, [REVISAR]); o autor reescreve e tira as marcas antes da entrega"
 W=$(mktemp -d -p "$HOME" cmp223-moodle-XXXX); V=$(mktemp -d -p "$HOME" cmp223-moodle-XXXX); trap 'rm -rf "$W" "$V"' EXIT
 LIMITE=$((13 * 1024 * 1024))
 echo "commit=$CF no=$(hostname)"

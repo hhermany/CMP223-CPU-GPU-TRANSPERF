@@ -14,7 +14,9 @@
 \long\def\acompletar#1{\begingroup\color{red}[A COMPLETAR: #1]\endgroup}
 % Todo número do texto vem de tabelas/e3/numeros.tex, gerado por entrega-e3/R/numeros.R (construir.sbatch).
 \input{tabelas/e3/numeros}
-\long\def\rascunho#1{\begingroup\color{blue}[RASCUNHO para o autor reescrever com as próprias palavras:] #1\endgroup}
+% \rascunho: texto redigido pelo Claude a pedido do autor (03/12), em azul, para o autor revisar e reescrever com as próprias palavras.
+% O pacote final não sai com \rascunho nem \acompletar (scripts/empacotar_*.sbatch avisam).
+\long\def\rascunho#1{\begingroup\color{blue}#1\endgroup}
 
 \title{Custo de transferências entre RAM e GPU: um estudo experimental em onze configurações do PCAD}
 \author{Henrique Hermany}

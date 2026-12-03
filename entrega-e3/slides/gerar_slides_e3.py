@@ -254,12 +254,12 @@ def montar(saida):
         ('Cópias pequenas: agrupe. Cópias grandes: use memória pinned. Comparar máquinas: meça, não use a ficha técnica.', BRANCO, False, 15)], fundo=ESCURO)
     texto(s, X0, Emu(3500000), W, Emu(2600000), [
         ('Reproduzir tudo com um comando', VERMELHO, True, 16),
-        ('sbatch entrega-e3/construir.sbatch dados/campanhas/campanha3-20261122', ESCURO, True, 15),
-        ('R no ambiente Guix fixado (reproducibility/guix-pack-832008/, workflow/rscript-guix.sbatch); caderno RMarkdown em entrega-e3/caderno/.', ESCURO, False, 14),
+        ('sbatch entrega-e3/construir.sbatch', ESCURO, True, 15),
+        ('Ferramentas: CUDA/HIP (benchmark) · Slurm (todos os jobs) · Guix (todo o R) · R/tidyverse · RMarkdown (caderno) · Python (só biblioteca padrão) · Git · LaTeX', ESCURO, False, 14),
         ('Uso de IA (os 6 itens do enunciado; detalhe na Seção 9 do relatório)', VERMELHO, True, 14),
         ('(1) Claude Code e ChatGPT/Codex; (2) autonomia supervisionada, cada passo em commit; (3) dados: o repositório e os '
          'dados brutos do PCAD; (4) só entra o que o pipeline reproduz; (5) conferi cada número e figura; (6) scripts, figuras '
-         'e rascunhos com IA; interpretação e decisões minhas.', ESCURO, False, 14)])
+         'e rascunhos dos textos com IA; revisão, decisões e interpretação final minhas.', ESCURO, False, 14)])
     notas(s, '60 s', 'Resumo: a máquina mais rápida depende do tamanho da cópia, e o modelo do experimento explica por quê: custo fixo, custo de cada chamada, que depende do tamanho do pedaço, e bytes divididos pela banda. Tudo o que mostrei sai de um comando, a partir '
           'dos dados brutos, num ambiente fixado; os arquivos estão no pacote entregue.')
 
