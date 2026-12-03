@@ -131,3 +131,11 @@ Estado: pronto para o autor revisar os textos marcados.
   c1, reescritos sem número digitado), commit 9b724b5 com os PDFs; relógio em 10 de 11 hosts (grace2 na fila). Resíduos
   M1-M4 e M8 do complementar passaram a PNG (commit 424e4ac): o pacote Moodle 842856 ficou em 12,2 MB, `PACOTE_MOODLE_OK`.
 
+
+## Item 45 (03/12, noite): relogio nos 11 hosts, cola gerada pelo build, eixos e revisao
+
+- Build 843000: RELOGIO_OK com os 11 hosts (grace2, draco3 e poti2 medidos; so o tupi4 usa a sonda de outubro); frase da secao 3 reescrita para qualquer contagem.
+- Cola da apresentacao gerada pelo build: `scripts/gerar_cola.py` + `entrega-e3/cola/COLA-template.md` -> `entrega-e3/COLA-APRESENTACAO.md` (68 macros; falha se faltar macro). A cola de 29/11 da CONFERENCIA-FINAL tinha numeros defasados (slide 5) e foi substituida por um ponteiro.
+- `docs/regras/auditoria-eixos.md` (R-020): mapa das figuras em uso, M8, M9, P1, P2, D1, histogramas em fracao e os percentuais que ficam no texto, com a justificativa.
+- Pedido unico de revisao ao Codex: `docs/PEDIDO-REVISAO-CODEX-20261203.md`.
+Estado: pronta para revisao.

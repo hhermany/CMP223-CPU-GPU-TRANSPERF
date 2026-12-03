@@ -94,44 +94,9 @@ Legenda: **✔** feito e conferido · **⏳** feito, aguardando revisão ou um p
 
 ## 6. Cola dos achados para a apresentação (decorar)
 
-Base: campanha 3 (22 a 24/11), jobs aprovados. Cada número sai de `entrega-e3/tabelas/` (arquivo entre parênteses).
-
-### A resposta que faltou na E2: qual placa copia mais rápido?
-
-"**Depende do tamanho da cópia.** Com memória pinned, da CPU para a GPU, numa chamada: **Poti2 de 1 KiB a 64 KiB** (3,60 µs em 1 KiB), **Tupi4 em 256 KiB**, **Grace2 de 1 MiB a 16 MiB** (49,2 µs em 1 MiB) e **Sirius de 64 MiB a 256 MiB** (9,59 ms em 256 MiB, 28,0 GB/s)." (`ranking-host-condicao.csv`)
-
-- **Por quê:** em cópias pequenas manda o custo fixo de cada chamada; em grandes, a largura do enlace (Gen4 ×16).
-- **As AMD são o extremo:** Lunaris e Sirius são as mais lentas em 1 KiB (cerca de 41 µs) e as mais rápidas em 256 MiB.
-- **Se perguntarem da outra direção:** da GPU para a CPU, com pinned, de 1 MiB a 256 MiB quem lidera é a Lunaris.
-- **Nas 160 condições:** Poti2 é 1ª em 86, Grace2 em 23, Lunaris em 23, Tupi4 em 16 e Sirius em 12. Beagle, Draco3, Blaise, Cidia, Hype5 e Saude não lideram nenhuma (`lideres.csv`).
-- **O 1º se distingue do 2º?** Em 134 das 160 condições, sim; nas outras 26 a diferença não foi detectada (não é empate) (`decisoes-ranking.csv`).
-
-### Slide por slide: a frase e o número
-
-| Slide | Frase | Número para ter na ponta da língua |
-|---|---|---|
-| 1 | A pergunta é a da proposta; a resposta direta é "depende do tamanho". | as quatro faixas acima |
-| 2 | 11 máquinas, 160 condições sorteadas a cada repetição, 30 vezes por job; a réplica é o job. | de 9 a 115 jobs aprovados por máquina, dimensionados por piloto |
-| 3 | Cada job é conferido no próprio nó, por conta, não por olho nem por IA. | 57 de 485 reprovados (11,8%) e repostos; meta de ±5% em 1.751 de 1.760 combinações |
-| 4 | O líder muda com o tamanho. | Poti2 3,60 µs em 1 KiB; Sirius 9,59 ms em 256 MiB |
-| 5 | Os resíduos tinham forma: o problema era do modelo, não do experimento; faltava o tamanho de cada pedaço B/K. | modelo com o pedaço: erro menor em 21 de 22 combinações |
-| 6 | Pinned compensa no grande; dividir no pequeno custa caro. | pinned economiza de 2,63 a 49,5 ms em 256 MiB (CPU→GPU); até 16 KiB nas NVIDIA a pageable é mais rápida por 0,16 a 1,51 µs; dividir 1 KiB em 64 chamadas custa de 207 µs a 1,31 ms a mais |
-| 7 | Seis dificuldades, cada uma com a solução e o arquivo. | |
-| 8 | Meça na sua máquina e escolha pelo tamanho; tudo sai de um comando. | `sbatch entrega-e3/construir.sbatch` |
-
-### Perguntas prováveis e a resposta curta
-
-- **"Por que o eixo começa em zero?"** Porque com a origem fora do zero a diferença entre máquinas parece maior ou menor do que é (Aula 19, Jain).
-- **"Por que não usou razão?"** Uma razão muda de conclusão conforme a referência (Aula 2, jogos de razão); por isso as comparações são por diferença no mesmo job (Aula 21, blocking).
-- **"Por que média e não mediana?"** O total importa (o tempo de cópia soma), e o histograma veio antes. A mediana vai ao lado: o líder é o mesmo nas duas em 157 de 160 condições.
-- **"E os jobs reprovados?"** Ficam guardados, não são apagados. Com todos os jobs, o líder é o mesmo em 159 de 160 condições.
-- **"Por que algumas distribuições têm dois picos?"** 250 de 1.760 combinações têm dois picos. Em 96, o pico depende da cópia feita logo antes no mesmo job (por exemplo, Tupi4 em 64 KiB, pageable, GPU→CPU, fica 3,2 µs mais rápida depois de uma cópia de 16 MiB ou mais); em 30, cada job fica num pico; em 10, o tempo deriva ao longo do job. Em 114 não achei associação, 59 delas no Hype5. A ordem é sorteada, então a média não tem viés; a causa física não foi testada (`picos-condicoes.csv`, A13).
-- **"Por que a Beagle é tão lenta, se tem a mesma GPU da Saude?"** A GPU medida está num slot de 8 lanes Gen2: 3,2 contra 12,0 GB/s. A outra GPU do mesmo nó, num slot de 16, entrega 6,22 (B13).
-- **"E a Cidia?"** Entrega 7,3 GB/s em Gen3 ×16. Placa, slot, enlace e afinidade foram descartados; um kernel lendo a memória do host chega a 11,7 GB/s pelo mesmo enlace, então o limite está no motor de cópia. O resto só com os administradores (B11).
-- **"Poti2 e Tupi4 caíram de 24 para 18,7 GB/s entre as campanhas?"** Sim. O A/B no mesmo job, com as duas versões do benchmark, deu o mesmo resultado (18,9 e 18,77 GB/s): a causa é o nó, não o código (A6).
-- **"O modelo t = c0 + αK + B/β funciona?"** Nas NVIDIA, com pinned, prevê os jobs que não entraram no ajuste com erro mediano de até 9,9%; nas AMD, de 11% a 21%. O que falta é o tamanho do pedaço: o teste registrado confirmou o salto previsto em 2 de 4 hosts NVIDIA, abaixo do critério de 3, então a causa fica "compatível, não confirmada" (A2, A4).
-- **"Por que prender o processo numa CPU?"** No Grace2, a cópia pageable GPU→CPU de 256 MiB leva 11,2 ms com a CPU do nó NUMA da GPU e 24,5 ms com a CPU 0 (A10).
-- **"Usou IA?"** Sim, Claude Code e ChatGPT/Codex, em autonomia supervisionada: cada resultado em commit, nenhum número sem script, e a interpretação e as decisões são minhas (seção 9 do relatório).
+A cola passou a ser gerada pelo build (03/12): `entrega-e3/COLA-APRESENTACAO.md`, a partir de
+`entrega-e3/cola/COLA-template.md` e de `numeros.csv` (`scripts/gerar_cola.py`). A versão de 29/11 que estava aqui tinha
+números digitados que ficaram defasados com o modelo final (slide 5) e foi substituída; está no histórico do Git.
 
 ## 7. Trabalho de 29/11 à noite
 

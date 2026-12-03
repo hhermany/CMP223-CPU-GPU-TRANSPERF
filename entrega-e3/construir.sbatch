@@ -56,6 +56,7 @@ R "$E/R/robustez.R" "$DADOS" "$HW" "$TAB"                       # influência de
 python3 analysis/numa_diferencas.py --numa dados/campanhas/numa-20261102 --out "$TAB"   # afinidade NUMA como diferença de tempo (item 9)
 R "$E/R/complementares.R" manuscript/etapa3-formal "$TAB"         # campanha de 28/10 e complementares, por diferença (auditoria do c1, 26/11)
 R "$E/R/numeros.R" "$TAB" "$HW" "$NOME" "$DADOS" "$ANT"                         # todo número citado no texto, como macro LaTeX (feedback de 24/11)
+python3 scripts/gerar_cola.py .                                 # cola da apresentação com os números deste build (03/12)
 R "$E/R/caderno.R" "$DADOS" "$HW"                               # caderno final (LIT/DSBOX)
 # Copia para o relatório ACM (report/) as figuras e tabelas da E3 que ele usa.
 # Resíduos (M1-M4, M8: 14.550 pontos cada) entram no complementar como PNG: em vetor pesavam 2 MB e travavam o leitor de PDF.

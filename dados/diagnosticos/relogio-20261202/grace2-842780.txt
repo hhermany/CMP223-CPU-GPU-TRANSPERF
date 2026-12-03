@@ -1,0 +1,4 @@
+host=grace2 job=842780 utc=2026-12-03T22:20:47Z commit=74e71662caea537b1daa5963ed100f2f8f510630 clocksource=arch_sys_counter cxx=12.2.0
+rodada=1 is_steady=1 declared_resolution_ns=1 empty_pair_min_positive_ns=31 empty_pair_median_ns=32 empty_pair_p99_ns=64 zero=25213 negative=0
+rodada=2 is_steady=1 declared_resolution_ns=1 empty_pair_min_positive_ns=31 empty_pair_median_ns=32 empty_pair_p99_ns=64 zero=25413 negative=0
+rodada=3 is_steady=1 declared_resolution_ns=1 empty_pair_min_positive_ns=31 empty_pair_median_ns=32 empty_pair_p99_ns=64 zero=25399 negative=0
