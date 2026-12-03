@@ -373,6 +373,11 @@ if (file.exists(file.path(tab, "modelo-final-valores.csv"))) {
   mf <- read_csv(file.path(tab, "modelo-final-valores.csv"), col_types = cols(.default = "c"))
   for (i in seq_len(nrow(mf))) put(mf$macro[i], mf$valor[i], mf$origem[i])
 }
+# Projeto experimental da campanha final (entrega-e3/R/projeto.R) e relógio do benchmark (entrega-e3/R/relogio.R)
+for (fv in c("projeto-valores.csv", "relogio-valores.csv")) if (file.exists(file.path(tab, fv))) {
+  pv <- read_csv(file.path(tab, fv), col_types = cols(.default = "c"))
+  for (i in seq_len(nrow(pv))) put(pv$macro[i], pv$valor[i], pv$origem[i])
+}
 # Teste do limiar do pedaço (plano workflow/limiar-pedaco-20261126.md; analysis/limiar_pedaco.R), se já analisado
 fl <- "manuscript/etapa3-campanha3/limiar-pedaco-20261126/limiar-P1.csv"
 if (file.exists(fl)) {

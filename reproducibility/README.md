@@ -40,6 +40,9 @@ campanhas do projeto CMP223 de transferência entre RAM e GPURAM.
 
 A reprodução é dividida em duas camadas:
 
+Histórico da Etapa 1 (VM Sisyphus). Na Etapa 3, o R roda no pack Guix 832008 via Slurm, os scripts Python usam só a
+biblioteca padrão (python3 do PCAD, versão registrada no log do build) e o Nix não é usado.
+
 1. **Ferramentas de usuário:** Nix fixa Python, Git e utilitários usados para
    documentação, validação, hashes, compactação e análise.
 2. **Execução CUDA/ROCm:** o benchmark é compilado e executado no ambiente que
@@ -196,9 +199,12 @@ Git e administração do Slurm. Consulte
 integração Guix–CUDA original, e `analysis/resultados-comparativos.md` para os
 resultados das 5 campanhas de validação NVIDIA já executadas.
 
-### Orquestração do pipeline (Snakemake)
+### Orquestração do pipeline (Snakemake) — histórico da Etapa 1
 
-O `Snakefile` na raiz do repositório orquestra o pipeline (preflight →
+**Não é o pipeline da Etapa 3.** A E3 roda com um comando só, `sbatch entrega-e3/construir.sbatch` (shell + Slurm + R no
+pack Guix), testado numa cópia limpa por `entrega-e3/testar-copia-limpa.sbatch`. O texto abaixo descreve a Etapa 1.
+
+Na Etapa 1, o `Snakefile` na raiz do repositório orquestrava o pipeline (preflight →
 piloto → dimensionar N → campanha de validação → validar → relatório),
 chamando os scripts já existentes e descritos acima — não reimplementa
 nenhuma lógica. `snakemake` está incluído em `guix-manifest.scm` e foi

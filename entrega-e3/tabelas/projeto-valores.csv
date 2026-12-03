@@ -1,0 +1,10 @@
+macro,valor,origem
+nProjCondicoes,160,projeto-*.csv (entrega-e3/R/projeto.R)
+nProjJobsPlano,442,projeto-*.csv (entrega-e3/R/projeto.R)
+nProjJobsReal,485,projeto-*.csv (entrega-e3/R/projeto.R)
+nProjReposicoes,43,projeto-*.csv (entrega-e3/R/projeto.R)
+nProjSementesOk,485,projeto-*.csv (entrega-e3/R/projeto.R)
+nProjRepeticoes,14.550,projeto-*.csv (entrega-e3/R/projeto.R)
+nProjPermutacoesOk,14.550,projeto-*.csv (entrega-e3/R/projeto.R)
+nProjOrdensDistintas,14.550,projeto-*.csv (entrega-e3/R/projeto.R)
+nProjPasso,1.000,projeto-*.csv (entrega-e3/R/projeto.R)

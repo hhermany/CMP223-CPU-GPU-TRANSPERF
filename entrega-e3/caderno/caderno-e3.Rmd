@@ -51,6 +51,13 @@ hosts |> mutate(pcie = gsub("\\$\\\\times\\$", "x", pcie)) |> select(host, gpu, 
 160 condições = 10 tamanhos × 2 memórias × 2 direções × 4 valores de K; 30 repetições por condição em cada job, em
 ordem sorteada; J jobs por host, dimensionado no piloto. O job é a unidade: a média do job é uma observação.
 
+```{r projeto}
+# Projeto gerado por código a partir do plano registrado e conferido contra o realizado (entrega-e3/R/projeto.R)
+tab("projeto-valores.csv") |> select(macro, valor) |> knitr::kable(caption = "Projeto da campanha final: condições, jobs, sementes e permutações conferidos")
+tab("projeto-jobs.csv") |> filter(!is.na(job_slurm)) |> group_by(host = factor(host, ordem_hw)) |>
+  summarise(J_plano = first(J), realizados = n(), reposicoes = sum(reposicao), sementes_ok = sum(semente_ok)) |> knitr::kable()
+```
+
 ```{r verificacao}
 jobs <- read_csv(p(file.path(params$dados, "verificacao-jobs.csv")), show_col_types = FALSE)
 jobs |> group_by(host = factor(host, ordem_hw)) |>
@@ -225,7 +232,7 @@ read_csv(p(file.path(params$tab, "ficha-hosts.csv")), show_col_types = FALSE) |>
 
 **Interpretação do autor:** _[o que α e β significam para quem programa; quando o modelo falha (AMD)]_
 
-# 7b. Modelo linear revisto: IC, diagnóstico, host como fator e alocação de variação (Aulas 23, 24 e 25)
+# 7a. Modelo linear revisto: IC, diagnóstico, host como fator e alocação de variação (Aulas 23, 24 e 25)
 
 O ajuste é por mínimos quadrados ponderados (peso $1/t^2$), nos jobs de índice ímpar; o erro de previsão é medido nos de índice par (`entrega-e3/R/modelo.R`).
 

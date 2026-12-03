@@ -142,7 +142,7 @@ Entre as interações que a proposta priorizou (caderno de modelos, Seção 6), 
 
 \subsection{Figuras e tabelas retiradas do texto principal}
 \begin{table*}[t]
-\caption{Ficha de cada configuração (campanha final, memória pinned, CPU$\rightarrow$GPU, jobs aprovados; hosts do pior para o melhor enlace): tempo de uma cópia de 1~KiB com K = 1 e IC95\%, throughput em 256~MiB, parâmetros do modelo de custo ($c_0$, $\alpha$ e $\beta$), erro relativo mediano e máximo do modelo nas condições de teste, e diferença pageable $-$ pinned em 256~MiB, pareada no mesmo job, com IC95\%. $\eta_{\mathrm{link}}$ (Eq.~\ref{R-eq:eff}) é o throughput em 256~MiB dividido pela referência do enlace negociado.}
+\caption{Ficha de cada configuração (campanha final, memória pinned, CPU$\rightarrow$GPU, jobs aprovados; hosts do pior para o melhor enlace): tempo de uma cópia de 1~KiB com K = 1 e IC95\%, throughput em 256~MiB, parâmetros do modelo de três parâmetros ($c_0$, $\alpha$ e $\beta$; o primeiro passo da Seção~\ref{R-sec:modelo}, em que $\alpha$ é um só número por host; no modelo escolhido, $\alpha$ depende do tamanho do pedaço B/K), erro relativo mediano e máximo desse modelo nas condições de teste, e diferença pageable $-$ pinned em 256~MiB, pareada no mesmo job, com IC95\%. $\eta_{\mathrm{link}}$ (Eq.~\ref{R-eq:eff}) é o throughput em 256~MiB dividido pela referência do enlace negociado.}
 \label{tab:ficha}
 \small
 \resizebox{\linewidth}{!}{\input{tabelas/e3/ficha-hosts.tex}}

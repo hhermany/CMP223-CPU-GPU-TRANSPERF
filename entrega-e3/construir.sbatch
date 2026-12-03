@@ -21,6 +21,9 @@ HW=manuscript/etapa3-revisao-20261121/hardware-ordem-e-controles.csv
 echo "job=$SLURM_JOB_ID node=$(hostname) commit=$(git rev-parse HEAD) campanha=$CAMP"
 mkdir -p "$DADOS" "$TAB" "$FIG"
 python3 analysis/verificar_campanha.py "$CAMP" "$DADOS"
+echo "python=$(python3 --version 2>&1) $(command -v python3) (scripts Python só com a biblioteca padrão)"
+PLANO=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['plan'])" "$CAMP/CAMPANHA.json")   # plano registrado da campanha
+[ "$(sha256sum < "$PLANO" | cut -d' ' -f1)" = "$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['plan_sha256'])" "$CAMP/CAMPANHA.json")" ] && echo "PLANO_SHA_OK $PLANO" || echo "AVISO: $PLANO mudou depois da coleta (sha256 diferente do registrado em CAMPANHA.json)"
 ANT=${CMP223_CAMPANHA_ANTERIOR:-$E/dados/formal-20261028}   # campanha de 28/10, comparada na verificacao (04a)
 test -f "$ANT/verificacao-jobs.csv" || python3 analysis/verificar_campanha.py "dados/campanhas/$(basename "$ANT")" "$ANT"   # copia limpa: gerado, fora do Git (841827)
 RUNTIME=${CMP223_RUNTIME:-$HOME/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008}
@@ -29,6 +32,9 @@ PROFILE=$(readlink "$RUNTIME/bin" | sed "s#/bin\$##")
 R() { env -i HOME="$HOME" PATH="$RUNTIME/bin:/usr/bin:/bin" R_LIBS_SITE="/$PROFILE/site-library" LANG=C.UTF-8 LC_ALL=C.UTF-8 RSTUDIO_PANDOC="$RUNTIME/bin" VROOM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
       unshare --user --map-root-user --mount sh -c "mount --make-rprivate / && mount --bind \"$RUNTIME/gnu/store\" /gnu/store && exec Rscript --vanilla $*"; }
 R "$E/R/sumarios.R" "$DADOS" "$HW" "$TAB"
+R "$E/R/projeto.R" "$PLANO" "$CAMP" "$DADOS" "$TAB"   # DOE: projeto gerado por código e conferido contra o realizado (sementes, permutações)
+REL=dados/diagnosticos/relogio-20261202   # resolução e sobrecarga do relógio em cada host (Aula 11; workflow/relogio-host.sbatch)
+[ -d "$REL" ] && R "$E/R/relogio.R" "$REL" "$TAB/ranking-host-condicao.csv" "$TAB"
 R "$E/R/tabela_hosts.R" "$HW" "$TAB"
 R "$E/R/figuras.R" "$TAB/ranking-host-condicao.csv" "$HW" "$FIG"
 R "$E/R/histogramas.R" "$DADOS" "$HW" "$TAB" "$FIG"

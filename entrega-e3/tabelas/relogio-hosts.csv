@@ -1,0 +1,16 @@
+host,clocksource,rodada,res_ns,par_min_ns,par_med_ns,par_p99_ns,negativos
+blaise,tsc,1,1,11,15,22,0
+blaise,tsc,2,1,11,15,22,0
+blaise,tsc,3,1,11,15,22,0
+cidia,tsc,1,1,17,19,25,0
+cidia,tsc,2,1,17,19,25,0
+cidia,tsc,3,1,17,19,25,0
+lunaris,tsc,1,1,10,20,21,0
+lunaris,tsc,2,1,10,20,21,0
+lunaris,tsc,3,1,10,20,21,0
+saude,tsc,1,1,18,26,28,0
+saude,tsc,2,1,18,26,28,0
+saude,tsc,3,1,18,26,28,0
+sirius,tsc,1,1,10,20,30,0
+sirius,tsc,2,1,10,20,30,0
+sirius,tsc,3,1,10,20,30,0

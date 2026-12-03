@@ -1209,3 +1209,14 @@ Pedido do autor: conferir tudo contra o enunciado, o feedback do Lucas (e-mail d
 ## 30/11/2026: o modelo do experimento (Aula 25)
 
 Na aula de 30/11 o professor disse que construir o modelo do experimento é o mais importante da disciplina, será cobrado na E3 e tem de estar na conclusão (anotação `AULA 30-11`; slides 16 a 31 da Aula 25). O modelo existia (seção 5.7), mas como verificação, não como resultado central. Feito: `entrega-e3/R/modelo_final.R` compara a família estatística (ANOVA em log t, poda pela fração da variação, porque com dezenas de milhares de réplicas todos os termos têm três asteriscos) com a física (custo fixo + custo por chamada + bytes/banda, peso 1/t²), sem e com o custo por chamada por classe de pedaço, e um segundo regime de banda; validação nos jobs pares. Resultado (build 842183, commit 7ad3f2e): modelo físico com custo por chamada dependente do pedaço B/K (6 classes): erro mediano 1,6% nos jobs fora do ajuste, 352 parâmetros; 3 parâmetros: 8,0%; só estatístico (ANOVA podada em 1%, 140 parâmetros): 19,1%; alocação de log t: B 76,0%, K 10,8%, B×K 5,6%, host 3,8%. O segundo regime de banda reduz pouco o erro (1,5%) e não entra (parcimônia). Texto: seção 5.7 "O modelo do experimento", resumo, Figura M9 (corpo) e M8 (complementar), caderno 7b, slide 5. Pedido de revisão: `docs/PEDIDO-REVISAO-CODEX-MODELO-20261130.md`.
+
+## 02/12/2026: auditoria de técnicas e ferramentas (item 43)
+
+Leitura completa do material (aulas 1 a 25, Data Science in a Box, ERAD 2020, anotações do autor) e conferência, no
+código, de cada técnica e ferramenta (`docs/AUDITORIA-TECNICAS-FERRAMENTAS-20261202.md`). Achados que pediram correção:
+o projeto experimental gerado por código existia só para a campanha de 28/10 (agora `entrega-e3/R/projeto.R`, a cada
+build, sobre a campanha final); a resolução e a sobrecarga do relógio não estavam declaradas e a sonda não rodou na
+campanha 3 (jobs 842776 a 842786, `dados/diagnosticos/relogio-20261202/`); a ficha dos hosts usava o modelo de 3
+parâmetros sem dizer que é o primeiro passo; Snakemake e Nix apareciam como se fossem da E3. Ferramentas da E3 com
+propósito: CUDA/HIP, Slurm, Guix (R), R/tidyverse, RMarkdown, Python stdlib, Git, LaTeX. Não usadas, com motivo:
+Jupyter, Docker, screening fracionário, LOESS, polinômio.
