@@ -127,4 +127,7 @@ E3 explícitas e iguais no README, no relatório e nos slides; nada pendente.
   na fila completam os 11 hosts sozinhos no próximo build (a frase da seção 3 diz quantos hosts foram medidos).
 - Trava: `empacotar_moodle.sbatch` avisa e `empacotar_etapa3_final.sbatch` recusa pacote com marcas de revisão.
 Estado: pronto para o autor revisar os textos marcados.
+- Feito em 03/12: build 842849 (todas as conferências OK; a auditoria de números barrou "p < 0,01" e "1,6 por host" no
+  c1, reescritos sem número digitado), commit 9b724b5 com os PDFs; relógio em 10 de 11 hosts (grace2 na fila). Resíduos
+  M1-M4 e M8 do complementar passaram a PNG (commit 424e4ac): o pacote Moodle 842856 ficou em 12,2 MB, `PACOTE_MOODLE_OK`.
 
