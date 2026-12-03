@@ -95,7 +95,7 @@ Código conferido no commit `1282037` (PCAD, branch `etapa3`) e na lista de arqu
 | Barras para hosts (categoria), ordem do pior ao melhor enlace, rótulo direto | F10, F8 | Resposta direta a "qual placa copia mais rápido" | essencial |
 | geom_jitter com cada job + média e IC | F8, competição; anotação 18/11 | Mostra os experimentos, não só o resumo | essencial |
 | Tempo e vazão em figuras separadas, nunca no mesmo gráfico | F10 (tempo), F5 (vazão) | Evita o "double-whammy" da aula (as duas métricas carregam a mesma informação) | correto |
-| Histograma em probabilidade (0 a 1) | checklist 19 | **Não seguido**: os histogramas mostram contagem com n declarado. Equivalente na leitura; diferença só de escala | menor, ver seção 4 |
+| Histograma em probabilidade (0 a 1) | checklist 19 | F2, F2s, F2c, F2z, F2zc e o histograma do caderno passam a mostrar a fração das medidas (**corrigido hoje**). P1/P2 (picos) seguem em contagem, porque comparam o tamanho de dois grupos sobrepostos; os gráficos por job do workload também | corrigido |
 
 ## 2. Ferramentas: o que roda de verdade
 
@@ -136,12 +136,11 @@ Código conferido no commit `1282037` (PCAD, branch `etapa3`) e na lista de arqu
 5. **Caderno.** A seção 2 mostra o projeto conferido. A numeração duplicada "7b" passou a "7a" (modelo revisto) e
    "7b" (modelo do experimento).
 6. **Build.** O log registra a versão do python3 (scripts só com a biblioteca padrão).
+7. **Histogramas em probabilidade** (checklist da Aula 19): eixo vertical em fração das medidas do painel (0 a 1), com o
+   peso 1/n de todas as medidas do host, inclusive as que ficam fora da janela.
 
 ## 4. O que fica para decidir ou fazer (não bloqueia)
 
-- **Histograma em probabilidade.** O checklist da Aula 19 pede histogramas em probabilidade (0 a 1); os nossos mostram
-  contagem com n declarado. Mudar o eixo para "fração das medidas" é simples (F2, F2z, P1, P2). Recomendação: mudar no
-  próximo build, junto com o corte para 15 páginas.
 - **Percentuais no texto.** O texto usa alguns percentuais relativos ("x% mais lentas", na NUMA). Pela regra de
   diferença, prefira o valor em µs/ms com IC, com o percentual entre parênteses, só onde couber.
 - **Zenodo e File Center da RNP.** Publicar o pacote completo perto de 12/12, depois do texto do autor.

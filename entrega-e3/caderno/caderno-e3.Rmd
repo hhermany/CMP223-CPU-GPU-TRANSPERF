@@ -93,11 +93,11 @@ am <- read_csv(p(file.path(params$dados, "verificacao-amostras.csv.gz")), show_c
 central <- am |> filter(memoria == "pinned", direcao == "H2D", k == 1, bytes %in% c(1024, 268435456)) |>
   mutate(us = ms * 1000, host = factor(host, ordem_hw), tamanho = ifelse(bytes == 1024, "1 KiB", "256 MiB"))
 linhas <- central |> group_by(host, tamanho) |> summarise(media = mean(us), mediana = median(us), .groups = "drop")
-ggplot(filter(central, tamanho == "1 KiB"), aes(us)) + geom_histogram(bins = 40, fill = "grey55") +
+ggplot(filter(central, tamanho == "1 KiB") |> add_count(host, name = "n"), aes(us, weight = 1 / n)) + geom_histogram(bins = 40, fill = "grey55") +   # altura = fração das medidas (Aula 19)
   geom_vline(data = filter(linhas, tamanho == "1 KiB"), aes(xintercept = media), colour = "#b2182b") +
   geom_vline(data = filter(linhas, tamanho == "1 KiB"), aes(xintercept = mediana), colour = "#2166ac", linetype = "dashed") +
   facet_wrap(~ host, scales = "free", ncol = 6) + expand_limits(x = 0) +
-  labs(x = "tempo de uma cópia de 1 KiB (µs)", y = "medidas",
+  labs(x = "tempo de uma cópia de 1 KiB (µs)", y = "fração das medidas",
        caption = legenda("Pinned, CPU→GPU, K = 1, todas as medidas dos jobs aprovados. Vermelho = média; tracejado azul = mediana. Eixo x desde zero.")) + tema_cmp223()
 ```
 

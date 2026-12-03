@@ -19,7 +19,7 @@ jan <- x |> group_by(host, tamanho) |> summarise(lo = 0, hi = quantile(us, .995)
   fora = sum(us > quantile(us, .995)), n = n(), .groups = "drop")
 xw <- x |> inner_join(jan, by = c("host", "tamanho")) |> filter(us >= lo, us <= hi)
 lin <- lin |> inner_join(jan, by = c("host", "tamanho"))
-p <- ggplot(xw, aes(us)) + geom_histogram(bins = 40, fill = "grey55") +
+p <- ggplot(xw, aes(us, weight = 1 / n)) + geom_histogram(bins = 40, fill = "grey55") +   # altura = fração das medidas (checklist da Aula 19)
   geom_text(data = jan, aes(x = Inf, y = Inf, label = paste0(fora, " de ", n, "\nacima")), hjust = 1.05, vjust = 1.2, size = 2, inherit.aes = FALSE) +
   geom_vline(data = lin, aes(xintercept = media, colour = "média"), linewidth = .5) +
   geom_vline(data = lin, aes(xintercept = mediana, colour = "mediana"), linewidth = .5, linetype = "dashed") +
@@ -27,33 +27,33 @@ p <- ggplot(xw, aes(us)) + geom_histogram(bins = 40, fill = "grey55") +
   scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03))) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   scale_colour_manual(values = c("média" = "#b2182b", "mediana" = "#2166ac")) +
-  labs(x = "tempo de uma transferência (µs)", y = "número de medidas", colour = NULL,
-       caption = legenda("Linha cheia = média; tracejada = mediana (de todas as medidas). 40 classes; eixo x a partir de zero até o quantil 99,5% de cada host; o número acima dele está no painel.", largura = 110)) +
+  labs(x = "tempo de uma transferência (µs)", y = "fração das medidas", colour = NULL,
+       caption = legenda("Altura = fração das medidas do painel (0 a 1). Linha cheia = média; tracejada = mediana (de todas as medidas). 40 classes; eixo x a partir de zero até o quantil 99,5% de cada host; o número acima dele está no painel.", largura = 110)) +
   tema_cmp223(9) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
 ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 10, height = 8, device = cairo_pdf)
 ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 10, height = 8, dpi = 170)
 # F2s: versão para slide, 4 hosts (os três líderes do recorte central e um com dois picos), letras maiores.
 xs <- xw |> filter(host %in% c("poti2", "grace2", "sirius", "hype5")) |> mutate(host = droplevels(host))
 ls <- lin |> filter(host %in% levels(xs$host))
-ps <- ggplot(xs, aes(us)) + geom_histogram(bins = 40, fill = "grey55") +
+ps <- ggplot(xs, aes(us, weight = 1 / n)) + geom_histogram(bins = 40, fill = "grey55") +
   geom_vline(data = ls, aes(xintercept = media, colour = "média"), linewidth = .7) +
   geom_vline(data = ls, aes(xintercept = mediana, colour = "mediana"), linewidth = .7, linetype = "dashed") +
   facet_wrap(tamanho ~ host, scales = "free", ncol = 4) +
   scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03))) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   scale_colour_manual(values = c("média" = "#b2182b", "mediana" = "#2166ac")) +
-  labs(x = "tempo de uma transferência (µs)", y = "medidas", colour = NULL) +
+  labs(x = "tempo de uma transferência (µs)", y = "fração das medidas", colour = NULL) +
   tema_cmp223(15) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
 ggsave(file.path(fig, "F2s-histogramas-slide.png"), ps, width = 12, height = 5, dpi = 170)
 # Sensibilidade à largura das classes (Aula 19: a largura da classe pode esconder ou criar picos): 1 KiB, 20 e 80 classes.
 sens <- bind_rows(xw |> filter(tamanho == "1 KiB") |> mutate(classes = "20 classes"),
                   xw |> filter(tamanho == "1 KiB") |> mutate(classes = "80 classes"))
-ps2 <- ggplot(mapping = aes(us)) +
+ps2 <- ggplot(mapping = aes(us, weight = 1 / n)) +
   geom_histogram(data = filter(sens, classes == "20 classes"), bins = 20, fill = "grey55") +
   geom_histogram(data = filter(sens, classes == "80 classes"), bins = 80, fill = "grey55") +
   facet_grid(classes ~ host, scales = "free") + scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03))) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
-  labs(x = "tempo de uma cópia de 1 KiB (µs), de zero ao quantil 99,5%", y = "número de medidas",
+  labs(x = "tempo de uma cópia de 1 KiB (µs), de zero ao quantil 99,5%", y = "fração das medidas",
        caption = legenda("Mesmas medidas da F2 com 20 e 80 classes. Um pico que aparece numa largura e some na outra não sustenta conclusão.", largura = 110)) +
   tema_cmp223(8) + theme(axis.text.x = element_text(angle = 60, hjust = 1))
 ggsave(file.path(fig, "F2c-histogramas-sensibilidade-classes.pdf"), ps2, width = 16, height = 4.5, device = cairo_pdf)
@@ -89,13 +89,13 @@ cont <- z0 |> group_by(host) |> summarise(J = n_distinct(indice), n = n(), abaix
                                           acima = sum(us > quantile(us, .995)), .groups = "drop") |>
   mutate(rotulo = sprintf("J = %d jobs, n = %d\nfora da janela: %d abaixo, %d acima", J, n, abaixo, acima))
 write_csv(cont, file.path(tab, "F2z-contagens-janela.csv"))
-xz <- z0 |> filter(dentro)
+xz <- z0 |> filter(dentro) |> left_join(select(cont, host, n), by = "host")   # n = todas as medidas do host
 # R-009: sensibilidade à largura das classes também em 256 MiB (20, 60 e 80 classes), como a regra 5 pede.
-pz <- function(classes) ggplot(xz, aes(us / 1000)) + geom_histogram(bins = classes, fill = "grey55") +
+pz <- function(classes) ggplot(xz, aes(us / 1000, weight = 1 / n)) + geom_histogram(bins = classes, fill = "grey55") +
   geom_text(data = cont, aes(x = Inf, y = Inf, label = rotulo), hjust = 1.03, vjust = 1.15, size = 2.3, inherit.aes = FALSE) +
   facet_wrap(~host, scales = "free", ncol = 3) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .25))) +
-  labs(x = "tempo de uma cópia de 256 MiB (ms) — eixo NÃO começa em zero", y = "número de medidas",
+  labs(x = "tempo de uma cópia de 256 MiB (ms) — eixo NÃO começa em zero", y = "fração das medidas",
        subtitle = sprintf("%d classes", classes),
        caption = legenda("Exceção declarada à origem em zero: com o eixo em zero (F2) cada painel é uma barra, porque a dispersão",
                        "é menor que 1% do tempo.\nAqui o eixo vai do quantil 0,5% ao 99,5% do host, só para ver a forma (dois picos?).",

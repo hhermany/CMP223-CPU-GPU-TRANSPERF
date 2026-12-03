@@ -110,5 +110,5 @@ aula (régua: feedback do Lucas após a E1, "botar o pé no chão"). Relatório:
 Corrigido: (1) projeto experimental da campanha final gerado e conferido no build (`entrega-e3/R/projeto.R`; antes só
 28/10); (2) resolução e sobrecarga do relógio medidas nos 11 hosts (`workflow/relogio-host.sbatch`, `entrega-e3/R/relogio.R`,
 seção 3); (3) ficha e abertura da seção 5 dizem que o modelo de 3 parâmetros é o primeiro passo; (4) Snakemake, Nix e o
-reprodutor da E2 marcados como históricos; (5) caderno com o projeto na seção 2 e numeração 7a/7b. Pendente, sem
-bloquear: histograma em probabilidade (checklist da Aula 19). Estado: pronta para revisão.
+reprodutor da E2 marcados como históricos; (5) caderno com o projeto na seção 2 e numeração 7a/7b; (6) histogramas
+em fração das medidas (checklist da Aula 19). Estado: pronta para revisão.
