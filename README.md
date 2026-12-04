@@ -107,4 +107,4 @@ Jupyter e Docker, que não foram usados.
 - **Licenças:** código sob MIT (`LICENSE`); dados, figuras e textos sob CC BY 4.0 (`LICENSE-DADOS.md`).
 - **Como citar:** `CITATION.cff`.
 - **Conferência dos dados brutos:** `python3 scripts/verificar_dados_git.py .`.
-- **Zenodo:** dados brutos e ambiente de análise (pack Guix) no DOI informado em `CITATION.cff`.
+- **Zenodo:** os dados brutos de todas as campanhas da E3, o pack Guix do ambiente de análise e o inventário SHA-256 estão em [doi:10.5281/zenodo.24807796](https://doi.org/10.5281/zenodo.24807796). Esse DOI aponta sempre para a versão mais recente; a versão `etapa3-dados-v1`, do commit 0a5c77d, tem o DOI 10.5281/zenodo.24807797.

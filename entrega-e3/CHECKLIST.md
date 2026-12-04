@@ -159,3 +159,8 @@ Estado: pronta para revisao.
 - **Pacote final validado pela E3:** `scripts/empacotar_etapa3_final.sbatch` reexecutava duas análises da E2 (`analysis/resposta_pergunta.py`, campanha de 28/10). Agora refaz o build inteiro no pacote extraído e compara cada tabela com a do commit.
 
 Estado: pronta para revisão.
+- Zenodo (04/12): registro publicado com os dados brutos de todas as campanhas da E3, o pack Guix (job 832008), o inventário SHA-256 do commit 0a5c77d e o SHA256SUMS. O md5 de cada arquivo foi conferido com o PCAD.
+  - DOI de todas as versões: 10.5281/zenodo.24807796. DOI da versão `etapa3-dados-v1`: 10.5281/zenodo.24807797.
+  - O DOI está no README, no `CITATION.cff` e na seção 8 do relatório.
+  - O repositório do GitHub ficou público (decisão do autor) e a branch padrão é `etapa3`.
+  - A versão 2 no Zenodo, com o pacote principal, sai depois que o autor tirar as marcas de revisão.

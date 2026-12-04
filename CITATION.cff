@@ -9,6 +9,14 @@ license:
   - MIT
   - CC-BY-4.0
 repository-code: "https://github.com/hhermany/CMP223-CPU-GPU-TRANSPERF"
+doi: "10.5281/zenodo.24807796"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24807796"
+    description: "Zenodo, todas as versões: dados brutos das campanhas da Etapa 3 e o pack Guix do ambiente de análise"
+  - type: doi
+    value: "10.5281/zenodo.24807797"
+    description: "Zenodo, versão etapa3-dados-v1 (04/12/2026, commit 0a5c77d)"
 keywords:
   - análise de desempenho
   - GPU
