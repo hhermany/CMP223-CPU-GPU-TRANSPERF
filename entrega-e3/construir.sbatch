@@ -18,7 +18,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1   # 1 CPU pedi
 export CMP223_CAMPANHA="$NOME"   # proveniência na legenda de cada figura (tema.R)
 E=entrega-e3; DADOS=$E/dados/$NOME; TAB=$E/tabelas; FIG=$E/figuras
 HW=manuscript/etapa3-revisao-20261121/hardware-ordem-e-controles.csv
-echo "job=$SLURM_JOB_ID node=$(hostname) commit=$(git rev-parse HEAD) campanha=$CAMP"
+echo "job=$SLURM_JOB_ID node=$(hostname) commit=$(git rev-parse HEAD 2>/dev/null || echo pacote-sem-git) campanha=$CAMP"
 mkdir -p "$DADOS" "$TAB" "$FIG"
 python3 analysis/verificar_campanha.py "$CAMP" "$DADOS"
 echo "python=$(python3 --version 2>&1) $(command -v python3) (scripts Python só com a biblioteca padrão)"

@@ -1,15 +1,9 @@
-> **Retomada da entrega final (21/11/2026): ler `entrega-e3/CHECKLIST.md` primeiro.** Ele lista cada peça, sua base nas aulas, o estado e a ordem de trabalho.
+# Continuar o CMP223 (Etapa 3)
 
-> **Prioridade 21/11/2026:** ler `docs/CONTINUIDADE-CODEX-CLAUDE-ETAPA3.md` e `docs/AULAS-16-18-NOV-2026.md` antes das passagens históricas. Contrato atual do autor: **10 minutos e 6–8 slides totais**, substituindo o número anterior. Manter fontes, dados, evidências e alterações de outra sessão.
+1. `docs/regras/README.md`: as regras de método e de trabalho.
+2. `entrega-e3/CHECKLIST.md`: o estado de cada peça da entrega final.
+3. `docs/CADERNO-ETAPA3-PILOTO-P20.md`: as decisões datadas.
+4. `AGENTS.md`: os papéis do construtor e do revisor.
 
-# Continuar o CMP223 sem reiniciar o trabalho
-
-**Leia primeiro: [docs/RETOMADA-ETAPA3-20261101.md](docs/RETOMADA-ETAPA3-20261101.md)** — estado em 01/11/2026 22h, onde está cada coisa, como acessar o PCAD e o GitHub, campanhas em andamento, comandos para acompanhar e analisar, estado do relatório final e pendências.
-
-**Rumo da Etapa 3 (12/11/2026): [docs/FEEDBACK-ETAPA2-E-RUMO-ETAPA3.md](docs/FEEDBACK-ETAPA2-E-RUMO-ETAPA3.md)** — anotações do autor sobre o retorno do Prof. Lucas na apresentação da Etapa 2 e o que a Etapa 3 precisa entregar. Ponto central: comparar as 11 plataformas (ranking por condição com IC95%). Leia antes de mexer em análise, relatório ou slides.
-
-Branch vigente: `etapa3`. Entrega da Etapa 2: tag `etapa2-entrega-20261030`. Caderno datado de decisões: [docs/CADERNO-ETAPA3-PILOTO-P20.md](docs/CADERNO-ETAPA3-PILOTO-P20.md). Índice: [docs/INDICE-ETAPA2.md](docs/INDICE-ETAPA2.md). Uso de IA: [docs/uso-de-ia.md](docs/uso-de-ia.md).
-
-Regras: registrar plano e previsão em commit antes de qualquer coleta; não remover dados; não rodar benchmark no frontend; push para o GitHub só a partir do PCAD; Moodle e comunicação externa só com pedido do autor.
-
-Histórico das passagens anteriores: [HANDOFF-PARA-CLAUDE.md](HANDOFF-PARA-CLAUDE.md) (Codex, 26/10) e [docs/HISTORICO-E-ESTADO-ATUAL.md](docs/HISTORICO-E-ESTADO-ATUAL.md).
+Branch vigente: `etapa3`. Entrega no Moodle até 13/12/2026; apresentação em 14 ou 16/12. O contexto de continuidade
+anterior a 03/12 está em `docs/historico/CONTINUAR-AQUI-ate-20261202.md`.

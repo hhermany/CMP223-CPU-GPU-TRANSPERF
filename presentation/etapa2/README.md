@@ -1,8 +1,8 @@
-> **Candidata em revisão científica e de apresentação.** O parecer em `docs/PARECER-CRITICO-ETAPA2-20261026.md` substitui a conclusão anterior de prontidão. Os arquivos abaixo permanecem como a versão examinada, sem alteração dos seus hashes.
+> **Candidata em revisão científica e de apresentação.** O parecer em `docs/historico/PARECER-CRITICO-ETAPA2-20261026.md` substitui a conclusão anterior de prontidão. Os arquivos abaixo permanecem como a versão examinada, sem alteração dos seus hashes.
 
 # Apresentação atual: 10 minutos
 
-**Arquivos ativos:** `CMP223-Etapa 2-Apresentacao-10min.pptx` e `CMP223-Etapa 2-Apresentacao-10min.pdf`, definidos em `PROJETO.json`. São **dez slides totais, sem apêndices**. Roteiro: 9min20s, com 40s de margem; o ensaio do autor continua necessário.
+**Arquivos ativos:** `CMP223-Etapa 2-Apresentacao-10min.pptx` e `CMP223-Etapa 2-Apresentacao-10min.pdf`, definidos em `historico/PROJETO.json`. São **dez slides totais, sem apêndices**. Roteiro: 9min20s, com 40s de margem; o ensaio do autor continua necessário.
 
 Modelo: último PPTX do VS Code, modificado em 26/10/2026 às 10h20, `CMP223-Etapa 2-Parcial.pptx`, SHA256 `bf366a8a9024f7d1b1132eba2a0c210df17b86fb7e1db33b1d187f23ed14684a`. Fundo cinza em gradiente, faixa vermelha, Arial, capa, rodapé e marca INF/UFRGS preservados. O modelo tem nove slides ativos e cinco partes XML órfãs; o novo PPTX tem dez slides ativos e dez partes.
 
@@ -19,7 +19,7 @@ Modelo: último PPTX do VS Code, modificado em 26/10/2026 às 10h20, `CMP223-Eta
 | 9 | Justificativa do piloto, progresso e janelas Slurm | 65s |
 | 10 | Entrega parcial, pendências da final e reprodutibilidade/IA | 45s |
 
-Métodos completos, exemplo numérico de J, fontes e alcance ficam nas notas/cadernos. `docs/GUIA-DEFESA-ETAPA2.md` reúne as falas. Não acrescentar apêndices para acomodar detalhes.
+Métodos completos, exemplo numérico de J, fontes e alcance ficam nas notas/cadernos. `docs/historico/GUIA-DEFESA-ETAPA2.md` reúne as falas. Não acrescentar apêndices para acomodar detalhes.
 
 ## Dados e recorte
 
@@ -35,4 +35,4 @@ Próximas janelas Cidia/Saude/Sirius/Draco:20/20/10/30min, calculadas do job com
 
 O PDF usa as mesmas renderizações de 2560×1440 dos dez slides, com texto pesquisável retirado do OOXML final. Conserva a aparência; os objetos editáveis estão no PPTX. O exportador PDF nativo do SDK está sem dados de fontes padrão; `scripts/exportar_pdf_slides.py` usa ReportLab sem gerar ou retocar gráficos científicos.
 
-`python3 scripts/reproduzir_candidata_etapa2.py --out DESTINO_NOVO` reconstrói o recorte e confere números sem GPU/Slurm. Recibos atuais em `docs/apresentacao-10min-20261026/`. Não é inspeção no aplicativo PowerPoint nem ensaio humano. A versão de 29 slides foi substituída; versões anteriores são fontes/histórico.
+`python3 scripts/reproduzir_candidata_etapa2.py --out DESTINO_NOVO` reconstrói o recorte e confere números sem GPU/Slurm. Recibos atuais em `docs/historico/apresentacao-10min-20261026/`. Não é inspeção no aplicativo PowerPoint nem ensaio humano. A versão de 29 slides foi substituída; versões anteriores são fontes/histórico.

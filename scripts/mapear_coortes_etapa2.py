@@ -26,7 +26,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    inventory = root / "docs/auditoria-continuidade-20261026/campaigns-strict.json"
+    inventory = root / "docs/historico/auditoria-continuidade-20261026/campaigns-strict.json"
     index = root / "manuscript/scientific-review-20261024/campaign-index.csv"
     scope_path = root / "workflow/escopo-etapa2.json"
     campaigns = json.loads(inventory.read_text())

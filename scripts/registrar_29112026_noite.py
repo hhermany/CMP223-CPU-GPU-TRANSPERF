@@ -16,7 +16,7 @@ s += """
 - **Slides (P3, P4):** versões de slide das figuras com letra maior (`D1s-desenho-slide.png` refeita, `F10s-tempo-3-tamanhos-slide.png` nova, em `entrega-e3/R/diagrama_doe.R` e `competicao.R`); slide 7 em 14 pt; slide 8 com os 6 itens de uso de IA. Deck gerado de novo a partir do build 841913; `validate.py` sem erro.
 - **Seção 08 do relatório:** passou a apontar o caderno da E3 (`entrega-e3/caderno/caderno-e3.Rmd`) e os comandos de reprodução; antes apontava só os cadernos da campanha de 28/10.
 - **Ensaio do pacote (job do `scripts/ensaio_tamanho_pacote.sbatch`):** pacote principal sem `dados/` = 145 MB; sem `dados/`, `manuscript/` (material da E2 e das calibrações) e `reproducibility/evidence-archives` = 43 MB; histórico do Git (`git bundle` do `etapa3`) = 895 MB, verificado. Os dados brutos (727 MB) e o pack Guix (502 MB) já saem em arquivos separados. Para a decisão D2/D3: se o Moodle aceitar 145 MB, o principal vai inteiro; se não, o principal enxuto (43 MB) vai ao Moodle e o resto (dados, pack, histórico e as duas pastas) à RNP, com o link e os SHA-256 no README.
-- **Apoio ao autor:** `docs/PERGUNTAS-GUIA-AUTOR.md` (perguntas e números para 05a, 07, 09 e o caderno) e `docs/PROPOSTA-CORTE-15-PAGINAS.md` (cinco movimentos para o complementar, cerca de 2,3 páginas; o relatório tem 19 páginas e as referências começam na 18).
+- **Apoio ao autor:** `docs/PERGUNTAS-GUIA-AUTOR.md` (perguntas e números para 05a, 07, 09 e o caderno) e `docs/historico/PROPOSTA-CORTE-15-PAGINAS.md` (cinco movimentos para o complementar, cerca de 2,3 páginas; o relatório tem 19 páginas e as referências começam na 18).
 """
 open(p, "w", encoding="utf8").write(s)
 p = "entrega-e3/CHECKLIST.md"; L = open(p, encoding="utf8").read().split("\n")

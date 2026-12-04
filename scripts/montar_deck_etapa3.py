@@ -5,7 +5,7 @@ Reaproveita o conteúdo atual do deck da Etapa 2 (scripts/deck_etapa2_conteudo.p
 para que os números sejam os mesmos nas duas apresentações, e troca o andamento por conclusões, recomendações e
 limitações (critérios CONCL e DISC) e o slide final por reprodutibilidade e uso de IA (REPRO e o requisito de IA).
 Uso, na raiz do repositório: python3 scripts/montar_deck_etapa3.py
-Saída: presentation/etapa3/CMP223-Etapa3-Apresentacao.pptx
+Saída: historico/presentation-etapa3-novembro/CMP223-Etapa3-Apresentacao.pptx
 """
 import copy
 import sys
@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import montar_deck_etapa2 as d  # noqa: E402
 from deck_etapa2_conteudo import SLIDES as E2  # noqa: E402
 
-d.SAIDA = Path('presentation/etapa3/CMP223-Etapa3-Apresentacao.pptx')
+d.SAIDA = Path('historico/presentation-etapa3-novembro/CMP223-Etapa3-Apresentacao.pptx')
 d.RODAPE = 'CMP223 — Análise de Desempenho de Sistemas Computacionais · Etapa 3'
 S = copy.deepcopy(E2)
 capa = S[0]; capa['chapeu'] = 'CMP223 · ETAPA 3 · RELATÓRIO FINAL'

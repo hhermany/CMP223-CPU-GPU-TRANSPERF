@@ -6,7 +6,7 @@ Três papéis separados. Nenhum papel revisa o próprio trabalho.
 |---|---|---|---|
 | **Construção** | Scripts, figuras, tabelas, relatório, caderno, comando de reprodução e campanhas no PCAD | `entrega-e3/`, `report/`, `analysis/`, `scripts/`, `workflow/`, Git | Registro de revisão |
 | **Revisão** | Audita cada peça marcada "pronta para revisão" contra estas regras, os dados e as aulas | Registro de revisão (fora do Git, ver abaixo) | `entrega-e3/`, `report/`, scripts e campanhas |
-| **Decisão (autor)** | Decide as escolhas abertas; escreve a interpretação, a conclusão e as recomendações; ensaia; envia ao Moodle | Seus parágrafos; respostas às perguntas de decisão | — |
+| **Decisão (autor)** | Decide as escolhas abertas; reescreve com as próprias palavras a interpretação, a conclusão e as recomendações (rascunhos marcados do construtor); ensaia; envia ao Moodle | Seus parágrafos; respostas às perguntas de decisão | — |
 
 ## Ciclo de uma peça
 
@@ -33,7 +33,7 @@ Três papéis separados. Nenhum papel revisa o próprio trabalho.
 - Afirmar número ou causa sem fonte. Escrever "empate" quando a diferença só não foi detectada.
 - Usar razão no eixo, eixo que não começa em zero ou barras de desvio padrão.
 - Criar identidade visual nova para os slides.
-- Escrever os parágrafos de interpretação, a conclusão ou as recomendações no lugar do autor.
+- Deixar texto de interpretação, conclusão ou recomendação do construtor sem marca (`\rascunho{}` ou `[REVISAR]`): desde 03/12 o construtor redige, mas a versão final é do autor.
 - Rodar benchmark no nó de acesso, enviar ao Moodle ou escrever ao professor.
 - Usar a mesma sessão de terminal que outro agente está usando, ou mexer em arquivos que outro agente está editando.
 - Pôr credenciais em arquivos, em chat ou em commits.

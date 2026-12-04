@@ -27,8 +27,7 @@ git archive --format=tar --prefix=$N/ HEAD -- README.md .zenodo.json entrega-e3 
   benchmark tests reproducibility/README.md reproducibility/guix-pack-832008 \
   manuscript/etapa3-revisao-20261121/hardware-ordem-e-controles.csv manuscript/etapa3-campanha3 \
   ':(exclude)entrega-e3/figuras' ':(exclude)entrega-e3/tabelas/medias-por-job.csv' \
-  ':(exclude)docs/auditoria-continuidade-20261026' ':(exclude)docs/apresentacao-10min-20261026' \
-  ':(exclude)entrega-e3/slides/arquivo-rejeitado-20261121' | tar -x -C "$W"
+  ':(exclude)docs/historico' | tar -x -C "$W"
 cat > "$W/$N/LEIA-ME-MOODLE.md" <<L
 # Etapa 3, pacote para o Moodle (commit $C)
 
@@ -40,15 +39,14 @@ O Moodle aceita só 14 a 16 MB. Este pacote leva tudo o que é preciso para aval
 - código: \`entrega-e3/R/\`, \`analysis/\`, \`scripts/\`, \`workflow/\`, \`benchmark/\`, \`tests/\`;
 - ambiente fixado: \`reproducibility/guix-pack-832008/\` (manifestos e canais Guix) e \`workflow/rscript-guix.sbatch\`;
 - comando único: \`sbatch entrega-e3/construir.sbatch\`; teste em cópia limpa: \`entrega-e3/testar-copia-limpa.sbatch\`;
-- regras de método, caderno datado e achados: \`docs/\`; estado e conferência da entrega: \`entrega-e3/CHECKLIST.md\` e \`entrega-e3/CONFERENCIA-FINAL.md\`.
+- regras de método, caderno datado e achados: \`docs/\` (índice em \`docs/README.md\`); estado e conferência da entrega: \`entrega-e3/CHECKLIST.md\` e \`entrega-e3/CONFERENCIA-FINAL.md\`.
 
 O que é grande fica no pacote completo (o diretório inteiro do commit $C, com os dados brutos e o pack Guix):
 GitHub https://github.com/hhermany/CMP223-CPU-GPU-TRANSPERF (branch etapa3) e Zenodo (DOI no README).
 São: \`dados/\` (dados brutos de cada job, com SHA-256), \`manuscript/\` (evidências das campanhas anteriores),
-\`reproducibility/evidence-archives/\`, \`presentation/\` (decks das etapas 1 e 2) e \`entrega-e3/figuras/\`
-(regeneradas pelo build; as do relatório e do caderno estão aqui); também a auditoria
-de 26/10 da Etapa 2 (\`docs/auditoria-continuidade-20261026/\`), a apresentação de 26/10 o deck rejeitado de 21/11 e as figuras
-de \`report/figuras/\` que o relatório não inclui (versões da Etapa 2 e \`png/\`).
+\`reproducibility/evidence-archives/\`, \`presentation/\` (decks das etapas 1 e 2), \`entrega-e3/figuras/\`
+(regeneradas pelo build; as do relatório e do caderno estão aqui), o histórico das Etapas 1 e 2 (\`historico/\` e
+\`docs/historico/\`) e as figuras de \`report/figuras/\` que o relatório não inclui (versões da Etapa 2 e \`png/\`).
 L
 # Figuras do relatório: só as que algum .tex inclui (as antigas da E2 e o png/ ficam no pacote completo)
 python3 - "$W/$N/report" <<'F'
@@ -78,7 +76,7 @@ OKC=0
 python3 - "$OUT/$N-citacoes.csv" "$OUT/$N-citacoes.log" <<'P' || OKC=$?
 import csv, sys
 fora = ('dados/', 'manuscript/', 'report/figuras/', 'presentation/', 'entrega-e3/figuras/', 'reproducibility/evidence-archives/', 'entrega-e3/tabelas/medias-por-job.csv', 'proposal/',
-        'docs/auditoria-continuidade-20261026/', 'docs/apresentacao-10min-20261026/', 'entrega-e3/slides/arquivo-rejeitado-20261121/')
+        'docs/historico/', 'historico/')
 falta = [r for r in csv.DictReader(open(sys.argv[1])) if r['existe'] == 'False']
 ruins = [r for r in falta if not r['caminho'].startswith(fora)]
 obrig = [l for l in open(sys.argv[2]) if l.startswith('FALTA obrigat')]

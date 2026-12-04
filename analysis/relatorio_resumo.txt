@@ -23,7 +23,7 @@ hype5    (Tesla K80                 ) H2D=0.1096 GB/s (cov=11.8%)  D2H=0.1186 GB
 
 === Precisao real atingida (IC95%, meta=5%) por maquina ===
 Meia-largura do IC95% calculada sobre os dados REAIS de cada campanha ja
-executada (nao e uma projecao de piloto) - ver docs/metricas.md.
+executada (nao e uma projecao de piloto) - ver docs/historico/metricas.md.
 beagle  : todas as condicoes atingiram a meta | pior caso: bytes=1024 dir=H2D meia-largura=4.73%
 poti2   : todas as condicoes atingiram a meta | pior caso: bytes=262144 dir=D2H meia-largura=4.53%
 cidia   : 7/20 condicoes NAO atingiram a meta | pior caso: bytes=16384 dir=H2D meia-largura=18.09%

@@ -142,7 +142,7 @@ def parse_csv(path: Path) -> dict:
     conditions: set[tuple[str, str, str]] = set()
     # Chave completa do desenho B x M x D x K, uma condição por direção
     # (2026-09-10 -- antes, direção não fazia parte da condição sorteada, só
-    # alternava por paridade da repetição, ver docs/desenho-experimental.md).
+    # alternava por paridade da repetição, ver docs/historico/desenho-experimental.md).
     # rows_by_repetition guarda o CONJUNTO de condições vistas em cada
     # repetição para o diagnóstico de completude logo abaixo.
     conditions_bmdk: set[tuple[str, str, str, str]] = set()
@@ -268,7 +268,7 @@ def read_sysfs_pcie(bus_id: str) -> dict:
     indice "0"/"1" de nvidia-smi ou rocm-smi.
 
     Isso importa em nodes com mais de uma GPU (beagle, cidia, saude, blaise,
-    hype, lunaris - ver docs/inventario-maquinas.md): um teste real em
+    hype, lunaris - ver docs/historico/inventario-maquinas.md): um teste real em
     lunaris (2026-09-07) mostrou que o indice 0 do rocm-smi nao e
     necessariamente a mesma placa fisica que o runtime HIP escolhe como
     "device 0" - o preflight viu bus 0000:03:00.0, mas o benchmark de fato
@@ -450,7 +450,7 @@ def main() -> int:
             "k_levels": args.k_levels,
         },
         # Desenho fatorial B x M x D x K (2026-09-09) -- ver
-        # docs/desenho-experimental.md. B (sizes_bytes), M (memory_modes) e K
+        # docs/historico/desenho-experimental.md. B (sizes_bytes), M (memory_modes) e K
         # (k_levels), acima em "parameters", sao fatores manipulados pelo
         # protocolo, nao condicoes fixas: cada campanha registra a grade
         # efetivamente usada. "factors" abaixo documenta como cada um e

@@ -1,4 +1,4 @@
-> Entrada atual: `PROJETO.json` e `benchmark/v3/`. Este documento preserva o fluxo histórico v2. O gerador antigo exige `--allow-historical-v2` explícito nesta cópia; isso não aprova campanha formal.
+> Entrada atual: `historico/PROJETO.json` e `benchmark/v3/`. Este documento preserva o fluxo histórico v2. O gerador antigo exige `--allow-historical-v2` explícito nesta cópia; isso não aprova campanha formal.
 
 # Execução no PCAD
 
@@ -6,7 +6,7 @@ A execução é feita via Slurm. O job:
 
 1. recebe uma GPU e um nó (`--gres=gpu:1` reserva a GPU; `--exclusive`, a
    partir de 2026-09-08, reserva o nó inteiro — necessário em 2 das 9
-   partições usadas neste projeto, ver `docs/controles-e-limitacoes.md`),
+   partições usadas neste projeto, ver `docs/historico/controles-e-limitacoes.md`),
    partição indicada em `--partition`;
 2. usa `$SCRATCH` para arquivos temporários;
 3. detecta automaticamente, sem intervenção manual, se o nó tem `nvcc` (NVIDIA/CUDA) ou `hipcc`
@@ -26,12 +26,12 @@ NVIDIA "Tesla" (`hype5`, `draco1`) já têm campanha de validação executada (v
 
 O inventário completo de partições por fabricante/classe de GPU (incluindo qual partição é AMD e qual é
 NVIDIA "Tesla" — são coisas diferentes, Tesla é uma linha da própria NVIDIA) está em
-`docs/inventario-maquinas.md`, levantado via `sinfo -N -o "%N %P %G"` em 2026-09-07. Resumo: `lunaris`/
+`docs/historico/inventario-maquinas.md`, levantado via `sinfo -N -o "%N %P %G"` em 2026-09-07. Resumo: `lunaris`/
 `sirius` para AMD/ROCm; `blaise`/`hype5`/`draco1-7` (partição `shared`) para NVIDIA Tesla.
 
 **AMD (`lunaris`): campanha de validação concluída** (2026-09-07). Sequência completa: smoke test (job 819607,
 compilação `hipcc`/preflight/piloto N=10 com sucesso) → decisão de N=50 (piloto mostrou CoV de pior caso
-14,26%, bem acima do observado nas máquinas NVIDIA — justificativa completa em `docs/metricas.md`, seção
+14,26%, bem acima do observado nas máquinas NVIDIA — justificativa completa em `docs/historico/metricas.md`, seção
 "Número de repetições") → campanha de validação (job 819647, N=50, submetida com o comando abaixo). Resultado:
 1000 medições, todas `operation_status=OK`, 19/20 condições dentro da meta de precisão de 5% (pior caso
 5,47%), maior eficiência de PCIe de pico entre as 6 máquinas já medidas (~87%) — ver
@@ -102,7 +102,7 @@ As entradas `"hype5": "pcad-hype5-job819665_20260907T174254Z"` e `"draco1":
 ainda sem campanha de validação. Piloto concluído (N=10, job 819682, 200 medições, todas
 `operation_status=OK`, GPU identificada de forma única — `Tesla P100-SXM2-16GB`, bus `0000:05:00.0`):
 pior caso bytes=65536/H2D, CoV=11,85%, projetando n=28,73 para 5% de precisão (`scripts/dimensionar_n.py`,
-ver `docs/metricas.md`). N decidido: **40**. Falta rodar a campanha de validação em si:
+ver `docs/historico/metricas.md`). N decidido: **40**. Falta rodar a campanha de validação em si:
 
 ```bash
 python3 pcad/executar_campanha_pcad.py submit \

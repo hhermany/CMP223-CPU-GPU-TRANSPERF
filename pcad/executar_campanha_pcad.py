@@ -34,7 +34,7 @@ Requisitos de integracao Guix-CUDA/ROCm-Slurm:
   - Logs e artefatos sao preservados mesmo em falha.
   - Todo job gerado inclui `#SBATCH --exclusive` (a partir de 2026-09-08).
     Investigacao real via `scontrol show partition` (ver
-    docs/controles-e-limitacoes.md) confirmou que 7 das 9 particoes do PCAD
+    docs/historico/controles-e-limitacoes.md) confirmou que 7 das 9 particoes do PCAD
     usadas neste projeto ja tem `OverSubscribe=EXCLUSIVE` por padrao (a
     diretiva e redundante mas inofensiva nelas); em 2 particoes (`cidia` e
     `shared`, esta ultima usada por `draco1`) o padrao e `OverSubscribe=NO`,
@@ -67,9 +67,9 @@ def require_file(path: Path, executable: bool = False) -> None:
 
 def submit(args: argparse.Namespace) -> int:
     root = Path(args.project_root).resolve()
-    if (root / "PROJETO.json").exists() and not getattr(args, "allow_historical_v2", False):
+    if (root / "historico/PROJETO.json").exists() and not getattr(args, "allow_historical_v2", False):
         raise SystemExit(
-            "Entrada histórica v2. Consulte PROJETO.json e o plano versionado atual; "
+            "Entrada histórica v2. Consulte historico/PROJETO.json e o plano versionado atual; "
             "não iniciar campanha corrente por este gerador. "
             "Reprodução histórica intencional exige --allow-historical-v2."
         )
@@ -213,7 +213,7 @@ else
 fi
 echo "ACCELERATOR=$ACCELERATOR"
 
-echo "===== IDENTIFICACAO DO MODELO DE GPU (documentado em docs/inventario-maquinas.md) ====="
+echo "===== IDENTIFICACAO DO MODELO DE GPU (documentado em docs/historico/inventario-maquinas.md) ====="
 # Alem de detectar o toolchain (acima), o job identifica e registra o modelo
 # real da GPU do node, para conferencia cruzada com o inventario de hardware
 # do laboratorio e para o log do job ficar auditavel sem precisar abrir o

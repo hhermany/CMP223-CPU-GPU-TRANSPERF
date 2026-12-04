@@ -5,7 +5,7 @@ tamanho e direcao, por maquina), incluindo a precisao real (IC95%) de fato
 atingida por cada combinacao (tamanho, direcao), a partir dos dados
 efetivamente executados — nao de uma projecao de piloto.
 
-Metodologia (ver docs/metricas.md, secao "Numero de repeticoes" e
+Metodologia (ver docs/historico/metricas.md, secao "Numero de repeticoes" e
 "Verificacao da precisao real atingida"):
   1. Um piloto curto (n=10) projeta, via formula de Hoefler & Belli (2015),
      quantas repeticoes (N) sao necessarias para atingir uma precisao relativa
@@ -43,7 +43,7 @@ FORMAL_CAMPAIGNS = {
 
 # Meta de precisao relativa (meia-largura do IC95% / media) usada para
 # reportar quais combinacoes (tamanho, direcao) atingem o alvo do desenho
-# experimental. Ver docs/metricas.md.
+# experimental. Ver docs/historico/metricas.md.
 META_PRECISAO_PCT = 5.0
 
 # t(0.975, df) exato de tabela padrao de Student, para os graus de liberdade
@@ -94,7 +94,7 @@ def load_csv_rows(campaign_id):
             # de validação já commitadas) não têm "k" -- tratamos como
             # host_memory="pinned"/k=1 explicitamente, em vez de deixar
             # "unknown" se espalhar pelos agrupamentos abaixo (ver
-            # docs/desenho-experimental.md sobre por que pinned/k=1 é o
+            # docs/historico/desenho-experimental.md sobre por que pinned/k=1 é o
             # equivalente do desenho antigo).
             row["host_memory"] = row.get("host_memory") or "pinned"
             row["k"] = int(row["k"]) if row.get("k") not in (None, "") else 1
@@ -223,7 +223,7 @@ def main():
 
     print(f"\n=== Precisao real atingida (IC95%, meta={META_PRECISAO_PCT:.0f}%) por maquina ===")
     print("Meia-largura do IC95% calculada sobre os dados REAIS de cada campanha ja")
-    print("executada (nao e uma projecao de piloto) - ver docs/metricas.md.")
+    print("executada (nao e uma projecao de piloto) - ver docs/historico/metricas.md.")
     for machine, summary in all_summaries.items():
         falhas = [r for r in summary if not r["atingiu_meta"]]
         pior = max(summary, key=lambda r: r["half_width_pct"])

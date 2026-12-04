@@ -2,15 +2,15 @@
 # Pacote da entrega final (Etapa 3) a partir do commit atual, como pede o enunciado (um .tgz com a integralidade do
 # diretório de trabalho versionado): principal (tudo menos dados/), dados brutos (dados/) e, se disponível, o pack
 # Guix do ambiente de análise; com SHA256 de cada arquivo e validação extraindo num diretório novo (hashes, integridade
-# dos dados brutos e reexecução das análises da resposta e das complementares, que devem sair idênticas).
+# dos dados brutos e reexecução do build inteiro da E3 no pacote extraído, cujas tabelas devem sair idênticas às do commit).
 # Antes de rodar: commitar o PDF do relatório compilado no Overleaf em report/relatorio.pdf (entra no pacote principal).
 # Uso, na raiz do repositório no PCAD: sbatch scripts/empacotar_etapa3_final.sbatch
 # Pack Guix (opcional): CMP223_PACK=<analysis-runtime.tar.gz> sbatch scripts/empacotar_etapa3_final.sbatch
 #SBATCH --job-name=cmp223-pacote-e3
 #SBATCH --partition=shared
-#SBATCH --qos=short
-#SBATCH --time=01:30:00
-#SBATCH --mem=8G
+#SBATCH --qos=medium
+#SBATCH --time=02:30:00
+#SBATCH --mem=16G
 #SBATCH --cpus-per-task=2
 # bali2 não tem o ponto de montagem /gnu/store (job 833331).
 #SBATCH --exclude=bali2
@@ -40,8 +40,18 @@ cd "$V/$N"
 n_inv=$(wc -l < "$OUT/$N-inventario.sha256"); n_ext=$(find . -type f | wc -l)
 sha256sum -c --quiet "$OUT/$N-inventario.sha256" && hashes=OK || hashes=FALHOU
 dados=$(python3 scripts/verificar_dados_git.py . | tail -1)
-python3 analysis/resposta_pergunta.py > /dev/null; python3 analysis/tabela_complementares.py > /dev/null
-grep -v "dados/VERIFICACAO.json" "$OUT/$N-inventario.sha256" | sha256sum -c --quiet - && reexec=IDENTICO || reexec=DIFERENTE
+# Reexecução da E3 no pacote extraído (critério REPRO): o build inteiro, a partir dos dados brutos do pacote; cada tabela
+# de entrega-e3/tabelas/ tem de sair idêntica à do commit (mesma comparação de entrega-e3/testar-copia-limpa.sbatch).
+mkdir -p logs-r
+bash entrega-e3/construir.sbatch > "$OUT/$N-build.log" 2>&1 && build=OK || build=FALHOU
+tail -3 "$OUT/$N-build.log"
+dif=0; ntab=0
+for f in "$W/$N"/entrega-e3/tabelas/*.csv; do
+  b=$(basename "$f"); ntab=$((ntab+1))
+  cmp -s "$f" "entrega-e3/tabelas/$b" || { echo "TABELA_DIFERENTE $b"; dif=$((dif+1)); }
+done
+echo "build=$build tabelas_comparadas=$ntab diferentes=$dif"
+[ "$build" = OK ] && [ "$dif" -eq 0 ] && reexec=IDENTICO || reexec=DIFERENTE
 # Tudo o que relatório, slides e README citam tem de estar no pacote (feedback do professor, 24/11: na E2 faltaram
 # o pack Guix, o sbatch e os .Rmd citados nos slides).
 python3 scripts/conferir_citacoes_pacote.py . --saida "$OUT/$N-citacoes.csv" > "$OUT/$N-citacoes.log" && citacoes=OK || citacoes=FALHOU
@@ -49,7 +59,7 @@ tail -3 "$OUT/$N-citacoes.log"
 cat > "$OUT/$N-validacao.json" <<J
 {"pacote": "$N", "commit": "$CF", "validado_utc": "$(date -u +%FT%TZ)", "no": "$(hostname)",
  "arquivos_no_inventario": $n_inv, "arquivos_extraidos": $n_ext, "hashes_apos_extracao": "$hashes",
- "dados_brutos": "$dados", "reexecucao_resposta_e_complementares": "$reexec", "citacoes_no_pacote": "$citacoes",
+ "dados_brutos": "$dados", "reexecucao_build_e3": "$reexec", "tabelas_comparadas": $ntab, "citacoes_no_pacote": "$citacoes",
  "pdf_do_relatorio": "$([ -f report/relatorio.pdf ] && echo incluido || echo ausente)",
  "tamanho_principal_bytes": $(stat -c %s "$OUT/$N.tgz"), "tamanho_dados_bytes": $(stat -c %s "$OUT/$N-dados-brutos.tgz")}
 J

@@ -26,7 +26,7 @@ dizer quando vale a pena levar dados para a GPU?
 
 Média das 30 repetições de cada condição, em cada job (442 jobs, 11 hosts, 160 condições).
 **A unidade de replicação é o job** (as 30 repetições de um job não são independentes).
-Estimando (docs/INSTRUCOES-ANALISE-TRANSFERENCIA-GPU.md): média entre jobs, pesos iguais, com
+Estimando (docs/historico/INSTRUCOES-ANALISE-TRANSFERENCIA-GPU.md): média entre jobs, pesos iguais, com
 IC 95% t de Student sobre os J valores por job. Razões (pageable/pinned, K/1, volta/ida) são
 resumidas em escala log (média geométrica) e o IC é voltado à escala original. Comparações
 pareadas dentro do job; múltiplas comparações com Holm.

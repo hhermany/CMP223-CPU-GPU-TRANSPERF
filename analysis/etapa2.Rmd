@@ -95,7 +95,7 @@ configuração de classes antes de descrever uma distribuição como multimodal.
 Este caderno é o registro computacional de uma bateria. A interpretação
 integrada entre jobs, os resultados preliminares, as decisões de desenho e as
 limitações estão no manuscrito `manuscript/etapa2-parcial.md` e na revisão
-`docs/REVISAO-CIENTIFICA-2026-10-24.md`. A inspeção desta bateria considera as
+`docs/historico/REVISAO-CIENTIFICA-2026-10-24.md`. A inspeção desta bateria considera as
 curvas, as sequências e a ECDF em conjunto; histogramas são examinados sob mais
 de uma regra de classes. Nenhuma dessas visualizações, isoladamente, identifica
 causa de picos ou justifica excluir extremos.

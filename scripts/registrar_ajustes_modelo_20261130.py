@@ -9,7 +9,7 @@ s += """
 - Revisão pedida ao Codex: `docs/PEDIDO-REVISAO-CODEX-MODELO-20261130.md`.
 """
 open(p, "w", encoding="utf8").write(s)
-p = "docs/PROPOSTA-CORTE-15-PAGINAS.md"; s = open(p, encoding="utf8").read()
+p = "docs/historico/PROPOSTA-CORTE-15-PAGINAS.md"; s = open(p, encoding="utf8").read()
 s += """
 **Atualização (30/11):** com a seção do modelo do experimento (cobrada pelo professor), o relatório passou a 20 páginas. A seção 5.7 nova não deve ser cortada; o item 1 (tabela dos cinco testes dos resíduos) continua o primeiro candidato a ir para o complementar, porque a seção nova já resume o resultado. Corte necessário agora: cerca de 3 páginas.
 """

@@ -16,5 +16,5 @@ for c in ~/cmp223-etapa3-piloto-runs/* ~/cmp223-etapa3-runs/*; do
   [ -d $c/workflow ] && cp -a $c/workflow $D/$n/
 done
 # Itens únicos de 02/11/2026 (receita do pack Guix e arquivo das validações do Codex): já versionados;
-# não recriar, para não mudar o SHA256 do arquivo. Ver docs/INVENTARIO-INTEGRIDADE-20261102.md.
+# não recriar, para não mudar o SHA256 do arquivo. Ver docs/historico/INVENTARIO-INTEGRIDADE-20261102.md.
 du -sh dados

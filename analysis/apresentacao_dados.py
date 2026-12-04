@@ -224,7 +224,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.out.exists():
         raise SystemExit("O destino já existe; use outro para preservar as saídas anteriores")
-    metadata_path = ROOT / "docs/retomada-20261026/campaign-eligibility.csv"
+    metadata_path = ROOT / "docs/historico/retomada-20261026/campaign-eligibility.csv"
     scope_path = ROOT / "workflow/escopo-etapa2.json"
     scope = json.loads(scope_path.read_text())
     metadata = [r for r in read_csv(metadata_path) if r["cohort"] == COHORT]

@@ -1,9 +1,9 @@
-> Entrada atual: `PROJETO.json` e `benchmark/v3/`. Este documento preserva o fluxo histórico v2. O gerador antigo exige `--allow-historical-v2` explícito nesta cópia; isso não aprova campanha formal.
+> Entrada atual: `historico/PROJETO.json` e `benchmark/v3/`. Este documento preserva o fluxo histórico v2. O gerador antigo exige `--allow-historical-v2` explícito nesta cópia; isso não aprova campanha formal.
 
 # Benchmark
 
 O benchmark mede transferências bloqueantes H2D e D2H, desenho fatorial B x M x
-D x K (ver `docs/desenho-experimental.md`): tamanho da transferência (B),
+D x K (ver `docs/historico/desenho-experimental.md`): tamanho da transferência (B),
 memória host pageable ou pinned/page-locked (M), direção H2D/D2H (D) e
 granularidade — em quantas chamadas de cópia o mesmo total B é dividido (K).
 
@@ -18,7 +18,7 @@ uma por fabricante de acelerador:
 
 A escolha de qual fonte compilar/executar em cada nó do PCAD é feita automaticamente
 pelo job Slurm (`jobs/pcad_transfer_formal.slurm`), que detecta `nvcc` ou `hipcc`
-no `PATH` do nó alocado sem exigir intervenção manual — ver `docs/metodologia.md`.
+no `PATH` do nó alocado sem exigir intervenção manual — ver `docs/historico/metodologia.md`.
 
 ## Compilação
 
@@ -82,8 +82,8 @@ paridade da repetição como até a rodada 18. A coluna `condition_order`
 registra a posição (1..C) de cada condição dentro do sorteio daquela
 repetição — ela substitui a antiga `order_in_repetition` (que só distinguia
 posição 1/2 dentro de um par H2D/D2H de uma mesma condição bytes/memory/k,
-esquema anterior). Ver `docs/desenho-experimental.md`, seção "Ordem de
-execução", e `docs/metodologia.md`, seção "Ordem registrada e réplicas",
+esquema anterior). Ver `docs/historico/desenho-experimental.md`, seção "Ordem de
+execução", e `docs/historico/metodologia.md`, seção "Ordem registrada e réplicas",
 para o detalhe completo e a motivação da correção.
 
 **Nota de compatibilidade:** CSVs de campanhas coletadas antes deste desenho

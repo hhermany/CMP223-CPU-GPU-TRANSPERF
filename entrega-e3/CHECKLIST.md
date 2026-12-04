@@ -57,7 +57,7 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 38 | Aulas 23 a 25: regressão, diagnóstico, host como fator, alocação de variação | Aulas 23, 24 e 25; Jain, caps. 14, 15 e 18 | `entrega-e3/R/modelo.R`, relatório 5.7, material complementar (M1 a M4), caderno 7a | build 841337 completo com a campanha 3 · investigação dos resíduos e modelo corrigido (`docs/INVESTIGACAO-RESIDUOS-20261126.md`) · Aula 25 a confirmar depois de 30/11 · pronta para revisão |
 | 39 | Registro dos achados importantes, com evidência, estado e onde cada um é apresentado | Pedido do autor (26/11): anotar e apresentar os achados de todos os hosts | `docs/ACHADOS-E3.md` | em uso · A2 encerrado (causa não confirmada: P1 2 de 4, P2 não), A6 decidido (nó, não código), A11 a A13 registrados |
 | 40 | Material complementar sem números digitados nem da campanha errada; comparações por diferença; build preso à campanha da entrega | Auditoria do construtor de 26/11 (c1 com 205 números digitados, parte da campanha de 28/10; builds 841348, 841350 e 841377 rodaram por engano a campanha de 28/10) | `entrega-e3/CAMPANHA-FINAL.txt` e trava no `construir.sbatch`; `entrega-e3/R/complementares.R`; `numeros.R` (macros do c1, tabela de precisão); `modelo.R` (M7); `scripts/auditar_numeros_digitados.py` cobre o c1; `report/sections/c1-complementar.tex` | pronta para revisão · build 841378 sobre a campanha 3 (bae44ff) com AUDITORIA_NUMEROS_OK; relatório e complementar compilam sem indefinidos (20 e 17 páginas) |
-| 41 | Deck da entrega no Git; deck rejeitado de 21/11 guardado em arquivo | Pedido do autor | `entrega-e3/slides/CMP223-E3-Apresentacao.{pptx,pdf}` (gerado por `gerar_slides_e3.py` com os números do build 841378); `entrega-e3/slides/arquivo-rejeitado-20261121/` | pronta para revisão · slides 2, 6 e 7 refeitos (diagrama e contrastes em versão de slide; dificuldades da E3) |
+| 41 | Deck da entrega no Git; deck rejeitado de 21/11 guardado em arquivo | Pedido do autor | `entrega-e3/slides/CMP223-E3-Apresentacao.{pptx,pdf}` (gerado por `gerar_slides_e3.py` com os números do build 841378); `historico/slides-rejeitados-20261121/` | pronta para revisão · slides 2, 6 e 7 refeitos (diagrama e contrastes em versão de slide; dificuldades da E3) |
 
 ## Ordem de trabalho (não pular, não desfazer; vigente desde 21/11, 19:40)
 
@@ -139,3 +139,23 @@ Estado: pronto para o autor revisar os textos marcados.
 - `docs/regras/auditoria-eixos.md` (R-020): mapa das figuras em uso, M8, M9, P1, P2, D1, histogramas em fracao e os percentuais que ficam no texto, com a justificativa.
 - Pedido unico de revisao ao Codex: `docs/PEDIDO-REVISAO-CODEX-20261203.md`.
 Estado: pronta para revisao.
+
+## Item 46 (03/12, noite): Git entregável e conferência geral
+
+- **Separação do histórico:** notas, retomadas e passagens das Etapas 1 e 2 foram de `docs/` para `docs/historico/`, e os arquivos soltos da raiz e os decks descartados foram para `historico/`.
+  - Feito com `scripts/reorganizar_historico_20261203.py`, usando a lista `scripts/mapa-historico-20261203.txt`, com `git mv`, sem apagar nada.
+  - As referências foram atualizadas, menos em dados, campanhas, planos registrados e código do benchmark.
+  - `scripts/conferir_citacoes_pacote.py` aceita o caminho novo para as citações dos decks antigos, que são binários.
+- **Erros corrigidos:**
+  - `entrega-e3/README.md` apontava a campanha de 28/10 como a da entrega; agora aponta a campanha 3.
+  - `README.md` citava η_link (uma razão), o reprodutor da E2 como comando e um inventário de 02/11.
+  - `docs/TRILHA-DE-AUDITORIA.md` era a da E2; agora cobre as conclusões da E3.
+  - `docs/uso-de-ia.md` começava com uma nota de outubro.
+  - `reproducibility/README.md` dava o reprodutor da E2 como reconstrução da E3.
+  - A seção 9 do relatório dizia que os resultados estavam em `manuscript/etapa3-formal/`.
+  - `docs/regras` (desenho-e-comparacoes, graficos-e-estatistica) usava números da campanha de 28/10.
+  - A regra de autoria (README de regras, fluxo, norte) foi atualizada para os rascunhos marcados.
+- **Índices novos:** `docs/README.md`, `docs/historico/README.md`, `historico/README.md` e `presentation/README.md`. `AGENTS.md` e `CONTINUAR-AQUI.md` foram reescritos para a E3 (as versões antigas estão em `docs/historico/`).
+- **Pacote final validado pela E3:** `scripts/empacotar_etapa3_final.sbatch` reexecutava duas análises da E2 (`analysis/resposta_pergunta.py`, campanha de 28/10). Agora refaz o build inteiro no pacote extraído e compara cada tabela com a do commit.
+
+Estado: pronta para revisão.

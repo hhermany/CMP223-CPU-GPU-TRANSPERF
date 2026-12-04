@@ -32,8 +32,9 @@ Estado do trabalho: **só** `entrega-e3/CHECKLIST.md`. Histórico datado de deci
 - **Peça pronta é a peça final na pasta `entrega-e3/` ou `report/`**, gerada por `sbatch entrega-e3/construir.sbatch`.
   Texto descrevendo o que será feito não conta como pronto.
 - **Pronto = revisado.** Só ganha ✔ no checklist o que passou pela revisão (`fluxo-de-trabalho.md`).
-- **O autor escreve a interpretação.** Os parágrafos de interpretação, a conclusão e as recomendações são do
-  Henrique (critério LIT: "interpretação humana"). Os agentes preparam dados, figuras e perguntas-guia, e não
-  escrevem esse texto por ele.
+- **A interpretação final é do autor.** Os parágrafos de interpretação, a conclusão e as recomendações são do
+  Henrique (critério LIT: "interpretação humana"). Desde 03/12, a pedido dele, o construtor redige esses textos,
+  coesos e concisos, marcados (`\rascunho{}` no relatório, `[REVISAR]` no caderno), e o Henrique os reescreve com as
+  próprias palavras. O pacote final não sai com marcas (`scripts/empacotar_etapa3_final.sbatch`).
 - **Respostas ao autor:** em português, curtas e diretas. Primeiro o resultado, depois o próximo passo.
 - **Prazo:** Moodle até 13/12/2026, 23:59 (envio feito pelo autor). Apresentação em 14 ou 16/12.

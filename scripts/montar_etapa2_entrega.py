@@ -139,7 +139,7 @@ NOTES = {
         "220 no total; 15 estão completos, e cada job leva de 10 a 30 minutos de Slurm conforme o host. O número final por "
         "host será fixado antes da campanha da Etapa 3, sem encerrar a coleta só porque um intervalo ficou bom.",
         "", "MÉTODO E FONTES",
-        "Tabela: conditional-planning.csv, workflow/escopo-etapa2.json e docs/FUNDAMENTACAO-AMOSTRAGEM.md. Menor J inteiro "
+        "Tabela: conditional-planning.csv, workflow/escopo-etapa2.json e docs/historico/FUNDAMENTACAO-AMOSTRAGEM.md. Menor J inteiro "
         "≥ 3 com t(0,975; J−1) × CV × √1,2 / √J ≤ 0,05, no máximo das 160 condições; variância ×1,2 é sensibilidade "
         "escolhida, não regra de Jain. Saude 63, Cidia 20, Poti2 28, Lunaris 21, Sirius 22, Hype5 48; Beagle, Tupi4, "
         "Grace2, Draco3 e Blaise sem projeção elegível. v3: Cidia J = 8 com h_rel ≤ 5% em 160/160 condições, maior "
@@ -156,7 +156,7 @@ NOTES = {
          "e modelos por regimes. Os dados, fontes e cálculos estão preservados para retomada e reprodução. A IA auxiliou "
          "o trabalho; a interpretação e a defesa continuam sendo responsabilidade do autor.",
          "", "MÉTODO E FONTES",
-         "Rubrica: Projeto.pdf §3 (parcial), docs/MATRIZ-REQUISITOS-ETAPA2.md. A reprodutibilidade histórica Guix/R "
+         "Rubrica: Projeto.pdf §3 (parcial), docs/historico/MATRIZ-REQUISITOS-ETAPA2.md. A reprodutibilidade histórica Guix/R "
          "(job 833139) cobre uma campanha Tupi4; não equivale a recoleta física nem ao estudo completo. O replay Python "
          "atual reconstrói 3.200 médias de 38 campanhas, 33 figuras, tabelas, séries nativas do PPTX, evidência funcional "
          "v3 e custos. A figura do resultado principal é gerada em R/ggplot2 no pack Guix 832008 via Slurm. IA: "
@@ -383,7 +383,7 @@ EDITS[3] = [('A validação exigiu corrigir escolhas', 'O que mudou e o que já 
             ('Dois modelos globais avaliados em jobs retidos; falhas relevantes', 'Modelos globais falharam; Etapa 3: regimes'),
             ('Brutos preservados, análise reexecutada e falhas injetadas nas GPUs', 'Verificação forte; cada job empacotado e registrado'),
             ('Git do tar: README/config antigos divergiam da entrega.', 'Erros corrigidos com errata: custo por repetição, N = 100 retirado.'),
-            ('PDF/PPTX conferem com a tag; PROJETO.json define o estado atual.', 'Planos e previsões no Git antes de cada coleta.'),
+            ('PDF/PPTX conferem com a tag; historico/PROJETO.json define o estado atual.', 'Planos e previsões no Git antes de cada coleta.'),
             ('Histórico preservado; entrada única, fontes versionadas e pacote reexecutável.',
              'Nenhum job removido; falhas e tempo esgotado também registrados.')]
 NOTES[3] = ['TEMPO SUGERIDO: 55s', 'FALA',
@@ -398,7 +398,7 @@ NOTES[3] = ['TEMPO SUGERIDO: 55s', 'FALA',
     '(scripts/submeter_piloto_v3.py). Errata e testes: docs/CADERNO-ETAPA3-PILOTO-P20.md. Planos: '
     'workflow/piloto-v3-p20-20261027.json, workflow/confirmacao-lunaris-n30-j28-20261028.json, '
     'workflow/campanha-formal-etapa3-20261028.json. Divergências do Git do tar da Etapa 1 e versões antigas: '
-    'docs/HISTORICO-E-ESTADO-ATUAL.md e workflow/historico/.']
+    'docs/historico/HISTORICO-E-ESTADO-ATUAL.md e workflow/historico/.']
 EDITS[10] = [('O que entregamos e o que falta concluir', 'Adiantado para a Etapa 3 e onde queremos orientação'),
              ('Etapa 2: evidência já produzida', 'Já feito'),
              ('Etapa 3: fechamento do estudo', 'Pedimos orientação'),
@@ -420,7 +420,7 @@ NOTES[10] = ['TEMPO SUGERIDO: 50s', 'FALA',
     'enlace PCIe; e qual abordagem de modelos por regime de volume o professor sugere. A IA auxiliou código, análise e '
     'slides; a interpretação e a defesa são do autor.' % PCT,
     '', 'MÉTODO E FONTES',
-    'Rubrica: Projeto.pdf §3 (parcial), docs/MATRIZ-REQUISITOS-ETAPA2.md. Campanha formal: '
+    'Rubrica: Projeto.pdf §3 (parcial), docs/historico/MATRIZ-REQUISITOS-ETAPA2.md. Campanha formal: '
     'workflow/campanha-formal-etapa3-20261028.json, decisão em docs/DECISAO-CAMPANHA-FORMAL-ETAPA3.md, resultados em '
     'manuscript/etapa3-formal/. Uso de IA: docs/uso-de-ia.md (ChatGPT/Codex e Claude Code nesta etapa, incluindo erros '
     'detectados e corrigidos). Nenhuma medição foi sintetizada por IA. Não declara revisão humana concluída nem envio ao Moodle.']
@@ -438,7 +438,7 @@ NOTES[2] = ['TEMPO SUGERIDO: 55s', 'FALA',
     'nas onze configurações. Tempo e banda foram conferidos, lembrando que a banda é calculada a partir do mesmo tempo e '
     'não é uma segunda evidência independente.',
     '', 'MÉTODO E FONTES',
-    'Proposta: docs/COMPARATIVO-ETAPAS-1-2-3.md e workflow/escopo-etapa2.json. Campanha formal: '
+    'Proposta: docs/historico/COMPARATIVO-ETAPAS-1-2-3.md e workflow/escopo-etapa2.json. Campanha formal: '
     'workflow/campanha-formal-etapa3-20261028.json, registro-formal.jsonl e análise em '
     'manuscript/etapa3-formal/analise-final-20261030T0200Z/. Base histórica v2 (38 campanhas, 153.600 observações) '
     'preservada em reproducibility/evidence-archives/. Banda decimal: GB/s = B / (T_ms × 10^6). Executar a grade não '

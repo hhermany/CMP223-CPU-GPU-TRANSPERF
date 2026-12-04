@@ -69,7 +69,7 @@ def main():
             if m.isdir():dest.mkdir(parents=True,exist_ok=True)
             elif m.isfile():dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(t.extractfile(m).read())
     inputs=out/'inputs'
-    eligibility=rows(root/'docs/retomada-20261026/campaign-eligibility.csv')
+    eligibility=rows(root/'docs/historico/retomada-20261026/campaign-eligibility.csv')
     for r in eligibility:
         if sha(inputs/r['campaign']/'transfer.csv')!=r['csv_sha256']:
             raise ValueError('CSV bruto diverge: '+r['campaign'])
@@ -101,7 +101,7 @@ def main():
             comparisons[f.name]=compare_csv(f,new/f.name)
     # Compare native PowerPoint chart caches with source values, independently of the authoring SDK.
     data=json.loads((out/'balanco/deck-data.json').read_text());series_by_key={}
-    project=json.loads((root/'PROJETO.json').read_text()) if (root/'PROJETO.json').exists() else None
+    project=json.loads((root/'historico/PROJETO.json').read_text()) if (root/'historico/PROJETO.json').exists() else None
     raw_series=[]
     for direction,memory in [('H2D','pageable'),('H2D','pinned'),('D2H','pageable'),('D2H','pinned')]:
         values=sorted([r for r in data['raw_draco_256MiB_K1'] if r['direction']==direction and r['host_memory']==memory],key=lambda r:int(r['repetition']))
@@ -177,7 +177,7 @@ def main():
                 dest=review/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(t.extractfile(m).read())
         dest=out/'fundamentacao'
         cmd=[sys.executable,str(root/'analysis/fundamentar_campanha.py'),'--inputs',str(review),
-             '--accounting',str(root/'docs/revisao-metodo-20261026/slurm-contabilidade.json'),'--out',str(dest)]
+             '--accounting',str(root/'docs/historico/revisao-metodo-20261026/slurm-contabilidade.json'),'--out',str(dest)]
         r=subprocess.run(cmd,capture_output=True,text=True)
         if r.returncode:raise ValueError(r.stderr)
         compared={f.name:compare_csv(f,dest/f.name) for f in (root/'manuscript/fundamentacao-20261026').glob('*.csv')}
@@ -197,7 +197,7 @@ def main():
                 dest=progress/rel;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(t.extractfile(m).read())
         target=out/'janelas.json'
         cmd=[sys.executable,str(root/'analysis/planejar_janelas.py'),'--inputs',str(progress),
-             '--accounting',str(root/'docs/revisao-metodo-20261026/slurm-contabilidade-atualizada.json'),'--out',str(target)]
+             '--accounting',str(root/'docs/historico/revisao-metodo-20261026/slurm-contabilidade-atualizada.json'),'--out',str(target)]
         r=subprocess.run(cmd,capture_output=True,text=True)
         if r.returncode:raise ValueError(r.stderr)
         got=json.loads(target.read_text());reference=json.loads((root/'workflow/janelas-v3-20261026.json').read_text())

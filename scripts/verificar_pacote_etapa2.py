@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verifica um pacote extraído da entrega da Etapa 2 usando só a biblioteca padrão.
 
-Confere todos os SHA256 de bundle-checksums.sha256; a apresentação apontada em PROJETO.json
+Confere todos os SHA256 de bundle-checksums.sha256; a apresentação apontada em historico/PROJETO.json
 (hash, 10 slides, tempo das notas); recalcula, a partir de condicoes.csv e mediana-condicoes.csv
 da campanha formal, as condições na meta por host e compara com resumo.json e mediana-resumo.json;
 confere os dados da figura de enlace contra condicoes.csv; o registro formal (442 jobs completos,
@@ -34,7 +34,7 @@ def main():
     lines = (root/'bundle-checksums.sha256').read_text().splitlines()
     bad = [l.split('  ', 1)[1] for l in lines if sha(root/l.split('  ', 1)[1]) != l.split('  ', 1)[0]]
     checks['checksums'] = dict(files=len(lines), mismatches=bad)
-    proj = json.loads((root/'PROJETO.json').read_text()); deck = root/proj['presentation']['path']
+    proj = json.loads((root/'historico/PROJETO.json').read_text()); deck = root/proj['presentation']['path']
     z = zipfile.ZipFile(deck)
     slides = re.findall(r'<p:sldId ', z.read('ppt/presentation.xml').decode())
     secs = sum(int(re.search(r'TEMPO SUGERIDO: (\d+)s', z.read(f'ppt/notesSlides/notesSlide{i}.xml').decode()).group(1)) for i in range(1, 11))

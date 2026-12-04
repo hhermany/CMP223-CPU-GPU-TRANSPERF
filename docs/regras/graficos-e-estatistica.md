@@ -59,8 +59,8 @@ desvio em %, histogramas começando no quantil 0,5%, tamanho em escala log). Ant
    - Jobs reprovados (regras R1 e R2) ficam guardados, e a taxa de rejeição é declarada.
 7. **Robustez:** declarar a influência de um job (retirando um de cada vez), a dependência entre jobs e a lista das
    combinações fora da meta de ±5%.
-8. **Base declarada.** Todo número diz se vem dos jobs aprovados ou de todos os jobs, e de qual campanha (28/10 ou
-   campanha 2).
+8. **Base declarada.** Todo número diz se vem dos jobs aprovados ou de todos os jobs, e de qual campanha (a final, campanha 3 de 22/11,
+   ou a de 28/10).
 9. **Picos múltiplos.** Separar picos entre jobs de picos dentro do job. Nunca atribuir uma causa física (NUMA,
    clock, driver) sem um teste controlado.
 10. **Modelo de custo** t = c0 + α·K + B/β (regras da seção "Regressão" abaixo, Aulas 23 a 25). Só vale como

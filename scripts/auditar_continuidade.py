@@ -118,9 +118,9 @@ def main():
  ap.add_argument('--frozen-inputs',type=Path,help='Usa exclusivamente estas campanhas congeladas, sem descobrir novas campanhas na árvore ativa')
  a=ap.parse_args();repo=a.repo.resolve();out=a.out.resolve();out.mkdir(parents=True,exist_ok=False)
  head=git(repo,'rev-parse','HEAD');status=git(repo,'status','--porcelain=v1')
- tracked_sources=['AGENTS.md','docs/ERRATA-CONTEXTO-2026-10-26.md','docs/RETOMADA-PARA-CONTINUACAO.md',
-  'docs/INDICE-ETAPA2.md','docs/PENDENCIAS-ETAPA2.json','docs/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md',
-  'docs/inventario-maquinas.md','workflow/config.yaml','scripts/dimensionar_n.py','analysis/entre-jobs.R',
+ tracked_sources=['AGENTS.md','docs/historico/ERRATA-CONTEXTO-2026-10-26.md','docs/historico/RETOMADA-PARA-CONTINUACAO.md',
+  'docs/historico/INDICE-ETAPA2.md','docs/historico/PENDENCIAS-ETAPA2.json','docs/historico/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md',
+  'docs/historico/inventario-maquinas.md','workflow/config.yaml','scripts/dimensionar_n.py','analysis/entre-jobs.R',
   'analysis/planejamento-latencia.R','benchmark/gpu_transfer_benchmark.cu','benchmark/gpu_transfer_benchmark_hip.cpp',
   'manuscript/scientific-review-20261024/campaign-index.csv',
   'manuscript/scientific-review-20261024/entre-jobs/job-condition-summary.csv',

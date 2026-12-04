@@ -1,7 +1,7 @@
 # Apresentação da Etapa 2 (09 e 11/11/2026): roteiro de 10 slides, cerca de 9 minutos
 
 Rascunho de 02/11/2026. O deck sai deste roteiro na quinta, 05/11, no modelo visual das Etapas 1 e 2, com as figuras de
-`report/figuras/`. Cada número vem do relatório (`report/sections/`) ou de `docs/AVALIACAO-ETAPA2-20261102.md`.
+`report/figuras/`. Cada número vem do relatório (`report/sections/`) ou de `docs/historico/AVALIACAO-ETAPA2-20261102.md`.
 
 | # | Slide | Figura ou tabela | Tempo |
 |---:|---|---|---:|

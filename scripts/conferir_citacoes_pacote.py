@@ -62,6 +62,16 @@ def main():
     a.add_argument('--saida', type=Path)
     args = a.parse_args()
     raiz = args.raiz.resolve()
+    # Mapa da reorganização de 03/12 (docs antigos -> docs/historico/): os decks das Etapas 1 e 2 são binários e citam
+    # os caminhos antigos; a citação vale se o arquivo está no caminho novo.
+    fm = raiz / 'scripts/mapa-historico-20261203.txt'
+    mapa = [l.split() for l in fm.read_text().splitlines() if l.strip() and not l.startswith('#')] if fm.exists() else []
+
+    def mover(cam):
+        for v, n in mapa:
+            if cam == v or cam.startswith(v + '/'):
+                return n + cam[len(v):]
+        return None
     falhas = 0
     for nome, achar in OBRIGATORIOS:
         n = len(achar(raiz))
@@ -73,6 +83,10 @@ def main():
             if not cam.startswith(RAIZES) or '*' in cam or '<' in cam:
                 continue
             ok = (raiz / cam).exists()
+            movido = mover(cam)
+            if not ok and movido and (raiz / movido).exists():
+                ok = True   # caminho de deck antigo (binário) movido para o histórico em 03/12, conforme o mapa
+                cam = f'{cam} -> {movido}'
             linhas.append(dict(fonte=str(fonte.relative_to(raiz)), caminho=cam, existe=ok))
             if not ok:
                 falhas += 1

@@ -38,7 +38,7 @@ O GitHub mostra o branch `main`, parado em 11/09. Por isso:
 | DIFF (1) | **0** | **o slide 9 existia**: tabela com 9 dificuldades, causa, solução e registro | a nota não diz a causa. O slide era uma tabela densa, o 9º de 10, com 50 s previstos | dificuldades com poucas palavras, num slide que **seja apresentado**, mais a seção no relatório |
 | REPRO (2) | 6 | slide 10: auditoria do plano ao dado bruto | não havia um comando único testado numa cópia limpa | `construir.sbatch` e `testar-copia-limpa.sbatch` (passou: job 839331) |
 | DOE (2) | 8 | slide 3: fatorial de 160 condições, J por host | — | manter; acrescentar o aquecimento separado das medidas e a escolha de R por piloto |
-| LITERAL (2) | **4** | relatório e notas escritos por agentes | a interpretação não era do autor | caderno Rmd com cada gráfico seguido do texto do Henrique; o agente só prepara perguntas-guia |
+| LITERAL (2) | **4** | relatório e notas escritos por agentes | a interpretação não era do autor | caderno Rmd com cada gráfico seguido do texto do Henrique; desde 03/12 o agente redige um rascunho marcado [REVISAR] que o Henrique reescreve |
 | BOAS (2) | 10 | controle do ambiente, estado do host, SHA256 | — | manter; mais a checagem do host antes de medir e os gráficos de verificação por job |
 | DSBOX (2) | 8 | Python e R com Guix | pipeline tidy pouco visível | R/tidyverse visível no caderno e nos scripts `entrega-e3/R/` |
 | PRES (2) | **6** | 10 slides em 10 min, tabelas densas, falas de 45 a 75 s | slides demais e cheios; razões no título; sem take away | no máximo 8 slides, pouco texto, take away no 1º e no último; mesma identidade visual da E2 |

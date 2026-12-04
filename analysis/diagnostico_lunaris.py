@@ -7,7 +7,7 @@ com intervalo de Wilson de 95%. Diferenças antes/depois de contadores do /proc/
 memória (meminfo, buddyinfo) entre jobs anômalos e normais, descritivas. A mesma regra é aplicada
 aos 28 jobs formais do Lunaris como referência.
 
-Desvio registrado em 02/11/2026 (docs/DESVIO-DIAGNOSTICO-LUNARIS-20261102.md), com 4 de 40 jobs coletados e
+Desvio registrado em 02/11/2026 (docs/historico/DESVIO-DIAGNOSTICO-LUNARIS-20261102.md), com 4 de 40 jobs coletados e
 nenhum anômalo: a regra principal dá r_j = 1,26 ao job formal 833832, que motivou o diagnóstico (o plano
 supunha r_j ≈ 2), porque o efeito só aparece em 7 das 16 condições, as de cópias individuais (B/K) de
 256 KiB ou menos. A regra principal é mantida e relatada; acrescenta-se a secundária, calibrada só nos

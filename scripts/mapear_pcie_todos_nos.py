@@ -2,7 +2,7 @@
 """Mapeia geracao/largura PCIe real de TODOS os GPUs visiveis no node onde
 roda -- nao so um indice 0 escolhido pelo runtime.
 
-Motivacao (2026-09-09): docs/inventario-maquinas.md ate aqui so tinha 1
+Motivacao (2026-09-09): docs/historico/inventario-maquinas.md ate aqui so tinha 1
 medicao real por MODELO de GPU (ex.: um unico node testado dentro de
 `tupi`/`poti`/`grace`/`draco`/`hype`, presumindo que os demais nodes da
 mesma particao, com o mesmo modelo de placa, tem o mesmo link PCIe). Este
@@ -15,16 +15,16 @@ Reaproveita read_sysfs_pcie() de scripts/coletar_campanha.py -- a mesma
 funcao ja usada (e ja validada em hardware real) pela campanha formal para
 ler geracao/largura PCIe endereçando pelo bus_id real da placa, em vez do
 indice ambiguo "0"/"1" do nvidia-smi/rocm-smi (bug documentado em
-docs/inventario-maquinas.md e no smoke test do lunaris).
+docs/historico/inventario-maquinas.md e no smoke test do lunaris).
 
 Nao compila nem roda o benchmark -- so consulta o hardware ja instalado,
 por isso e rapido (segundos) e nao precisa de exclusividade de verdade,
-so alocar o node (o job wrapper pcie_sweep.slurm ja pede --gres=gpu:1).
+so alocar o node (o job wrapper historico/pcie_sweep.slurm ja pede --gres=gpu:1).
 
 Uso: chamado por scripts/pcie_sweep.slurm, um node por vez, sempre com
 --nodelist explicito (nunca deixando o Slurm escolher livremente dentro
 da particao) -- ver a lista completa de nodes em
-docs/inventario-maquinas.md.
+docs/historico/inventario-maquinas.md.
 """
 import json
 import os
@@ -61,7 +61,7 @@ def normalize_bus_id(bus_id: str) -> str:
     (dominio de 4 digitos hex, ex. "0000:65:00.0").
 
     O nvidia-smi as vezes devolve o dominio com mais digitos do que isso
-    (ex. "00000000:65:00.0") -- ja documentado em docs/inventario-maquinas.md
+    (ex. "00000000:65:00.0") -- ja documentado em docs/historico/inventario-maquinas.md
     como causa real de falha ao ler PCIe via sysfs em hype5/draco1. Sem essa
     normalizacao, read_sysfs_pcie() nao acha o diretorio e volta
     "sysfs_path": "unavailable" (foi o que aconteceu no teste real em
@@ -156,7 +156,7 @@ def main() -> int:
     if not rows:
         print(f"PCIE_SWEEP\t{hostname}\t{partition}\tNENHUMA_GPU_DETECTADA\taccelerator={accelerator}")
 
-    out_dir = Path("pcie_sweep_results")
+    out_dir = Path("historico/pcie_sweep_results")
     out_dir.mkdir(exist_ok=True)
     (out_dir / f"{hostname}.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False))
     return 0

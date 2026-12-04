@@ -13,7 +13,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
     p.add_argument('--require-clean',action='store_true')
-    a=p.parse_args();r=a.root.resolve();state=json.loads((r/'PROJETO.json').read_text())
+    a=p.parse_args();r=a.root.resolve();state=json.loads((r/'historico/PROJETO.json').read_text())
     scope=json.loads((r/state['scientific_scope']).read_text())
     config=json.loads((r/state['current_config']).read_text())
     expected={x['target_node'] for x in scope['platforms']}
@@ -42,7 +42,7 @@ def main():
     if pres.get('duration_minutes')==10:
         if pres['slides'] not in (9,10) or pres.get('appendix_slides')!=0:
             raise ValueError('Ten-minute delivery must have 9–10 total slides and no appendix')
-        notes=json.loads((r/'docs/apresentacao-10min-20261026/notas.json').read_text())
+        notes=json.loads((r/'docs/historico/apresentacao-10min-20261026/notas.json').read_text())
         if len(notes)!=pres['slides'] or sum(n['seconds'] for n in notes)>600:
             raise ValueError('Presentation timing exceeds ten minutes')
     git=None

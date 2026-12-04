@@ -11,7 +11,7 @@
 # arquivo (uma das 5 máquinas NVIDIA consumer) — NÃO é um valor padrão do
 # projeto. O número de repetições (N_p) é decidido por plataforma a partir de
 # um piloto curto: 30 (5 NVIDIA consumer), 50 (lunaris, hype5), 60 (draco1),
-# 40 (blaise) — ver `docs/metricas.md`, seção "Número de repetições". Uma
+# 40 (blaise) — ver `docs/historico/metricas.md`, seção "Número de repetições". Uma
 # nova submissão via `pcad/executar_campanha_pcad.py submit --repetitions N_p
 # ...` deve sempre informar o N_p correto da plataforma-alvo explicitamente.
 #
@@ -70,7 +70,7 @@ else
 fi
 echo "ACCELERATOR=$ACCELERATOR"
 
-echo "===== IDENTIFICACAO DO MODELO DE GPU (documentado em docs/inventario-maquinas.md) ====="
+echo "===== IDENTIFICACAO DO MODELO DE GPU (documentado em docs/historico/inventario-maquinas.md) ====="
 # Alem de detectar o toolchain (acima), o job identifica e registra o modelo
 # real da GPU do node, para conferencia cruzada com o inventario de hardware
 # do laboratorio e para o log do job ficar auditavel sem precisar abrir o

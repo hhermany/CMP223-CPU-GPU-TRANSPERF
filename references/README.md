@@ -1,6 +1,6 @@
 # Referências
 
-Lista resumida — ver `docs/referencias.md` para a lista completa com notas de
+Lista resumida — ver `docs/historico/referencias.md` para a lista completa com notas de
 aplicação.
 
 - Jain, Raj. *The Art of Computer Systems Performance Analysis*. 1991.

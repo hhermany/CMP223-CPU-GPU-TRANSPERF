@@ -322,7 +322,7 @@ Recibos em `manuscript/entrega-etapa2-20261030/`; arquivos no PCAD em `~/cmp223-
 
 **Resultado parcial da validação cruzada (6 hosts completos):** nos volumes ≥ 4 MiB com memória fixada, a razão mediana entre a banda por eventos e a banda do estudo fica entre 0,993 e 1,007 nos hosts NVIDIA medidos; nos volumes ≤ 16 KiB, os eventos indicam banda maior (1,1 a 1,3 vez nas NVIDIA, 2,2 a 2,7 vezes nas AMD), porque não incluem a chamada e a sincronização vistas pelo host.
 
-**Relatório:** `report/relatorio.tex` no template ACM, com tabelas e figuras geradas por código; marcadores `\acompletar` para o que depende das campanhas em curso. Retomada detalhada em `docs/RETOMADA-ETAPA3-20261101.md`.
+**Relatório:** `report/relatorio.tex` no template ACM, com tabelas e figuras geradas por código; marcadores `\acompletar` para o que depende das campanhas em curso. Retomada detalhada em `docs/historico/RETOMADA-ETAPA3-20261101.md`.
 
 **Estado às 22h:** replicação 5/55, diagnóstico 3/40, validação cruzada 18/33; nenhuma falha; poti2 fora do ar.
 
@@ -330,7 +330,7 @@ Recibos em `manuscript/entrega-etapa2-20261030/`; arquivos no PCAD em `~/cmp223-
 
 **Ensaio (job 834841, saída em `~/cmp223-ensaio-parcial-20261102T0105Z`, fora do repositório e sem valor de resultado):** os três scripts de análise das campanhas complementares rodaram sem erro com os dados parciais.
 
-**Problema encontrado no plano do diagnóstico:** a regra registrada (r_j > 1,5) dá 1,26 ao job formal 833832, que motivou o diagnóstico; o plano supunha ≈ 2. Mantida a regra principal; acrescentada a secundária (n_j ≥ 2 condições com razão > 1,5), calibrada só nos dados formais, com 5 de 40 jobs coletados e nenhum anômalo por qualquer das duas. Detalhes em `docs/DESVIO-DIAGNOSTICO-LUNARIS-20261102.md`.
+**Problema encontrado no plano do diagnóstico:** a regra registrada (r_j > 1,5) dá 1,26 ao job formal 833832, que motivou o diagnóstico; o plano supunha ≈ 2. Mantida a regra principal; acrescentada a secundária (n_j ≥ 2 condições com razão > 1,5), calibrada só nos dados formais, com 5 de 40 jobs coletados e nenhum anômalo por qualquer das duas. Detalhes em `docs/historico/DESVIO-DIAGNOSTICO-LUNARIS-20261102.md`.
 
 **Achado descritivo nos dados formais:** a lentidão do 833832 depende do tamanho de cada cópia (B/K), não do volume B: 2,2 a 2,7 vezes com cópias de 256 KiB, 1,9 com 64 KiB, 1,25 com 16 KiB e nenhuma com 1 MiB ou mais. **Interpretação permitida:** o efeito está ligado ao tamanho da chamada individual no caminho pageable D2H. **Não se pode afirmar:** o mecanismo (a hipótese do buffer intermediário do driver continua não medida).
 
@@ -374,7 +374,7 @@ Recibos em `manuscript/entrega-etapa2-20261030/`; arquivos no PCAD em `~/cmp223-
 
 ## Revisão pelas aulas anexadas (epistemologia, SMPE, literate programming, métricas, erros comuns, DOE, workload, checklist de gráficos) — 02/11/2026
 
-**Ajustes no relatório:** resumo reescrito em frases curtas; hipóteses H1–H4 em forma refutável, com o que refutaria cada uma, declaradas exploratórias (escritas depois dos dados); H2 (memória fixada sempre mais rápida) refutada nas NVIDIA em H2D até 16 KiB; métricas completadas com integridade (2.121.600 medições formais conferidas) e disponibilidade (0 de 442 jobs formais falhos; Poti2 indisponível desde 29/10); distinção entre efeitos experimentais (B, M, D, K sorteados) e comparação observacional entre hosts; justificativa da média geométrica de razões; escalas log justificadas nas legendas; volume com unidade nos eixos; enlace escrito no eixo da figura de banda × enlace. Pendências do autor: licença e arquivamento permanente. Detalhe e roteiro de apresentação em `docs/CONFORMIDADE-AULAS-20261102.md`.
+**Ajustes no relatório:** resumo reescrito em frases curtas; hipóteses H1–H4 em forma refutável, com o que refutaria cada uma, declaradas exploratórias (escritas depois dos dados); H2 (memória fixada sempre mais rápida) refutada nas NVIDIA em H2D até 16 KiB; métricas completadas com integridade (2.121.600 medições formais conferidas) e disponibilidade (0 de 442 jobs formais falhos; Poti2 indisponível desde 29/10); distinção entre efeitos experimentais (B, M, D, K sorteados) e comparação observacional entre hosts; justificativa da média geométrica de razões; escalas log justificadas nas legendas; volume com unidade nos eixos; enlace escrito no eixo da figura de banda × enlace. Pendências do autor: licença e arquivamento permanente. Detalhe e roteiro de apresentação em `docs/historico/CONFORMIDADE-AULAS-20261102.md`.
 
 **Primeiro job NUMA concluído (Cidia, índice 1, nível `cpu0`):** `result.json` registra `cpu_bound` 0, nó da CPU 0, nó da GPU 1, 4.800 linhas: o worker grava a afinidade como planejado. Sem resultado ainda: 1 de 40 jobs.
 
@@ -388,13 +388,13 @@ Recibos em `manuscript/entrega-etapa2-20261030/`; arquivos no PCAD em `~/cmp223-
 
 ## Auditoria de integridade: tudo no Git — 02/11/2026
 
-**Pedido do autor:** nenhuma ponta solta; tudo no Git, com integridade. **Achados:** (1) os pacotes brutos de todas as campanhas (778, 345 MB) estavam só no PCAD; (2) a receita do pack Guix 832008 (canais, manifesto) não estava no Git; (3) validações de backend e logs do diretório antigo do Codex sem versão; (4) o repositório do GitHub é privado, ao contrário do que o agente tinha escrito. **Feito:** dados copiados para `dados/campanhas/` e conferidos (778 pacotes, todos com registro e SHA256 iguais); receita Guix em `reproducibility/guix-pack-832008/`; arquivo das validações; licenças MIT e CC BY 4.0 (autorizadas pelo autor), `CITATION.cff`, `.zenodo.json`; inventário e pontas soltas em `docs/INVENTARIO-INTEGRIDADE-20261102.md`. O tarball do pack Guix (502 MB) excede o limite do GitHub e irá para o Zenodo.
+**Pedido do autor:** nenhuma ponta solta; tudo no Git, com integridade. **Achados:** (1) os pacotes brutos de todas as campanhas (778, 345 MB) estavam só no PCAD; (2) a receita do pack Guix 832008 (canais, manifesto) não estava no Git; (3) validações de backend e logs do diretório antigo do Codex sem versão; (4) o repositório do GitHub é privado, ao contrário do que o agente tinha escrito. **Feito:** dados copiados para `dados/campanhas/` e conferidos (778 pacotes, todos com registro e SHA256 iguais); receita Guix em `reproducibility/guix-pack-832008/`; arquivo das validações; licenças MIT e CC BY 4.0 (autorizadas pelo autor), `CITATION.cff`, `.zenodo.json`; inventário e pontas soltas em `docs/historico/INVENTARIO-INTEGRIDADE-20261102.md`. O tarball do pack Guix (502 MB) excede o limite do GitHub e irá para o Zenodo.
 
 ## Diagnóstico do Lunaris concluído (CMP223-E3-LUNDIAG) — 02/11/2026
 
 **Pergunta registrada:** com que frequência uma alocação do Lunaris fica lenta em pageable D2H como o job formal 833832, e o estado de memória do host distingue essas alocações?
 
-**Evidência:** 40 de 40 jobs completos (02/11, 00:37 a 03:40 UTC), sem falhas. Regra do plano (r_j > 1,5): 0 de 40; regra secundária (n_j ≥ 2 condições > 1,5, desvio declarado em `docs/DESVIO-DIAGNOSTICO-LUNARIS-20261102.md`): 0 de 40. IC95% de Wilson: 0 a 8,8%. r_j entre 0,982 e 1,027. Maior razão numa condição: 1,75, no job 834927, com cópias B/K de 4 MiB e as demais normais (razão mediana por tamanho de cópia de 0,86 a 1,37); o 833832 afetava cópias de 256 KiB ou menos. Resultados em `manuscript/etapa3-formal/diagnostico-lunaris/`.
+**Evidência:** 40 de 40 jobs completos (02/11, 00:37 a 03:40 UTC), sem falhas. Regra do plano (r_j > 1,5): 0 de 40; regra secundária (n_j ≥ 2 condições > 1,5, desvio declarado em `docs/historico/DESVIO-DIAGNOSTICO-LUNARIS-20261102.md`): 0 de 40. IC95% de Wilson: 0 a 8,8%. r_j entre 0,982 e 1,027. Maior razão numa condição: 1,75, no job 834927, com cópias B/K de 4 MiB e as demais normais (razão mediana por tamanho de cópia de 0,86 a 1,37); o 833832 afetava cópias de 256 KiB ou menos. Resultados em `manuscript/etapa3-formal/diagnostico-lunaris/`.
 
 **Interpretação permitida:** a alocação lenta é rara, no máximo cerca de 9% das alocações com 95% de confiança. **Não se pode afirmar:** a causa; sem alocação lenta no diagnóstico, a comparação do estado de memória (vmstat, buddyinfo, numastat) prevista no plano não tem grupo de comparação.
 
@@ -449,7 +449,7 @@ commit final.
 
 **Ocorrência:** a GPU 2 do Saude (0a:00.0, fora da reserva) não respondeu no diagnóstico; job cancelado, registrado.
 
-**Avaliação completa:** `docs/AVALIACAO-ETAPA2-20261102.md`.
+**Avaliação completa:** `docs/historico/AVALIACAO-ETAPA2-20261102.md`.
 
 ## Limite da investigação do Cidia: configuração de PCIe só para administradores — 02/11/2026
 
@@ -1161,7 +1161,7 @@ Detalhe completo em `docs/INVESTIGACAO-RESIDUOS-20261126.md`.
   - a auditoria de números digitados cobre o c1; a alocação de variação ganhou a figura M7 da campanha 3 e o texto
     deixou de dizer que o job entra como bloco (o modelo não tem termo de job).
 - **Slides:** deck novo no Git (`entrega-e3/slides/CMP223-E3-Apresentacao`); o deck rejeitado de 21/11 foi movido para
-  `entrega-e3/slides/arquivo-rejeitado-20261121/` sem apagar.
+  `historico/slides-rejeitados-20261121/` sem apagar.
 - **Diferença relativa em vez de unidades**, em três lugares (replicação, efeito NUMA, inflação da média pelos picos):
   com tamanhos de 1 KiB a 256 MiB, uma diferença em µs não resume as condições; continua sendo diferença, não razão
   entre alternativas.
@@ -1228,3 +1228,17 @@ autor reescrever. Ferramentas da E3 declaradas iguais no README, no relatório e
 páginas, com o que saiu movido para o material complementar. Introdução e discussão alinhadas ao modelo final; H3b
 reformulada por diferença. Relógio: 5 hosts medidos em 02/12, 3 pela sonda de outubro (draco3, poti2, tupi4); beagle,
 grace2 e hype5 com jobs na fila (nós ocupados por outros usuários por 6 a 17 h); o build seguinte inclui o que chegar.
+
+## 03/12/2026, noite: Git entregável (item 46)
+
+Pedido do autor: deixar o Git entregável, sem restos de outubro e da E2 misturados à E3, conferindo tudo.
+
+- **Auditoria feita sobre o HEAD 2a39ae2 (6.906 arquivos):** o que vale para a E3 ficou em `docs/`, com índice em `docs/README.md`; o histórico foi para `docs/historico/` e `historico/`, com o mapa em `scripts/mapa-historico-20261203.txt`.
+- **Erros achados e corrigidos:**
+  - campanha errada no `entrega-e3/README.md`;
+  - razão η_link no `README.md`;
+  - trilha de auditoria e uso de IA ainda da E2;
+  - reprodutor da E2 dado como o da E3;
+  - local dos resultados na seção 9 do relatório;
+  - números de 28/10 nas regras;
+  - validação do pacote final reexecutando análises da E2. Agora ela reexecuta o build da E3 no pacote extraído.

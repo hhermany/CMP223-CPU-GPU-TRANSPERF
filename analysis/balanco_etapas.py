@@ -75,7 +75,7 @@ def main():
     write(a.out/'platform-findings.csv', platform_rows)
 
     # Stage 1 contextual link indicator: use only observed link, never nominal fill-in.
-    eligibility = ROOT/'docs/retomada-20261026/campaign-eligibility.csv'
+    eligibility = ROOT/'docs/historico/retomada-20261026/campaign-eligibility.csv'
     link_rows=[]
     manifest_hashes={}
     for meta in read(eligibility):

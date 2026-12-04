@@ -1,6 +1,6 @@
 # Revisão do histórico do Git — 02/11/2026
 
-Em 02/11/2026 o histórico deste repositório foi reescrito para padronizar a identidade do autor em todos os commits e tags como **Henrique Hermany <hhhermany@gmail.com>** e para revisar a redação de dois documentos (`docs/RETOMADA-ETAPA3-20261101.md` e `docs/INVENTARIO-INTEGRIDADE-20261102.md`), retirando informações pessoais.
+Em 02/11/2026 o histórico deste repositório foi reescrito para padronizar a identidade do autor em todos os commits e tags como **Henrique Hermany <hhhermany@gmail.com>** e para revisar a redação de dois documentos (`docs/historico/RETOMADA-ETAPA3-20261101.md` e `docs/historico/INVENTARIO-INTEGRIDADE-20261102.md`), retirando informações pessoais.
 
 **Nada mais mudou:** dados, código, resultados e datas de cada commit são os mesmos. Os identificadores dos commits mudaram, porque são calculados a partir do autor e dos commits anteriores (e as assinaturas digitais antigas não podem ser recriadas).
 

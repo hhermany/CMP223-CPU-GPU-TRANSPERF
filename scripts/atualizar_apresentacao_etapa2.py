@@ -187,7 +187,7 @@ SPEAKER_NOTES = {
         "completo fora do ajuste. Lunaris não mostrou melhora material. O caso foi escolhido após os pilotos; alocação, "
         "aquecimento e ordem intervêm entre condições. O padrão não identifica cache, alocador ou frequência como causa, "
         "não generaliza para outras condições e não justifica remover extremos. Fonte: "
-        "manuscript/state-review/previous-size-heldout-block.csv; docs/FECHAMENTO-PREFORMAL-2026-10-17.md."
+        "manuscript/state-review/previous-size-heldout-block.csv; docs/historico/FECHAMENTO-PREFORMAL-2026-10-17.md."
     ),
     9: (
         "N é repetição dentro do job; J são jobs separados no mesmo nó e protocolo. Na base revisada, seis nós têm "

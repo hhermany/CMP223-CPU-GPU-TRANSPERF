@@ -1,8 +1,8 @@
 # Desenho do experimento e como as comparações são feitas
 
 Regra 10 da pasta. Explica o fatorial, o que é um teste, um job e uma comparação, e por que não são 160 × 11
-gráficos. Números da campanha de 28/10 (`entrega-e3/tabelas/ranking-host-condicao.csv`,
-`entrega-e3/dados/formal-20261028/verificacao-jobs.csv`).
+gráficos. Números da campanha final, a campanha 3 de 22/11 (`entrega-e3/tabelas/ranking-host-condicao.csv`,
+`entrega-e3/tabelas/numeros.csv`).
 
 ## Os fatores (Aula 9, Jain: fatores, níveis, réplicas)
 
@@ -28,11 +28,11 @@ gráficos. Números da campanha de 28/10 (`entrega-e3/tabelas/ranking-host-condi
 - **Condição (tratamento)** = uma combinação de B × M × D × K. Fatorial completo: 10 × 2 × 2 × 4 = **160 condições**.
   As mesmas 160 em todo host.
 - **Célula** = host × condição: 11 × 160 = **1.760 células**.
-- **Réplica** = o job. Cada célula tem J jobs independentes, em horários diferentes (na campanha de 28/10, de 12 a 115
-  jobs aprovados por host).
+- **Réplica** = o job. Cada célula tem J jobs independentes, em horários diferentes (J planejado de 12 a 115 por host;
+  na campanha final, de 9 a 115 jobs aprovados por host: `nJMin`, `nJMax` em `numeros.csv`).
 - **Medida** = uma cópia cronometrada. Dentro de um job, cada uma das 160 condições roda N = 30 vezes, em ordem
-  sorteada de novo a cada repetição. São 160 × 30 = 4.800 medidas por job. A campanha de 28/10 teve 442 jobs e
-  2.121.600 medidas.
+  sorteada de novo a cada repetição. São 160 × 30 = 4.800 medidas por job. A campanha final teve 485 jobs e
+  2.328.000 medidas (`nVerJobs`, `nVerMedicoes`); a de 28/10, 442 jobs e 2.121.600 medidas.
 - **Unidade estatística** = a média do job (as 30 medidas de uma condição num job viram 1 número). O IC95% de cada
   célula vem das J médias de job.
 

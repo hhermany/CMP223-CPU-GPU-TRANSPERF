@@ -24,12 +24,14 @@ montam o `/gnu/store` do pack com `unshare --user --mount`, sem root; o nó prec
 o ponto de montagem `/gnu/store` (no PCAD, todos menos o bali2). Sem o pack, qualquer R ≥ 4.3 com readr, dplyr, tidyr,
 ggplot2, jsonlite, knitr e rmarkdown roda as mesmas análises, mas a igualdade byte a byte só é garantida com o pack.
 
-**3. Reconstrução (companion).** `sbatch scripts/reconstruir_resultados.sbatch` refaz, numa cópia limpa do commit, todas
-as tabelas, figuras e cadernos a partir de `dados/`, depois de apagar as saídas, e compara cada arquivo com o Git
-(relatórios em `reconstrucao/`).
+**3. Reconstrução.** `sbatch entrega-e3/construir.sbatch` refaz, a partir de `dados/campanhas/campanha3-20261122/`, a
+verificação dos jobs, as tabelas, as figuras, o caderno e as macros do relatório, e audita os números do texto.
+`sbatch entrega-e3/testar-copia-limpa.sbatch` clona o commit numa pasta nova, roda o build e compara cada tabela com a
+do Git. `sbatch scripts/empacotar_etapa3_final.sbatch` gera o pacote de entrega e o valida refazendo o build no pacote
+extraído. O reprodutor da Etapa 2 (`scripts/reconstruir_resultados.sbatch`) fica como histórico (`historico/README.md`).
 
-**4. Relatório.** LaTeX com a classe `acmart` v2.14 (`report/acmart.cls`), compilado no Overleaf a partir do zip gerado
-por `scripts/empacotar_overleaf.py`.
+**4. Relatório.** LaTeX com a classe `acmart` v2.14 (`report/acmart.cls`): em `report/`, `pdflatex` e `bibtex` de
+`material-complementar.tex` e depois de `relatorio.tex` (referências cruzadas por `xr`), duas passagens cada.
 
 # Histórico (Etapas 1 e 2)
 
@@ -210,7 +212,7 @@ chamando os scripts já existentes e descritos acima — não reimplementa
 nenhuma lógica. `snakemake` está incluído em `guix-manifest.scm` e foi
 testado rodando de fato dentro de uma alocação Slurm real. O alvo padrão
 (`snakemake` ou `snakemake all`) só reconstrói a análise a partir das
-campanhas já coletadas, sem tocar no cluster. Ver `docs/workflow-snakemake.md`
+campanhas já coletadas, sem tocar no cluster. Ver `docs/historico/workflow-snakemake.md`
 para o registro completo da decisão e o escopo exato do que está e não está
 automatizado.
 

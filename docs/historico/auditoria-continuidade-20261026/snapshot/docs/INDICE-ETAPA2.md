@@ -1,0 +1,56 @@
+# Etapa 2 — ponto de entrada
+
+## Estado revisto em 26/10/2026
+
+A Etapa 2 pratica a proposta entregue e registra alterações de protocolo justificadas pelos pilotos. A auditoria cruzada está em `docs/historico/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md`.
+
+### Escopo recebido da Etapa 1
+
+- A Etapa 1 lista **11 configurações host/GPU e 9 modelos distintos**. O PDF e o slide 4 da apresentação identificam Lunaris e Sirius como Radeon RX 7900 XT; o inventário integral do PCAD confirma RX 7900 XT nas duas partições. Beagle/Saude também repetem GTX 1080 Ti. A proposta usa Beagle/Saude como contraste suplementar de link, sem interpretação causal.
+- A cobertura primária definida pelo usuário é um host por modelo físico distinto, com o mesmo B/M/D/K, CUDA em NVIDIA e HIP em AMD. Sirius repete Lunaris; não acrescenta modelo. O coletor ter gravado `AMD Radeon Graphics` em uma campanha específica é uma limitação daquele campo, não incerteza sobre o inventário. Ver `docs/historico/ERRATA-CONTEXTO-2026-10-26.md`.
+- B×M×D×K e níveis permanecem: B com dez volumes (1 KiB–256 MiB), M pageable/pinned, D H2D/D2H e K=1/4/16/64; C=160 condições.
+- A proposta não fixa `J=10`. Prevê piloto `n0=10` observações por condição, projeção para IC95% e erro relativo de 5%, e fixação conservadora de `n_p` antes da coleta formal, sem parada opcional.
+
+### Evidência experimental
+
+- **Base principal exploratória:** 20 jobs, 89.600 medidas, oito nós. Cidia, Hype5, Lunaris, Poti2, Saude e Sirius têm J=3/N=30; Beagle e Blaise têm J=1/N=10. Nenhum nó com J=3 atinge a meta individual de semi-amplitude relativa de 5% em todas as 160 condições; J=1 não estima variabilidade entre jobs.
+- **Cobertura técnica de modelos:** há uma bateria B/M/D/K conhecida para cada um dos nove modelos da Etapa 1. Sirius é RX 7900 XT, igual à Lunaris; o Tesla K20m foi executado em Draco3/`shared` com N=10. Isso não significa campanha formal nem precisão suficiente.
+- **Significado de N e J:** N=30 são 30 medições temporizadas por condição dentro de cada job; 160 condições geram 4.800 tempos por job. J conta jobs separados no mesmo nó/protocolo. Portanto, N=30 não são 30 jobs nem prova de suficiência estatística.
+- **Calibração de 24–25/10:** dez jobs concluídos, N=30/condição, J=1/job, 160 condições, 48.000 tempos. É suplementar, fica fora da base principal e não é a campanha final. São dez configurações host e oito modelos distintos neste bloco; o campo do coletor no Sirius é genérico, enquanto a Etapa 1 e o inventário o identificam como RX 7900 XT. K20m não está nesse bloco, mas tem bateria técnica anterior. O plano antigo de 10 jobs por 11 configurações (110 jobs) foi supersedido. O cálculo prévio de 90 jobs também foi retirado: `n0=10` são observações por condição, não uma decisão de jobs. Ver auditoria cruzada e errata.
+- Consulta Slurm de 26/10 às 12:41:24 UTC: o piloto K20m 832013 e sua análise 832014 estão `COMPLETED/0:0`; a tentativa posterior 833051 está `CANCELLED` sem alocação nem início; Draco3 aparece `idle` em `shared` com `gpu:k20m:1`. A K20m permanece obrigatória no escopo. A retomada específica e a nova evidência estão em `docs/historico/K20M-ETAPA2-2026-10-26.md`.
+- Os pacotes do bloco 1 passaram pelas verificações arquivadas de completude/integridade; a evidência não converte J=1 em replicação entre jobs nem aprova validade estatística.
+
+### DOE, medição e análise
+
+- A correção de randomização de D ocorreu em `d9495b6`, antes da tag da proposta; não é desvio posterior da Etapa 1.
+- `completion-sync-v2` é uma emenda após a proposta: a janela mede K cópias mais sincronização explícita final. É a versão uniforme a congelar para a Etapa 3. Nos seis jobs antigos, hashes dos fontes sustentam essa janela, mas alguns manifests ainda dizem apenas “cópias bloqueantes” e falta hash do binário; mantê-los na base principal preliminar com a ressalva e avaliar sensibilidade, sem declarar identidade binária provada.
+- Cinco warm-ups são executados como transferências do B inteiro nas duas direções, antes de cada condição; não reproduzem as K chamadas da condição medida. Descrever fielmente e decidir se o protocolo futuro mantém esse aquecimento; não há evidência para alterar retroativamente dados.
+- A análise atual usa média de latência por condição dentro do job e peso igual entre jobs; banda é derivada/complementar. Esse estimando e sua unidade de replicação ainda devem ser congelados antes do dimensionamento formal.
+- Reexecução Guix/R do job 833139 abrange uma campanha Tupi4. É reexecução analítica parcial, não repetição física nem reprodução ponta a ponta.
+
+### Próximas decisões e trabalho
+
+1. Reconciliar os seis manifests/fontes antigos e documentar a sensibilidade da base.
+2. Tratar a matriz como nove modelos físicos, conforme Etapa 1 e inventário. Escolher previamente um representante por modelo; Lunaris representa RX 7900 XT para a cobertura primária. Sirius é o mesmo modelo e seus dados existentes permanecem caracterização adicional de host.
+3. Definir unidade de replicação, dependência temporal/entre jobs, estimando e dimensão amostral que cumpra (ou reporte honestamente não cumprir) a precisão-alvo.
+4. Auditar se os dados existentes podem alimentar o dimensionamento da Etapa 1 e calcular `n_p` por modelo; planejar apenas coletas faltantes. Não converter `n0` em número de jobs sem definir a unidade de execução.
+5. O PPTX foi reconstruído com a correção de Sirius e os nove slides ativos foram inspecionados no Keynote em 26/10. As 27 verificações e o pacote candidato citados nos registros anteriores pertencem ao build anterior; não foram repetidos após esta mudança. O `.tgz` atual ainda precisa ser reconstruído e validado antes de ser tratado como candidato.
+
+Não há justificativa documental para o plano de 10 blocos × 11 hosts. `workflow/calibracao-prospectiva-2026-10-25-uniforme-v3.json` registra uma interpretação superada; ver auditoria cruzada e a nota de cobertura. A correção de contexto em 3b744cd não submeteu benchmark. Na retomada posterior de 26/10, o usuário autorizou a bateria K20m se Draco3 estivesse livre; a coleta 833207 foi iniciada em `shared`, com análise 833208. O registro anterior dos 27 testes pertence a outro build e não valida automaticamente o pacote após essas alterações.
+
+## Arquivos para ler
+
+- `docs/historico/AUDITORIA-CRUZADA-ETAPA1-GIT-HANDOVERS-2026-10-25.md` — promessa versus Git, testes, modelos, DOE e recomendação de repetição.
+- `manuscript/etapa2-parcial.md` — manuscrito parcial; afirmações de cobertura revisadas; ainda não foi renderizado nesta revisão.
+- `docs/historico/VALIDACAO-CIENTIFICA-ETAPA2-ETAPA3-2026-10-25.md` — validação científica e pendências da Etapa 3.
+- `docs/historico/ADERENCIA-AULAS-LUCAS.md` — aplicação dos conteúdos consultados nas aulas.
+- `docs/historico/AUDITORIA-JANELA-MEDIDA-BASE-ETAPA2-2026-10-25.md` — evidência e limites dos seis jobs antigos.
+- `docs/historico/REPRODUTIBILIDADE-ETAPA2.md` — escopo realmente reexecutado.
+- `docs/historico/REVISAO-CIENTIFICA-2026-10-24.md` e `docs/historico/CADERNO-CIENTIFICO-2026-10-24.md` — resultados, precisão e histórico.
+- `presentation/etapa2/CMP223-Etapa2-Parcial.pptx` e `presentation/etapa2/roteiro-etapa2-20261024.md` — deck de 9 slides e roteiro; os 9 slides foram inspecionados visualmente no Keynote após reconstrução em 26/10.
+
+## Git e entrega
+
+Esta revisão está registrada localmente na branch `etapa2-metodologia-2026-10-11`, commit `8666513824685aa61daf32bab8ff86ea49f022f1`. O pacote candidato validado deriva desse commit. Não houve `fetch`, `push` ou consulta atual ao remoto; o estado do GitHub continua desconhecido. Não houve consulta ao vivo ao PCAD nesta revisão.
+
+Pacote candidato da Etapa 2: `../entregas/CMP223-Etapa2-candidata-20261026T043350Z.tar.gz`, SHA-256 `8c1d5755de770e7d6c1ac683a9045a1b45f363ee26767fd93e810ed3ca90e96c`. Foi extraído em diretório temporário; os 2.204 hashes listados conferem e a suíte de 27 testes passou. É candidato para revisão do grupo, não foi submetido ao Moodle. A validação aplica-se somente ao commit e arquivo registrados acima.

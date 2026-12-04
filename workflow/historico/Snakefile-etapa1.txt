@@ -4,7 +4,7 @@ Testado (2026-09-08): Guix do PCAD disponibiliza `snakemake` (pacote
 "snakemake", versão 7.7.0) e ele roda de fato dentro de uma alocação Slurm
 real (`guix shell snakemake -- snakemake --version` retornou "7.7.0" num
 job real na partição `poti`, node `poti2`). Ver
-`docs/workflow-snakemake.md` para o registro completo dessa decisão.
+`docs/historico/workflow-snakemake.md` para o registro completo dessa decisão.
 
 ESCOPO DELIBERADO -- leia antes de rodar qualquer coisa
 --------------------------------------------------------------------------
@@ -41,7 +41,7 @@ SIZES = " ".join(str(s) for s in config["sizes"])
 SEED = config["seed"]
 WARMUP = config["warmup"]
 PILOTO_REPS = config["piloto_repetitions"]
-# Fatores M e K do desenho B x M x D x K (docs/desenho-experimental.md) --
+# Fatores M e K do desenho B x M x D x K (docs/historico/desenho-experimental.md) --
 # valores provisórios em workflow/config.yaml, ver comentário lá.
 MEMORY_MODES = " ".join(config["memory_modes"])
 K_LEVELS = " ".join(str(k) for k in config["k_levels"])
@@ -137,7 +137,7 @@ rule campanha:
     (n_p_historico_bmk_pinned_only), que foi dimensionado sob C=20
     (pinned/K=1 só) e não é válido para o desenho atual B x M x D x K
     (C=160) sem um piloto novo que cubra pageable/K>1 -- ver nota em
-    workflow/config.yaml e docs/metricas.md, "Notação: níveis, condições e
+    workflow/config.yaml e docs/historico/metricas.md, "Notação: níveis, condições e
     repetições"."""
     output:
         touch("campaigns/.campanha_{machine}.done"),
@@ -187,7 +187,7 @@ rule relatorio:
     Python, ver analysis/analisar_campanhas.py). Gráficos (ex.:
     analysis/figuras/throughput_vs_tamanho.png) continuam um passo manual
     por enquanto -- não estão automatizados aqui (ver
-    docs/workflow-snakemake.md, "Fora do escopo desta rodada")."""
+    docs/historico/workflow-snakemake.md, "Fora do escopo desta rodada")."""
     input:
         "analysis/resumo_estatistico.csv",
         "analysis/maquinas.json",

@@ -89,7 +89,7 @@ ggplot(xv, aes(bytes / 1024, razao, colour = memory, linetype = direction)) + ge
 
 ## 3. Diagnóstico da alocação lenta do Lunaris (CMP223-E3-LUNDIAG)
 
-**Pergunta registrada:** com que frequência uma alocação do Lunaris fica lenta em pageable D2H como o job formal 833832, e o estado de memória do host distingue essas alocações? Regra principal do plano: r_j > 1,5. Regra secundária, declarada como desvio em 02/11 (`docs/DESVIO-DIAGNOSTICO-LUNARIS-20261102.md`): pelo menos 2 das 16 condições com razão > 1,5.
+**Pergunta registrada:** com que frequência uma alocação do Lunaris fica lenta em pageable D2H como o job formal 833832, e o estado de memória do host distingue essas alocações? Regra principal do plano: r_j > 1,5. Regra secundária, declarada como desvio em 02/11 (`docs/historico/DESVIO-DIAGNOSTICO-LUNARIS-20261102.md`): pelo menos 2 das 16 condições com razão > 1,5.
 
 ```{r lun, eval = tem("diagnostico-lunaris", "diagnostico-resumo.json")}
 lr <- fromJSON(file.path(dir_("diagnostico-lunaris"), "diagnostico-resumo.json"))

@@ -15,7 +15,7 @@ OUT = ROOT / "manuscript/evidence/k20m-832013-review-20261026"
 
 def main():
     manifest = json.loads((PILOT / "manifest.json").read_text())
-    block = json.loads((ROOT / "docs/scientific-validation-20261025/uniform-coverage-live-audit-20261025T235210Z.json").read_text())
+    block = json.loads((ROOT / "docs/historico/scientific-validation-20261025/uniform-coverage-live-audit-20261025T235210Z.json").read_text())
     hashes = {}
     for name in ("transfer.csv", "benchmark_source.cu", "benchmark.stderr"):
         actual = hashlib.sha256((PILOT / name).read_bytes()).hexdigest()

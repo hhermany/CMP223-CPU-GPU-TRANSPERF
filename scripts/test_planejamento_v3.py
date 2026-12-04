@@ -72,7 +72,7 @@ class Quantiles(unittest.TestCase):
         spec=importlib.util.spec_from_file_location('legacy_submit',file)
         legacy=importlib.util.module_from_spec(spec);spec.loader.exec_module(legacy)
         with tempfile.TemporaryDirectory() as folder:
-            Path(folder,'PROJETO.json').write_text('{}')
+            Path(folder,'historico/PROJETO.json').write_text('{}')
             with self.assertRaisesRegex(SystemExit,'Entrada histórica'):
                 legacy.submit(SimpleNamespace(project_root=folder))
 
