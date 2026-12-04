@@ -5,9 +5,11 @@ Não editar `entrega-e3/COLA-APRESENTACAO.md`: editar `entrega-e3/cola/COLA-temp
 (22/11/2026 a 24/11/2026), jobs aprovados, salvo onde dito. Números entre colchetes vêm de diagnósticos fora do build,
 com a fonte ao lado.
 
-## A resposta que faltou na E2: qual máquina copia mais rápido?
+## Host mais rápido em cada faixa de tamanho (CPU→GPU, uma chamada)
 
-"**Depende do tamanho da cópia.** Com memória pinned, da CPU para a GPU, numa chamada: Poti2 de 1 KiB a 64 KiB; Tupi4 em 256 KiB; Grace2 de 1 MiB a 16 MiB; Sirius de 64 MiB a 256 MiB."
+- Pinned: Poti2 de 1 KiB a 64 KiB; Tupi4 em 256 KiB; Grace2 de 1 MiB a 16 MiB; Sirius de 64 MiB a 256 MiB.
+- Pageable: Poti2 de 1 KiB a 64 KiB; Tupi4 em 256 KiB; Poti2 em 1 MiB; Grace2 de 4 MiB a 64 MiB; Lunaris em 256 MiB.
+- GPU→CPU, pinned: Poti2 de 1 KiB a 256 KiB; Lunaris de 1 MiB a 256 MiB. GPU→CPU, pageable: Poti2 de 1 KiB a 16 KiB; Tupi4 em 64 KiB; Lunaris de 256 KiB a 1 MiB; Tupi4 em 4 MiB; Sirius em 16 MiB; Lunaris de 64 MiB a 256 MiB.
 
 - 1 KiB: Poti2 em 3,60 µs. 1 MiB: Grace2 em 49,22 µs. 256 MiB: Sirius em 9,59 ms (28,0 GB/s).
 - **Por quê:** em cópias pequenas manda o custo fixo de cada chamada; nas grandes, a largura do enlace.
@@ -19,14 +21,14 @@ com a fonte ao lado.
 
 | Slide | Frase | Número na ponta da língua |
 |---|---|---|
-| 1 | A pergunta é a da proposta; a resposta é "depende do tamanho". | as quatro faixas acima |
-| 2 | 11 máquinas, 160 condições sorteadas a cada repetição, 30 vezes por job; a réplica é o job. | de 9 a 115 jobs aprovados por máquina, dimensionados por piloto; 485 jobs, 14.550 ordens, todas distintas |
-| 3 | Cada job é conferido no próprio nó, por conta, não por olho nem por IA. | 57 de 485 reprovados (11,8%) e repostos; meta de ±5% em 1.751 de 1.760 combinações |
-| 4 | O líder muda com o tamanho. | Poti2 3,60 µs em 1 KiB; Sirius 9,59 ms em 256 MiB |
-| 5 | O tempo de uma cópia tem uma equação: custo fixo + custo de cada chamada (que depende do tamanho do pedaço) + bytes divididos pela banda. | erro mediano de 1,6% nos jobs fora do ajuste, contra 8,0% do modelo de 3 parâmetros e 19,1% da ANOVA |
-| 6 | Pinned compensa no grande; dividir no pequeno custa caro. | pinned economiza de 2,63 a 49,5 ms em 256 MiB (CPU→GPU); nas cópias pequenas a pageable é mais rápida por 0,16 a 1,51 µs; dividir 1 KiB em 64 chamadas custa de 207 µs a 1,31 ms a mais |
+| 1 | Pergunta da proposta; host mais rápido por faixa de tamanho, pinned e pageable. | as faixas acima |
+| 2 | 11 hosts, 160 condições sorteadas a cada repetição, 30 vezes por job; a réplica é o job. | de 9 a 115 jobs aprovados por máquina, dimensionados por piloto; 485 jobs, 14.550 ordens, todas distintas |
+| 3 | Regras R1 e R2 no fim de cada job, por conta, sem inspeção visual. | 57 de 485 reprovados (11,8%) e repostos; meta de ±5% em 1.751 de 1.760 combinações |
+| 4 | Tempo de cada host em 4 KiB, 1 MiB e 256 MiB, com IC95%. | Poti2 3,60 µs em 1 KiB; Sirius 9,59 ms em 256 MiB |
+| 5 | t = c0 + α(B/K)·K + B/β: custo fixo, custo de cada chamada pelo tamanho do pedaço, bytes divididos pela banda. | erro mediano de 1,6% nos jobs fora do ajuste, contra 8,0% do modelo de 3 parâmetros e 19,1% da ANOVA |
+| 6 | Diferenças no mesmo job: pageable − pinned e K chamadas − 1. | pinned economiza de 2,63 a 49,5 ms em 256 MiB (CPU→GPU); nas cópias pequenas a pageable é mais rápida por 0,16 a 1,51 µs; dividir 1 KiB em 64 chamadas custa de 207 µs a 1,31 ms a mais |
 | 7 | Seis dificuldades, cada uma com a solução e o arquivo. | |
-| 8 | Meça na sua máquina e escolha pelo tamanho; tudo sai de um comando. | `sbatch entrega-e3/construir.sbatch` |
+| 8 | Conclusões, recomendações e o comando que refaz tudo. | `sbatch entrega-e3/construir.sbatch` |
 
 ## Perguntas prováveis e a resposta curta
 

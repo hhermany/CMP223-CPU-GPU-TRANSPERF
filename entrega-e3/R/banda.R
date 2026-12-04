@@ -41,12 +41,17 @@ grupos <- bind_rows(
   tibble(grupo = "C. GPUs diferentes no mesmo enlace (Gen4 ×16)", host = c("grace2", "lunaris", "poti2", "sirius", "tupi4")))
 d6 <- d |> filter(memoria == "pinned", direcao == "H2D") |> mutate(host = as.character(host)) |>
   inner_join(grupos, by = "host", relationship = "many-to-many") |> mutate(host = factor(host, levels = ordem))
-p6 <- ggplot(d6, aes(tamanho, vazao, colour = host, group = host)) +
-  geom_line(linewidth = .4) + geom_point(size = .9) +
+# Cores do tema, sem verde (checklist da Aula 19), e uma forma de ponto por host: legível em preto e branco.
+cor6 <- c(beagle = "#1E1E1E", saude = "#C60000", lunaris = "#C60000", sirius = "#1E1E1E", grace2 = "grey55",
+          poti2 = "#F08080", tupi4 = "#7A0000")
+forma6 <- c(beagle = 16, saude = 17, lunaris = 15, sirius = 18, grace2 = 1, poti2 = 2, tupi4 = 4)
+p6 <- ggplot(d6, aes(tamanho, vazao, colour = host, shape = host, group = host)) +
+  geom_line(linewidth = .4) + geom_point(size = 1.4) +
   geom_errorbar(aes(ymin = v_inf, ymax = v_sup), width = .3, linewidth = .3) +
   facet_wrap(~grupo, ncol = 3) +
+  scale_colour_manual(values = cor6) + scale_shape_manual(values = forma6) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
-  labs(x = "tamanho do buffer B", y = "vazão efetiva B / tempo (GB/s)", colour = NULL,
+  labs(x = "tamanho do buffer B", y = "vazão efetiva B / tempo (GB/s)", colour = NULL, shape = NULL,
        caption = legenda("Pinned, CPU→GPU, K = 1; ponto = B dividido pela média das médias de job (jobs aprovados); traço = IC95%. Mesma escala nos três painéis, a partir de zero.", largura = 110)) +
   tema_cmp223(9) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
 ggsave(file.path(out, "F6-mesma-gpu.pdf"), p6, width = 10, height = 4, device = cairo_pdf)

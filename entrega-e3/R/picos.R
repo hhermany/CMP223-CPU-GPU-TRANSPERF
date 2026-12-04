@@ -83,17 +83,19 @@ res <- dp |> count(explicacao, name = "condicoes") |> mutate(total_dois_picos = 
 write_csv(res, file.path(tab, "picos-resumo.csv"))
 write_csv(dp |> count(host, memoria, name = "condicoes"), file.path(tab, "picos-por-host.csv"))
 
-# Figuras: o exemplo mais forte de cada explicação, histograma de todas as medidas, eixo x de 0 (Aula 19)
+# Figuras: o exemplo mais forte de cada explicação, histograma de todas as medidas, eixo x de 0 (Aula 19). Eixo y em
+# fração de todas as medidas da combinação (0 a 1; checklist da Aula 19): os dois grupos somam 1, e o tamanho relativo
+# de cada pico continua visível.
 rot <- function(b) ifelse(b >= 2^20, paste(b / 2^20, "MiB"), paste(b / 2^10, "KiB"))
 nome_c <- function(r) sprintf("%s, %s, %s, %s, K = %d", tools::toTitleCase(r$host), rot(r$bytes), r$memoria, ifelse(r$direcao == "H2D", "CPU→GPU", "GPU→CPU"), r$k)
 pega <- function(r) am |> filter(host == r$host, memoria == r$memoria, direcao == r$direcao, bytes == r$bytes, k == r$k)
 e2 <- dp |> filter(E2_anterior, !E1_entre_jobs, !is.na(dif_anterior_grande_us), ic_inf_us > 0 | ic_sup_us < 0) |> arrange(desc(abs(dif_anterior_grande_us) / mediana_us)) |> slice_head(n = 1)
 if (nrow(e2)) {
   d <- pega(e2) |> filter(!is.na(ant_bytes)) |> mutate(anterior = ifelse(ant_bytes >= 2^24, "anterior ≥ 16 MiB", "anterior < 16 MiB"), us = 1000 * ms)
-  p <- ggplot(d, aes(us, fill = anterior)) + geom_histogram(bins = 40, position = "identity", alpha = .6) +
+  p <- ggplot(d, aes(us, fill = anterior, weight = 1 / nrow(d))) + geom_histogram(bins = 40, position = "identity", alpha = .6) +
     scale_x_continuous(limits = c(0, quantile(d$us, .995) * 1.05), expand = c(0, 0)) + scale_y_continuous(expand = expansion(mult = c(0, .05))) +
     scale_fill_manual(values = c("anterior ≥ 16 MiB" = "#C60000", "anterior < 16 MiB" = "#1E1E1E")) +
-    labs(x = "tempo da cópia (µs)", y = "medidas", fill = NULL,
+    labs(x = "tempo da cópia (µs)", y = "fração das medidas (0 a 1)", fill = NULL,
          caption = legenda(paste0(nome_c(e2), ". Todas as medidas dos jobs aprovados, separadas pelo tamanho da cópia feita logo antes no mesmo job. O pico mais rápido aparece depois de cópias de 16 MiB ou mais."), largura = 100)) +
     tema_cmp223(10) + theme(legend.position = "top")
   ggsave(file.path(fig, "P1-picos-condicao-anterior.pdf"), p, width = 7, height = 3.8, device = cairo_pdf)
@@ -104,10 +106,10 @@ if (nrow(e1)) {
   d <- pega(e1) |> mutate(us = 1000 * ms)
   mj <- d |> group_by(indice) |> summarise(m = median(us), .groups = "drop"); corte <- mean(range(mj$m))
   d <- d |> left_join(mj, by = "indice") |> mutate(grupo = ifelse(m > corte, "jobs do pico mais lento", "jobs do pico mais rápido"))
-  p <- ggplot(d, aes(us, fill = grupo)) + geom_histogram(bins = 40, position = "identity", alpha = .6) +
+  p <- ggplot(d, aes(us, fill = grupo, weight = 1 / nrow(d))) + geom_histogram(bins = 40, position = "identity", alpha = .6) +
     scale_x_continuous(limits = c(0, quantile(d$us, .995) * 1.05), expand = c(0, 0)) + scale_y_continuous(expand = expansion(mult = c(0, .05))) +
     scale_fill_manual(values = c("jobs do pico mais lento" = "#C60000", "jobs do pico mais rápido" = "#1E1E1E")) +
-    labs(x = "tempo da cópia (µs)", y = "medidas", fill = NULL,
+    labs(x = "tempo da cópia (µs)", y = "fração das medidas (0 a 1)", fill = NULL,
          caption = legenda(paste0(nome_c(e1), ". Todas as medidas dos jobs aprovados; cada job pintado pelo pico em que fica a sua mediana. Os dois picos vêm de jobs diferentes."), largura = 100)) +
     tema_cmp223(10) + theme(legend.position = "top")
   ggsave(file.path(fig, "P2-picos-entre-jobs.pdf"), p, width = 7, height = 3.8, device = cairo_pdf)

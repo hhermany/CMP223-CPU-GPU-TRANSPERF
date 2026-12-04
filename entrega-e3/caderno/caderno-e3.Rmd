@@ -140,6 +140,14 @@ Barras do mais rápido ao mais lento, a partir de zero, com o tempo escrito e qu
 fig("F10-tempo-3-tamanhos.png", "F8-competicao-pequeno.png", "F8-competicao-grande.png", "F5-vazao-por-tamanho.png")
 ```
 
+O 1º grupo (líder e hosts sem diferença detectada para ele) em cada tamanho, memória e direção, com K = 1: a resposta completa à pergunta "qual máquina copia mais rápido" (Tabela de líderes do relatório; tempo de cada host em todos os tamanhos no atlas do material complementar, `A10p-tempo-todos-tamanhos.pdf`).
+
+```{r lideres-todas}
+tab("tabela-lideres.csv") |> arrange(memoria != "pinned", direcao != "H2D", bytes) |> mutate(tamanho = ifelse(bytes >= 2^20, paste(bytes / 2^20, "MiB"), paste(bytes / 2^10, "KiB")), tempo_lider_us = v(tempo_lider_us, 2)) |>
+  select(memoria, direcao, tamanho, lider, grupo = hosts, tempo_lider_us) |>
+  knitr::kable(caption = "1º grupo por memória, direção e tamanho (K = 1, jobs aprovados)")
+```
+
 ```{r robustez-lider}
 tab("decisoes-ranking.csv") |> knitr::kable(caption = "Decisões que poderiam mudar o ranking: média × mediana, aprovados × todos os jobs")
 tab("robustez-resumo.csv") |> knitr::kable(caption = "Robustez: retirar um job de cada vez, dependência entre jobs, falhas de precisão")

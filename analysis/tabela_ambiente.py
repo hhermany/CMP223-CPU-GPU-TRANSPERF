@@ -77,7 +77,7 @@ def main():
         w = csv.DictWriter(fh, fieldnames=list(linhas[0])); w.writeheader(); w.writerows(linhas)
     esc = lambda s: s.replace('_', r'\_').replace('×', r'$\times$')
     tex = [r'% Gerado por analysis/tabela_ambiente.py a partir dos registros do primeiro job formal de cada host.',
-           r'\begin{tabular}{llllllll}', r'\toprule', r'Host & GPU & CPU (soquetes $\times$ núcleos) & Memória & Runtime & Driver & Enlace (máx.) & NUMA \\', r'\midrule']
+           r'\begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{3.3cm} l l l l l@{}}', r'\toprule', r'Host & GPU & CPU (soquetes $\times$ núcleos) & Memória & Runtime & Driver & Enlace (máx.) & NUMA \\', r'\midrule']
     for l in linhas:
         tex.append(' & '.join(esc(x) for x in [l['host'], l['gpu'], f"{l['cpu']} ({l['sockets']}$\\times${l['nucleos_por_socket']})",
                                                   l['memoria'], l['runtime'], l['driver_nvidia'] or '--',

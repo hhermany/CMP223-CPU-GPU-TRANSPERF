@@ -90,7 +90,8 @@ ggsave(file.path(out, "F9-posicao-por-tamanho.png"), p9, width = 11, height = 7,
 # 11 barras passam em 1 o limite de 10 da Aula 19 (Jain): são os 11 hosts do estudo, nenhum pode sair.
 fmt_t <- function(us) ifelse(us >= 1000, sprintf("%s ms", formatC(us / 1000, format = "f", digits = 2, decimal.mark = ",")),
                              sprintf("%s µs", formatC(us, format = "f", digits = 1, decimal.mark = ",")))
-eixo_t <- function(x) ifelse(is.na(x), NA, ifelse(x >= 1000, paste(format(x / 1000, decimal.mark = ","), "ms"), paste(format(x, decimal.mark = ","), "µs")))
+eixo_t <- function(x) sapply(x, function(v) if (is.na(v)) NA else if (v == 0) "0" else if (v >= 1000)
+  paste(formatC(v / 1000, format = "fg", decimal.mark = ","), "ms") else paste(formatC(v, format = "fg", decimal.mark = ","), "µs"))
 f10 <- function(m, dd, tamanhos, titulo, tt = 2.5) {
   d <- g |> filter(memoria == m, direcao == dd, bytes %in% tamanhos) |> group_by(bytes) |>
     mutate(dif = media - min(media), y = factor(paste(host, bytes), levels = paste(host, bytes)[order(-rank)]),
@@ -99,11 +100,13 @@ f10 <- function(m, dd, tamanhos, titulo, tt = 2.5) {
            painel = factor(paste("B =", rot(bytes)), levels = paste("B =", rot(sort(unique(bytes)))))) |> ungroup()
   j <- pj |> filter(k == 1, memoria == m, direcao == dd, bytes %in% tamanhos, !reprovado) |>
     inner_join(d |> select(host, bytes, y, painel), by = c("host", "bytes"))
+  d <- d |> left_join(j |> group_by(host, bytes) |> summarise(jmax = max(media_job), .groups = "drop"), by = c("host", "bytes")) |>
+    mutate(xlab = pmax(ic_sup, coalesce(jmax, ic_sup)))   # texto depois do job mais lento, fora dos pontos
   ggplot(d, aes(media, y)) +
     geom_col(aes(fill = lider), width = .7) +
     geom_jitter(data = j, aes(media_job, y), height = .15, width = 0, size = .4, colour = "grey30", alpha = .6) +
     geom_errorbar(aes(xmin = ic_inf, xmax = ic_sup), width = .35, linewidth = .35, orientation = "y") +
-    geom_text(aes(x = ic_sup, label = txt), hjust = -0.05, size = tt) +
+    geom_text(aes(x = xlab, label = txt), hjust = -0.05, size = tt) +
     facet_wrap(~painel, scales = "free", ncol = length(tamanhos)) +
     scale_y_discrete(labels = function(x) sub(" [0-9]+$", "", x)) +
     scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .55)), labels = eixo_t) +
@@ -116,9 +119,74 @@ f10 <- function(m, dd, tamanhos, titulo, tt = 2.5) {
     tema_cmp223(9) + theme(panel.grid.major.y = element_blank())
 }
 tres <- c(4096, 2^20, max(g$bytes))
-p10 <- f10("pinned", "H2D", tres, "Quanto tempo cada host leva para copiar CPU→GPU (pinned, K = 1)")
-ggsave(file.path(out, "F10-tempo-3-tamanhos.pdf"), p10, width = 12, height = 5, device = cairo_pdf)
-ggsave(file.path(out, "F10-tempo-3-tamanhos.png"), p10, width = 12, height = 5, dpi = 170)
+# F10 do relatório (03/12, pedido do autor: "qual host é melhor em cada tipo de memória e em cada tamanho"): as duas
+# memórias, uma em cada linha, nos três tamanhos. Cada tamanho tem a mesma escala nas duas memórias (geom_blank com o
+# maior IC da coluna), para a comparação pinned × pageable ser visual; cada coluna começa em zero.
+f10m <- function(dd, tamanhos, titulo, tt = 2.4) {
+  d <- g |> filter(direcao == dd, bytes %in% tamanhos) |> group_by(memoria, bytes) |>
+    mutate(dif = media - min(media), y = factor(paste(host, memoria, bytes), levels = paste(host, memoria, bytes)[order(-rank)]),
+           txt = ifelse(rank == 1, paste0(fmt_t(media), "  (1º)"), paste0(fmt_t(media), "  (+", fmt_t(dif), ")")),
+           lider = ifelse(grupo == 1, "1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)", "demais")) |>
+    ungroup() |>
+    mutate(painel = factor(paste0(memoria, ", B = ", rot(bytes)),
+                           levels = paste0(rep(c("pinned", "pageable"), each = length(tamanhos)), ", B = ", rot(sort(tamanhos)))))
+  j <- pj |> filter(k == 1, direcao == dd, bytes %in% tamanhos, !reprovado) |>
+    inner_join(d |> select(host, memoria, bytes, y, painel), by = c("host", "memoria", "bytes"))
+  # O texto começa depois do IC e do job mais lento do host, para não ficar sobre os pontos (Sirius e Lunaris em 4 KiB).
+  d <- d |> left_join(j |> group_by(host, memoria, bytes) |> summarise(jmax = max(media_job), .groups = "drop"),
+                      by = c("host", "memoria", "bytes")) |> mutate(xlab = pmax(ic_sup, coalesce(jmax, ic_sup)))
+  esc <- d |> group_by(bytes) |> mutate(xmax = max(xlab)) |> ungroup() |> select(painel, y, xmax)
+  ggplot(d, aes(media, y)) +
+    geom_blank(data = esc, aes(xmax, y)) +
+    geom_col(aes(fill = lider), width = .7) +
+    geom_jitter(data = j, aes(media_job, y), height = .15, width = 0, size = .35, colour = "grey30", alpha = .6) +
+    geom_errorbar(aes(xmin = ic_inf, xmax = ic_sup), width = .35, linewidth = .35, orientation = "y") +
+    geom_text(aes(x = xlab, label = txt), hjust = -0.05, size = tt) +
+    facet_wrap(~painel, scales = "free", ncol = length(tamanhos)) +
+    scale_y_discrete(labels = function(x) sub(" [a-z]+ [0-9]+$", "", x)) +
+    scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .55)), labels = eixo_t) +
+    scale_fill_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = "#C60000", "demais" = "grey70")) +
+    labs(x = "tempo médio da transferência (o mesmo tamanho tem a mesma escala nas duas memórias; sempre a partir de zero)", y = NULL, fill = NULL,
+         title = titulo,
+         caption = legenda("Barra = média das médias de job (jobs aprovados); traço = IC95%; pontos = cada job. Texto = tempo médio e, entre parênteses,",
+                           "quanto tempo a mais que o 1º colocado da mesma memória. Hosts do mais rápido (topo) ao mais lento em cada painel.",
+                           "São 11 barras, uma acima do limite de 10 da Aula 19: são os 11 hosts do estudo.", largura = 120)) +
+    tema_cmp223(9) + theme(panel.grid.major.y = element_blank())
+}
+p10 <- f10m("H2D", tres, "Quanto tempo cada host leva para copiar CPU→GPU (K = 1): memória pinned (em cima) e pageable (embaixo)")
+ggsave(file.path(out, "F10-tempo-3-tamanhos.pdf"), p10, width = 12, height = 8.2, device = cairo_pdf)
+ggsave(file.path(out, "F10-tempo-3-tamanhos.png"), p10, width = 12, height = 8.2, dpi = 170)
+# Tabela do 1º grupo em cada tamanho, memória e direção (K = 1): a resposta "qual host é melhor" nos 10 tamanhos.
+# Líder em negrito; depois, os hosts sem diferença detectada para ele (Welch, Holm nos 55 pares), na ordem do ranking.
+nm <- c(beagle = "Beagle", draco3 = "Draco3", blaise = "Blaise", cidia = "Cidia", hype5 = "Hype5", saude = "Saude",
+        grace2 = "Grace2", lunaris = "Lunaris", poti2 = "Poti2", sirius = "Sirius", tupi4 = "Tupi4")
+combos <- c("pinned H2D", "pageable H2D", "pinned D2H", "pageable D2H")
+tl <- g |> filter(grupo == 1) |> arrange(bytes, rank) |> group_by(memoria, direcao, bytes) |>
+  summarise(hosts = paste(nm[host], collapse = ", "), lider = nm[host[1]], tempo_lider_us = media[1], n_grupo = n(), .groups = "drop") |>
+  mutate(combo = paste(memoria, direcao))
+write_csv(tl |> select(memoria, direcao, bytes, lider, hosts, n_grupo, tempo_lider_us), file.path(dirname(a[1]), "tabela-lideres.csv"))
+cel <- function(h) { p <- strsplit(h, ", ")[[1]]; paste(c(paste0("\\textbf{", p[1], "}"), p[-1]), collapse = ", ") }
+linhas <- sapply(sort(unique(tl$bytes)), function(b) {
+  cs <- sapply(combos, function(cb) { x <- tl |> filter(bytes == b, combo == cb); cel(x$hosts) })
+  paste0(ifelse(b >= 2^20, paste0(b / 2^20, "~MiB"), paste0(b / 2^10, "~KiB")), " & ", paste(cs, collapse = " & "), " \\\\")
+})
+writeLines(c("% Gerada por entrega-e3/R/competicao.R (não editar). 1º grupo por tamanho, memória e direção, K = 1, jobs aprovados.",
+             "\\begin{tabular}{@{}lllll@{}}", "\\toprule",
+             "& \\multicolumn{2}{c}{CPU$\\rightarrow$GPU} & \\multicolumn{2}{c}{GPU$\\rightarrow$CPU} \\\\",
+             "\\cmidrule(lr){2-3}\\cmidrule(l){4-5}",
+             "$B$ & pinned & pageable & pinned & pageable \\\\",
+             "\\midrule", linhas, "\\bottomrule", "\\end{tabular}"), file.path(dirname(a[1]), "tabela-lideres.tex"))
+# Atlas para o material complementar: os 10 tamanhos de cada memória × direção, uma página retrato por combinação,
+# com letra legível na largura do texto (a versão paisagem A10 continua para tela).
+pdf_a10p <- file.path(out, "A10p-tempo-todos-tamanhos.pdf")
+cairo_pdf(pdf_a10p, width = 5.4, height = 8.2, onefile = TRUE)
+for (m in c("pinned", "pageable")) for (dd in c("H2D", "D2H"))
+  print(f10(m, dd, sort(unique(g$bytes)), sprintf("Tempo por host: %s, %s, K = 1", m, ifelse(dd == "H2D", "CPU→GPU", "GPU→CPU")), tt = 1.75) +
+        facet_wrap(~painel, scales = "free", ncol = 2) +
+        labs(caption = legenda("Barra = média das médias de job (jobs aprovados); traço = IC95%; pontos = cada job; vermelho = líder e hosts sem diferença",
+                               "detectada para ele (Welch, Holm nos 55 pares). Texto = tempo médio e quanto a mais que o 1º. Cada painel na sua escala, a partir de zero.", largura = 95)) +
+        tema_cmp223(6.5) + theme(panel.grid.major.y = element_blank(), legend.position = "none", plot.margin = margin(2, 4, 2, 2)))
+invisible(dev.off())
 # Versão para slide (feedback da E2: "fonte muito pequena"): o mesmo gráfico, texto maior, sem título e sem legenda
 # longa (vão no título do slide e nas notas). Tempo a partir de zero e IC iguais aos da F10.
 p10s <- f10("pinned", "H2D", tres, NULL, tt = 4.4) + labs(caption = NULL, x = "tempo médio (cada painel na sua escala, a partir de zero)") +

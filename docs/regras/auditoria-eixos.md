@@ -16,20 +16,27 @@ exceção fica no material complementar, com a justificativa escrita na legenda.
 
 ## Figuras da E3 (geradas por `entrega-e3/construir.sbatch`)
 
-Em uso em 03/12 (todas abertas e conferidas): corpo F10, F5, G1a, M9; complementar D1, F2, F2z, F3, F4, F6, G1b, G2b, G3a,
-G4a, M1–M8, P1, P2; slides D1s (2), F10s (4), G4s (5), G1s e G3s (6). As demais ficam só no pacote completo.
+Em uso em 04/12 (todas abertas e conferidas): corpo F10, Tabela de líderes, F5, G1a, M9; complementar D1, F2, F2c, F2z, F3,
+F4, F6, G1b, G2b, G3a, G4a, M1–M8, P1, P2 e o atlas A10p (4 páginas); slides D1s (2), F10s (4), G4s (5), G1s e G3s (6).
+As demais ficam só no pacote completo.
+
+**Revisão de 04/12 (checklist da Aula 19, legível em preto e branco).** Nenhuma figura usa verde (a F1 usava; agora
+vermelho C60000). Onde a cor separa séries (G1–G3, G1s, G3s, F6), cada série tem também forma de ponto e tipo de linha
+próprios, para a figura continuar legível impressa em preto e branco. Histogramas (F2, F2c, P1, P2) em fração das
+medidas, de 0 a 1. Diferenças B − A mostram os valores negativos e a linha do zero.
 
 | Figura | Onde | Eixo x | Eixo y | Zero | Observação |
 |---|---|---|---|---|---|
 | F1 ranking (pinned, H2D, K=1) e A1 atlas | só no pacote completo (fora do relatório desde 22/11, substituída pela F10; R-020) | host (categoria, ordem do enlace) | tempo (µs) | sim | IC95% por host |
 | F2 histogramas 1 KiB e 256 MiB | material complementar (movida do relatório 5.1 em 28/11, corte de páginas) | tempo (µs), de 0 ao quantil 99,5% | fração das medidas do painel, de 0 a 1 (desde 02/12; checklist da Aula 19) | sim | em 256 MiB cada painel é quase uma barra: dispersão < 1% do tempo; dito na legenda |
-| F2c sensibilidade a 20 e 80 classes | atlas | tempo (µs), de 0 | medidas | sim | |
+| F2c sensibilidade a 20 e 80 classes | material complementar (desde 04/12) | tempo (µs), de 0 | fração das medidas do host, de 0 a 1 | sim | 1 KiB, um painel por host e largura; mostra que a forma não depende da largura da classe (Aula 19) |
 | F2s versão para slide | slides | tempo (µs), de 0 | medidas | sim | |
 | **F2z forma em 256 MiB** (e F2zc, 20 e 80 classes) | material complementar | tempo (ms), quantil 0,5% a 99,5% | medidas | **não: exceção declarada** | legenda diz por quê: em zero vira uma barra; serve só para ver um ou dois picos; não compara hosts; J, n e contagem fora da janela em cada painel (R-008, R-009) |
 | F3 boxplot | material complementar (movida do relatório 5.1 em 28/11) | host (categoria) | tempo (µs) | sim | |
 | F4 aquecimento por repetição | material complementar (movida do relatório 4.6 em 28/11) | repetição, de 0 | medidas extremas (%) | sim | |
-| **F10 tempo em 3 tamanhos** | relatório 5.1 (corpo) e slides | host (categoria, do mais rápido ao mais lento, em cada painel) | tempo (µs ou ms), de 0 | sim | uma escala por painel (4 KiB, 1 MiB, 256 MiB), dita na legenda; média de cada job como ponto, média e IC95% entre jobs; tempo escrito e diferença ao 1º; as 11 barras declaradas na legenda (R-017, R-020) |
-| **A10 tempo em todos os tamanhos** | atlas de apoio (fora do relatório e dos slides) | host (categoria) | tempo, de 0 | sim | mesma construção da F10, um painel por tamanho, escala própria por painel |
+| **F10 tempo em 3 tamanhos** | relatório 5.1 (corpo) e slides (F10s, só pinned) | host (categoria, do mais rápido ao mais lento, em cada painel) | tempo (µs ou ms), de 0 | sim | desde 04/12 com as duas memórias (pinned em cima, pageable embaixo) e a mesma escala para o mesmo tamanho; média de cada job como ponto, média e IC95% entre jobs; tempo escrito e diferença ao 1º da mesma memória; as 11 barras declaradas na legenda (R-017, R-020) |
+| **Tabela de líderes** | relatório 5.1 (corpo) e caderno | — | — | — | 1º grupo (líder em negrito e hosts sem diferença detectada, Welch com Holm nos 55 pares) nos 10 tamanhos × 2 memórias × 2 direções, K = 1; responde "qual placa copia mais rápido" em cada caso |
+| **A10p tempo em todos os tamanhos** | material complementar, Seção "O tempo de cada host em todos os tamanhos" (4 páginas: pinned e pageable × CPU→GPU e GPU→CPU) | host (categoria, do mais rápido ao mais lento) | tempo, de 0 | sim | mesma construção da F10, um painel por tamanho, escala própria por painel; a A10 paisagem fica só no pacote completo |
 | M1–M7 modelo e alocação | material complementar (M1–M4 em PNG desde 03/12: 14.550 pontos por figura) | tamanho, K ou ordem (categoria) / % da soma de quadrados | resíduo relativo / tempo / % | linha do zero desenhada; % de 0 a 100 | resíduos podem ser negativos; M5–M6 com IC e intervalo de predição; M7 de 0 a 100% |
 | G4 custo por pedaço | material complementar e slide (G4s, 3 hosts) | tamanho do pedaço B/K (categoria) | custo de cada chamada a mais (µs) | sim | IC95% entre jobs |
 | F5 vazão por tamanho | relatório 5 (substitui `fig-banda-volume`) | tamanho (categoria) | vazão (GB/s) | sim | mesma escala em todos os hosts |

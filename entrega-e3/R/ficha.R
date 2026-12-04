@@ -37,7 +37,7 @@ lin <- with(ficha, sprintf("%s & %s [%s; %s] & %s & %s & %s & %s & %s\\%% & %s\\
   virg(c0_us, 1), virg(alfa_us_por_chamada, 1), virg(beta_GBs, 2), virg(100 * erro_rel_mediano_modelo, 1), virg(100 * erro_rel_max_modelo, 1),
   virg(pageable_menos_pinned_256MiB_ms, 2), virg(gp_ic_inf, 2), virg(gp_ic_sup, 2)))
 writeLines(c("% Gerado por entrega-e3/R/ficha.R. CPU→GPU; jobs aprovados; hosts do pior para o melhor enlace.",
-  "\\begin{tabular}{lrrrrrrrr}", "\\toprule",
+  "\\begin{tabular}{@{}lrrrrrrrr@{}}", "\\toprule",
   "Host & 1 KiB ($\\mu$s, IC95\\%) & Vazão 256 MiB (GB/s) & $c_0$ ($\\mu$s) & $\\alpha$ ($\\mu$s/chamada) & $\\beta$ (GB/s) & Erro mediano & Erro máx. & Pageable$-$pinned 256 MiB (ms, IC95\\%) \\\\ \\midrule",
   lin, "\\bottomrule", "\\end{tabular}"), file.path(tab, "ficha-hosts.tex"))
 print(as.data.frame(ficha |> mutate(across(where(is.numeric), ~ round(.x, 3)))))

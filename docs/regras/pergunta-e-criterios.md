@@ -2,17 +2,22 @@
 
 ## Pergunta de pesquisa (proposta da Etapa 1, não muda)
 
-Como o custo da transferência RAM→GPURAM varia com o tamanho do buffer (B), o modo da memória host (M:
-pageable ou pinned), a granularidade das cópias (K chamadas) e a direção (D), nas plataformas do PCAD?
+Texto fixo, palavra por palavra (o mesmo da E2 e do relatório; `slides.md`, trava 3):
+
+"Como o custo da transferência RAM→GPURAM varia com o tamanho do buffer, o modo da memória host e a granularidade
+das cópias nas plataformas do PCAD, e como esse comportamento se compara à direção inversa?"
+
+Notação usada no trabalho: tamanho B, memória M (pageable ou pinned), granularidade K (chamadas), direção D.
 
 ## O que a Etapa 3 precisa responder (feedback da Etapa 2)
 
 Com 11 hosts, GPUs, gerações e larguras de PCIe diferentes, **qual host copia mais rápido em cada uma das 160
-condições, com IC95%**. Isso não substitui a pergunta da proposta: é a resposta direta que faltou na Etapa 2.
-Toda peça da entrega precisa ajudar a responder uma das duas perguntas. Se não ajuda, não entra.
+condições, com IC95%**. Isso é parte da resposta à pergunta da proposta (o host é um fator), não uma segunda
+pergunta: nos slides e no relatório não aparece como pergunta separada. Toda peça da entrega precisa ajudar a
+responder a pergunta. Se não ajuda, não entra.
 
-**Take away** (ainda a confirmar com a campanha 2): o host mais rápido depende do tamanho da cópia. Poti2 vai de
-1 KiB a 1 MiB, Grace2 de 4 a 16 MiB e Sirius de 64 a 256 MiB. Os hosts Gen2/Gen3 nunca lideram.
+**Conclusão:** os números saem do build (`nFaixasLider`, `nFaixasLiderPag`, tabela de líderes) e são escritos sem
+fórmula de efeito (`slides.md`, trava 6).
 
 ## Notas até aqui
 

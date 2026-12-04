@@ -33,19 +33,27 @@ rot <- function(b) ifelse(b >= 2^20, paste(b / 2^20, "MiB"), paste(b / 2^10, "Ki
 # do zero marcada. Sem razão e sem transformação do eixo y.
 # Cada figura sai em duas faixas de tamanho, porque a diferença cresce com B e esconderia os tamanhos pequenos:
 # "a" = 1 KiB a 256 KiB (custo fixo domina), "b" = 1 MiB a 256 MiB (enlace domina).
+# Cores do tema (vermelho C60000, preto, cinza; nunca verde, checklist da Aula 19) e, além da cor, forma do ponto e
+# tipo de linha, para a figura continuar legível impressa em preto e branco.
+cores_de <- list(direcao = c(H2D = "#C60000", D2H = "#1E1E1E"), memoria = c(pinned = "#C60000", pageable = "#1E1E1E"),
+                 K = c("4" = "grey55", "16" = "#C60000", "64" = "#1E1E1E"))
 graf <- function(d, cor, nome_cor, ytit, arq, legenda) {
   graf1(d |> filter(bytes <= 262144), cor, nome_cor, ytit, paste0(arq, "-a-pequenos"), paste(legenda, "Tamanhos de 1 KiB a 256 KiB."))
   graf1(d |> filter(bytes >= 1048576), cor, nome_cor, ytit, paste0(arq, "-b-grandes"), paste(legenda, "Tamanhos de 1 MiB a 256 MiB."))
 }
 graf1 <- function(d, cor, nome_cor, ytit, arq, legenda_txt) {
+  cores <- cores_de[[cor]]
   # Tamanho como categoria ordenada (1 KiB ... 256 MiB): sem escala log no eixo x. A linha do zero fica sempre no eixo y.
   nb <- sort(unique(d$bytes)); eixo_x <- scale_x_discrete()
   d <- d |> mutate(tam = factor(rot(bytes), levels = rot(nb)))
   p <- ggplot(d |> mutate(host = factor(host, ordem_hw)), aes(tam, dif_us, colour = .data[[cor]], group = .data[[cor]])) +
     geom_hline(yintercept = 0, colour = "grey30") +
     geom_ribbon(aes(ymin = ic_inf, ymax = ic_sup, fill = .data[[cor]]), alpha = .25, colour = NA) +
-    geom_line() + geom_point(size = .8) + facet_wrap(~ host, scales = "free_y", ncol = 4) + eixo_x +
-    labs(x = "tamanho total B", y = ytit, colour = nome_cor, fill = nome_cor, caption = legenda(legenda_txt, largura = 110)) +
+    geom_line(aes(linetype = .data[[cor]])) + geom_point(aes(shape = .data[[cor]]), size = 1.1) +
+    facet_wrap(~ host, scales = "free_y", ncol = 4) + eixo_x + expand_limits(y = 0) +
+    scale_colour_manual(values = cores) + scale_fill_manual(values = cores) +
+    labs(x = "tamanho total B", y = ytit, colour = nome_cor, fill = nome_cor, linetype = nome_cor, shape = nome_cor,
+         caption = legenda(legenda_txt, largura = 110)) +
     tema_cmp223(9) + theme(legend.position = "top", axis.text.x = element_text(angle = 30, hjust = 1))
   ggsave(file.path(fig, paste0(arq, ".pdf")), p, width = 10, height = 6.5, device = cairo_pdf)
   ggsave(file.path(fig, paste0(arq, ".png")), p, width = 10, height = 6.5, dpi = 150)
@@ -65,10 +73,13 @@ graf_slide <- function(d, cor, nome_cor, ytit, arq, legenda_txt, cores) {
   p <- ggplot(d, aes(tam, dif_us, colour = .data[[cor]], group = .data[[cor]])) +
     geom_hline(yintercept = 0, colour = "grey30") +
     geom_ribbon(aes(ymin = ic_inf, ymax = ic_sup, fill = .data[[cor]]), alpha = .25, colour = NA) +
-    geom_line(linewidth = .8) + geom_point(size = 1.6) + facet_wrap(~ host, scales = "free_y", ncol = 3) +
+    geom_line(aes(linetype = .data[[cor]]), linewidth = .8) + geom_point(aes(shape = .data[[cor]]), size = 1.8) +
+    facet_wrap(~ host, scales = "free_y", ncol = 3) +
     scale_y_continuous(expand = expansion(mult = c(0, .08))) + expand_limits(y = 0) +
     scale_colour_manual(values = cores) + scale_fill_manual(values = cores) +
-    labs(x = "tamanho total B", y = ytit, colour = nome_cor, fill = nome_cor, caption = legenda(legenda_txt, largura = 70)) +
+    scale_linetype_manual(values = setNames(c("solid", "22", "dotted")[seq_along(cores)], names(cores))) +
+    scale_shape_manual(values = setNames(c(16, 17, 15)[seq_along(cores)], names(cores))) +
+    labs(x = "tamanho total B", y = ytit, colour = nome_cor, fill = nome_cor, linetype = nome_cor, shape = nome_cor, caption = legenda(legenda_txt, largura = 70)) +
     tema_cmp223(13) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
   ggsave(file.path(fig, paste0(arq, ".png")), p, width = 7, height = 4.6, dpi = 170)
 }

@@ -164,3 +164,37 @@ Estado: pronta para revisão.
   - O DOI está no README, no `CITATION.cff` e na seção 8 do relatório.
   - O repositório do GitHub ficou público (decisão do autor) e a branch padrão é `etapa3`.
   - A versão 2 no Zenodo, com o pacote principal, sai depois que o autor tirar as marcas de revisão.
+
+## Item 47 (04/12): gráficos pela Aula 19, qual placa é mais rápida em cada caso, e o feedback da E2 conferido
+
+- **Qual host copia mais rápido, em cada memória, direção e tamanho:**
+  - a F10 do corpo passou a ter as duas memórias (pinned em cima, pageable embaixo), com a mesma escala para o mesmo tamanho;
+  - tabela nova no corpo (`tab:lideres`, gerada por `entrega-e3/R/competicao.R`): o 1º grupo nos 10 tamanhos × 2 memórias × 2 direções, K = 1;
+  - atlas novo no material complementar (`A10p`, 4 páginas): o tempo de cada host em todos os tamanhos;
+  - macros novas: `nFaixasLiderPag`, `nFaixasLiderPinDtoH`, `nFaixasLiderPagDtoH`;
+  - o caderno mostra a tabela.
+- **Aula 19 (checklist de gráficos):**
+  - nenhuma figura usa verde (a F1 usava);
+  - G1 a G3, G1s, G3s e F6 têm forma e tipo de linha por série, além da cor, e ficam legíveis em preto e branco;
+  - P1 e P2 passaram a fração de 0 a 1, como a F2;
+  - F2c (largura das classes) foi para o complementar;
+  - o rótulo "0e+00" do eixo de tempo virou "0";
+  - diferenças B − A mostram os negativos e a linha do zero.
+  - O mapa está em `docs/regras/auditoria-eixos.md`.
+- **Corpo em 15 páginas sem cortar conteúdo:**
+  - o detalhe dos dois picos, o exemplo do Poti2, o teste das versões no Poti2/Tupi4 e a razão do boxplot foram para o complementar, com remissão;
+  - não sobrou nenhuma linha fora da margem (tabela de ambiente com coluna de CPU quebrável; `\emergencystretch`).
+- **Feedback da E2 (e-mail de 24/11), conferido de novo:**
+  - (1) o pacote é o diretório inteiro (validação no pacote extraído);
+  - (2) o GitHub está público, com `etapa3` como branch padrão;
+  - (3) ferramentas e caminhos: README, seção 8 do relatório e slide 8;
+  - (4) o slide 7 trata das dificuldades;
+  - (5) fonte mínima de 14 pt e nenhuma linha de razão;
+  - (6) "qual placa é mais rápida" por tamanho e memória está na tabela, na F10, nos slides e na cola.
+- **Slides travados (pedido do autor, 04/12, reclamação grave):** `docs/regras/slides.md`, seção "Travas fixas", e
+  `scripts/conferir_slides.py` (só biblioteca padrão):
+  - título e pergunta da E2 palavra por palavra (o deck tinha título novo e a pergunta sem "esse comportamento");
+  - de 6 a 8 slides, corpo ≥ 14 pt, Arial, C60000 e 1E1E1E;
+  - nenhuma frase da receita de IA (título-pergunta, "depende do tamanho da cópia", "take away", "resultado central");
+  - os títulos dos slides 1, 4, 5, 6, 7 e 8 viraram rótulos secos; a ordem, as figuras e a identidade não mudaram;
+  - a trava dá `SLIDES_CONFERIDOS_OK` no deck gerado. `pergunta-e-criterios.md` e `AGENTS.md` foram alinhados.

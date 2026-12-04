@@ -17,7 +17,7 @@ painel <- function(d, titulo, base = 10) {
     geom_errorbar(aes(ymin = ic_inf, ymax = ic_sup), width = .3, linewidth = .4) +
     facet_wrap(~tamanho, scales = "free_y", ncol = 5) +
     scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .08))) +
-    scale_fill_manual(values = c("mais rápido" = "#1b7837", "demais" = "grey65")) +
+    scale_fill_manual(values = c("mais rápido" = "#C60000", "demais" = "grey65")) +
     labs(x = NULL, y = "tempo médio da transferência (µs)", fill = NULL, title = titulo,
          caption = legenda("Barra = média das médias por job (jobs aprovados na verificação); traço = IC95%. Hosts do pior para o melhor enlace PCIe.", largura = 110)) +
     tema_cmp223(base) +

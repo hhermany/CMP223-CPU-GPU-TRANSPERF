@@ -39,6 +39,18 @@ fx <- lider_b |> mutate(g = cumsum(host != lag(host, default = first(host)))) |>
   summarise(de = min(bytes), ate = max(bytes), .groups = "drop") |>
   mutate(txt = ifelse(de == ate, paste0(nome[host], " em ", tam(de)), paste0(nome[host], " de ", tam(de), " a ", tam(ate))))
 put("nFaixasLider", paste(fx$txt, collapse = "; "), "ranking-host-condicao.csv")
+# As mesmas faixas nas outras combinações de memória e direção (K = 1), para o texto que acompanha a F10 (pinned e
+# pageable) e a tabela do 1º grupo por tamanho (03/12).
+faixas <- function(m, dd) {
+  rk |> filter(memoria == m, direcao == dd, k == 1, rank == 1) |> arrange(bytes) |>
+    mutate(g = cumsum(host != lag(host, default = first(host)))) |> group_by(g, host) |>
+    summarise(de = min(bytes), ate = max(bytes), .groups = "drop") |>
+    mutate(txt = ifelse(de == ate, paste0(nome[host], " em ", tam(de)), paste0(nome[host], " de ", tam(de), " a ", tam(ate)))) |>
+    pull(txt) |> paste(collapse = "; ")
+}
+put("nFaixasLiderPag", faixas("pageable", "H2D"), "ranking-host-condicao.csv")
+put("nFaixasLiderPinDtoH", faixas("pinned", "D2H"), "ranking-host-condicao.csv")
+put("nFaixasLiderPagDtoH", faixas("pageable", "D2H"), "ranking-host-condicao.csv")
 # Vantagem do líder sobre o 2º nos tamanhos pequenos (≤ 1 MiB) do recorte central, em µs
 v <- lider_b |> filter(bytes <= 2^20)
 put("nVantagemPequenosMin", virg(min(v$dif_prox), 2), "ranking-host-condicao.csv")

@@ -5,9 +5,11 @@ Não editar `entrega-e3/COLA-APRESENTACAO.md`: editar `entrega-e3/cola/COLA-temp
 ({nVerInicio} a {nVerFim}), jobs aprovados, salvo onde dito. Números entre colchetes vêm de diagnósticos fora do build,
 com a fonte ao lado.
 
-## A resposta que faltou na E2: qual máquina copia mais rápido?
+## Host mais rápido em cada faixa de tamanho (CPU→GPU, uma chamada)
 
-"**Depende do tamanho da cópia.** Com memória pinned, da CPU para a GPU, numa chamada: {nFaixasLider}."
+- Pinned: {nFaixasLider}.
+- Pageable: {nFaixasLiderPag}.
+- GPU→CPU, pinned: {nFaixasLiderPinDtoH}. GPU→CPU, pageable: {nFaixasLiderPagDtoH}.
 
 - 1 KiB: {nLiderUmKiB} em {nTempoLiderUmKiB} µs. 1 MiB: {nLiderUmMiB} em {nTempoLiderUmMiB} µs. 256 MiB: {nLiderDuzentosMiB} em {nTempoLiderDuzentosMiB} ms ({nVazaoLiderDuzentosMiB} GB/s).
 - **Por quê:** em cópias pequenas manda o custo fixo de cada chamada; nas grandes, a largura do enlace.
@@ -19,14 +21,14 @@ com a fonte ao lado.
 
 | Slide | Frase | Número na ponta da língua |
 |---|---|---|
-| 1 | A pergunta é a da proposta; a resposta é "depende do tamanho". | as quatro faixas acima |
-| 2 | 11 máquinas, 160 condições sorteadas a cada repetição, 30 vezes por job; a réplica é o job. | de {nJMin} a {nJMax} jobs aprovados por máquina, dimensionados por piloto; {nProjJobsReal} jobs, {nProjRepeticoes} ordens, todas distintas |
-| 3 | Cada job é conferido no próprio nó, por conta, não por olho nem por IA. | {nVerReprovados} de {nVerJobs} reprovados ({nVerTaxaRejeicao}%) e repostos; meta de ±5% em {nMetaAtingida} de 1.760 combinações |
-| 4 | O líder muda com o tamanho. | {nLiderUmKiB} {nTempoLiderUmKiB} µs em 1 KiB; {nLiderDuzentosMiB} {nTempoLiderDuzentosMiB} ms em 256 MiB |
-| 5 | O tempo de uma cópia tem uma equação: custo fixo + custo de cada chamada (que depende do tamanho do pedaço) + bytes divididos pela banda. | erro mediano de {nMFErroSeis}% nos jobs fora do ajuste, contra {nMFErroHockney}% do modelo de 3 parâmetros e {nMFErroAnovaUm}% da ANOVA |
-| 6 | Pinned compensa no grande; dividir no pequeno custa caro. | pinned economiza de {nGanhoPinnedHtwoDMin} a {nGanhoPinnedHtwoDMax} ms em 256 MiB (CPU→GPU); nas cópias pequenas a pageable é mais rápida por {nPageableVenceMin} a {nPageableVenceMax} µs; dividir 1 KiB em 64 chamadas custa de {nFracUmKiBMin} µs a {nFracUmKiBMax} ms a mais |
+| 1 | Pergunta da proposta; host mais rápido por faixa de tamanho, pinned e pageable. | as faixas acima |
+| 2 | 11 hosts, 160 condições sorteadas a cada repetição, 30 vezes por job; a réplica é o job. | de {nJMin} a {nJMax} jobs aprovados por máquina, dimensionados por piloto; {nProjJobsReal} jobs, {nProjRepeticoes} ordens, todas distintas |
+| 3 | Regras R1 e R2 no fim de cada job, por conta, sem inspeção visual. | {nVerReprovados} de {nVerJobs} reprovados ({nVerTaxaRejeicao}%) e repostos; meta de ±5% em {nMetaAtingida} de 1.760 combinações |
+| 4 | Tempo de cada host em 4 KiB, 1 MiB e 256 MiB, com IC95%. | {nLiderUmKiB} {nTempoLiderUmKiB} µs em 1 KiB; {nLiderDuzentosMiB} {nTempoLiderDuzentosMiB} ms em 256 MiB |
+| 5 | t = c0 + α(B/K)·K + B/β: custo fixo, custo de cada chamada pelo tamanho do pedaço, bytes divididos pela banda. | erro mediano de {nMFErroSeis}% nos jobs fora do ajuste, contra {nMFErroHockney}% do modelo de 3 parâmetros e {nMFErroAnovaUm}% da ANOVA |
+| 6 | Diferenças no mesmo job: pageable − pinned e K chamadas − 1. | pinned economiza de {nGanhoPinnedHtwoDMin} a {nGanhoPinnedHtwoDMax} ms em 256 MiB (CPU→GPU); nas cópias pequenas a pageable é mais rápida por {nPageableVenceMin} a {nPageableVenceMax} µs; dividir 1 KiB em 64 chamadas custa de {nFracUmKiBMin} µs a {nFracUmKiBMax} ms a mais |
 | 7 | Seis dificuldades, cada uma com a solução e o arquivo. | |
-| 8 | Meça na sua máquina e escolha pelo tamanho; tudo sai de um comando. | `sbatch entrega-e3/construir.sbatch` |
+| 8 | Conclusões, recomendações e o comando que refaz tudo. | `sbatch entrega-e3/construir.sbatch` |
 
 ## Perguntas prováveis e a resposta curta
 

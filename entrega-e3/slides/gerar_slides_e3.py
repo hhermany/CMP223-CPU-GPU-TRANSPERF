@@ -110,23 +110,22 @@ def montar(saida):
     S = list(prs.slides)
     W = LARG
 
-    # 1. Capa: pergunta, pergunta da E3 e take away
-    s = S[0]; moldura(s, 'CMP223 · ETAPA 3 · FINAL', 'Custo de transferência entre RAM e GPURAM em 11 máquinas do PCAD', 1, total)
+    # 1. Capa: título e pergunta fixos (docs/regras/slides.md, travas 2 e 3) e a conclusão
+    s = S[0]; moldura(s, 'CMP223 · ETAPA 3 · FINAL', 'Medição experimental do custo de transferência entre RAM e GPURAM', 1, total)
     texto(s, X0, Y0, W, Emu(1150000), [
         ('Pergunta de pesquisa (a mesma da proposta)', VERM_CLARO, True, 16),
         ('Como o custo da transferência RAM→GPURAM varia com o tamanho do buffer, o modo da memória host e a '
-         'granularidade das cópias nas plataformas do PCAD, e como se compara à direção inversa?', BRANCO, False, 15)], fundo=ESCURO)
+         'granularidade das cópias nas plataformas do PCAD, e como esse comportamento se compara à direção inversa?', BRANCO, False, 15)], fundo=ESCURO)
     texto(s, X0, Emu(2600000), W, Emu(700000), [
-        ('E a pergunta que faltou na Etapa 2: qual máquina copia mais rápido?', VERMELHO, True, 20)])
+        ('11 hosts do PCAD, 160 condições por host (tamanho × memória × direção × K), réplica = job.', ESCURO, True, 18)])
     texto(s, X0, Emu(3400000), W, Emu(2300000), [
-        ('Resposta (take away)', VERM_CLARO, True, 16),
-        (f'Depende do tamanho da cópia: {N["nFaixasLider"]}.', BRANCO, True, 18),
-        (f'Em cópias pequenas manda o custo fixo de cada chamada; em grandes, o enlace PCIe. '
+        ('Conclusão', VERM_CLARO, True, 16),
+        (f'Host mais rápido, pinned, CPU→GPU: {N["nFaixasLider"]}.', BRANCO, True, 18),
+        (f'Em cópias pequenas pesa o custo fixo de cada chamada; nas grandes, a banda do enlace PCIe. '
          f'{N["nNuncaLideramLista"]} não lideram em nenhuma das 160 condições.', BRANCO, False, 15)], fundo=ESCURO)
     notas(s, '60 s', 'Meu trabalho mede quanto tempo leva copiar dados entre a RAM e a memória da GPU nas máquinas do '
-          'PCAD. A pergunta é a mesma da proposta. Na Etapa 2 faltou responder a pergunta mais direta: qual máquina copia '
-          'mais rápido. A resposta é que depende do tamanho da cópia, e os próximos slides mostram por quê e com que '
-          'confiança.')
+          'PCAD. A pergunta é a mesma da proposta. O host é um dos fatores: para cada tamanho, mostro qual copia mais rápido, '
+          'com intervalo de confiança, e nos próximos slides por que o líder muda.')
 
     # 2. Ambiente e projeto experimental
     s = S[1]; moldura(s, 'AMBIENTE E PROJETO EXPERIMENTAL', '11 máquinas, 160 condições, cada job conferido antes de entrar', 2, total)
@@ -160,19 +159,19 @@ def montar(saida):
           'repetições são réplicas: sem tendência e sem dependência, e se a média não fugiu dos jobs anteriores. As regras '
           'foram fixadas antes. O job reprovado fica guardado e outro é agendado.')
 
-    # 4. Resposta central
-    s = S[3]; moldura(s, 'RESULTADO CENTRAL', 'Qual máquina copia mais rápido depende do tamanho da cópia', 4, total)
+    # 4. Tempo por host
+    s = S[3]; moldura(s, 'TEMPO POR HOST', 'Tempo de cópia por host em 4 KiB, 1 MiB e 256 MiB', 4, total)
     figura(s, 'F10s-tempo-3-tamanhos-slide.png', X0, Y0, h=Emu(4300000))   # versão de slide, texto maior (feedback da E2)
     texto(s, X0, Emu(5650000), W, Emu(600000), [
         (f'1 KiB: {N["nLiderUmKiB"]} em {N["nTempoLiderUmKiB"]} µs · 256 MiB: {N["nLiderDuzentosMiB"]} em '
          f'{N["nTempoLiderDuzentosMiB"]} ms ({N["nVazaoLiderDuzentosMiB"]} GB/s). Barras a partir de zero, IC95%, cada ponto é um job.', ESCURO, True, 15)])
-    notas(s, '90 s', 'Esta é a resposta. Tempo de uma cópia, memória pinned, CPU para GPU, uma chamada, em três tamanhos. '
+    notas(s, '90 s', 'Tempo de uma cópia, memória pinned, CPU para GPU, uma chamada, em três tamanhos. '
           'Em cópias pequenas, ganha quem tem o menor custo fixo por chamada; em grandes, quem tem o enlace mais largo. As '
           'GPUs AMD são as mais lentas em 1 KiB e as mais rápidas em 256 MiB. Em vermelho, o líder e quem não se distingue '
           'dele.')
 
     # 5. O modelo do experimento (Aulas 23 a 25; aula de 30/11: "construir o modelo é o mais importante da disciplina")
-    s = S[4]; moldura(s, 'MODELO DO EXPERIMENTO (AULAS 23 A 25)', 'O tempo de uma cópia tem uma equação, e ela se confirma', 5, total)
+    s = S[4]; moldura(s, 'MODELO DO EXPERIMENTO (AULAS 23 A 25)', 'Modelo do tempo de cópia e erro de previsão', 5, total)
     texto(s, X0, Y0, Emu(7300000), Emu(900000), [
         ('t = c₀ + α(B/K) · K + B / β', BRANCO, True, 26),
         ('custo fixo + custo de cada chamada (depende do tamanho do pedaço B/K) + bytes divididos pela banda', VERM_CLARO, False, 14)], fundo=ESCURO)
@@ -209,13 +208,13 @@ def montar(saida):
           'causa física do degrau não foi confirmada pelo teste dirigido.')
 
     # 6. Pinned × pageable e fracionamento
-    s = S[5]; moldura(s, 'MEMÓRIA E GRANULARIDADE', 'Pinned compensa no grande; dividir no pequeno custa caro', 6, total)
+    s = S[5]; moldura(s, 'MEMÓRIA E GRANULARIDADE', 'Diferença entre memórias (pageable − pinned) e custo de dividir a cópia', 6, total)
     figura(s, 'G1s-memoria-slide.png', X0, Y0, w=Emu(5350000))
     figura(s, 'G3s-granularidade-slide.png', Emu(6020000), Y0, w=Emu(5350000))
     texto(s, X0, Emu(4820000), W, Emu(1450000), [
         (f'Em 256 MiB, a memória pinned economiza de {N["nGanhoPinnedHtwoDMin"]} a {N["nGanhoPinnedHtwoDMax"]} ms por cópia '
          f'CPU→GPU; até 16 KiB nas NVIDIA, a pageable é mais rápida por {N["nPageableVenceMin"]} a {N["nPageableVenceMax"]} µs.', BRANCO, False, 15),
-        (f'Dividir 1 KiB em 64 chamadas custa de {N["nFracUmKiBMin"]} µs a {N["nFracUmKiBMax"]} ms a mais: agrupe cópias pequenas.', BRANCO, False, 15),
+        (f'Dividir 1 KiB em 64 chamadas custa de {N["nFracUmKiBMin"]} µs a {N["nFracUmKiBMax"]} ms a mais.', BRANCO, False, 15),
         ('Comparação pela diferença medida no mesmo job (blocking), nunca pela razão.', VERM_CLARO, True, 14)], fundo=ESCURO)
     notas(s, '70 s', 'Dentro de cada máquina, comparo as alternativas no mesmo job, pela diferença em tempo. Pinned ganha '
           'dezenas de milissegundos nas cópias grandes e perde por frações de microssegundo nas pequenas. Fracionar uma '
@@ -223,7 +222,7 @@ def montar(saida):
           'relatório.')
 
     # 7. Dificuldades e soluções (DIFF 0 na E2)
-    s = S[6]; moldura(s, 'DIFICULDADES E SOLUÇÕES', 'O que deu errado no caminho e como foi resolvido', 7, total)
+    s = S[6]; moldura(s, 'DIFICULDADES E SOLUÇÕES', 'Problemas encontrados e soluções', 7, total)
     itens = [
         ('Repetições aceitas sem conferência (E2)', 'Verificação R1/R2 dentro de cada job, com reposição', 'scripts/verificar_medidas.py'),
         ('Aquecimento misturado às medidas', 'Passadas de aquecimento à parte; número escolhido por piloto (Jain, cap. 25)', 'entrega-e3/R/aquecimento_jain.R'),
@@ -245,11 +244,11 @@ def montar(saida):
           f'Se perguntarem do Poti2 e do Tupi4 ({N.get("nVazaoFichaPotiDois", "?")} GB/s, abaixo de 28/10): o teste A/B no mesmo job mediu o mesmo com as duas '
           'versões do benchmark, então mudou o nó, não o código.')
 
-    # 8. Take away, recomendações e reprodução
-    s = S[7]; moldura(s, 'CONCLUSÃO E REPRODUÇÃO', 'Take away: meça na sua máquina e escolha pelo tamanho da cópia', 8, total)
+    # 8. Conclusão, recomendações e reprodução
+    s = S[7]; moldura(s, 'CONCLUSÃO E REPRODUÇÃO', 'Conclusão, recomendações e reprodução', 8, total)
     texto(s, X0, Y0, W, Emu(2400000), [
-        ('Take away', VERM_CLARO, True, 16),
-        (f'O mais rápido depende do tamanho: {N["nFaixasLider"]}.', BRANCO, True, 17),
+        ('Conclusão', VERM_CLARO, True, 16),
+        (f'Host mais rápido, pinned, CPU→GPU: {N["nFaixasLider"]}.', BRANCO, True, 17),
         ('Modelo do experimento: t = c₀ + α(B/K)·K + B/β, erro de ' + N.get('nMFErroSeis', '?') + '% nos jobs fora do ajuste.', VERM_CLARO, True, 15),
         ('Cópias pequenas: agrupe. Cópias grandes: use memória pinned. Comparar máquinas: meça, não use a ficha técnica.', BRANCO, False, 15)], fundo=ESCURO)
     texto(s, X0, Emu(3500000), W, Emu(2600000), [
@@ -260,7 +259,7 @@ def montar(saida):
         ('(1) Claude Code e ChatGPT/Codex; (2) autonomia supervisionada, cada passo em commit; (3) dados: o repositório e os '
          'dados brutos do PCAD; (4) só entra o que o pipeline reproduz; (5) conferi cada número e figura; (6) scripts, figuras '
          'e rascunhos dos textos com IA; revisão, decisões e interpretação final minhas.', ESCURO, False, 14)])
-    notas(s, '60 s', 'Resumo: a máquina mais rápida depende do tamanho da cópia, e o modelo do experimento explica por quê: custo fixo, custo de cada chamada, que depende do tamanho do pedaço, e bytes divididos pela banda. Tudo o que mostrei sai de um comando, a partir '
+    notas(s, '60 s', 'Resumo: o host mais rápido muda com o tamanho da cópia, e o modelo do experimento explica por quê: custo fixo, custo de cada chamada, que depende do tamanho do pedaço, e bytes divididos pela banda. Tudo o que mostrei sai de um comando, a partir '
           'dos dados brutos, num ambiente fixado; os arquivos estão no pacote entregue.')
 
     prs.save(str(saida))

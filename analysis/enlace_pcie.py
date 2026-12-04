@@ -68,7 +68,7 @@ PEND = {'blaise': 'Tesla P100 (4)', 'hype5': 'Tesla K80 (2)', 'grace2': 'L40S'}
 TIMES = r'$\times$'
 fx = lambda x: str(x).replace('.', ',').replace('×', TIMES)
 T = ['% Gerado por analysis/enlace_pcie.py a partir de dados/diagnosticos/enlace-pcie-20261103.',
-     r'\begin{tabular}{llllrrrl}', r'\toprule',
+     r'\begin{tabular}{@{}llllrrrl@{}}', r'\toprule',
      r'Host & GPU (barramento) & Negociado (elo mais lento) & Máx. GPU / porta raiz & $BW_{\mathrm{PCIe,ref}}$ & Pinned H2D & $\eta_{\mathrm{link}}$ & Explicado \\',
      r' & & & & (GB/s) & (GB/s) & (\%) & pelo enlace \\', r'\midrule']
 for l in linhas:
