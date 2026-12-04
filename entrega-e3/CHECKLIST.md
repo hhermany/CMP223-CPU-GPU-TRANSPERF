@@ -1,6 +1,6 @@
 # Entrega da Etapa 3: checklist (documento de retomada)
 
-Prazo: Moodle até 13/12/2026. Apresentação: 14 ou 16/12, 10 minutos, 6 a 8 slides.
+Prazo: Moodle até 13/12/2026. Apresentação: 14 ou 16/12, 10 minutos, 8 slides.
 
 **Para retomar o trabalho, leia este arquivo e `CONFERENCIA-FINAL.md` (conferência completa de 29/11: enunciado, feedback do Lucas, pedidos do autor, pendências por dono e a cola dos achados para a apresentação).** Ele diz o que já está pronto, o que falta, em que ordem e com que
 base (aula ou feedback). Cada lote fechado também ganha uma entrada datada em `docs/CADERNO-ETAPA3-PILOTO-P20.md`.
@@ -19,23 +19,23 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 |---|---|---|---|---|
 | 1 | Gráfico central: ranking dos 11 hosts, tempo desde zero, IC95%, ordem de hardware | Feedback E2; Aula 19 | `figuras/F1-ranking-pinned-H2D-K1.pdf`, atlas `figuras/A1-ranking-todas-condicoes.pdf` | ✔ campanha 3, build 841833 · no corpo como F10 (item 33) |
 | 2 | Tabelas do ambiente: hosts do pior para o melhor enlace; fatores controlados, observados e não controlados | Anotação de aula | `tabelas/tabela-hosts.tex`, `tabelas/tabela-fatores.tex` | ✔ campanha 3, build 841833 |
-| 3 | Média ou mediana: histogramas + 3 critérios + decisão | Aula 20 | `figuras/F2-histogramas-media-mediana.pdf`, `tabelas/decisao-media-mediana.tex` | ✔ campanha 3, build 841833 · falta o parágrafo do Henrique (05a) |
+| 3 | Média ou mediana: histogramas + 3 critérios + decisão | Aula 20 | `figuras/F2-histogramas-media-mediana.pdf`, `tabelas/decisao-media-mediana.tex` | ✔ campanha 3, build 843000 · parágrafo de 05a redigido pelo construtor (03/12), marcado `\rascunho` para o autor reescrever |
 | 4 | Causa das distribuições com dois picos | Aula 22; feedback E2 | — | pronta para revisão (2ff43c7, build 841831): `R/picos.R`, 05a, P1/P2 |
 | 5 | Ficha de cada host: 1 KiB, 256 MiB, modelo t = c0 + α·K + B/β, ganho do pinned por blocking | Aula 21 | `tabelas/ficha-hosts.tex` | ✔ · modelo revisto com as Aulas 23 e 24 (`R/modelo.R`: WLS, IC, resíduos M1 a M4, Cook, predição); Aula 25 aplicada e a confirmar depois de 30/11 · pronta para revisão |
 | 6 | Precisão por host só com jobs aprovados (meta ±5%) | Aula 21 | `tabelas/precisao-por-host.csv` | ✔ campanha 3, build 841833 · meta em 1.751 de 1.760 |
 | 7 | Verificação das medidas: gráficos V1-V4 e taxa de rejeição | Aula 22 | `dados/<campanha>/verificacao-*.png` | ✔ campanha 3, build 841833 · verificação dentro do job: 57 de 485 reprovados e repostos |
-| 8 | Caderno final Rmd (código + interpretação do Henrique) | Critério LIT | — | pronta para revisão (29/11): `caderno/caderno-e3.Rmd` completo (seções 1 a 10: pergunta, verificação, forma, ranking, competição, dois picos, configuração média, diferenças no mesmo job, NUMA, modelo, testes registrados, reprodução, achados), tema comum e eixos desde zero · falta o texto do autor nos campos "Interpretação do autor" |
+| 8 | Caderno final Rmd (código + interpretação do Henrique) | Critério LIT | — | pronta para revisão: `caderno/caderno-e3.Rmd` completo (seções 1 a 10) · campos "Interpretação do autor", take away, recomendações e limitações redigidos pelo construtor (03/12) e marcados `[REVISAR]` para o autor reescrever |
 | 9 | Relatório ACM: resposta da E3 integrada, compila sem erro, no máximo 15 páginas sem as referências | Critérios RESUL, RELAT, FORM; decisão do autor (15 páginas) | `report/relatorio.tex` + `report/material-complementar.tex` | pronta para revisão (03/12): corpo em 15 páginas (referências começam no topo da página 16), compila sem referência indefinida; o que saiu foi para o material complementar (23 páginas), sem perda: Holm e G1b, detalhe do pedaço, modelo de 3 parâmetros com os 5 testes e o uso, confiança no ranking, P1, aquecimento, direção por host, configuração média, administração do PCAD. PDF em `report/relatorio.pdf` e `report/material-complementar.pdf` |
 | 10 | Slides: refazer com a identidade visual da E1/E2 e a pergunta de pesquisa | Crítica do Henrique, 21/11 | `slides/` | refeitos sobre o deck da E2; 29/11: figuras de slide com letra maior (D1s, F10s), slide 7 em 14 pt, 6 itens de IA no slide 8 · pronta para revisão |
-| 11 | Pacote .tgz final conferido numa cópia limpa | Entrega | `scripts/empacotar_etapa3_final.sbatch` | teste PACOTE_OK (job 841385, commit 8f62549: hashes, dados brutos, reexecução e 130 citações) · falta só `report/relatorio.pdf`, depois das seções 07 e 09 do autor; então refazer |
+| 11 | Pacote .tgz final conferido numa cópia limpa | Entrega | `scripts/empacotar_etapa3_final.sbatch` | ✔ PACOTE_OK (job 843012, commit 0a5c77d): hashes, dados brutos, citações e PDF incluídos; **o build inteiro refeito no pacote extraído deu as 58 tabelas idênticas** · o pacote final sai depois que o autor tirar as marcas (a trava falha com marcas) |
 | 12 | COV, quartis e SIQR junto de toda média e mediana | Aula 20 | `tabelas/tabela-dispersao.tex`, `tabelas/dispersao-host-condicao.csv`, `tabelas/dispersao-por-host.csv` | ✔ campanha 3, build 841833 |
 | 13 | Boxplot por host (ao lado do histograma, não no lugar) | Anotação de aula; Aula 20 | `figuras/F3-boxplot-hosts.pdf` | ✔ campanha 3, build 841833 |
 | 14 | "Vale a pena usar average configuration?" Resposta com os dados: não | Anotação de aula 16/11 | `tabelas/configuracao-media.tex`, `tabelas/configuracao-media-resumo.csv` | ✔ campanha 3, build 841833 |
 | 15 | Aquecimento: efeito na 1ª repetição e sensibilidade sem ela | Aula 22 | `figuras/F4-aquecimento-por-repeticao.pdf`, `tabelas/decisao-aquecimento.csv` | ✔ campanha 3, build 841833 |
 | 17 | Comparações por diferença no mesmo job (blocking), nunca por razão: memória, direção e K | Aula 21; feedback E2 (sem razão no eixo) | `R/contrastes.R` → `figuras/G1-*`, `G2-*`, `G3-*`, `tabelas/contraste-*.csv` | ✔ campanha 3, build 841833 · no relatório (seções 5.6 a 5.8) e no caderno (6b) |
 | 18 | Seção de dificuldades e soluções no relatório | Critério DIFF (nota 0 na E2) | `report/sections/06a-dificuldades.tex` | ✔ |
-| 19 | Caderno final renderizado (código + espaço para a interpretação do Henrique) | Critérios LIT e DSBOX | `caderno/caderno-e3.html` | ✔ renderizado no build (`CADERNO_OK`) · falta o texto do autor (ver item 8) |
-| 20 | Reprodução numa cópia limpa do Git, com um comando | Critério REPRO (nota 6 na E2) | `testar-copia-limpa.sbatch` | passou de novo (job 841832, 28/11: tabelas iguais, 0 diferentes; corrigida a falha do 841827, verificacao de 28/10 regenerada no build) - pronta para revisao |
+| 19 | Caderno final renderizado (código + espaço para a interpretação do Henrique) | Critérios LIT e DSBOX | `caderno/caderno-e3.html` | ✔ renderizado no build (`CADERNO_OK`, build 843000) · textos do autor: ver item 8 |
+| 20 | Reprodução numa cópia limpa do Git, com um comando | Critério REPRO (nota 6 na E2) | `testar-copia-limpa.sbatch` | ✔ coberto também pela validação do pacote (job 843012: build refeito no pacote extraído, 58 tabelas idênticas); cópia limpa do Git: job 841832 (28/11) |
 | 21 | Robustez do ranking: influência de um job, dependência entre jobs, lista das falhas de precisão | Aulas 21 e 22 | `R/robustez.R` → `tabelas/robustez-*.csv`, `tabelas/precisao-falhas.csv` | ✔ campanha 3, build 841833 · no relatório (5.1) e no caderno (4b) |
 | 22 | Histogramas sem compressão pelos extremos (janela do quantil 0,5% ao 99,5%, contagem fora) e sensibilidade a 20 e 80 classes | Aula 19 (largura de classe); Aula 20 | `figuras/F2-*`, `figuras/F2c-*` | ✔ campanha 3, build 841833 |
 | 23 | Ranking com os experimentos visíveis: média de cada job como ponto (`geom_jitter`), junto da média e do IC | Anotação de aula de 18/11 | `figuras/F1-*` | pronta para revisão · F10 no corpo (seção 5.1) mostra cada job como ponto, com média, IC95% e 1º grupo (Welch, Holm nos 55 pares); atlas A10 com os 10 tamanhos; commit dc5c2e3 |
@@ -69,7 +69,7 @@ O norte é a E2 entregue mais as notas dela (`docs/regras/norte-etapa2.md`). Nen
 4. ✔ Job de teste com tudo junto (item 29).
 5. ✔ Piloto para escolher o número de passadas de aquecimento (item 29).
 6. ✔ Campanha 3 nos 11 hosts (item 29).
-7. Relatório e slides a partir dos da E2, corrigindo cada linha de `norte-etapa2.md` (itens 9, 10, 23, 24): em andamento; o que falta está em `CONFERENCIA-FINAL.md`.
+7. ✔ Relatório e slides a partir dos da E2, corrigindo cada linha de `norte-etapa2.md` (itens 9, 10, 23, 24). Resta o autor reescrever os textos marcados (`\rascunho`, `[REVISAR]`).
 
 ## Corte do relatório: meta de no máximo 15 páginas sem as referências (decisão do autor, 21/11)
 
