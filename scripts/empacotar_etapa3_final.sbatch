@@ -40,6 +40,15 @@ cd "$V/$N"
 n_inv=$(wc -l < "$OUT/$N-inventario.sha256"); n_ext=$(find . -type f | wc -l)
 sha256sum -c --quiet "$OUT/$N-inventario.sha256" && hashes=OK || hashes=FALHOU
 dados=$(python3 scripts/verificar_dados_git.py . | tail -1)
+# Os quatro validadores no pacote extraído, com log preservado (R-031). O mapa de hashes é refeito sobre os arquivos
+# extraídos e tem de sair igual ao do commit (figuras e peças finais com o mesmo SHA256). Rodam antes da reexecução do
+# build, que regrava as figuras (o PDF do R leva a data de criação).
+python3 scripts/verificar_dados_git.py . > "$OUT/$N-verificar_dados_git.log" 2>&1 && v_dados=OK || v_dados=FALHOU
+python3 scripts/conferir_slides.py > "$OUT/$N-conferir_slides.log" 2>&1 && grep -q SLIDES_CONFERIDOS_OK "$OUT/$N-conferir_slides.log" && v_slides=OK || v_slides=FALHOU
+python3 scripts/mapa_figuras_hashes.py > "$OUT/$N-mapa_figuras_hashes.log" 2>&1 && grep -q MAPA_HASHES_OK "$OUT/$N-mapa_figuras_hashes.log" \
+  && cmp -s docs/regras/auditoria-eixos.md "$W/$N/docs/regras/auditoria-eixos.md" && v_mapa=OK || v_mapa=FALHOU
+python3 scripts/auditar_numeros_digitados.py . --estrito > "$OUT/$N-auditar_numeros.log" 2>&1 && grep -q AUDITORIA_NUMEROS_OK "$OUT/$N-auditar_numeros.log" && v_numeros=OK || v_numeros=FALHOU
+echo "validadores: dados=$v_dados slides=$v_slides mapa_hashes=$v_mapa numeros=$v_numeros marcas_do_autor=$MARCAS"
 # Reexecução da E3 no pacote extraído (critério REPRO): o build inteiro, a partir dos dados brutos do pacote; cada tabela
 # de entrega-e3/tabelas/ tem de sair idêntica à do commit (mesma comparação de entrega-e3/testar-copia-limpa.sbatch).
 mkdir -p logs-r
@@ -62,9 +71,11 @@ tail -3 "$OUT/$N-citacoes.log"
 cat > "$OUT/$N-validacao.json" <<J
 {"pacote": "$N", "commit": "$CF", "validado_utc": "$(date -u +%FT%TZ)", "no": "$(hostname)",
  "arquivos_no_inventario": $n_inv, "arquivos_extraidos": $n_ext, "hashes_apos_extracao": "$hashes",
- "dados_brutos": "$dados", "reexecucao_build_e3": "$reexec", "reproducao_aquecimento": "$aquec", "tabelas_comparadas": $ntab, "citacoes_no_pacote": "$citacoes",
+ "dados_brutos": "$dados", "reexecucao_build_e3": "$reexec",
+ "validadores": {"verificar_dados_git": "$v_dados", "conferir_slides": "$v_slides", "mapa_figuras_hashes": "$v_mapa", "auditar_numeros_digitados": "$v_numeros"},
+ "marcas_do_autor_pendentes": $MARCAS, "reproducao_aquecimento": "$aquec", "tabelas_comparadas": $ntab, "citacoes_no_pacote": "$citacoes",
  "pdf_do_relatorio": "$([ -f report/relatorio.pdf ] && echo incluido || echo ausente)",
  "tamanho_principal_bytes": $(stat -c %s "$OUT/$N.tgz"), "tamanho_dados_bytes": $(stat -c %s "$OUT/$N-dados-brutos.tgz")}
 J
 cat "$OUT/$N-validacao.json"; ls -la "$OUT"
-[ "$hashes" = OK ] && [ "$reexec" = IDENTICO ] && [ "$aquec" = OK ] && [ "$citacoes" = OK ] && echo PACOTE_OK || { echo PACOTE_COM_FALHA; exit 1; }
+[ "$hashes" = OK ] && [ "$reexec" = IDENTICO ] && [ "$aquec" = OK ] && [ "$citacoes" = OK ] && [ "$v_dados$v_slides$v_mapa$v_numeros" = OKOKOKOK ] && echo PACOTE_OK || { echo PACOTE_COM_FALHA; exit 1; }
