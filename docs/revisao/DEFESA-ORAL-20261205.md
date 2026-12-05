@@ -37,15 +37,20 @@ líder se distingue do 2º em 134 das 160 condições; nas outras 26 a diferenç
 ## 5. Por que este modelo?
 
 O modelo físico t = c0 + α(B/K)·K + B/β tem custo fixo, custo por chamada e banda. Com α único (3 parâmetros), os
-resíduos tinham forma: o custo por chamada muda com o tamanho do pedaço. Com α em seis classes de pedaço, o erro de
-previsão nos jobs fora do ajuste cai de 4,8% para 1,5%, mas ficava em 5,8% nas AMD. Nos resíduos das AMD apareceram
-dois efeitos físicos: um custo de ~20 µs que só existe para pedaços de até 16 KiB (o caminho de cópias pequenas do HIP;
-nas NVIDIA o mesmo termo vale de 0 a 3 µs) e uma rampa de banda nas cópias grandes. Uma regra fixa (entra o termo físico
-que reduz o erro em pelo menos 0,1 ponto, no total ou num fabricante) incluiu os dois, com os limites de menor erro
-(16 KiB e 16 MiB). O modelo final tem 11 parâmetros por configuração e erra 1,1% (NVIDIA 1,1%, AMD 2,0%), cada host
-a 1,2–2,6 vezes o próprio piso; prevê a campanha de 28/10 com 1,3%. Um c0 por classe erraria 1,0%, mas com c0 de
-−1.110 µs, sem sentido físico: ficou fora. A ANOVA podada erra 19,1%: diz o que pesa (B explica 76,0% da variação),
-mas não a forma do custo.
+resíduos tinham forma: o custo por chamada muda com o tamanho do pedaço. Com α em seis classes, o erro cai para 1,3%,
+mas ficava em 4,8% nas AMD. Os resíduos das AMD apontaram dois termos físicos: um custo de ~20 µs só para pedaços de
+até 16 KiB (o caminho de cópias pequenas do HIP) e uma banda diferente nas cópias grandes.
+
+Para não escolher pelo mesmo dado em que meço o erro, a escolha foi feita só nos jobs de ajuste, por validação cruzada
+em cinco dobras de jobs, com o mesmo peso para NVIDIA e AMD. Os limites saíram de uma grade, candidatos com banda
+acima do enlace foram descartados (fisicamente impossível) e, entre os demais, usei a regra de um erro-padrão (Hastie,
+Tibshirani e Friedman, sec. 7.10). O resultado são os dois termos, com limites de 16 KiB e 16 MiB. Refeita do zero na
+campanha de 28/10, a seleção dá o mesmo modelo e os mesmos limites.
+
+O peso é o inverso da variância entre jobs de cada condição: a variância cresce como t^0,6, não como t, que o peso 1/t²
+supunha (Aula 25). O modelo tem 10 parâmetros por configuração. Nos jobs que não entraram na escolha nem no ajuste, erra
+1,1% (NVIDIA 1,05%, AMD 2,0%), cada host a 1,3–2,3 vezes o próprio piso, e prevê a campanha de 28/10 com 1,4%. A ANOVA
+podada erra 19,1%: diz o que pesa (B explica 76% da variação), mas não a forma do custo.
 
 ## 6. O que significam os ICs?
 

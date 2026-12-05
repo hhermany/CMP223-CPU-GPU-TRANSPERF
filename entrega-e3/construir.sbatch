@@ -5,7 +5,7 @@
 #SBATCH --job-name=cmp223-e3
 #SBATCH --partition=shared
 #SBATCH --qos=medium
-#SBATCH --time=01:30:00
+#SBATCH --time=03:00:00
 #SBATCH --mem=16G
 #SBATCH --cpus-per-task=1
 #SBATCH --exclude=bali2
@@ -48,7 +48,7 @@ R analysis/verificacao_graficos.R "$DADOS" "$(paste -sd, <(tail -n +2 "$HW" | cu
 R "$E/R/contrastes.R" "$DADOS" "$HW" "$TAB" "$FIG"                # blocking por diferença, nunca razão (Aula 21)
 R "$E/R/custo_por_pedaco.R" "$TAB" "$HW" "$FIG"                  # G4: custo por chamada pelo tamanho do pedaço (achado dos resíduos, 26/11)
 R "$E/R/modelo.R" "$DADOS" "$HW" "$TAB" "$FIG"                   # modelo linear revisto (Aulas 23 a 25): IC, diagnóstico, interação host, regimes
-R "$E/R/modelo_final.R" "$TAB" "$HW" "$FIG"            # o modelo do experimento: estatístico × físico, parcimônia, validação (Aula 25, 30/11)
+R "$E/R/modelo_final.R" "$TAB" "$HW" "$FIG" "$ANT"            # o modelo do experimento: estatístico × físico, parcimônia, validação (Aula 25, 30/11)
 R "$E/R/validacao_modelo.R" "$TAB" "$HW" "$FIG" "$DADOS" "$ANT"   # validação adicional do modelo: outras divisões, campanha de 28/10, fabricante, cobertura, peso
 R "$E/R/sensibilidade_aprovados.R" "$TAB/medias-por-job.csv" "$HW" "$TAB" "$FIG"   # aprovados × todos por condição (R-021)
 python3 scripts/sementes_repetidas.py "$TAB/sementes-repetidas.csv" formal-20261028=dados/campanhas/formal-20261028/registro-formal.jsonl \

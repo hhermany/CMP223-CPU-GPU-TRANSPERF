@@ -27,33 +27,35 @@ pct <- function(x, d = 1) virg(100 * x, d)
 cl6 <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB ou mais")
 cl9 <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB", "4 MiB", "16 MiB", "64 MiB ou mais")
 # Modelo escolhido (modelo_final.R): α por classe de pedaço (6 classes), custo extra do caminho de cópias pequenas
-# (pedaço de até 16 KiB) e um segundo regime de banda para cópias de 16 MiB ou mais
-FO <- us ~ peq + k:cls6 + bytes * grande
+# e um segundo regime de banda para cópias grandes, com os limites que a seleção escolheu; peso = 1/variância da célula
+FO <- us ~ peq + k:cls6 + bytes + hx
+lim <- read_csv(file.path(tab, "modelo-final-limites-escolhidos.csv"), show_col_types = FALSE)
 amd <- hw$host[grepl("HIP", hw$runtime)]
 nome <- function(h) paste0(toupper(substr(h, 1, 1)), substring(h, 2))
 tam <- function(b) ifelse(b >= 2^20, paste0(b / 2^20, "~MiB"), paste0(b / 1024, "~KiB"))
 seta <- c(H2D = "CPU$\\rightarrow$GPU", D2H = "GPU$\\rightarrow$CPU")
 prep <- function(x) x |> mutate(ped = bytes / k, lp = round(log(ped / 1024, 4)),
                                 cls6 = factor(cl6[pmin(pmax(lp, 0), 5) + 1], cl6), cls9 = factor(cl9[pmin(pmax(lp, 0), 8) + 1], cl9), cls13 = factor(lp),
-                                peq = as.numeric(ped <= 16384), grande = as.numeric(bytes >= 16 * 2^20), job = paste(host, indice))
-ajusta <- function(g, fo = FO, w = NULL) { g$.w <- if (is.null(w)) 1 / g$us^2 else w; lm(fo, data = g, weights = .w) }
+                                peq = as.numeric(ped <= lim$lim_peq_bytes), grande = as.numeric(bytes >= lim$lim_banda_bytes),
+                                hx = pmax(bytes - lim$lim_banda_bytes, 0), job = paste(host, indice))
+ajusta <- function(g, fo = FO, w = NULL) { g$.w <- if (is.null(w)) 1 / ave(g$us, g$bytes, g$k, FUN = sd)^2 else w; lm(fo, data = g, weights = .w) }
 d <- read_csv(file.path(tab, "medias-por-job.csv"), show_col_types = FALSE) |> filter(!reprovado) |> mutate(us = media_job) |> prep()
 cfg <- d |> nest(g = -c(host, memoria, direcao))
 
 # 1 e 3. divisões alternativas e erro por fabricante
-val <- function(treino, fo = FO, peso = "rel") cfg |> mutate(e = map(g, function(g) {
+val <- function(treino, fo = FO, peso = "var") cfg |> mutate(e = map(g, function(g) {
   tr <- g[treino(g), ]; te <- g[!treino(g), ]
-  w <- if (peso == "var") { v <- tr |> group_by(bytes, k) |> mutate(v = var(us)) |> pull(v); 1 / v } else NULL
+  w <- if (peso == "rel") 1 / tr$us^2 else NULL   # "rel": o peso anterior, 1/t²
   m <- ajusta(tr, fo, w); tibble(job = te$job, bytes = te$bytes, k = te$k, err = abs(suppressWarnings(predict(m, te)) / te$us - 1)) })) |>
   select(-g) |> unnest(e)
 impar <- function(g) g$indice %% 2 == 1
 dob <- d |> distinct(host, job) |> group_by(host) |> mutate(dobra = sample(rep(1:5, length.out = n()))) |> ungroup()
 cfg <- cfg |> mutate(g = map(g, ~ left_join(.x, select(dob, job, dobra), by = "job")))
-cinco <- function(fo = FO, peso = "rel") bind_rows(lapply(1:5, function(f) val(function(g) g$dobra != f, fo, peso)))
+cinco <- function(fo = FO, peso = "var") bind_rows(lapply(1:5, function(f) val(function(g) g$dobra != f, fo, peso)))
 e_imp <- val(impar)
 divisoes <- list(`ímpares → pares (a do relatório)` = e_imp, `pares → ímpares` = val(function(g) !impar(g)),
-                 `5 dobras de jobs` = cinco(), `5 dobras, peso 1/variância da célula` = cinco(peso = "var"),
-                 `5 dobras, modelo anterior (6 classes, sem os termos de cópia pequena e de banda)` = cinco(us ~ k:cls6 + bytes),
+                 `5 dobras de jobs` = cinco(), `5 dobras, peso 1/t² (o anterior)` = cinco(peso = "rel"),
+                 `5 dobras, modelo anterior (6 classes, peso 1/t²)` = cinco(us ~ k:cls6 + bytes, peso = "rel"),
                  `5 dobras, c0 próprio em cada uma de 9 classes (sem leitura física)` = cinco(us ~ cls9 + k:cls9 + bytes))
 res <- imap_dfr(divisoes, ~ tibble(validacao = .y, linhas = nrow(.x), erro_mediano = median(.x$err), erro_p90 = unname(quantile(.x$err, .9)),
                                     erro_mediano_nvidia = median(.x$err[!.x$host %in% amd]), erro_mediano_amd = median(.x$err[.x$host %in% amd])))
@@ -84,7 +86,9 @@ write_csv(por_host, file.path(tab, "modelo-validacao-por-host.csv"))
 cob <- cfg |> mutate(c = map(g, function(g) { tr <- g[impar(g), ]; te <- g[!impar(g), ]; m <- ajusta(tr); V <- vcov_job(m, tr$job)
   X <- model.matrix(delete.response(terms(m)), te)[, !is.na(coef(m)), drop = FALSE]; b <- coef(m)[!is.na(coef(m))]
   fit <- drop(X %*% b); se <- sqrt(rowSums((X %*% V) * X)); q <- qt(.975, n_distinct(tr$job) - 1)
-  s2 <- sum(weights(m) * residuals(m)^2) / m$df.residual; tibble(dentro = abs(te$us - fit) <= q * sqrt(se^2 + s2 * fit^2)) })) |>
+  s2 <- sum(weights(m) * residuals(m)^2) / m$df.residual
+  vc <- tr |> group_by(bytes, k) |> summarise(v = var(us), .groups = "drop"); v <- left_join(te, vc, by = c("bytes", "k"))$v
+  tibble(dentro = abs(te$us - fit) <= q * sqrt(se^2 + s2 * v)) })) |>
   select(host, memoria, direcao, c) |> unnest(c) |> group_by(host, memoria, direcao) |> summarise(cobertura = mean(dentro), n = n(), .groups = "drop")
 
 # 5. falta de ajuste por célula, nas duas campanhas (razão medido/previsto da média dos jobs)
@@ -121,7 +125,7 @@ ind <- cfg |> mutate(r = map(g, ~ tibble(indice = .x$indice, rel = .x$us / fitte
 
 # 9. leitura física
 fis <- cfg |> mutate(m = map(g, ajusta), b = map(m, coef), c0 = map_dbl(b, ~ .x[["(Intercept)"]]), cp = map_dbl(b, ~ .x[["peq"]]),
-                     beta = map_dbl(b, ~ 1e-3 / .x[["bytes"]]), beta_g = map_dbl(b, ~ 1e-3 / (.x[["bytes"]] + .x[["bytes:grande"]])),
+                     beta = map_dbl(b, ~ 1e-3 / .x[["bytes"]]), beta_g = map_dbl(b, ~ 1e-3 / (.x[["bytes"]] + .x[["hx"]])),
                      lat = map_dbl(b, ~ .x[["(Intercept)"]] + .x[["peq"]] + .x[["k:cls61 KiB"]])) |> select(host, memoria, direcao, c0, cp, beta, beta_g, lat) |>
   left_join(select(hw, host, link_reference_GBps), by = "host") |> mutate(frac_enlace = beta / link_reference_GBps, frac_enlace_g = beta_g / link_reference_GBps)
 write_csv(fis, file.path(tab, "modelo-validacao-fisica.csv"))
@@ -137,7 +141,7 @@ pv <- ggplot(vf, aes(100 * erro, host, colour = tipo, shape = tipo)) + geom_poin
   scale_colour_manual(values = c("#C60000", "#1E1E1E", "grey60"), name = NULL) + scale_shape_manual(values = c(16, 17, 4), name = NULL) +
   scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   labs(x = "erro relativo mediano de previsão (%)", y = NULL,
-       caption = legenda("Modelo escolhido (α em 6 classes de pedaço, caminho de cópias pequenas e regime de banda; peso 1/t²). Hosts na ordem do enlace; Lunaris e Sirius são AMD (HIP).",
+       caption = legenda("Modelo escolhido (α em 6 classes de pedaço, cópia pequena e regime de banda; peso 1/variância da célula). Hosts na ordem do enlace; Lunaris e Sirius são AMD (HIP).",
                          "Campanha final, jobs aprovados; campanha de 28/10, jobs aprovados.")) +
   tema_cmp223() + theme(legend.position = "top")
 ggsave(file.path(fig, "V1-validacao-modelo-por-host.pdf"), pv, width = 7, height = 4.2)
@@ -156,11 +160,11 @@ v <- tribble(~macro, ~valor,
   "nMVErroExternoAmd", pct(r[["externa: campanha final → campanha de 28/10"]]$erro_mediano_amd),
   "nMVPisoExterno", pct(r[["piso externo: média de cada célula da campanha final → 28/10"]]$erro_mediano),
   "nMVJobsExternos", as.character(n_distinct(ext$job)),
-  "nMVErroPesoVar", pct(r[["5 dobras, peso 1/variância da célula"]]$erro_mediano),
+  "nMVErroPesoRel", pct(r[["5 dobras, peso 1/t² (o anterior)"]]$erro_mediano),
   "nMVErroNoveCzero", pct(r[["5 dobras, c0 próprio em cada uma de 9 classes (sem leitura física)"]]$erro_mediano),
   "nMVErroNoveCzeroAmd", pct(r[["5 dobras, c0 próprio em cada uma de 9 classes (sem leitura física)"]]$erro_mediano_amd),
-  "nMVErroAnterior", pct(r[["5 dobras, modelo anterior (6 classes, sem os termos de cópia pequena e de banda)"]]$erro_mediano),
-  "nMVErroAnteriorAmd", pct(r[["5 dobras, modelo anterior (6 classes, sem os termos de cópia pequena e de banda)"]]$erro_mediano_amd),
+  "nMVErroAnterior", pct(r[["5 dobras, modelo anterior (6 classes, peso 1/t²)"]]$erro_mediano),
+  "nMVErroAnteriorAmd", pct(r[["5 dobras, modelo anterior (6 classes, peso 1/t²)"]]$erro_mediano_amd),
   "nMVErroCincoAmd", pct(r[["5 dobras de jobs"]]$erro_mediano_amd), "nMVErroCincoNvidia", pct(r[["5 dobras de jobs"]]$erro_mediano_nvidia),
   "nMVPisoLunaris", pct(por_host$piso_interno[por_host$host == "lunaris"]), "nMVErroLunaris", pct(por_host$interna[por_host$host == "lunaris"]),
   "nMVCobertura", pct(sum(cob$cobertura * cob$n) / sum(cob$n)), "nMVCoberturaMin", pct(min(cob$cobertura)), "nMVCoberturaMax", pct(max(cob$cobertura)),
@@ -170,12 +174,9 @@ v <- tribble(~macro, ~valor,
   "nMVTendencia", as.character(sum(ind$tend)), "nMVDependencia", as.character(sum(ind$dep, na.rm = TRUE)),
   "nMVBetaEnlaceMin", pct(min(c(fis$frac_enlace, fis$frac_enlace_g)), 0), "nMVBetaEnlaceMax", pct(max(c(fis$frac_enlace, fis$frac_enlace_g)), 0),
   "nMVBetaAcimaEnlace", as.character(sum(fis$frac_enlace > 1) + sum(fis$frac_enlace_g > 1)),
-  "nMVPeqNvidiaMinConf", { w <- fis |> filter(!host %in% amd) |> slice_min(cp, n = 1); paste(nome(w$host), w$memoria, seta[w$direcao]) },
-  "nMVPeqNvidiaMediana", virg(median(fis$cp[!fis$host %in% amd])),
-  "nMVPeqNvidiaMin", virg(min(fis$cp[!fis$host %in% amd])), "nMVPeqNvidiaMax", virg(max(fis$cp[!fis$host %in% amd])),
-  "nMVPeqLunarisMin", virg(min(fis$cp[fis$host == "lunaris"])), "nMVPeqLunarisMax", virg(max(fis$cp[fis$host == "lunaris"])),
-  "nMVPeqSiriusMin", virg(min(fis$cp[fis$host == "sirius"])), "nMVPeqSiriusMax", virg(max(fis$cp[fis$host == "sirius"])),
-  "nMVCzeroSiriusMin", virg(min(fis$c0[fis$host == "sirius"])), "nMVCzeroSiriusMax", virg(max(fis$c0[fis$host == "sirius"])),
+  # custo fixo de uma cópia em pedaços pequenos, c0 + c_p (separados, c0 e c_p se compensam)
+  "nMVFixoAmdMin", virg(min((fis$c0 + fis$cp)[fis$host %in% amd])), "nMVFixoAmdMax", virg(max((fis$c0 + fis$cp)[fis$host %in% amd])),
+  "nMVFixoNvidiaMin", virg(min((fis$c0 + fis$cp)[!fis$host %in% amd])), "nMVFixoNvidiaMax", virg(max((fis$c0 + fis$cp)[!fis$host %in% amd])),
   "nMVNoveCzeroMin", virg(c0_nove, 0), "nMVRazaoPisoMin", virg(min(por_host$interna / por_host$piso_interno)),
   "nMVRazaoPisoMax", virg(max(por_host$interna / por_host$piso_interno)),
   "nMVRazaoPisoLunaris", virg(por_host$interna[por_host$host == "lunaris"] / por_host$piso_interno[por_host$host == "lunaris"]),

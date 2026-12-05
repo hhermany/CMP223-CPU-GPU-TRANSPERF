@@ -277,8 +277,9 @@ def montar(saida):
         (f'O que pesa: tamanho B {N.get("nMFVarB", "?")}% da variação, chamadas K {N.get("nMFVarK", "?")}%, B × K {N.get("nMFVarBK", "?")}%, '
          f'máquina {N.get("nMFVarHost", "?")}%. Os resíduos do modelo de 3 parâmetros tinham forma: faltava o pedaço, não era ruído '
          '(5 testes, nenhum job descartado).', BRANCO, False, 14),
-        ('Erro fora do ajuste: ' + N.get('nMVErroNvidia', '?') + '% nas NVIDIA, ' + N.get('nMVErroAmd', '?') + '% nas AMD (antes '
-         + N.get('nMFErroSeisAmd', '?') + '%). Lunaris: cópia pequena custa ' + N.get('nMFLuPeq', '?') + ' µs a mais (caminho próprio do HIP); '
+        ('Erro fora do ajuste: ' + N.get('nMVErroNvidia', '?') + '% nas NVIDIA, ' + N.get('nMVErroAmd', '?') + '% nas AMD (6 classes: '
+         + N.get('nMFErroSeisAmd', '?') + '%). Custo fixo da cópia pequena: ' + N.get('nMVFixoAmdMin', '?') + '–' + N.get('nMVFixoAmdMax', '?')
+         + ' µs nas AMD (caminho do HIP); '
          'Poti2: banda ' + N.get('nMFExBeta', '?') + ' GB/s abaixo de ' + N.get('nMFLimBanda', '?').replace('~', ' ') + ', '
          + N.get('nMFExBetaG', '?') + ' GB/s acima. Causa dos degraus: não confirmada.', VERM_CLARO, True, 14)], fundo=ESCURO)
     notas(s, '90 s', 'Este é o modelo do experimento. O tempo de uma cópia é um custo fixo, mais o custo de cada chamada, mais os '

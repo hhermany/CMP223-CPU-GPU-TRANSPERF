@@ -1360,3 +1360,22 @@ aprovados.
   todas as configurações. α sem negativos e quase constante dentro de cada host.
 
 Detalhe: `docs/revisao/VALIDACAO-MODELO-20261205.md` (versão 2). Interpretação final continua com o autor (R-030).
+
+## 05/12 — modelo do experimento, versão 3
+
+Problema da versão 2: os termos e os limites foram escolhidos pelo erro dos jobs pares, os mesmos em que o erro era
+reportado, e o peso 1/t² supunha variância relativa constante. Correções, todas no pipeline:
+
+- Peso: a variância entre jobs cresce como t^b, com b mediano de 0,63 (0,21 a 1,02); o peso passa a ser o inverso da
+  variância da célula (5 dobras: 1,13%, contra 1,30% com 1/t²).
+- Seleção só nos jobs ímpares, por validação cruzada em 5 dobras de jobs. Critério: média dos erros NVIDIA e AMD.
+  Limites por grade conjunta de 25 pares. Candidatos com banda acima do enlace descartados. Regra de um erro-padrão
+  (Hastie, Tibshirani e Friedman, 2009, sec. 7.10).
+  - Campanha final: 6 classes 3,21%; + cópia pequena 2,10%; + cópia pequena + banda contínua 1,81% (EP 0,13),
+    escolhido; a forma em degrau (1,67%) é inadmissível, com banda acima do enlace em 2 configurações.
+  - Campanha de 28/10, do zero: mesmo modelo e mesmos limites (16 KiB e 16 MiB), com critério de 1,50%.
+- Teste nos jobs pares: 1,11% (NVIDIA 1,05%, AMD 1,98%), p90 de 7,4%. Campanha de 28/10: 1,39%. Cobertura do IP95%:
+  93,4%. Erro/piso por host: 1,3 a 2,3.
+- Leitura física: c0 + c_p de 20,3 a 21,8 µs nas AMD e de −2,8 a 2,5 µs nas NVIDIA; β e β_g entre 28% e 94% do enlace.
+
+Interpretação final continua com o autor (R-030).

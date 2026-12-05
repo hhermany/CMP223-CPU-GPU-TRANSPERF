@@ -1,137 +1,120 @@
 # Validação do modelo do experimento — 05/12/2026
 
 Pergunta do Henrique: o modelo está adequado e validado, dentro das boas práticas e do que foi ensinado (Aulas 23–25,
-Jain cap. 14–15)? E, depois da primeira versão deste documento: "quero o modelo adequado que funcione em ambos" (NVIDIA
-e AMD).
+Jain cap. 14–15)? Depois: "quero o modelo adequado que funcione em ambos" (NVIDIA e AMD) e "não fica para ninguém
+arrumar".
 
 ## Histórico
 
-- **Versão 1 (commit a46b765):** o modelo de 6 classes (8 parâmetros por configuração) errava 1,4% nas NVIDIA e 5,8%
-  nas AMD. A conclusão foi "adequado para as NVIDIA, aproximação para as AMD". O Henrique não aceitou esse resultado.
-- **Versão 2 (este documento):** a causa do erro nas AMD foi identificada nos resíduos e corrigida no modelo, com uma
-  regra de seleção fixa. O modelo escolhido passa a funcionar nos dois fabricantes.
+| Versão | Commit | Modelo | Problema |
+|---|---|---|---|
+| 1 | a46b765 | 6 classes, peso 1/t² (8 parâmetros) | erro de 5,8% nas AMD |
+| 2 | f0171e1 | + cópia pequena + regime de banda em degrau, peso 1/t² (11 parâmetros) | termos e limites escolhidos pelo erro dos mesmos jobs em que o erro era reportado (seleção contaminada pelo teste); peso 1/t² contrariado pelos dados |
+| 3 | este | + cópia pequena + banda marginal contínua, peso 1/variância da célula (10 parâmetros) | — |
 
-## Veredito
+## Protocolo da versão 3
 
-Modelo escolhido, ajustado por host × memória × direção (44 configurações), mínimos quadrados ponderados (peso 1/t²),
-inferência por job:
+O mesmo protocolo vale nas duas campanhas, e cada passo está no pipeline (`entrega-e3/R/modelo_final.R`), conferido
+por `stopifnot`:
 
-    t = c0 + c_p·[B/K ≤ 16 KiB] + Σ_s α_s·K·[B/K ∈ s] + B/β,   com c0 + a_g e β_g se B ≥ 16 MiB
+1. **Peso (Aula 25: mínimos quadrados ponderados).** A variância entre jobs cresce como t^b, com b mediano de 0,63
+   (de 0,21 a 1,02 nas 44 configurações), e não como t, que o peso 1/t² supunha. O peso passa a ser o inverso da
+   variância entre jobs de cada célula, estimada nos dados do próprio ajuste. Em cinco dobras, o erro é 1,13%, contra
+   1,30% com 1/t².
+2. **Candidatos.** Os termos candidatos vieram dos resíduos (Aula 24: resíduo com forma indica termo faltando): o custo
+   extra do caminho de cópias pequenas (c_p) e uma banda diferente nas cópias grandes.
+3. **Seleção só nos jobs de ajuste** (ímpares), por validação cruzada em 5 dobras de jobs inteiros sorteadas dentro do
+   host (Hastie, Tibshirani e Friedman, 2009, sec. 7.10: a seleção tem de ficar dentro da validação cruzada).
+   - Critério: média dos erros medianos NVIDIA e AMD, para dar o mesmo peso aos dois fabricantes (as NVIDIA são 9 dos
+     11 hosts e dominariam o erro total).
+   - Limites: grade conjunta de 25 pares (pedaço de 1 a 256 KiB × cópia de 1 a 256 MiB).
+   - Admissibilidade física (Jain: parâmetros com sentido físico): o candidato é descartado se alguma banda estimada
+     passa a capacidade de referência do enlace, o que é fisicamente impossível.
+   - Entre os admissíveis, a regra de um erro-padrão (EP por bootstrap de jobs, 400 reamostragens): o mais simples a até
+     1 EP do melhor.
+4. **Teste** nos jobs pares, que não entram nem na seleção nem no ajuste.
+5. **Replicação:** a mesma seleção, refeita do zero na campanha de 28/10 (outro mês, 406 jobs).
 
-- c_p: custo extra do caminho que o runtime usa para pedaços pequenos;
-- α_s: custo de cada chamada, em 6 classes de pedaço (até 1 KiB, 4, 16, 64, 256 KiB, 1 MiB ou mais);
-- β: banda abaixo de 16 MiB; β_g: banda sustentada das cópias de 16 MiB ou mais (a_g é a entrada nesse regime, sem
-  leitura física sozinho).
+## Resultado da seleção (`modelo-final-selecao.csv`, `modelo-final-limiares.csv`)
 
-11 parâmetros por configuração, 484 no total.
+Critério de validação cruzada (média dos erros NVIDIA e AMD):
 
-| Validação | Modelo anterior (8 p.) | Modelo escolhido (11 p.) |
-|---|---|---|
-| Jobs retidos (ímpares → pares), total | 1,55% | 1,12% |
-| NVIDIA | 1,4% | 1,1% |
-| AMD | 5,8% | 2,0% |
-| p90 | 10,4% | 6,8% |
-| 5 dobras de jobs (total / AMD) | 1,56% / 5,9% | 1,13% / 2,2% |
-| Campanha de 28/10 (externa; total / AMD) | 1,73% / 5,0% | 1,30% / 2,0% |
-| Cobertura do IP95% nos jobs retidos | 93,9% | 94,7% (86,4% a 100% por configuração) |
-| Menor AIC (descritivo) | — | 36 de 44 configurações |
+| Candidato | Parâmetros | Final (ímpares) | 28/10 | Banda acima do enlace |
+|---|---|---|---|---|
+| 6 classes | 8 | 3,21% | 2,86% | não |
+| + cópia pequena | 9 | 2,10% | 1,85% | não |
+| + banda contínua | 9 | 3,02% | 2,48% | sim na final (1 configuração) |
+| **+ cópia pequena + banda contínua (escolhido)** | **10** | **1,81% (EP 0,13)** | **1,50% (EP 0,08)** | não |
+| + cópia pequena + banda em degrau | 11 | 1,67% | 1,37% | sim (2 configurações na final, 1 na 28/10) |
 
-Por host, o erro fica entre 1,2 e 2,6 vezes o piso (o erro de usar a própria média da célula), e as AMD estão dentro
-dessa faixa: o Lunaris erra 2,2% com piso de 1,2% (1,8 vez). O erro maior das AMD vem do piso maior, isto é, do ruído
-entre jobs, e não do modelo. Pior configuração: Draco3 pageable CPU→GPU (6,2%), o host cuja célula de 64 KiB mudou
-entre as campanhas.
+Nas duas campanhas, cada uma sozinha, a seleção escolhe o mesmo modelo e os mesmos limites: cópia pequena até 16 KiB
+e banda marginal a partir de 16 MiB. A escolha, portanto, não depende de ter olhado os resíduos da campanha final:
+ela se repete numa campanha que não participou da exploração.
 
-Base: campanha final, jobs aprovados; validação externa na campanha de 28/10, 406 jobs aprovados. Scripts:
-`entrega-e3/R/modelo_final.R` (seleção, limites, coeficientes, diagnóstico) e `entrega-e3/R/validacao_modelo.R`
-(divisões, validação externa, cobertura, células, leitura física), os dois no `construir.sbatch`.
+O modelo em degrau prevê um pouco melhor, mas a banda abaixo de 16 MiB sai acima do enlace (36 e 52 GB/s, para um
+enlace de 31,5 GB/s, no Lunaris e no Sirius pageable GPU→CPU), e o salto no tempo em 16 MiB (de −604 a +796 µs) não tem
+leitura física. Por isso, fica fora.
 
-## Como o modelo foi corrigido
+## Modelo escolhido
 
-1. **Diagnóstico nos resíduos das AMD** (modelo anterior), por célula (B, K):
-   - cópias pequenas: no Lunaris, uma chamada custa 41,7 µs até 16 KiB e 14,7 µs em 64 KiB, e cada chamada adicional
-     custa ~21 µs. Há um custo de ~20 µs que só aparece uma vez por cópia, e só para pedaços pequenos. Com o mesmo c0
-     para todos os tamanhos, o modelo errava de +40% a +54% em 1 KiB e −25% em 64 KiB;
-   - cópias grandes: no Lunaris pinned CPU→GPU, a banda vai de 19 GB/s entre 4 e 16 MiB a 29 GB/s acima de 64 MiB
-     (uma rampa).
-2. **Regra de seleção, fixada antes da seleção passo a passo (mas depois da exploração dos resíduos acima, o que o
-   revisor deve pesar):** entra o termo com mecanismo físico que reduz o erro
-   mediano fora do ajuste em pelo menos 0,1 ponto percentual, no total ou num fabricante; a seleção para quando nenhum
-   candidato passa. A regra é conferida no pipeline (`modelo-final-passos.csv`, `stopifnot`):
-   - \+ cópia pequena: ganho de 0,12 ponto no total e 3,2 pontos nas AMD;
-   - \+ regime de banda: ganho de 0,32 ponto no total e 0,60 nas AMD.
-3. **Limites escolhidos pelos dados** (`modelo-final-limiares.csv`, conferido por `stopifnot`):
-   - cópia pequena: candidatos de 1 a 256 KiB; o menor erro, no total e nas AMD, é em 16 KiB;
-   - banda: candidatos de 1 a 256 MiB; o menor erro é em 16 MiB.
+    t = c0 + c_p·[B/K ≤ 16 KiB] + Σ_s α_s·K·[B/K ∈ s] + B/β + (1/β_g − 1/β)·max(0, B − 16 MiB)
 
-   Com a validação cruzada em 5 dobras, o resultado é o mesmo.
-4. **Teste de Wald por job** (CR1, F(q, G−1)): c_p ≠ 0 em 34 de 44 configurações (p < 0,001); o regime de banda em
-   44 de 44.
-5. **Candidatos rejeitados por critério físico,** registrados no relatório:
-   - c0 próprio em cada uma de 9 classes: 1,0% de erro, mas com c0 de até −1.110 µs, sem leitura física;
-   - dividir as classes de 1 MiB ou mais (9 ou 13 classes): dentro de cada classe, B = (B/K)·K, então α_s·K e B/β
-     ficam colineares e β deixa de ser estimada (com 13 classes, o coeficiente de B sai NA).
-
-## Leitura física dos coeficientes
-
-- **Banda:** β e β_g ficam entre 28% e 92% da capacidade de referência do enlace; nenhuma das 88 estimativas passa
+- c0 + c_p: custo fixo de uma cópia em pedaços de até 16 KiB. Vale de 20,3 a 21,8 µs nas oito configurações AMD (o
+  caminho de cópias pequenas do HIP) e de −2,8 a 2,5 µs nas NVIDIA (ali o custo fixo está todo na chamada). Separados,
+  c0 e c_p se compensam e não têm leitura física.
+- α_s: custo de cada chamada, em 6 classes de pedaço.
+- β: banda até 16 MiB; β_g: banda marginal acima de 16 MiB. As duas ficam entre 28% e 94% do enlace, e nenhuma passa
   dele.
-- **Custo por chamada:**
-  - α não tem nenhum valor negativo e fica quase constante dentro de cada host (por exemplo, Beagle de 6,4 a
-    7,5 µs; Grace2 de 7,8 a 9,1 µs), como o modelo físico supõe;
-  - o α "1 MiB ou mais" do Poti2 caiu de 17,1 µs, inflado pela rampa de banda, para 4,9 µs;
-  - α cai em 256 KiB só no Poti2 e no Tupi4 (4 de 44 configurações).
-- **c_p, o mesmo fenômeno nos dois fabricantes:**
-  - Lunaris (HIP): 20,2 a 22,9 µs;
-  - Sirius (HIP): de −0,6 a 1,4 µs, porque o custo fixo de ~20 µs já aparece em qualquer tamanho (c0 de 20,0 a
-    21,6 µs);
-  - NVIDIA: mediana de 0,1 µs e máximo de 3,0 µs. O mínimo, −78 µs no Draco3 pageable CPU→GPU, é real: ali a cópia
-    de uma chamada leva 11–19 µs até 16 KiB e 208 µs em 64 KiB, isto é, as cópias pequenas são as baratas.
-- **Mecanismo compatível, não confirmado:** a mudança de caminho do driver NVIDIA entre 16 e 32 KiB, com dados
-  embutidos no fluxo de comandos abaixo de 24 KiB (yan2026nvidia; teste dirigido na Seção C do complementar).
-- **c0:** negativo em 15 configurações, com mínimo de −2,7 µs. Só a soma c0 + c_p + α (uma chamada de até 1 KiB) tem
-  leitura física: de 3,3 a 41,5 µs.
+- 10 parâmetros por configuração, 440 no total.
+
+| Validação | Versão 1 | Versão 3 |
+|---|---|---|
+| Teste (jobs pares, fora da seleção e do ajuste): total | 1,55% | 1,11% |
+| NVIDIA | 1,4% | 1,05% |
+| AMD | 5,8% | 1,98% |
+| p90 | 10,4% | 7,4% |
+| Pares → ímpares | 1,58% | 1,17% |
+| 5 dobras de jobs (total / AMD) | 1,56% / 5,9% | 1,13% / 2,2% |
+| Campanha de 28/10 (total / AMD) | 1,73% / 5,0% | 1,39% / 2,1% (piso 0,82%) |
+| Cobertura do IP95% nos jobs retidos | 93,9% | 93,4% (89,7% a 100% por configuração) |
+| Razão erro/piso por host | até 6,4 (Lunaris) | 1,3 a 2,3 (Lunaris 1,8) |
+| Wald por job (p < 0,001) | — | c_p em 36/44; β_g ≠ β em 41/44 |
+
+O erro absoluto das AMD é maior porque o piso delas é maior (Lunaris 1,2%, contra 0,4–0,7% nas NVIDIA). Em relação ao
+piso, todos os hosts estão na mesma faixa.
 
 ## Checklist (Aulas 23–25 / Jain)
 
 | # | Item | Evidência | Situação |
 |---|---|---|---|
-| 1 | Modelo derivado do sistema | custo fixo, caminho de cópia pequena, custo por chamada, banda e regime de banda; todos com leitura física; β abaixo do enlace | OK |
-| 2 | Validação fora da amostra | ímpares → pares: 1,12% | OK |
-| 3 | Robustez da divisão | pares → ímpares 1,14%; 5 dobras 1,13% | OK |
-| 4 | Validação externa | campanha de 28/10: 1,30% (piso 0,82%) | OK |
-| 5 | Erro por subgrupo | NVIDIA 1,1%, AMD 2,0%; razão erro/piso de 1,2 a 2,6 em todos os hosts | OK (corrigido) |
-| 6 | Linearidade | resíduos × tamanho (M8): agrupamentos somem; sobram desvios no Poti2 e no Tupi4 (256 KiB e 1 MiB) e no Draco3 (64 KiB) | OK/declarado |
-| 7 | Homoscedasticidade / pesos | CV entre jobs 1,74% (pequenas) e 0,12% (grandes); peso 1/variância: 0,98% | declarado |
-| 8 | Normalidade | QQ com caudas pesadas → inferência por job (CR1 e bootstrap de jobs inteiros, 4.000) | OK |
-| 9 | Independência | 0 configurações com tendência temporal ou dependência entre jobs consecutivos | OK |
+| 1 | Modelo derivado do sistema | custo fixo, caminho de cópia pequena, custo por chamada, banda e banda marginal; bandas abaixo do enlace | OK |
+| 2 | Escolha sem usar o teste | seleção só nos jobs de ajuste, por validação cruzada; teste nos pares | OK (corrigido na v3) |
+| 3 | Validação fora da amostra | teste 1,11%; pares → ímpares 1,17%; 5 dobras 1,13% | OK |
+| 4 | Validação externa | campanha de 28/10: 1,39%; a seleção refeita nela dá o mesmo modelo e os mesmos limites | OK |
+| 5 | Erro por subgrupo | NVIDIA 1,05%, AMD 1,98%; erro/piso de 1,3 a 2,3 em todos os hosts | OK |
+| 6 | Linearidade | M8: agrupamentos do modelo de 3 parâmetros somem; sobram ondulações de 256 KiB a 256 MiB (Poti2, Tupi4, Cidia, Grace2) e as células de 64 KiB do Draco3 | declarado |
+| 7 | Homoscedasticidade / pesos | peso = 1/variância da célula; escala-locação com faixa parecida entre os tamanhos | OK (corrigido na v3) |
+| 8 | Normalidade | Q-Q com degraus; inferência por job (CR1, bootstrap de jobs inteiros) | OK |
+| 9 | Independência | 1 configuração com tendência temporal, nenhuma com dependência entre jobs consecutivos | declarado |
 | 10 | Unidade de inferência | job; poucos clusters no Blaise (9) e no Sirius (12) | ressalva |
-| 11 | IC × intervalo de previsão | cobertura do IP95%: 94,7% | OK |
-| 12 | Parcimônia | regra fixa; Wald por job; AIC só descritivo; limites pelo menor erro | OK |
-| 13 | Multicolinearidade | α em classes grandes rejeitado por colinearidade com B/β; c0 sozinho não interpretado | OK |
-| 14 | Interpretação | c_p igual nos dois fabricantes; β_g = banda sustentada; a_g e c0 sem leitura física sozinhos | OK |
-| 15 | Extrapolação | faixa de 1 KiB a 256 MiB e K de 1 a 64 | OK |
-| 16 | R² | não usado como prova; erro de previsão no lugar | OK |
+| 11 | IC × intervalo de previsão | cobertura do IP95%: 93,4% | OK |
+| 12 | Parcimônia | regra de 1 EP entre os admissíveis; AIC só descritivo | OK |
+| 13 | Multicolinearidade | dividir classes de 1 MiB ou mais e c0 por classe rejeitados; c0 e c_p só interpretados somados | OK |
+| 14 | Interpretação | c0 + c_p, α, β e β_g com leitura física | OK |
+| 15 | Extrapolação | faixa de 1 KiB a 256 MiB, K de 1 a 64 | OK |
+| 16 | R² | não usado como prova | OK |
 | 17 | LOESS | só exploratório | OK |
-| 18 | Reprodutibilidade | tudo sai de `sbatch entrega-e3/construir.sbatch`; regra e limites conferidos por `stopifnot` | OK |
+| 18 | Reprodutibilidade | tudo sai de `sbatch entrega-e3/construir.sbatch`; seleção, limites e replicação conferidos por `stopifnot` | OK |
 
-## Limitações que ficam
+## O que fica declarado no relatório
 
-- As AMD têm erro absoluto maior (2,0% contra 1,1%) porque o piso delas é maior (Lunaris 1,2%, Sirius 0,9%). Em relação
-  ao piso, estão na mesma faixa das NVIDIA.
-- Sobram células fora do modelo nas duas campanhas: Draco3 pinned CPU→GPU 64 KiB com K = 4 (4,1 vezes o previsto) e
-  K = 16 (2,2 vezes). 89 das 1.760 células ficam a mais de 10% da previsão.
-- A causa física dos dois termos (cópia pequena e regime de banda) não foi confirmada.
-- O CR1 com 9 a 12 clusters pode subestimar o erro-padrão no Blaise e no Sirius.
-- A interpretação final é do Henrique: os `\rascunho` e `[REVISAR]` continuam marcados. Nesses trechos, só a fórmula e
-  as macros foram atualizadas.
-
-## Pedido ao revisor (Codex)
-
-Verificar de forma independente:
-
-- (a) que a seleção, os limites e as validações reproduzem a partir dos dados brutos;
-- (b) se a regra de seleção e os dois critérios físicos de exclusão são defensáveis e foram aplicados sem escolha
-  posterior;
-- (c) se nenhum número do texto foi digitado à mão;
-- (d) se as frases novas da Seção 5, do resumo, do complementar (validação adicional, diagnóstico, exemplo) e dos slides
-  5 e 8 estão corretas e com base declarada.
+- Ondulações de resíduo entre 256 KiB e 256 MiB em quatro hosts: a banda efetiva muda com o tamanho mais do que dois
+  regimes lineares acompanham. Em tempo, os desvios são pequenos, mas ficam acima do ruído entre jobs.
+- Células fora do modelo nas duas campanhas (Draco3 pinned CPU→GPU 64 KiB com K = 4, entre outras), com a causa não
+  investigada.
+- Na campanha de 28/10, o α da classe de 1 MiB ou mais sai negativo no Lunaris pageable: dividir uma cópia pageable
+  grande em pedaços de 1 MiB a acelera no HIP. Na campanha final, que é a do modelo reportado, nenhum α é negativo.
+- A causa física dos dois termos não foi confirmada; a troca de mecanismo do driver perto de 16–32 KiB é uma
+  explicação compatível.
+- A interpretação final é do Henrique: os `\rascunho` e `[REVISAR]` continuam marcados, e neles só a fórmula e as
+  macros foram atualizadas.

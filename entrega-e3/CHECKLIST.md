@@ -246,3 +246,17 @@ Detalhe por achado (arquivo/seção, regra, evidência, correção, estado) em `
   erra 1,1% nos jobs retidos (NVIDIA 1,1%, AMD 2,0%; cada host a 1,2–2,6 vezes o piso) e 1,3% na campanha de 28/10.
   Regra, limites e testes no pipeline (`modelo-final-passos.csv`, `modelo-final-limiares.csv`, `stopifnot`); relatório,
   complementar, caderno, slides 5 e 8 e defesa oral atualizados; `docs/revisao/VALIDACAO-MODELO-20261205.md` (versão 2).
+
+## Item 53 (05/12): modelo do experimento, versão 3 (protocolo de seleção limpo)
+
+- **Pronto para revisão:** a versão 2 escolhia os termos e os limites pelo erro dos mesmos jobs em que o erro era
+  reportado, e usava o peso 1/t², que os dados contrariam. Na versão 3:
+  - peso = inverso da variância entre jobs de cada célula;
+  - seleção só nos jobs de ajuste, por validação cruzada em 5 dobras de jobs (critério com o mesmo peso para NVIDIA e
+    AMD, limites por grade conjunta, candidatos com banda acima do enlace descartados, regra de um erro-padrão);
+  - teste nos jobs pares;
+  - a mesma seleção, refeita do zero na campanha de 28/10, dá o mesmo modelo e os mesmos limites (16 KiB e 16 MiB).
+
+  Modelo: cópia pequena e banda marginal contínua, 10 parâmetros por configuração; teste de 1,11% (NVIDIA 1,05%, AMD
+  1,98%); 28/10: 1,39%; bandas entre 28% e 94% do enlace. Arquivos: `modelo-final-selecao.csv`,
+  `modelo-final-limiares.csv` e `docs/revisao/VALIDACAO-MODELO-20261205.md` (versão 3).

@@ -320,12 +320,16 @@ tab("modelo-final-comparacao.csv") |> transmute(modelo, familia, parametros, `m�
   `menor AIC (descritivo)` = vence_aic) |> knitr::kable(caption = "Comparação dos modelos nos jobs que não entraram no ajuste (mesma população)")
 tab("modelo-final-testes-wald.csv") |> summarise(configuracoes = n(), `rejeita 3 classes (p < 0,05)` = sum(p_6_vs_3cl < .05),
   `rejeita 3 parâmetros (p < 0,05)` = sum(p_6_vs_3par < .05), `confirma cópia pequena (p < 0,05)` = sum(p_peq < .05),
-  `confirma regime de banda (p < 0,05)` = sum(p_banda < .05)) |> knitr::kable(caption = "Wald com erro-padrão robusto agrupado por job")
-# 05/12: a regra de entrada dos dois termos novos e a escolha dos limites (menor erro nos jobs retidos)
-tab("modelo-final-passos.csv") |> mutate(across(starts_with("ganho"), ~ v(100 * .x, 2))) |>
-  knitr::kable(caption = paste("Ganho de cada passo, em pontos percentuais do erro mediano; entra com", nm("nMFRegra"), "ponto ou mais"))
-tab("modelo-final-limiares.csv") |> transmute(termo, limite = ifelse(limite_bytes < 2^20, paste(limite_bytes / 1024, "KiB"), paste(limite_bytes / 2^20, "MiB")),
-  `erro mediano (%)` = v(100 * erro_mediano, 2), `AMD (%)` = v(100 * erro_amd, 2)) |> knitr::kable(caption = "Escolha dos limites dos dois termos")
+  `confirma banda marginal (p < 0,05)` = sum(p_banda < .05)) |> knitr::kable(caption = "Wald com erro-padrão robusto agrupado por job")
+# 05/12: seleção só nos jobs de ajuste (validação cruzada em 5 dobras de jobs, peso 1/variância da célula), refeita do
+# zero na campanha de 28/10: limites pela grade conjunta e modelo pela regra de um erro-padrão entre os admissíveis
+tab("modelo-final-selecao.csv") |> transmute(campanha, modelo, parametros, `critério (%)` = v(100 * criterio, 2), `EP (%)` = v(100 * ep, 2),
+  `NVIDIA (%)` = v(100 * erro_nvidia, 2), `AMD (%)` = v(100 * erro_amd, 2), `bandas acima do enlace` = bandas_acima_do_enlace,
+  `α negativos` = alfas_negativos, admissivel, escolhido) |>
+  knitr::kable(caption = "Seleção do modelo: critério = média dos erros medianos NVIDIA e AMD na validação cruzada")
+tab("modelo-final-limiares.csv") |> group_by(campanha) |> slice_min(crit, n = 3) |> ungroup() |>
+  transmute(campanha, `cópia pequena até` = paste(lp / 1024, "KiB"), `banda a partir de` = paste(lb / 2^20, "MiB"), `critério (%)` = v(100 * crit, 2)) |>
+  knitr::kable(caption = "Os três melhores pares de limites de cada campanha (grade de 25)")
 tab("modelo-final-coeficientes.csv") |> filter(host == "poti2", memoria == "pinned", direcao == "H2D") |>
   knitr::kable(digits = 2, caption = "Coeficientes do modelo escolhido com IC95%: exemplo Poti2, pinned, CPU→GPU")
 ```
@@ -356,7 +360,7 @@ tab("modelo-validacao-resumo.csv") |> transmute(validacao, linhas, `erro mediano
 fig("V1-validacao-modelo-por-host.png")
 ```
 
-**Interpretação do autor [REVISAR]:** O modelo é t = c0 + c_p·[B/K ≤ 16 KiB] + α(B/K)·K + B/β, com outra banda a partir de 16 MiB: um custo fixo, um custo extra para pedaços pequenos, um custo por chamada que depende do tamanho de cada pedaço e os bytes divididos pela banda. O modelo só estatístico erra mais (`r nm("nMFErroAnovaUm")`% contra `r nm("nMFErroEsc")`%), mesmo com parâmetros de sobra, porque trata os tamanhos como categorias e não tem a forma física da cópia. Ter um custo por chamada para cada classe de pedaço muda a recomendação: o custo de dividir uma cópia depende do tamanho do pedaço, não só do número de chamadas. O modelo vale na faixa medida (1 KiB a 256 MiB, até 64 chamadas); a pior configuração é `r nm("nMFPiorConf")`, com `r nm("nMFPiorErro")`%, e a causa física do degrau não foi confirmada.
+**Interpretação do autor [REVISAR]:** O modelo é t = c0 + c_p·[B/K ≤ 16 KiB] + α(B/K)·K + B/β, com outra banda marginal a partir de 16 MiB: um custo fixo, um custo extra para pedaços pequenos, um custo por chamada que depende do tamanho de cada pedaço e os bytes divididos pela banda. O modelo só estatístico erra mais (`r nm("nMFErroAnovaUm")`% contra `r nm("nMFErroEsc")`%), mesmo com parâmetros de sobra, porque trata os tamanhos como categorias e não tem a forma física da cópia. Ter um custo por chamada para cada classe de pedaço muda a recomendação: o custo de dividir uma cópia depende do tamanho do pedaço, não só do número de chamadas. O modelo vale na faixa medida (1 KiB a 256 MiB, até 64 chamadas); a pior configuração é `r nm("nMFPiorConf")`, com `r nm("nMFPiorErro")`%, e a causa física do degrau não foi confirmada.
 
 # 7c. Testes registrados antes da coleta: o limiar do pedaço (A2) e as versões do benchmark (A6)
 
