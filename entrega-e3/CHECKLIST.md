@@ -213,3 +213,10 @@ Detalhe por achado (arquivo/seção, regra, evidência, correção, estado) em `
   figuras de slide no tamanho exato com texto ≥ 14 pt conferido por script, Cidia como associação com confundidores.
 - **R-017 e R-020:** PDFs finais compilados (corpo em 15 páginas) e mapa de figuras com hashes
   (`scripts/mapa_figuras_hashes.py`). Só o revisor fecha; a entrega não está declarada pronta.
+
+## Item 49 (05/12): achados R-028 e R-029 da re-revisão — pronto para revisão
+
+- **R-029:** bootstrap com 4.000 reamostragens de jobs inteiros (semente 20261204), por pesos multinomiais conferidos
+  contra o sorteio direto; build 843385; IC e macros regenerados.
+- **R-028:** slide 1 com o host mais rápido por memória, direção e faixa de tamanho, e os casos com diferença não
+  detectada; slide 8 com as condições lideradas por faixa. Registro no caderno datado (05/12) com hashes.

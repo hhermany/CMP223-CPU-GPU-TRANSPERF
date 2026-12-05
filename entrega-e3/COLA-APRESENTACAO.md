@@ -5,7 +5,7 @@ Não editar `entrega-e3/COLA-APRESENTACAO.md`: editar `entrega-e3/cola/COLA-temp
 (22/11/2026 a 24/11/2026), jobs aprovados, salvo onde dito. Números entre colchetes vêm de diagnósticos fora do build,
 com a fonte ao lado.
 
-## Host mais rápido em cada faixa de tamanho (CPU→GPU, uma chamada)
+## Host mais rápido em cada faixa de tamanho (pinned e pageable, CPU→GPU e GPU→CPU, uma chamada)
 
 - Pinned: Poti2 de 1 KiB a 64 KiB; Tupi4 em 256 KiB; Grace2 de 1 MiB a 16 MiB; Sirius de 64 MiB a 256 MiB.
 - Pageable: Poti2 de 1 KiB a 64 KiB; Tupi4 em 256 KiB; Poti2 em 1 MiB; Grace2 de 4 MiB a 64 MiB; Lunaris em 256 MiB.
@@ -21,14 +21,14 @@ com a fonte ao lado.
 
 | Slide | Frase | Número na ponta da língua |
 |---|---|---|
-| 1 | Pergunta da proposta; host mais rápido por faixa de tamanho, pinned e pageable. | as faixas acima |
+| 1 | Pergunta da proposta; tabela com o host mais rápido por memória, direção e faixa de tamanho, e onde a diferença para o 2º não foi detectada. | as faixas acima |
 | 2 | 11 hosts, 160 condições sorteadas a cada repetição, 30 vezes por job; a réplica é o job. | de 9 a 115 jobs aprovados por máquina, dimensionados por piloto; 485 jobs, 14.550 ordens, todas distintas |
 | 3 | Regras R1 e R2 no fim de cada job, por conta, sem inspeção visual. | 57 de 485 reprovados (11,8%) e repostos; meta de ±5% em 1.751 de 1.760 combinações |
 | 4 | Tempo de cada host em 4 KiB, 1 MiB e 256 MiB, com IC95%. | Poti2 3,60 µs em 1 KiB; Sirius 9,59 ms em 256 MiB |
 | 5 | t = c0 + α(B/K)·K + B/β: custo fixo, custo de cada chamada pelo tamanho do pedaço, bytes divididos pela banda. | erro mediano de 1,5% nos jobs fora do ajuste, contra 4,8% do modelo de 3 parâmetros e 19,1% da ANOVA |
 | 6 | Diferenças no mesmo job: pageable − pinned e K chamadas − 1. | pinned economiza de 2,63 a 49,5 ms em 256 MiB (CPU→GPU); nas cópias pequenas a pageable é mais rápida por 0,16 a 1,51 µs; dividir 1 KiB em 64 chamadas custa de 207 µs a 1,31 ms a mais |
 | 7 | Seis dificuldades, cada uma com a solução e o arquivo. | |
-| 8 | Conclusões, recomendações e o comando que refaz tudo. | `sbatch entrega-e3/construir.sbatch` |
+| 8 | Quantas condições cada host lidera por faixa de tamanho, recomendações e o comando que refaz tudo. | `sbatch entrega-e3/construir.sbatch` |
 
 ## Perguntas prováveis e a resposta curta
 

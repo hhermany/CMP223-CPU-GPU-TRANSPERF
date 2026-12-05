@@ -29,4 +29,6 @@ saude,tsc,3,1,18,26,28,0,FALSE
 sirius,tsc,1,1,10,20,30,0,FALSE
 sirius,tsc,2,1,10,20,30,0,FALSE
 sirius,tsc,3,1,10,20,30,0,FALSE
-tupi4,nao_registrado,1,1,14,15,16,0,TRUE
+tupi4,tsc,1,1,8,10,11,0,FALSE
+tupi4,tsc,2,1,8,10,11,0,FALSE
+tupi4,tsc,3,1,8,10,11,0,FALSE

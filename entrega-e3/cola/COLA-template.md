@@ -5,7 +5,7 @@ Não editar `entrega-e3/COLA-APRESENTACAO.md`: editar `entrega-e3/cola/COLA-temp
 ({nVerInicio} a {nVerFim}), jobs aprovados, salvo onde dito. Números entre colchetes vêm de diagnósticos fora do build,
 com a fonte ao lado.
 
-## Host mais rápido em cada faixa de tamanho (CPU→GPU, uma chamada)
+## Host mais rápido em cada faixa de tamanho (pinned e pageable, CPU→GPU e GPU→CPU, uma chamada)
 
 - Pinned: {nFaixasLider}.
 - Pageable: {nFaixasLiderPag}.
@@ -21,14 +21,14 @@ com a fonte ao lado.
 
 | Slide | Frase | Número na ponta da língua |
 |---|---|---|
-| 1 | Pergunta da proposta; host mais rápido por faixa de tamanho, pinned e pageable. | as faixas acima |
+| 1 | Pergunta da proposta; tabela com o host mais rápido por memória, direção e faixa de tamanho, e onde a diferença para o 2º não foi detectada. | as faixas acima |
 | 2 | 11 hosts, 160 condições sorteadas a cada repetição, 30 vezes por job; a réplica é o job. | de {nJMin} a {nJMax} jobs aprovados por máquina, dimensionados por piloto; {nProjJobsReal} jobs, {nProjRepeticoes} ordens, todas distintas |
 | 3 | Regras R1 e R2 no fim de cada job, por conta, sem inspeção visual. | {nVerReprovados} de {nVerJobs} reprovados ({nVerTaxaRejeicao}%) e repostos; meta de ±5% em {nMetaAtingida} de 1.760 combinações |
 | 4 | Tempo de cada host em 4 KiB, 1 MiB e 256 MiB, com IC95%. | {nLiderUmKiB} {nTempoLiderUmKiB} µs em 1 KiB; {nLiderDuzentosMiB} {nTempoLiderDuzentosMiB} ms em 256 MiB |
 | 5 | t = c0 + α(B/K)·K + B/β: custo fixo, custo de cada chamada pelo tamanho do pedaço, bytes divididos pela banda. | erro mediano de {nMFErroSeis}% nos jobs fora do ajuste, contra {nMFErroHockney}% do modelo de 3 parâmetros e {nMFErroAnovaUm}% da ANOVA |
 | 6 | Diferenças no mesmo job: pageable − pinned e K chamadas − 1. | pinned economiza de {nGanhoPinnedHtwoDMin} a {nGanhoPinnedHtwoDMax} ms em 256 MiB (CPU→GPU); nas cópias pequenas a pageable é mais rápida por {nPageableVenceMin} a {nPageableVenceMax} µs; dividir 1 KiB em 64 chamadas custa de {nFracUmKiBMin} µs a {nFracUmKiBMax} ms a mais |
 | 7 | Seis dificuldades, cada uma com a solução e o arquivo. | |
-| 8 | Conclusões, recomendações e o comando que refaz tudo. | `sbatch entrega-e3/construir.sbatch` |
+| 8 | Quantas condições cada host lidera por faixa de tamanho, recomendações e o comando que refaz tudo. | `sbatch entrega-e3/construir.sbatch` |
 
 ## Perguntas prováveis e a resposta curta
 

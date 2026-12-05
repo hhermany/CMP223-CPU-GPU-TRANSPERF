@@ -29,7 +29,7 @@ invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))
 suppressMessages({library(readr); library(dplyr); library(tidyr); library(purrr); library(ggplot2)})
 aqui <- dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)))
 source(file.path(aqui, "tema.R")); source(file.path(aqui, "inferencia_job.R"))
-set.seed(20261204); NBOOT <- as.integer(Sys.getenv("CMP223_NBOOT", "100"))
+set.seed(20261204); NBOOT <- as.integer(Sys.getenv("CMP223_NBOOT", "4000"))   # 4.000 reamostragens, a regra registrada (R-029)
 a <- commandArgs(trailingOnly = TRUE); tab <- a[1]; ordem <- read_csv(a[2], show_col_types = FALSE)$host; fig <- a[3]
 virg <- function(x, d = 1) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = ".")
 fmtn <- function(x) formatC(x, format = "d", big.mark = ".", decimal.mark = ",")
@@ -65,7 +65,57 @@ fracoes <- function(dd) {
   list(ss = c(setNames(as.numeric(ss), nm), Residuals = sum(cel$ssw)), gl = c(setNames(as.integer(gl), nm), Residuals = nrow(dd) - q$rank))
 }
 f_all <- fracoes(d); fr_all <- f_all$ss / sum(f_all$ss)
-boot_fr <- replicate(NBOOT, { x <- fracoes(reamostra_jobs(d))$ss; (x / sum(x))[names(fr_all)] })
+# Bootstrap por pesos de job (R-029: 4.000 reamostragens em minutos). Sortear J_h jobs com reposição dentro do host
+# é o mesmo que dar a cada job um peso multinomial w (soma J_h): o job sorteado duas vezes entra duas vezes, com as
+# suas 160 linhas juntas. Como todo job tem uma linha em cada célula do seu host, cada célula recebe n = J_h linhas em
+# qualquer reamostragem; os pesos do ajuste das células não mudam, a decomposição QR é a mesma, e só as médias e as
+# somas de quadrados dentro das células mudam. O resultado é idêntico ao de fracoes(reamostra_jobs(dd)), conferido em
+# boot_confere() abaixo, e cabe numa multiplicação de matrizes por lote de reamostragens.
+pesos_jobs <- function(jobs, B) {   # jobs: tibble(host, job); devolve matriz jobs × B de contagens
+  W <- matrix(0L, nrow(jobs), B)
+  for (h in unique(jobs$host)) { i <- which(jobs$host == h); W[i, ] <- rmultinom(B, length(i), rep(1, length(i))) }
+  W
+}
+prep_boot <- function(dd) {
+  dd <- dd |> mutate(y = log(us), job = paste(host, indice))
+  cel <- celulas(dd); chave_cel <- do.call(paste, c(cel[fatores], sep = "|"))
+  ic <- match(do.call(paste, c(dd[fatores], sep = "|")), chave_cel)
+  jobs <- distinct(dd, host, job); ij <- match(dd$job, jobs$job)
+  n_h <- table(jobs$host)
+  stopifnot(nrow(cel) == nrow(X_cel), all(cel$n == as.integer(n_h[as.character(cel$host)])),   # todo job em toda célula do host
+            !anyDuplicated(paste(ic, ij)))
+  A <- matrix(0, nrow(cel), nrow(jobs)); A2 <- A
+  A[cbind(ic, ij)] <- dd$y; A2[cbind(ic, ij)] <- dd$y^2
+  sw <- sqrt(cel$n); q <- qr(X_cel * sw); g <- asg[q$pivot[seq_len(q$rank)]]
+  r <- which(g != 0); grupo <- rot_termos[g[r]]   # sem o intercepto, como em fracoes()
+  list(A = A, A2 = A2, n = cel$n, sw = sw, q = q, r = r, grupo = grupo, jobs = jobs, dd = dd)
+}
+fracoes_boot <- function(pb, B, lote = 250) {   # matriz termos × B das frações da variação
+  out <- NULL
+  for (b0 in seq(1, B, by = lote)) {
+    nb <- min(lote, B - b0 + 1); W <- pesos_jobs(pb$jobs, nb)
+    S <- pb$A %*% W; S2 <- pb$A2 %*% W; m <- S / pb$n
+    ssw <- colSums(S2 - pb$n * m^2)
+    ef <- qr.qty(pb$q, m * pb$sw)[pb$r, , drop = FALSE]
+    ss <- rbind(rowsum(ef^2, pb$grupo), Residuals = ssw)
+    out <- cbind(out, sweep(ss, 2, colSums(ss), "/"))
+  }
+  out
+}
+boot_confere <- function(pb) {   # um sorteio pelos dois caminhos tem de dar as mesmas frações
+  W <- pesos_jobs(pb$jobs, 1); idx <- rep(seq_len(nrow(pb$jobs)), W[, 1])
+  dd <- pb$dd |> select(-y) |> inner_join(tibble(job = pb$jobs$job[idx], copia = seq_along(idx)), by = "job", relationship = "many-to-many") |>
+    mutate(indice = copia)
+  a <- fracoes(dd)$ss; a <- a / sum(a)
+  S <- pb$A %*% W; m <- S / pb$n; ssw <- sum(pb$A2 %*% W - pb$n * m^2)
+  ef <- qr.qty(pb$q, m * pb$sw)[pb$r, , drop = FALSE]; b <- c(rowsum(ef^2, pb$grupo)[, 1], Residuals = ssw); b <- b / sum(b)
+  max(abs(a[names(b)] - b))
+}
+pb_d <- prep_boot(d)
+dif_boot <- boot_confere(pb_d); cat(sprintf("BOOT_PESOS_CONFERE diferença máxima %.1e\n", dif_boot)); stopifnot(dif_boot < 1e-9)
+t0 <- proc.time()[["elapsed"]]
+boot_fr <- fracoes_boot(pb_d, NBOOT)[names(fr_all), , drop = FALSE]
+cat(sprintf("BOOT_ANOVA %d reamostragens em %.0f s\n", NBOOT, proc.time()[["elapsed"]] - t0))
 tabela_anova <- tibble(termo = names(fr_all), gl = f_all$gl, soma_quad = f_all$ss, frac = fr_all,
                        frac_inf = apply(boot_fr, 1, quantile, .025, na.rm = TRUE), frac_sup = apply(boot_fr, 1, quantile, .975, na.rm = TRUE)) |>
   arrange(desc(frac))
@@ -82,8 +132,10 @@ podado_de <- function(fr, lim) {
 }
 podado <- function(lim) podado_de(fr_tr, lim)
 # Estabilidade da poda (R-022): em quantas reamostragens de jobs a poda escolhe os mesmos termos
-estab <- replicate(NBOOT, { x <- fracoes(reamostra_jobs(tr))$ss; x <- x / sum(x)
-  c(um = setequal(podado_de(x, .01), podado(.01)), mil = setequal(podado_de(x, .001), podado(.001))) })
+fr_tr_boot <- fracoes_boot(prep_boot(tr), NBOOT)
+p_um <- podado(.01); p_mil <- podado(.001)
+cat(sprintf("BOOT_PODA %d reamostragens\n", ncol(fr_tr_boot)))
+estab <- apply(fr_tr_boot, 2, function(x) c(um = setequal(podado_de(x, .01), p_um), mil = setequal(podado_de(x, .001), p_mil)))
 modelos_est <- list(`ANOVA podada em 1%` = podado(.01), `ANOVA podada em 0,1%` = podado(.001))
 # Erro de previsão de cada modelo em cada média de job retida (jobs pares): uma linha por modelo × média retida
 chave <- c("host", "indice", "memoria", "direcao", "bytes", "k")
@@ -130,10 +182,15 @@ comum <- erros |> group_by(across(all_of(chave))) |> summarise(ok = sum(!is.na(e
 erros <- erros |> semi_join(comum, by = chave)
 # IC95% da mediana por bootstrap de jobs retidos (reamostra os jobs dentro de cada host, as linhas do job juntas)
 jobs_te <- distinct(erros, host, indice)
-boot_med <- replicate(NBOOT, {
-  s <- jobs_te |> group_by(host) |> slice_sample(prop = 1, replace = TRUE) |> ungroup()
-  erros |> inner_join(s, by = c("host", "indice"), relationship = "many-to-many") |> group_by(modelo) |> summarise(m = median(erro), .groups = "drop") |>
-    (\(x) setNames(x$m, x$modelo))() })
+# Mediana ponderada pelas contagens dos jobs (o mesmo que repetir as linhas do job sorteado; R-029)
+jobs_te <- jobs_te |> mutate(job = paste(host, indice))
+W_te <- pesos_jobs(jobs_te, NBOOT)
+boot_med <- sapply(split(erros, erros$modelo), function(e) {
+  o <- order(e$erro); v <- e$erro[o]; j <- match(paste(e$host, e$indice)[o], jobs_te$job)
+  apply(W_te, 2, function(w) { cs <- cumsum(w[j]); N <- cs[length(cs)]
+    if (N %% 2) v[which(cs >= (N + 1) / 2)[1]] else (v[which(cs >= N / 2)[1]] + v[which(cs >= N / 2 + 1)[1]]) / 2 })
+}) |> t()
+cat(sprintf("BOOT_MEDIANA %d reamostragens, %d modelos\n", ncol(boot_med), nrow(boot_med)))
 conf_med <- erros |> group_by(modelo, host, memoria, direcao) |> summarise(med = median(erro), .groups = "drop")
 comparacao <- erros |> group_by(modelo) |>
   summarise(parametros = first(parametros), erro_mediano = median(erro), erro_p90 = quantile(erro, .9), linhas = n(), .groups = "drop") |>
@@ -241,7 +298,7 @@ v <- tribble(~macro, ~valor,
   "nMFVarHost", virg(100 * fr[["host"]]), "nMFVarHostB", virg(100 * fr[["host:Bf"]]), "nMFVarMem", virg(100 * fr[["memoria"]]),
   "nMFVarDir", virg(100 * fr[["direcao"]], 3), "nMFVarRes", virg(100 * fr[["Residuals"]], 3),
   "nMFVarTres", virg(100 * (fr[["Bf"]] + fr[["Kf"]] + fr[["Bf:Kf"]])),
-  "nMFTermos", as.character(sum(tabela_anova$termo != "Residuals")), "nMFBoot", as.character(NBOOT),
+  "nMFTermos", as.character(sum(tabela_anova$termo != "Residuals")), "nMFBoot", formatC(NBOOT, format = "d", big.mark = "."),
   "nMFPodaEstavelUm", virg(100 * mean(estab["um", ]), 0), "nMFPodaEstavelMil", virg(100 * mean(estab["mil", ]), 0),
   "nMFVarBInf", virg(100 * tabela_anova$frac_inf[tabela_anova$termo == "Bf"], 2), "nMFVarBSup", virg(100 * tabela_anova$frac_sup[tabela_anova$termo == "Bf"], 2),
   "nMFVarHostInf", virg(100 * tabela_anova$frac_inf[tabela_anova$termo == "host"]), "nMFVarHostSup", virg(100 * tabela_anova$frac_sup[tabela_anova$termo == "host"]),

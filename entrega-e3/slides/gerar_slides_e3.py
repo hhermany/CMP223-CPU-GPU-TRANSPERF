@@ -48,6 +48,73 @@ def rgb(h):
     return RGBColor.from_string(h)
 
 
+LIDERES = RAIZ / 'entrega-e3/tabelas/tabela-lideres.csv'   # 1º grupo por memória, direção e tamanho (competicao.R)
+FAIXAS = [('1–64 KiB', 1024, 65536), ('256 KiB–4 MiB', 262144, 4194304), ('16–256 MiB', 16777216, 268435456)]
+COMBOS = [('pinned', 'H2D'), ('pinned', 'D2H'), ('pageable', 'H2D'), ('pageable', 'D2H')]
+SETA = {'H2D': 'CPU→GPU', 'D2H': 'GPU→CPU'}
+NB = '\u00a0'   # espaço sem quebra: "64 KiB" não se parte na tabela
+
+
+def tam(b):
+    return f'{b // 1048576}{NB}MiB' if b >= 1048576 else f'{b // 1024}{NB}KiB'
+
+
+def faixa_txt(bs):   # tamanhos consecutivos de um líder: "1–4 MiB" ou "256 KiB"
+    return tam(bs[0]) if len(bs) == 1 else (f'{tam(bs[0]).split(NB)[0]}–{tam(bs[-1])}' if tam(bs[0]).split(NB)[1] == tam(bs[-1]).split(NB)[1]
+                                           else f'{tam(bs[0])}–{tam(bs[-1])}')
+
+
+def lista_tam(bs):   # "4, 16 e 64 KiB e 1 MiB": números agrupados pela unidade
+    def e(xs):
+        return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' e ' + xs[-1]
+    grupos = {}
+    for b in bs:
+        n, u = tam(b).split(NB); grupos.setdefault(u, []).append(n)
+    return ' e '.join(f'{e(ns)} {u}' for u, ns in grupos.items())
+
+
+def lideres():
+    """Tabela-resposta (R-028): líder de cada memória × direção × faixa de tamanho, e onde o 1º grupo tem mais de um host."""
+    L = [r | {'bytes': int(r['bytes'])} for r in csv.DictReader(open(LIDERES, encoding='utf-8'))]
+    tabela = []
+    for m, d in COMBOS:
+        lin = [f'{m}, {SETA[d]}']
+        for _, lo, hi in FAIXAS:
+            rs = sorted((r for r in L if r['memoria'] == m and r['direcao'] == d and lo <= r['bytes'] <= hi), key=lambda r: r['bytes'])
+            corridas = []
+            for r in rs:
+                if corridas and corridas[-1][0] == r['lider']:
+                    corridas[-1][1].append(r['bytes'])
+                else:
+                    corridas.append((r['lider'], [r['bytes']]))
+            lin.append(corridas[0][0] if len(corridas) == 1 else ' · '.join(f'{h} {faixa_txt(bs)}' for h, bs in corridas))
+        tabela.append(lin)
+    # Diferença não detectada entre o líder e outro host do 1º grupo (Welch, Holm nos 55 pares)
+    grupos = {}
+    for r in L:
+        hs = [h.strip() for h in r['hosts'].split(',')]
+        if len(hs) > 1:
+            hs = sorted(hs); grupos.setdefault(', '.join(hs[:-1]) + ' e ' + hs[-1], {}).setdefault(f"{r['memoria']} {SETA[r['direcao']]}", []).append(r['bytes'])
+    nd = []
+    for par, cs in grupos.items():
+        partes = []
+        for m, d in COMBOS:
+            c = f'{m} {SETA[d]}'
+            if c in cs:
+                partes.append(f'{c} em ' + lista_tam(sorted(cs[c])))
+        nd.append(f'{par}: ' + '; '.join(partes))
+    contagem = []
+    for nome, lo, hi in FAIXAS:
+        c = {}
+        for r in L:
+            if lo <= r['bytes'] <= hi:
+                c[r['lider']] = c.get(r['lider'], 0) + 1
+        tot = sum(c.values())
+        hs = sorted(c.items(), key=lambda x: -x[1])
+        contagem.append(f'{nome}: {hs[0][0]} {hs[0][1]} de {tot}' + ''.join(f', {h} {n}' for h, n in hs[1:]))
+    return tabela, nd, contagem
+
+
 def texto(slide, x, y, w, h, paragrafos, fundo=None, tam=16):
     """paragrafos: lista de (texto, cor, negrito, tamanho opcional)."""
     tb = slide.shapes.add_textbox(x, y, w, h)
@@ -118,13 +185,23 @@ def montar(saida):
         ('Pergunta de pesquisa (a mesma da proposta)', VERM_CLARO, True, 16),
         ('Como o custo da transferência RAM→GPURAM varia com o tamanho do buffer, o modo da memória host e a '
          'granularidade das cópias nas plataformas do PCAD, e como esse comportamento se compara à direção inversa?', BRANCO, False, 15)], fundo=ESCURO)
-    texto(s, X0, Emu(2600000), W, Emu(700000), [
-        ('11 hosts do PCAD, 160 condições por host (tamanho × memória × direção × K), réplica = job.', ESCURO, True, 18)])
-    texto(s, X0, Emu(3400000), W, Emu(2300000), [
-        ('Conclusão', VERM_CLARO, True, 16),
-        (f'Host mais rápido, pinned, CPU→GPU: {N["nFaixasLider"]}.', BRANCO, True, 18),
-        (f'Em cópias pequenas pesa o custo fixo de cada chamada; nas grandes, a banda do enlace PCIe. '
-         f'{N["nNuncaLideramLista"]} não lideram em nenhuma das 160 condições.', BRANCO, False, 15)], fundo=ESCURO)
+    tabela, nd, _ = lideres()   # R-028: a resposta para as duas memórias, as duas direções e todos os tamanhos
+    texto(s, X0, Emu(2470000), W, Emu(420000), [
+        ('Conclusão: host mais rápido por memória, direção e tamanho (11 hosts, K = 1, jobs aprovados)', VERMELHO, True, 16)])
+    linhas = [['memória, direção'] + [f[0] for f in FAIXAS]] + tabela
+    tab = s.shapes.add_table(len(linhas), 4, X0, Emu(2900000), W, Emu(2300000)).table
+    for c, w in enumerate([Emu(2150000), Emu(2500000), Emu(3400000), Emu(2822000)]):
+        tab.columns[c].width = w
+    for r, lin in enumerate(linhas):
+        for c, t in enumerate(lin):
+            cel = tab.cell(r, c); cel.text = ''
+            cel.margin_top = cel.margin_bottom = Emu(30000)
+            run = cel.text_frame.paragraphs[0].add_run(); run.text = t
+            run.font.name = 'Arial'; run.font.size = Pt(14); run.font.bold = (r == 0 or c == 0)
+            run.font.color.rgb = rgb(BRANCO if r == 0 else ESCURO)
+            cel.fill.solid(); cel.fill.fore_color.rgb = rgb(VERMELHO if r == 0 else ('F2F2F2' if r % 2 else 'FFFFFF'))
+    texto(s, X0, Emu(5420000), W, Emu(850000), [
+        ('Diferença não detectada entre o líder e o 2º: ' + ' · '.join(nd) + '.', ESCURO, False, 14)])
     notas(s, '60 s', 'Meu trabalho mede quanto tempo leva copiar dados entre a RAM e a memória da GPU nas máquinas do '
           'PCAD. A pergunta é a mesma da proposta. O host é um dos fatores: para cada tamanho, mostro qual copia mais rápido, '
           'com intervalo de confiança, e nos próximos slides por que o líder muda.')
@@ -250,7 +327,8 @@ def montar(saida):
     s = S[7]; moldura(s, 'CONCLUSÃO E REPRODUÇÃO', 'Conclusão, recomendações e reprodução', 8, total)
     texto(s, X0, Y0, W, Emu(2400000), [
         ('Conclusão', VERM_CLARO, True, 16),
-        (f'Host mais rápido, pinned, CPU→GPU: {N["nFaixasLider"]}.', BRANCO, True, 17),
+        ('Condições lideradas em cada faixa de tamanho (pinned e pageable, CPU→GPU e GPU→CPU): ' + '; '.join(lideres()[2]) + '. Caso a caso: slide 1.', BRANCO, True, 16),
+        (f'{N["nNuncaLideramLista"]} não lideram em nenhuma das 160 condições.', BRANCO, False, 15),
         ('Modelo do experimento: t = c₀ + α(B/K)·K + B/β, erro de ' + N.get('nMFErroSeis', '?') + '% nos jobs fora do ajuste.', VERM_CLARO, True, 15),
         ('Cópias pequenas: agrupe. Cópias grandes: use memória pinned. Comparar máquinas: meça, não use a ficha técnica.', BRANCO, False, 15)], fundo=ESCURO)
     texto(s, X0, Emu(3500000), W, Emu(2600000), [

@@ -1242,3 +1242,45 @@ Pedido do autor: deixar o Git entregável, sem restos de outubro e da E2 mistura
   - local dos resultados na seção 9 do relatório;
   - números de 28/10 nas regras;
   - validação do pacote final reexecutando análises da E2. Agora ela reexecuta o build da E3 no pacote extraído.
+
+## 05/12/2026: achados R-028 e R-029 da re-revisão independente (alvo a74d75c)
+
+**R-029 (bootstrap com 4.000 reamostragens).** `entrega-e3/R/modelo_final.R` usava 100 reamostragens; a regra
+registrada (`docs/regras/numeros-permitidos.csv`) é 4.000. Agora `NBOOT = 4000` (padrão; `CMP223_NBOOT` só para
+teste), semente `set.seed(20261204)`, reamostragem de jobs inteiros dentro do host. Para caber no build, o sorteio de
+J_h jobs com reposição virou um peso multinomial por job: como cada job tem as 160 condições do host, toda célula recebe
+J_h linhas em qualquer reamostragem, a decomposição QR das células não muda, e cada reamostragem é uma multiplicação de
+matrizes. O build confere os dois caminhos num sorteio (`BOOT_PESOS_CONFERE diferença máxima 2.1e-17`). A mediana do
+erro de previsão é a mediana ponderada pelas contagens dos jobs, igual à mediana das linhas repetidas.
+- Build 843385 (draco6): `BOOT_ANOVA 4000 reamostragens em 9 s`, `BOOT_PODA 4000`, `BOOT_MEDIANA 4000 reamostragens, 8 modelos`.
+- Efeito: IC95% de B de 75,96% a 75,99% (era 75,97% a 75,99% com 100); erro de previsão do modelo de 6 classes 1,55%
+  (IC 1,52% a 1,58%), 3 parâmetros 4,80% (4,73% a 4,86%), ANOVA podada em 1% 19,13% (19,06% a 19,24%); poda estável em
+  100% das reamostragens. Os testes de Wald não usam bootstrap: `modelo-final-testes-wald.csv` ficou idêntico.
+
+**R-028 (a apresentação responde só pinned, CPU→GPU).** O slide 1 agora traz a tabela do host mais rápido por memória
+(pinned, pageable), direção (CPU→GPU, GPU→CPU) e faixa de tamanho (1–64 KiB, 256 KiB–4 MiB, 16–256 MiB), gerada de
+`entrega-e3/tabelas/tabela-lideres.csv` (1º grupo, Welch com Holm nos 55 pares), e a lista dos casos em que a diferença
+entre o líder e o 2º não foi detectada. O slide 8 resume quantas condições cada host lidera em cada faixa. Título, pergunta,
+identidade e ordem do deck não mudaram; 8 slides; `SLIDES_CONFERIDOS_OK`; conferido no PDF do deck.
+
+Hashes (SHA256, 12 primeiros):
+
+| Arquivo | SHA256 |
+|---|---|
+| `entrega-e3/tabelas/modelo-final-anova.csv` | `fc7e97ae2642` |
+| `entrega-e3/tabelas/modelo-final-comparacao.csv` | `f86560c06f2e` |
+| `entrega-e3/tabelas/modelo-final-testes-wald.csv` | `4f9a9fc545ba` |
+| `entrega-e3/tabelas/modelo-final-diagnostico.csv` | `171decbb4a11` |
+| `entrega-e3/tabelas/numeros.csv` | `9bcdf5d46958` |
+| `entrega-e3/tabelas/tabela-lideres.csv` | `15b455adafc3` |
+| `entrega-e3/figuras/M9-escolha-do-modelo.pdf` | `95bf088d88df` |
+| `entrega-e3/figuras/M10-modelo-final-qq.png` | `584d7957fb59` |
+| `entrega-e3/figuras/M11-modelo-final-escala-locacao.png` | `e0df1aede916` |
+| `entrega-e3/figuras/M12-modelo-final-diagnostico-44.pdf` | `e0f30bb07c18` |
+| `report/relatorio.pdf` | `c46a9776451e` |
+| `report/material-complementar.pdf` | `e44dabb4ce6e` |
+| `entrega-e3/slides/CMP223-E3-Apresentacao.pptx` | `7b2baa652244` |
+| `entrega-e3/slides/CMP223-E3-Apresentacao.pdf` | `b57089ed5e14` |
+
+O mapa completo de figuras com hash está em `docs/regras/auditoria-eixos.md` (`scripts/mapa_figuras_hashes.py`).
+Estado: R-028 e R-029 corrigidos, aguardando nova revisão independente; a entrega não está declarada pronta.
