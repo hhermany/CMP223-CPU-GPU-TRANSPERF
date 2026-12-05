@@ -221,7 +221,7 @@ write_csv(coefs, file.path(tab, "modelo-final-coeficientes.csv"))
 # Figura do slide 5 (R-026: substitui a G4s, que saía com letra de 7 pt): o custo de cada chamada, α, por classe de
 # tamanho do pedaço, no exemplo do texto (Poti2, pinned, CPU→GPU), com IC95% robusto por job; no tamanho exato do slide.
 ax <- coefs |> filter(host == "poti2", memoria == "pinned", direcao == "H2D", termo == "alfa (µs por chamada)") |>
-  mutate(classe = factor(classe, classes6, labels = c("1", "4", "16", "64", "256", "≥1024")))
+  mutate(classe = factor(classe, classes6, labels = c("≤1", "4", "16", "64", "256", "≥1024")))
 pa5 <- ggplot(ax, aes(classe, est, group = 1)) + geom_line(colour = "#C60000", linewidth = .9) +
   geom_errorbar(aes(ymin = inf, ymax = sup), width = .25, colour = "#1E1E1E") + geom_point(size = 2.6, colour = "#C60000") +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .08))) +
@@ -335,7 +335,7 @@ v <- tribble(~macro, ~valor,
 ex <- coefs |> filter(host == "poti2", memoria == "pinned", direcao == "H2D")
 al <- ex |> filter(termo == "alfa (µs por chamada)")
 v <- bind_rows(v, tribble(~macro, ~valor,
-  "nMFExCzero", virg(ex$est[ex$termo == "c0 (µs)"], 2), "nMFExCzeroInf", virg(ex$inf[ex$termo == "c0 (µs)"], 2), "nMFExCzeroSup", virg(ex$sup[ex$termo == "c0 (µs)"], 2),
+  "nMFExCzero", virg(ex$est[ex$termo == "c0 (µs)"], 3), "nMFExCzeroInf", virg(ex$inf[ex$termo == "c0 (µs)"], 3), "nMFExCzeroSup", virg(ex$sup[ex$termo == "c0 (µs)"], 3),
   "nMFExAlfaPeq", virg(al$est[al$classe == "1 KiB"], 2), "nMFExAlfaPeqInf", virg(al$inf[al$classe == "1 KiB"], 2), "nMFExAlfaPeqSup", virg(al$sup[al$classe == "1 KiB"], 2),
   "nMFExAlfaGr", virg(al$est[al$classe == "1 MiB ou mais"], 1), "nMFExAlfaGrInf", virg(al$inf[al$classe == "1 MiB ou mais"], 1), "nMFExAlfaGrSup", virg(al$sup[al$classe == "1 MiB ou mais"], 1),
   "nMFExBeta", virg(ex$est[ex$termo == "beta (GB/s)"], 1), "nMFExBetaInf", virg(ex$inf[ex$termo == "beta (GB/s)"], 1), "nMFExBetaSup", virg(ex$sup[ex$termo == "beta (GB/s)"], 1)))

@@ -1320,3 +1320,21 @@ Logs e validação: `docs/revisao/pacote-13d40ea/`. Conferência contra o enunci
 `docs/revisao/CONFERENCIA-ENUNCIADO-20261205.md`. Estado: R-031 feito para `13d40ea`; depois da escrita do autor,
 refazer com `sbatch scripts/empacotar_etapa3_final.sbatch` (sem a variável, que recusa marcas) e `empacotar_moodle.sbatch`,
 e pedir nova revisão independente. A entrega não está declarada pronta.
+
+## 05/12 — validação do modelo do experimento
+
+Pedido do Henrique: verificar se o modelo está adequado segundo as boas práticas das Aulas 23–25. Base: campanha final,
+todos os jobs; validação externa na campanha de 28/10 (406 jobs). Script `entrega-e3/R/validacao_modelo.R` (semente
+20261205), chamado por `construir.sbatch`; números em `modelo-validacao-*.csv` e macros `nMV*`.
+
+- Erro mediano fora do ajuste: ímpares→pares 1,55%; pares→ímpares 1,58%; 5 dobras por job 1,56%.
+- Validação externa (modelo da campanha final prevendo 28/10): 1,73%; piso (média de cada célula final) 0,82%.
+- Por fabricante: NVIDIA 1,4%, AMD 5,8% (Lunaris HIP: ~41 µs por chamada até 16 KiB e 14,7 µs em 64 KiB).
+- Cobertura do IP95% por job: 93,9% (85,3% a 100% por configuração).
+- Peso 1/variância medida: 1,32%; um α por pedaço (13 classes): 1,33%. Seis classes mantidas por parcimônia.
+- Independência: 0 configurações com tendência temporal. β abaixo do enlace em 44/44 (29% a 89%).
+- c0 negativo em 5/44 → só c0+α tem leitura física; texto do exemplo Poti2 corrigido. Classe "1 KiB" = até 1 KiB.
+- Achados: Draco3 pinned CPU→GPU 64 KiB K=4 4,1× o previsto nas duas campanhas (K=16 2,2×; pageable 256 KiB K=4
+  2,0×); Draco3 pageable CPU→GPU 64 KiB (K=1,4,16) 3,0–4,9× a média de 28/10.
+
+Detalhe e checklist: `docs/revisao/VALIDACAO-MODELO-20261205.md`. Interpretação final continua com o autor (R-030).

@@ -275,7 +275,7 @@ def montar(saida):
         (f'O que pesa: tamanho B {N.get("nMFVarB", "?")}% da variação, chamadas K {N.get("nMFVarK", "?")}%, B × K {N.get("nMFVarBK", "?")}%, '
          f'máquina {N.get("nMFVarHost", "?")}%. Os resíduos do modelo de 3 parâmetros tinham forma: faltava o pedaço, não era ruído '
          '(5 testes, nenhum job descartado).', BRANCO, False, 14),
-        ('Exemplo, Poti2 pinned CPU→GPU: cada chamada custa ' + N.get('nMFExAlfaPeq', '?') + ' µs com pedaços de 1 KiB e '
+        ('Exemplo, Poti2 pinned CPU→GPU: cada chamada custa ' + N.get('nMFExAlfaPeq', '?') + ' µs com pedaços de até 1 KiB e '
          + N.get('nMFExAlfaGr', '?') + ' µs com 1 MiB ou mais; banda ' + N.get('nMFExBeta', '?') + ' GB/s. Causa do degrau: não confirmada.',
          VERM_CLARO, True, 14)], fundo=ESCURO)
     notas(s, '90 s', 'Este é o modelo do experimento. O tempo de uma cópia é um custo fixo, mais o custo de cada chamada, mais os '
@@ -329,7 +329,8 @@ def montar(saida):
         ('Conclusão', VERM_CLARO, True, 16),
         ('Condições lideradas em cada faixa de tamanho (pinned e pageable, CPU→GPU e GPU→CPU): ' + '; '.join(lideres()[2]) + '. Caso a caso: slide 1.', BRANCO, True, 16),
         (f'{N["nNuncaLideramLista"]} não lideram em nenhuma das 160 condições.', BRANCO, False, 15),
-        ('Modelo do experimento: t = c₀ + α(B/K)·K + B/β, erro de ' + N.get('nMFErroSeis', '?') + '% nos jobs fora do ajuste.', VERM_CLARO, True, 15),
+        ('Modelo t = c₀ + α(B/K)·K + B/β: erro ' + N.get('nMVErroNvidia', '?') + '% (NVIDIA), ' + N.get('nMVErroAmd', '?')
+         + '% (AMD) fora do ajuste; ' + N.get('nMVErroExterno', '?') + '% em outra campanha.', VERM_CLARO, True, 15),
         ('Cópias pequenas: agrupe. Cópias grandes: use memória pinned. Comparar máquinas: meça, não use a ficha técnica.', BRANCO, False, 15)], fundo=ESCURO)
     texto(s, X0, Emu(3500000), W, Emu(2600000), [
         ('Reproduzir tudo com um comando', VERMELHO, True, 16),

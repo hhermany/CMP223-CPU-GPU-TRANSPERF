@@ -339,6 +339,17 @@ tab("modelo-final-diagnostico.csv") |> transmute(host, memoria, direcao, jobs, `
 fig("M10-modelo-final-qq.png", "M11-modelo-final-escala-locacao.png", "M12-modelo-final-diagnostico-44.png")
 ```
 
+Validação adicional do modelo escolhido (verificação de 05/12; `entrega-e3/R/validacao_modelo.R`): outras divisões, a campanha de 28/10 como validação externa, erro por fabricante, peso pela variância medida e um α por pedaço.
+
+```{r modelo-validacao}
+tab("modelo-validacao-resumo.csv") |> transmute(validacao, linhas, `erro mediano (%)` = v(100 * erro_mediano, 2), `p90 (%)` = v(100 * erro_p90, 1),
+  `NVIDIA (%)` = v(100 * erro_mediano_nvidia, 2), `AMD (%)` = v(100 * erro_mediano_amd, 2)) |> knitr::kable(caption = "Erro relativo de previsão do modelo escolhido")
+```
+
+```{r modelo-validacao-fig, out.width = "100%", echo = FALSE}
+fig("V1-validacao-modelo-por-host.png")
+```
+
 **Interpretação do autor [REVISAR]:** O modelo é t = c0 + α(B/K)·K + B/β: um custo fixo, um custo por chamada que depende do tamanho de cada pedaço e os bytes divididos pela banda. O modelo só estatístico erra mais (`r nm("nMFErroAnovaUm")`% contra `r nm("nMFErroSeis")`%), mesmo com parâmetros de sobra, porque trata os tamanhos como categorias e não tem a forma física da cópia. Ter um custo por chamada para cada classe de pedaço muda a recomendação: o custo de dividir uma cópia depende do tamanho do pedaço, não só do número de chamadas. O modelo vale na faixa medida (1 KiB a 256 MiB, até 64 chamadas); a pior configuração é `r nm("nMFPiorConf")`, com `r nm("nMFPiorErro")`%, e a causa física do degrau não foi confirmada.
 
 # 7c. Testes registrados antes da coleta: o limiar do pedaço (A2) e as versões do benchmark (A6)

@@ -228,3 +228,11 @@ Detalhe por achado (arquivo/seção, regra, evidência, correção, estado) em `
 - **R-031 — pronto para revisão (commit 13d40ea):** pacote completo validado no job 843401 (7.043 arquivos, 4
   validadores OK, 65 tabelas idênticas, aquecimento refeito, `PACOTE_OK`). Refazer sem `CMP223_ACEITA_MARCAS` depois
   da escrita do autor; só então Moodle e nova revisão.
+
+## Item 51 (05/12): validação do modelo do experimento
+
+- **Pronto para revisão:** verificação completa do modelo contra as Aulas 23–25 (Jain 14–15), em
+  `docs/revisao/VALIDACAO-MODELO-20261205.md` (18 itens com evidência). Novo `entrega-e3/R/validacao_modelo.R` no
+  pipeline: outras divisões de jobs, validação externa na campanha de 28/10, erro por fabricante, cobertura do IP95%,
+  peso pela variância, um α por pedaço, independência temporal e leitura física. Veredito: adequado para as NVIDIA,
+  aproximação para as AMD; declarado no relatório (Seção 5 e complementar), caderno e slide 8.
