@@ -52,6 +52,9 @@ for f in "$W/$N"/entrega-e3/tabelas/*.csv; do
 done
 echo "build=$build tabelas_comparadas=$ntab diferentes=$dif"
 [ "$build" = OK ] && [ "$dif" -eq 0 ] && reexec=IDENTICO || reexec=DIFERENTE
+# Retomada do piloto de aquecimento (R-019): a escolha R = 0 refeita dos dados brutos do pacote, tabela por tabela.
+bash entrega-e3/reproduzir_aquecimento.sbatch > "$OUT/$N-aquecimento.log" 2>&1 && grep -q AQUECIMENTO_REPRODUZIDO_OK "$OUT/$N-aquecimento.log" && aquec=OK || aquec=FALHOU
+tail -3 "$OUT/$N-aquecimento.log"
 # Tudo o que relatório, slides e README citam tem de estar no pacote (feedback do professor, 24/11: na E2 faltaram
 # o pack Guix, o sbatch e os .Rmd citados nos slides).
 python3 scripts/conferir_citacoes_pacote.py . --saida "$OUT/$N-citacoes.csv" > "$OUT/$N-citacoes.log" && citacoes=OK || citacoes=FALHOU
@@ -59,9 +62,9 @@ tail -3 "$OUT/$N-citacoes.log"
 cat > "$OUT/$N-validacao.json" <<J
 {"pacote": "$N", "commit": "$CF", "validado_utc": "$(date -u +%FT%TZ)", "no": "$(hostname)",
  "arquivos_no_inventario": $n_inv, "arquivos_extraidos": $n_ext, "hashes_apos_extracao": "$hashes",
- "dados_brutos": "$dados", "reexecucao_build_e3": "$reexec", "tabelas_comparadas": $ntab, "citacoes_no_pacote": "$citacoes",
+ "dados_brutos": "$dados", "reexecucao_build_e3": "$reexec", "reproducao_aquecimento": "$aquec", "tabelas_comparadas": $ntab, "citacoes_no_pacote": "$citacoes",
  "pdf_do_relatorio": "$([ -f report/relatorio.pdf ] && echo incluido || echo ausente)",
  "tamanho_principal_bytes": $(stat -c %s "$OUT/$N.tgz"), "tamanho_dados_bytes": $(stat -c %s "$OUT/$N-dados-brutos.tgz")}
 J
 cat "$OUT/$N-validacao.json"; ls -la "$OUT"
-[ "$hashes" = OK ] && [ "$reexec" = IDENTICO ] && [ "$citacoes" = OK ] && echo PACOTE_OK || { echo PACOTE_COM_FALHA; exit 1; }
+[ "$hashes" = OK ] && [ "$reexec" = IDENTICO ] && [ "$aquec" = OK ] && [ "$citacoes" = OK ] && echo PACOTE_OK || { echo PACOTE_COM_FALHA; exit 1; }

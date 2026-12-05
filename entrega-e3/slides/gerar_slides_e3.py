@@ -23,7 +23,7 @@ from pathlib import Path
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN
-from pptx.util import Emu, Pt
+from pptx.util import Emu, Inches, Pt
 
 RAIZ = Path(__file__).resolve().parents[2]
 BASE = RAIZ / 'presentation/etapa2-final/CMP223-Etapa2-Apresentacao.pptx'
@@ -70,7 +70,9 @@ def figura(slide, nome, x, y, w=None, h=None):
     f = FIG / nome
     if not f.exists():
         raise SystemExit(f'figura ausente: {f} (rodar entrega-e3/construir.sbatch antes)')
-    return slide.shapes.add_picture(str(f), x, y, w, h)
+    pic = slide.shapes.add_picture(str(f), x, y, w, h)
+    pic.name = nome   # scripts/conferir_slides.py acha o .fonte.json da figura por este nome (letra projetada, R-026)
+    return pic
 
 
 def moldura(slide, rotulo, titulo, n, total):
@@ -129,7 +131,7 @@ def montar(saida):
 
     # 2. Ambiente e projeto experimental
     s = S[1]; moldura(s, 'AMBIENTE E PROJETO EXPERIMENTAL', '11 máquinas, 160 condições, cada job conferido antes de entrar', 2, total)
-    figura(s, 'D1s-desenho-slide.png', X0, Y0, h=Emu(4700000))
+    figura(s, 'D1s-desenho-slide.png', X0, Y0, w=Inches(8.3), h=Inches(5.15))
     texto(s, Emu(8100000), Y0, Emu(3280000), Emu(4700000), [
         ('O que se mede', VERM_CLARO, True, 16),
         ('Tempo de copiar o buffer inteiro, visto pelo host, num microbenchmark próprio (CUDA e HIP).', BRANCO, False, 14),
@@ -149,11 +151,11 @@ def montar(saida):
         ('R1: tendência ou dependência entre repetições em mais de 10% das condições.', BRANCO, False, 15),
         ('R2: média do job fora da faixa dos jobs anteriores em mais de 10% das condições.', BRANCO, False, 15),
         ('Reprovado não é apagado: fica guardado e o workload agenda outro job.', BRANCO, False, 15),
-        ('Quem decide é a conta, não um gráfico nem uma IA: scripts/verificar_medidas.py.', BRANCO, False, 15)], fundo=ESCURO)
+        ('Regras aplicadas por scripts/verificar_medidas.py.', BRANCO, False, 15)], fundo=ESCURO)
     texto(s, Emu(6000000), Y0, Emu(5300000), Emu(4700000), [
         ('Reprovados por máquina', VERMELHO, True, 16),
         (N['nVerPorHost'], ESCURO, False, 14),
-        ('A exclusão não desloca as médias (reprovados e aprovados medem o mesmo, dentro da precisão); custa só precisão.', ESCURO, False, 14),
+        (f'Só com os aprovados, a média muda mais de 1% em {N["nSensCondAcimaUm"]} de {N["nSensCondTotal"]} combinações (máx. {N["nSensDeltaMaxSinal"]}%, {N["nSensDeltaMaxHost"]}).', ESCURO, False, 14),
         (f'Meta de ±5% atingida em {N["nMetaAtingida"]} das 1.760 combinações.', ESCURO, True, 14)])
     notas(s, '70 s', 'Na Etapa 2 as repetições foram aceitas sem conferência. Agora cada job confere, no fim, se as 30 '
           'repetições são réplicas: sem tendência e sem dependência, e se a média não fugiu dos jobs anteriores. As regras '
@@ -161,7 +163,7 @@ def montar(saida):
 
     # 4. Tempo por host
     s = S[3]; moldura(s, 'TEMPO POR HOST', 'Tempo de cópia por host em 4 KiB, 1 MiB e 256 MiB', 4, total)
-    figura(s, 'F10s-tempo-3-tamanhos-slide.png', X0, Y0, h=Emu(4300000))   # versão de slide, texto maior (feedback da E2)
+    figura(s, 'F10s-tempo-3-tamanhos-slide.png', X0, Y0, w=Inches(11.85), h=Inches(4.6))   # no tamanho exato em que foi salva (R-026)
     texto(s, X0, Emu(5650000), W, Emu(600000), [
         (f'1 KiB: {N["nLiderUmKiB"]} em {N["nTempoLiderUmKiB"]} µs · 256 MiB: {N["nLiderDuzentosMiB"]} em '
          f'{N["nTempoLiderDuzentosMiB"]} ms ({N["nVazaoLiderDuzentosMiB"]} GB/s). Barras a partir de zero, IC95%, cada ponto é um job.', ESCURO, True, 15)])
@@ -191,7 +193,7 @@ def montar(saida):
             run.font.name = 'Arial'; run.font.size = Pt(14); run.font.bold = (r == 0 or r == len(linhas) - 1)
             run.font.color.rgb = rgb(BRANCO if r == 0 else (VERMELHO if r == len(linhas) - 1 else ESCURO))
             cel.fill.solid(); cel.fill.fore_color.rgb = rgb(VERMELHO if r == 0 else ('F2F2F2' if r % 2 else 'FFFFFF'))
-    figura(s, 'G4s-custo-por-pedaco-slide.png', Emu(7950000), Y0, h=Emu(3400000))
+    figura(s, 'M13s-alfa-por-pedaco-slide.png', Emu(7950000), Y0, w=Inches(3.75), h=Inches(3.7))
     texto(s, X0, Emu(4700000), W, Emu(1500000), [
         (f'O que pesa: tamanho B {N.get("nMFVarB", "?")}% da variação, chamadas K {N.get("nMFVarK", "?")}%, B × K {N.get("nMFVarBK", "?")}%, '
          f'máquina {N.get("nMFVarHost", "?")}%. Os resíduos do modelo de 3 parâmetros tinham forma: faltava o pedaço, não era ruído '
@@ -209,8 +211,8 @@ def montar(saida):
 
     # 6. Pinned × pageable e fracionamento
     s = S[5]; moldura(s, 'MEMÓRIA E GRANULARIDADE', 'Diferença entre memórias (pageable − pinned) e custo de dividir a cópia', 6, total)
-    figura(s, 'G1s-memoria-slide.png', X0, Y0, w=Emu(5350000))
-    figura(s, 'G3s-granularidade-slide.png', Emu(6020000), Y0, w=Emu(5350000))
+    figura(s, 'G1s-memoria-slide.png', X0, Y0, w=Inches(5.85), h=Inches(3.55))
+    figura(s, 'G3s-granularidade-slide.png', Emu(6020000), Y0, w=Inches(5.85), h=Inches(3.55))
     texto(s, X0, Emu(4820000), W, Emu(1450000), [
         (f'Em 256 MiB, a memória pinned economiza de {N["nGanhoPinnedHtwoDMin"]} a {N["nGanhoPinnedHtwoDMax"]} ms por cópia '
          f'CPU→GPU; até 16 KiB nas NVIDIA, a pageable é mais rápida por {N["nPageableVenceMin"]} a {N["nPageableVenceMax"]} µs.', BRANCO, False, 15),

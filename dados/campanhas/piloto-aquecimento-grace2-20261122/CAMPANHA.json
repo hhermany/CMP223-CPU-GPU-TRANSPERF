@@ -1,0 +1,30 @@
+{
+  "campaign": "CMP223-E3-PILOTO-AQUECIMENTO",
+  "title": "Piloto para escolher o número de passadas de aquecimento (R) da campanha 3; não entra em nenhuma estimativa",
+  "created_utc": "2026-11-22T22:39:53.073084+00:00",
+  "snapshot": "/home/users/hhermany/cmp223-etapa3-runs/piloto-aquecimento-grace2-20261122",
+  "source_commit": "4c0f2b1694bbfde451ad857046fc9823286e3e54",
+  "source_branch": "etapa3",
+  "plan": "workflow/piloto-aquecimento-20261122.json",
+  "plan_sha256": "e9d6d4f5a3c96b6736e6505cbf975a61094ebd2d061f0ba7804d3dc9a53d01f1",
+  "release": "workflow/liberacao-piloto-aquecimento-20261122.json",
+  "platforms": [
+    "grace2"
+  ],
+  "hosts_fora_do_ar": {
+    "hype4": "estado Slurm inval",
+    "poti2": "estado Slurm down"
+  },
+  "J_per_platform": {
+    "grace2": 5
+  },
+  "N": 30,
+  "prior_jobs": null,
+  "registry": "registro-piloto-aquecimento.jsonl",
+  "layout": {
+    "job_directory": "results/<host>/CMP223-E3-PILOTO-AQUECIMENTO_<host>_i<NN>_job<SLURM_JOB_ID>_<inicio UTC>/",
+    "identification": "IDENTIFICACAO.json em cada diretório de job",
+    "archive": "archives/<host>/<nome do diretório>.tar.gz + .sha256",
+    "registry": "uma linha JSON por job, inclusive falhas, com SHA256 do pacote e do CSV"
+  }
+}

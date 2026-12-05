@@ -1,0 +1,9 @@
+{
+ "schema_version": 1,
+ "date": "2026-11-22",
+ "submissions_allowed": true,
+ "formal_campaign_hold": true,
+ "plan": "workflow/piloto-aquecimento-20261122.json",
+ "scope": "Libera só o piloto de aquecimento: 5 hosts × 5 jobs, R = 5 passadas gravadas. Não é campanha formal.",
+ "autorizado_por": "Henrique Hermany, 21/11/2026 23:20: \"siga o próximo passo\" (ordem de trabalho, passo 5)"
+}

@@ -1,6 +1,16 @@
 {
  "ok": true,
  "campanhas": {
+  "campanha3-20261122": {
+   "registro": 485,
+   "status": {
+    "COMPLETO": 485
+   },
+   "pacotes": 485,
+   "pacotes_sem_registro": [],
+   "problemas": [],
+   "avisos": []
+  },
   "conf-cidia-n100-20261027": {
    "registro": 1,
    "status": {
@@ -61,6 +71,27 @@
    "problemas": [],
    "avisos": []
   },
+  "piloto-aquecimento-20261122": {
+   "registro": 21,
+   "status": {
+    "COMPLETO": 20,
+    "FALHA": 1
+   },
+   "pacotes": 21,
+   "pacotes_sem_registro": [],
+   "problemas": [],
+   "avisos": []
+  },
+  "piloto-aquecimento-grace2-20261122": {
+   "registro": 5,
+   "status": {
+    "COMPLETO": 5
+   },
+   "pacotes": 5,
+   "pacotes_sem_registro": [],
+   "problemas": [],
+   "avisos": []
+  },
   "repl-20261101": {
    "registro": 55,
    "status": {
@@ -108,17 +139,25 @@
    "problemas": []
   },
   "diagnosticos/cidia-banda-20261102": {
-   "arquivos": 85,
+   "arquivos": 89,
+   "problemas": []
+  },
+  "diagnosticos/cidia-concorrencia-20261104": {
+   "arquivos": 41,
    "problemas": []
   },
   "diagnosticos/enlace-pcie-20261103": {
-   "arquivos": 135,
+   "arquivos": 149,
    "problemas": []
   },
   "diagnosticos/memcpy-host-20261102": {
-   "arquivos": 20,
+   "arquivos": 22,
    "problemas": []
   }
  },
- "sem_verificacao": []
+ "sem_verificacao": [
+  "campanhas/ab-versoes-20261126",
+  "campanhas/limiar-pedaco-20261126",
+  "diagnosticos/relogio-20261202"
+ ]
 }

@@ -1,0 +1,2 @@
+R_CAMPANHA3=0
+método: Jain (1991), cap. 25, Initial Data Deletion; joelho = menor l com variação <= 0.5% nas 10 exclusões seguintes

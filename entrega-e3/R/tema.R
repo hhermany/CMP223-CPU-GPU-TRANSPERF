@@ -18,3 +18,21 @@ legenda <- function(..., largura = 100) {
   txt <- paste(...); if (nzchar(camp)) txt <- paste0(txt, " Dados: ", camp, ".")
   paste(strwrap(txt, width = largura), collapse = "\n")
 }
+# Figuras de slide (achado R-026, 04/12): cada figura é salva no tamanho exato em que aparece no slide, para que a letra
+# do arquivo seja a letra projetada; todo texto tem pelo menos FONTE_SLIDE pt (a regra do corpo dos slides) e o valor
+# fica num .fonte.json ao lado do PNG, conferido por scripts/conferir_slides.py contra o tamanho colocado no slide.
+FONTE_SLIDE <- 14
+tema_slide <- function() {
+  f <- FONTE_SLIDE
+  theme_bw(base_size = f) +
+    theme(text = element_text(size = f), axis.text = element_text(size = f, colour = "grey15"), axis.title = element_text(size = f),
+          strip.text = element_text(size = f), legend.text = element_text(size = f), legend.title = element_text(size = f),
+          plot.caption = element_text(size = f, hjust = 0.5, lineheight = 1.1, margin = margin(t = 6)), plot.caption.position = "plot",
+          legend.position = "top", panel.grid.minor = element_blank(), plot.margin = margin(4, 8, 4, 4))
+}
+texto_slide <- FONTE_SLIDE / ggplot2::.pt   # tamanho de geom_text em mm para FONTE_SLIDE pt
+salva_slide <- function(p, arquivo, largura, altura) {
+  ggsave(arquivo, p, width = largura, height = altura, dpi = 200)
+  writeLines(sprintf('{"largura_in": %s, "altura_in": %s, "menor_fonte_pt": %s}', largura, altura, FONTE_SLIDE),
+             sub("\\.png$", ".fonte.json", arquivo))
+}

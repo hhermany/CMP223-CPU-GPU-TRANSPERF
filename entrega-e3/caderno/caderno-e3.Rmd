@@ -71,7 +71,27 @@ jobs |> group_by(host = factor(host, ordem_hw)) |>
 Total: `r sum(jobs$reprovado)` de `r nrow(jobs)` jobs reprovados (`r v(100 * mean(jobs$reprovado))`%). Os reprovados
 ficam guardados; as estimativas usam os aprovados.
 
-**Interpretação do autor [REVISAR]:** A Saúde é o host que mais reprova (`r nm("nVerPorHost")`). O padrão é deriva dentro do job: o tempo cai ao longo da execução, sobretudo nas cópias pequenas. É o nó que não fica estável durante o job, não erro de medição. Reprovar e repor custa precisão, mas não desloca a média. `r nm("nVerSemReprovacao")`, sem nenhuma reprovação, mostra que as regras não reprovam por acaso.
+Sensibilidade à exclusão (R-021): média só com os jobs aprovados contra a média com todos, em cada host e condição.
+As conclusões valem para os jobs aprovados; esta é a base com todos.
+
+```{r sensibilidade}
+tab("sensibilidade-aprovados-todos-por-host.csv") |> mutate(host = factor(host, ordem_hw)) |> arrange(host) |>
+  transmute(host, reprovados, `mediana |Δ| (%)` = v(mediana_abs_delta_pct, 2), `Δ extremo (%)` = v(delta_extremo_pct, 2),
+            `condição do extremo` = condicao_extrema, `condições com |Δ| > 1%` = condicoes_acima_1pct,
+            `condições fora do IC` = condicoes_fora_do_ic) |> knitr::kable(caption = "Aprovados contra todos, por host")
+```
+
+```{r sensibilidade-fig, out.width = "100%", echo = FALSE}
+fig("S1-sensibilidade-aprovados-todos.png")
+```
+
+Sementes repetidas entre hosts nas campanhas (R-018), contadas nos registros de cada campanha (`scripts/sementes_repetidas.py`):
+
+```{r sementes}
+tab("sementes-repetidas.csv") |> knitr::kable(caption = "Sementes repetidas entre hosts por campanha")
+```
+
+**Interpretação do autor [REVISAR]:** A Saúde é o host que mais reprova (`r nm("nVerPorHost")`). O padrão é deriva dentro do job: o tempo cai ao longo da execução, sobretudo nas cópias pequenas. É o nó que não fica estável durante o job, não erro de medição. Reprovar e repor quase não muda a ordem dos hosts, mas muda algumas médias: só com os aprovados, a média difere da média com todos em mais de 1% em `r nm("nSensCondAcimaUm")` das `r nm("nSensCondTotal")` combinações (máximo de `r nm("nSensDeltaMaxSinal")`%, `r nm("nSensDeltaMaxHost")`). As estimativas valem para os jobs aprovados. `r nm("nVerSemReprovacao")`, sem nenhuma reprovação, mostra que as regras não reprovam por acaso.
 
 ```{r aquecimento, fig.height = 3}
 aq <- read_csv(p(file.path(params$tab, "aquecimento-taxa-por-repeticao.csv")), show_col_types = FALSE)
@@ -289,16 +309,34 @@ read_csv(p(file.path(params$tab, "custo-por-pedaco-faixas.csv")), show_col_types
 Qual equação explica o tempo de uma cópia a partir dos fatores, com o menor número de parâmetros que basta? Duas famílias, validadas da mesma forma (ajuste nos jobs ímpares, erro de previsão nos pares): a **estatística** (ANOVA em log t, fatores como categorias, poda pela fração da variação) e a **física** (custo fixo + custo por chamada + bytes/banda, por host × memória × direção, peso 1/t²), sem e com o custo por chamada dependente do tamanho do pedaço B/K (`entrega-e3/R/modelo_final.R`).
 
 ```{r modelo-final}
-tab("modelo-final-anova.csv") |> head(12) |> mutate(`% da variação` = v(100 * frac, 3), p = format.pval(p, digits = 2)) |>
-  select(termo, gl, `% da variação`, F, p, signif) |> knitr::kable(digits = 1, caption = "Alocação de variação de log t (os 12 maiores termos)")
-tab("modelo-final-comparacao.csv") |> transmute(modelo, familia, parametros, `erro mediano (%)` = v(100 * erro_mediano, 1),
-  `erro p90 (%)` = v(100 * erro_p90, 1), `melhor AIC (configurações)` = vence_aic) |> knitr::kable(caption = "Comparação dos modelos nos jobs que não entraram no ajuste")
+# R-022: as 160 linhas de um job não são independentes; no lugar de F e p linha a linha, IC95% por bootstrap de jobs.
+tab("modelo-final-anova.csv") |> head(12) |> transmute(termo, gl, `% da variação` = v(100 * frac, 3),
+  `IC95% (bootstrap de jobs)` = paste(v(100 * frac_inf, 3), "a", v(100 * frac_sup, 3))) |>
+  knitr::kable(caption = paste("Alocação de variação de log t (os 12 maiores termos);", nm("nMFBoot"), "reamostragens de jobs inteiros"))
+# R-024: todos os modelos na mesma população (as médias de job retidas) e pela mesma mediana.
+tab("modelo-final-comparacao.csv") |> transmute(modelo, familia, parametros, `médias de job` = linhas,
+  `erro mediano (%)` = v(100 * erro_mediano, 1), `IC95% (%)` = paste(v(100 * erro_inf, 2), "a", v(100 * erro_sup, 2)),
+  `erro p90 (%)` = v(100 * erro_p90, 1), `mediana das configurações (%)` = v(100 * erro_mediano_das_configuracoes, 1),
+  `menor AIC (descritivo)` = vence_aic) |> knitr::kable(caption = "Comparação dos modelos nos jobs que não entraram no ajuste (mesma população)")
+tab("modelo-final-testes-wald.csv") |> summarise(configuracoes = n(), `rejeita 3 classes (p < 0,05)` = sum(p_6_vs_3cl < .05),
+  `rejeita 3 parâmetros (p < 0,05)` = sum(p_6_vs_3par < .05)) |> knitr::kable(caption = "Wald com erro-padrão robusto agrupado por job")
 tab("modelo-final-coeficientes.csv") |> filter(host == "poti2", memoria == "pinned", direcao == "H2D") |>
   knitr::kable(digits = 2, caption = "Coeficientes do modelo escolhido com IC95%: exemplo Poti2, pinned, CPU→GPU")
 ```
 
 ```{r modelo-final-fig, out.width = "100%", echo = FALSE}
 fig("M9-escolha-do-modelo.png", "M8-modelo-final-residuos.png")
+```
+
+Diagnóstico do modelo escolhido nas 44 configurações (R-023): resíduos, QQ, escala-locação e influência (distância de Cook).
+
+```{r modelo-final-diag}
+tab("modelo-final-diagnostico.csv") |> transmute(host, memoria, direcao, jobs, `|r| > 2 (%)` = v(100 * frac_res_acima_2, 1),
+  `correlação QQ` = v(cor_qq, 3), `Cook > 4/n (%)` = v(100 * frac_cook_acima_4n, 1)) |> knitr::kable(caption = "Diagnóstico por configuração")
+```
+
+```{r modelo-final-diag-fig, out.width = "100%", echo = FALSE}
+fig("M10-modelo-final-qq.png", "M11-modelo-final-escala-locacao.png", "M12-modelo-final-diagnostico-44.png")
 ```
 
 **Interpretação do autor [REVISAR]:** O modelo é t = c0 + α(B/K)·K + B/β: um custo fixo, um custo por chamada que depende do tamanho de cada pedaço e os bytes divididos pela banda. O modelo só estatístico erra mais (`r nm("nMFErroAnovaUm")`% contra `r nm("nMFErroSeis")`%), mesmo com parâmetros de sobra, porque trata os tamanhos como categorias e não tem a forma física da cópia. Ter um custo por chamada para cada classe de pedaço muda a recomendação: o custo de dividir uma cópia depende do tamanho do pedaço, não só do número de chamadas. O modelo vale na faixa medida (1 KiB a 256 MiB, até 64 chamadas); a pior configuração é `r nm("nMFPiorConf")`, com `r nm("nMFPiorErro")`%, e a causa física do degrau não foi confirmada.

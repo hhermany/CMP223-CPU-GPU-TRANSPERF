@@ -198,3 +198,18 @@ Estado: pronta para revisão.
   - nenhuma frase da receita de IA (título-pergunta, "depende do tamanho da cópia", "take away", "resultado central");
   - os títulos dos slides 1, 4, 5, 6, 7 e 8 viraram rótulos secos; a ordem, as figuras e a identidade não mudaram;
   - a trava dá `SLIDES_CONFERIDOS_OK` no deck gerado. `pergunta-e-criterios.md` e `AGENTS.md` foram alinhados.
+
+## Item 48 (05/12): achados R-017 a R-027 da revisão independente de 04/12 — pronto para revisão
+
+Detalhe por achado (arquivo/seção, regra, evidência, correção, estado) em `docs/revisao/RESPOSTA-R017-R027-20261205.md`.
+- **R-022 e R-024 (bloqueavam):** inferência dos modelos por job (erro-padrão robusto agrupado por job, Wald robusto,
+  bootstrap de jobs inteiros; `entrega-e3/R/inferencia_job.R`); todos os modelos comparados nas mesmas médias de job
+  retidas, pela mesma mediana, com IC por bootstrap; M9, tabelas, macros, slide 5 e caderno regenerados.
+- **R-019 (bloqueava):** os dois pilotos de aquecimento versionados em `dados/campanhas/` com plano, liberação, registro
+  e SHA256; `entrega-e3/reproduzir_aquecimento.sbatch` refaz R = 0 e compara com a análise original
+  (`AQUECIMENTO_REPRODUZIDO_OK`); o pacote final roda o mesmo passo.
+- **R-021, R-023, R-025, R-018, R-026, R-027:** sensibilidade aprovados × todos (S1), diagnóstico do modelo escolhido
+  nas 44 configurações (M10–M12), intervalo para a média de um novo job, sementes repetidas contadas nos registros,
+  figuras de slide no tamanho exato com texto ≥ 14 pt conferido por script, Cidia como associação com confundidores.
+- **R-017 e R-020:** PDFs finais compilados (corpo em 15 páginas) e mapa de figuras com hashes
+  (`scripts/mapa_figuras_hashes.py`). Só o revisor fecha; a entrega não está declarada pronta.

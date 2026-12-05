@@ -16,8 +16,8 @@ exceção fica no material complementar, com a justificativa escrita na legenda.
 
 ## Figuras da E3 (geradas por `entrega-e3/construir.sbatch`)
 
-Em uso em 04/12 (todas abertas e conferidas): corpo F10, Tabela de líderes, F5, G1a, M9; complementar D1, F2, F2c, F2z, F3,
-F4, F6, G1b, G2b, G3a, G4a, M1–M8, P1, P2 e o atlas A10p (4 páginas); slides D1s (2), F10s (4), G4s (5), G1s e G3s (6).
+Em uso em 05/12 (todas abertas e conferidas): corpo F10, Tabela de líderes, F5, G1a, M9; complementar D1, F2, F2c, F2z, F3,
+F4, F6, G1b, G2b, G3a, G4a, M1–M12, S1, P1, P2 e o atlas A10p (4 páginas); slides D1s (2), F10s (4), M13s (5), G1s e G3s (6). Desde 05/12 (R-026), cada figura de slide é salva no tamanho exato em que é colocada, com texto de pelo menos 14 pt; `scripts/conferir_slides.py` confere a fonte projetada pelo arquivo `.fonte.json` de cada figura.
 As demais ficam só no pacote completo.
 
 **Revisão de 04/12 (checklist da Aula 19, legível em preto e branco).** Nenhuma figura usa verde (a F1 usava; agora
@@ -45,7 +45,12 @@ medidas, de 0 a 1. Diferenças B − A mostram os valores negativos e a linha do
 | F8 competição, 4 KiB | só no pacote completo (o corpo usa a F10) | tempo (µs), de 0 | host (categoria, do mais rápido ao mais lento) | sim | em 4 KiB a vazão de todos fica perto de zero; por isso o eixo é o tempo |
 | F9 posição por tamanho | só material complementar (fora do corpo, decisão do autor) | tamanho (categoria) | host (categoria) | não se aplica: os dois eixos são categorias | número = posição; vermelho = 1º grupo (Welch com Holm contra o líder) |
 | M8 resíduos do modelo final | material complementar (PNG) | tamanho B (categoria) | resíduo padronizado | linha do zero desenhada | 11 painéis por host na ordem do enlace; pinned, CPU→GPU |
-| M9 escolha do modelo | relatório 5.7 (corpo) | erro relativo mediano de previsão nos jobs fora do ajuste (%), de 0 | modelo (categoria) | sim | ponto = configuração host × memória × direção; vermelho = mediana e número de parâmetros |
+| M10 QQ do modelo escolhido | material complementar (PNG), diagnóstico do modelo escolhido (R-023) | quantil teórico normal | resíduo padronizado | linha y = x | 11 hosts; pinned, CPU→GPU |
+| M11 escala-locação do modelo escolhido | material complementar (PNG) | tempo ajustado (µs) | √\|resíduo padronizado\|, de 0 | sim | 11 hosts; pinned, CPU→GPU |
+| M12 diagnóstico nas 44 configurações | material complementar | % das médias de job da configuração, de 0 | host (categoria, ordem do enlace) | sim | dois painéis: \|r\| > 2 e Cook > 4/n; tracejado em 5% |
+| S1 sensibilidade aprovados × todos | material complementar (R-021) | host (categoria, ordem do enlace) | (aprovados − todos)/todos (%) | linha do zero desenhada; valores negativos mostrados | um ponto por condição; diferença relativa porque compara a mesma grandeza de 160 condições de 1 KiB a 256 MiB (exceção declarada na legenda) |
+| M13s custo por chamada α por pedaço | slide 5 (3,75 × 3,7 pol.) | tamanho do pedaço B/K (categoria) | α (µs por chamada), de 0 | sim | Poti2, pinned, CPU→GPU; texto de 14 pt no tamanho colocado |
+| M9 escolha do modelo | relatório 5.7 (corpo), 5,4 × 2,75 pol. (largura do texto) | erro relativo de previsão nos jobs fora do ajuste (%), de 0 | modelo (categoria) | sim | desde 05/12 (R-024): vermelho = mediana das mesmas 33.280 médias de job para todos os modelos, com IC95% por bootstrap de jobs; cinza = mediana de uma configuração |
 | P1 picos e cópia anterior | material complementar | tempo da cópia (µs), de 0 | medidas | sim | Tupi4, 64 KiB, pageable, GPU→CPU; separada pelo tamanho da cópia anterior |
 | P2 picos entre jobs | material complementar | tempo da cópia (µs), de 0 | medidas | sim | Lunaris, 64 MiB; cada job pintado pelo pico da sua mediana |
 | D1 desenho do experimento | material complementar e slide 2 (D1s) | não se aplica (diagrama) | — | — | níveis da coleta e o que se compara |
@@ -95,3 +100,51 @@ O original fica preservado, sem regenerar. Um painel dele só pode ser usado se 
 misturar as duas bases. Exemplo de por que não misturar: na p. 157, Hype5/Cidia/Draco3 têm J = 23/41/93 no atlas e
 22/32/93 na F2, que usa os aprovados.
 
+<!-- mapa-hashes -->
+### Figuras em uso e hashes (gerado por `scripts/mapa_figuras_hashes.py`)
+
+| Peça | Fonte | Arquivo | SHA256 (12) |
+|---|---|---|---|
+| complementar | c1-complementar.tex | `figuras/e3/A10p-tempo-todos-tamanhos.pdf` | `3513178dadcb` |
+| complementar | c1-complementar.tex | `figuras/e3/D1-desenho-do-experimento.pdf` | `0190570b2564` |
+| complementar | c1-complementar.tex | `figuras/e3/F2-histogramas-media-mediana.pdf` | `6672c410a84c` |
+| complementar | c1-complementar.tex | `figuras/e3/F2c-histogramas-sensibilidade-classes.pdf` | `7d4b07552aad` |
+| complementar | c1-complementar.tex | `figuras/e3/F2z-histogramas-256MiB-forma.pdf` | `8ae2ce766667` |
+| complementar | c1-complementar.tex | `figuras/e3/F3-boxplot-hosts.pdf` | `dafc1cc3b0ed` |
+| complementar | c1-complementar.tex | `figuras/e3/F4-aquecimento-por-repeticao.pdf` | `8b2a4fd0308f` |
+| complementar | c1-complementar.tex | `figuras/e3/F6-mesma-gpu.pdf` | `067558a8ebdf` |
+| complementar | c1-complementar.tex | `figuras/e3/G1-memoria-b-grandes.pdf` | `7b837584a532` |
+| complementar | c1-complementar.tex | `figuras/e3/G2-direcao-b-grandes.pdf` | `66738e7a65e9` |
+| complementar | c1-complementar.tex | `figuras/e3/G3-granularidade-a-pequenos.pdf` | `86a594f29be1` |
+| complementar | c1-complementar.tex | `figuras/e3/G4-custo-por-pedaco-a-htod.pdf` | `c01f89184105` |
+| complementar | c1-complementar.tex | `figuras/e3/M1-residuo-por-tamanho.png` | `dca3955c756e` |
+| complementar | c1-complementar.tex | `figuras/e3/M10-modelo-final-qq.png` | `584d7957fb59` |
+| complementar | c1-complementar.tex | `figuras/e3/M11-modelo-final-escala-locacao.png` | `e0df1aede916` |
+| complementar | c1-complementar.tex | `figuras/e3/M12-modelo-final-diagnostico-44.pdf` | `013773f5eb22` |
+| complementar | c1-complementar.tex | `figuras/e3/M2-residuo-qq.png` | `234f7a039653` |
+| complementar | c1-complementar.tex | `figuras/e3/M3-residuo-por-ordem.png` | `a2cd3e9a9b2b` |
+| complementar | c1-complementar.tex | `figuras/e3/M4-escala-locacao.png` | `57a38da3ada7` |
+| complementar | c1-complementar.tex | `figuras/e3/M5-modelo-predicao-tamanho.pdf` | `c3426e8fd7fe` |
+| complementar | c1-complementar.tex | `figuras/e3/M6-modelo-predicao-chamadas.pdf` | `dabc0ade5d9b` |
+| complementar | c1-complementar.tex | `figuras/e3/M7-alocacao-variacao.pdf` | `19ae678555dc` |
+| complementar | c1-complementar.tex | `figuras/e3/M8-modelo-final-residuos.png` | `fa62051b2dd9` |
+| complementar | c1-complementar.tex | `figuras/e3/P1-picos-condicao-anterior.pdf` | `74cc4dd2217e` |
+| complementar | c1-complementar.tex | `figuras/e3/P2-picos-entre-jobs.pdf` | `59853db9c816` |
+| complementar | c1-complementar.tex | `figuras/e3/S1-sensibilidade-aprovados-todos.pdf` | `b72df899096f` |
+| complementar | c1-complementar.tex | `figuras/fig-dimensionamento.pdf` | `c597dc7ed7f3` |
+| relatório | 05-resultados.tex | `figuras/e3/F5-vazao-por-tamanho.pdf` | `fc8447290baf` |
+| relatório | 05-resultados.tex | `figuras/e3/G1-memoria-a-pequenos.pdf` | `f9d0bba2ce1e` |
+| relatório | 05-resultados.tex | `figuras/e3/M9-escolha-do-modelo.pdf` | `3e3888f9f7e3` |
+| relatório | 05a-ranking-hosts.tex | `figuras/e3/F10-tempo-3-tamanhos.pdf` | `d486af305513` |
+| slides | gerar_slides_e3.py | `entrega-e3/figuras/D1s-desenho-slide.png` | `f7dd16ee2e9a` |
+| slides | gerar_slides_e3.py | `entrega-e3/figuras/F10s-tempo-3-tamanhos-slide.png` | `eb605264dbfd` |
+| slides | gerar_slides_e3.py | `entrega-e3/figuras/G1s-memoria-slide.png` | `5a75c80471e7` |
+| slides | gerar_slides_e3.py | `entrega-e3/figuras/G3s-granularidade-slide.png` | `64e6d22e71b4` |
+| slides | gerar_slides_e3.py | `entrega-e3/figuras/M13s-alfa-por-pedaco-slide.png` | `a7b4090999ef` |
+
+| Peça final | SHA256 (12) |
+|---|---|
+| `report/relatorio.pdf` | `39dd1e193597` |
+| `report/material-complementar.pdf` | `c28ca4f73e80` |
+| `entrega-e3/slides/CMP223-E3-Apresentacao.pptx` | `04057f1b0ba4` |
+<!-- /mapa-hashes -->

@@ -16,10 +16,20 @@
 # relativo de previsão nos de índice par. Um modelo por configuração com purrr::map (anotação da aula de 30/11).
 # A "tabela completa" (uma média por célula, 1.760 parâmetros) entra só como referência: não é um modelo, é a lista das
 # médias. LOESS não é usado (slide 28: explora a forma, não conclui).
+# Revisão de 04/12 (achados R-022, R-023 e R-024):
+#  - R-024: todos os modelos são comparados na MESMA população e com a MESMA agregação: o erro relativo de cada média
+#    de job retida (jobs pares), resumido pela mediana de todas essas médias (a mediana das 44 medianas por
+#    configuração fica ao lado, como descrição); IC95% da mediana por bootstrap de jobs;
+#  - R-022: as linhas (job × condição) de um mesmo job são dependentes; IC dos coeficientes e testes entre modelos usam
+#    erro-padrão robusto agrupado por job (inferencia_job.R); as frações da variação da ANOVA vêm com intervalo por
+#    bootstrap de jobs, e os valores p do F por linha, que supõem independência, não são usados;
+#  - R-023: diagnóstico do modelo escolhido (resíduos, Q-Q, escala-locação, influência) nas 44 configurações.
 # Uso: Rscript entrega-e3/R/modelo_final.R <tabelas> <hardware-ordem.csv> <figuras>
 invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))
 suppressMessages({library(readr); library(dplyr); library(tidyr); library(purrr); library(ggplot2)})
-source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "tema.R"))
+aqui <- dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)))
+source(file.path(aqui, "tema.R")); source(file.path(aqui, "inferencia_job.R"))
+set.seed(20261204); NBOOT <- as.integer(Sys.getenv("CMP223_NBOOT", "100"))
 a <- commandArgs(trailingOnly = TRUE); tab <- a[1]; ordem <- read_csv(a[2], show_col_types = FALSE)$host; fig <- a[3]
 virg <- function(x, d = 1) formatC(x, format = "f", digits = d, decimal.mark = ",", big.mark = ".")
 fmtn <- function(x) formatC(x, format = "d", big.mark = ".", decimal.mark = ",")
@@ -37,93 +47,191 @@ d <- read_csv(file.path(tab, "medias-por-job.csv"), show_col_types = FALSE) |> f
 tr <- filter(d, ajuste); te <- filter(d, !ajuste)
 erro <- function(prev, obs) abs(prev - obs) / obs
 
-# 1. Modelo estatístico: tabela de alocação de variação (ANOVA) com todos os jobs aprovados
-anv <- anova(lm(log(us) ~ host * memoria * direcao * Bf * Kf, data = d))
-tabela_anova <- tibble(termo = trimws(rownames(anv)), gl = anv$Df, soma_quad = anv$`Sum Sq`, F = anv$`F value`, p = anv$`Pr(>F)`) |>
-  mutate(frac = soma_quad / sum(soma_quad), signif = ifelse(is.na(p), "", estrelas(p))) |> arrange(desc(frac))
+# 1. Modelo estatístico: tabela de alocação de variação (ANOVA) com todos os jobs aprovados.
+#    Com os fatores todos categóricos e o modelo saturado, as somas de quadrados sequenciais saem do ajuste ponderado
+#    das médias de célula (peso = nº de linhas da célula), e o resíduo é a soma dos quadrados dentro das células: o
+#    mesmo resultado do ajuste linha a linha, em segundos. Isso permite o bootstrap por job (R-022).
+fatores <- c("host", "memoria", "direcao", "Bf", "Kf")
+celulas <- function(dd) dd |> mutate(y = log(us)) |> group_by(across(all_of(fatores))) |>
+  summarise(n = n(), m = mean(y), ssw = sum((y - mean(y))^2), .groups = "drop")
+forma <- ~ host * memoria * direcao * Bf * Kf
+X_cel <- model.matrix(forma, celulas(d)); asg <- attr(X_cel, "assign"); rot_termos <- attr(terms(forma), "term.labels")
+fracoes <- function(dd) {
+  cel <- celulas(dd); stopifnot(nrow(cel) == nrow(X_cel))   # as 1.760 células, na mesma ordem
+  sw <- sqrt(cel$n); q <- qr(X_cel * sw); ef <- qr.qty(q, cel$m * sw)[seq_len(q$rank)]
+  ss <- tapply(ef^2, asg[q$pivot[seq_len(q$rank)]], sum); gl <- tapply(ef^2, asg[q$pivot[seq_len(q$rank)]], length)
+  ss <- ss[names(ss) != "0"]; gl <- gl[names(gl) != "0"]
+  nm <- rot_termos[as.integer(names(ss))]
+  list(ss = c(setNames(as.numeric(ss), nm), Residuals = sum(cel$ssw)), gl = c(setNames(as.integer(gl), nm), Residuals = nrow(dd) - q$rank))
+}
+f_all <- fracoes(d); fr_all <- f_all$ss / sum(f_all$ss)
+boot_fr <- replicate(NBOOT, { x <- fracoes(reamostra_jobs(d))$ss; (x / sum(x))[names(fr_all)] })
+tabela_anova <- tibble(termo = names(fr_all), gl = f_all$gl, soma_quad = f_all$ss, frac = fr_all,
+                       frac_inf = apply(boot_fr, 1, quantile, .025, na.rm = TRUE), frac_sup = apply(boot_fr, 1, quantile, .975, na.rm = TRUE)) |>
+  arrange(desc(frac))
 write_csv(tabela_anova, file.path(tab, "modelo-final-anova.csv"))
 
 # Poda pela fração da variação, mantendo a hierarquia (todo termo de ordem menor contido num termo mantido)
-fr_tr <- { a1 <- anova(lm(log(us) ~ host * memoria * direcao * Bf * Kf, data = tr)); setNames(a1$`Sum Sq` / sum(a1$`Sum Sq`), trimws(rownames(a1))) }
+fr_tr <- { x <- fracoes(tr)$ss; x / sum(x) }
 ordena <- function(t) paste(sort(strsplit(t, ":")[[1]]), collapse = ":")
-podado <- function(lim) {
-  manter <- setdiff(names(fr_tr)[fr_tr >= lim], "Residuals")
+podado_de <- function(fr, lim) {
+  manter <- setdiff(names(fr)[fr >= lim], "Residuals")
   contidos <- unique(unlist(lapply(manter, function(t) { f <- strsplit(t, ":")[[1]]
     unlist(lapply(seq_along(f), function(m) combn(f, m, function(z) paste(sort(z), collapse = ":"), simplify = FALSE))) })))
-  names(fr_tr)[sapply(names(fr_tr), ordena) %in% contidos]
+  names(fr)[sapply(names(fr), ordena) %in% contidos]
 }
+podado <- function(lim) podado_de(fr_tr, lim)
+# Estabilidade da poda (R-022): em quantas reamostragens de jobs a poda escolhe os mesmos termos
+estab <- replicate(NBOOT, { x <- fracoes(reamostra_jobs(tr))$ss; x <- x / sum(x)
+  c(um = setequal(podado_de(x, .01), podado(.01)), mil = setequal(podado_de(x, .001), podado(.001))) })
 modelos_est <- list(`ANOVA podada em 1%` = podado(.01), `ANOVA podada em 0,1%` = podado(.001))
-comp_est <- imap_dfr(modelos_est, function(termos, nm) {
+# Erro de previsão de cada modelo em cada média de job retida (jobs pares): uma linha por modelo × média retida
+chave <- c("host", "indice", "memoria", "direcao", "bytes", "k")
+err_est <- imap_dfr(modelos_est, function(termos, nm) {
   m <- lm(as.formula(paste("log(us) ~", paste(termos, collapse = " + "))), data = tr)
-  e <- erro(exp(predict(m, te)), te$us)
-  tibble(modelo = nm, familia = "estatístico (log t)", parametros = length(coef(m)), termos = paste(termos, collapse = " + "),
-         erro_mediano = median(e), erro_p90 = quantile(e, .9), r2_aj = summary(m)$adj.r.squared)
+  te |> select(all_of(chave), us) |> mutate(modelo = nm, erro = erro(exp(predict(m, te)), us), parametros = length(coef(m)))
 })
 celula <- tr |> group_by(host, memoria, direcao, bytes, k) |> summarise(prev = mean(us), .groups = "drop")
-e_cel <- te |> inner_join(celula, by = c("host", "memoria", "direcao", "bytes", "k")) |> with(erro(prev, us))
-comp_est <- bind_rows(comp_est, tibble(modelo = "tabela completa (média por célula)", familia = "referência, não é modelo",
-  parametros = nrow(celula), termos = "uma média por host × condição", erro_mediano = median(e_cel), erro_p90 = quantile(e_cel, .9), r2_aj = NA))
+err_cel <- te |> select(all_of(chave), us) |> left_join(celula, by = c("host", "memoria", "direcao", "bytes", "k")) |>
+  mutate(modelo = "tabela completa (média por célula)", erro = erro(prev, us), parametros = nrow(celula)) |> select(-prev)
 
 # 2 e 3. Modelos físicos, um por host × memória × direção (purrr::map), ajuste nos ímpares, erro nos pares
 formulas <- list(`físico, 3 parâmetros (Hockney)` = us ~ k + bytes, `físico, pedaço em 2 classes` = us ~ k:cls2 + bytes,
                  `físico, pedaço em 3 classes` = us ~ k:cls3 + bytes, `físico, pedaço em 6 classes` = us ~ k:cls6 + bytes,
                  `físico, pedaço em 6 classes e 2 regimes de banda` = us ~ k:cls6 + bytes * grande)
+# Testes entre modelos aninhados (R-022): Wald com erro-padrão robusto agrupado por job, ajuste em todos os jobs
+# aprovados da configuração. 6 classes contra 3 classes: α(1 KiB) = α(4 KiB) = α(16 KiB) e α(64 KiB) = α(256 KiB);
+# 6 classes contra 3 parâmetros: os seis α iguais.
+nk <- function(cl) paste0("k:cls6", cl)
+pares_3cl <- list(c(nk("4 KiB"), nk("1 KiB")), c(nk("16 KiB"), nk("1 KiB")), c(nk("256 KiB"), nk("64 KiB")))
+pares_3par <- lapply(classes6[-1], function(cl) c(nk(cl), nk("1 KiB")))
 por_conf <- d |> nest(g = -c(host, memoria, direcao)) |>
   mutate(aj = map(g, function(g) map(formulas, function(fo) lm(fo, data = filter(g, ajuste), weights = 1 / us^2))),
-         av = map2(g, aj, function(g, ms) { te <- filter(g, !ajuste)
-           imap_dfr(ms, function(m, nm) { e <- erro(predict(m, te), te$us)
-             tibble(modelo = nm, parametros = length(coef(m)), AIC = AIC(m), erro_mediano = median(e), erro_p90 = quantile(e, .9)) }) }),
-         F_6_vs_3par = map_dbl(aj, function(ms) anova(ms[[1]], ms[[4]])$`Pr(>F)`[2]),
-         F_6_vs_3cl = map_dbl(aj, function(ms) anova(ms[[3]], ms[[4]])$`Pr(>F)`[2]))
-fis_conf <- por_conf |> select(host, memoria, direcao, av) |> unnest(av)
+         err = map2(g, aj, function(g, ms) { te <- filter(g, !ajuste)
+           imap_dfr(ms, function(m, nm) te |> select(indice, bytes, k, us) |>
+             mutate(modelo = nm, erro = erro(predict(m, te), us), parametros = length(coef(m)), AIC = AIC(m))) }),
+         m6 = map(g, function(g) lm(us ~ k:cls6 + bytes, data = g, weights = 1 / us^2)),
+         W_6_vs_3cl = map2(m6, g, function(m, g) wald_job(m, g$indice, restricao_iguais(m, pares_3cl))),
+         W_6_vs_3par = map2(m6, g, function(m, g) wald_job(m, g$indice, restricao_iguais(m, pares_3par))),
+         p_6_vs_3cl = map_dbl(W_6_vs_3cl, ~ .x[["p"]]), p_6_vs_3par = map_dbl(W_6_vs_3par, ~ .x[["p"]]))
+err_fis <- por_conf |> select(host, memoria, direcao, err) |> unnest(err)
+fis_conf <- err_fis |> group_by(host, memoria, direcao, modelo) |>
+  summarise(parametros = first(parametros), AIC = first(AIC), erro_mediano = median(erro), erro_p90 = quantile(erro, .9), .groups = "drop")
 write_csv(fis_conf, file.path(tab, "modelo-final-por-configuracao.csv"))
-comp_fis <- fis_conf |> group_by(modelo) |>
-  summarise(familia = "físico (WLS, peso 1/t²)", parametros = sum(parametros), erro_p90 = median(erro_p90),
-            vence_aic = NA_integer_, erro_mediano = median(erro_mediano), .groups = "drop")
-# Menor AIC entre os modelos sem o segundo regime de banda; o regime de banda é julgado à parte (parcimônia pelo erro de previsão)
+write_csv(por_conf |> transmute(host, memoria, direcao, F_6_vs_3cl = map_dbl(W_6_vs_3cl, ~ .x[["F"]]), p_6_vs_3cl,
+                                F_6_vs_3par = map_dbl(W_6_vs_3par, ~ .x[["F"]]), p_6_vs_3par, jobs = map_dbl(W_6_vs_3cl, ~ .x[["gl_den"]]) + 1),
+          file.path(tab, "modelo-final-testes-wald.csv"))
+
+# R-024: a mesma população (todas as médias de job retidas que todos os modelos preveem) e a mesma agregação
+erros <- bind_rows(err_fis |> select(all_of(chave), modelo, erro, parametros) |> group_by(modelo) |>
+                     mutate(parametros = sum(parametros[!duplicated(paste(host, memoria, direcao))])) |> ungroup(),
+                   err_est |> select(all_of(chave), modelo, erro, parametros), err_cel |> select(all_of(chave), modelo, erro, parametros))
+comum <- erros |> group_by(across(all_of(chave))) |> summarise(ok = sum(!is.na(erro)) == n_distinct(erros$modelo), .groups = "drop") |> filter(ok)
+erros <- erros |> semi_join(comum, by = chave)
+# IC95% da mediana por bootstrap de jobs retidos (reamostra os jobs dentro de cada host, as linhas do job juntas)
+jobs_te <- distinct(erros, host, indice)
+boot_med <- replicate(NBOOT, {
+  s <- jobs_te |> group_by(host) |> slice_sample(prop = 1, replace = TRUE) |> ungroup()
+  erros |> inner_join(s, by = c("host", "indice"), relationship = "many-to-many") |> group_by(modelo) |> summarise(m = median(erro), .groups = "drop") |>
+    (\(x) setNames(x$m, x$modelo))() })
+conf_med <- erros |> group_by(modelo, host, memoria, direcao) |> summarise(med = median(erro), .groups = "drop")
+comparacao <- erros |> group_by(modelo) |>
+  summarise(parametros = first(parametros), erro_mediano = median(erro), erro_p90 = quantile(erro, .9), linhas = n(), .groups = "drop") |>
+  left_join(conf_med |> group_by(modelo) |> summarise(erro_mediano_das_configuracoes = median(med), .groups = "drop"), by = "modelo") |>
+  mutate(erro_inf = apply(boot_med, 1, quantile, .025)[modelo], erro_sup = apply(boot_med, 1, quantile, .975)[modelo],
+         familia = case_when(grepl("^físico", modelo) ~ "físico (WLS, peso 1/t²)", grepl("^ANOVA", modelo) ~ "estatístico (log t)",
+                             TRUE ~ "referência, não é modelo"))
+# AIC só como descrição: supõe linhas independentes (R-022); a escolha é pelo erro nos jobs retidos, que respeita o job
 melhor_aic <- fis_conf |> filter(!grepl("regimes de banda", modelo)) |> group_by(host, memoria, direcao) |> slice_min(AIC, n = 1) |> ungroup() |> count(modelo, name = "vence_aic")
 banda_aic <- fis_conf |> filter(grepl("6 classes", modelo)) |> select(host, memoria, direcao, modelo, AIC) |>
   pivot_wider(names_from = modelo, values_from = AIC)
 banda_aic <- sum(banda_aic[["físico, pedaço em 6 classes e 2 regimes de banda"]] < banda_aic[["físico, pedaço em 6 classes"]])
-comp_fis <- comp_fis |> select(-vence_aic) |> left_join(melhor_aic, by = "modelo") |> mutate(vence_aic = coalesce(vence_aic, 0L))
-comparacao <- bind_rows(comp_fis, comp_est) |> arrange(parametros)
+comparacao <- comparacao |> left_join(melhor_aic, by = "modelo") |> mutate(vence_aic = if_else(familia == "físico (WLS, peso 1/t²)", coalesce(vence_aic, 0L), NA_integer_)) |>
+  arrange(parametros)
+comp_est <- comparacao |> filter(familia != "físico (WLS, peso 1/t²)")
 write_csv(comparacao, file.path(tab, "modelo-final-comparacao.csv"))
 
-# Coeficientes do modelo escolhido (pedaço em 6 classes), ajustado em todos os jobs aprovados, com IC95%
+# Coeficientes do modelo escolhido (pedaço em 6 classes), ajustado em todos os jobs aprovados, com IC95% robusto por job
 coefs <- d |> nest(g = -c(host, memoria, direcao)) |> mutate(cf = map(g, function(g) {
-  m <- lm(us ~ k:cls6 + bytes, data = g, weights = 1 / us^2); ci <- suppressMessages(confint(m)); cf <- coef(m)
+  m <- lm(us ~ k:cls6 + bytes, data = g, weights = 1 / us^2); cf <- coef(m)
+  ci <- ic_job(m, g$indice); ci <- as.matrix(ci[, c("inf", "sup")]) |> `rownames<-`(ci$termo)   # IC robusto por job (R-022)
   al <- grep("^k:cls6", names(cf), value = TRUE)
   bind_rows(tibble(termo = "c0 (µs)", classe = NA, est = cf[["(Intercept)"]], inf = ci["(Intercept)", 1], sup = ci["(Intercept)", 2]),
             tibble(termo = "alfa (µs por chamada)", classe = sub("^k:cls6", "", al), est = cf[al], inf = ci[al, 1], sup = ci[al, 2]),
             tibble(termo = "beta (GB/s)", classe = NA, est = 1e-3 / cf[["bytes"]], inf = 1e-3 / ci["bytes", 2], sup = 1e-3 / ci["bytes", 1]))
 })) |> select(-g) |> unnest(cf)
 write_csv(coefs, file.path(tab, "modelo-final-coeficientes.csv"))
+# Figura do slide 5 (R-026: substitui a G4s, que saía com letra de 7 pt): o custo de cada chamada, α, por classe de
+# tamanho do pedaço, no exemplo do texto (Poti2, pinned, CPU→GPU), com IC95% robusto por job; no tamanho exato do slide.
+ax <- coefs |> filter(host == "poti2", memoria == "pinned", direcao == "H2D", termo == "alfa (µs por chamada)") |>
+  mutate(classe = factor(classe, classes6, labels = c("1", "4", "16", "64", "256", "≥1024")))
+pa5 <- ggplot(ax, aes(classe, est, group = 1)) + geom_line(colour = "#C60000", linewidth = .9) +
+  geom_errorbar(aes(ymin = inf, ymax = sup), width = .25, colour = "#1E1E1E") + geom_point(size = 2.6, colour = "#C60000") +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .08))) +
+  labs(x = "tamanho do pedaço B/K (KiB)", y = "custo por chamada α (µs)", caption = "Poti2, pinned, CPU→GPU; IC95%") + tema_slide()
+salva_slide(pa5 + theme(axis.text.x = element_text(angle = 45, hjust = 1)), file.path(fig, "M13s-alfa-por-pedaco-slide.png"), 3.75, 3.7)
 
-# Diagnóstico do modelo escolhido (Aula 24): resíduo padronizado × valor ajustado, por host (pinned, CPU→GPU)
-diag <- d |> filter(memoria == "pinned", direcao == "H2D") |> nest(g = -host) |> mutate(r = map(g, function(g) {
-  m <- lm(us ~ k:cls6 + bytes, data = g, weights = 1 / us^2); tibble(bytes = g$bytes, res = rstandard(m)) })) |>
-  select(host, r) |> unnest(r) |> mutate(host = factor(host, ordem), tam = factor(tamanhos[log(bytes / 1024, 4) + 1], tamanhos))
-pd <- ggplot(diag, aes(tam, res)) + geom_hline(yintercept = 0, colour = "#C60000") + geom_jitter(width = .2, height = 0, size = .4, alpha = .3) +
-  facet_wrap(~host, ncol = 4) +
+# Diagnóstico do modelo escolhido (Aula 24; R-023) nas 44 configurações, ajuste em todos os jobs aprovados:
+# resíduo padronizado (linearidade e forma), Q-Q (normalidade), escala-locação (variância), ordem do job
+# (independência) e distância de Cook (influência). Com as condições de um job dependentes, a ordem do job e o Cook
+# por linha são leituras descritivas.
+dg <- d |> nest(g = -c(host, memoria, direcao)) |> mutate(r = map(g, function(g) {
+  m <- lm(us ~ k:cls6 + bytes, data = g, weights = 1 / us^2)
+  tibble(indice = g$indice, bytes = g$bytes, k = g$k, ajustado = fitted(m), res = rstandard(m), cook = cooks.distance(m), n = nrow(g)) })) |>
+  select(host, memoria, direcao, r) |> unnest(r)
+diag_tab <- dg |> group_by(host, memoria, direcao) |>
+  summarise(n = first(n), jobs = n_distinct(indice), frac_res_acima_2 = mean(abs(res) > 2), frac_res_acima_3 = mean(abs(res) > 3),
+            cor_qq = cor(sort(res), qnorm(ppoints(n()))), cor_absres_ajustado = cor(abs(res), ajustado, method = "spearman"),
+            cor_res_ordem_job = cor(res, indice, method = "spearman"), cook_max = max(cook), frac_cook_acima_4n = mean(cook > 4 / n),
+            .groups = "drop")
+write_csv(diag_tab, file.path(tab, "modelo-final-diagnostico.csv"))
+legd <- function(...) legenda(..., "Modelo escolhido (custo por chamada em 6 classes de pedaço), ajuste ponderado (peso 1/t²) com todos os jobs aprovados.")
+pdat <- dg |> filter(memoria == "pinned", direcao == "H2D") |> mutate(host = factor(host, ordem), tam = factor(tamanhos[log(bytes / 1024, 4) + 1], tamanhos))
+pd <- ggplot(pdat, aes(tam, res)) + geom_hline(yintercept = c(-2, 2), colour = "grey60", linetype = 2) + geom_hline(yintercept = 0, colour = "#C60000") +
+  geom_jitter(width = .2, height = 0, size = .4, alpha = .3) + facet_wrap(~host, ncol = 4) +
   labs(x = "tamanho da cópia B (categoria)", y = "resíduo padronizado",
-       caption = legenda("Modelo escolhido (custo por chamada em 6 classes de pedaço), pinned, da CPU para a GPU, jobs aprovados; os 4 valores de K juntos. Resíduos em torno da linha do zero, sem tendência com o tamanho, indicam que o modelo captou a forma; o que sobra está discutido no texto.")) +
+       caption = legd("Pinned, da CPU para a GPU; os 4 valores de K juntos; tracejado em ±2. Linearidade: sem tendência com o tamanho.")) +
   tema_cmp223() + theme(axis.text.x = element_text(angle = 90, vjust = .5, hjust = 1))
 ggsave(file.path(fig, "M8-modelo-final-residuos.pdf"), pd, width = 10, height = 6.5)
 ggsave(file.path(fig, "M8-modelo-final-residuos.png"), pd, width = 10, height = 6.5, dpi = 150)
+pq <- ggplot(pdat, aes(sample = res)) + stat_qq(size = .4, alpha = .4) + stat_qq_line(colour = "#C60000") + facet_wrap(~host, ncol = 4) +
+  labs(x = "quantil teórico da normal", y = "quantil do resíduo padronizado",
+       caption = legd("Pinned, da CPU para a GPU. Normalidade: pontos sobre a reta; curva nas pontas = caudas pesadas.")) + tema_cmp223()
+ps <- ggplot(pdat, aes(ajustado / 1000, sqrt(abs(res)))) + geom_point(size = .4, alpha = .3) + facet_wrap(~host, ncol = 4, scales = "free_x") +
+  scale_x_continuous(limits = c(0, NA)) + scale_y_continuous(limits = c(0, NA)) +
+  labs(x = "tempo ajustado (ms)", y = "√|resíduo padronizado|",
+       caption = legd("Pinned, da CPU para a GPU. Escala-locação: faixa de altura constante = variância relativa constante, o que o peso 1/t² pretende.")) + tema_cmp223()
+# Resumo das 44 configurações: fração de resíduos além de ±2 (≈ 5% numa normal) e fração de pontos influentes (Cook > 4/n)
+rs <- diag_tab |> mutate(host = factor(host, rev(ordem)), conf = paste(memoria, ifelse(direcao == "H2D", "CPU→GPU", "GPU→CPU"))) |>
+  select(host, conf, `resíduos com |r| > 2 (%)` = frac_res_acima_2, `pontos com Cook > 4/n (%)` = frac_cook_acima_4n) |>
+  pivot_longer(-c(host, conf), names_to = "medida", values_to = "v")
+pr <- ggplot(rs, aes(100 * v, host, shape = conf, colour = conf)) + geom_vline(xintercept = 5, colour = "grey60", linetype = 2) +
+  geom_point(size = 2) + facet_wrap(~medida, ncol = 2) + scale_x_continuous(limits = c(0, NA)) +
+  scale_shape_manual(values = c(16, 17, 15, 4)) + scale_colour_manual(values = c("#C60000", "#7A0000", "#1E1E1E", "grey50")) +
+  labs(x = "% das médias de job da configuração", y = NULL, shape = NULL, colour = NULL,
+       caption = legd("As 44 configurações host × memória × direção. Tracejado em 5%: a fração de |r| > 2 esperada numa normal.")) +
+  tema_cmp223() + theme(legend.position = "bottom")
+for (x in list(list(pq, "M10-modelo-final-qq", 6.5), list(ps, "M11-modelo-final-escala-locacao", 6.5), list(pr, "M12-modelo-final-diagnostico-44", 6))) {
+  ggsave(file.path(fig, paste0(x[[2]], ".pdf")), x[[1]], width = 10, height = x[[3]])
+  ggsave(file.path(fig, paste0(x[[2]], ".png")), x[[1]], width = 10, height = x[[3]], dpi = 150)
+}
 
-# Figura da escolha: erro de previsão nos jobs retidos por modelo, cada configuração como ponto
+# Figura da escolha (R-024): a mesma população e a mesma agregação para todos os modelos. Ponto cinza = mediana de uma
+# configuração; vermelho = mediana de todas as médias de job retidas, com IC95% por bootstrap de jobs.
 ord_m <- comparacao$modelo
-pts <- bind_rows(fis_conf |> select(modelo, erro_mediano), comp_est |> select(modelo, erro_mediano)) |> mutate(modelo = factor(modelo, rev(ord_m)))
-pe <- ggplot(pts, aes(100 * erro_mediano, modelo)) + geom_jitter(height = .15, width = 0, size = 1, alpha = .5, colour = "grey40") +
-  geom_point(data = comparacao |> mutate(modelo = factor(modelo, rev(ord_m))), size = 3, colour = "#C60000") +
-  geom_text(data = comparacao |> mutate(modelo = factor(modelo, rev(ord_m))),
-            aes(label = paste0(virg(100 * erro_mediano), "% · ", fmtn(parametros), " parâmetros")), hjust = -0.15, vjust = -0.6, size = 3.2) +
+pts <- conf_med |> mutate(modelo = factor(modelo, rev(ord_m)))
+cmp <- comparacao |> mutate(modelo = factor(modelo, rev(ord_m)))
+pe <- ggplot(pts, aes(100 * med, modelo)) + geom_jitter(height = .15, width = 0, size = 1, alpha = .5, colour = "grey40") +
+  geom_errorbarh(data = cmp, aes(y = modelo, xmin = 100 * erro_inf, xmax = 100 * erro_sup), height = .3, colour = "#C60000", inherit.aes = FALSE) +
+  geom_point(data = cmp, aes(100 * erro_mediano), size = 3, colour = "#C60000") +
+  geom_text(data = cmp, aes(100 * erro_mediano, label = paste0(virg(100 * erro_mediano), "% · ", fmtn(parametros), " parâmetros")),
+            hjust = -0.15, vjust = -0.7, size = 2.5) +
   scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .12))) +
-  labs(x = "erro relativo mediano de previsão nos jobs que não entraram no ajuste (%)", y = NULL,
-       caption = legenda("Ponto cinza = uma configuração host × memória × direção (modelos físicos); vermelho = mediana e total de parâmetros. Ajuste nos jobs ímpares, erro nos pares. A tabela completa é só a lista das médias (não é modelo). Eixo desde zero.")) +
-  tema_cmp223()
-ggsave(file.path(fig, "M9-escolha-do-modelo.pdf"), pe, width = 10, height = 5)
-ggsave(file.path(fig, "M9-escolha-do-modelo.png"), pe, width = 10, height = 5, dpi = 150)
+  labs(x = "erro relativo de previsão nos jobs fora do ajuste (%)", y = NULL,
+       caption = NULL) +   # a legenda completa fica na legenda LaTeX (mesma população, bootstrap de jobs)
+  tema_cmp223(8.5) + theme(axis.text = element_text(size = 7.5), axis.title = element_text(size = 8))
+ggsave(file.path(fig, "M9-escolha-do-modelo.pdf"), pe, width = 5.4, height = 2.75)   # tamanho de impressão (largura do texto): letra de 7,5 pt
+ggsave(file.path(fig, "M9-escolha-do-modelo.png"), pe, width = 5.4, height = 2.75, dpi = 200)
 
 # Valores citados no texto (lidos por numeros.R)
 fr <- setNames(tabela_anova$frac, tabela_anova$termo)
@@ -133,7 +241,19 @@ v <- tribble(~macro, ~valor,
   "nMFVarHost", virg(100 * fr[["host"]]), "nMFVarHostB", virg(100 * fr[["host:Bf"]]), "nMFVarMem", virg(100 * fr[["memoria"]]),
   "nMFVarDir", virg(100 * fr[["direcao"]], 3), "nMFVarRes", virg(100 * fr[["Residuals"]], 3),
   "nMFVarTres", virg(100 * (fr[["Bf"]] + fr[["Kf"]] + fr[["Bf:Kf"]])),
-  "nMFTermosSig", as.character(sum(tabela_anova$p < .001, na.rm = TRUE)), "nMFTermos", as.character(sum(!is.na(tabela_anova$p))),
+  "nMFTermos", as.character(sum(tabela_anova$termo != "Residuals")), "nMFBoot", as.character(NBOOT),
+  "nMFPodaEstavelUm", virg(100 * mean(estab["um", ]), 0), "nMFPodaEstavelMil", virg(100 * mean(estab["mil", ]), 0),
+  "nMFVarBInf", virg(100 * tabela_anova$frac_inf[tabela_anova$termo == "Bf"], 2), "nMFVarBSup", virg(100 * tabela_anova$frac_sup[tabela_anova$termo == "Bf"], 2),
+  "nMFVarHostInf", virg(100 * tabela_anova$frac_inf[tabela_anova$termo == "host"]), "nMFVarHostSup", virg(100 * tabela_anova$frac_sup[tabela_anova$termo == "host"]),
+  "nMFLinhasRetidas", fmtn(nrow(comum)),
+  "nMFErroSeisInf", virg(100 * cm[["físico, pedaço em 6 classes"]]$erro_inf), "nMFErroSeisSup", virg(100 * cm[["físico, pedaço em 6 classes"]]$erro_sup),
+  "nMFErroHockneyConf", virg(100 * cm[["físico, 3 parâmetros (Hockney)"]]$erro_mediano_das_configuracoes),
+  "nMFErroSeisConf", virg(100 * cm[["físico, pedaço em 6 classes"]]$erro_mediano_das_configuracoes),
+  "nMFErroAnovaUmConf", virg(100 * cm[["ANOVA podada em 1%"]]$erro_mediano_das_configuracoes),
+  "nMFDiagResDoisMax", virg(100 * max(diag_tab$frac_res_acima_2)), "nMFDiagResDoisMediana", virg(100 * median(diag_tab$frac_res_acima_2)),
+  "nMFDiagCookMax", virg(100 * max(diag_tab$frac_cook_acima_4n)), "nMFDiagQQMin", virg(min(diag_tab$cor_qq), 2),
+  "nMFDiagPiorConf", { w <- diag_tab |> slice_max(frac_res_acima_2, n = 1)
+                       paste0(tools::toTitleCase(w$host), " ", w$memoria, " ", ifelse(w$direcao == "H2D", "CPU$\\rightarrow$GPU", "GPU$\\rightarrow$CPU")) },
   "nMFErroHockney", virg(100 * cm[["físico, 3 parâmetros (Hockney)"]]$erro_mediano),
   "nMFErroDuas", virg(100 * cm[["físico, pedaço em 2 classes"]]$erro_mediano),
   "nMFErroTres", virg(100 * cm[["físico, pedaço em 3 classes"]]$erro_mediano),
@@ -151,7 +271,7 @@ v <- tribble(~macro, ~valor,
   "nMFVenceAIC", as.character(cm[["físico, pedaço em 6 classes"]]$vence_aic),
   "nMFConf", as.character(nrow(por_conf)),
   "nMFBandaAIC", as.character(banda_aic),
-  "nMFFseis", as.character(sum(por_conf$F_6_vs_3cl < .001)),
+  "nMFFseis", as.character(sum(por_conf$p_6_vs_3cl < .001)), "nMFFtres", as.character(sum(por_conf$p_6_vs_3par < .001)),
   "nMFPiorConf", { w <- fis_conf |> filter(modelo == "físico, pedaço em 6 classes") |> slice_max(erro_mediano, n = 1)
                    paste0(tools::toTitleCase(w$host), " ", w$memoria, " ", ifelse(w$direcao == "H2D", "CPU$\\rightarrow$GPU", "GPU$\\rightarrow$CPU")) },
   "nMFPiorErro", virg(100 * max(fis_conf$erro_mediano[fis_conf$modelo == "físico, pedaço em 6 classes"])))
@@ -163,5 +283,6 @@ v <- bind_rows(v, tribble(~macro, ~valor,
   "nMFExAlfaGr", virg(al$est[al$classe == "1 MiB ou mais"], 1), "nMFExAlfaGrInf", virg(al$inf[al$classe == "1 MiB ou mais"], 1), "nMFExAlfaGrSup", virg(al$sup[al$classe == "1 MiB ou mais"], 1),
   "nMFExBeta", virg(ex$est[ex$termo == "beta (GB/s)"], 1), "nMFExBetaInf", virg(ex$inf[ex$termo == "beta (GB/s)"], 1), "nMFExBetaSup", virg(ex$sup[ex$termo == "beta (GB/s)"], 1)))
 write_csv(v |> mutate(origem = "modelo-final-*.csv (entrega-e3/R/modelo_final.R)"), file.path(tab, "modelo-final-valores.csv"))
-print(comparacao |> select(modelo, parametros, erro_mediano, erro_p90, vence_aic))
+print(comparacao |> select(modelo, parametros, erro_mediano, erro_inf, erro_sup, erro_mediano_das_configuracoes, vence_aic), width = 200)
+print(tabela_anova |> head(8)); print(rowMeans(estab)); print(summary(diag_tab))
 cat("MODELO_FINAL_OK\n")

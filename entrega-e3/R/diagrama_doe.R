@@ -52,8 +52,8 @@ cs <- bind_rows(
 ss <- tibble(x = 2.6, xend = 2.6, y = c(7.6, 5.6, 3.6), yend = c(7.0, 5.0, 3.1))
 p2 <- ggplot(cs) +
   geom_rect(aes(xmin = x - w / 2, xmax = x + w / 2, ymin = y - h / 2, ymax = y + h / 2, fill = escura), colour = NA) +
-  geom_text(aes(x, y + h / 2 - .22, label = titulo, colour = escura), fontface = "bold", size = 5, vjust = 1) +
-  geom_text(aes(x, y - .28, label = texto, colour = escura), size = 4.2, lineheight = .95, vjust = .5) +
+  geom_text(aes(x, y + h / 2 - .18, label = titulo, colour = escura), fontface = "bold", size = texto_slide * 15 / 14, vjust = 1) +
+  geom_text(aes(x, y - .3, label = texto, colour = escura), size = texto_slide, lineheight = .9, vjust = .5) +
   geom_segment(data = ss, aes(x = x, xend = xend, y = y, yend = yend), arrow = arrow(length = unit(2.5, "mm")), linewidth = .7, colour = "#C60000") +
   annotate("segment", x = 5.05, xend = 6.15, y = 2.3, yend = 6.5, arrow = arrow(length = unit(2.5, "mm")), colour = "grey40", linewidth = .5) +
   annotate("segment", x = 5.05, xend = 6.15, y = 1.8, yend = 3.0, arrow = arrow(length = unit(2.5, "mm")), colour = "grey40", linewidth = .5) +
@@ -61,5 +61,5 @@ p2 <- ggplot(cs) +
   scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "#1E1E1E"), guide = "none") +
   coord_cartesian(xlim = c(0.1, 10.7), ylim = c(0.8, 9.1), expand = FALSE) +
   theme_void() + theme(plot.background = element_rect(fill = "white", colour = NA), plot.margin = margin(2, 2, 2, 2))
-ggsave(file.path(out, "D1s-desenho-slide.png"), p2, width = 9, height = 5.6, dpi = 170)
+salva_slide(p2, file.path(out, "D1s-desenho-slide.png"), 8.3, 5.15)   # tamanho exato no slide 2; texto de 14 pt (R-026)
 cat("DIAGRAMA_OK\n")

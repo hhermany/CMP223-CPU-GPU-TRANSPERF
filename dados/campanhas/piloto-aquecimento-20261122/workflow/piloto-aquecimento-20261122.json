@@ -1,0 +1,112 @@
+{
+ "schema_version": 1,
+ "phase": "diagnostic",
+ "formal_authorized": false,
+ "campaign": "CMP223-E3-PILOTO-AQUECIMENTO",
+ "title": "Piloto para escolher o número de passadas de aquecimento (R) da campanha 3; não entra em nenhuma estimativa",
+ "label_prefix": "aquec",
+ "job_prefix": "cmp223-a-",
+ "registry": "registro-piloto-aquecimento.jsonl",
+ "protocol": "completion-sync-v3-integrity",
+ "decision_record": "docs/CADERNO-ETAPA3-PILOTO-P20.md (22/11/2026, plano registrado antes da coleta)",
+ "objetivo": [
+  "medir quantas passadas completas pela grade são necessárias para a 1ª repetição formal ficar no nível das demais"
+ ],
+ "escolha_dos_hosts": "beagle (Gen2, mais antigo), blaise (Gen3, P100), grace2 (Gen4, ARM), sirius e lunaris (AMD; na campanha de 28/10 a lunaris teve desvio negativo na 1ª repetição)",
+ "N": 30,
+ "warmup": 5,
+ "warmup_rounds": 5,
+ "warmup_rounds_nota": "5 passadas gravadas para observar; o R da campanha 3 sai da regra do caderno",
+ "B_bytes": [
+  1024,
+  4096,
+  16384,
+  65536,
+  262144,
+  1048576,
+  4194304,
+  16777216,
+  67108864,
+  268435456
+ ],
+ "seed_base": 3120000,
+ "seed_rule": "seed_base + índice + 100*seed_group; faixa 3120000 só para este piloto",
+ "J_per_platform": {
+  "beagle": 5,
+  "blaise": 5,
+  "sirius": 5,
+  "grace2": 5,
+  "lunaris": 5
+ },
+ "walltime": {
+  "seconds_by_node": {
+   "beagle": 2700,
+   "blaise": 1200,
+   "sirius": 600,
+   "grace2": 900,
+   "lunaris": 600
+  },
+  "reason": "Máximo observado no piloto × 1,3 + 120 s, arredondado a 5 min, entre 10 min e 2 h (QoS short)",
+  "extra_job_seconds": 300
+ },
+ "validation_snapshot": "/home/users/hhermany/cmp223-etapa3-runs/validacao-v32-20261121",
+ "controls": {
+  "allocation": "nó exclusivo, uma GPU, um job por vez por plataforma",
+  "cpu": "uma CPU permitida registrada e fixada; proximidade com a GPU não é afirmada",
+  "clock_and_power": "observados antes/depois; sem fixar clocks ou potência",
+  "trace": "off",
+  "independence": "não decorre dos IDs de job; inspecionar ordem e deriva temporal"
+ },
+ "platforms": {
+  "beagle": {
+   "partition": "beagle",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 5
+  },
+  "blaise": {
+   "partition": "blaise",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 11
+  },
+  "sirius": {
+   "partition": "sirius",
+   "backend": "hip",
+   "validation_node": "sirius",
+   "seed_group": 2
+  },
+  "grace2": {
+   "partition": "grace",
+   "backend": "cuda",
+   "validation_node": "cidia",
+   "seed_group": 8
+  },
+  "lunaris": {
+   "partition": "lunaris",
+   "backend": "hip",
+   "validation_node": "sirius",
+   "seed_group": 9
+  }
+ },
+ "preflight": {
+  "reference": "workflow/hosts-referencia.json"
+ },
+ "verificacao": {
+  "script": "scripts/verificar_medidas.py",
+  "versao": "verificacao-medidas-v1",
+  "R1": "reprova o job se mais de 10% das 160 condições têm tendência (|Spearman| > 0,467) ou dependência (|lag-1| > 2,576/√30), ambos a 1%",
+  "R2": "com 5 ou mais jobs anteriores do host: reprova se a média do job sai de [Q1−3·IQR, Q3+3·IQR] das médias anteriores em mais de 10% das condições",
+  "calibracao": "regras fixadas em 21/11/2026 sobre a campanha formal de 28/10 (8,1% dos jobs reprovados: 26 por R1, 12 por R2)",
+  "acao": "job reprovado fica arquivado e registrado (nada é apagado); o workload agenda um índice de reposição",
+  "reposicao_max_frac": 0,
+  "graficos": true
+ },
+ "extra_files": [
+  "scripts/verificar_medidas.py",
+  "scripts/preflight_host.py",
+  "workflow/hosts-referencia.json",
+  "analysis/graficos_verificacao_job.R",
+  "workflow/rscript-guix.sbatch"
+ ]
+}

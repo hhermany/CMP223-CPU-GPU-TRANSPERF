@@ -7,10 +7,14 @@ Falha se o deck:
   - tiver frases da receita de texto de IA que o autor rejeita (título-pergunta, "depende do tamanho",
     "como medimos", "do pior para o melhor", "a pergunta que faltou", "take away", "resultado central");
   - tiver texto do conteúdo abaixo de 14 pt (rodapé, número do slide e rótulo do topo, da identidade da E2, ficam de fora);
-  - perder a identidade da E2 (Arial, vermelho C60000, caixas 1E1E1E).
+  - perder a identidade da E2 (Arial, vermelho C60000, caixas 1E1E1E);
+  - tiver figura cuja letra projetada fique abaixo de 14 pt (achado R-026): cada figura de slide é salva com um
+    .fonte.json (tamanho do arquivo e menor letra, em entrega-e3/figuras/), e a letra projetada é a menor letra vezes a
+    largura colocada no slide dividida pela largura do arquivo.
 
 Uso: python3 scripts/conferir_slides.py [deck.pptx]. Só biblioteca padrão.
 """
+import json
 import re
 import sys
 import zipfile
@@ -43,9 +47,26 @@ def main(deck):
     if not 6 <= len(nomes) <= 8:
         erros.append(f'{len(nomes)} slides; o limite é de 6 a 8')
     tudo = ''
+    figs = RAIZ / 'entrega-e3' / 'figuras'
     for i, n in enumerate(nomes, 1):
         xml = z.read(n).decode('utf-8')
         tudo += xml
+        for pic in re.findall(r'<p:pic>.*?</p:pic>', xml, flags=re.S):
+            nome = unescape(re.search(r'<p:cNvPr [^>]*name="([^"]*)"', pic).group(1))
+            cx, cy = (int(v) for v in re.search(r'<a:ext cx="(\d+)" cy="(\d+)"', pic).groups())
+            lado = figs / re.sub(r'\.png$', '.fonte.json', nome)
+            if not lado.exists():
+                if nome.endswith('-slide.png'):
+                    erros.append(f'slide {i}: figura {nome} sem .fonte.json (letra projetada desconhecida)')
+                continue
+            f = json.loads(lado.read_text())
+            larg_in, alt_in = cx / 914400, cy / 914400
+            efetiva = f['menor_fonte_pt'] * larg_in / f['largura_in']
+            if efetiva < 13.95:
+                erros.append(f'slide {i}: figura {nome} com letra projetada de {efetiva:.1f} pt (mínimo 14)')
+            if abs((alt_in / larg_in) / (f['altura_in'] / f['largura_in']) - 1) > 0.02:
+                erros.append(f'slide {i}: figura {nome} distorcida (proporção diferente da salva)')
+            print(f'figura slide {i}: {nome}: letra projetada {efetiva:.1f} pt')
         textos = list(paragrafos(xml))
         corrido = ' '.join(re.sub(r'\s+', ' ', t) for t, _ in textos)
         if i == 1:

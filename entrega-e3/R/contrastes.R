@@ -66,28 +66,31 @@ graf(gk |> filter(memoria == "pinned", direcao == "H2D") |> mutate(K = factor(k)
      "G3-granularidade", "Mesmo tamanho total B, pinned, CPU→GPU; diferença pareada no mesmo job, média e IC95% entre jobs aprovados.")
 # Versões para slide: os mesmos três hosts da G4s (duas NVIDIA de gerações diferentes e uma AMD), um painel por host
 # lado a lado e fonte grande; os 11 hosts ficam no relatório e no material complementar.
-graf_slide <- function(d, cor, nome_cor, ytit, arq, legenda_txt, cores) {
-  nb <- sort(unique(d$bytes))
+graf_slide <- function(d, cor, nome_cor, ytit, arq, legenda_txt, cores, unidade, escala_y = 1, rot = names(cores)) {
+  nb <- sort(unique(d$bytes)); div <- if (unidade == "MiB") 2^20 else 2^10
   d <- d |> filter(host %in% c("cidia", "grace2", "sirius")) |>
-    mutate(tam = factor(rot(bytes), levels = rot(nb)), host = factor(host, intersect(ordem_hw, c("cidia", "grace2", "sirius"))))
+    mutate(tam = factor(nb[match(bytes, nb)] / div, levels = nb / div), host = factor(host, intersect(ordem_hw, c("cidia", "grace2", "sirius"))),
+           across(c(dif_us, ic_inf, ic_sup), ~ .x / escala_y))
+  marcas <- as.character(nb[c(1, ceiling(length(nb) / 2), length(nb))] / div)
   p <- ggplot(d, aes(tam, dif_us, colour = .data[[cor]], group = .data[[cor]])) +
     geom_hline(yintercept = 0, colour = "grey30") +
     geom_ribbon(aes(ymin = ic_inf, ymax = ic_sup, fill = .data[[cor]]), alpha = .25, colour = NA) +
-    geom_line(aes(linetype = .data[[cor]]), linewidth = .8) + geom_point(aes(shape = .data[[cor]]), size = 1.8) +
-    facet_wrap(~ host, scales = "free_y", ncol = 3) +
-    scale_y_continuous(expand = expansion(mult = c(0, .08))) + expand_limits(y = 0) +
-    scale_colour_manual(values = cores) + scale_fill_manual(values = cores) +
-    scale_linetype_manual(values = setNames(c("solid", "22", "dotted")[seq_along(cores)], names(cores))) +
-    scale_shape_manual(values = setNames(c(16, 17, 15)[seq_along(cores)], names(cores))) +
-    labs(x = "tamanho total B", y = ytit, colour = nome_cor, fill = nome_cor, linetype = nome_cor, shape = nome_cor, caption = legenda(legenda_txt, largura = 70)) +
-    tema_cmp223(13) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
-  ggsave(file.path(fig, paste0(arq, ".png")), p, width = 7, height = 4.6, dpi = 170)
+    geom_line(aes(linetype = .data[[cor]]), linewidth = .9) + geom_point(aes(shape = .data[[cor]]), size = 2.2) +
+    facet_wrap(~ host, scales = "free_y", ncol = 3, labeller = as_labeller(function(h) paste0(toupper(substr(h, 1, 1)), substring(h, 2)))) +
+    scale_x_discrete(breaks = marcas) +
+    scale_y_continuous(expand = expansion(mult = c(0, .08)), n.breaks = 4) + expand_limits(y = 0) +
+    scale_colour_manual(values = cores, labels = rot) + scale_fill_manual(values = cores, labels = rot) +
+    scale_linetype_manual(values = setNames(c("solid", "22", "dotted")[seq_along(cores)], names(cores)), labels = rot) +
+    scale_shape_manual(values = setNames(c(16, 17, 15)[seq_along(cores)], names(cores)), labels = rot) +
+    labs(x = paste0("tamanho total B (", unidade, ")"), y = ytit, colour = nome_cor, fill = nome_cor, linetype = nome_cor, shape = nome_cor,
+         caption = legenda_txt) +
+    tema_slide()
+  salva_slide(p, file.path(fig, paste0(arq, ".png")), 5.85, 3.55)   # tamanho exato no slide 6 (R-026)
 }
-graf_slide(mem |> filter(k == 1, bytes >= 1048576), "direcao", "direção", "pageable − pinned (µs)", "G1s-memoria-slide",
-           "K = 1; IC95% entre jobs. Acima de zero: pinned mais rápida. Os 11 hosts: relatório.",
-           c(H2D = "#C60000", D2H = "#1E1E1E"))
+graf_slide(mem |> filter(k == 1, bytes >= 1048576), "direcao", "direção", "pageable − pinned (ms)", "G1s-memoria-slide",
+           "K = 1; IC95% entre jobs; acima de 0: pinned mais rápida", c(H2D = "#C60000", D2H = "#1E1E1E"), "MiB", 1000,
+           c(H2D = "CPU→GPU", D2H = "GPU→CPU"))
 graf_slide(gk |> filter(memoria == "pinned", direcao == "H2D", bytes <= 262144) |> mutate(K = factor(k)), "K", "K",
            "K chamadas − 1 chamada (µs)", "G3s-granularidade-slide",
-           "Mesmo B, pinned, CPU→GPU; IC95% entre jobs. Os 11 hosts: relatório.",
-           c("4" = "grey55", "16" = "#C60000", "64" = "#1E1E1E"))
+           "pinned, CPU→GPU; IC95% entre jobs", c("4" = "grey55", "16" = "#C60000", "64" = "#1E1E1E"), "KiB")
 cat("CONTRASTES_OK\n")

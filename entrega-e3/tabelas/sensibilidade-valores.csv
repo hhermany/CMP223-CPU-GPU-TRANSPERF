@@ -1,0 +1,10 @@
+macro,valor,origem
+nSensDeltaMaxAbs,"4,44",sensibilidade-aprovados-todos.csv (entrega-e3/R/sensibilidade_aprovados.R)
+nSensDeltaMaxSinal,"-4,44",sensibilidade-aprovados-todos.csv (entrega-e3/R/sensibilidade_aprovados.R)
+nSensDeltaMaxHost,Lunaris,sensibilidade-aprovados-todos.csv (entrega-e3/R/sensibilidade_aprovados.R)
+nSensDeltaMaxCond,"pageable, CPU$\rightarrow$GPU, 1~MiB, K = 4",sensibilidade-aprovados-todos.csv (entrega-e3/R/sensibilidade_aprovados.R)
+nSensCondAcimaUm,18,sensibilidade-aprovados-todos.csv (entrega-e3/R/sensibilidade_aprovados.R)
+nSensCondForaIC,21,sensibilidade-aprovados-todos.csv (entrega-e3/R/sensibilidade_aprovados.R)
+nSensCondTotal,1.760,sensibilidade-aprovados-todos.csv (entrega-e3/R/sensibilidade_aprovados.R)
+nSensMedianaAbs,"0,04",sensibilidade-aprovados-todos.csv (entrega-e3/R/sensibilidade_aprovados.R)
+nSensPorHost,"Beagle -0,41%; Draco3 0,51%; Blaise -1,46%; Cidia -1,14%; Hype5 -0,80%; Saude 1,74%; Grace2 -0,14%; Lunaris -4,44%; Poti2 -1,09%; Tupi4 -0,63%",sensibilidade-aprovados-todos.csv (entrega-e3/R/sensibilidade_aprovados.R)

@@ -1,0 +1,24 @@
+{
+  "commit": "4c0f2b1694bbfde451ad857046fc9823286e3e54",
+  "branch": "etapa3",
+  "files": {
+    "benchmark/v3/gpu_transfer_benchmark.cu": "f14b9a329440d08db4c4f04ec35ba66d915e1f6ade7c8c06b97f6dd4f3bd9179",
+    "benchmark/v3/gpu_transfer_benchmark_hip.cpp": "eb4f7bbd18e07a1db481ece41af8f34cf914330d1315f910338e949ddafdb639",
+    "benchmark/v3/README.md": "d1d99fd2c24e27b7db390649ce39bfec51cb0bbe2e3dd1ac1906694dca1d4d16",
+    "scripts/executar_piloto_v3.py": "05219fc65deb7e4013ab6e69a0965fe7a2f60acfe06638585b87e1b233474b06",
+    "scripts/rastreio_piloto_v3.py": "8b68adb9bd62bf3621fde621b74e5c4697aeb8af1e1d4146cc853f979139f06e",
+    "scripts/coletar_campanha.py": "9b4666d66e25e730c0e992d58f1f37be1d86cfd895603f1a8ba8ea9c781852f1",
+    "scripts/submeter_piloto_v3.py": "f7668ce290a8978c79cf7f71e7957d4d65c156f8563e0b3aa3da5e85d4b7bf54",
+    "scripts/estado_piloto_v3.py": "fcbb55ec3a03cfc70e7101e48ba88bad445c1fa0729baee7d4eeedf0efb97e97",
+    "scripts/hosts_auto.py": "13901fa539f56c50effabda8e56169d76146632645b1a2f6c59c205155a5a656",
+    "scripts/preflight_host.py": "9e0ad6bda818d3cce838c8999ab308fe26fd1d571001c4bc14d13eb3ac6f9973",
+    "workflow/piloto-aquecimento-20261122.json": "e9d6d4f5a3c96b6736e6505cbf975a61094ebd2d061f0ba7804d3dc9a53d01f1",
+    "workflow/liberacao-piloto-aquecimento-20261122.json": "eb967a3ba49f3e48c7197bbbd5628b3f88fa4ae9a89c5ea5b14f7a45e380d808",
+    "scripts/verificar_medidas.py": "b1c870b59d2af9086db25d36fa366fcd51e703260100ecee60f33d22732bc594",
+    "workflow/hosts-referencia.json": "75907eca3c57b27611364980c77d2bf1ba1d0656bda034af1543050ee49cdcf3",
+    "analysis/graficos_verificacao_job.R": "667861cb4d4b6e081e9e77aa40b301ace67407d4d561ef142d3f9d75885da033",
+    "workflow/rscript-guix.sbatch": "a39b815660296172430e2f155131d0899548d606d7ced8bf7ea3d43a6e67316f",
+    "entrega-e3/R/tema.R": "e9b03db2708490b4174e34116980db100a830ed0c5f8e0cd644b966163f3fac0",
+    "hosts.json": "6957a1e6e4ba259096ad7df91c67569fb8289d8f3a7a0e14345aa35f1f4fdde4"
+  }
+}

@@ -95,7 +95,7 @@ eixo_t <- function(x) sapply(x, function(v) if (is.na(v)) NA else if (v == 0) "0
 f10 <- function(m, dd, tamanhos, titulo, tt = 2.5) {
   d <- g |> filter(memoria == m, direcao == dd, bytes %in% tamanhos) |> group_by(bytes) |>
     mutate(dif = media - min(media), y = factor(paste(host, bytes), levels = paste(host, bytes)[order(-rank)]),
-           txt = ifelse(rank == 1, paste0(fmt_t(media), "  (1º)"), paste0(fmt_t(media), "  (+", fmt_t(dif), ")")),
+           txt = ifelse(rank == 1, paste0(fmt_t(media), " (1º)"), paste0(fmt_t(media), " (+", fmt_t(dif), ")")),
            lider = ifelse(grupo == 1, "1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)", "demais"),
            painel = factor(paste("B =", rot(bytes)), levels = paste("B =", rot(sort(unique(bytes)))))) |> ungroup()
   j <- pj |> filter(k == 1, memoria == m, direcao == dd, bytes %in% tamanhos, !reprovado) |>
@@ -125,7 +125,7 @@ tres <- c(4096, 2^20, max(g$bytes))
 f10m <- function(dd, tamanhos, titulo, tt = 2.4) {
   d <- g |> filter(direcao == dd, bytes %in% tamanhos) |> group_by(memoria, bytes) |>
     mutate(dif = media - min(media), y = factor(paste(host, memoria, bytes), levels = paste(host, memoria, bytes)[order(-rank)]),
-           txt = ifelse(rank == 1, paste0(fmt_t(media), "  (1º)"), paste0(fmt_t(media), "  (+", fmt_t(dif), ")")),
+           txt = ifelse(rank == 1, paste0(fmt_t(media), " (1º)"), paste0(fmt_t(media), " (+", fmt_t(dif), ")")),
            lider = ifelse(grupo == 1, "1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)", "demais")) |>
     ungroup() |>
     mutate(painel = factor(paste0(memoria, ", B = ", rot(bytes)),
@@ -153,9 +153,18 @@ f10m <- function(dd, tamanhos, titulo, tt = 2.4) {
                            "São 11 barras, uma acima do limite de 10 da Aula 19: são os 11 hosts do estudo.", largura = 120)) +
     tema_cmp223(9) + theme(panel.grid.major.y = element_blank())
 }
-p10 <- f10m("H2D", tres, "Quanto tempo cada host leva para copiar CPU→GPU (K = 1): memória pinned (em cima) e pageable (embaixo)")
-ggsave(file.path(out, "F10-tempo-3-tamanhos.pdf"), p10, width = 12, height = 8.2, device = cairo_pdf)
-ggsave(file.path(out, "F10-tempo-3-tamanhos.png"), p10, width = 12, height = 8.2, dpi = 170)
+# Salva no tamanho em que entra no relatório (largura do texto, 5,4 × 3,6 pol), com a letra definida em pontos: na
+# versão anterior (12 × 8,2 pol reduzida à largura do texto) o texto saía com cerca de 3 pt (achado R-026). Título e
+# legenda longa ficam na legenda LaTeX.
+p10 <- f10m("H2D", tres, NULL, tt = 6.3 / .pt) + labs(caption = NULL, x = "tempo médio (o mesmo tamanho tem a mesma escala nas duas memórias; a partir de zero)") +
+  scale_fill_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = "#C60000", "demais" = "grey70"),
+                    labels = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = "1º grupo: sem diferença detectada para o líder", "demais" = "demais")) +
+  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 2.45)), n.breaks = 3, labels = eixo_t) +
+  theme(text = element_text(size = 7), axis.text = element_text(size = 6.5), axis.title = element_text(size = 7), strip.text = element_text(size = 7),
+        legend.text = element_text(size = 7), legend.key.size = unit(3, "mm"), legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(1, "mm"),
+        panel.spacing = unit(2, "mm"), plot.margin = margin(1, 3, 1, 1), panel.grid.minor = element_blank())
+ggsave(file.path(out, "F10-tempo-3-tamanhos.pdf"), p10, width = 5.4, height = 3.6, device = cairo_pdf)
+ggsave(file.path(out, "F10-tempo-3-tamanhos.png"), p10, width = 5.4, height = 3.6, dpi = 300)
 # Tabela do 1º grupo em cada tamanho, memória e direção (K = 1): a resposta "qual host é melhor" nos 10 tamanhos.
 # Líder em negrito; depois, os hosts sem diferença detectada para ele (Welch, Holm nos 55 pares), na ordem do ranking.
 nm <- c(beagle = "Beagle", draco3 = "Draco3", blaise = "Blaise", cidia = "Cidia", hype5 = "Hype5", saude = "Saude",
@@ -189,13 +198,13 @@ for (m in c("pinned", "pageable")) for (dd in c("H2D", "D2H"))
 invisible(dev.off())
 # Versão para slide (feedback da E2: "fonte muito pequena"): o mesmo gráfico, texto maior, sem título e sem legenda
 # longa (vão no título do slide e nas notas). Tempo a partir de zero e IC iguais aos da F10.
-p10s <- f10("pinned", "H2D", tres, NULL, tt = 4.4) + labs(caption = NULL, x = "tempo médio (cada painel na sua escala, a partir de zero)") +
+p10s <- f10("pinned", "H2D", tres, NULL, tt = texto_slide) + labs(caption = NULL, x = "tempo médio (cada painel na sua escala, a partir de zero)") +
   scale_fill_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = "#C60000", "demais" = "grey70"),
                     labels = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = "1º grupo: sem diferença detectada para o líder", "demais" = "demais")) +
-  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 1.3)), n.breaks = 3,
+  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 3.3)), n.breaks = 3,
                      labels = function(x) sapply(x, function(v) if (is.na(v)) NA else if (v == 0) "0" else if (v >= 1000) paste(formatC(v / 1000, format = "fg", decimal.mark = ","), "ms") else paste(formatC(v, format = "fg", decimal.mark = ","), "µs"))) +
-  tema_cmp223(16) + theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
-suppressMessages(ggsave(file.path(out, "F10s-tempo-3-tamanhos-slide.png"), p10s, width = 13, height = 5.6, dpi = 170))
+  tema_slide() + theme(panel.grid.major.y = element_blank())
+suppressMessages(salva_slide(p10s, file.path(out, "F10s-tempo-3-tamanhos-slide.png"), 11.85, 4.6))   # tamanho exato no slide 4 (largura = colocação em gerar_slides_e3.py)
 # Atlas: os 10 tamanhos, para cada memória × direção (uma página cada).
 cairo_pdf(file.path(out, "A10-tempo-todos-tamanhos.pdf"), width = 14, height = 9, onefile = TRUE)
 for (m in c("pinned", "pageable")) for (dd in c("H2D", "D2H"))

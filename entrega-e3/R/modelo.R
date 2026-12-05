@@ -3,16 +3,19 @@
 #  - unidade: média de cada job aprovado em cada condição (B, K), por host × memória × direção;
 #  - ajuste por mínimos quadrados ponderados, peso 1/t² (erro relativo constante; remédio da heterocedasticidade);
 #  - ajuste nos jobs de índice ímpar, erro de previsão nos de índice par (validação fora do ajuste);
-#  - IC95% dos coeficientes (confint), R² e R² ajustado (só como descrição: R² não valida o modelo);
+#  - IC95% dos coeficientes com erro-padrão robusto agrupado por job (as condições de um job são dependentes; R-022),
+#    R² e R² ajustado (só como descrição: R² não valida o modelo);
 #  - diagnóstico dos resíduos padronizados: × tamanho (linearidade), Q-Q (normalidade), escala-locação (variância),
 #    × ordem de execução do job (independência);
-#  - host como fator categórico: interação (k + bytes) × host contra o aditivo, teste F entre aninhados e AIC;
-#  - memória pageable: um regime contra dois regimes de tamanho (corte escolhido por AIC nos jobs de ajuste), teste F;
-#  - exemplo de uso: intervalo de predição contra IC da média num tamanho dentro da faixa medida.
+#  - host como fator categórico: interação (k + bytes) × host contra o aditivo, teste de Wald robusto por job e AIC;
+#  - memória pageable: um regime contra dois regimes de tamanho (corte escolhido por AIC nos jobs de ajuste), Wald robusto;
+#  - exemplo de uso: IC da média (robusto por job) contra intervalo de predição da média de um novo job (R-025: as
+#    linhas são médias de job, então o intervalo prevê a média de 30 cópias de um job novo, não uma cópia isolada).
 # Uso: Rscript entrega-e3/R/modelo.R <dir-verificacao> <hardware.csv> <tabelas> <figuras>
 invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))
 suppressMessages({library(readr); library(dplyr); library(tidyr); library(ggplot2)})
-source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "tema.R"))
+aqui <- dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)))
+source(file.path(aqui, "tema.R")); source(file.path(aqui, "inferencia_job.R"))   # IC e testes robustos por job (R-022)
 a <- commandArgs(trailingOnly = TRUE); ver <- a[1]; ordem <- read_csv(a[2], show_col_types = FALSE)$host; tab <- a[3]; fig <- a[4]
 ok <- read_csv(file.path(ver, "verificacao-jobs.csv"), show_col_types = FALSE) |> filter(!reprovado) |> select(host, indice)
 mj <- read_csv(file.path(ver, "verificacao-amostras.csv.gz"), show_col_types = FALSE) |>
@@ -20,10 +23,19 @@ mj <- read_csv(file.path(ver, "verificacao-amostras.csv.gz"), show_col_types = F
   group_by(host, indice, memoria, direcao, bytes, k) |> summarise(us = mean(ms) * 1000, .groups = "drop") |>
   mutate(ajuste = indice %% 2 == 1)
 ajusta <- function(d) lm(us ~ k + bytes, data = d, weights = 1 / us^2)
+# IC da média com erro-padrão robusto por job; intervalo de predição da MÉDIA DE UM JOB NOVO (R-025): variância do
+# ajuste + variância residual das médias de job com o peso do ponto (1/t²), t de G − 1 graus de liberdade.
+faixas_job <- function(f, job, nd) {
+  X <- model.matrix(delete.response(terms(f)), nd)[, !is.na(coef(f)), drop = FALSE]; b <- coef(f)[!is.na(coef(f))]
+  V <- vcov_job(f, job); fit <- drop(X %*% b); se <- sqrt(rowSums((X %*% V) * X)); G <- length(unique(job)); q <- qt(.975, G - 1)
+  s2 <- sum(weights(f) * residuals(f)^2) / f$df.residual; sp <- sqrt(se^2 + s2 * fit^2)
+  data.frame(fit = fit, ic_inf = fit - q * se, ic_sup = fit + q * se, ip_inf = fit - q * sp, ip_sup = fit + q * sp)
+}
 
 # 1. Coeficientes, IC, R² e erro de previsão nos jobs retidos
 coefs <- mj |> group_by(host, memoria, direcao) |> group_modify(function(g, key) {
-  f <- ajusta(g |> filter(ajuste)); ci <- suppressMessages(confint(f)); s <- summary(f)
+  tr <- g |> filter(ajuste); f <- ajusta(tr); s <- summary(f)
+  ci <- ic_job(f, tr$indice); ci <- as.matrix(ci[, c("inf", "sup")]) |> `rownames<-`(ci$termo)
   te <- g |> filter(!ajuste); er <- abs(predict(f, te) - te$us) / te$us
   tibble(n_ajuste = sum(g$ajuste), n_retidos = nrow(te),
          c0_us = coef(f)[["(Intercept)"]], c0_inf = ci["(Intercept)", 1], c0_sup = ci["(Intercept)", 2],
@@ -90,8 +102,9 @@ for (x in list(list(p1, "M1-residuo-por-tamanho"), list(p2, "M2-residuo-qq"), li
 inter <- mj |> filter(ajuste) |> mutate(host = factor(host)) |> group_by(memoria, direcao) |> group_modify(function(g, key) {
   m_ad <- lm(us ~ k + bytes + host, data = g, weights = 1 / us^2)
   m_in <- lm(us ~ (k + bytes) * host, data = g, weights = 1 / us^2)
-  av <- anova(m_ad, m_in)
-  tibble(F = av$F[2], gl_num = av$Df[2], gl_den = av$Res.Df[2], p = av$`Pr(>F)`[2],
+  extra <- setdiff(names(coef(m_in))[!is.na(coef(m_in))], names(coef(m_ad)))
+  w <- wald_job(m_in, paste(g$host, g$indice), restricao_zero(m_in, extra))   # cluster = job (host + índice)
+  tibble(F = w[["F"]], gl_num = w[["gl_num"]], gl_den = w[["gl_den"]], p = w[["p"]],
          AIC_aditivo = AIC(m_ad), AIC_interacao = AIC(m_in), r2aj_aditivo = summary(m_ad)$adj.r.squared, r2aj_interacao = summary(m_in)$adj.r.squared)
 }) |> ungroup()
 write_csv(inter, file.path(tab, "modelo-interacao-host.csv"))
@@ -102,23 +115,22 @@ reg <- mj |> filter(ajuste, memoria == "pageable") |> group_by(host, direcao) |>
   m1 <- ajusta(g)
   cand <- lapply(cortes, function(cc) { g$grande <- g$bytes >= cc; list(cc = cc, m = lm(us ~ (k + bytes) * grande, data = g, weights = 1 / us^2)) })
   best <- cand[[which.min(sapply(cand, function(x) AIC(x$m)))]]
-  av <- anova(m1, best$m)
-  tibble(corte_bytes = best$cc, AIC_um = AIC(m1), AIC_dois = AIC(best$m), F = av$F[2], p = av$`Pr(>F)`[2])
+  extra <- setdiff(names(coef(best$m))[!is.na(coef(best$m))], names(coef(m1)))
+  w <- wald_job(best$m, g$indice, restricao_zero(best$m, extra))
+  tibble(corte_bytes = best$cc, AIC_um = AIC(m1), AIC_dois = AIC(best$m), F = w[["F"]], p = w[["p"]])
 }) |> ungroup()
 write_csv(reg, file.path(tab, "modelo-regimes-pageable.csv"))
 
 # 5. Uso: IC da média contra intervalo de predição (Aula 24), pinned H2D K = 1, num tamanho dentro da faixa (64 KiB)
 uso <- mj |> filter(memoria == "pinned", direcao == "H2D") |> group_by(host) |> group_modify(function(g, key) {
-  f <- ajusta(g); nd <- data.frame(k = 1, bytes = 65536)
-  ic <- predict(f, nd, interval = "confidence", weights = 1 / predict(f, nd)^2)
-  ip <- predict(f, nd, interval = "prediction", weights = 1 / predict(f, nd)^2)
+  f <- ajusta(g); nd <- data.frame(k = 1, bytes = 65536); b <- faixas_job(f, g$indice, nd)
   med <- mean(g$us[g$bytes == 65536 & g$k == 1])
-  tibble(previsto_us = ic[1], ic_inf = ic[2], ic_sup = ic[3], ip_inf = ip[2], ip_sup = ip[3], medido_media_us = med)
+  tibble(previsto_us = b$fit, ic_inf = b$ic_inf, ic_sup = b$ic_sup, ip_inf = b$ip_inf, ip_sup = b$ip_sup, medido_media_us = med)
 }) |> ungroup()
 write_csv(uso, file.path(tab, "modelo-predicao-64KiB.csv"))
 # 5b. Figura do modelo em uso (Aula 24, slide 20; anotação de 25/11: "bom modelo para as medições dos 11 hosts"):
-#     pontos = média de cada job aprovado; linha = modelo ajustado; faixa escura = IC95% da média; faixa clara =
-#     intervalo de predição de 95% (próxima cópia). Só dentro da faixa medida. Pinned, CPU→GPU, um painel por host.
+#     pontos = média de cada job aprovado; linha = modelo ajustado; faixa escura = IC95% da média (robusto por job);
+#     faixa clara = intervalo de predição de 95% da média de um job novo (30 cópias), não de uma cópia isolada (R-025). Só dentro da faixa medida. Pinned, CPU→GPU, um painel por host.
 #     M5: tempo × B com K = 1, de 1 MiB a 256 MiB (regime do enlace: inclinação = 1/β), eixos a partir de zero.
 #     M6: tempo × K com B = 1 KiB (regime das chamadas: inclinação = α), eixos a partir de zero.
 banda <- function(dados, grade, xvar, escala) {
@@ -127,13 +139,12 @@ banda <- function(dados, grade, xvar, escala) {
     g <- g |> mutate(cls = factor(pmin(pmax(round(log(bytes / k / 1024, 4)), 0), 5), levels = 0:5))
     f <- lm(us ~ k:cls + bytes, data = g, weights = 1 / us^2)
     nd <- grade |> mutate(cls = factor(pmin(pmax(round(log(bytes / k / 1024, 4)), 0), 5), levels = 0:5))
-    pf <- predict(f, nd); w <- 1 / pf^2
-    ic <- predict(f, nd, interval = "confidence"); ip <- predict(f, nd, interval = "prediction", weights = w)
-    tibble(nd, fit = ic[, 1], ic_inf = ic[, 2], ic_sup = ic[, 3], ip_inf = ip[, 2], ip_sup = ip[, 3])
+    b <- faixas_job(f, g$indice, nd)
+    tibble(nd, fit = b$fit, ic_inf = b$ic_inf, ic_sup = b$ic_sup, ip_inf = b$ip_inf, ip_sup = b$ip_sup)
   }) |> ungroup() |> mutate(across(c(fit, ic_inf, ic_sup, ip_inf, ip_sup), ~ .x / escala), host = factor(host, ordem))
 }
 ph <- mj |> filter(memoria == "pinned", direcao == "H2D")
-legm <- function(...) legenda(..., "Pinned, CPU→GPU, jobs aprovados; modelo corrigido (custo por chamada por classe de tamanho do pedaço), ajuste ponderado (peso 1/t²) com todos os jobs. Ponto = média de um job; linha = modelo; faixa escura = IC95% da média; faixa clara = intervalo de predição de 95% para a próxima cópia. Só dentro da faixa medida.", largura = 120)
+legm <- function(...) legenda(..., "Pinned, CPU→GPU, jobs aprovados; modelo corrigido (custo por chamada por classe de tamanho do pedaço), ajuste ponderado (peso 1/t²) com todos os jobs. Ponto = média de um job (30 cópias); linha = modelo; faixa escura = IC95% da média, com erro-padrão robusto por job; faixa clara = intervalo de predição de 95% para a média de um job novo, não para uma cópia isolada. Só dentro da faixa medida.", largura = 120)
 g5 <- banda(ph, data.frame(k = 1, bytes = seq(2^20, 2^28, length.out = 60)), "bytes", 1000) |> mutate(MiB = bytes / 2^20)
 p5 <- ggplot(g5, aes(MiB)) +
   geom_ribbon(aes(ymin = pmax(ip_inf, 0), ymax = ip_sup), fill = "#F4B6B6") + geom_ribbon(aes(ymin = pmax(ic_inf, 0), ymax = ic_sup), fill = "#C60000", alpha = .5) +
@@ -191,8 +202,11 @@ pc <- mj |> filter(memoria == "pinned") |>
   mutate(cls = factor(pmin(pmax(round(log(bytes / k / 1024, 4)), 0), 5))) |> group_by(host, direcao) |> group_modify(function(g, key) {
   tr <- g |> filter(ajuste); te <- g |> filter(!ajuste)
   m0 <- lm(us ~ k + bytes, data = tr, weights = 1 / us^2); m1 <- lm(us ~ k:cls + bytes, data = tr, weights = 1 / us^2)
-  er <- function(m) median(abs(predict(m, te) - te$us) / te$us); av <- anova(m0, m1)
-  tibble(erro_3par = er(m0), erro_pedaco = er(m1), AIC_3par = AIC(m0), AIC_pedaco = AIC(m1), F = av$F[2], p = av$`Pr(>F)`[2],
+  er <- function(m) median(abs(predict(m, te) - te$us) / te$us)
+  ma <- lm(us ~ k:cls + bytes, data = g, weights = 1 / us^2)   # teste com todos os jobs: com só os ímpares, faltam jobs para a matriz robusta
+  nk <- grep("^k:cls", names(coef(ma))[!is.na(coef(ma))], value = TRUE)
+  w <- wald_job(ma, g$indice, restricao_iguais(ma, lapply(nk[-1], function(x) c(x, nk[1]))))   # α iguais = 3 parâmetros
+  tibble(erro_3par = er(m0), erro_pedaco = er(m1), AIC_3par = AIC(m0), AIC_pedaco = AIC(m1), F = w[["F"]], p = w[["p"]],
          frac_res2_3par = mean(abs(rstandard(m0)) > 2), frac_res2_pedaco = mean(abs(rstandard(m1)) > 2))
 }) |> ungroup()
 write_csv(pc, file.path(tab, "modelo-pedaco-comparacao.csv"))
