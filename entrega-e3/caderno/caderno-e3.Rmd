@@ -306,7 +306,7 @@ read_csv(p(file.path(params$tab, "custo-por-pedaco-faixas.csv")), show_col_types
 
 # 7b. O modelo do experimento (Aula 25, 30/11: "construir o modelo é o mais importante da disciplina")
 
-Qual equação explica o tempo de uma cópia a partir dos fatores, com o menor número de parâmetros que basta? Duas famílias, validadas da mesma forma (ajuste nos jobs ímpares, erro de previsão nos pares): a **estatística** (ANOVA em log t, fatores como categorias, poda pela fração da variação) e a **física** (custo fixo + custo por chamada + bytes/banda, por host × memória × direção, peso 1/t²), sem e com o custo por chamada dependente do tamanho do pedaço B/K (`entrega-e3/R/modelo_final.R`).
+Qual equação explica o tempo de uma cópia a partir dos fatores, com o menor número de parâmetros que basta? Duas famílias, validadas da mesma forma (ajuste nos jobs ímpares, erro de previsão nos pares): a **estatística** (ANOVA em log t, fatores como categorias, poda pela fração da variação) e a **física** (custo fixo + custo por chamada + bytes/banda, por host × memória × direção, peso 1/t²), sem e com o custo por chamada dependente do tamanho do pedaço B/K e, na validação de 05/12, com o custo extra da cópia pequena e um segundo regime de banda, escolhidos por uma regra fixa (`entrega-e3/R/modelo_final.R`).
 
 ```{r modelo-final}
 # R-022: as 160 linhas de um job não são independentes; no lugar de F e p linha a linha, IC95% por bootstrap de jobs.
@@ -319,7 +319,13 @@ tab("modelo-final-comparacao.csv") |> transmute(modelo, familia, parametros, `m�
   `erro p90 (%)` = v(100 * erro_p90, 1), `mediana das configurações (%)` = v(100 * erro_mediano_das_configuracoes, 1),
   `menor AIC (descritivo)` = vence_aic) |> knitr::kable(caption = "Comparação dos modelos nos jobs que não entraram no ajuste (mesma população)")
 tab("modelo-final-testes-wald.csv") |> summarise(configuracoes = n(), `rejeita 3 classes (p < 0,05)` = sum(p_6_vs_3cl < .05),
-  `rejeita 3 parâmetros (p < 0,05)` = sum(p_6_vs_3par < .05)) |> knitr::kable(caption = "Wald com erro-padrão robusto agrupado por job")
+  `rejeita 3 parâmetros (p < 0,05)` = sum(p_6_vs_3par < .05), `confirma cópia pequena (p < 0,05)` = sum(p_peq < .05),
+  `confirma regime de banda (p < 0,05)` = sum(p_banda < .05)) |> knitr::kable(caption = "Wald com erro-padrão robusto agrupado por job")
+# 05/12: a regra de entrada dos dois termos novos e a escolha dos limites (menor erro nos jobs retidos)
+tab("modelo-final-passos.csv") |> mutate(across(starts_with("ganho"), ~ v(100 * .x, 2))) |>
+  knitr::kable(caption = paste("Ganho de cada passo, em pontos percentuais do erro mediano; entra com", nm("nMFRegra"), "ponto ou mais"))
+tab("modelo-final-limiares.csv") |> transmute(termo, limite = ifelse(limite_bytes < 2^20, paste(limite_bytes / 1024, "KiB"), paste(limite_bytes / 2^20, "MiB")),
+  `erro mediano (%)` = v(100 * erro_mediano, 2), `AMD (%)` = v(100 * erro_amd, 2)) |> knitr::kable(caption = "Escolha dos limites dos dois termos")
 tab("modelo-final-coeficientes.csv") |> filter(host == "poti2", memoria == "pinned", direcao == "H2D") |>
   knitr::kable(digits = 2, caption = "Coeficientes do modelo escolhido com IC95%: exemplo Poti2, pinned, CPU→GPU")
 ```
@@ -339,7 +345,7 @@ tab("modelo-final-diagnostico.csv") |> transmute(host, memoria, direcao, jobs, `
 fig("M10-modelo-final-qq.png", "M11-modelo-final-escala-locacao.png", "M12-modelo-final-diagnostico-44.png")
 ```
 
-Validação adicional do modelo escolhido (verificação de 05/12; `entrega-e3/R/validacao_modelo.R`): outras divisões, a campanha de 28/10 como validação externa, erro por fabricante, peso pela variância medida e um α por pedaço.
+Validação adicional do modelo escolhido (verificação de 05/12; `entrega-e3/R/validacao_modelo.R`): outras divisões, a campanha de 28/10 como validação externa, erro por fabricante, peso pela variância medida, o modelo anterior (6 classes) e um c0 por classe.
 
 ```{r modelo-validacao}
 tab("modelo-validacao-resumo.csv") |> transmute(validacao, linhas, `erro mediano (%)` = v(100 * erro_mediano, 2), `p90 (%)` = v(100 * erro_p90, 1),
@@ -350,7 +356,7 @@ tab("modelo-validacao-resumo.csv") |> transmute(validacao, linhas, `erro mediano
 fig("V1-validacao-modelo-por-host.png")
 ```
 
-**Interpretação do autor [REVISAR]:** O modelo é t = c0 + α(B/K)·K + B/β: um custo fixo, um custo por chamada que depende do tamanho de cada pedaço e os bytes divididos pela banda. O modelo só estatístico erra mais (`r nm("nMFErroAnovaUm")`% contra `r nm("nMFErroSeis")`%), mesmo com parâmetros de sobra, porque trata os tamanhos como categorias e não tem a forma física da cópia. Ter um custo por chamada para cada classe de pedaço muda a recomendação: o custo de dividir uma cópia depende do tamanho do pedaço, não só do número de chamadas. O modelo vale na faixa medida (1 KiB a 256 MiB, até 64 chamadas); a pior configuração é `r nm("nMFPiorConf")`, com `r nm("nMFPiorErro")`%, e a causa física do degrau não foi confirmada.
+**Interpretação do autor [REVISAR]:** O modelo é t = c0 + c_p·[B/K ≤ 16 KiB] + α(B/K)·K + B/β, com outra banda a partir de 16 MiB: um custo fixo, um custo extra para pedaços pequenos, um custo por chamada que depende do tamanho de cada pedaço e os bytes divididos pela banda. O modelo só estatístico erra mais (`r nm("nMFErroAnovaUm")`% contra `r nm("nMFErroEsc")`%), mesmo com parâmetros de sobra, porque trata os tamanhos como categorias e não tem a forma física da cópia. Ter um custo por chamada para cada classe de pedaço muda a recomendação: o custo de dividir uma cópia depende do tamanho do pedaço, não só do número de chamadas. O modelo vale na faixa medida (1 KiB a 256 MiB, até 64 chamadas); a pior configuração é `r nm("nMFPiorConf")`, com `r nm("nMFPiorErro")`%, e a causa física do degrau não foi confirmada.
 
 # 7c. Testes registrados antes da coleta: o limiar do pedaço (A2) e as versões do benchmark (A6)
 
@@ -370,7 +376,7 @@ Resultado registrado (`docs/ACHADOS-E3.md`, A2 e A6): P1 em 2 de 4 hosts, abaixo
 
 # 8. Conclusão e recomendações
 
-**Take away [REVISAR]:** A máquina que copia mais rápido depende do tamanho da cópia (`r nm("nFaixasLider")`), e o modelo t = c0 + α(B/K)·K + B/β explica por quê, com erro mediano de `r nm("nMFErroSeis")`% nos jobs que não entraram no ajuste.
+**Take away [REVISAR]:** A máquina que copia mais rápido depende do tamanho da cópia (`r nm("nFaixasLider")`), e o modelo t = c0 + c_p + α(B/K)·K + B/β explica por quê, com erro mediano de `r nm("nMFErroEsc")`% nos jobs que não entraram no ajuste (`r nm("nMVErroNvidia")`% nas NVIDIA, `r nm("nMVErroAmd")`% nas AMD).
 
 **Recomendações [REVISAR]:** (1) agrupe cópias pequenas: dividir 1 KiB em 64 chamadas custou de `r nm("nFracUmKiBMin")` µs a `r nm("nFracUmKiBMax")` ms a mais (diferença no mesmo job, IC95% por host em `contrastes-*.csv`); (2) use memória pinned a partir de 64 KiB: em 256 MiB, ela economizou de `r nm("nGanhoPinnedHtwoDMin")` a `r nm("nGanhoPinnedHtwoDMax")` ms por cópia CPU→GPU (IC95% por host na ficha, seção 7); (3) prenda o processo a uma CPU do nó NUMA da GPU: no Grace2, a cópia pageable D2H de 256 MiB caiu de `r nm("nNumaPagCpuZeroGraceDois")` para `r nm("nNumaPagLocalGraceDois")` ms.
 

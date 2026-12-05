@@ -105,47 +105,47 @@ misturar as duas bases. Exemplo de por que não misturar: na p. 157, Hype5/Cidia
 
 | Peça | Fonte | Arquivo | SHA256 (12) |
 |---|---|---|---|
-| complementar | c1-complementar.tex | `figuras/e3/A10p-tempo-todos-tamanhos.pdf` | `f059c6b54f7e` |
-| complementar | c1-complementar.tex | `figuras/e3/D1-desenho-do-experimento.pdf` | `80c62eb84135` |
-| complementar | c1-complementar.tex | `figuras/e3/F2-histogramas-media-mediana.pdf` | `6309fe2899db` |
-| complementar | c1-complementar.tex | `figuras/e3/F2c-histogramas-sensibilidade-classes.pdf` | `75b3a2060ad3` |
-| complementar | c1-complementar.tex | `figuras/e3/F2z-histogramas-256MiB-forma.pdf` | `6487550240c5` |
-| complementar | c1-complementar.tex | `figuras/e3/F3-boxplot-hosts.pdf` | `c97c51f78545` |
-| complementar | c1-complementar.tex | `figuras/e3/F4-aquecimento-por-repeticao.pdf` | `9d30c678f047` |
-| complementar | c1-complementar.tex | `figuras/e3/F6-mesma-gpu.pdf` | `9b0aa644fa3c` |
-| complementar | c1-complementar.tex | `figuras/e3/G1-memoria-b-grandes.pdf` | `7925e952424d` |
-| complementar | c1-complementar.tex | `figuras/e3/G2-direcao-b-grandes.pdf` | `1be4d98c21e8` |
-| complementar | c1-complementar.tex | `figuras/e3/G3-granularidade-a-pequenos.pdf` | `5938c3bfd32c` |
-| complementar | c1-complementar.tex | `figuras/e3/G4-custo-por-pedaco-a-htod.pdf` | `bde0b83df615` |
-| complementar | c1-complementar.tex | `figuras/e3/M1-residuo-por-tamanho.png` | `64acf2f3e0ee` |
-| complementar | c1-complementar.tex | `figuras/e3/M10-modelo-final-qq.png` | `584d7957fb59` |
-| complementar | c1-complementar.tex | `figuras/e3/M11-modelo-final-escala-locacao.png` | `e0df1aede916` |
-| complementar | c1-complementar.tex | `figuras/e3/M12-modelo-final-diagnostico-44.pdf` | `ecd716079053` |
+| complementar | c1-complementar.tex | `figuras/e3/A10p-tempo-todos-tamanhos.pdf` | `c9046ab9820a` |
+| complementar | c1-complementar.tex | `figuras/e3/D1-desenho-do-experimento.pdf` | `fbf8baf6ce2d` |
+| complementar | c1-complementar.tex | `figuras/e3/F2-histogramas-media-mediana.pdf` | `2b13d1ce9035` |
+| complementar | c1-complementar.tex | `figuras/e3/F2c-histogramas-sensibilidade-classes.pdf` | `8ba4b3865a69` |
+| complementar | c1-complementar.tex | `figuras/e3/F2z-histogramas-256MiB-forma.pdf` | `2911db8a0956` |
+| complementar | c1-complementar.tex | `figuras/e3/F3-boxplot-hosts.pdf` | `5d22feb54034` |
+| complementar | c1-complementar.tex | `figuras/e3/F4-aquecimento-por-repeticao.pdf` | `3d4bda30de68` |
+| complementar | c1-complementar.tex | `figuras/e3/F6-mesma-gpu.pdf` | `df1b602ef327` |
+| complementar | c1-complementar.tex | `figuras/e3/G1-memoria-b-grandes.pdf` | `b2ea69faf31c` |
+| complementar | c1-complementar.tex | `figuras/e3/G2-direcao-b-grandes.pdf` | `1dfe438c6f39` |
+| complementar | c1-complementar.tex | `figuras/e3/G3-granularidade-a-pequenos.pdf` | `d5d6c97fa9bb` |
+| complementar | c1-complementar.tex | `figuras/e3/G4-custo-por-pedaco-a-htod.pdf` | `ee73a7f85c3c` |
+| complementar | c1-complementar.tex | `figuras/e3/M1-residuo-por-tamanho.png` | `8647ec78ea57` |
+| complementar | c1-complementar.tex | `figuras/e3/M10-modelo-final-qq.png` | `017df1b690af` |
+| complementar | c1-complementar.tex | `figuras/e3/M11-modelo-final-escala-locacao.png` | `0165f1f2e7cb` |
+| complementar | c1-complementar.tex | `figuras/e3/M12-modelo-final-diagnostico-44.pdf` | `b15125546c17` |
 | complementar | c1-complementar.tex | `figuras/e3/M2-residuo-qq.png` | `234f7a039653` |
 | complementar | c1-complementar.tex | `figuras/e3/M3-residuo-por-ordem.png` | `a2cd3e9a9b2b` |
 | complementar | c1-complementar.tex | `figuras/e3/M4-escala-locacao.png` | `57a38da3ada7` |
-| complementar | c1-complementar.tex | `figuras/e3/M5-modelo-predicao-tamanho.pdf` | `edb9a63e8d77` |
-| complementar | c1-complementar.tex | `figuras/e3/M6-modelo-predicao-chamadas.pdf` | `0f811ccdf27d` |
-| complementar | c1-complementar.tex | `figuras/e3/M7-alocacao-variacao.pdf` | `31ec4dfde7d6` |
-| complementar | c1-complementar.tex | `figuras/e3/M8-modelo-final-residuos.png` | `2ae6a1bae11a` |
-| complementar | c1-complementar.tex | `figuras/e3/P1-picos-condicao-anterior.pdf` | `6d2cb63d67a9` |
-| complementar | c1-complementar.tex | `figuras/e3/P2-picos-entre-jobs.pdf` | `8295d5d5d4eb` |
-| complementar | c1-complementar.tex | `figuras/e3/S1-sensibilidade-aprovados-todos.pdf` | `a08762fcc66d` |
-| complementar | c1-complementar.tex | `figuras/e3/V1-validacao-modelo-por-host.pdf` | `2558a3f3c1b2` |
+| complementar | c1-complementar.tex | `figuras/e3/M5-modelo-predicao-tamanho.pdf` | `eaa737a27969` |
+| complementar | c1-complementar.tex | `figuras/e3/M6-modelo-predicao-chamadas.pdf` | `fdbd9610c1a3` |
+| complementar | c1-complementar.tex | `figuras/e3/M7-alocacao-variacao.pdf` | `34a7fc626f63` |
+| complementar | c1-complementar.tex | `figuras/e3/M8-modelo-final-residuos.png` | `733f7b35954e` |
+| complementar | c1-complementar.tex | `figuras/e3/P1-picos-condicao-anterior.pdf` | `2ee7345ffa2c` |
+| complementar | c1-complementar.tex | `figuras/e3/P2-picos-entre-jobs.pdf` | `ee237ba210a8` |
+| complementar | c1-complementar.tex | `figuras/e3/S1-sensibilidade-aprovados-todos.pdf` | `e3d547016d11` |
+| complementar | c1-complementar.tex | `figuras/e3/V1-validacao-modelo-por-host.pdf` | `1722ccfcda19` |
 | complementar | c1-complementar.tex | `figuras/fig-dimensionamento.pdf` | `c597dc7ed7f3` |
-| relatório | 05-resultados.tex | `figuras/e3/F5-vazao-por-tamanho.pdf` | `3867dd8d71a9` |
-| relatório | 05-resultados.tex | `figuras/e3/G1-memoria-a-pequenos.pdf` | `02335c4590f0` |
-| relatório | 05-resultados.tex | `figuras/e3/M9-escolha-do-modelo.pdf` | `7791e3c07885` |
-| relatório | 05a-ranking-hosts.tex | `figuras/e3/F10-tempo-3-tamanhos.pdf` | `b4f0718eb450` |
+| relatório | 05-resultados.tex | `figuras/e3/F5-vazao-por-tamanho.pdf` | `6bff7c3b0454` |
+| relatório | 05-resultados.tex | `figuras/e3/G1-memoria-a-pequenos.pdf` | `195f540fb1ce` |
+| relatório | 05-resultados.tex | `figuras/e3/M9-escolha-do-modelo.pdf` | `c9135f216140` |
+| relatório | 05a-ranking-hosts.tex | `figuras/e3/F10-tempo-3-tamanhos.pdf` | `fdf45acc7bd6` |
 | slides | gerar_slides_e3.py | `entrega-e3/figuras/D1s-desenho-slide.png` | `f7dd16ee2e9a` |
-| slides | gerar_slides_e3.py | `entrega-e3/figuras/F10s-tempo-3-tamanhos-slide.png` | `706a77029faf` |
+| slides | gerar_slides_e3.py | `entrega-e3/figuras/F10s-tempo-3-tamanhos-slide.png` | `0ac5e63df2f8` |
 | slides | gerar_slides_e3.py | `entrega-e3/figuras/G1s-memoria-slide.png` | `5a75c80471e7` |
 | slides | gerar_slides_e3.py | `entrega-e3/figuras/G3s-granularidade-slide.png` | `64e6d22e71b4` |
-| slides | gerar_slides_e3.py | `entrega-e3/figuras/M13s-alfa-por-pedaco-slide.png` | `61da852d7a46` |
+| slides | gerar_slides_e3.py | `entrega-e3/figuras/M13s-alfa-por-pedaco-slide.png` | `d9f345db8d1e` |
 
 | Peça final | SHA256 (12) |
 |---|---|
-| `report/relatorio.pdf` | `727d6ffa1a80` |
-| `report/material-complementar.pdf` | `ac9d9966f383` |
-| `entrega-e3/slides/CMP223-E3-Apresentacao.pptx` | `69267881e0fe` |
+| `report/relatorio.pdf` | `684fe13f361e` |
+| `report/material-complementar.pdf` | `ec731d7784b9` |
+| `entrega-e3/slides/CMP223-E3-Apresentacao.pptx` | `623aedf95bd8` |
 <!-- /mapa-hashes -->

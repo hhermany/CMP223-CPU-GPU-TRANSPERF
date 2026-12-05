@@ -1338,3 +1338,25 @@ todos os jobs; validação externa na campanha de 28/10 (406 jobs). Script `entr
   2,0×); Draco3 pageable CPU→GPU 64 KiB (K=1,4,16) 3,0–4,9× a média de 28/10.
 
 Detalhe e checklist: `docs/revisao/VALIDACAO-MODELO-20261205.md`. Interpretação final continua com o autor (R-030).
+
+## 05/12 — modelo corrigido para NVIDIA e AMD
+
+O Henrique não aceitou "aproximação para as AMD" (erro de 5,8% com o modelo de 6 classes). Base: campanha final, jobs
+aprovados.
+
+- Resíduos das AMD por célula: no Lunaris, um custo de ~20 µs que só aparece uma vez por cópia e só com pedaços de até
+  16 KiB (41,7 µs com uma chamada até 16 KiB, 14,7 µs em 64 KiB); e uma rampa de banda nas cópias grandes (pinned
+  CPU→GPU: 19 GB/s entre 4 e 16 MiB, 29 GB/s acima de 64 MiB).
+- Regra fixa, aplicada passo a passo: entra o termo com mecanismo físico que reduz o erro mediano fora do ajuste em
+  pelo menos 0,1 ponto, no total ou num fabricante. Entraram o custo da cópia pequena (ganho de 3,2 pontos nas AMD) e
+  o regime de banda (0,32 ponto no total). Limites pelo menor erro: 16 KiB (candidatos de 1 a 256 KiB) e 16 MiB (de 1
+  a 256 MiB).
+- Fora, por critério físico: um c0 por classe (c0 de até −1.110 µs) e dividir as classes de 1 MiB ou mais (α_s·K e B/β
+  colineares, a banda deixa de ser estimada).
+- Resultado: erro de 1,12% (NVIDIA 1,1%, AMD 2,0%), p90 de 6,8%; cada host a 1,2–2,6 vezes o piso (Lunaris 2,2% com
+  piso de 1,2%); campanha de 28/10: 1,30%; cobertura do IP95%: 94,7%. Wald: c_p em 34/44 e regime de banda em 44/44.
+- Leitura física: c_p ≈ 20 µs no Lunaris, ≈ 0 no Sirius (que tem c0 ≈ 20 µs em qualquer tamanho), de 0 a 3 µs nas
+  NVIDIA, e −78 µs no Draco3 pageable CPU→GPU (ali as cópias pequenas são as baratas). β e β_g abaixo do enlace em
+  todas as configurações. α sem negativos e quase constante dentro de cada host.
+
+Detalhe: `docs/revisao/VALIDACAO-MODELO-20261205.md` (versão 2). Interpretação final continua com o autor (R-030).

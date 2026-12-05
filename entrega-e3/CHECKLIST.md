@@ -236,3 +236,13 @@ Detalhe por achado (arquivo/seção, regra, evidência, correção, estado) em `
   pipeline: outras divisões de jobs, validação externa na campanha de 28/10, erro por fabricante, cobertura do IP95%,
   peso pela variância, um α por pedaço, independência temporal e leitura física. Veredito: adequado para as NVIDIA,
   aproximação para as AMD; declarado no relatório (Seção 5 e complementar), caderno e slide 8.
+
+## Item 52 (05/12): modelo corrigido para os dois fabricantes
+
+- **Pronto para revisão:** o modelo de 6 classes errava 5,8% nas AMD (item 51). Nos resíduos das AMD apareceram dois
+  efeitos físicos, e uma regra fixa (entra o termo físico que reduz o erro em pelo menos 0,1 ponto, no total ou num
+  fabricante) incluiu os dois: o custo extra do caminho de cópias pequenas (pedaço de até 16 KiB) e um segundo regime de
+  banda (cópias de 16 MiB ou mais), com os limites de menor erro. O modelo escolhido (11 parâmetros por configuração)
+  erra 1,1% nos jobs retidos (NVIDIA 1,1%, AMD 2,0%; cada host a 1,2–2,6 vezes o piso) e 1,3% na campanha de 28/10.
+  Regra, limites e testes no pipeline (`modelo-final-passos.csv`, `modelo-final-limiares.csv`, `stopifnot`); relatório,
+  complementar, caderno, slides 5 e 8 e defesa oral atualizados; `docs/revisao/VALIDACAO-MODELO-20261205.md` (versão 2).

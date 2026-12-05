@@ -252,13 +252,15 @@ def montar(saida):
     # 5. O modelo do experimento (Aulas 23 a 25; aula de 30/11: "construir o modelo é o mais importante da disciplina")
     s = S[4]; moldura(s, 'MODELO DO EXPERIMENTO (AULAS 23 A 25)', 'Modelo do tempo de cópia e erro de previsão', 5, total)
     texto(s, X0, Y0, Emu(7300000), Emu(900000), [
-        ('t = c₀ + α(B/K) · K + B / β', BRANCO, True, 26),
-        ('custo fixo + custo de cada chamada (depende do tamanho do pedaço B/K) + bytes divididos pela banda', VERM_CLARO, False, 14)], fundo=ESCURO)
+        ('t = c₀ + cₚ·[B/K ≤ ' + N.get('nMFLimPeq', '?').replace('~', ' ') + '] + α(B/K) · K + B / β', BRANCO, True, 22),
+        ('custo fixo + extra da cópia pequena + custo por chamada (pelo pedaço B/K) + bytes/banda; outra banda a partir de '
+         + N.get('nMFLimBanda', '?').replace('~', ' '), VERM_CLARO, False, 14)], fundo=ESCURO)
     linhas = [
         ('Modelo testado', 'Parâmetros', 'Erro nos jobs fora do ajuste'),
         ('Só estatístico (ANOVA podada)', N.get('nMFParAnovaUm', '?'), N.get('nMFErroAnovaUm', '?') + '%'),
         ('Físico, 3 parâmetros (sem o pedaço)', N.get('nMFParHockney', '?'), N.get('nMFErroHockney', '?') + '%'),
         ('Físico, custo por chamada pelo pedaço', N.get('nMFParSeis', '?'), N.get('nMFErroSeis', '?') + '%'),
+        ('+ cópia pequena e 2 regimes de banda', N.get('nMFParEsc', '?'), N.get('nMFErroEsc', '?') + '%'),
     ]
     tab = s.shapes.add_table(len(linhas), 3, X0, Emu(2450000), Emu(7300000), Emu(1900000)).table
     for c, w in enumerate([Emu(3700000), Emu(1400000), Emu(2200000)]):
@@ -275,16 +277,19 @@ def montar(saida):
         (f'O que pesa: tamanho B {N.get("nMFVarB", "?")}% da variação, chamadas K {N.get("nMFVarK", "?")}%, B × K {N.get("nMFVarBK", "?")}%, '
          f'máquina {N.get("nMFVarHost", "?")}%. Os resíduos do modelo de 3 parâmetros tinham forma: faltava o pedaço, não era ruído '
          '(5 testes, nenhum job descartado).', BRANCO, False, 14),
-        ('Exemplo, Poti2 pinned CPU→GPU: cada chamada custa ' + N.get('nMFExAlfaPeq', '?') + ' µs com pedaços de até 1 KiB e '
-         + N.get('nMFExAlfaGr', '?') + ' µs com 1 MiB ou mais; banda ' + N.get('nMFExBeta', '?') + ' GB/s. Causa do degrau: não confirmada.',
-         VERM_CLARO, True, 14)], fundo=ESCURO)
+        ('Erro fora do ajuste: ' + N.get('nMVErroNvidia', '?') + '% nas NVIDIA, ' + N.get('nMVErroAmd', '?') + '% nas AMD (antes '
+         + N.get('nMFErroSeisAmd', '?') + '%). Lunaris: cópia pequena custa ' + N.get('nMFLuPeq', '?') + ' µs a mais (caminho próprio do HIP); '
+         'Poti2: banda ' + N.get('nMFExBeta', '?') + ' GB/s abaixo de ' + N.get('nMFLimBanda', '?').replace('~', ' ') + ', '
+         + N.get('nMFExBetaG', '?') + ' GB/s acima. Causa dos degraus: não confirmada.', VERM_CLARO, True, 14)], fundo=ESCURO)
     notas(s, '90 s', 'Este é o modelo do experimento. O tempo de uma cópia é um custo fixo, mais o custo de cada chamada, mais os '
           'bytes divididos pela banda. Testei um modelo só estatístico, com os fatores como categorias: ele diz o que pesa, o '
           'tamanho e o número de chamadas, mas erra muito, porque não tem a forma física. O modelo de três parâmetros erra '
           'menos, mas os resíduos tinham forma; com cinco testes vi que o problema era do modelo e não do experimento: o custo '
-          'de cada chamada muda com o tamanho do pedaço. Com isso, o modelo prevê os jobs que ficaram fora do ajuste com erro '
-          'pequeno. Fiz a escolha por parcimônia, como na aula: um termo a mais só ficou quando reduziu o erro de previsão. A '
-          'causa física do degrau não foi confirmada pelo teste dirigido.')
+          'de cada chamada muda com o tamanho do pedaço. Esse modelo ainda errava muito nas AMD; dois termos físicos, escolhidos '
+          'por uma regra fixa, resolveram: o custo extra do caminho de cópias pequenas e uma segunda banda para cópias grandes. '
+          'Com isso, o modelo prevê os jobs que ficaram fora do ajuste com erro pequeno nos dois fabricantes. Fiz a escolha por '
+          'parcimônia, como na aula: um termo a mais só ficou quando reduziu o erro de previsão. A causa física dos degraus '
+          'não foi confirmada.')
 
     # 6. Pinned × pageable e fracionamento
     s = S[5]; moldura(s, 'MEMÓRIA E GRANULARIDADE', 'Diferença entre memórias (pageable − pinned) e custo de dividir a cópia', 6, total)
@@ -329,7 +334,7 @@ def montar(saida):
         ('Conclusão', VERM_CLARO, True, 16),
         ('Condições lideradas em cada faixa de tamanho (pinned e pageable, CPU→GPU e GPU→CPU): ' + '; '.join(lideres()[2]) + '. Caso a caso: slide 1.', BRANCO, True, 16),
         (f'{N["nNuncaLideramLista"]} não lideram em nenhuma das 160 condições.', BRANCO, False, 15),
-        ('Modelo t = c₀ + α(B/K)·K + B/β: erro ' + N.get('nMVErroNvidia', '?') + '% (NVIDIA), ' + N.get('nMVErroAmd', '?')
+        ('Modelo do experimento: erro de ' + N.get('nMVErroNvidia', '?') + '% (NVIDIA) e ' + N.get('nMVErroAmd', '?')
          + '% (AMD) fora do ajuste; ' + N.get('nMVErroExterno', '?') + '% em outra campanha.', VERM_CLARO, True, 15),
         ('Cópias pequenas: agrupe. Cópias grandes: use memória pinned. Comparar máquinas: meça, não use a ficha técnica.', BRANCO, False, 15)], fundo=ESCURO)
     texto(s, X0, Emu(3500000), W, Emu(2600000), [

@@ -34,14 +34,18 @@ rejeito até o primeiro que não passa e paro. Isso controla a chance de achar p
 em 5%, e é menos conservador que Bonferroni. O 1º grupo é o líder mais os hosts sem diferença detectada para ele: o
 líder se distingue do 2º em 134 das 160 condições; nas outras 26 a diferença não foi detectada (não é empate).
 
-## 5. Por que o modelo de seis classes?
+## 5. Por que este modelo?
 
 O modelo físico t = c0 + α(B/K)·K + B/β tem custo fixo, custo por chamada e banda. Com α único (3 parâmetros), os
-resíduos tinham forma: o custo por chamada muda com o tamanho do pedaço. Deixar α variar em seis classes de tamanho
-de pedaço reduz o erro de previsão, nos jobs que não entraram no ajuste, de 4,8% para 1,55% (IC95% de 1,52% a 1,58%,
-4.000 reamostragens de jobs). O teste de Wald com erro-padrão agrupado por job rejeita trocar seis classes por três
-nas 44 configurações. Um segundo regime de banda só levaria o erro de 1,5% para 1,3%: não compensa o parâmetro a mais.
-A ANOVA podada erra 19,1%: diz o que pesa (o tamanho B explica 76,0% da variação), mas não a forma do custo.
+resíduos tinham forma: o custo por chamada muda com o tamanho do pedaço. Com α em seis classes de pedaço, o erro de
+previsão nos jobs fora do ajuste cai de 4,8% para 1,5%, mas ficava em 5,8% nas AMD. Nos resíduos das AMD apareceram
+dois efeitos físicos: um custo de ~20 µs que só existe para pedaços de até 16 KiB (o caminho de cópias pequenas do HIP;
+nas NVIDIA o mesmo termo vale de 0 a 3 µs) e uma rampa de banda nas cópias grandes. Uma regra fixa (entra o termo físico
+que reduz o erro em pelo menos 0,1 ponto, no total ou num fabricante) incluiu os dois, com os limites de menor erro
+(16 KiB e 16 MiB). O modelo final tem 11 parâmetros por configuração e erra 1,1% (NVIDIA 1,1%, AMD 2,0%), cada host
+a 1,2–2,6 vezes o próprio piso; prevê a campanha de 28/10 com 1,3%. Um c0 por classe erraria 1,0%, mas com c0 de
+−1.110 µs, sem sentido físico: ficou fora. A ANOVA podada erra 19,1%: diz o que pesa (B explica 76,0% da variação),
+mas não a forma do custo.
 
 ## 6. O que significam os ICs?
 
