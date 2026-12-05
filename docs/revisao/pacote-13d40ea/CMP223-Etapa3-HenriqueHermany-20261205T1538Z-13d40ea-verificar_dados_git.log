@@ -1,0 +1,20 @@
+campanha3-20261122                 registro= 485 pacotes= 485 sem_registro=  0 problemas=0 avisos=0 {'COMPLETO': 485}
+conf-cidia-n100-20261027           registro=   1 pacotes=   1 sem_registro=  0 problemas=0 avisos=0 {'TEMPO_ESGOTADO': 1}
+conf-lunaris-n30-j28-20261028      registro=  28 pacotes=  28 sem_registro=  0 problemas=0 avisos=0 {'COMPLETO': 28}
+formal-20261028                    registro= 442 pacotes= 442 sem_registro=  0 problemas=0 avisos=0 {'COMPLETO': 442}
+lundiag-20261101                   registro=  40 pacotes=  40 sem_registro=  0 problemas=0 avisos=0 {'COMPLETO': 40}
+numa-20261102                      registro=  40 pacotes=  40 sem_registro=  0 problemas=0 avisos=0 {'COMPLETO': 40}
+p20-20261027                       registro= 220 pacotes= 220 sem_registro=  0 problemas=0 avisos=0 {'COMPLETO': 220}
+piloto-aquecimento-20261122        registro=  21 pacotes=  21 sem_registro=  0 problemas=0 avisos=0 {'COMPLETO': 20, 'FALHA': 1}
+piloto-aquecimento-grace2-20261122 registro=   5 pacotes=   5 sem_registro=  0 problemas=0 avisos=0 {'COMPLETO': 5}
+repl-20261101                      registro=  55 pacotes=  55 sem_registro=  0 problemas=0 avisos=0 {'COMPLETO': 55}
+teste-sigterm-lunaris-20261028     registro=   1 pacotes=   1 sem_registro=  0 problemas=0 avisos=0 {'TEMPO_ESGOTADO': 1}
+teste-sigterm-lunaris-20261028b    registro=   1 pacotes=   1 sem_registro=  0 problemas=0 avisos=0 {'TEMPO_ESGOTADO': 1}
+xval-20261101                      registro=  33 pacotes=  33 sem_registro=  0 problemas=0 avisos=0 {'COMPLETO': 33}
+campanhas/inspecao-xval-20261101   arquivos=  10 problemas=0
+diagnosticos/cidia-banda-20261102  arquivos=  89 problemas=0
+diagnosticos/cidia-concorrencia-20261104 arquivos=  41 problemas=0
+diagnosticos/enlace-pcie-20261103  arquivos= 149 problemas=0
+diagnosticos/memcpy-host-20261102  arquivos=  22 problemas=0
+aviso: sem registro nem SHA256SUMS: campanhas/ab-versoes-20261126, campanhas/limiar-pedaco-20261126, diagnosticos/relogio-20261202
+OK

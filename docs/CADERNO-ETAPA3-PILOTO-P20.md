@@ -1284,3 +1284,39 @@ Hashes (SHA256, 12 primeiros):
 
 O mapa completo de figuras com hash está em `docs/regras/auditoria-eixos.md` (`scripts/mapa_figuras_hashes.py`).
 Estado: R-028 e R-029 corrigidos, aguardando nova revisão independente; a entrega não está declarada pronta.
+
+## 05/12/2026, tarde: R-030 e R-031 (rodada final a partir de b38fd6c)
+
+**R-030 (autoria).** Por decisão do autor (05/12), os trechos de interpretação, conclusões, recomendações e o item 5
+da declaração de IA continuam marcados (5 `\rascunho` no relatório e 20 `[REVISAR]` no caderno) como parte do
+Henrique, que vai reescrevê-los com as próprias palavras. Roteiro com local, números (macros) e perguntas de cada
+trecho: `docs/revisao/ROTEIRO-AUTOR-R030.md`. Estado: pendente do autor. Material de estudo para a sabatina:
+`docs/revisao/DEFESA-ORAL-20261205.md`.
+
+**R-031 (pacote do commit final).** `scripts/empacotar_etapa3_final.sbatch` agora roda os quatro validadores no pacote
+extraído, antes de refazer o build, e guarda o log de cada um. Pacote do commit `13d40ea`, job 843401 (draco2), gerado
+com `CMP223_ACEITA_MARCAS=1` só porque as marcas do autor estão lá:
+- `CMP223-Etapa3-HenriqueHermany-20261205T1538Z-13d40ea`: 7.043 arquivos no inventário e extraídos; hashes conferidos
+  após a extração; principal 163.476.374 bytes, dados brutos 753.291.504 bytes, pack Guix 832008 incluído;
+- validadores no pacote extraído: `verificar_dados_git` OK, `conferir_slides` OK, `mapa_figuras_hashes` OK (o mapa
+  refeito sai igual ao do commit), `auditar_numeros_digitados --estrito` OK;
+- reexecução do build inteiro no pacote: 65 tabelas idênticas às do commit; aquecimento refeito dos dados brutos
+  (`AQUECIMENTO_REPRODUZIDO_OK`); tudo o que relatório, slides e README citam está no pacote; `PACOTE_OK`.
+
+| Arquivo | SHA256 (16) |
+|---|---|
+| `...-13d40ea.tgz` (principal) | `2fe55434b28158b2` |
+| `...-13d40ea-dados-brutos.tgz` | `5450b6fe8daeb0bc` |
+| `...-13d40ea-inventario.sha256` | `f879c881f545ed8e` |
+| `guix-pack-832008-analysis-runtime.tar.gz` | `80c1f349a932599d` |
+| `report/relatorio.pdf` | `c46a9776451e` |
+| `report/material-complementar.pdf` | `e44dabb4ce6e` |
+| `entrega-e3/slides/CMP223-E3-Apresentacao.pptx` | `7b2baa652244` |
+| `entrega-e3/slides/CMP223-E3-Apresentacao.pdf` | `b57089ed5e14` |
+| `entrega-e3/caderno/caderno-e3.html` | `f2838bb794be` |
+
+Tabelas e figuras: hashes do build 843385 na entrada de 05/12 (R-028 e R-029) e no mapa de `docs/regras/auditoria-eixos.md`.
+Logs e validação: `docs/revisao/pacote-13d40ea/`. Conferência contra o enunciado:
+`docs/revisao/CONFERENCIA-ENUNCIADO-20261205.md`. Estado: R-031 feito para `13d40ea`; depois da escrita do autor,
+refazer com `sbatch scripts/empacotar_etapa3_final.sbatch` (sem a variável, que recusa marcas) e `empacotar_moodle.sbatch`,
+e pedir nova revisão independente. A entrega não está declarada pronta.

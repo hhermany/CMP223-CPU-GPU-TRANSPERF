@@ -1,0 +1,718 @@
+job=843401 node=draco2 commit=pacote-sem-git campanha=dados/campanhas/campanha3-20261122
+beagle 2 reprovados
+blaise 8 reprovados
+cidia 7 reprovados
+draco3 8 reprovados
+grace2 1 reprovados
+hype5 1 reprovados
+lunaris 4 reprovados
+poti2 4 reprovados
+saude 16 reprovados
+sirius 0 reprovados
+tupi4 6 reprovados
+{"versao": "verificacao-medidas-v1", "campanha": "dados/campanhas/campanha3-20261122", "registro": "registro-campanha3.jsonl", "jobs": 485, "regras": {"LIMITE_R1": 0.1, "LIMITE_R2": 0.1, "MIN_ANTERIORES": 5}, "reprovados": 57, "por_R1": 49, "por_R2": 10, "taxa_rejeicao": 0.11752577319587629}
+python=Python 3.11.2 /usr/bin/python3 (scripts Python só com a biblioteca padrão)
+PLANO_SHA_OK workflow/campanha3-etapa3-20261122.json
+beagle 4 reprovados
+blaise 1 reprovados
+cidia 9 reprovados
+draco3 0 reprovados
+grace2 0 reprovados
+hype5 1 reprovados
+lunaris 5 reprovados
+poti2 3 reprovados
+saude 9 reprovados
+sirius 0 reprovados
+tupi4 4 reprovados
+{"versao": "verificacao-medidas-v1", "campanha": "dados/campanhas/formal-20261028", "registro": "registro-formal.jsonl", "jobs": 442, "regras": {"LIMITE_R1": 0.1, "LIMITE_R2": 0.1, "MIN_ANTERIORES": 5}, "reprovados": 36, "por_R1": 26, "por_R2": 12, "taxa_rejeicao": 0.08144796380090498}
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+# A tibble: 1 × 10
+  condicoes host_condicao meta_5pct_atingida lider_igual_media_mediana
+      <int>         <int>              <int>                     <int>
+1       160          1760               1751                       157
+# ℹ 6 more variables: lider_igual_aprovados_todos <int>,
+#   posicoes_iguais_media_mediana <int>, posicoes_iguais_aprovados_todos <int>,
+#   lider_distinguivel_do_segundo <int>, hosts_no_primeiro_grupo_mediana <dbl>,
+#   correcao <chr>
+# A tibble: 11 × 5
+   host    J_aprovados condicoes na_meta pior_precisao
+   <fct>         <int>     <int>   <int>         <dbl>
+ 1 beagle           19       160     160        0.0370
+ 2 draco3           93       160     159        0.0620
+ 3 blaise            9       160     160        0.0398
+ 4 cidia            41       160     160        0.0206
+ 5 hype5            23       160     158        0.0826
+ 6 saude            12       160     159        0.0628
+ 7 grace2          115       160     160        0.0251
+ 8 lunaris          28       160     157        0.0936
+ 9 poti2            25       160     160        0.0269
+10 sirius           12       160     159        0.0634
+11 tupi4            51       160     159        0.0510
+# A tibble: 5 × 2
+  host    condicoes_em_1o
+  <fct>             <int>
+1 poti2                86
+2 grace2               23
+3 lunaris              23
+4 tupi4                16
+5 sirius               12
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+PROJETO_OK condicoes 160 jobs plano 442 realizados 485 reposicoes 43 repeticoes 14550 ordens distintas 14550 
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+RELOGIO_OK hosts 11 par mediano 9 a 57 ns
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+# A tibble: 11 × 8
+   host    gpu        
+   <chr>   <chr>      
+ 1 beagle  GTX 1080 Ti
+ 2 draco3  Tesla K20m 
+ 3 blaise  Tesla P100 
+ 4 cidia   RTX 2080 Ti
+ 5 hype5   Tesla K80  
+ 6 saude   GTX 1080 Ti
+ 7 grace2  L40S       
+ 8 lunaris RX 7900 XT 
+ 9 poti2   RTX 4070   
+10 sirius  RX 7900 XT 
+11 tupi4   RTX 4090   
+   cpu                                                         runtime      
+   <chr>                                                       <chr>        
+ 1 "Intel Xeon E5-2650 0 (2$\\times$8)"                        CUDA 12.3    
+ 2 "Intel Xeon E5-2640 v2 (2$\\times$8)"                       CUDA 11.8    
+ 3 "Intel Xeon E5-2699 v4 (2$\\times$22)"                      CUDA 12.4    
+ 4 "Intel Xeon Silver 4208 (2$\\times$8)"                      CUDA 12.3    
+ 5 "Intel Xeon E5-2650 v3 (2$\\times$10)"                      CUDA 11.8    
+ 6 "Intel Xeon E5-2620 v4 (1$\\times$8)"                       CUDA 12.4    
+ 7 "Neoverse-V2 (2$\\times$72)"                                CUDA 12.4    
+ 8 "AMD Ryzen Threadripper PRO 5965WX 24-Cores (1$\\times$24)" HIP 7.2.53211
+ 9 "Intel Core i7-14700KF (1$\\times$20)"                      CUDA 12.4    
+10 "AMD Ryzen 9 3950X 16-Core (1$\\times$16)"                  HIP 7.0.51831
+11 "Intel Core i9-14900KF (1$\\times$24)"                      CUDA 13.1    
+   pcie               banda_ref J_aprovados mais_rapido
+   <chr>              <chr>           <dbl>       <int>
+ 1 "Gen2 $\\times$8"  " 4,0"             19           0
+ 2 "Gen2 $\\times$16" " 8,0"             93           0
+ 3 "Gen3 $\\times$16" "15,8"              9           0
+ 4 "Gen3 $\\times$16" "15,8"             41           0
+ 5 "Gen3 $\\times$16" "15,8"             23           0
+ 6 "Gen3 $\\times$16" "15,8"             12           0
+ 7 "Gen4 $\\times$16" "31,5"            115          23
+ 8 "Gen4 $\\times$16" "31,5"             28          23
+ 9 "Gen4 $\\times$16" "31,5"             25          86
+10 "Gen4 $\\times$16" "31,5"             12          12
+11 "Gen4 $\\times$16" "31,5"             51          16
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+figuras ok
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+Warning message:
+Removed 22 rows containing missing values or values outside the scale range
+(`geom_bar()`). 
+Warning message:
+Removed 22 rows containing missing values or values outside the scale range
+(`geom_bar()`). 
+Warning message:
+Removed 8 rows containing missing values or values outside the scale range
+(`geom_bar()`). 
+Warning messages:
+1: Removed 11 rows containing missing values or values outside the scale range
+(`geom_bar()`). 
+2: Removed 11 rows containing missing values or values outside the scale range
+(`geom_bar()`). 
+Warning messages:
+1: Removed 11 rows containing missing values or values outside the scale range
+(`geom_bar()`). 
+2: Removed 11 rows containing missing values or values outside the scale range
+(`geom_bar()`). 
+[1] "Tempo de transferência: numérica e contínua (não categórica)"                                      
+[2] "Sim: a soma dos tempos é o tempo total gasto em cópias; pelo Jain, total com significado → média"  
+[3] "Assimetria > 1 (cauda à direita) em 1356 de 1760 combinações; mediana da assimetria = 5,25"        
+[4] "Mesmo host em 1º pela média e pela mediana em 157 de 160 condições"                                
+[5] "Mesma posição pela média e pela mediana em 1714 de 1760 combinações"                               
+[6] "Média por job como estimativa principal, com IC95%; mediana mostrada junto e diferenças declaradas"
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+      host   J lat_1KiB_us lat_ic_inf lat_ic_sup vazao_256MiB_GBs  c0_us
+1   beagle  19       8.081      7.989      8.173            3.180  1.999
+2   draco3  93      11.830     11.736     11.923            6.240  1.417
+3   blaise   9       9.559      9.514      9.603           10.059  1.652
+4    cidia  41       5.808      5.751      5.864            7.288  1.021
+5    hype5  23       9.814      9.748      9.879            9.086  0.993
+6    saude  12       7.019      6.922      7.116           12.005  1.144
+7   grace2 115       8.535      8.388      8.681           26.396  0.751
+8  lunaris  28      41.687     40.990     42.384           27.813  1.077
+9    poti2  25       3.605      3.578      3.632           18.695  0.117
+10  sirius  12      40.582     39.656     41.508           27.997 21.019
+11   tupi4  51       3.777      3.728      3.826           18.707  0.121
+   alfa_us_por_chamada beta_GBs erro_rel_mediano_modelo erro_rel_max_modelo
+1                6.725    3.091                   0.029               0.306
+2               11.328    6.199                   0.017               0.866
+3                8.149   10.242                   0.026               0.179
+4                5.362    7.178                   0.052               0.337
+5                9.199    8.944                   0.022               0.144
+6                6.299   12.029                   0.022               0.184
+7                8.201   26.236                   0.019               0.133
+8               18.586   26.909                   0.153               0.527
+9                3.486   16.441                   0.098               0.276
+10              16.714   29.383                   0.116               0.404
+11               3.595   16.917                   0.087               0.276
+   pageable_menos_pinned_256MiB_ms gp_ic_inf gp_ic_sup
+1                            9.937     9.466    10.408
+2                           49.532    49.473    49.591
+3                            2.849     2.552     3.146
+4                           21.111    21.062    21.161
+5                            3.890     3.618     4.163
+6                            8.374     8.038     8.710
+7                            7.370     7.366     7.374
+8                            2.626     2.597     2.656
+9                            3.943     3.900     3.987
+10                           5.138     5.117     5.160
+11                           3.023     3.001     3.045
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+# A tibble: 11 × 5
+   host    cov_medidas_mediano cov_medidas_max cov_jobs_mediano cov_jobs_max
+   <fct>                 <dbl>           <dbl>            <dbl>        <dbl>
+ 1 beagle               0.0364           0.282          0.0102        0.0768
+ 2 draco3               0.0402           1.67           0.0119        0.301 
+ 3 blaise               0.0341           0.242          0.00947       0.0518
+ 4 cidia                0.0427           0.367          0.0103        0.0653
+ 5 hype5                0.0554           1.05           0.0115        0.191 
+ 6 saude                0.0315           0.461          0.0113        0.0989
+ 7 grace2               0.0513           0.745          0.0110        0.136 
+ 8 lunaris              0.0489           0.536          0.0236        0.241 
+ 9 poti2                0.0429           0.362          0.0123        0.0652
+10 sirius               0.0486           0.567          0.0178        0.0999
+11 tupi4                0.0432           0.903          0.0108        0.181 
+# A tibble: 11 × 11
+   host    media_1k semi_ic_1k mediana_1k siqr_1k cov_medidas_1k media_256
+   <fct>      <dbl>      <dbl>      <dbl>   <dbl>          <dbl>     <dbl>
+ 1 beagle      8.08     0.0921       8.01  0.141          0.0911     84.4 
+ 2 draco3     11.8      0.0934      11.7   0.192          0.201      43.0 
+ 3 blaise      9.56     0.0449       9.43  0.141          0.0518     26.7 
+ 4 cidia       5.81     0.0566       5.70  0.132          0.176      36.8 
+ 5 hype5       9.81     0.0654       9.97  0.478          0.0806     29.5 
+ 6 saude       7.02     0.0966       6.96  0.127          0.0753     22.4 
+ 7 grace2      8.53     0.146        8.32  0.176          0.517      10.2 
+ 8 lunaris    41.7      0.697       41.6   1.26           0.0618      9.65
+ 9 poti2       3.60     0.0269       3.57  0.0887         0.0965     14.4 
+10 sirius     40.6      0.926       40.8   1.30           0.0617      9.59
+11 tupi4       3.78     0.0488       3.69  0.0900         0.248      14.3 
+   semi_ic_256 mediana_256 siqr_256 cov_medidas_256
+         <dbl>       <dbl>    <dbl>           <dbl>
+ 1     0.0377        84.3   0.0678         0.00311 
+ 2     0.0450        43.1   0.170          0.00564 
+ 3     0.0195        26.7   0.0201         0.00227 
+ 4     0.0229        36.8   0.0610         0.00210 
+ 5     0.0809        29.6   0.169          0.00626 
+ 6     0.00354       22.4   0.00642        0.000509
+ 7     0.00208       10.2   0.00873        0.00289 
+ 8     0.00412        9.65  0.00325        0.00200 
+ 9     0.00562       14.4   0.0346         0.00417 
+10     0.00242        9.59  0.00477        0.00148 
+11     0.00268       14.4   0.0423         0.00454 
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+# A tibble: 1 × 5
+  condicoes sem_host_a_10pct_da_…¹ mediana_hosts_a_10pc…² hosts_diferentes_com…³
+      <int>                  <int>                  <dbl>                  <int>
+1       160                     37                      1                      7
+# ℹ abbreviated names: ¹​sem_host_a_10pct_da_media,
+#   ²​mediana_hosts_a_10pct_da_media, ³​hosts_diferentes_como_mediano
+# ℹ 1 more variable: amplitude_mediana_max_menos_min_rel <dbl>
+# A tibble: 10 × 15
+   memoria     bytes direcao     k hosts media_dos_hosts mediana_dos_hosts
+   <chr>       <dbl> <chr>   <dbl> <int>           <dbl>             <dbl>
+ 1 pinned       1024 H2D         1    11            13.7              8.53
+ 2 pinned       4096 H2D         1    11            14.3              9.96
+ 3 pinned      16384 H2D         1    11            17.1             12.7 
+ 4 pinned      65536 H2D         1    11            17.2             15.2 
+ 5 pinned     262144 H2D         1    11            37.0             35.0 
+ 6 pinned    1048576 H2D         1    11           123.              92.0 
+ 7 pinned    4194304 H2D         1    11           458.             347.  
+ 8 pinned   16777216 H2D         1    11          1779.            1388.  
+ 9 pinned   67108864 H2D         1    11          6872.            5584.  
+10 pinned  268435456 H2D         1    11         27361.           22359.  
+   min_host     min max_host     max host_mais_proximo dist_rel_mais_proximo
+   <chr>      <dbl> <chr>      <dbl> <chr>                             <dbl>
+ 1 poti2       3.60 lunaris     41.7 draco3                           0.134 
+ 2 poti2       4.00 lunaris     41.6 draco3                           0.0694
+ 3 poti2       4.96 lunaris     41.4 beagle                           0.0603
+ 4 poti2       7.06 sirius      34.9 hype5                            0.0199
+ 5 tupi4      15.1  beagle      92.1 blaise                           0.0542
+ 6 grace2     49.2  beagle     340.  hype5                            0.0218
+ 7 grace2    167.   beagle    1330.  hype5                            0.0285
+ 8 grace2    639.   beagle    5286.  hype5                            0.0359
+ 9 sirius   2440.   beagle   21112.  blaise                           0.0297
+10 sirius   9588.   beagle   84420.  blaise                           0.0247
+   hosts_ate_10pct host_mediano
+             <int> <chr>       
+ 1               0 grace2      
+ 2               1 beagle      
+ 3               1 blaise      
+ 4               1 cidia       
+ 5               3 blaise      
+ 6               1 saude       
+ 7               1 saude       
+ 8               1 saude       
+ 9               2 saude       
+10               2 saude       
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+# A tibble: 1 × 9
+  taxa_extremas_rep1 taxa_extremas_rep2_30_mediana host_condicao posicoes_iguais
+               <dbl>                         <dbl>         <int>           <int>
+1             0.0479                        0.0263          1760            1752
+  lider_igual condicoes media_dentro_do_ic_original mudanca_rel_mediana
+        <int>     <int>                       <int>               <dbl>
+1         158       160                        1753          -0.0000191
+  mudanca_rel_max_abs
+                <dbl>
+1              0.0208
+# A tibble: 30 × 4
+   repeticao medidas extremas   taxa
+       <dbl>   <int>    <int>  <dbl>
+ 1         1   68480     3282 0.0479
+ 2         2   68480     2257 0.0330
+ 3         3   68480     2082 0.0304
+ 4         4   68480     1905 0.0278
+ 5         5   68480     1838 0.0268
+ 6         6   68480     1839 0.0269
+ 7         7   68480     1793 0.0262
+ 8         8   68480     1878 0.0274
+ 9         9   68480     1824 0.0266
+10        10   68480     1808 0.0264
+11        11   68480     1829 0.0267
+12        12   68480     1692 0.0247
+13        13   68480     1806 0.0264
+14        14   68480     1761 0.0257
+15        15   68480     1778 0.0260
+16        16   68480     1837 0.0268
+17        17   68480     1863 0.0272
+18        18   68480     1725 0.0252
+19        19   68480     1754 0.0256
+20        20   68480     1764 0.0258
+21        21   68480     1792 0.0262
+22        22   68480     1798 0.0263
+23        23   68480     1846 0.0270
+24        24   68480     1827 0.0267
+25        25   68480     1760 0.0257
+26        26   68480     1741 0.0254
+27        27   68480     1720 0.0251
+28        28   68480     1803 0.0263
+29        29   68480     1745 0.0255
+30        30   68480     1739 0.0254
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+F3 ok: 25680 medidas
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+Warning messages:
+1: Removed 5 rows containing non-finite outside the scale range (`stat_bin()`). 
+2: Removed 4 rows containing missing values or values outside the scale range
+(`geom_bar()`). 
+3: Removed 5 rows containing non-finite outside the scale range (`stat_bin()`). 
+4: Removed 4 rows containing missing values or values outside the scale range
+(`geom_bar()`). 
+Warning messages:
+1: Removed 4 rows containing missing values or values outside the scale range
+(`geom_bar()`). 
+2: Removed 4 rows containing missing values or values outside the scale range
+(`geom_bar()`). 
+PICOS_OK 250 de 1760 condições com dois picos
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+ok
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+# A tibble: 3 × 4
+  contraste         `nao detectada` negativo positivo
+  <chr>                       <int>    <int>    <int>
+1 D2H - H2D                      52      431      397
+2 K - 1                           4        5     1311
+3 pageable - pinned               8      171      701
+CONTRASTES_OK
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+Warning messages:
+1: Removed 1 row containing missing values or values outside the scale range
+(`geom_point()`). 
+2: Removed 1 row containing missing values or values outside the scale range
+(`geom_point()`). 
+CUSTO_POR_PEDACO_OK
+      host direcao por_chamada_pequenos_us maior_us pedaco_do_maior k_do_maior
+1   beagle     D2H                    6.42    13.42          64 MiB          4
+2   beagle     H2D                    6.32    14.10          16 KiB          4
+3   draco3     D2H                    9.83    11.94          16 MiB          4
+4   draco3     H2D                   10.62   134.80          16 KiB          4
+5   blaise     D2H                    6.69    13.73           4 MiB          4
+6   blaise     H2D                    7.84    14.06          64 MiB          4
+7    cidia     D2H                    5.08     8.75          64 MiB          4
+8    cidia     H2D                    4.97    10.83          16 KiB          4
+9    hype5     D2H                    8.58    13.67          64 MiB          4
+10   hype5     H2D                    8.82    13.74          64 MiB          4
+11   saude     D2H                    5.87     9.33          64 MiB          4
+12   saude     H2D                    6.06     9.49          64 MiB          4
+13  grace2     D2H                    7.84     9.62          64 MiB          4
+14  grace2     H2D                    7.80    10.65          64 MiB          4
+15 lunaris     D2H                   20.99    31.93          16 KiB          4
+16 lunaris     H2D                   20.97    31.36          16 KiB          4
+17   poti2     D2H                    3.38     4.32           1 MiB          4
+18   poti2     H2D                    3.34     6.17          64 MiB          4
+19  sirius     D2H                   19.47    22.88          16 KiB          4
+20  sirius     H2D                   19.53    23.98          16 KiB          4
+21   tupi4     D2H                    3.49     4.62          64 MiB          4
+22   tupi4     H2D                    3.44     5.16           1 MiB          4
+   diferenca_us
+1          7.00
+2          7.78
+3          2.11
+4        124.18
+5          7.04
+6          6.22
+7          3.67
+8          5.86
+9          5.09
+10         4.91
+11         3.45
+12         3.43
+13         1.78
+14         2.86
+15        10.94
+16        10.40
+17         0.94
+18         2.83
+19         3.40
+20         4.45
+21         1.13
+22         1.73
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+MODELO_OK
+# A tibble: 4 × 10
+  memoria  direcao        F gl_num gl_den     p AIC_aditivo AIC_interacao
+  <chr>    <chr>      <dbl>  <dbl>  <dbl> <dbl>       <dbl>         <dbl>
+1 pageable D2H       41658.     20    219     0     120786.       102633.
+2 pageable H2D      412819.     20    219     0     120114.       104884.
+3 pinned   D2H     1795332.     20    219     0     111427.        84916.
+4 pinned   H2D     1079641.     20    219     0     114317.        95314.
+# ℹ 2 more variables: r2aj_aditivo <dbl>, r2aj_interacao <dbl>
+# A tibble: 22 × 5
+   host    direcao alfa_us beta_GBs erro_rel_mediano_retidos
+   <chr>   <chr>     <dbl>    <dbl>                    <dbl>
+ 1 beagle  D2H        6.44     3.38                  0.00888
+ 2 beagle  H2D        6.72     3.09                  0.0277 
+ 3 blaise  D2H        6.78    11.4                   0.0191 
+ 4 blaise  H2D        8.16    10.2                   0.0294 
+ 5 cidia   D2H        5.24     7.82                  0.0270 
+ 6 cidia   H2D        5.37     7.18                  0.0528 
+ 7 draco3  D2H        9.78     6.64                  0.00837
+ 8 draco3  H2D       11.3      6.20                  0.0180 
+ 9 grace2  D2H        7.84    26.2                   0.00568
+10 grace2  H2D        8.20    26.2                   0.0177 
+11 hype5   D2H        8.68    10.0                   0.0151 
+12 hype5   H2D        9.19     8.95                  0.0217 
+13 lunaris D2H       17.1     31.8                   0.208  
+14 lunaris H2D       18.6     26.9                   0.147  
+15 poti2   D2H        3.35    17.9                   0.0345 
+16 poti2   H2D        3.49    16.5                   0.0993 
+17 saude   D2H        5.91    13.0                   0.0107 
+18 saude   H2D        6.30    12.0                   0.0177 
+19 sirius  D2H       16.2     27.9                   0.126  
+20 sirius  H2D       16.7     29.4                   0.114  
+21 tupi4   D2H        3.46    18.2                   0.0366 
+22 tupi4   H2D        3.59    16.9                   0.0925 
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+BOOT_PESOS_CONFERE diferença máxima 2.1e-17
+BOOT_ANOVA 4000 reamostragens em 11 s
+BOOT_PODA 4000 reamostragens
+BOOT_MEDIANA 4000 reamostragens, 8 modelos
+Warning message:
+In grid.newpage() :
+  Cannot open temporary file '/tmp/Rtmpufoipc/pdf28e7801f6d89bd' for compression (reason: No such file or directory); compression has been turned off for this device
+Warning messages:
+1: In grid.newpage() :
+  Cannot open temporary file '/tmp/Rtmpufoipc/pdf28e7809a762d2' for compression (reason: No such file or directory); compression has been turned off for this device
+2: In grid.newpage() :
+  Cannot open temporary file '/tmp/Rtmpufoipc/pdf28e78028a64ca2' for compression (reason: No such file or directory); compression has been turned off for this device
+3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on '√|resíduo padronizado|' in 'mbcsToSbcs': for √ (U+221A)
+4: In grid.newpage() :
+  Cannot open temporary file '/tmp/Rtmpufoipc/pdf28e7805ab3a49d' for compression (reason: No such file or directory); compression has been turned off for this device
+5: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'pageable CPU→GPU' in 'mbcsToSbcs': -> substituted for → (U+2192)
+6: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'pageable GPU→CPU' in 'mbcsToSbcs': -> substituted for → (U+2192)
+7: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'pinned CPU→GPU' in 'mbcsToSbcs': -> substituted for → (U+2192)
+8: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'pinned GPU→CPU' in 'mbcsToSbcs': -> substituted for → (U+2192)
+Warning message:
+`geom_errorbarh()` was deprecated in ggplot2 4.0.0.
+ℹ Please use the `orientation` argument of `geom_errorbar()` instead. 
+`height` was translated to `width`.
+Warning message:
+In grid.newpage() :
+  Cannot open temporary file '/tmp/Rtmpufoipc/pdf28e78054793248' for compression (reason: No such file or directory); compression has been turned off for this device
+`height` was translated to `width`.
+Warning message:
+In prettyNum(r, big.mark = big.mark, big.interval = big.interval,  :
+  'big.mark' and 'decimal.mark' are both '.', which could be confusing
+# A tibble: 8 × 7
+  modelo                                           parametros erro_mediano
+  <chr>                                                 <int>        <dbl>
+1 físico, 3 parâmetros (Hockney)                          132      0.0480 
+2 ANOVA podada em 1%                                      140      0.191  
+3 físico, pedaço em 2 classes                             176      0.0334 
+4 físico, pedaço em 3 classes                             220      0.0301 
+5 físico, pedaço em 6 classes                             352      0.0155 
+6 físico, pedaço em 6 classes e 2 regimes de banda        440      0.0126 
+7 ANOVA podada em 0,1%                                    480      0.101  
+8 tabela completa (média por célula)                     1760      0.00549
+  erro_inf erro_sup erro_mediano_das_configuracoes vence_aic
+     <dbl>    <dbl>                          <dbl>     <int>
+1  0.0473   0.0486                         0.0800          0
+2  0.191    0.192                          0.179          NA
+3  0.0328   0.0338                         0.0465          0
+4  0.0296   0.0307                         0.0404          1
+5  0.0152   0.0158                         0.0164         43
+6  0.0124   0.0129                         0.0145          0
+7  0.100    0.101                          0.0890         NA
+8  0.00533  0.00565                        0.00577        NA
+# A tibble: 8 × 6
+  termo         gl soma_quad    frac frac_inf frac_sup
+  <chr>      <int>     <dbl>   <dbl>    <dbl>    <dbl>
+1 Bf             9   289650. 0.760    0.760    0.760  
+2 Kf             3    41319. 0.108    0.108    0.108  
+3 Bf:Kf         27    21300. 0.0559   0.0558   0.0559 
+4 host          10    14374. 0.0377   0.0376   0.0378 
+5 host:Bf       90     7464. 0.0196   0.0195   0.0197 
+6 memoria        1     2202. 0.00578  0.00576  0.00579
+7 memoria:Bf     9     1205. 0.00316  0.00315  0.00317
+8 host:Bf:Kf   270      745. 0.00196  0.00194  0.00197
+ um mil 
+  1   1 
+     host             memoria            direcao                n       
+ Length:44          Length:44          Length:44          Min.   : 360  
+ Class :character   Class :character   Class :character   1st Qu.: 480  
+ Mode  :character   Mode  :character   Mode  :character   Median :1000  
+                                                          Mean   :1556  
+                                                          3rd Qu.:2040  
+                                                          Max.   :4600  
+      jobs        frac_res_acima_2  frac_res_acima_3       cor_qq      
+ Min.   :  9.00   Min.   :0.01848   Min.   :0.000000   Min.   :0.6762  
+ 1st Qu.: 12.00   1st Qu.:0.04704   1st Qu.:0.007981   1st Qu.:0.9335  
+ Median : 25.00   Median :0.05383   Median :0.011978   Median :0.9568  
+ Mean   : 38.91   Mean   :0.05795   Mean   :0.013988   Mean   :0.9370  
+ 3rd Qu.: 51.00   3rd Qu.:0.06678   3rd Qu.:0.020752   3rd Qu.:0.9731  
+ Max.   :115.00   Max.   :0.12239   Max.   :0.037903   Max.   :0.9959  
+ cor_absres_ajustado cor_res_ordem_job      cook_max        frac_cook_acima_4n
+ Min.   :-0.667993   Min.   :-0.126618   Min.   :0.002035   Min.   :0.008478  
+ 1st Qu.:-0.396402   1st Qu.:-0.018844   1st Qu.:0.020249   1st Qu.:0.039594  
+ Median :-0.003101   Median : 0.002008   Median :0.027892   Median :0.054522  
+ Mean   :-0.077123   Mean   : 0.001265   Mean   :0.040595   Mean   :0.054492  
+ 3rd Qu.: 0.257255   3rd Qu.: 0.035115   3rd Qu.:0.056667   3rd Qu.:0.067500  
+ Max.   : 0.478525   Max.   : 0.095261   Max.   :0.223970   Max.   :0.105357  
+MODELO_FINAL_OK
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+Warning messages:
+1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  conversion failure on 'Δ = (aprovados − todos) / todos (%)' in 'mbcsToSbcs': for Δ (U+0394)
+2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'Δ = (aprovados − todos) / todos (%)' in 'mbcsToSbcs': - substituted for − (U+2212)
+Warning message:
+In prettyNum(r, big.mark = big.mark, big.interval = big.interval,  :
+  'big.mark' and 'decimal.mark' are both '.', which could be confusing
+# A tibble: 11 × 7
+   host    reprovados mediana_abs_delta_pct delta_extremo_pct
+   <fct>        <int>                 <dbl>             <dbl>
+ 1 beagle           2               0.0337             -0.408
+ 2 draco3           8               0.0248              0.513
+ 3 blaise           8               0.155              -1.46 
+ 4 cidia            7               0.0315             -1.14 
+ 5 hype5            1               0.0174             -0.801
+ 6 saude           16               0.100               1.74 
+ 7 grace2           1               0.00304            -0.139
+ 8 lunaris          4               0.136              -4.44 
+ 9 poti2            4               0.0426             -1.09 
+10 sirius           0               0                   0    
+11 tupi4            6               0.0390             -0.627
+   condicao_extrema         condicoes_acima_1pct condicoes_fora_do_ic
+   <chr>                                   <int>                <int>
+ 1 pageable H2D 1024 K 1                       0                    0
+ 2 pageable H2D 65536 K 1                      0                    0
+ 3 pageable D2H 1048576 K 1                    3                    9
+ 4 pinned D2H 16384 K 4                        1                    1
+ 5 pageable H2D 65536 K 4                      0                    0
+ 6 pageable D2H 4096 K 1                       4                    3
+ 7 pageable D2H 262144 K 4                     0                    0
+ 8 pageable H2D 1048576 K 4                    9                    8
+ 9 pageable D2H 262144 K 1                     1                    0
+10 pageable D2H 1024 K 1                       0                    0
+11 pageable D2H 65536 K 1                      0                    0
+SENSIBILIDADE_OK
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+{'campanha': 'formal-20261028', 'jobs': 442, 'sementes_repetidas': 15, 'jobs_envolvidos': 30, 'pares_de_hosts': 'grace2-lunaris'}
+{'campanha': 'formal2-20261121', 'jobs': 391, 'sementes_repetidas': 18, 'jobs_envolvidos': 36, 'pares_de_hosts': 'grace2-lunaris'}
+{'campanha': 'campanha3-20261122', 'jobs': 485, 'sementes_repetidas': 0, 'jobs_envolvidos': 0, 'pares_de_hosts': 'nenhum'}
+SEMENTES_OK
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+BANDA_OK
+MESMA_GPU_OK
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+Scale for fill is already present.
+Adding another scale for fill, which will replace the existing scale.
+Scale for x is already present.
+Adding another scale for x, which will replace the existing scale.
+Scale for fill is already present.
+Adding another scale for fill, which will replace the existing scale.
+Scale for x is already present.
+Adding another scale for x, which will replace the existing scale.
+COMPETICAO_OK
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+DIAGRAMA_OK
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+# A tibble: 1 × 11
+  host_condicao loo_mudanca_max_mediana loo_mudanca_max loo_acima_5pct condicoes
+          <int>                   <dbl>           <dbl>          <int>     <int>
+1          1760                 0.00116          0.0397              0       160
+  lider_estavel_um_job lider_robusto_combinado lag_testadas lag_dependentes
+                 <int>                   <int>        <int>           <int>
+1                  155                     153         1600              15
+  lag_esperado_1pct precisao_falhas
+              <dbl>           <int>
+1                16               9
+# A tibble: 10 × 5
+   host        J testadas dependentes r1_mediano
+   <fct>   <int>    <int>       <int>      <dbl>
+ 1 beagle     19      160           0   -0.0721 
+ 2 draco3     93      160           4    0.00335
+ 3 cidia      41      160           1   -0.0304 
+ 4 hype5      23      160           1   -0.0448 
+ 5 saude      12      160           0   -0.137  
+ 6 grace2    115      160           4   -0.0212 
+ 7 lunaris    28      160           1   -0.0358 
+ 8 poti2      25      160           4   -0.0142 
+ 9 sirius     12      160           0   -0.118  
+10 tupi4      51      160           0   -0.00269
+# A tibble: 9 × 10
+  host    memoria    bytes direcao     k     J  media semi_ic precisao_rel  rank
+  <fct>   <chr>      <dbl> <chr>   <dbl> <dbl>  <dbl>   <dbl>        <dbl> <dbl>
+1 draco3  pageable  1.02e3 H2D         1    93 1.12e1   0.694       0.0620     9
+2 hype5   pageable  4.10e3 H2D         1    23 1.01e1   0.830       0.0826     8
+3 hype5   pinned    1.02e3 D2H         1    23 1.01e1   0.808       0.0801     8
+4 saude   pageable  4.10e3 D2H         1    12 9.31e0   0.585       0.0628     4
+5 lunaris pageable  4.19e6 D2H         1    28 6.01e2  56.2         0.0936     7
+6 lunaris pageable  1.68e7 D2H         4    28 2.93e3 170.          0.0578     8
+7 lunaris pageable  4.19e6 H2D         1    28 7.26e2  59.3         0.0817     8
+8 sirius  pageable  6.55e4 D2H         1    12 4.06e1   2.58        0.0634     9
+9 tupi4   pinned    1.02e3 D2H         1    51 3.81e0   0.194       0.0510     2
+# A tibble: 10 × 11
+   host    memoria     bytes direcao     k     J   media loo_min loo_max
+   <chr>   <chr>       <dbl> <chr>   <dbl> <int>   <dbl>   <dbl>   <dbl>
+ 1 hype5   pageable     4096 H2D         1    23   10.1     9.66   10.1 
+ 2 lunaris pageable  4194304 D2H         1    28  601.    577.    606.  
+ 3 hype5   pinned       1024 D2H         1    23   10.1     9.71   10.1 
+ 4 lunaris pageable  4194304 H2D         1    28  726.    702.    730.  
+ 5 saude   pageable     4096 D2H         1    12    9.31    9.05    9.35
+ 6 tupi4   pinned       1024 D2H         1    51    3.81    3.72    3.82
+ 7 sirius  pageable    65536 D2H         1    12   40.6    39.6    41.0 
+ 8 draco3  pageable     1024 H2D         1    93   11.2    10.9    11.2 
+ 9 blaise  pageable 16777216 D2H         1     9 1706.   1677.   1712.  
+10 tupi4   pageable    16384 H2D         1    51    4.95    4.87    4.95
+   job_mais_influente mudanca_max_rel
+                <dbl>           <dbl>
+ 1                  8          0.0397
+ 2                  4          0.0395
+ 3                  4          0.0385
+ 4                  4          0.0337
+ 5                  5          0.0281
+ 6                  2          0.0252
+ 7                  1          0.0239
+ 8                 62          0.0212
+ 9                 16          0.0171
+10                 51          0.0161
+ROBUSTEZ_OK
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+{'host': 'cidia', 'pinned_ge4MiB_dif_rel_mediana': 0.08292032334454624, 'pageable_D2H_256MiB_local_ms': 58.58635100666667, 'pageable_D2H_256MiB_cpu0_ms': 60.49168052666666, 'pageable_D2H_256MiB_dif_ms': 1.9053295199999951, 'ic95_inf_ms': 1.4759825346540343, 'ic95_sup_ms': 2.334676505345956}
+{'host': 'draco3', 'pinned_ge4MiB_dif_rel_mediana': 0.005247679932666576, 'pageable_D2H_256MiB_local_ms': 95.60150712666666, 'pageable_D2H_256MiB_cpu0_ms': 107.22356807333333, 'pageable_D2H_256MiB_dif_ms': 11.622060946666664, 'ic95_inf_ms': 11.229841822703355, 'ic95_sup_ms': 12.014280070629974}
+{'host': 'grace2', 'pinned_ge4MiB_dif_rel_mediana': 0.014047368433968834, 'pageable_D2H_256MiB_local_ms': 11.240160446666668, 'pageable_D2H_256MiB_cpu0_ms': 24.494053173333334, 'pageable_D2H_256MiB_dif_ms': 13.253892726666667, 'ic95_inf_ms': 13.105980311072997, 'ic95_sup_ms': 13.401805142260336}
+{'host': 'hype5', 'pinned_ge4MiB_dif_rel_mediana': 0.05125824868771588, 'pageable_D2H_256MiB_local_ms': 27.27218658, 'pageable_D2H_256MiB_cpu0_ms': 31.991151479999996, 'pageable_D2H_256MiB_dif_ms': 4.718964899999996, 'ic95_inf_ms': 4.597268769403962, 'ic95_sup_ms': 4.8406610305960305}
+NUMA_DIFERENCAS_OK
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+COMPLEMENTARES_OK
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+NUMEROS_OK 485 macros
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+COLA_OK 71 macros
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+fatal: not a git repository (or any parent up to mount point /)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+CADERNO_OK
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+AUDITORIA_NUMEROS_OK
+ENTREGA_E3_DADOS_OK

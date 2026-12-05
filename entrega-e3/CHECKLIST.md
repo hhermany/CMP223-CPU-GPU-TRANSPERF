@@ -220,3 +220,11 @@ Detalhe por achado (arquivo/seção, regra, evidência, correção, estado) em `
   contra o sorteio direto; build 843385; IC e macros regenerados.
 - **R-028:** slide 1 com o host mais rápido por memória, direção e faixa de tamanho, e os casos com diferença não
   detectada; slide 8 com as condições lideradas por faixa. Registro no caderno datado (05/12) com hashes.
+
+## Item 50 (05/12): R-030 e R-031
+
+- **R-030 — 👤 pendente do autor:** 5 `\rascunho` no relatório e 20 `[REVISAR]` no caderno mantidos como parte do
+  Henrique; roteiro em `docs/revisao/ROTEIRO-AUTOR-R030.md`; defesa em `docs/revisao/DEFESA-ORAL-20261205.md`.
+- **R-031 — pronto para revisão (commit 13d40ea):** pacote completo validado no job 843401 (7.043 arquivos, 4
+  validadores OK, 65 tabelas idênticas, aquecimento refeito, `PACOTE_OK`). Refazer sem `CMP223_ACEITA_MARCAS` depois
+  da escrita do autor; só então Moodle e nova revisão.

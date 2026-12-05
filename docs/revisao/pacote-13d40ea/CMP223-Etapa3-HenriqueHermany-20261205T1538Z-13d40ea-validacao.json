@@ -1,0 +1,7 @@
+{"pacote": "CMP223-Etapa3-HenriqueHermany-20261205T1538Z-13d40ea", "commit": "13d40ea76d56be3366ace0796bc7c64f3b92e490", "validado_utc": "2026-12-05T16:40:57Z", "no": "draco2",
+ "arquivos_no_inventario": 7043, "arquivos_extraidos": 7043, "hashes_apos_extracao": "OK",
+ "dados_brutos": "OK", "reexecucao_build_e3": "IDENTICO",
+ "validadores": {"verificar_dados_git": "OK", "conferir_slides": "OK", "mapa_figuras_hashes": "OK", "auditar_numeros_digitados": "OK"},
+ "marcas_do_autor_pendentes": 25, "reproducao_aquecimento": "OK", "tabelas_comparadas": 65, "citacoes_no_pacote": "OK",
+ "pdf_do_relatorio": "incluido",
+ "tamanho_principal_bytes": 163476374, "tamanho_dados_bytes": 753291504}

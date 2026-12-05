@@ -1,0 +1,55 @@
+job=843401 node=draco2 commit=pacote-sem-git
+SHA256_OK dados/campanhas/piloto-aquecimento-20261122
+SHA256_OK dados/campanhas/piloto-aquecimento-grace2-20261122
+EXTRAIDOS piloto-aquecimento-20261122: beagle blaise lunaris sirius 
+EXTRAIDOS piloto-aquecimento-grace2-20261122: grace2 
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+# A tibble: 4 × 4
+  host        R taxa_1a_formal nivel_normal
+  <fct>   <int>          <dbl>        <dbl>
+1 beagle     NA           6.62         6   
+2 blaise     NA           6.25         5   
+3 lunaris     1           1            1.38
+4 sirius      0           1.38         2.25
+R_CAMPANHA3=indefinido (5 passadas não bastam em algum host; decisão do autor) 
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+# A tibble: 4 × 5
+  host    l_joelho  jobs     R nota 
+  <chr>      <int> <int> <dbl> <chr>
+1 beagle         0     5     0 ""   
+2 blaise         0     5     0 ""   
+3 lunaris        0     5     0 ""   
+4 sirius         0     5     0 ""   
+R_CAMPANHA3=0
+método: Jain (1991), cap. 25, Initial Data Deletion; joelho = menor l com variação <= 0.5% nas 10 exclusões seguintes
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+# A tibble: 1 × 5
+  host   l_joelho  jobs     R nota 
+  <chr>     <int> <int> <dbl> <chr>
+1 grace2        0     5     0 ""   
+R_CAMPANHA3=0
+método: Jain (1991), cap. 25, Initial Data Deletion; joelho = menor l com variação <= 0.5% nas 10 exclusões seguintes
+sh: warning: setlocale: LC_ALL: cannot change locale (C.UTF-8): No such file or directory
+IGUAL dados/campanhas/piloto-aquecimento-20261122/analise-original/aquecimento-piloto-taxa-por-execucao.csv
+IGUAL dados/campanhas/piloto-aquecimento-20261122/analise-original/aquecimento-piloto-R-por-host.csv
+IGUAL dados/campanhas/piloto-aquecimento-20261122/analise-original/aquecimento-piloto-decisao.txt
+IGUAL dados/campanhas/piloto-aquecimento-20261122/analise-original/jain-trajetoria.csv
+IGUAL dados/campanhas/piloto-aquecimento-grace2-20261122/analise-original/jain-trajetoria.csv
+IGUAL dados/campanhas/piloto-aquecimento-20261122/analise-original/jain-media-geral.csv
+IGUAL dados/campanhas/piloto-aquecimento-grace2-20261122/analise-original/jain-media-geral.csv
+IGUAL dados/campanhas/piloto-aquecimento-20261122/analise-original/jain-R-por-host.csv
+IGUAL dados/campanhas/piloto-aquecimento-grace2-20261122/analise-original/jain-R-por-host.csv
+IGUAL dados/campanhas/piloto-aquecimento-20261122/analise-original/jain-decisao.txt
+IGUAL dados/campanhas/piloto-aquecimento-grace2-20261122/analise-original/jain-decisao.txt
+R_CAMPANHA3=indefinido (5 passadas não bastam em algum host; decisão do autor)
+R_CAMPANHA3=0
+R_CAMPANHA3=0
+AQUECIMENTO_REPRODUZIDO_OK
