@@ -1,2 +1,2 @@
-lim_peq_bytes,lim_banda_bytes
-16384,16777216
+lim_peq_bytes,lim_grande_bytes,lim_banda1_bytes,lim_banda2_bytes
+16384,1048576,16777216,67108864

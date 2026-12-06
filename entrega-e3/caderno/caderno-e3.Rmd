@@ -320,16 +320,22 @@ tab("modelo-final-comparacao.csv") |> transmute(modelo, familia, parametros, `m�
   `menor AIC (descritivo)` = vence_aic) |> knitr::kable(caption = "Comparação dos modelos nos jobs que não entraram no ajuste (mesma população)")
 tab("modelo-final-testes-wald.csv") |> summarise(configuracoes = n(), `rejeita 3 classes (p < 0,05)` = sum(p_6_vs_3cl < .05),
   `rejeita 3 parâmetros (p < 0,05)` = sum(p_6_vs_3par < .05), `confirma cópia pequena (p < 0,05)` = sum(p_peq < .05),
-  `confirma banda marginal (p < 0,05)` = sum(p_banda < .05)) |> knitr::kable(caption = "Wald com erro-padrão robusto agrupado por job")
+  `confirma caminho grande (p < 0,05)` = sum(p_pg < .05), `confirma mudança de banda (p < 0,05)` = sum(p_banda < .05),
+  `confirma α(1 MiB) ≠ α(4 MiB ou mais) (p < 0,05)` = sum(p_cls7 < .05)) |> knitr::kable(caption = "Wald com erro-padrão robusto agrupado por job")
 # 05/12: seleção só nos jobs de ajuste (validação cruzada em 5 dobras de jobs, peso 1/variância da célula), refeita do
-# zero na campanha de 28/10: limites pela grade conjunta e modelo pela regra de um erro-padrão entre os admissíveis
-tab("modelo-final-selecao.csv") |> transmute(campanha, modelo, parametros, `critério (%)` = v(100 * criterio, 2), `EP (%)` = v(100 * ep, 2),
-  `NVIDIA (%)` = v(100 * erro_nvidia, 2), `AMD (%)` = v(100 * erro_amd, 2), `bandas acima do enlace` = bandas_acima_do_enlace,
-  `α negativos` = alfas_negativos, admissivel, escolhido) |>
-  knitr::kable(caption = "Seleção do modelo: critério = média dos erros medianos NVIDIA e AMD na validação cruzada")
-tab("modelo-final-limiares.csv") |> group_by(campanha) |> slice_min(crit, n = 3) |> ungroup() |>
-  transmute(campanha, `cópia pequena até` = paste(lp / 1024, "KiB"), `banda a partir de` = paste(lb / 2^20, "MiB"), `critério (%)` = v(100 * crit, 2)) |>
-  knitr::kable(caption = "Os três melhores pares de limites de cada campanha (grade de 25)")
+# zero na campanha de 28/10: 1.152 candidatos da família (os limites dos caminhos são parte do candidato) e modelo
+# pela regra de um erro-padrão entre os admissíveis nas duas campanhas
+sel <- tab("modelo-final-selecao.csv")
+sel |> group_by(campanha) |> summarise(candidatos = n(), `admissíveis na campanha` = sum(admissivel), `admissíveis nas duas` = sum(admissivel_nas_duas),
+  `a até 1 EP do melhor` = sum(dentro_1ep)) |> knitr::kable(caption = "Seleção do modelo: candidatos da família em cada campanha")
+sel |> filter(admissivel_nas_duas) |> group_by(campanha) |> slice_min(criterio, n = 8, with_ties = FALSE) |> ungroup() |>
+  transmute(campanha, modelo, parametros, `critério (%)` = v(100 * criterio, 2), `EP (%)` = v(100 * ep, 2),
+            `NVIDIA (%)` = v(100 * erro_nvidia, 2), `AMD (%)` = v(100 * erro_amd, 2), `a até 1 EP` = dentro_1ep, escolhido) |>
+  knitr::kable(caption = "Os oito melhores candidatos admissíveis nas duas campanhas (critério = média dos erros medianos NVIDIA e AMD na validação cruzada)")
+sel |> filter(!admissivel_nas_duas) |> group_by(campanha) |> slice_min(criterio, n = 3, with_ties = FALSE) |> ungroup() |>
+  transmute(campanha, modelo, parametros, `critério (%)` = v(100 * criterio, 2), `bandas acima do enlace` = bandas_acima_do_enlace,
+            `α negativos` = alfas_negativos) |>
+  knitr::kable(caption = "Os três melhores candidatos que ficaram fora por não serem fisicamente admissíveis")
 tab("modelo-final-coeficientes.csv") |> filter(host == "poti2", memoria == "pinned", direcao == "H2D") |>
   knitr::kable(digits = 2, caption = "Coeficientes do modelo escolhido com IC95%: exemplo Poti2, pinned, CPU→GPU")
 ```
@@ -349,11 +355,16 @@ tab("modelo-final-diagnostico.csv") |> transmute(host, memoria, direcao, jobs, `
 fig("M10-modelo-final-qq.png", "M11-modelo-final-escala-locacao.png", "M12-modelo-final-diagnostico-44.png")
 ```
 
-Validação adicional do modelo escolhido (verificação de 05/12; `entrega-e3/R/validacao_modelo.R`): outras divisões, a campanha de 28/10 como validação externa, erro por fabricante, peso pela variância medida, o modelo anterior (6 classes) e um c0 por classe.
+Validação adicional do modelo escolhido (verificação de 05/12; `entrega-e3/R/validacao_modelo.R`): outras divisões, a campanha de 28/10 como validação externa, erro por fabricante, peso pela variância medida, o modelo anterior (6 classes) e um c0 por classe; e o piso, o erro de prever o job novo pela própria média de cada célula, com a razão erro do modelo/piso por configuração.
 
 ```{r modelo-validacao}
 tab("modelo-validacao-resumo.csv") |> transmute(validacao, linhas, `erro mediano (%)` = v(100 * erro_mediano, 2), `p90 (%)` = v(100 * erro_p90, 1),
   `NVIDIA (%)` = v(100 * erro_mediano_nvidia, 2), `AMD (%)` = v(100 * erro_mediano_amd, 2)) |> knitr::kable(caption = "Erro relativo de previsão do modelo escolhido")
+pis <- tab("modelo-validacao-piso.csv")
+pis |> summarise(configuracoes = n(), `erro/piso mediano` = v(median(razao), 2), `erro/piso máximo` = v(max(razao), 2),
+  `configurações acima de 2× o piso` = sum(razao > 2)) |> knitr::kable(caption = "Erro do modelo escolhido (jobs pares) dividido pelo piso de cada configuração")
+pis |> slice_max(razao, n = 5) |> transmute(host, memoria, direcao, `modelo (%)` = v(100 * erro_modelo, 2), `piso (%)` = v(100 * piso, 2), `erro/piso` = v(razao, 2)) |>
+  knitr::kable(caption = "As cinco configurações mais longe do piso")
 ```
 
 ```{r modelo-validacao-fig, out.width = "100%", echo = FALSE}

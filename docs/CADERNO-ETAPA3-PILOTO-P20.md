@@ -1379,3 +1379,19 @@ reportado, e o peso 1/t² supunha variância relativa constante. Correções, to
 - Leitura física: c0 + c_p de 20,3 a 21,8 µs nas AMD e de −2,8 a 2,5 µs nas NVIDIA; β e β_g entre 28% e 94% do enlace.
 
 Interpretação final continua com o autor (R-030).
+
+## 06/12 — Modelo do experimento, versão 4 (o limite)
+
+Pergunta: o modelo chegou no limite? Protocolo e resultado em `docs/revisao/VALIDACAO-MODELO-20261205.md`.
+- A versão 3 testava só dois termos. A família agora tem todos os termos com mecanismo físico (caminhos do runtime, α
+  em até 8 classes, nós da banda em qualquer subconjunto de 1, 4, 16 e 64 MiB), e os limites dos caminhos fazem parte
+  do candidato: 1.152 candidatos por campanha.
+- Achado: entre dois tamanhos medidos a posição de um nó da banda não é identificada (64 ou 128 MiB dão o mesmo
+  ajuste); os nós ficam em tamanhos medidos.
+- Descartados antes do resultado: busca coordenada dos limites (nó em 128 MiB) e limites escolhidos no modelo mais
+  flexível (inadmissível; empurrava L_g para 4 MiB e deixava os melhores modelos físicos inadmissíveis).
+- Resultado: o melhor admissível é o mesmo nas duas campanhas (α em 8 classes, 14 parâmetros); o escolhido, com α em
+  7 classes (13), fica a até 1 EP dele nas duas. Teste 0,92%, piso 0,55%, erro/piso 1,6 em mediana; o melhor
+  inadmissível prevê 1,27% com banda acima do enlace em 5 configurações.
+- A seleção usa ajuste por matriz (`lm.wfit`), conferido contra `lm()` (`SELECAO_CONFERE`), e roda em 8 núcleos;
+  `construir.sbatch` passou a 6 h e 8 CPUs.

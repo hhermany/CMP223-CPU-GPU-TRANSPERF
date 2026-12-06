@@ -26,9 +26,11 @@ virg <- function(x, d = 1) formatC(x, format = "f", digits = d, decimal.mark = "
 pct <- function(x, d = 1) virg(100 * x, d)
 cl6 <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB ou mais")
 cl9 <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB", "4 MiB", "16 MiB", "64 MiB ou mais")
-# Modelo escolhido (modelo_final.R): α por classe de pedaço (6 classes), custo extra do caminho de cópias pequenas
-# e um segundo regime de banda para cópias grandes, com os limites que a seleção escolheu; peso = 1/variância da célula
-FO <- us ~ peq + k:cls6 + bytes + hx
+cl7 <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB", "4 MiB ou mais")
+# Modelo escolhido (modelo_final.R): custo da primeira chamada em cada caminho (pequeno, médio, grande), α por classe de
+# pedaço (7 classes) e banda linear por partes no tamanho total (3 trechos), com os limites que a seleção escolheu;
+# peso = 1/variância da célula
+FO <- us ~ peq + pg + k:cls7 + bytes + h1 + h2
 lim <- read_csv(file.path(tab, "modelo-final-limites-escolhidos.csv"), show_col_types = FALSE)
 amd <- hw$host[grepl("HIP", hw$runtime)]
 nome <- function(h) paste0(toupper(substr(h, 1, 1)), substring(h, 2))
@@ -36,8 +38,10 @@ tam <- function(b) ifelse(b >= 2^20, paste0(b / 2^20, "~MiB"), paste0(b / 1024, 
 seta <- c(H2D = "CPU$\\rightarrow$GPU", D2H = "GPU$\\rightarrow$CPU")
 prep <- function(x) x |> mutate(ped = bytes / k, lp = round(log(ped / 1024, 4)),
                                 cls6 = factor(cl6[pmin(pmax(lp, 0), 5) + 1], cl6), cls9 = factor(cl9[pmin(pmax(lp, 0), 8) + 1], cl9), cls13 = factor(lp),
-                                peq = as.numeric(ped <= lim$lim_peq_bytes), grande = as.numeric(bytes >= lim$lim_banda_bytes),
-                                hx = pmax(bytes - lim$lim_banda_bytes, 0), job = paste(host, indice))
+                                cls7 = factor(cl7[pmin(pmax(lp, 0), 6) + 1], cl7),
+                                peq = as.numeric(ped <= lim$lim_peq_bytes), pg = as.numeric(ped >= lim$lim_grande_bytes),
+                                h1 = pmax(bytes - lim$lim_banda1_bytes, 0), h2 = pmax(bytes - lim$lim_banda2_bytes, 0),
+                                job = paste(host, indice))
 ajusta <- function(g, fo = FO, w = NULL) { g$.w <- if (is.null(w)) 1 / ave(g$us, g$bytes, g$k, FUN = sd)^2 else w; lm(fo, data = g, weights = .w) }
 d <- read_csv(file.path(tab, "medias-por-job.csv"), show_col_types = FALSE) |> filter(!reprovado) |> mutate(us = media_job) |> prep()
 cfg <- d |> nest(g = -c(host, memoria, direcao))
@@ -125,9 +129,21 @@ ind <- cfg |> mutate(r = map(g, ~ tibble(indice = .x$indice, rel = .x$us / fitte
 
 # 9. leitura física
 fis <- cfg |> mutate(m = map(g, ajusta), b = map(m, coef), c0 = map_dbl(b, ~ .x[["(Intercept)"]]), cp = map_dbl(b, ~ .x[["peq"]]),
-                     beta = map_dbl(b, ~ 1e-3 / .x[["bytes"]]), beta_g = map_dbl(b, ~ 1e-3 / (.x[["bytes"]] + .x[["hx"]])),
-                     lat = map_dbl(b, ~ .x[["(Intercept)"]] + .x[["peq"]] + .x[["k:cls61 KiB"]])) |> select(host, memoria, direcao, c0, cp, beta, beta_g, lat) |>
-  left_join(select(hw, host, link_reference_GBps), by = "host") |> mutate(frac_enlace = beta / link_reference_GBps, frac_enlace_g = beta_g / link_reference_GBps)
+                     cg = map_dbl(b, ~ .x[["pg"]]), beta = map_dbl(b, ~ 1e-3 / .x[["bytes"]]), beta2 = map_dbl(b, ~ 1e-3 / (.x[["bytes"]] + .x[["h1"]])),
+                     beta3 = map_dbl(b, ~ 1e-3 / (.x[["bytes"]] + .x[["h1"]] + .x[["h2"]])),
+                     lat = map_dbl(b, ~ .x[["(Intercept)"]] + .x[["peq"]] + .x[["k:cls71 KiB"]])) |> select(host, memoria, direcao, c0, cp, cg, beta, beta2, beta3, lat) |>
+  left_join(select(hw, host, link_reference_GBps), by = "host") |>
+  mutate(frac_enlace = beta / link_reference_GBps, frac_enlace_2 = beta2 / link_reference_GBps, frac_enlace_3 = beta3 / link_reference_GBps)
+fr <- c(fis$frac_enlace, fis$frac_enlace_2, fis$frac_enlace_3)
+# Até onde o modelo pode chegar (05/12): o piso é o erro de prever o job novo pela própria média da célula nos jobs de
+# ajuste (1.760 números por campanha), e a razão erro/piso por configuração diz quanto sobra para o modelo
+piso_teste <- cfg |> mutate(e = map(g, function(g) { tr <- g[impar(g), ]; te <- g[!impar(g), ]
+  cm <- tr |> group_by(bytes, k) |> summarise(med = mean(us), .groups = "drop"); te <- left_join(te, cm, by = c("bytes", "k"))
+  tibble(err = abs(te$med / te$us - 1)) })) |> select(host, memoria, direcao, e) |> unnest(e)
+razao_conf <- e_imp |> group_by(host, memoria, direcao) |> summarise(m = median(err), .groups = "drop") |>
+  left_join(piso_teste |> group_by(host, memoria, direcao) |> summarise(p = median(err), .groups = "drop"), by = c("host", "memoria", "direcao")) |>
+  mutate(r = m / p)
+write_csv(razao_conf |> transmute(host, memoria, direcao, erro_modelo = m, piso = p, razao = r), file.path(tab, "modelo-validacao-piso.csv"))
 write_csv(fis, file.path(tab, "modelo-validacao-fisica.csv"))
 # alternativa rejeitada por critério físico: um c0 próprio em cada uma de 9 classes (o menor c0 entre classes e configurações)
 c0_nove <- cfg |> mutate(v = map_dbl(g, function(g) { b <- coef(ajusta(g, us ~ cls9 + k:cls9 + bytes))
@@ -172,8 +188,15 @@ v <- tribble(~macro, ~valor,
   "nMVAnomalias", lista_anom, "nMVMudancaCampanhas", mud_txt, "nMVMudancaCelulas", as.character(nrow(mud2)),
   "nMVCvPequenas", pct(cv_peq, 2), "nMVCvGrandes", pct(cv_gr, 2), "nMVEscalaInclinada", as.character(sum(abs(diag$cor_absres_ajustado) > .3)),
   "nMVTendencia", as.character(sum(ind$tend)), "nMVDependencia", as.character(sum(ind$dep, na.rm = TRUE)),
-  "nMVBetaEnlaceMin", pct(min(c(fis$frac_enlace, fis$frac_enlace_g)), 0), "nMVBetaEnlaceMax", pct(max(c(fis$frac_enlace, fis$frac_enlace_g)), 0),
-  "nMVBetaAcimaEnlace", as.character(sum(fis$frac_enlace > 1) + sum(fis$frac_enlace_g > 1)),
+  "nMVBetaEnlaceMin", pct(min(fr), 0), "nMVBetaEnlaceMax", pct(max(fr), 0), "nMVBetaAcimaEnlace", as.character(sum(fr > 1)),
+  "nMVGrandePageMin", virg(min((fis$c0 + fis$cg)[fis$memoria == "pageable"])), "nMVGrandePageMax", virg(max((fis$c0 + fis$cg)[fis$memoria == "pageable"])),
+  "nMVGrandePageNeg", as.character(sum((fis$c0 + fis$cg)[fis$memoria == "pageable"] < 0)), "nMVConfPage", as.character(sum(fis$memoria == "pageable")),
+  "nMVGrandePinMin", virg(min((fis$c0 + fis$cg)[fis$memoria == "pinned"])), "nMVGrandePinMax", virg(max((fis$c0 + fis$cg)[fis$memoria == "pinned"])),
+  "nMVPisoTeste", pct(median(piso_teste$err), 2), "nMVPisoTesteNvidia", pct(median(piso_teste$err[!piso_teste$host %in% amd]), 2),
+  "nMVPisoTesteAmd", pct(median(piso_teste$err[piso_teste$host %in% amd]), 2),
+  "nMVRazaoConfMediana", virg(median(razao_conf$r)), "nMVRazaoConfMax", virg(max(razao_conf$r)),
+  "nMVRazaoConfPior", { w <- razao_conf |> slice_max(r, n = 1); paste(nome(w$host), w$memoria, seta[w$direcao]) },
+  "nMVErroTeste", pct(median(e_imp$err), 2),
   # custo fixo de uma cópia em pedaços pequenos, c0 + c_p (separados, c0 e c_p se compensam)
   "nMVFixoAmdMin", virg(min((fis$c0 + fis$cp)[fis$host %in% amd])), "nMVFixoAmdMax", virg(max((fis$c0 + fis$cp)[fis$host %in% amd])),
   "nMVFixoNvidiaMin", virg(min((fis$c0 + fis$cp)[!fis$host %in% amd])), "nMVFixoNvidiaMax", virg(max((fis$c0 + fis$cp)[!fis$host %in% amd])),

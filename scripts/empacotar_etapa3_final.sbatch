@@ -9,9 +9,9 @@
 #SBATCH --job-name=cmp223-pacote-e3
 #SBATCH --partition=shared
 #SBATCH --qos=medium
-#SBATCH --time=04:00:00
+#SBATCH --time=08:00:00
 #SBATCH --mem=16G
-#SBATCH --cpus-per-task=2
+#SBATCH --cpus-per-task=8
 # bali2 não tem o ponto de montagem /gnu/store (job 833331).
 #SBATCH --exclude=bali2
 #SBATCH --output=logs-r/pacote-etapa3-%j.log

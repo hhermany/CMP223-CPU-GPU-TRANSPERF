@@ -38,19 +38,24 @@ líder se distingue do 2º em 134 das 160 condições; nas outras 26 a diferenç
 
 O modelo físico t = c0 + α(B/K)·K + B/β tem custo fixo, custo por chamada e banda. Com α único (3 parâmetros), os
 resíduos tinham forma: o custo por chamada muda com o tamanho do pedaço. Com α em seis classes, o erro cai para 1,3%,
-mas ficava em 4,8% nas AMD. Os resíduos das AMD apontaram dois termos físicos: um custo de ~20 µs só para pedaços de
-até 16 KiB (o caminho de cópias pequenas do HIP) e uma banda diferente nas cópias grandes.
+mas fica em 4,8% nas AMD. Os resíduos apontaram uma família de termos físicos: o custo da primeira chamada em cada
+caminho que o runtime usa (pedaços pequenos e grandes), o α em mais classes e uma banda que muda com o tamanho total.
 
 Para não escolher pelo mesmo dado em que meço o erro, a escolha foi feita só nos jobs de ajuste, por validação cruzada
-em cinco dobras de jobs, com o mesmo peso para NVIDIA e AMD. Os limites saíram de uma grade, candidatos com banda
-acima do enlace foram descartados (fisicamente impossível) e, entre os demais, usei a regra de um erro-padrão (Hastie,
-Tibshirani e Friedman, sec. 7.10). O resultado são os dois termos, com limites de 16 KiB e 16 MiB. Refeita do zero na
-campanha de 28/10, a seleção dá o mesmo modelo e os mesmos limites.
+em cinco dobras de jobs, com o mesmo peso para NVIDIA e AMD, entre 1.152 candidatos (os limites de cada caminho fazem
+parte do candidato). Candidatos com banda acima do enlace ou α negativo saem, porque são fisicamente impossíveis.
+Refeita do zero na campanha de 28/10, a seleção dá o mesmo melhor modelo. Fiquei com o mais simples a até um
+erro-padrão do melhor nas duas campanhas (Hastie, Tibshirani e Friedman, sec. 7.10): 13 parâmetros por configuração.
 
-O peso é o inverso da variância entre jobs de cada condição: a variância cresce como t^0,6, não como t, que o peso 1/t²
-supunha (Aula 25). O modelo tem 10 parâmetros por configuração. Nos jobs que não entraram na escolha nem no ajuste, erra
-1,1% (NVIDIA 1,05%, AMD 2,0%), cada host a 1,3–2,3 vezes o próprio piso, e prevê a campanha de 28/10 com 1,4%. A ANOVA
-podada erra 19,1%: diz o que pesa (B explica 76% da variação), mas não a forma do custo.
+Os interceptos medem a diferença entre a primeira chamada e as seguintes. Com memória pageable, o do caminho grande é
+negativo em 16 das 22 configurações: a função retorna quando o pedaço chega ao estágio, e a chamada seguinte espera o
+DMA da anterior. O peso é o inverso da variância entre jobs de cada condição (a variância cresce como t^0,6, não como
+t; Aula 25).
+
+Nos jobs que não entraram na escolha nem no ajuste, o modelo erra 0,92% (NVIDIA 0,8%, AMD 1,7%), e prevê a campanha de
+28/10 com 1,2%. Chegamos no limite? O piso é prever cada job pela média da própria condição: 0,55%, o ruído entre jobs.
+O modelo fica a 1,6 vez o piso em mediana por configuração; os candidatos que preveem melhor dão banda acima do enlace.
+A ANOVA podada erra 19,1%: diz o que pesa (B explica 76% da variação), mas não a forma do custo.
 
 ## 6. O que significam os ICs?
 

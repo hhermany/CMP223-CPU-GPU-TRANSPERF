@@ -5,9 +5,9 @@
 #SBATCH --job-name=cmp223-e3
 #SBATCH --partition=shared
 #SBATCH --qos=medium
-#SBATCH --time=03:00:00
+#SBATCH --time=06:00:00
 #SBATCH --mem=16G
-#SBATCH --cpus-per-task=1
+#SBATCH --cpus-per-task=8
 #SBATCH --exclude=bali2
 #SBATCH --output=logs-r/entrega-e3-%j.log
 set -euo pipefail

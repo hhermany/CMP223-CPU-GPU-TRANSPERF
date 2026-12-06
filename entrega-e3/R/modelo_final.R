@@ -11,27 +11,23 @@
 #     latência mais tamanho/banda"): t = c0 + α·K + B/β, por host × memória × direção.
 #  3. Modelo físico com o custo por chamada dependente do tamanho do pedaço B/K (achado A2): t = c0 + Σ α_s·K·[B/K ∈ s]
 #     + B/β, com 2, 3 ou 6 classes de pedaço. Mesmo ajuste, mesmas réplicas.
-#  4. Validação do modelo (05/12). O de 6 classes errava 6% nas AMD; os resíduos (Aula 24) apontaram dois termos com
-#     mecanismo físico: o custo extra do caminho de cópias pequenas (c_p, pedaço até um limite) e um segundo regime de
-#     banda para cópias grandes (β_g, a partir de um limite). Protocolo, para que a escolha não use os dados do teste:
+#  4. Validação do modelo (05/12). O de 6 classes errava 6% nas AMD; os resíduos (Aula 24) apontaram termos com
+#     mecanismo físico. Família: custo da primeira chamada em cada caminho que o runtime usa pelo tamanho do pedaço (o
+#     caminho de cópias pequenas, c_p, e o de pedaços grandes, c_g; o intercepto é a diferença entre a primeira chamada e
+#     as seguintes, que pode ser negativa quando as chamadas seguintes esperam o DMA da anterior), banda linear por
+#     partes no tamanho total da cópia (nós em tamanhos medidos) e o α em 6, 7 ou 8 classes de pedaço. Protocolo, para
+#     que a escolha não use os dados do teste:
 #     a) peso: inverso da variância entre jobs de cada célula (Aula 25: WLS; a variância cresce como t^0,6 em mediana,
 #        não como t, que o peso 1/t² supunha);
-#     b) seleção só nos jobs de ajuste (ímpares), por validação cruzada em 5 dobras de jobs inteiros: limites por grade
-#        conjunta (1 a 256 KiB × 1 a 256 MiB), critério = média dos erros medianos NVIDIA e AMD (mesmo peso aos dois
-#        fabricantes); só entram candidatos fisicamente admissíveis (Jain: parâmetros com sentido físico): toda banda
-#        estimada (β e a do regime grande) abaixo da capacidade de referência do enlace, nas 44 configurações (copiar
-#        mais rápido que o enlace é impossível); os α negativos ficam registrados; entre os admissíveis, a regra de um
-#        erro-padrão (Hastie, Tibshirani e Friedman, 2009, sec. 7.10): o mais simples a até 1 EP do melhor.
-#        O regime de banda é contínuo: a banda marginal muda a partir do limite (sem degrau no tempo); a forma em degrau
-#        prevê um pouco melhor, mas dá banda acima do enlace e fica fora;
-#     c) teste nos jobs pares, que não entram na seleção, e replicação: a mesma seleção, do zero, na campanha de 28/10.
-#     Ficaram fora, por critério físico: um c0 próprio em cada classe (c0 negativo de centenas de µs) e dividir as classes
-#     de 1 MiB ou mais (dentro de cada classe B = (B/K)·K: α e β passam a dizer a mesma coisa e β deixa de ser estimada).
-# Heterocedasticidade (slide 22): nos modelos físicos, mínimos quadrados ponderados com peso 1/t² (erro relativo
-# constante), que mantém α e β em µs e GB/s; no estatístico, o log. Validação: ajuste nos jobs de índice ímpar, erro
-# relativo de previsão nos de índice par. Um modelo por configuração com purrr::map (anotação da aula de 30/11).
-# A "tabela completa" (uma média por célula, 1.760 parâmetros) entra só como referência: não é um modelo, é a lista das
-# médias. LOESS não é usado (slide 28: explora a forma, não conclui).
+#     b) seleção só nos jobs de ajuste (ímpares), por validação cruzada em 5 dobras de jobs inteiros, com critério =
+#        média dos erros medianos NVIDIA e AMD (mesmo peso aos dois fabricantes): limites dos caminhos pela grade, no
+#        modelo mais flexível da família; os 192 candidatos da família (caminhos, número de classes de α, nós da banda
+#        em tamanhos medidos); só candidatos fisicamente admissíveis (Jain: toda banda entre zero e a capacidade do
+#        enlace, todo α não negativo);
+#     c) a mesma seleção, do zero, na campanha de 28/10; escolhe-se o modelo mais simples admissível nas duas e a até
+#        1 EP do melhor em cada uma (regra de um erro-padrão; Hastie, Tibshirani e Friedman, 2009, sec. 7.10);
+#     d) teste nos jobs pares, que não entram na seleção nem no ajuste.
+#     Fica fora por critério físico um c0 próprio em cada classe (c0 negativos de dezenas de µs, sem leitura física).
 # Revisão de 04/12 (achados R-022, R-023 e R-024):
 #  - R-024: todos os modelos são comparados na MESMA população e com a MESMA agregação: o erro relativo de cada média
 #    de job retida (jobs pares), resumido pela mediana de todas essas médias (a mediana das 44 medianas por
@@ -53,54 +49,102 @@ estrelas <- function(p) ifelse(p < .001, "***", ifelse(p < .01, "**", ifelse(p <
 tamanhos <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB", "4 MiB", "16 MiB", "64 MiB", "256 MiB")
 classes6 <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB ou mais")
 classes9 <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB", "4 MiB", "16 MiB", "64 MiB ou mais")
-ESC <- "físico + cópia pequena + banda (escolhido)"
-FO_ESC <- us ~ peq + k:cls6 + bytes + hx   # = c0 + c_p·[B/K ≤ L_p] + Σ α_s·K + B/β + (1/β_g − 1/β)·max(0, B − L_b)
+classes7 <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB", "4 MiB ou mais")
+classes8 <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB", "4 MiB", "16 MiB ou mais")
+ESC <- "escolhido: 3 caminhos, banda em 3 trechos"
+# Modelo escolhido: t = c0 + c_p·[B/K ≤ L_p] + c_g·[B/K ≥ L_g] + Σ_s α_s·K·[B/K ∈ s] + B/β + (1/β2 − 1/β)·max(0, B − L1)
+#                      + (1/β3 − 1/β2)·max(0, B − L2): custo da primeira chamada em cada caminho (pequeno, médio, grande),
+#                      custo de cada chamada por classe de pedaço e banda linear por partes no tamanho total
+FO_ESC <- us ~ peq + pg + k:cls7 + bytes + h1 + h2
 amd <- c("lunaris", "sirius")
 # Peso (05/12): inverso da variância entre jobs da célula (host, memória, direção, B, K), estimada nos dados do ajuste
 ajusta_w <- function(fo, g) { g$.w <- 1 / ave(g$us, g$bytes, g$k, FUN = sd)^2; lm(fo, data = g, weights = .w) }
-prep_sel <- function(x) x |> mutate(ped = bytes / k, cls6 = factor(classes6[pmin(pmax(round(log(ped / 1024, 4)), 0), 5) + 1], classes6))
-# Erro relativo de cada média de job na validação cruzada (5 dobras de jobs inteiros, sorteadas dentro do host)
-marca <- function(dd, lp, lb) dd |> mutate(peq = as.numeric(ped <= lp), grande = as.numeric(bytes >= lb), hx = pmax(bytes - lb, 0))
-cv_err <- function(dd, fo, lp, lb) marca(dd, lp, lb) |>
-  group_by(host, memoria, direcao) |> group_modify(function(g, kk) bind_rows(lapply(1:5, function(f) {
-    tr <- g[g$dobra != f, ]; te <- g[g$dobra == f, ]
-    tibble(indice = te$indice, err = abs(suppressWarnings(predict(ajusta_w(fo, tr), te)) / te$us - 1)) }))) |> ungroup()
-crit <- function(e) (median(e$err[!e$host %in% amd]) + median(e$err[e$host %in% amd])) / 2   # NVIDIA e AMD com o mesmo peso
-candidatos <- rlang::list2(`físico, pedaço em 6 classes` = us ~ k:cls6 + bytes, `físico + cópia pequena` = us ~ peq + k:cls6 + bytes,
-                           `físico + banda` = us ~ k:cls6 + bytes + hx, !!ESC := FO_ESC,
-                           `físico + cópia pequena + banda em degrau` = us ~ peq + k:cls6 + bytes * grande)
+prep_sel <- function(x) x |> mutate(ped = bytes / k, lc = round(log(ped / 1024, 4)),
+  cls6 = factor(classes6[pmin(pmax(lc, 0), 5) + 1], classes6), cls7 = factor(classes7[pmin(pmax(lc, 0), 6) + 1], classes7),
+  cls8 = factor(classes8[pmin(pmax(lc, 0), 7) + 1], classes8))
+# Família de termos com mecanismo físico (05/12), toda decidida pelo protocolo abaixo:
+#   peq: custo da primeira chamada no caminho de pedaços pequenos (B/K ≤ lp);
+#   pg: custo da primeira chamada no caminho de pedaços grandes (B/K ≥ lg);
+#   α em 6, 7 ou 8 classes de pedaço (a de 1 MiB ou mais inteira; 1 MiB separada; 1 MiB e 4 MiB separadas);
+#   banda linear por partes no tamanho total, com nós em qualquer subconjunto dos tamanhos medidos de 1 a 64 MiB (entre
+#   dois tamanhos medidos, a posição do nó não é identificada: com o nó em 64 ou em 128 MiB, só 256 MiB fica acima e o
+#   ajuste é o mesmo; a banda de cada trecho é a banda marginal entre tamanhos medidos).
+NOS <- c(n1 = 2^20, n4 = 4 * 2^20, n16 = 16 * 2^20, n64 = 64 * 2^20)
+crit <- function(err, nv) (median(err[nv]) + median(err[!nv])) / 2   # NVIDIA e AMD com o mesmo peso
 enlace <- read_csv(a[2], show_col_types = FALSE) |> select(host, link_reference_GBps)
-# Admissibilidade física de um candidato, ajustado com todos os jobs do conjunto de seleção: bandas (β, e a do regime
-# grande) abaixo do enlace em todas as configurações; os α negativos são contados, para registro
-admissivel <- function(dd, fo, lp, lb) marca(dd, lp, lb) |> left_join(enlace, by = "host") |>
-  group_by(host, memoria, direcao) |> group_modify(function(g, kk) { b <- coef(ajusta_w(fo, g))
-    inc <- b[["bytes"]] + c(0, if ("hx" %in% names(b)) b[["hx"]], if ("bytes:grande" %in% names(b)) b[["bytes:grande"]])
-    tibble(banda_ok = all(inc > 0 & 1e-3 / inc <= g$link_reference_GBps[1]), alfa_ok = all(b[grep("^k:cls6", names(b))] > 0)) }) |>
-  ungroup() |> summarise(bandas_acima = sum(!banda_ok), alfas_negativos = sum(!alfa_ok))
-seleciona <- function(dd, campanha, B = 400) {
+nos_sub <- unlist(lapply(0:4, function(m) combn(names(NOS), m, simplify = FALSE)), recursive = FALSE)
+LP <- 1024 * 4^(0:4); LG <- 2^20 * c(1 / 4, 1, 4); NIV <- list(`6` = classes6, `7` = classes7, `8` = classes8)
+# Os candidatos: cada combinação de caminho pequeno (sem ou com limite lp), caminho grande (sem ou com limite lg),
+# número de classes de α e nós da banda — 1.152 modelos; os limites são parte do candidato, escolhidos junto com ele
+cand <- tidyr::expand_grid(lp = c(0, LP), lg = c(0, LG), ncl = 6:8, nos = nos_sub)
+cols_de <- function(c) c("(Intercept)", "bytes", if (c$lp > 0) paste0("peq", c$lp), if (c$lg > 0) paste0("pg", c$lg), c$nos,
+                         paste0("k:cls", c$ncl, NIV[[as.character(c$ncl)]]))
+tam_txt <- function(b) ifelse(b >= 2^20, paste(b / 2^20, "MiB"), paste(b / 1024, "KiB"))
+nome_de <- function(c) { t <- c(if (c$lp > 0) paste("cópia pequena até", tam_txt(c$lp)), if (c$lg > 0) paste("caminho grande desde", tam_txt(c$lg)),
+  if (c$ncl != 6) paste("α em", c$ncl, "classes"), if (length(c$nos)) paste("banda com nó em", paste(NOS[c$nos] / 2^20, collapse = " e "), "MiB"))
+  if (!length(t)) "físico, pedaço em 6 classes" else paste(c("físico", t), collapse = " + ") }
+nucleos <- max(1L, as.integer(Sys.getenv("SLURM_CPUS_PER_TASK", "1")))
+pmap_l <- function(x, f) { r <- parallel::mclapply(x, f, mc.cores = nucleos, mc.preschedule = TRUE)
+  erro <- vapply(r, inherits, logical(1), "try-error"); if (any(erro)) stop(r[[which(erro)[1]]]); r }
+# Matriz com todas as colunas da família, por configuração; cada candidato usa um subconjunto delas. O ajuste é o mesmo
+# de lm() (mínimos quadrados ponderados, colunas na ordem do lm, coeficiente redundante zerado como em predict.lm),
+# conferido contra lm() no início de cada seleção (SELECAO_CONFERE).
+matriz <- function(g) {
+  P <- sapply(LP, function(v) as.numeric(g$ped <= v)); colnames(P) <- paste0("peq", LP)
+  G <- sapply(LG, function(v) as.numeric(g$ped >= v)); colnames(G) <- paste0("pg", LG)
+  N <- sapply(NOS, function(v) pmax(g$bytes - v, 0)); colnames(N) <- names(NOS)
+  A <- do.call(cbind, lapply(6:8, function(n) { f <- g[[paste0("cls", n)]]
+    M <- sapply(levels(f), function(l) g$k * (f == l)); colnames(M) <- paste0("k:cls", n, levels(f)); M }))
+  cbind(`(Intercept)` = 1, bytes = g$bytes, P, G, N, A) }
+peso <- function(g) 1 / ave(g$us, g$bytes, g$k, FUN = sd)^2
+coefs <- function(X, y, w) { b <- lm.wfit(X, y, w)$coefficients; b }
+seleciona <- function(dd, campanha) {
   set.seed(20261205)
   dd <- dd |> left_join(dd |> distinct(host, indice) |> group_by(host) |> mutate(dobra = sample(rep(1:5, length.out = n()))) |> ungroup(),
-                        by = c("host", "indice"))
-  grade <- expand.grid(lp = 1024 * 4^(0:4), lb = 2^20 * 4^(0:4))
-  grade$crit <- map2_dbl(grade$lp, grade$lb, ~ crit(cv_err(dd, candidatos[[ESC]], .x, .y)))
-  lp <- grade$lp[which.min(grade$crit)]; lb <- grade$lb[which.min(grade$crit)]
-  E <- map(candidatos, ~ cv_err(dd, .x, lp, lb))
-  jobs <- distinct(E[[1]], host, indice) |> mutate(j = row_number())
-  ix <- map(E, ~ left_join(.x, jobs, by = c("host", "indice"))$j)
-  bo <- replicate(B, { cnt <- tabulate(unlist(lapply(split(jobs$j, jobs$host), function(v) v[sample.int(length(v), length(v), TRUE)])), nrow(jobs))
-    map2_dbl(E, ix, function(e, i) { wmed <- function(sel) { o <- order(e$err[sel]); v <- e$err[sel][o]; cw <- cumsum(cnt[i[sel]][o]); v[which(cw >= cw[length(cw)] / 2)[1]] }
-      (wmed(!e$host %in% amd) + wmed(e$host %in% amd)) / 2 }) })
-  ad <- map_dfr(candidatos, ~ admissivel(dd, .x, lp, lb))
-  tab_m <- tibble(campanha, modelo = names(candidatos), parametros = c(8, 9, 9, 10, 11), criterio = map_dbl(E, crit), ep = apply(bo, 1, sd),
-                  bandas_acima_do_enlace = ad$bandas_acima, alfas_negativos = ad$alfas_negativos,
-                  erro_total = map_dbl(E, ~ median(.x$err)), erro_nvidia = map_dbl(E, ~ median(.x$err[!.x$host %in% amd])),
-                  erro_amd = map_dbl(E, ~ median(.x$err[.x$host %in% amd])))
-  adm <- tab_m |> filter(bandas_acima_do_enlace == 0)
-  teto <- min(adm$criterio) + adm$ep[which.min(adm$criterio)]
-  tab_m <- tab_m |> mutate(admissivel = modelo %in% adm$modelo,
-                           escolhido = modelo == (adm |> filter(criterio <= teto) |> slice_min(parametros, n = 1) |> pull(modelo)))
-  list(lp = lp, lb = lb, grade = tibble(campanha, grade), modelos = tab_m)
+                        by = c("host", "indice")) |> left_join(enlace, by = "host") |> arrange(host, memoria, direcao, dobra, indice, bytes, k)
+  gs <- lapply(split(dd, list(dd$host, dd$memoria, dd$direcao), drop = TRUE), function(g) {
+    X <- matriz(g); f <- lapply(1:5, function(k) { tr <- g$dobra != k; list(tr = tr, te = !tr, w = peso(g[tr, ])) })
+    list(X = X, y = g$us, f = f, w = peso(g), enlace = g$link_reference_GBps[1], host = g$host[1], te = lapply(1:5, function(k) g[g$dobra == k, c("host", "indice")])) })
+  ordem_te <- bind_rows(lapply(gs, function(g) bind_rows(g$te)))
+  nv <- !ordem_te$host %in% amd
+  avalia <- function(c) { cc <- cols_de(c)
+    err <- unlist(lapply(gs, function(g) unlist(lapply(g$f, function(f) { b <- coefs(g$X[f$tr, cc, drop = FALSE], g$y[f$tr], f$w); b[is.na(b)] <- 0
+      abs(drop(g$X[f$te, cc, drop = FALSE] %*% b) / g$y[f$te] - 1) }))), use.names = FALSE)
+    ad <- vapply(gs, function(g) { b <- coefs(g$X[, cc, drop = FALSE], g$y, g$w)
+      inc <- cumsum(c(b[["bytes"]], b[intersect(names(NOS), cc)]))
+      c(banda = all(!is.na(inc)) && all(inc > 0 & 1e-3 / inc <= g$enlace), alfa = all(b[grep("^k:cls", cc, value = TRUE)] >= 0, na.rm = TRUE)) }, c(banda = TRUE, alfa = TRUE))
+    list(err = err, bandas_acima = sum(!ad["banda", ]), alfas_negativos = sum(!ad["alfa", ])) }
+  cl <- lapply(seq_len(nrow(cand)), function(i) list(lp = cand$lp[i], lg = cand$lg[i], ncl = cand$ncl[i], nos = cand$nos[[i]]))
+  # conferência: o ajuste por matriz dá o mesmo erro que lm() com fórmula, em dois candidatos
+  for (i in c(1, nrow(cand))) { c <- cl[[i]]; e1 <- avalia(c)$err
+    fo <- as.formula(paste("us ~", paste(c("bytes", if (c$lp > 0) paste0("peq", c$lp), if (c$lg > 0) paste0("pg", c$lg), c$nos,
+                                            paste0("k:cls", c$ncl)), collapse = " + ")))
+    dm <- dd |> mutate(!!!setNames(lapply(LP, function(v) as.numeric(dd$ped <= v)), paste0("peq", LP)),
+                       !!!setNames(lapply(LG, function(v) as.numeric(dd$ped >= v)), paste0("pg", LG)),
+                       !!!setNames(lapply(NOS, function(v) pmax(dd$bytes - v, 0)), names(NOS)))
+    e2 <- unlist(lapply(split(dm, list(dm$host, dm$memoria, dm$direcao), drop = TRUE), function(g) unlist(lapply(1:5, function(k) {
+      tr <- g[g$dobra != k, ]; te <- g[g$dobra == k, ]; abs(suppressWarnings(predict(ajusta_w(fo, tr), te)) / te$us - 1) }))), use.names = FALSE)
+    stopifnot(isTRUE(all.equal(e1, e2, tolerance = 1e-8))) }
+  cat("SELECAO_CONFERE", campanha, "\n")
+  R <- pmap_l(cl, avalia)
+  tab_m <- tibble(campanha, modelo = map_chr(cl, nome_de), lim_peq_bytes = cand$lp, lim_grande_bytes = cand$lg, classes = cand$ncl,
+                  nos_mib = map_chr(cand$nos, ~ paste(NOS[.x] / 2^20, collapse = "+")),
+                  parametros = 8L + (cand$lp > 0) + (cand$lg > 0) + (cand$ncl - 6L) + lengths(cand$nos),
+                  criterio = map_dbl(R, ~ crit(.x$err, nv)), bandas_acima_do_enlace = map_int(R, "bandas_acima"),
+                  alfas_negativos = map_int(R, "alfas_negativos"), erro_total = map_dbl(R, ~ median(.x$err)),
+                  erro_nvidia = map_dbl(R, ~ median(.x$err[nv])), erro_amd = map_dbl(R, ~ median(.x$err[!nv]))) |>
+    mutate(admissivel = bandas_acima_do_enlace == 0 & alfas_negativos == 0)
+  list(modelos = tab_m, err = R, jobs = ordem_te, nv = nv)
 }
+# EP do critério por bootstrap de jobs inteiros, reamostrados dentro do host (400 reamostragens, semente fixa)
+ep_boot <- function(s, quais, B = 400) {
+  set.seed(20261206)
+  jobs <- distinct(s$jobs, host, indice) |> mutate(j = row_number()); ix <- left_join(s$jobs, jobs, by = c("host", "indice"))$j
+  cnt <- replicate(B, tabulate(unlist(lapply(split(jobs$j, jobs$host), function(v) v[sample.int(length(v), length(v), TRUE)])), nrow(jobs)))
+  vapply(quais, function(q) { e <- s$err[[q]]$err
+    wm <- function(sel) { o <- which(sel)[order(e[sel])]; v <- e[o]; ci <- cnt[ix[o], , drop = FALSE]
+      cw <- apply(ci, 2, cumsum); apply(cw, 2, function(z) v[which(z >= z[length(z)] / 2)[1]]) }
+    sd((wm(s$nv) + wm(!s$nv)) / 2) }, numeric(1)) }
 # Seleção nos jobs de ajuste da campanha final e, do zero, na campanha de 28/10 (validação externa da escolha)
 fj_ant <- read_csv(file.path(dant, "verificacao-jobs.csv"), show_col_types = FALSE) |> select(host, indice, reprovado)
 ant <- read_csv(file.path(dant, "verificacao-celulas.csv.gz"), show_col_types = FALSE) |>
@@ -109,14 +153,27 @@ ant <- read_csv(file.path(dant, "verificacao-celulas.csv.gz"), show_col_types = 
 sel_fin <- seleciona(read_csv(file.path(tab, "medias-por-job.csv"), show_col_types = FALSE) |> filter(!reprovado, indice %% 2 == 1) |>
                        transmute(host, indice, memoria, direcao, bytes, k, us = media_job) |> prep_sel(), "final, jobs de ajuste (ímpares)")
 sel_ant <- seleciona(ant, "28/10, seleção refeita do zero")
-write_csv(bind_rows(sel_fin$grade, sel_ant$grade), file.path(tab, "modelo-final-limiares.csv"))
-write_csv(bind_rows(sel_fin$modelos, sel_ant$modelos), file.path(tab, "modelo-final-selecao.csv"))
-LIM_PEQ <- sel_fin$lp; LIM_BANDA <- sel_fin$lb
-# o texto descreve este resultado: a seleção tem de escolher o modelo com os dois termos, e a de 28/10 tem de repeti-la
-stopifnot(sel_fin$modelos$modelo[sel_fin$modelos$escolhido] == ESC, sel_ant$modelos$modelo[sel_ant$modelos$escolhido] == ESC,
-          sel_ant$lp == LIM_PEQ, sel_ant$lb == LIM_BANDA)
-write_csv(tibble(lim_peq_bytes = LIM_PEQ, lim_banda_bytes = LIM_BANDA), file.path(tab, "modelo-final-limites-escolhidos.csv"))
-cat(sprintf("SELECAO_OK cópia pequena até %g KiB, banda a partir de %g MiB (igual na campanha de 28/10)\n", LIM_PEQ / 1024, LIM_BANDA / 2^20))
+# Regra de escolha com replicação: admissível nas duas campanhas; um modelo mais simples substitui o melhor só se ficar a
+# até 1 EP do melhor em cada campanha (regra de um erro-padrão; Hastie, Tibshirani e Friedman, 2009, sec. 7.10)
+tf <- sel_fin$modelos; ta <- sel_ant$modelos; adm2 <- tf$admissivel & ta$admissivel
+tf$ep <- ta$ep <- NA_real_
+tf$ep[adm2] <- ep_boot(sel_fin, which(adm2)); ta$ep[adm2] <- ep_boot(sel_ant, which(adm2))
+bf <- which.min(ifelse(adm2, tf$criterio, Inf)); ba <- which.min(ifelse(adm2, ta$criterio, Inf))
+dentro_f <- adm2 & tf$criterio <= tf$criterio[bf] + tf$ep[bf]; dentro_a <- adm2 & ta$criterio <= ta$criterio[ba] + ta$ep[ba]
+esc_c <- dentro_f & dentro_a
+stopifnot(any(esc_c))
+esc_i <- which(esc_c)[order(tf$parametros[esc_c], tf$criterio[esc_c])][1]
+tf$escolhido <- ta$escolhido <- seq_len(nrow(tf)) == esc_i; tf$admissivel_nas_duas <- ta$admissivel_nas_duas <- adm2
+tf$dentro_1ep <- dentro_f; ta$dentro_1ep <- dentro_a
+write_csv(bind_rows(tf, ta), file.path(tab, "modelo-final-selecao.csv"))
+LIM_PEQ <- cand$lp[esc_i]; LIM_GR <- cand$lg[esc_i]; LIM_B1 <- NOS[["n16"]]; LIM_B2 <- NOS[["n64"]]
+cat("SELECAO escolhido:", tf$modelo[esc_i], "| melhor final:", tf$modelo[bf], "| melhor 28/10:", ta$modelo[ba], "\n")
+# o texto descreve este resultado: cópia pequena, caminho grande, α em 7 classes e nós da banda em 16 e 64 MiB
+stopifnot(LIM_PEQ > 0, LIM_GR > 0, cand$ncl[esc_i] == 7, identical(cand$nos[[esc_i]], c("n16", "n64")))
+write_csv(tibble(lim_peq_bytes = LIM_PEQ, lim_grande_bytes = LIM_GR, lim_banda1_bytes = LIM_B1, lim_banda2_bytes = LIM_B2),
+          file.path(tab, "modelo-final-limites-escolhidos.csv"))
+cat(sprintf("SELECAO_OK cópia pequena até %g KiB, caminho grande a partir de %g KiB, nós da banda em %g e %g MiB\n",
+            LIM_PEQ / 1024, LIM_GR / 1024, LIM_B1 / 2^20, LIM_B2 / 2^20))
 
 d <- read_csv(file.path(tab, "medias-por-job.csv"), show_col_types = FALSE) |> filter(!reprovado) |>
   transmute(host, indice, memoria, direcao, bytes, k, us = media_job, ajuste = indice %% 2 == 1,
@@ -125,7 +182,9 @@ d <- read_csv(file.path(tab, "medias-por-job.csv"), show_col_types = FALSE) |> f
             cls3 = cut(ped, c(0, 16384, 262144, Inf), labels = c("até 16 KiB", "64 a 256 KiB", "1 MiB ou mais")),
             cls2 = factor(ifelse(ped >= 65536, "64 KiB ou mais", "até 16 KiB"), c("até 16 KiB", "64 KiB ou mais")),
             cls9 = factor(classes9[pmin(pmax(round(log(ped / 1024, 4)), 0), 8) + 1], classes9),
-            peq = as.numeric(ped <= LIM_PEQ), grande = as.numeric(bytes >= LIM_BANDA), hx = pmax(bytes - LIM_BANDA, 0))
+            cls7 = factor(classes7[pmin(pmax(round(log(ped / 1024, 4)), 0), 6) + 1], classes7),
+            peq = as.numeric(ped <= LIM_PEQ), pg = as.numeric(ped >= LIM_GR), grande = as.numeric(bytes >= LIM_B1),
+            h1 = pmax(bytes - LIM_B1, 0), h2 = pmax(bytes - LIM_B2, 0))
 tr <- filter(d, ajuste); te <- filter(d, !ajuste)
 erro <- function(prev, obs) abs(prev - obs) / obs
 
@@ -232,7 +291,8 @@ err_cel <- te |> select(all_of(chave), us) |> left_join(celula, by = c("host", "
 # 2 e 3. Modelos físicos, um por host × memória × direção (purrr::map), ajuste nos ímpares, erro nos pares
 formulas <- rlang::list2(`físico, 3 parâmetros (Hockney)` = us ~ k + bytes, `físico, pedaço em 2 classes` = us ~ k:cls2 + bytes,
                  `físico, pedaço em 3 classes` = us ~ k:cls3 + bytes, `físico, pedaço em 6 classes` = us ~ k:cls6 + bytes,
-                 `físico + cópia pequena` = us ~ peq + k:cls6 + bytes, !!ESC := FO_ESC,
+                 `físico + cópia pequena` = us ~ peq + k:cls6 + bytes,
+                 `físico + cópia pequena + banda 2` = us ~ peq + k:cls6 + bytes + h1, !!ESC := FO_ESC,
                  `físico, banda em degrau (acima do enlace)` = us ~ peq + k:cls6 + bytes * grande,
                  `físico, c0 em 9 classes (sem leitura física)` = us ~ cls9 + k:cls9 + bytes)
 # Testes entre modelos aninhados (R-022): Wald com erro-padrão robusto agrupado por job, ajuste em todos os jobs
@@ -250,16 +310,18 @@ por_conf <- d |> nest(g = -c(host, memoria, direcao)) |>
          W_6_vs_3cl = map2(m6, g, function(m, g) wald_job(m, g$indice, restricao_iguais(m, pares_3cl))),
          W_6_vs_3par = map2(m6, g, function(m, g) wald_job(m, g$indice, restricao_iguais(m, pares_3par))),
          p_6_vs_3cl = map_dbl(W_6_vs_3cl, ~ .x[["p"]]), p_6_vs_3par = map_dbl(W_6_vs_3par, ~ .x[["p"]]),
-         # os dois termos novos, no modelo escolhido: c_p = 0 e β_g = β (banda marginal igual acima do limite)
+         # os termos do modelo escolhido, um grupo de cada vez: c_p = 0; c_g = 0; β2 = β3 = β; α(1 MiB) = α(4 MiB ou mais)
          mE = map(g, function(g) ajusta_w(FO_ESC, g)),
          p_peq = map2_dbl(mE, g, function(m, g) wald_job(m, g$indice, restricao_zero(m, "peq"))[["p"]]),
-         p_banda = map2_dbl(mE, g, function(m, g) wald_job(m, g$indice, restricao_zero(m, "hx"))[["p"]]))
+         p_pg = map2_dbl(mE, g, function(m, g) wald_job(m, g$indice, restricao_zero(m, "pg"))[["p"]]),
+         p_banda = map2_dbl(mE, g, function(m, g) wald_job(m, g$indice, restricao_zero(m, c("h1", "h2")))[["p"]]),
+         p_cls7 = map2_dbl(mE, g, function(m, g) wald_job(m, g$indice, restricao_iguais(m, list(c("k:cls71 MiB", "k:cls74 MiB ou mais"))))[["p"]]))
 err_fis <- por_conf |> select(host, memoria, direcao, err) |> unnest(err)
 fis_conf <- err_fis |> group_by(host, memoria, direcao, modelo) |>
   summarise(parametros = first(parametros), AIC = first(AIC), erro_mediano = median(erro), erro_p90 = quantile(erro, .9), .groups = "drop")
 write_csv(fis_conf, file.path(tab, "modelo-final-por-configuracao.csv"))
 write_csv(por_conf |> transmute(host, memoria, direcao, F_6_vs_3cl = map_dbl(W_6_vs_3cl, ~ .x[["F"]]), p_6_vs_3cl,
-                                F_6_vs_3par = map_dbl(W_6_vs_3par, ~ .x[["F"]]), p_6_vs_3par, p_peq, p_banda, jobs = map_dbl(W_6_vs_3cl, ~ .x[["gl_den"]]) + 1),
+                                F_6_vs_3par = map_dbl(W_6_vs_3par, ~ .x[["F"]]), p_6_vs_3par, p_peq, p_pg, p_banda, p_cls7, jobs = map_dbl(W_6_vs_3cl, ~ .x[["gl_den"]]) + 1),
           file.path(tab, "modelo-final-testes-wald.csv"))
 
 # R-024: a mesma população (todas as médias de job retidas que todos os modelos preveem) e a mesma agregação
@@ -293,26 +355,31 @@ comparacao <- comparacao |> left_join(melhor_aic, by = "modelo") |> mutate(vence
 comp_est <- comparacao |> filter(familia != "físico (WLS, peso 1/variância da célula)")
 write_csv(comparacao, file.path(tab, "modelo-final-comparacao.csv"))
 
-# Coeficientes do modelo escolhido, ajustado em todos os jobs aprovados, com IC95% robusto por job (R-022). β_g é a
-# banda marginal acima do limite: 1/(b_bytes + b_hx), com o IC da soma pela mesma matriz robusta.
+# Coeficientes do modelo escolhido, ajustado em todos os jobs aprovados, com IC95% robusto por job (R-022). β2 e β3 são
+# as bandas marginais acima dos limites: 1/(b_bytes + b_h1) e 1/(b_bytes + b_h1 + b_h2), com o IC da soma pela mesma
+# matriz robusta.
 coefs <- d |> nest(g = -c(host, memoria, direcao)) |> mutate(cf = map(g, function(g) {
   m <- ajusta_w(FO_ESC, g); cf <- coef(m)
   ci <- ic_job(m, g$indice); G <- ci$G[1]; ci <- as.matrix(ci[, c("inf", "sup")]) |> `rownames<-`(ci$termo)
-  V <- vcov_job(m, g$indice); sg <- sqrt(V["bytes", "bytes"] + V["hx", "hx"] + 2 * V["bytes", "hx"])
-  bg <- cf[["bytes"]] + cf[["hx"]]; q <- qt(.975, G - 1)
-  al <- grep("^k:cls6", names(cf), value = TRUE)
+  V <- vcov_job(m, g$indice); q <- qt(.975, G - 1)
+  soma <- function(nm) { w <- setNames(rep(1, length(nm)), nm); b <- sum(cf[nm]); se <- sqrt(drop(t(w) %*% V[nm, nm, drop = FALSE] %*% w))
+    c(est = 1e-3 / b, inf = 1e-3 / (b + q * se), sup = 1e-3 / (b - q * se)) }
+  b2 <- soma(c("bytes", "h1")); b3 <- soma(c("bytes", "h1", "h2"))
+  al <- grep("^k:cls7", names(cf), value = TRUE)
   bind_rows(tibble(termo = "c0 (µs)", classe = NA, est = cf[["(Intercept)"]], inf = ci["(Intercept)", 1], sup = ci["(Intercept)", 2]),
             tibble(termo = "c_p, cópia pequena (µs)", classe = NA, est = cf[["peq"]], inf = ci["peq", 1], sup = ci["peq", 2]),
-            tibble(termo = "alfa (µs por chamada)", classe = sub("^k:cls6", "", al), est = cf[al], inf = ci[al, 1], sup = ci[al, 2]),
+            tibble(termo = "c_g, caminho grande (µs)", classe = NA, est = cf[["pg"]], inf = ci["pg", 1], sup = ci["pg", 2]),
+            tibble(termo = "alfa (µs por chamada)", classe = sub("^k:cls7", "", al), est = cf[al], inf = ci[al, 1], sup = ci[al, 2]),
             tibble(termo = "beta (GB/s)", classe = NA, est = 1e-3 / cf[["bytes"]], inf = 1e-3 / ci["bytes", 2], sup = 1e-3 / ci["bytes", 1]),
-            tibble(termo = "beta_g, banda marginal acima do limite (GB/s)", classe = NA, est = 1e-3 / bg, inf = 1e-3 / (bg + q * sg), sup = 1e-3 / (bg - q * sg)))
+            tibble(termo = "beta2, banda marginal acima do 1º limite (GB/s)", classe = NA, est = b2[["est"]], inf = b2[["inf"]], sup = b2[["sup"]]),
+            tibble(termo = "beta3, banda marginal acima do 2º limite (GB/s)", classe = NA, est = b3[["est"]], inf = b3[["inf"]], sup = b3[["sup"]]))
 })) |> select(-g) |> unnest(cf)
 write_csv(coefs, file.path(tab, "modelo-final-coeficientes.csv"))
 # Figura do slide 5 (R-026: substitui a G4s, que saía com letra de 7 pt): o custo de cada chamada, α, por classe de
 # tamanho do pedaço, no modelo escolhido, num host NVIDIA (Poti2) e num AMD (Lunaris), pinned, CPU→GPU, com IC95%
 # robusto por job; no tamanho exato do slide.
 ax <- coefs |> filter(host %in% c("poti2", "lunaris"), memoria == "pinned", direcao == "H2D", termo == "alfa (µs por chamada)") |>
-  mutate(classe = factor(classe, classes6, labels = c("≤1", "4", "16", "64", "256", "≥1024")),
+  mutate(classe = factor(classe, classes7, labels = c("≤1", "4", "16", "64", "256", "1024", "≥4096")),
          host = factor(host, c("poti2", "lunaris"), c("Poti2 (NVIDIA)", "Lunaris (AMD)")))
 pa5 <- ggplot(ax, aes(classe, est, group = host, colour = host, shape = host)) + geom_line(linewidth = .9) +
   geom_errorbar(aes(ymin = inf, ymax = sup), width = .25, colour = "#1E1E1E") + geom_point(size = 2.6) +
@@ -388,7 +455,8 @@ ggsave(file.path(fig, "M9-escolha-do-modelo.png"), pe, width = 5.4, height = 2.7
 # Valores citados no texto (lidos por numeros.R)
 fr <- setNames(tabela_anova$frac, tabela_anova$termo)
 cm <- split(comparacao, comparacao$modelo)   # nomeado pelo próprio modelo
-sm <- split(sel_fin$modelos, sel_fin$modelos$modelo); sa <- split(sel_ant$modelos, sel_ant$modelos$modelo)
+sm <- split(tf, tf$modelo); sa <- split(ta, ta$modelo); ESC_SEL <- tf$modelo[esc_i]
+ina_f <- which(!adm2)[which.min(tf$criterio[!adm2])]; ina_a <- which(!adm2)[which.min(ta$criterio[!adm2])]
 v <- tribble(~macro, ~valor,
   "nMFVarB", virg(100 * fr[["Bf"]]), "nMFVarK", virg(100 * fr[["Kf"]]), "nMFVarBK", virg(100 * fr[["Bf:Kf"]]),
   "nMFVarHost", virg(100 * fr[["host"]]), "nMFVarHostB", virg(100 * fr[["host:Bf"]]), "nMFVarMem", virg(100 * fr[["memoria"]]),
@@ -417,15 +485,29 @@ v <- tribble(~macro, ~valor,
   "nMFErroEscConf", virg(100 * cm[[ESC]]$erro_mediano_das_configuracoes),
   "nMFErroNoveCzero", virg(100 * cm[["físico, c0 em 9 classes (sem leitura física)"]]$erro_mediano),
   "nMFFpeq", as.character(sum(por_conf$p_peq < .001)), "nMFFbanda", as.character(sum(por_conf$p_banda < .001)),
+  "nMFFpg", as.character(sum(por_conf$p_pg < .001)), "nMFFcls", as.character(sum(por_conf$p_cls7 < .001)),
   "nMFErroSeisAmd", virg(100 * median(err_fis$erro[err_fis$modelo == "físico, pedaço em 6 classes" & err_fis$host %in% amd])),
-  "nMFSelEsc", virg(100 * sm[[ESC]]$criterio, 2), "nMFSelEp", virg(100 * sm[[ESC]]$ep, 2),
-  "nMFSelSeis", virg(100 * sm[["físico, pedaço em 6 classes"]]$criterio, 2), "nMFSelPeq", virg(100 * sm[["físico + cópia pequena"]]$criterio, 2),
-  "nMFSelBanda", virg(100 * sm[["físico + banda"]]$criterio, 2),
-  "nMFSelDegrau", virg(100 * sm[["físico + cópia pequena + banda em degrau"]]$criterio, 2),
-  "nMFDegrauAcima", as.character(sm[["físico + cópia pequena + banda em degrau"]]$bandas_acima_do_enlace),
+  "nMFSelEsc", virg(100 * sm[[ESC_SEL]]$criterio, 2), "nMFSelEp", virg(100 * sm[[ESC_SEL]]$ep, 2),
+  "nMFSelSeis", virg(100 * sm[["físico, pedaço em 6 classes"]]$criterio, 2), "nMFSelPeq", virg(100 * sm[["físico + cópia pequena até 16 KiB"]]$criterio, 2),
+  "nMFSelAnterior", virg(100 * sm[["físico + cópia pequena até 16 KiB + banda com nó em 16 MiB"]]$criterio, 2),
+  "nMFSelAntEsc", virg(100 * sa[[ESC_SEL]]$criterio, 2), "nMFSelAntEp", virg(100 * sa[[ESC_SEL]]$ep, 2),
+  "nMFSelAntSeis", virg(100 * sa[["físico, pedaço em 6 classes"]]$criterio, 2),
+  "nMFSelAntAnterior", virg(100 * sa[["físico + cópia pequena até 16 KiB + banda com nó em 16 MiB"]]$criterio, 2),
   "nMFErroDegrau", virg(100 * cm[["físico, banda em degrau (acima do enlace)"]]$erro_mediano, 2),
-  "nMFSelAntEsc", virg(100 * sa[[ESC]]$criterio, 2), "nMFSelAntSeis", virg(100 * sa[["físico, pedaço em 6 classes"]]$criterio, 2),
-  "nMFLimPeq", paste0(LIM_PEQ / 1024, "~KiB"), "nMFLimBanda", paste0(LIM_BANDA / 2^20, "~MiB"),
+  "nMFErroAnterior", virg(100 * cm[["físico + cópia pequena + banda 2"]]$erro_mediano, 2),
+  "nMFSelClasses", paste(paste(head(6:8, -1), collapse = ", "), "ou", 8), "nMFSelNos", paste(paste(NOS[-length(NOS)] / 2^20, collapse = ", "), "e", paste0(NOS[[length(NOS)]] / 2^20, "~MiB")),
+  "nMFSelN", fmtn(nrow(tf)), "nMFSelAdm", as.character(sum(adm2)),
+  "nMFSelDentroFin", as.character(sum(dentro_f & tf$parametros < tf$parametros[esc_i])),
+  "nMFSelDentroAnt", as.character(sum(dentro_a & ta$parametros < ta$parametros[esc_i])),
+  "nMFSelMelhorFin", virg(100 * tf$criterio[bf], 2), "nMFSelMelhorAnt", virg(100 * ta$criterio[ba], 2),
+  "nMFSelMelhorParFin", as.character(tf$parametros[bf]), "nMFSelMelhorParAnt", as.character(ta$parametros[ba]),
+  "nMFSelInadmFin", virg(100 * tf$criterio[ina_f], 2), "nMFSelInadmAnt", virg(100 * ta$criterio[ina_a], 2),
+  "nMFSelInadmBandasFin", as.character(tf$bandas_acima_do_enlace[ina_f]), "nMFSelInadmBandasAnt", as.character(ta$bandas_acima_do_enlace[ina_a]),
+  "nMFSelInadmPar", as.character(tf$parametros[ina_f]), "nMFSelAdmFin", as.character(sum(tf$admissivel)), "nMFSelAdmAnt", as.character(sum(ta$admissivel)),
+  "nMFSelMelhorIgual", if (bf == ba) "o mesmo" else "outro",
+  "nMFSelMelhorClasses", as.character(cand$ncl[bf]),
+  "nMFLimPeq", paste0(LIM_PEQ / 1024, "~KiB"), "nMFLimGrande", paste0(LIM_GR / 2^20, "~MiB"),
+  "nMFLimBanda", paste0(LIM_B1 / 2^20, "~MiB"), "nMFLimBandaDois", paste0(LIM_B2 / 2^20, "~MiB"),
   "nMFErroSeisPnoventa", virg(100 * cm[["físico, pedaço em 6 classes"]]$erro_p90),
   "nMFErroAnovaUm", virg(100 * cm[["ANOVA podada em 1%"]]$erro_mediano),
   "nMFErroAnovaMil", virg(100 * cm[["ANOVA podada em 0,1%"]]$erro_mediano),
@@ -447,14 +529,17 @@ lu <- coefs |> filter(host == "lunaris", memoria == "pinned", direcao == "H2D")
 v <- bind_rows(v, tribble(~macro, ~valor,
   "nMFExCzero", virg(ex$est[ex$termo == "c0 (µs)"], 3), "nMFExCzeroInf", virg(ex$inf[ex$termo == "c0 (µs)"], 3), "nMFExCzeroSup", virg(ex$sup[ex$termo == "c0 (µs)"], 3),
   "nMFExAlfaPeq", virg(al$est[al$classe == "1 KiB"], 2), "nMFExAlfaPeqInf", virg(al$inf[al$classe == "1 KiB"], 2), "nMFExAlfaPeqSup", virg(al$sup[al$classe == "1 KiB"], 2),
-  "nMFExAlfaGr", virg(al$est[al$classe == "1 MiB ou mais"], 1), "nMFExAlfaGrInf", virg(al$inf[al$classe == "1 MiB ou mais"], 1), "nMFExAlfaGrSup", virg(al$sup[al$classe == "1 MiB ou mais"], 1),
+  "nMFExAlfaGr", virg(al$est[al$classe == "4 MiB ou mais"], 1), "nMFExAlfaGrInf", virg(al$inf[al$classe == "4 MiB ou mais"], 1), "nMFExAlfaGrSup", virg(al$sup[al$classe == "4 MiB ou mais"], 1),
   "nMFExBeta", virg(ex$est[ex$termo == "beta (GB/s)"], 1), "nMFExBetaInf", virg(ex$inf[ex$termo == "beta (GB/s)"], 1), "nMFExBetaSup", virg(ex$sup[ex$termo == "beta (GB/s)"], 1),
   "nMFExPeq", virg(ex$est[ex$termo == "c_p, cópia pequena (µs)"], 2), "nMFExPeqInf", virg(ex$inf[ex$termo == "c_p, cópia pequena (µs)"], 2), "nMFExPeqSup", virg(ex$sup[ex$termo == "c_p, cópia pequena (µs)"], 2),
   "nMFLuAlfaPeq", virg(lu$est[lu$termo == "alfa (µs por chamada)" & lu$classe == "1 KiB"], 1),
-  "nMFLuAlfaGr", virg(lu$est[lu$termo == "alfa (µs por chamada)" & lu$classe == "1 MiB ou mais"], 1),
+  "nMFLuAlfaGr", virg(lu$est[lu$termo == "alfa (µs por chamada)" & lu$classe == "4 MiB ou mais"], 1),
   "nMFLuPeq", virg(lu$est[lu$termo == "c_p, cópia pequena (µs)"], 1),
-  "nMFExBetaG", virg(ex$est[ex$termo == "beta_g, banda marginal acima do limite (GB/s)"], 1),
-  "nMFExBetaGInf", virg(ex$inf[ex$termo == "beta_g, banda marginal acima do limite (GB/s)"], 1), "nMFExBetaGSup", virg(ex$sup[ex$termo == "beta_g, banda marginal acima do limite (GB/s)"], 1)))
+  "nMFExGr", virg(ex$est[ex$termo == "c_g, caminho grande (µs)"], 1),
+  "nMFExBetaG", virg(ex$est[ex$termo == "beta2, banda marginal acima do 1º limite (GB/s)"], 1),
+  "nMFExBetaGInf", virg(ex$inf[ex$termo == "beta2, banda marginal acima do 1º limite (GB/s)"], 1), "nMFExBetaGSup", virg(ex$sup[ex$termo == "beta2, banda marginal acima do 1º limite (GB/s)"], 1),
+  "nMFExBetaH", virg(ex$est[ex$termo == "beta3, banda marginal acima do 2º limite (GB/s)"], 1),
+  "nMFExBetaHInf", virg(ex$inf[ex$termo == "beta3, banda marginal acima do 2º limite (GB/s)"], 1), "nMFExBetaHSup", virg(ex$sup[ex$termo == "beta3, banda marginal acima do 2º limite (GB/s)"], 1)))
 write_csv(v |> mutate(origem = "modelo-final-*.csv (entrega-e3/R/modelo_final.R)"), file.path(tab, "modelo-final-valores.csv"))
 print(comparacao |> select(modelo, parametros, erro_mediano, erro_inf, erro_sup, erro_mediano_das_configuracoes, vence_aic), width = 200)
 print(tabela_anova |> head(8)); print(rowMeans(estab)); print(summary(diag_tab))

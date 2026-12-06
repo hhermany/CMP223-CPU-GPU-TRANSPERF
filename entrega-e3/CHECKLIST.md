@@ -260,3 +260,14 @@ Detalhe por achado (arquivo/seção, regra, evidência, correção, estado) em `
   Modelo: cópia pequena e banda marginal contínua, 10 parâmetros por configuração; teste de 1,11% (NVIDIA 1,05%, AMD
   1,98%); 28/10: 1,39%; bandas entre 28% e 94% do enlace. Arquivos: `modelo-final-selecao.csv`,
   `modelo-final-limiares.csv` e `docs/revisao/VALIDACAO-MODELO-20261205.md` (versão 3).
+
+## Item 54 (06/12): modelo do experimento, versão 4 — pronto para revisão
+
+- Família física completa decidida pelo protocolo: caminhos de pedaços pequenos e grandes (limites como parte do
+  candidato), α em 6, 7 ou 8 classes, banda linear por partes com nós em tamanhos medidos; 1.152 candidatos.
+- Seleção só nos jobs de ajuste, refeita do zero na campanha de 28/10, só candidatos admissíveis (banda ≤ enlace,
+  α ≥ 0), regra de um erro-padrão com replicação. Mesmo melhor modelo nas duas campanhas.
+- Escolhido: 13 parâmetros por configuração; teste 0,92% (NVIDIA 0,8%, AMD 1,7%); piso 0,55%; erro/piso 1,6 em
+  mediana por configuração (`modelo-validacao-piso.csv`); campanha de 28/10, 1,2%.
+- Relatório (Seção 5.7, corpo em 15 páginas), complementar (seleção, limite, leitura física), caderno, slides 5 e 8,
+  resumo; nos `\rascunho`, só fórmula e macros. Detalhe: `docs/revisao/VALIDACAO-MODELO-20261205.md`.
