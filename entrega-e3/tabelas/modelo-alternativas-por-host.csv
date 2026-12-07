@@ -1,0 +1,892 @@
+modelo,campanha,host,erro_mediano,ajuste
+P1,final,beagle,0.04254490485781648,sem restrições
+P1,final,blaise,0.035020157434206556,sem restrições
+P1,final,cidia,0.04901917097841463,sem restrições
+P1,final,draco3,0.030626131553243008,sem restrições
+P1,final,grace2,0.02585431032231278,sem restrições
+P1,final,hype5,0.024867493696440313,sem restrições
+P1,final,lunaris,0.0701366914122572,sem restrições
+P1,final,poti2,0.03851914216229513,sem restrições
+P1,final,saude,0.0336023642317369,sem restrições
+P1,final,sirius,0.0769507550477021,sem restrições
+P1,final,tupi4,0.0329294634631484,sem restrições
+P1,final,beagle,0.04254490485781676,com restrições
+P1,final,blaise,0.035020157434205945,com restrições
+P1,final,cidia,0.04901917097841402,com restrições
+P1,final,draco3,0.03062613155324312,com restrições
+P1,final,grace2,0.02585431032231289,com restrições
+P1,final,hype5,0.024867493696440757,com restrições
+P1,final,lunaris,0.07013669141225731,com restrições
+P1,final,poti2,0.038519142162295295,com restrições
+P1,final,saude,0.03360236423173418,com restrições
+P1,final,sirius,0.07695075504770232,com restrições
+P1,final,tupi4,0.032929463463148845,com restrições
+P1b,final,beagle,0.024229887080407964,sem restrições
+P1b,final,blaise,0.022079135720518006,sem restrições
+P1b,final,cidia,0.0340909304911865,sem restrições
+P1b,final,draco3,0.03207140450619883,sem restrições
+P1b,final,grace2,0.0174123015207428,sem restrições
+P1b,final,hype5,0.018317731609671484,sem restrições
+P1b,final,lunaris,0.08044262089851334,sem restrições
+P1b,final,poti2,0.02788119535064648,sem restrições
+P1b,final,saude,0.022169778347644886,sem restrições
+P1b,final,sirius,0.09624785268421088,sem restrições
+P1b,final,tupi4,0.02504256346865824,sem restrições
+P1b,final,beagle,0.024360950097098433,com restrições
+P1b,final,blaise,0.02255414805580691,com restrições
+P1b,final,cidia,0.0340909304911865,com restrições
+P1b,final,draco3,0.03263764172478134,com restrições
+P1b,final,grace2,0.017381888314603744,com restrições
+P1b,final,hype5,0.018390979840035904,com restrições
+P1b,final,lunaris,0.08096048837780412,com restrições
+P1b,final,poti2,0.02790907605064652,com restrições
+P1b,final,saude,0.02539789451522334,com restrições
+P1b,final,sirius,0.09535307060635667,com restrições
+P1b,final,tupi4,0.025042563468657963,com restrições
+P1m,final,beagle,0.044285957757889016,sem restrições
+P1m,final,blaise,0.03786426451788538,sem restrições
+P1m,final,cidia,0.0515667221570264,sem restrições
+P1m,final,draco3,0.03222796620799867,sem restrições
+P1m,final,grace2,0.02596205930446316,sem restrições
+P1m,final,hype5,0.0283675308331664,sem restrições
+P1m,final,lunaris,0.1294690435045321,sem restrições
+P1m,final,poti2,0.045036827337892715,sem restrições
+P1m,final,saude,0.035731473268038605,sem restrições
+P1m,final,sirius,0.08690167182933378,sem restrições
+P1m,final,tupi4,0.03812745779197296,sem restrições
+P1m,final,beagle,0.04428595775788885,com restrições
+P1m,final,blaise,0.03786426451788527,com restrições
+P1m,final,cidia,0.05156672215702596,com restrições
+P1m,final,draco3,0.032227966207998615,com restrições
+P1m,final,grace2,0.02596205930445905,com restrições
+P1m,final,hype5,0.028367530833166288,com restrições
+P1m,final,lunaris,0.12946904350453176,com restrições
+P1m,final,poti2,0.04503682733789238,com restrições
+P1m,final,saude,0.03573147326803644,com restrições
+P1m,final,sirius,0.08690167182933334,com restrições
+P1m,final,tupi4,0.03812745779197241,com restrições
+P2,final,beagle,0.007834629699620788,sem restrições
+P2,final,blaise,0.012374979032387934,sem restrições
+P2,final,cidia,0.0072693509265593925,sem restrições
+P2,final,draco3,0.011756582750027667,sem restrições
+P2,final,grace2,0.006894460570798011,sem restrições
+P2,final,hype5,0.008831244331034216,sem restrições
+P2,final,lunaris,0.024488625159616806,sem restrições
+P2,final,poti2,0.013916564170110668,sem restrições
+P2,final,saude,0.010485808068124491,sem restrições
+P2,final,sirius,0.02222002149013852,sem restrições
+P2,final,tupi4,0.013180082746667432,sem restrições
+P2,final,beagle,0.008136497715901525,com restrições
+P2,final,blaise,0.01361133190618713,com restrições
+P2,final,cidia,0.008718350844523381,com restrições
+P2,final,draco3,0.012147118102627585,com restrições
+P2,final,grace2,0.009078769447010915,com restrições
+P2,final,hype5,0.008995601880373572,com restrições
+P2,final,lunaris,0.025453626245445227,com restrições
+P2,final,poti2,0.015324698805634529,com restrições
+P2,final,saude,0.010550234453065244,com restrições
+P2,final,sirius,0.022251174967084286,com restrições
+P2,final,tupi4,0.013341971316526202,com restrições
+P2b,final,beagle,0.03537672043240747,sem restrições
+P2b,final,blaise,0.03558602034052072,sem restrições
+P2b,final,cidia,0.04844649552915242,sem restrições
+P2b,final,draco3,0.032494116190609545,sem restrições
+P2b,final,grace2,0.02458289473409503,sem restrições
+P2b,final,hype5,0.024556852951849673,sem restrições
+P2b,final,lunaris,0.0757008223473129,sem restrições
+P2b,final,poti2,0.039688712827401884,sem restrições
+P2b,final,saude,0.029476614921473132,sem restrições
+P2b,final,sirius,0.07761457876140371,sem restrições
+P2b,final,tupi4,0.0256362335628047,sem restrições
+P2b,final,beagle,0.03537672043240764,com restrições
+P2b,final,blaise,0.04142304072323172,com restrições
+P2b,final,cidia,0.04844649552915192,com restrições
+P2b,final,draco3,0.03148308032455477,com restrições
+P2b,final,grace2,0.026362051687056798,com restrições
+P2b,final,hype5,0.024556852951849728,com restrições
+P2b,final,lunaris,0.07570082234731024,com restrições
+P2b,final,poti2,0.03812095416976352,com restrições
+P2b,final,saude,0.031053642985287178,com restrições
+P2b,final,sirius,0.07730449472046774,com restrições
+P2b,final,tupi4,0.0256362335628042,com restrições
+P2m,final,beagle,0.03481036699425977,sem restrições
+P2m,final,blaise,0.038718323295661605,sem restrições
+P2m,final,cidia,0.04653105479349251,sem restrições
+P2m,final,draco3,0.029300366615095275,sem restrições
+P2m,final,grace2,0.031959986913781435,sem restrições
+P2m,final,hype5,0.03206433113687113,sem restrições
+P2m,final,lunaris,0.13957551820816294,sem restrições
+P2m,final,poti2,0.050625651874820765,sem restrições
+P2m,final,saude,0.030869399722318946,sem restrições
+P2m,final,sirius,0.1236174365149324,sem restrições
+P2m,final,tupi4,0.035006135005998806,sem restrições
+P2m,final,beagle,0.03481036699425982,com restrições
+P2m,final,blaise,0.038760551280299815,com restrições
+P2m,final,cidia,0.046531054793492954,com restrições
+P2m,final,draco3,0.02930036661509544,com restrições
+P2m,final,grace2,0.02943585726265674,com restrições
+P2m,final,hype5,0.03206433113687157,com restrições
+P2m,final,lunaris,0.1882174256645871,com restrições
+P2m,final,poti2,0.04950870474187141,com restrições
+P2m,final,saude,0.029947282069967107,com restrições
+P2m,final,sirius,0.11390856321534226,com restrições
+P2m,final,tupi4,0.035006135005998695,com restrições
+P3,final,beagle,0.007252869109582727,sem restrições
+P3,final,blaise,0.008619817059647872,sem restrições
+P3,final,cidia,0.006923232368809207,sem restrições
+P3,final,draco3,0.009153791817191503,sem restrições
+P3,final,grace2,0.005605248838681964,sem restrições
+P3,final,hype5,0.008510456845879033,sem restrições
+P3,final,lunaris,0.020453670697078097,sem restrições
+P3,final,poti2,0.011583608753605978,sem restrições
+P3,final,saude,0.009649237371881725,sem restrições
+P3,final,sirius,0.02113099314640643,sem restrições
+P3,final,tupi4,0.01071040169919446,sem restrições
+P3,final,beagle,0.007252869109582616,com restrições
+P3,final,blaise,0.008619817059647872,com restrições
+P3,final,cidia,0.007132108860206765,com restrições
+P3,final,draco3,0.009308306308713099,com restrições
+P3,final,grace2,0.005605248838681853,com restrições
+P3,final,hype5,0.008510456845879033,com restrições
+P3,final,lunaris,0.020453670697078097,com restrições
+P3,final,poti2,0.012352008019436256,com restrições
+P3,final,saude,0.009772985744381457,com restrições
+P3,final,sirius,0.02113099314640665,com restrições
+P3,final,tupi4,0.010558047380236357,com restrições
+P3c,final,beagle,0.04354031447746887,sem restrições
+P3c,final,blaise,0.03537026481736949,sem restrições
+P3c,final,cidia,0.04921813943784187,sem restrições
+P3c,final,draco3,0.03171712612350386,sem restrições
+P3c,final,grace2,0.024784957488147685,sem restrições
+P3c,final,hype5,0.02296685065965126,sem restrições
+P3c,final,lunaris,0.06633043895427881,sem restrições
+P3c,final,poti2,0.03881736142019637,sem restrições
+P3c,final,saude,0.03387395857117259,sem restrições
+P3c,final,sirius,0.0778123210031802,sem restrições
+P3c,final,tupi4,0.03413975801717162,sem restrições
+P3c,final,beagle,0.0421083324316352,com restrições
+P3c,final,blaise,0.034579980026314516,com restrições
+P3c,final,cidia,0.04916319364694954,com restrições
+P3c,final,draco3,0.03128764316593713,com restrições
+P3c,final,grace2,0.024784957488139914,com restrições
+P3c,final,hype5,0.02296685065965065,com restrições
+P3c,final,lunaris,0.0692811172046569,com restrições
+P3c,final,poti2,0.03775908678413137,com restrições
+P3c,final,saude,0.03387395857117237,com restrições
+P3c,final,sirius,0.07288089503163436,com restrições
+P3c,final,tupi4,0.03403724684410375,com restrições
+P3d,final,beagle,0.0074129112765644045,sem restrições
+P3d,final,blaise,0.008150944769673762,sem restrições
+P3d,final,cidia,0.008160851220799348,sem restrições
+P3d,final,draco3,0.011742704617538902,sem restrições
+P3d,final,grace2,0.0054251951670338805,sem restrições
+P3d,final,hype5,0.00834114793730567,sem restrições
+P3d,final,lunaris,0.02073288929862438,sem restrições
+P3d,final,poti2,0.012631896107716978,sem restrições
+P3d,final,saude,0.011070979416804128,sem restrições
+P3d,final,sirius,0.022903527661437606,sem restrições
+P3d,final,tupi4,0.013137225894434779,sem restrições
+P3d,final,beagle,0.0074129112765642935,com restrições
+P3d,final,blaise,0.008150944769673707,com restrições
+P3d,final,cidia,0.00816085122079968,com restrições
+P3d,final,draco3,0.01174270461753879,com restrições
+P3d,final,grace2,0.0054251951670338805,com restrições
+P3d,final,hype5,0.00834114793730567,com restrições
+P3d,final,lunaris,0.020732889298602786,com restrições
+P3d,final,poti2,0.01263189610771731,com restrições
+P3d,final,saude,0.011070979416804183,com restrições
+P3d,final,sirius,0.02290352766143755,com restrições
+P3d,final,tupi4,0.013137225894434446,com restrições
+P4,final,beagle,0.06417436040452662,sem restrições
+P4,final,blaise,0.0761366265887437,sem restrições
+P4,final,cidia,0.05071859909998755,sem restrições
+P4,final,draco3,0.0516569536063336,sem restrições
+P4,final,grace2,0.04146789110901994,sem restrições
+P4,final,hype5,0.04722040404882566,sem restrições
+P4,final,lunaris,0.02777622868795171,sem restrições
+P4,final,poti2,0.04573821012650159,sem restrições
+P4,final,saude,0.0556411571353167,sem restrições
+P4,final,sirius,0.024896354191749792,sem restrições
+P4,final,tupi4,0.04751750185761788,sem restrições
+P4,final,beagle,0.06417436040452684,com restrições
+P4,final,blaise,0.07613662658874365,com restrições
+P4,final,cidia,0.05071859909998755,com restrições
+P4,final,draco3,0.05163636083837708,com restrições
+P4,final,grace2,0.04146789110901994,com restrições
+P4,final,hype5,0.04722040404882588,com restrições
+P4,final,lunaris,0.027776228687951654,com restrições
+P4,final,poti2,0.045738210126501644,com restrições
+P4,final,saude,0.05564115713531792,com restrições
+P4,final,sirius,0.02489635419175218,com restrições
+P4,final,tupi4,0.04751750185761755,com restrições
+P4b,final,beagle,0.08596489468247609,sem restrições
+P4b,final,blaise,0.07471899966768725,sem restrições
+P4b,final,cidia,0.06480059781333336,sem restrições
+P4b,final,draco3,0.03882715142002924,sem restrições
+P4b,final,grace2,0.036988044251140495,sem restrições
+P4b,final,hype5,0.04790010213861068,sem restrições
+P4b,final,lunaris,0.027716544313033276,sem restrições
+P4b,final,poti2,0.04524096834931751,sem restrições
+P4b,final,saude,0.06784945379097257,sem restrições
+P4b,final,sirius,0.025365028578162196,sem restrições
+P4b,final,tupi4,0.048085220240768334,sem restrições
+P4b,final,beagle,0.08596489468247581,com restrições
+P4b,final,blaise,0.07471899966768725,com restrições
+P4b,final,cidia,0.06480059781333286,com restrições
+P4b,final,draco3,0.038827151420029016,com restrições
+P4b,final,grace2,0.036988044251130725,com restrições
+P4b,final,hype5,0.047900102138609846,com restrições
+P4b,final,lunaris,0.027716544313033442,com restrições
+P4b,final,poti2,0.04524096834931779,com restrições
+P4b,final,saude,0.06784945379097401,com restrições
+P4b,final,sirius,0.025365028578161863,com restrições
+P4b,final,tupi4,0.04808522024076867,com restrições
+P5,final,beagle,0.007455257522183845,sem restrições
+P5,final,blaise,0.008473531004401513,sem restrições
+P5,final,cidia,0.008225066128266567,sem restrições
+P5,final,draco3,0.011546498422695395,sem restrições
+P5,final,grace2,0.005448021693719052,sem restrições
+P5,final,hype5,0.008380620498260827,sem restrições
+P5,final,lunaris,0.020895723370816577,sem restrições
+P5,final,poti2,0.012614084954368776,sem restrições
+P5,final,saude,0.011280741376020753,sem restrições
+P5,final,sirius,0.025132483931538607,sem restrições
+P5,final,tupi4,0.013146843294798649,sem restrições
+P5,final,beagle,0.007455257522184011,com restrições
+P5,final,blaise,0.008473531004401624,com restrições
+P5,final,cidia,0.008225066128267122,com restrições
+P5,final,draco3,0.011546498422695839,com restrições
+P5,final,grace2,0.005448021693720162,com restrições
+P5,final,hype5,0.008380620498261715,com restrições
+P5,final,lunaris,0.020895723370816688,com restrições
+P5,final,poti2,0.01261408495436911,com restrições
+P5,final,saude,0.011280741376019643,com restrições
+P5,final,sirius,0.025132483931538663,com restrições
+P5,final,tupi4,0.013146843294799093,com restrições
+P6,final,beagle,0.00679531239646558,sem restrições
+P6,final,blaise,0.00767327372643023,sem restrições
+P6,final,cidia,0.007849221190687372,sem restrições
+P6,final,draco3,0.008913057090609022,sem restrições
+P6,final,grace2,0.005557085033150333,sem restrições
+P6,final,hype5,0.008018025413215057,sem restrições
+P6,final,lunaris,0.021343783544864936,sem restrições
+P6,final,poti2,0.010175552940311416,sem restrições
+P6,final,saude,0.00824887580347683,sem restrições
+P6,final,sirius,0.020835082183528086,sem restrições
+P6,final,tupi4,0.008929666984347384,sem restrições
+v4,final,beagle,0.008037803215857509,sem restrições
+v4,final,blaise,0.008935683622216362,sem restrições
+v4,final,cidia,0.008454644475428541,sem restrições
+v4,final,draco3,0.011903571012854941,sem restrições
+v4,final,grace2,0.005796449774403689,sem restrições
+v4,final,hype5,0.008725865491727769,sem restrições
+v4,final,lunaris,0.020517042984139477,sem restrições
+v4,final,poti2,0.012564993528409008,sem restrições
+v4,final,saude,0.010192022475059181,sem restrições
+v4,final,sirius,0.02147859865234114,sem restrições
+v4,final,tupi4,0.01196169805095848,sem restrições
+v4,final,beagle,0.008037803215857287,com restrições
+v4,final,blaise,0.00893568362221625,com restrições
+v4,final,cidia,0.008454644475428763,com restrições
+v4,final,draco3,0.011903571012855219,com restrições
+v4,final,grace2,0.005796449774403412,com restrições
+v4,final,hype5,0.008725865491727658,com restrições
+v4,final,lunaris,0.0205170429841397,com restrições
+v4,final,poti2,0.012564993528408563,com restrições
+v4,final,saude,0.010192022475058848,com restrições
+v4,final,sirius,0.021478598652341252,com restrições
+v4,final,tupi4,0.011961698050958813,com restrições
+P1,28/10,beagle,0.029892227937684757,sem restrições
+P1,28/10,blaise,0.028675750429638547,sem restrições
+P1,28/10,cidia,0.04887029324747266,sem restrições
+P1,28/10,draco3,0.03039434373728056,sem restrições
+P1,28/10,grace2,0.029091242534708073,sem restrições
+P1,28/10,hype5,0.029103688753423673,sem restrições
+P1,28/10,lunaris,0.07395968738289327,sem restrições
+P1,28/10,poti2,0.030206145338958823,sem restrições
+P1,28/10,saude,0.030209476820137526,sem restrições
+P1,28/10,sirius,0.07477107445481529,sem restrições
+P1,28/10,tupi4,0.029943346168514906,sem restrições
+P1,28/10,beagle,0.0298922279376847,com restrições
+P1,28/10,blaise,0.028675750429638658,com restrições
+P1,28/10,cidia,0.04887029324747316,com restrições
+P1,28/10,draco3,0.030394343737280005,com restrições
+P1,28/10,grace2,0.029091242534708572,com restrições
+P1,28/10,hype5,0.02910368875342373,com restrições
+P1,28/10,lunaris,0.07395968738289427,com restrições
+P1,28/10,poti2,0.0302061453389586,com restrições
+P1,28/10,saude,0.030209476820139303,com restrições
+P1,28/10,sirius,0.07477107445481163,com restrições
+P1,28/10,tupi4,0.02994334616851546,com restrições
+P1b,28/10,beagle,0.029750673270394934,sem restrições
+P1b,28/10,blaise,0.02001074233392619,sem restrições
+P1b,28/10,cidia,0.04048127848808303,sem restrições
+P1b,28/10,draco3,0.032666158337594065,sem restrições
+P1b,28/10,grace2,0.017835087630562962,sem restrições
+P1b,28/10,hype5,0.01781330049712826,sem restrições
+P1b,28/10,lunaris,0.044435911068682166,sem restrições
+P1b,28/10,poti2,0.017465004167623976,sem restrições
+P1b,28/10,saude,0.01925718400958143,sem restrições
+P1b,28/10,sirius,0.08981004658281577,sem restrições
+P1b,28/10,tupi4,0.01627045204334776,sem restrições
+P1b,28/10,beagle,0.03242449363303512,com restrições
+P1b,28/10,blaise,0.020218386571440483,com restrições
+P1b,28/10,cidia,0.04012882814352192,com restrições
+P1b,28/10,draco3,0.03254317386956829,com restrições
+P1b,28/10,grace2,0.017829477410049033,com restrições
+P1b,28/10,hype5,0.017890549632478547,com restrições
+P1b,28/10,lunaris,0.04452159540608208,com restrições
+P1b,28/10,poti2,0.01746500416762481,com restrições
+P1b,28/10,saude,0.022772625992238338,com restrições
+P1b,28/10,sirius,0.08778776388282206,com restrições
+P1b,28/10,tupi4,0.01627045204334765,com restrições
+P1m,28/10,beagle,0.03158180884936118,sem restrições
+P1m,28/10,blaise,0.028817051264221183,sem restrições
+P1m,28/10,cidia,0.050616616439753515,sem restrições
+P1m,28/10,draco3,0.031032731609417885,sem restrições
+P1m,28/10,grace2,0.02818366638664005,sem restrições
+P1m,28/10,hype5,0.031436567658853554,sem restrições
+P1m,28/10,lunaris,0.1421379600413219,sem restrições
+P1m,28/10,poti2,0.03195123936142452,sem restrições
+P1m,28/10,saude,0.034671263886795645,sem restrições
+P1m,28/10,sirius,0.07447730683262715,sem restrições
+P1m,28/10,tupi4,0.03060864626032922,sem restrições
+P1m,28/10,beagle,0.03158180884936168,com restrições
+P1m,28/10,blaise,0.02881705126422085,com restrições
+P1m,28/10,cidia,0.05061661643975346,com restrições
+P1m,28/10,draco3,0.031032731609418107,com restrições
+P1m,28/10,grace2,0.02818366638663994,com restrições
+P1m,28/10,hype5,0.03143656765885344,com restrições
+P1m,28/10,lunaris,0.14213796004132168,com restrições
+P1m,28/10,poti2,0.031951239361423744,com restrições
+P1m,28/10,saude,0.03467126388679376,com restrições
+P1m,28/10,sirius,0.0744773068326276,com restrições
+P1m,28/10,tupi4,0.030608646260329386,com restrições
+P2,28/10,beagle,0.008864107269196564,sem restrições
+P2,28/10,blaise,0.011564074155954285,sem restrições
+P2,28/10,cidia,0.007625717657483877,sem restrições
+P2,28/10,draco3,0.011686869762958685,sem restrições
+P2,28/10,grace2,0.0074383861809962926,sem restrições
+P2,28/10,hype5,0.009385492084239166,sem restrições
+P2,28/10,lunaris,0.02117742664491956,sem restrições
+P2,28/10,poti2,0.008807787172726123,sem restrições
+P2,28/10,saude,0.008589361478117674,sem restrições
+P2,28/10,sirius,0.01583294247309086,sem restrições
+P2,28/10,tupi4,0.00858308801873342,sem restrições
+P2,28/10,beagle,0.008390132380986404,com restrições
+P2,28/10,blaise,0.010832925665027082,com restrições
+P2,28/10,cidia,0.009006373307550275,com restrições
+P2,28/10,draco3,0.011699019295895952,com restrições
+P2,28/10,grace2,0.009812148061221049,com restrições
+P2,28/10,hype5,0.009076782407045791,com restrições
+P2,28/10,lunaris,0.021289784915322296,com restrições
+P2,28/10,poti2,0.009829393320806012,com restrições
+P2,28/10,saude,0.008978573499903608,com restrições
+P2,28/10,sirius,0.01620434042319374,com restrições
+P2,28/10,tupi4,0.009795174753681413,com restrições
+P2b,28/10,beagle,0.02757274100345186,sem restrições
+P2b,28/10,blaise,0.03143058761263612,sem restrições
+P2b,28/10,cidia,0.049331944411756146,sem restrições
+P2b,28/10,draco3,0.03253332167777312,sem restrições
+P2b,28/10,grace2,0.031459825011713904,sem restrições
+P2b,28/10,hype5,0.02912385761377656,sem restrições
+P2b,28/10,lunaris,0.07856151545287227,sem restrições
+P2b,28/10,poti2,0.03234913419882118,sem restrições
+P2b,28/10,saude,0.029663734485249338,sem restrições
+P2b,28/10,sirius,0.0705536040504472,sem restrições
+P2b,28/10,tupi4,0.029332930489221587,sem restrições
+P2b,28/10,beagle,0.027393138770350267,com restrições
+P2b,28/10,blaise,0.033950217552439765,com restrições
+P2b,28/10,cidia,0.049331944411756146,com restrições
+P2b,28/10,draco3,0.030695288987268587,com restrições
+P2b,28/10,grace2,0.0297652938096451,com restrições
+P2b,28/10,hype5,0.029123857613777504,com restrições
+P2b,28/10,lunaris,0.08454617251071983,com restrições
+P2b,28/10,poti2,0.03189214448804767,com restrições
+P2b,28/10,saude,0.03002461423501923,com restrições
+P2b,28/10,sirius,0.07491618680449419,com restrições
+P2b,28/10,tupi4,0.023885068935140863,com restrições
+P2m,28/10,beagle,0.025505182594321107,sem restrições
+P2m,28/10,blaise,0.03393533566135354,sem restrições
+P2m,28/10,cidia,0.05192295707106448,sem restrições
+P2m,28/10,draco3,0.02878049682288092,sem restrições
+P2m,28/10,grace2,0.04078954824587844,sem restrições
+P2m,28/10,hype5,0.036628465759066364,sem restrições
+P2m,28/10,lunaris,0.12072913570325,sem restrições
+P2m,28/10,poti2,0.039232648780926915,sem restrições
+P2m,28/10,saude,0.04376961475669594,sem restrições
+P2m,28/10,sirius,0.10691241734390972,sem restrições
+P2m,28/10,tupi4,0.03134419378722786,sem restrições
+P2m,28/10,beagle,0.02550518259432133,com restrições
+P2m,28/10,blaise,0.03562344239594761,com restrições
+P2m,28/10,cidia,0.05192295707106448,com restrições
+P2m,28/10,draco3,0.028780496822881252,com restrições
+P2m,28/10,grace2,0.036552195127282916,com restrições
+P2m,28/10,hype5,0.03662846575906625,com restrições
+P2m,28/10,lunaris,0.1936596703386137,com restrições
+P2m,28/10,poti2,0.030620098274274088,com restrições
+P2m,28/10,saude,0.042529368330648354,com restrições
+P2m,28/10,sirius,0.10339272218300666,com restrições
+P2m,28/10,tupi4,0.027105077633891694,com restrições
+P3,28/10,beagle,0.008531816667308345,sem restrições
+P3,28/10,blaise,0.007952974578630034,sem restrições
+P3,28/10,cidia,0.007380222130768388,sem restrições
+P3,28/10,draco3,0.010024834987568565,sem restrições
+P3,28/10,grace2,0.005761764575348494,sem restrições
+P3,28/10,hype5,0.008448969331726897,sem restrições
+P3,28/10,lunaris,0.01730048687672814,sem restrições
+P3,28/10,poti2,0.0077533710383114185,sem restrições
+P3,28/10,saude,0.008247457491525556,sem restrições
+P3,28/10,sirius,0.01544217149648347,sem restrições
+P3,28/10,tupi4,0.007743087392964421,sem restrições
+P3,28/10,beagle,0.0085318166673084,com restrições
+P3,28/10,blaise,0.007952974578629923,com restrições
+P3,28/10,cidia,0.007747692707515519,com restrições
+P3,28/10,draco3,0.010209392507162074,com restrições
+P3,28/10,grace2,0.005761764575348494,com restrições
+P3,28/10,hype5,0.008448969331726897,com restrições
+P3,28/10,lunaris,0.01730048687672814,com restrições
+P3,28/10,poti2,0.0077533710383114185,com restrições
+P3,28/10,saude,0.008562502430117358,com restrições
+P3,28/10,sirius,0.015435059718520716,com restrições
+P3,28/10,tupi4,0.007743087392964698,com restrições
+P3c,28/10,beagle,0.030764810887114802,sem restrições
+P3c,28/10,blaise,0.0284165575254135,sem restrições
+P3c,28/10,cidia,0.05012335223217168,sem restrições
+P3c,28/10,draco3,0.03265988318038149,sem restrições
+P3c,28/10,grace2,0.027065973205238847,sem restrições
+P3c,28/10,hype5,0.0295883483521151,sem restrições
+P3c,28/10,lunaris,0.06967943677272181,sem restrições
+P3c,28/10,poti2,0.030412908463519017,sem restrições
+P3c,28/10,saude,0.031248810572818475,sem restrições
+P3c,28/10,sirius,0.075082882646481,sem restrições
+P3c,28/10,tupi4,0.02932658471063132,sem restrições
+P3c,28/10,beagle,0.029640824191645487,com restrições
+P3c,28/10,blaise,0.028384888388324536,com restrições
+P3c,28/10,cidia,0.05023915722485295,com restrições
+P3c,28/10,draco3,0.03210770150039899,com restrições
+P3c,28/10,grace2,0.02706597320523102,com restrições
+P3c,28/10,hype5,0.02958834835211538,com restrições
+P3c,28/10,lunaris,0.07729265079797598,com restrições
+P3c,28/10,poti2,0.03030891375768585,com restrições
+P3c,28/10,saude,0.031248810572818364,com restrições
+P3c,28/10,sirius,0.0700338801550483,com restrições
+P3c,28/10,tupi4,0.029326584710631654,com restrições
+P3d,28/10,beagle,0.00794204631717138,sem restrições
+P3d,28/10,blaise,0.007676163652815093,sem restrições
+P3d,28/10,cidia,0.008446621856795233,sem restrições
+P3d,28/10,draco3,0.011054759841792383,sem restrições
+P3d,28/10,grace2,0.005909244274473979,sem restrições
+P3d,28/10,hype5,0.008561934106222469,sem restrições
+P3d,28/10,lunaris,0.017610175034171616,sem restrições
+P3d,28/10,poti2,0.007512529589653039,sem restrições
+P3d,28/10,saude,0.009224981155221634,sem restrições
+P3d,28/10,sirius,0.018395347660744077,sem restrições
+P3d,28/10,tupi4,0.007142511404078955,sem restrições
+P3d,28/10,beagle,0.007942046317171048,com restrições
+P3d,28/10,blaise,0.007676163652814427,com restrições
+P3d,28/10,cidia,0.008446621856794456,com restrições
+P3d,28/10,draco3,0.011054759841791939,com restrições
+P3d,28/10,grace2,0.005909244274474423,com restrições
+P3d,28/10,hype5,0.008561934106222358,com restrições
+P3d,28/10,lunaris,0.017610175034171227,com restrições
+P3d,28/10,poti2,0.007512529589653483,com restrições
+P3d,28/10,saude,0.009224981155221412,com restrições
+P3d,28/10,sirius,0.01839534766074291,com restrições
+P3d,28/10,tupi4,0.007142511404078622,com restrições
+P4,28/10,beagle,0.053231253788022626,sem restrições
+P4,28/10,blaise,0.06162644140009915,sem restrições
+P4,28/10,cidia,0.053659412463869904,sem restrições
+P4,28/10,draco3,0.05316862025413127,sem restrições
+P4,28/10,grace2,0.045675137029490775,sem restrições
+P4,28/10,hype5,0.05451457051448505,sem restrições
+P4,28/10,lunaris,0.0206046538908482,sem restrições
+P4,28/10,poti2,0.04201011406509253,sem restrições
+P4,28/10,saude,0.057428581136365175,sem restrições
+P4,28/10,sirius,0.021669946957440678,sem restrições
+P4,28/10,tupi4,0.037548484616047095,sem restrições
+P4,28/10,beagle,0.05323125378802296,com restrições
+P4,28/10,blaise,0.061626441400099374,com restrições
+P4,28/10,cidia,0.05365941246386974,com restrições
+P4,28/10,draco3,0.053168620254131216,com restrições
+P4,28/10,grace2,0.045675137029490886,com restrições
+P4,28/10,hype5,0.05451457051448494,com restrições
+P4,28/10,lunaris,0.020604653890848534,com restrições
+P4,28/10,poti2,0.042010114065092585,com restrições
+P4,28/10,saude,0.0574285811363664,com restrições
+P4,28/10,sirius,0.0216699469574404,com restrições
+P4,28/10,tupi4,0.037548484616046984,com restrições
+P4b,28/10,beagle,0.06279943996640441,sem restrições
+P4b,28/10,blaise,0.05805255203645282,sem restrições
+P4b,28/10,cidia,0.05299716314933961,sem restrições
+P4b,28/10,draco3,0.036813890255050497,sem restrições
+P4b,28/10,grace2,0.04276088330472527,sem restrições
+P4b,28/10,hype5,0.059984803001531584,sem restrições
+P4b,28/10,lunaris,0.02139039014437394,sem restrições
+P4b,28/10,poti2,0.041823234880022264,sem restrições
+P4b,28/10,saude,0.06658219228362627,sem restrições
+P4b,28/10,sirius,0.023481380629229498,sem restrições
+P4b,28/10,tupi4,0.040652864681887835,sem restrições
+P4b,28/10,beagle,0.06279943996640153,com restrições
+P4b,28/10,blaise,0.05805255203645221,com restrições
+P4b,28/10,cidia,0.05299716314933933,com restrições
+P4b,28/10,draco3,0.036813890255049775,com restrições
+P4b,28/10,grace2,0.04276088330472505,com restrições
+P4b,28/10,hype5,0.05998480300153103,com restrições
+P4b,28/10,lunaris,0.02139039014437516,com restrições
+P4b,28/10,poti2,0.04182323488002215,com restrições
+P4b,28/10,saude,0.06658219228362694,com restrições
+P4b,28/10,sirius,0.02348138062922911,com restrições
+P4b,28/10,tupi4,0.04065286468188756,com restrições
+P5,28/10,beagle,0.007967395549417333,sem restrições
+P5,28/10,blaise,0.007880227008638219,sem restrições
+P5,28/10,cidia,0.008507556860334442,sem restrições
+P5,28/10,draco3,0.010822712801181189,sem restrições
+P5,28/10,grace2,0.005844429481006885,sem restrições
+P5,28/10,hype5,0.008671271265407177,sem restrições
+P5,28/10,lunaris,0.017428923689685683,sem restrições
+P5,28/10,poti2,0.007507457434079212,sem restrições
+P5,28/10,saude,0.009372614265166501,sem restrições
+P5,28/10,sirius,0.020318536518443453,sem restrições
+P5,28/10,tupi4,0.00702280636143382,sem restrições
+P5,28/10,beagle,0.0079673955494175,com restrições
+P5,28/10,blaise,0.007880227008638385,com restrições
+P5,28/10,cidia,0.008507556860337495,com restrições
+P5,28/10,draco3,0.010822712801181578,com restrições
+P5,28/10,grace2,0.005844429481006996,com restrições
+P5,28/10,hype5,0.008671271265407121,com restrições
+P5,28/10,lunaris,0.017428923689684794,com restrições
+P5,28/10,poti2,0.007507457434079157,com restrições
+P5,28/10,saude,0.009372614265166335,com restrições
+P5,28/10,sirius,0.020318536518443064,com restrições
+P5,28/10,tupi4,0.00702280636143493,com restrições
+P6,28/10,beagle,0.007189184500877188,sem restrições
+P6,28/10,blaise,0.007510892551841564,sem restrições
+P6,28/10,cidia,0.00753596653443378,sem restrições
+P6,28/10,draco3,0.00915493126051481,sem restrições
+P6,28/10,grace2,0.005853970833417543,sem restrições
+P6,28/10,hype5,0.0073882331567592385,sem restrições
+P6,28/10,lunaris,0.015908702984259948,sem restrições
+P6,28/10,poti2,0.006526678266397246,sem restrições
+P6,28/10,saude,0.007126710950971948,sem restrições
+P6,28/10,sirius,0.016280420359704284,sem restrições
+P6,28/10,tupi4,0.006772172578568603,sem restrições
+v4,28/10,beagle,0.008485590507325724,sem restrições
+v4,28/10,blaise,0.008426603066324367,sem restrições
+v4,28/10,cidia,0.0086456649739583,sem restrições
+v4,28/10,draco3,0.011354096546225045,sem restrições
+v4,28/10,grace2,0.0061352753751214295,sem restrições
+v4,28/10,hype5,0.00878999582667539,sem restrições
+v4,28/10,lunaris,0.0175118205426405,sem restrições
+v4,28/10,poti2,0.008091653198719961,sem restrições
+v4,28/10,saude,0.008976418341948067,sem restrições
+v4,28/10,sirius,0.015977209697351946,sem restrições
+v4,28/10,tupi4,0.007731137219294082,sem restrições
+v4,28/10,beagle,0.008485590507326668,com restrições
+v4,28/10,blaise,0.0084266030663247,com restrições
+v4,28/10,cidia,0.008645664973960354,com restrições
+v4,28/10,draco3,0.011354096546224601,com restrições
+v4,28/10,grace2,0.006135275375119931,com restrições
+v4,28/10,hype5,0.008789995826675279,com restrições
+v4,28/10,lunaris,0.017511820542639778,com restrições
+v4,28/10,poti2,0.008091653198720627,com restrições
+v4,28/10,saude,0.008976418341948178,com restrições
+v4,28/10,sirius,0.015977209697352113,com restrições
+v4,28/10,tupi4,0.007731137219294193,com restrições
+v4,teste (pares),beagle,0.008701429014147999,sem restrições
+v4,teste (pares),blaise,0.008670781362368152,sem restrições
+v4,teste (pares),cidia,0.008139580700510352,sem restrições
+v4,teste (pares),draco3,0.011587765621654478,sem restrições
+v4,teste (pares),grace2,0.005737531683798092,sem restrições
+v4,teste (pares),hype5,0.008494346254024954,sem restrições
+v4,teste (pares),lunaris,0.01760196892729654,sem restrições
+v4,teste (pares),poti2,0.012748917387440106,sem restrições
+v4,teste (pares),saude,0.008765982824931629,sem restrições
+v4,teste (pares),sirius,0.01582466292746937,sem restrições
+v4,teste (pares),tupi4,0.01171999727424955,sem restrições
+v4,teste (pares),beagle,0.008701429014147832,com restrições
+v4,teste (pares),blaise,0.00867078136236804,com restrições
+v4,teste (pares),cidia,0.008139580700510907,com restrições
+v4,teste (pares),draco3,0.011587765621653645,com restrições
+v4,teste (pares),grace2,0.005737531683798092,com restrições
+v4,teste (pares),hype5,0.008494346254025287,com restrições
+v4,teste (pares),lunaris,0.01760196892729682,com restrições
+v4,teste (pares),poti2,0.012748917387439829,com restrições
+v4,teste (pares),saude,0.008765982824931573,com restrições
+v4,teste (pares),sirius,0.015824662927469146,com restrições
+v4,teste (pares),tupi4,0.01171999727424966,com restrições
+P1,teste (pares),beagle,0.04369848546123761,sem restrições
+P1,teste (pares),blaise,0.03614768756838427,sem restrições
+P1,teste (pares),cidia,0.05052807525637448,sem restrições
+P1,teste (pares),draco3,0.03066084538707986,sem restrições
+P1,teste (pares),grace2,0.026129438347677003,sem restrições
+P1,teste (pares),hype5,0.02552584290864318,sem restrições
+P1,teste (pares),lunaris,0.06659540066874986,sem restrições
+P1,teste (pares),poti2,0.03777662557724332,sem restrições
+P1,teste (pares),saude,0.033224448043007504,sem restrições
+P1,teste (pares),sirius,0.07092415301357069,sem restrições
+P1,teste (pares),tupi4,0.03305182939803908,sem restrições
+P1,teste (pares),beagle,0.043698485461237724,com restrições
+P1,teste (pares),blaise,0.03614768756838449,com restrições
+P1,teste (pares),cidia,0.05052807525637726,com restrições
+P1,teste (pares),draco3,0.030660845387080082,com restrições
+P1,teste (pares),grace2,0.02612943834767739,com restrições
+P1,teste (pares),hype5,0.025525842908642737,com restrições
+P1,teste (pares),lunaris,0.06659540066874975,com restrições
+P1,teste (pares),poti2,0.03777662557724215,com restrições
+P1,teste (pares),saude,0.03322444804300395,com restrições
+P1,teste (pares),sirius,0.07092415301356925,com restrições
+P1,teste (pares),tupi4,0.03305182939803886,com restrições
+P1b,teste (pares),beagle,0.024464486726386014,sem restrições
+P1b,teste (pares),blaise,0.022855488359406095,sem restrições
+P1b,teste (pares),cidia,0.03487808940750464,sem restrições
+P1b,teste (pares),draco3,0.03245454936586467,sem restrições
+P1b,teste (pares),grace2,0.018044577953583718,sem restrições
+P1b,teste (pares),hype5,0.01779975480877788,sem restrições
+P1b,teste (pares),lunaris,0.08178172218792673,sem restrições
+P1b,teste (pares),poti2,0.027326663532193207,sem restrições
+P1b,teste (pares),saude,0.020143433292080848,sem restrições
+P1b,teste (pares),sirius,0.097186682028706,sem restrições
+P1b,teste (pares),tupi4,0.024478168037803782,sem restrições
+P1b,teste (pares),beagle,0.024942975449241067,com restrições
+P1b,teste (pares),blaise,0.02120444521006254,com restrições
+P1b,teste (pares),cidia,0.03487808940750453,com restrições
+P1b,teste (pares),draco3,0.03275152431839212,com restrições
+P1b,teste (pares),grace2,0.017976353012250645,com restrições
+P1b,teste (pares),hype5,0.018270392371323108,com restrições
+P1b,teste (pares),lunaris,0.08219683510519438,com restrições
+P1b,teste (pares),poti2,0.027089489192684058,com restrições
+P1b,teste (pares),saude,0.023494137036573493,com restrições
+P1b,teste (pares),sirius,0.09718668202870667,com restrições
+P1b,teste (pares),tupi4,0.024478168037803838,com restrições
+P1m,teste (pares),beagle,0.04603741679473017,sem restrições
+P1m,teste (pares),blaise,0.038963420272504545,sem restrições
+P1m,teste (pares),cidia,0.05152624422766039,sem restrições
+P1m,teste (pares),draco3,0.03155121907502273,sem restrições
+P1m,teste (pares),grace2,0.026074912818767504,sem restrições
+P1m,teste (pares),hype5,0.028409528348940172,sem restrições
+P1m,teste (pares),lunaris,0.12646830437167367,sem restrições
+P1m,teste (pares),poti2,0.043790212196517186,sem restrições
+P1m,teste (pares),saude,0.033843596447273416,sem restrições
+P1m,teste (pares),sirius,0.07578746782908058,sem restrições
+P1m,teste (pares),tupi4,0.038771049404046465,sem restrições
+P1m,teste (pares),beagle,0.04603741679472928,com restrições
+P1m,teste (pares),blaise,0.038963420272504545,com restrições
+P1m,teste (pares),cidia,0.051526244227661055,com restrições
+P1m,teste (pares),draco3,0.031551219075022674,com restrições
+P1m,teste (pares),grace2,0.02607491281876667,com restrições
+P1m,teste (pares),hype5,0.02840952834894006,com restrições
+P1m,teste (pares),lunaris,0.12646830437167356,com restrições
+P1m,teste (pares),poti2,0.04379021219651624,com restrições
+P1m,teste (pares),saude,0.03384359644727136,com restrições
+P1m,teste (pares),sirius,0.07578746782908086,com restrições
+P1m,teste (pares),tupi4,0.03877104940404669,com restrições
+P2,teste (pares),beagle,0.008608932508151979,sem restrições
+P2,teste (pares),blaise,0.012754879086547877,sem restrições
+P2,teste (pares),cidia,0.006663790272455283,sem restrições
+P2,teste (pares),draco3,0.01135928431766231,sem restrições
+P2,teste (pares),grace2,0.00694139864429949,sem restrições
+P2,teste (pares),hype5,0.008971230827343746,sem restrições
+P2,teste (pares),lunaris,0.02148601123066618,sem restrições
+P2,teste (pares),poti2,0.015012650473409828,sem restrições
+P2,teste (pares),saude,0.008814255372875668,sem restrições
+P2,teste (pares),sirius,0.016032801006912012,sem restrições
+P2,teste (pares),tupi4,0.012712396992066277,sem restrições
+P2,teste (pares),beagle,0.008756643784015916,com restrições
+P2,teste (pares),blaise,0.013330158857898011,com restrições
+P2,teste (pares),cidia,0.008383719145418245,com restrições
+P2,teste (pares),draco3,0.01179678235595838,com restrições
+P2,teste (pares),grace2,0.008782321489834377,com restrições
+P2,teste (pares),hype5,0.009137050273178682,com restrições
+P2,teste (pares),lunaris,0.02233516615283343,com restrições
+P2,teste (pares),poti2,0.01651625162647896,com restrições
+P2,teste (pares),saude,0.008881898999760773,com restrições
+P2,teste (pares),sirius,0.016032801006912345,com restrições
+P2,teste (pares),tupi4,0.01275119413557635,com restrições
+P2b,teste (pares),beagle,0.033808569107687314,sem restrições
+P2b,teste (pares),blaise,0.0395557165836703,sem restrições
+P2b,teste (pares),cidia,0.048931188337031695,sem restrições
+P2b,teste (pares),draco3,0.032091671205260186,sem restrições
+P2b,teste (pares),grace2,0.02453132765125704,sem restrições
+P2b,teste (pares),hype5,0.02462352457723399,sem restrições
+P2b,teste (pares),lunaris,0.07424193242633514,sem restrições
+P2b,teste (pares),poti2,0.04107293456757105,sem restrições
+P2b,teste (pares),saude,0.030287490757965663,sem restrições
+P2b,teste (pares),sirius,0.07651750323412931,sem restrições
+P2b,teste (pares),tupi4,0.025489630433852994,sem restrições
+P2b,teste (pares),beagle,0.03380856910768937,com restrições
+P2b,teste (pares),blaise,0.042579220456315625,com restrições
+P2b,teste (pares),cidia,0.04893118833702981,com restrições
+P2b,teste (pares),draco3,0.031100566093023363,com restrições
+P2b,teste (pares),grace2,0.02633517163794341,com restrições
+P2b,teste (pares),hype5,0.024623524577234268,com restrições
+P2b,teste (pares),lunaris,0.07442048949090108,com restrições
+P2b,teste (pares),poti2,0.038863502152065466,com restrições
+P2b,teste (pares),saude,0.033462480675572226,com restrições
+P2b,teste (pares),sirius,0.0716122326956754,com restrições
+P2b,teste (pares),tupi4,0.02548963043385255,com restrições
+P2m,teste (pares),beagle,0.034327429140486976,sem restrições
+P2m,teste (pares),blaise,0.041448379260753954,sem restrições
+P2m,teste (pares),cidia,0.04434645388089603,sem restrições
+P2m,teste (pares),draco3,0.030268619588797063,sem restrições
+P2m,teste (pares),grace2,0.03229839003656226,sem restrições
+P2m,teste (pares),hype5,0.032444117180798426,sem restrições
+P2m,teste (pares),lunaris,0.13652473361949669,sem restrições
+P2m,teste (pares),poti2,0.04696960179934506,sem restrições
+P2m,teste (pares),saude,0.03316114262874337,sem restrições
+P2m,teste (pares),sirius,0.11523891572944595,sem restrições
+P2m,teste (pares),tupi4,0.03494251607464838,sem restrições
+P2m,teste (pares),beagle,0.034327429140486476,com restrições
+P2m,teste (pares),blaise,0.036551872984201594,com restrições
+P2m,teste (pares),cidia,0.04434645388089775,com restrições
+P2m,teste (pares),draco3,0.030268619588797285,com restrições
+P2m,teste (pares),grace2,0.028786421725073008,com restrições
+P2m,teste (pares),hype5,0.03244411718079887,com restrições
+P2m,teste (pares),lunaris,0.182406203658397,com restrições
+P2m,teste (pares),poti2,0.04696960179934495,com restrições
+P2m,teste (pares),saude,0.03158813343682909,com restrições
+P2m,teste (pares),sirius,0.10066619226733453,com restrições
+P2m,teste (pares),tupi4,0.03494251607464849,com restrições
+P3,teste (pares),beagle,0.00813179239621109,sem restrições
+P3,teste (pares),blaise,0.009093650961693067,sem restrições
+P3,teste (pares),cidia,0.006037372922297335,sem restrições
+P3,teste (pares),draco3,0.009176658641443902,sem restrições
+P3,teste (pares),grace2,0.005396165661135599,sem restrições
+P3,teste (pares),hype5,0.00788233983893677,sem restrições
+P3,teste (pares),lunaris,0.016935963144505906,sem restrições
+P3,teste (pares),poti2,0.01193117803302246,sem restrições
+P3,teste (pares),saude,0.008131134581289556,sem restrições
+P3,teste (pares),sirius,0.014848632875681889,sem restrições
+P3,teste (pares),tupi4,0.010556668578051709,sem restrições
+P3,teste (pares),beagle,0.008131792396210757,com restrições
+P3,teste (pares),blaise,0.009093650961693012,com restrições
+P3,teste (pares),cidia,0.006287873250028886,com restrições
+P3,teste (pares),draco3,0.009334117088650395,com restrições
+P3,teste (pares),grace2,0.00539616566113571,com restrições
+P3,teste (pares),hype5,0.007882339838936492,com restrições
+P3,teste (pares),lunaris,0.016935963144506017,com restrições
+P3,teste (pares),poti2,0.012706596826927763,com restrições
+P3,teste (pares),saude,0.008147237775594673,com restrições
+P3,teste (pares),sirius,0.014848632875682055,com restrições
+P3,teste (pares),tupi4,0.010522418973559489,com restrições
+P3c,teste (pares),beagle,0.04447979058160706,sem restrições
+P3c,teste (pares),blaise,0.038789253486549324,sem restrições
+P3c,teste (pares),cidia,0.05081593236550441,sem restrições
+P3c,teste (pares),draco3,0.03187720007336081,sem restrições
+P3c,teste (pares),grace2,0.02470804571023183,sem restrições
+P3c,teste (pares),hype5,0.02282552372599833,sem restrições
+P3c,teste (pares),lunaris,0.06321850459699146,sem restrições
+P3c,teste (pares),poti2,0.03876033409542545,sem restrições
+P3c,teste (pares),saude,0.031423192133311684,sem restrições
+P3c,teste (pares),sirius,0.06928524431274752,sem restrições
+P3c,teste (pares),tupi4,0.034715847586181625,sem restrições
+P3c,teste (pares),beagle,0.04292306533367152,com restrições
+P3c,teste (pares),blaise,0.03832202806696067,com restrições
+P3c,teste (pares),cidia,0.050730778083631245,com restrições
+P3c,teste (pares),draco3,0.031272726129024764,com restrições
+P3c,teste (pares),grace2,0.02470804571023083,com restrições
+P3c,teste (pares),hype5,0.022825523725997887,com restrições
+P3c,teste (pares),lunaris,0.06761982280555251,com restrições
+P3c,teste (pares),poti2,0.036152990835057686,com restrições
+P3c,teste (pares),saude,0.03142319213331207,com restrições
+P3c,teste (pares),sirius,0.06838472418058461,com restrições
+P3c,teste (pares),tupi4,0.03475006674175263,com restrições
+P3d,teste (pares),beagle,0.007833645301391245,sem restrições
+P3d,teste (pares),blaise,0.008777204766646618,sem restrições
+P3d,teste (pares),cidia,0.007890506190697977,sem restrições
+P3d,teste (pares),draco3,0.0112353241948282,sem restrições
+P3d,teste (pares),grace2,0.005138249658511951,sem restrições
+P3d,teste (pares),hype5,0.00835623762067722,sem restrições
+P3d,teste (pares),lunaris,0.01841404179401085,sem restrições
+P3d,teste (pares),poti2,0.012564300684167362,sem restrições
+P3d,teste (pares),saude,0.008923369190050767,sem restrições
+P3d,teste (pares),sirius,0.018530113305869234,sem restrições
+P3d,teste (pares),tupi4,0.01316892439087125,sem restrições
+P3d,teste (pares),beagle,0.00783364530139069,com restrições
+P3d,teste (pares),blaise,0.008777204766646562,com restrições
+P3d,teste (pares),cidia,0.00789050619069781,com restrições
+P3d,teste (pares),draco3,0.011235324194827534,com restrições
+P3d,teste (pares),grace2,0.005138249658511063,com restrições
+P3d,teste (pares),hype5,0.008356237620677387,com restrições
+P3d,teste (pares),lunaris,0.018414041794009295,com restrições
+P3d,teste (pares),poti2,0.012564300684167362,com restrições
+P3d,teste (pares),saude,0.008923369190050323,com restrições
+P3d,teste (pares),sirius,0.018530113305868567,com restrições
+P3d,teste (pares),tupi4,0.013168924390871362,com restrições
+P4,teste (pares),beagle,0.06445358637338422,sem restrições
+P4,teste (pares),blaise,0.07852214671328628,sem restrições
+P4,teste (pares),cidia,0.049699355851234917,sem restrições
+P4,teste (pares),draco3,0.051458862054653776,sem restrições
+P4,teste (pares),grace2,0.04163416022559119,sem restrições
+P4,teste (pares),hype5,0.04955100975478288,sem restrições
+P4,teste (pares),lunaris,0.02374561018968646,sem restrições
+P4,teste (pares),poti2,0.043780867191746786,sem restrições
+P4,teste (pares),saude,0.05634613805383587,sem restrições
+P4,teste (pares),sirius,0.020373467604830053,sem restrições
+P4,teste (pares),tupi4,0.04829615653360153,sem restrições
+P4,teste (pares),beagle,0.064453586373384,com restrições
+P4,teste (pares),blaise,0.07852214671328572,com restrições
+P4,teste (pares),cidia,0.049699355851234694,com restrições
+P4,teste (pares),draco3,0.051458862054653054,com restrições
+P4,teste (pares),grace2,0.04163416022559385,com restrições
+P4,teste (pares),hype5,0.04955100975478266,com restrições
+P4,teste (pares),lunaris,0.02374561018968685,com restrições
+P4,teste (pares),poti2,0.04378086719174684,com restrições
+P4,teste (pares),saude,0.05634613805383398,com restrições
+P4,teste (pares),sirius,0.02037346760483061,com restrições
+P4,teste (pares),tupi4,0.04829615653360153,com restrições
+P4b,teste (pares),beagle,0.08798881970261258,sem restrições
+P4b,teste (pares),blaise,0.08145886125676916,sem restrições
+P4b,teste (pares),cidia,0.06451797291629169,sem restrições
+P4b,teste (pares),draco3,0.03894211907404599,sem restrições
+P4b,teste (pares),grace2,0.036881040809396914,sem restrições
+P4b,teste (pares),hype5,0.05064272900975619,sem restrições
+P4b,teste (pares),lunaris,0.02469357437700148,sem restrições
+P4b,teste (pares),poti2,0.04192360977713011,sem restrições
+P4b,teste (pares),saude,0.06862135629647986,sem restrições
+P4b,teste (pares),sirius,0.021448507121825222,sem restrições
+P4b,teste (pares),tupi4,0.04766702922406024,sem restrições
+P4b,teste (pares),beagle,0.08798881970261319,com restrições
+P4b,teste (pares),blaise,0.08145886125676877,com restrições
+P4b,teste (pares),cidia,0.06451797291629269,com restrições
+P4b,teste (pares),draco3,0.03894211907404521,com restrições
+P4b,teste (pares),grace2,0.036881040809396914,com restrições
+P4b,teste (pares),hype5,0.050642729009756526,com restrições
+P4b,teste (pares),lunaris,0.02469357437700137,com restrições
+P4b,teste (pares),poti2,0.04192360977713,com restrições
+P4b,teste (pares),saude,0.06862135629647959,com restrições
+P4b,teste (pares),sirius,0.02144850712182511,com restrições
+P4b,teste (pares),tupi4,0.04766702922405969,com restrições
+P5,teste (pares),beagle,0.007756086381546123,sem restrições
+P5,teste (pares),blaise,0.008583430015828952,sem restrições
+P5,teste (pares),cidia,0.008009763061430641,sem restrições
+P5,teste (pares),draco3,0.011063763454829623,sem restrições
+P5,teste (pares),grace2,0.0051703489253094315,sem restrições
+P5,teste (pares),hype5,0.008467667622042319,sem restrições
+P5,teste (pares),lunaris,0.017997755690641992,sem restrições
+P5,teste (pares),poti2,0.012736559529267,sem restrições
+P5,teste (pares),saude,0.009620046791598669,sem restrições
+P5,teste (pares),sirius,0.020299849808415593,sem restrições
+P5,teste (pares),tupi4,0.013201428735598708,sem restrições
+P5,teste (pares),beagle,0.007756086381545901,com restrições
+P5,teste (pares),blaise,0.00858343001582923,com restrições
+P5,teste (pares),cidia,0.008009763061430641,com restrições
+P5,teste (pares),draco3,0.011063763454829345,com restrições
+P5,teste (pares),grace2,0.005170348925311374,com restrições
+P5,teste (pares),hype5,0.008467667622042485,com restrições
+P5,teste (pares),lunaris,0.017997755690644823,com restrições
+P5,teste (pares),poti2,0.01273655952926761,com restrições
+P5,teste (pares),saude,0.009620046791598669,com restrições
+P5,teste (pares),sirius,0.02029984980841537,com restrições
+P5,teste (pares),tupi4,0.013201428735598597,com restrições
+P6,teste (pares),beagle,0.006881054287023514,sem restrições
+P6,teste (pares),blaise,0.0070039513406505716,sem restrições
+P6,teste (pares),cidia,0.0076625447230525,sem restrições
+P6,teste (pares),draco3,0.008579780322271469,sem restrições
+P6,teste (pares),grace2,0.005436897644849892,sem restrições
+P6,teste (pares),hype5,0.007835898568290811,sem restrições
+P6,teste (pares),lunaris,0.0166629436557153,sem restrições
+P6,teste (pares),poti2,0.010103699013624401,sem restrições
+P6,teste (pares),saude,0.007396789958750816,sem restrições
+P6,teste (pares),sirius,0.013888079072652493,sem restrições
+P6,teste (pares),tupi4,0.008621307038013448,sem restrições

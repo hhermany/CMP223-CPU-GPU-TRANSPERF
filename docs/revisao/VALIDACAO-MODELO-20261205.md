@@ -4,11 +4,14 @@ Perguntas do Henrique: o modelo está adequado e validado pelo que foi ensinado 
 o modelo adequado que funcione em ambos" (NVIDIA e AMD). "Chegamos no limite? Essa porcentagem é aceitável? Eu quero
 o ótimo."
 
-Resposta curta: sim. O modelo escolhido erra 0,92% nos jobs que não entraram na escolha nem no ajuste (NVIDIA 0,8%, AMD
-1,7%). Nenhum modelo pode errar menos que o piso, 0,55%, que é prever o job novo pela média da própria condição (uma
-tabela de 1.760 números). Por configuração, o modelo fica a 1,6 vez o piso em mediana. Os candidatos que preveem
-melhor dão banda acima da capacidade do enlace, o que é fisicamente impossível. Tudo sai do pipeline
-(`entrega-e3/R/modelo_final.R` e `validacao_modelo.R`).
+Resposta curta (revista em 06/12 após a revisão adversarial, achados R-032 a R-034): o modelo escolhido é o melhor
+candidato admissível entre as famílias testadas, dentro do protocolo registrado; não se afirma que seja o melhor modelo
+possível em sentido geral. Erra 0,92% nos jobs que não entraram na escolha nem no ajuste (NVIDIA 0,8%, AMD 1,7%). O
+baseline de célula, prever o job novo pela mediana da própria condição nos jobs de ajuste, erra 0,49% (pela média,
+0,55%); é uma referência da previsibilidade entre jobs, não um limite matemático. Por configuração, o modelo fica a 1,7
+vez esse baseline em mediana. Treze protótipos de outras formas, no mesmo protocolo, não o superaram por mais de 1 EP
+nas duas campanhas. Tudo sai do pipeline (`entrega-e3/R/modelo_final.R`, `validacao_modelo.R` e
+`modelo_alternativas.R`).
 
 ## Histórico
 
@@ -85,7 +88,7 @@ Para comparação: 6 classes, 3,21% e 2,86%; + cópia pequena, 2,10%; + cópia p
   34/44.
 - 13 parâmetros por configuração, 572 no total.
 
-## Validação e limite
+## Validação
 
 | Medida | Versão 1 | Versão 3 | Versão 4 |
 |---|---|---|---|
@@ -94,25 +97,65 @@ Para comparação: 6 classes, 3,21% e 2,86%; + cópia pequena, 2,10%; + cópia p
 | p90 | 10,4% | 7,4% | 5,6% |
 | Pares → ímpares | 1,58% | 1,17% | 1,0% |
 | 5 dobras (total / AMD) | 1,56% / 5,9% | 1,13% / 2,2% | 0,9% / 1,9% |
-| Campanha de 28/10 (total / AMD) | 1,73% / 5,0% | 1,39% / 2,1% | 1,2% / 1,9% (piso 0,8%) |
+| Campanha de 28/10 (total / AMD) | 1,73% / 5,0% | 1,39% / 2,1% | 1,2% / 1,9% (baseline 0,8%) |
 | Cobertura do IP95% | 93,9% | 93,4% | 94,0% (89,7% a 98,8%) |
-| Erro/piso por host | até 6,4 | 1,3 a 2,3 | 1,2 a 2,0 |
-| Erro/piso por configuração | — | — | mediana 1,6; máximo 4,4 (Draco3 pageable CPU→GPU) |
+| Erro/baseline por host (v4: baseline pela mediana) | até 6,4 (média) | 1,3 a 2,3 (média) | 1,5 a 2,4 |
+| Erro/baseline por configuração (mediana) | — | — | mediana 1,7; máximo 4,7 (Draco3 pageable CPU→GPU) |
 
-**O piso.** Prever o job novo pela média da própria célula nos jobs de ajuste erra 0,55% (NVIDIA 0,52%, AMD 1,10%). É o
-ruído entre jobs: nenhum modelo, com qualquer número de parâmetros, erra menos que isso. Na Figura M9 é a linha "tabela
-completa", com 1.760 parâmetros. A tabela por configuração está em `modelo-validacao-piso.csv`.
+**Baseline de célula (R-033).** Prever o job par pela própria célula nos jobs ímpares erra 0,55% pela média, 0,51% pela
+média aparada (10% de cada lado) e 0,49% pela mediana (NVIDIA 0,46%, AMD 0,98%). A versão anterior chamava a média de
+"piso" e dizia que nenhum modelo erra menos: errado, porque a mediana já erra menos, e outro estimador poderia errar
+menos que os dois. Agora é "baseline de célula", e a razão erro/baseline usa a mediana (a referência mais forte):
+1,7 em mediana por configuração, máximo de 4,7 no Draco3 pageable CPU→GPU; de 1,5 a 2,4 por host
+(`modelo-validacao-baseline.csv`, `modelo-baseline-celula.csv`).
 
-**Por que é o ótimo para este experimento.**
-1. Dentro da família física, nenhum candidato prevê melhor nas duas campanhas sem violar o enlace: os melhores ou não
-   se sustentam na outra campanha, ou dão banda acima da capacidade física.
-2. O que sobra acima do piso está concentrado: 1,6 vez o piso em mediana por configuração, e as células longe da
-   previsão são as mesmas nas duas campanhas (Draco3 64 KiB e 256 KiB com K = 4 e 16) ou mudaram entre as campanhas
-   (Draco3 pageable CPU→GPU 64 KiB, de 3,0 a 4,9 vezes). Um termo para elas seria um parâmetro por célula, sem
-   mecanismo, e não se repetiria.
-3. Na literatura, o modelo de sobrecarga de transferência de Boyer, Meng e Kumaran (2013) tem erro médio de 8%, e
-   van Werkhoven et al. (2014) avaliam modelos de cópia pela ordem que eles preveem. 0,92% de erro mediano fica uma
-   ordem de grandeza abaixo.
+**Formas fora da família (R-032; `modelo_alternativas.R`, `modelo-alternativas.csv`).** Mesmo protocolo: seleção só nos
+ímpares, as mesmas dobras, pesos só do treino, admissibilidade, replicação na campanha de 28/10, EP por bootstrap
+pareado de jobs; os pares só no fim. Cada protótipo foi ajustado sem restrições (admissibilidade como filtro) e com as
+restrições físicas impostas no ajuste (α ≥ 0 e banda ≤ enlace, por mínimos quadrados não negativos). Regra fixada antes
+de rodar: substitui o v4 só se for admissível nas duas campanhas e melhor por mais de 1 EP do v4 nas duas, ou a até 1 EP
+com menos parâmetros.
+
+| Protótipo (com restrições, menos o P6) | Parâm. | Final | 28/10 | Δ final (EP pareado) | Δ 28/10 | Pares |
+|---|---|---|---|---|---|---|
+| v4 (escolhido) | 13 | 1,48 | 1,25 | — | — | 0,92 |
+| P1: α linear em log2(B/K) (o protótipo principal do Codex) | 8 | 5,18 | 5,28 | +3,69 (0,16) | +4,03 (0,11) | 3,37 |
+| P1b: α linear por partes, 4 nós | 10 | 5,46 | 3,89 | +3,98 | +2,64 | 2,68 |
+| P2: banda saturante, α em 7 classes | 13 | 1,75 | 1,49 | +0,27 (0,03) | +0,24 (0,01) | 1,09 |
+| P3: primeira chamada e seguintes por classe | 17 | 1,44 | 1,21 | −0,05 (0,01) | −0,04 (0,01) | 0,83 |
+| P3c: primeira e seguintes lineares | 9 | 5,09 | 5,23 | +3,61 | +3,98 | 3,33 |
+| P3d: v4 + δ·[K > 1] | 14 | 1,52 | 1,28 | +0,03 | +0,03 | 0,90 |
+| P4: α comum a pinned e pageable | 9,5 | 3,71 | 3,44 | +2,23 | +2,19 | 4,45 |
+| P5: v4 + c_K·log2(K) | 14 | 1,55 | 1,29 | +0,06 | +0,04 | 0,91 |
+| P6: v4 ajustado pelo erro relativo absoluto | 13 | 1,43 | 1,16 | −0,05 (0,03) | −0,09 (0,02) | 0,78 |
+
+(Tabela completa, com p90, NVIDIA/AMD, por host, cobertura e as variantes sem restrições, no caderno e no CSV.)
+
+Leitura:
+- α contínuo (P1, P1b, P3c): erra três vezes mais. Nas AMD, o custo por chamada cai em degrau entre 16 e 64 KiB, na
+  mudança de caminho; nenhuma tendência contínua em log(B/K) acompanha o degrau.
+- Banda saturante: a forma sugerida v(B) = β∞B/(B + B0) dá t = B/β∞ + B0/β∞, que é o modelo de 3 parâmetros (B0 vira
+  constante, não identificado). Testou-se B/β∞ + λ(1 − e^(−B/B0)), com B0 escolhido no treino de cada dobra: pior que
+  os trechos por mais de 1 EP nas duas campanhas.
+- Primeira chamada separada (P3): melhor nas duas campanhas, com diferença pareada significativa, mas a menos de 1 EP
+  do v4 e com 17 parâmetros: pela regra, não substitui.
+- P6 (o mesmo modelo, ajustado pela perda do critério): melhor nas duas campanhas, mas a menos de 1 EP na final. Muda o
+  estimador, não a equação, e deixa a inferência por mínimos quadrados ponderados (Aula 25). Pela regra, não substitui;
+  fica como análise de sensibilidade. É o ponto em que a decisão poderia ser outra, e fica registrado.
+- Agrupamento entre configurações (P4, P4b): muito pior; o α difere entre pinned e pageable.
+- Limites por fabricante: não se repetem nas duas campanhas (NVIDIA: 16 KiB na final, 1 KiB na de 28/10).
+- Robustez da seleção da família de 1.152: o mesmo modelo com as sementes de dobra 1, 2 e 3 e com 10 dobras; com o
+  critério pela média do erro, em vez da mediana, fica o de α em 8 classes (14 parâmetros), o melhor admissível.
+
+**Conferências da implementação (R-032).** lm.wfit contra lm() em 102 candidatos por campanha (o primeiro, o último e
+100 sorteados): diferença máxima zero. α NA: nenhum candidato (as 160 condições existem em toda configuração). Paralelo
+contra série em 20 candidatos sorteados: idêntico. Achado nesta conferência: o `construir.sbatch` limpava o ambiente
+(`env -i`) e não passava `SLURM_CPUS_PER_TASK`, de modo que os builds anteriores rodaram a seleção em um núcleo; o
+resultado não muda (é determinístico), mas o registro de "8 núcleos" estava errado. Corrigido.
+
+**Literatura (R-034).** A versão anterior comparava o erro mediano de 0,92% com o erro médio de 8% de Boyer, Meng e
+Kumaran (2013) e falava em "uma ordem de grandeza abaixo". Não é comparável: métrica diferente (média × mediana),
+tarefa, hardware, população e protocolo diferentes. A comparação saiu; nada no relatório a usava.
 
 ## Checklist (Aulas 23–25 / Jain)
 
@@ -122,7 +165,7 @@ completa", com 1.760 parâmetros. A tabela por configuração está em `modelo-v
 | 2 | Escolha sem usar o teste | seleção só nos jobs de ajuste; teste nos pares | OK |
 | 3 | Validação fora da amostra | teste 0,92%; pares → ímpares 1,0%; 5 dobras 0,9% | OK |
 | 4 | Validação externa | 28/10: 1,2%; a seleção refeita nela dá o mesmo melhor modelo | OK |
-| 5 | Erro por subgrupo | NVIDIA 0,8%, AMD 1,7%; erro/piso de 1,2 a 2,0 em todos os hosts | OK |
+| 5 | Erro por subgrupo | NVIDIA 0,8%, AMD 1,7%; erro/baseline (mediana) de 1,5 a 2,4 em todos os hosts | OK |
 | 6 | Linearidade | M8: sobram as células de 64 KiB do Draco3 | declarado |
 | 7 | Homoscedasticidade / pesos | peso = 1/variância da célula | OK |
 | 8 | Normalidade | inferência por job (CR1, bootstrap de jobs inteiros) | OK |
@@ -134,7 +177,7 @@ completa", com 1.760 parâmetros. A tabela por configuração está em `modelo-v
 | 14 | Interpretação | c0 + c_p, c0 + c_g, α, β, β2, β3 com leitura física | OK |
 | 15 | Extrapolação | faixa de 1 KiB a 256 MiB, K de 1 a 64 | OK |
 | 16 | R² | não usado como prova | OK |
-| 17 | Limite | piso 0,55%; erro/piso 1,6 em mediana | OK |
+| 17 | Baseline e alternativas | baseline de célula (média 0,55%, mediana 0,49%); erro/baseline 1,7; 13 protótipos no mesmo protocolo | OK |
 | 18 | Reprodutibilidade | tudo sai de `sbatch entrega-e3/construir.sbatch` | OK |
 
 ## O que fica declarado no relatório

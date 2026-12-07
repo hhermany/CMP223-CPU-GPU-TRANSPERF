@@ -271,3 +271,15 @@ Detalhe por achado (arquivo/seção, regra, evidência, correção, estado) em `
   mediana por configuração (`modelo-validacao-piso.csv`); campanha de 28/10, 1,2%.
 - Relatório (Seção 5.7, corpo em 15 páginas), complementar (seleção, limite, leitura física), caderno, slides 5 e 8,
   resumo; nos `\rascunho`, só fórmula e macros. Detalhe: `docs/revisao/VALIDACAO-MODELO-20261205.md`.
+
+## Item 55 (06/12): revisão adversarial do modelo v4 (R-032, R-033, R-034) — pronto para revisão
+
+- R-033: "piso" passou a "baseline de célula" (média 0,55%, mediana 0,49%, média aparada 0,51%); a razão erro/baseline
+  usa a mediana (1,7 por configuração, em mediana). Relatório, complementar, caderno, slide 5, figura V1, documentos.
+- R-032: `entrega-e3/R/modelo_alternativas.R` (no build): 13 protótipos no mesmo protocolo, com e sem restrições físicas
+  impostas no ajuste; regra fixada antes de rodar; nenhum substitui o v4 (Tabela 9 do complementar). Robustez da
+  seleção: outras sementes, 10 dobras, critério pela média. Conferência lm.wfit × lm() em 102 candidatos por campanha,
+  α NA, paralelo × série. Texto: "melhor candidato admissível entre as famílias testadas", não "melhor possível".
+- `construir.sbatch` não passava `SLURM_CPUS_PER_TASK` (env -i): corrigido.
+- R-034: a comparação com Boyer et al. (só nos documentos internos) saiu.
+- Fica com o Henrique (R-030): os `\rascunho` e `[REVISAR]` e a reescrita das conclusões com as palavras dele.

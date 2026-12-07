@@ -38,7 +38,7 @@ Y0, YMAX = Emu(1260000), Emu(6300000)
 def numeros():
     n = {}
     for r in csv.DictReader(open(NUM, encoding='utf-8')):
-        v = r['valor'].replace('~', ' ').replace('$-$', '−').replace('\\%', '%').replace('$\\mu$', 'µ').replace('$< 10^{-6}$', '< 10⁻⁶').replace('\\_', '_').replace(' $\\times$ ', ' × ').replace('$\\rightarrow$', '→')
+        v = r['valor'].replace('~', ' ').replace('$-$', '−').replace('\\%', '%').replace('$\\mu$', 'µ').replace('$< 10^{-6}$', '< 10⁻⁶').replace('\\_', '_').replace(' $\\times$ ', ' × ').replace('$\\rightarrow$', '→').replace('$\\alpha$', 'α')
         assert '$' not in v and '\\' not in v, (r['macro'], v)   # nenhum LaTeX nos slides
         n[r['macro']] = v
     return n
@@ -280,8 +280,8 @@ def montar(saida):
          '(5 testes, nenhum job descartado).', BRANCO, False, 14),
         ('Erro fora do ajuste: ' + N.get('nMVErroNvidia', '?') + '% nas NVIDIA, ' + N.get('nMVErroAmd', '?') + '% nas AMD (6 classes: '
          + N.get('nMFErroSeisAmd', '?') + '%). Custo fixo da cópia pequena: ' + N.get('nMVFixoAmdMin', '?') + '–' + N.get('nMVFixoAmdMax', '?')
-         + ' µs nas AMD (caminho do HIP). Piso, a média de cada célula: ' + N.get('nMVPisoTeste', '?') + '%; o modelo fica a '
-         + N.get('nMVRazaoConfMediana', '?') + '× o piso. Causa dos degraus: não confirmada.', VERM_CLARO, True, 14)], fundo=ESCURO)
+         + ' µs nas AMD (caminho do HIP). Baseline (mediana de cada célula): ' + N.get('nMVBaseMediana', '?') + '%; o modelo fica a '
+         + N.get('nMVRazaoConfMediana', '?') + '× ele. ' + N.get('nMAProtos', '?') + ' formas alternativas não o superaram.', VERM_CLARO, True, 14)], fundo=ESCURO)
     notas(s, '90 s', 'Este é o modelo do experimento. O tempo de uma cópia é um custo fixo, mais o custo de cada chamada, mais os '
           'bytes divididos pela banda. Testei um modelo só estatístico, com os fatores como categorias: ele diz o que pesa, o '
           'tamanho e o número de chamadas, mas erra muito, porque não tem a forma física. O modelo de três parâmetros erra '
@@ -290,8 +290,11 @@ def montar(saida):
           'físicos: o custo da primeira chamada em cada caminho que o runtime usa (pedaços pequenos e grandes) e uma banda que '
           'muda com o tamanho total. Escolhi por validação cruzada só nos jobs de ajuste, repeti a escolha do zero em outra '
           'campanha e fiquei com o mais simples que não perde para o melhor nas duas; nenhum mais simples ficou. Com isso, o '
-          'modelo prevê os jobs que ficaram fora do ajuste com erro pequeno nos dois fabricantes, perto do piso, que é a própria '
-          'média de cada condição. A causa física dos degraus não foi confirmada.')
+          'modelo prevê os jobs que ficaram fora do ajuste com erro pequeno nos dois fabricantes, perto do baseline de prever '
+          'cada condição pela própria mediana, que não é um limite. Testei também outras formas no mesmo protocolo: custo por '
+          'chamada contínuo, banda saturante, primeira chamada separada; nenhuma superou este por mais de um erro-padrão nas '
+          'duas campanhas. É o melhor candidato entre as famílias testadas, não o melhor modelo possível. A causa física dos '
+          'degraus não foi confirmada.')
 
     # 6. Pinned × pageable e fracionamento
     s = S[5]; moldura(s, 'MEMÓRIA E GRANULARIDADE', 'Diferença entre memórias (pageable − pinned) e custo de dividir a cópia', 6, total)

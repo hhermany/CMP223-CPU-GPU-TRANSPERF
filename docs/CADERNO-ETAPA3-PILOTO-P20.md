@@ -1395,3 +1395,18 @@ Pergunta: o modelo chegou no limite? Protocolo e resultado em `docs/revisao/VALI
   inadmissível prevê 1,27% com banda acima do enlace em 5 configurações.
 - A seleção usa ajuste por matriz (`lm.wfit`), conferido contra `lm()` (`SELECAO_CONFERE`), e roda em 8 núcleos;
   `construir.sbatch` passou a 6 h e 8 CPUs.
+
+## 06/12 — Revisão adversarial do modelo v4 (R-032, R-033, R-034)
+
+- O "piso" (média da célula) não era limite: a mediana da célula erra menos (0,49% contra 0,55%). Virou "baseline de
+  célula", com média, mediana e média aparada.
+- 13 protótipos fora da família, no mesmo protocolo (`modelo_alternativas.R`): α contínuo em log2(B/K) erra ~5% (o
+  custo por chamada das AMD cai em degrau entre 16 e 64 KiB); a banda saturante sugerida, v(B) = β∞B/(B + B0), é o
+  modelo de 3 parâmetros com B0 não identificado, e a forma com aquecimento λ(1 − e^(−B/B0)) fica pior que os trechos;
+  a primeira chamada separada por classe ganha pouco (a menos de 1 EP) com 17 parâmetros; o v4 ajustado pela perda do
+  critério (erro relativo absoluto) ganha nas duas campanhas, a menos de 1 EP na final: muda o estimador, não a
+  equação; registrado como sensibilidade. Nenhum substitui o v4 pela regra fixada antes de rodar.
+- Restrições físicas impostas no ajuste (NNLS com colunas livres projetadas fora, R base): o v4 já é admissível, e o
+  ajuste com restrições dá o mesmo.
+- Robustez: o mesmo modelo com outras 3 sementes de dobra e com 10 dobras; pela média do erro, o de 8 classes.
+- Achado: `construir.sbatch` (env -i) não passava `SLURM_CPUS_PER_TASK`; a seleção rodava em um núcleo.

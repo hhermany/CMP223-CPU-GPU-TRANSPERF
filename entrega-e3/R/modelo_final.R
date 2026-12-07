@@ -20,14 +20,15 @@
 #     a) peso: inverso da variância entre jobs de cada célula (Aula 25: WLS; a variância cresce como t^0,6 em mediana,
 #        não como t, que o peso 1/t² supunha);
 #     b) seleção só nos jobs de ajuste (ímpares), por validação cruzada em 5 dobras de jobs inteiros, com critério =
-#        média dos erros medianos NVIDIA e AMD (mesmo peso aos dois fabricantes): limites dos caminhos pela grade, no
-#        modelo mais flexível da família; os 192 candidatos da família (caminhos, número de classes de α, nós da banda
-#        em tamanhos medidos); só candidatos fisicamente admissíveis (Jain: toda banda entre zero e a capacidade do
-#        enlace, todo α não negativo);
+#        média dos erros medianos NVIDIA e AMD (mesmo peso aos dois fabricantes), entre os 1.152 candidatos da família
+#        (caminhos com o limite de cada um, número de classes de α, nós da banda em tamanhos medidos); só candidatos
+#        fisicamente admissíveis (Jain: toda banda entre zero e a capacidade do enlace, todo α não negativo);
 #     c) a mesma seleção, do zero, na campanha de 28/10; escolhe-se o modelo mais simples admissível nas duas e a até
 #        1 EP do melhor em cada uma (regra de um erro-padrão; Hastie, Tibshirani e Friedman, 2009, sec. 7.10);
 #     d) teste nos jobs pares, que não entram na seleção nem no ajuste.
 #     Fica fora por critério físico um c0 próprio em cada classe (c0 negativos de dezenas de µs, sem leitura física).
+#     Formas fora desta família (α contínuo, banda saturante, primeira chamada diferente das seguintes, agrupamento
+#     entre configurações, perda do critério) são testadas no mesmo protocolo em modelo_alternativas.R (R-032).
 # Revisão de 04/12 (achados R-022, R-023 e R-024):
 #  - R-024: todos os modelos são comparados na MESMA população e com a MESMA agregação: o erro relativo de cada média
 #    de job retida (jobs pares), resumido pela mediana de todas essas médias (a mediana das 44 medianas por
@@ -112,28 +113,38 @@ seleciona <- function(dd, campanha) {
       abs(drop(g$X[f$te, cc, drop = FALSE] %*% b) / g$y[f$te] - 1) }))), use.names = FALSE)
     ad <- vapply(gs, function(g) { b <- coefs(g$X[, cc, drop = FALSE], g$y, g$w)
       inc <- cumsum(c(b[["bytes"]], b[intersect(names(NOS), cc)]))
-      c(banda = all(!is.na(inc)) && all(inc > 0 & 1e-3 / inc <= g$enlace), alfa = all(b[grep("^k:cls", cc, value = TRUE)] >= 0, na.rm = TRUE)) }, c(banda = TRUE, alfa = TRUE))
-    list(err = err, bandas_acima = sum(!ad["banda", ]), alfas_negativos = sum(!ad["alfa", ])) }
+      c(banda = all(!is.na(inc)) && all(inc > 0 & 1e-3 / inc <= g$enlace), alfa = all(b[grep("^k:cls", cc, value = TRUE)] >= 0, na.rm = TRUE),
+        alfa_na = any(is.na(b[grep("^k:cls", cc, value = TRUE)]))) }, c(banda = TRUE, alfa = TRUE, alfa_na = TRUE))
+    list(err = err, bandas_acima = sum(!ad["banda", ]), alfas_negativos = sum(!ad["alfa", ]), alfas_na = sum(ad["alfa_na", ])) }
   cl <- lapply(seq_len(nrow(cand)), function(i) list(lp = cand$lp[i], lg = cand$lg[i], ncl = cand$ncl[i], nos = cand$nos[[i]]))
-  # conferência: o ajuste por matriz dá o mesmo erro que lm() com fórmula, em dois candidatos
-  for (i in c(1, nrow(cand))) { c <- cl[[i]]; e1 <- avalia(c)$err
+  # conferência (R-032): o ajuste por matriz dá o mesmo erro que lm() com fórmula no primeiro, no último e em 100
+  # candidatos sorteados (semente fixa), com tolerância de 1e-8
+  set.seed(20261207); conf_i <- unique(c(1, nrow(cand), sample(nrow(cand), 100)))
+  dm <- dd |> mutate(!!!setNames(lapply(LP, function(v) as.numeric(dd$ped <= v)), paste0("peq", LP)),
+                     !!!setNames(lapply(LG, function(v) as.numeric(dd$ped >= v)), paste0("pg", LG)),
+                     !!!setNames(lapply(NOS, function(v) pmax(dd$bytes - v, 0)), names(NOS)))
+  confere <- pmap_l(conf_i, function(i) { c <- cl[[i]]; e1 <- avalia(c)$err
     fo <- as.formula(paste("us ~", paste(c("bytes", if (c$lp > 0) paste0("peq", c$lp), if (c$lg > 0) paste0("pg", c$lg), c$nos,
                                             paste0("k:cls", c$ncl)), collapse = " + ")))
-    dm <- dd |> mutate(!!!setNames(lapply(LP, function(v) as.numeric(dd$ped <= v)), paste0("peq", LP)),
-                       !!!setNames(lapply(LG, function(v) as.numeric(dd$ped >= v)), paste0("pg", LG)),
-                       !!!setNames(lapply(NOS, function(v) pmax(dd$bytes - v, 0)), names(NOS)))
     e2 <- unlist(lapply(split(dm, list(dm$host, dm$memoria, dm$direcao), drop = TRUE), function(g) unlist(lapply(1:5, function(k) {
       tr <- g[g$dobra != k, ]; te <- g[g$dobra == k, ]; abs(suppressWarnings(predict(ajusta_w(fo, tr), te)) / te$us - 1) }))), use.names = FALSE)
-    stopifnot(isTRUE(all.equal(e1, e2, tolerance = 1e-8))) }
-  cat("SELECAO_CONFERE", campanha, "\n")
+    max(abs(e1 - e2)) })
+  stopifnot(max(unlist(confere)) < 1e-8)
+  cat("SELECAO_CONFERE", campanha, length(conf_i), "candidatos contra lm(), diferença máxima", signif(max(unlist(confere)), 2), "\n")
   R <- pmap_l(cl, avalia)
+  # o resultado não depende do número de núcleos: 20 candidatos sorteados refeitos em série dão o mesmo erro
+  serie_i <- sample(nrow(cand), 20); stopifnot(identical(lapply(cl[serie_i], avalia), R[serie_i]))
+  cat("SELECAO_NUCLEOS", campanha, "em série igual ao paralelo (", nucleos, "núcleos )\n")
   tab_m <- tibble(campanha, modelo = map_chr(cl, nome_de), lim_peq_bytes = cand$lp, lim_grande_bytes = cand$lg, classes = cand$ncl,
                   nos_mib = map_chr(cand$nos, ~ paste(NOS[.x] / 2^20, collapse = "+")),
                   parametros = 8L + (cand$lp > 0) + (cand$lg > 0) + (cand$ncl - 6L) + lengths(cand$nos),
                   criterio = map_dbl(R, ~ crit(.x$err, nv)), bandas_acima_do_enlace = map_int(R, "bandas_acima"),
-                  alfas_negativos = map_int(R, "alfas_negativos"), erro_total = map_dbl(R, ~ median(.x$err)),
+                  alfas_negativos = map_int(R, "alfas_negativos"), configuracoes_com_alfa_na = map_int(R, "alfas_na"), erro_total = map_dbl(R, ~ median(.x$err)),
                   erro_nvidia = map_dbl(R, ~ median(.x$err[nv])), erro_amd = map_dbl(R, ~ median(.x$err[!nv]))) |>
     mutate(admissivel = bandas_acima_do_enlace == 0 & alfas_negativos == 0)
+  # α NA só aparece por colinearidade (as 160 condições existem em toda configuração); conta-se quantos admissíveis têm
+  cat("SELECAO_ALFA_NA", campanha, ":", sum(tab_m$admissivel & tab_m$configuracoes_com_alfa_na > 0), "admissíveis com algum α NA;",
+      sum(tab_m$configuracoes_com_alfa_na > 0), "candidatos no total\n")
   list(modelos = tab_m, err = R, jobs = ordem_te, nv = nv)
 }
 # EP do critério por bootstrap de jobs inteiros, reamostrados dentro do host (400 reamostragens, semente fixa)

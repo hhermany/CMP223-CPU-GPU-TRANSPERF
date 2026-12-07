@@ -1,20 +1,26 @@
 # Validação adicional do modelo escolhido (verificação de 05/12/2026; Aulas 24 e 25; Jain, caps. 14 e 15).
 #
 # modelo_final.R escolhe o modelo e o valida numa divisão (ajuste nos jobs ímpares, erro nos pares). Aqui se confere,
-# com o mesmo modelo (t = c0 + Σ α_s·K·[B/K ∈ s] + B/β, peso 1/t², por host × memória × direção):
+# com o mesmo modelo (custo da primeira chamada em três caminhos, α em 7 classes de pedaço, banda em 3 trechos; peso
+# 1/variância entre jobs da célula; por host × memória × direção):
 #  1. outras divisões: a inversa (pares → ímpares) e 5 dobras de jobs inteiros sorteadas dentro do host;
 #  2. validação externa: ajuste em todos os jobs aprovados da campanha final e previsão das médias de job da campanha
-#     de 28/10 (outro mês, mesmos 11 hosts e 160 condições). O piso é a média de cada célula da campanha final usada
-#     como previsão: ruído entre jobs mais a mudança real dos hosts entre campanhas;
+#     de 28/10 (outro mês, mesmos 11 hosts e 160 condições). O baseline de célula é a média (ou a mediana) de cada
+#     célula da campanha final usada como previsão: ruído entre jobs mais a mudança real dos hosts entre campanhas.
+#     Baseline, não piso (achado R-033): mede a previsibilidade entre jobs, mas não é um limite matemático — a mediana
+#     da célula erra menos que a média, e outro estimador poderia errar menos que os dois;
 #  3. erro por fabricante (NVIDIA, CUDA; AMD, HIP) e por host;
 #  4. cobertura do intervalo de predição de 95% da média de um job novo nos jobs retidos (Aula 24, slide 20);
 #  5. falta de ajuste: células (B, K) em que a média dos jobs se afasta da previsão, nas duas campanhas;
-#  6. a hipótese do peso: o peso 1/t² supõe desvio relativo constante; mede-se o coeficiente de variação entre jobs de
-#     cada célula e refaz-se o ajuste com peso 1/variância da célula (o remédio da Aula 25 quando a variância é medida);
+#  6. a hipótese do peso: o peso 1/t² (o da primeira versão) supõe desvio relativo constante; mede-se o coeficiente de
+#     variação entre jobs de cada célula; o modelo usa peso 1/variância da célula (o remédio da Aula 25 quando a
+#     variância é medida), e o 1/t² fica como comparação;
 #  7. classes mais finas: um α por tamanho de pedaço distinto (13 valores, de 16 B a 256 MiB);
 #  8. independência entre jobs no tempo: resíduo médio de cada job contra a ordem de início (Spearman e lag 1);
-#  9. leitura física: β contra a capacidade de referência do enlace, sinal de c0 e o custo de uma cópia de uma chamada
-#     sem bytes, c0 + α(até 1 KiB).
+#  9. leitura física: β, β2 e β3 contra a capacidade de referência do enlace, os interceptos de cada caminho e o custo
+#     de uma cópia de uma chamada sem bytes, c0 + c_p + α(até 1 KiB);
+# 10. baseline de célula nos jobs pares: média, mediana e média aparada de cada célula nos ímpares, e a razão entre o
+#     erro do modelo e o baseline pela mediana, por configuração.
 # Uso: Rscript entrega-e3/R/validacao_modelo.R <tabelas> <hardware-ordem.csv> <figuras> <dados-campanha-final> <dados-campanha-28-10>
 invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))
 suppressMessages({library(readr); library(dplyr); library(tidyr); library(purrr); library(ggplot2)})
@@ -70,20 +76,29 @@ fe <- read_csv(file.path(dant, "verificacao-celulas.csv.gz"), show_col_types = F
   transmute(host, indice, memoria, bytes, direcao, k, us = 1000 * media) |>      # verificacao-celulas está em ms
   left_join(fj, by = c("host", "indice")) |> filter(!reprovado) |> prep()
 ext <- cfg |> inner_join(fe |> nest(h = -c(host, memoria, direcao)), by = c("host", "memoria", "direcao")) |>
-  mutate(e = map2(g, h, function(g, h) { m <- ajusta(g); cm <- g |> group_by(bytes, k) |> summarise(med = mean(us), .groups = "drop")
-    hh <- left_join(h, cm, by = c("bytes", "k"))
-    tibble(job = h$job, bytes = h$bytes, k = h$k, us = h$us, prev = predict(m, h), err = abs(prev / us - 1), err_piso = abs(hh$med / hh$us - 1)) })) |>
+  mutate(e = map2(g, h, function(g, h) { m <- ajusta(g)
+    cm <- g |> group_by(bytes, k) |> summarise(med = mean(us), mdn = median(us), .groups = "drop"); hh <- left_join(h, cm, by = c("bytes", "k"))
+    tibble(job = h$job, bytes = h$bytes, k = h$k, us = h$us, prev = predict(m, h), err = abs(prev / us - 1),
+           err_base = abs(hh$med / hh$us - 1), err_base_mediana = abs(hh$mdn / hh$us - 1)) })) |>
   select(host, memoria, direcao, e) |> unnest(e)
 res <- bind_rows(res, tibble(validacao = "externa: campanha final → campanha de 28/10", linhas = nrow(ext), erro_mediano = median(ext$err),
   erro_p90 = unname(quantile(ext$err, .9)), erro_mediano_nvidia = median(ext$err[!ext$host %in% amd]), erro_mediano_amd = median(ext$err[ext$host %in% amd])),
-  tibble(validacao = "piso externo: média de cada célula da campanha final → 28/10", linhas = nrow(ext), erro_mediano = median(ext$err_piso),
-  erro_p90 = unname(quantile(ext$err_piso, .9)), erro_mediano_nvidia = median(ext$err_piso[!ext$host %in% amd]), erro_mediano_amd = median(ext$err_piso[ext$host %in% amd])))
+  tibble(validacao = "baseline externo: média de cada célula da campanha final → 28/10", linhas = nrow(ext), erro_mediano = median(ext$err_base),
+  erro_p90 = unname(quantile(ext$err_base, .9)), erro_mediano_nvidia = median(ext$err_base[!ext$host %in% amd]), erro_mediano_amd = median(ext$err_base[ext$host %in% amd])),
+  tibble(validacao = "baseline externo: mediana de cada célula da campanha final → 28/10", linhas = nrow(ext), erro_mediano = median(ext$err_base_mediana),
+  erro_p90 = unname(quantile(ext$err_base_mediana, .9)), erro_mediano_nvidia = median(ext$err_base_mediana[!ext$host %in% amd]),
+  erro_mediano_amd = median(ext$err_base_mediana[ext$host %in% amd])))
 write_csv(res, file.path(tab, "modelo-validacao-resumo.csv"))
-piso_int <- cfg |> mutate(e = map(g, function(g) { tr <- g[impar(g), ]; te <- g[!impar(g), ]
-  cm <- tr |> group_by(bytes, k) |> summarise(med = mean(us), .groups = "drop"); te <- left_join(te, cm, by = c("bytes", "k"))
-  tibble(err = abs(te$med / te$us - 1)) })) |> select(host, e) |> unnest(e) |> group_by(host) |> summarise(piso_interno = median(err), .groups = "drop")
-por_host <- e_imp |> group_by(host) |> summarise(interna = median(err), .groups = "drop") |> left_join(piso_int, by = "host") |>
-  left_join(ext |> group_by(host) |> summarise(externa = median(err), piso = median(err_piso), .groups = "drop"), by = "host")
+# Baseline de célula nos jobs pares: média, mediana e média aparada (10% de cada lado) de cada célula nos ímpares
+base_teste <- cfg |> mutate(e = map(g, function(g) { tr <- g[impar(g), ]; te <- g[!impar(g), ]
+  cm <- tr |> group_by(bytes, k) |> summarise(med = mean(us), mdn = median(us), apa = mean(us, trim = 0.1), .groups = "drop")
+  te <- left_join(te, cm, by = c("bytes", "k"))
+  tibble(err_media = abs(te$med / te$us - 1), err_mediana = abs(te$mdn / te$us - 1), err_aparada = abs(te$apa / te$us - 1)) })) |>
+  select(host, memoria, direcao, e) |> unnest(e)
+por_host <- e_imp |> group_by(host) |> summarise(interna = median(err), .groups = "drop") |>
+  left_join(base_teste |> group_by(host) |> summarise(base_media_interno = median(err_media), base_mediana_interno = median(err_mediana), .groups = "drop"), by = "host") |>
+  left_join(ext |> group_by(host) |> summarise(externa = median(err), base_externo = median(err_base), base_externo_mediana = median(err_base_mediana),
+                                               .groups = "drop"), by = "host")
 write_csv(por_host, file.path(tab, "modelo-validacao-por-host.csv"))
 
 # 4. cobertura do intervalo de predição de 95% da média de um job novo (mesma fórmula de modelo.R: robusto por job)
@@ -135,29 +150,29 @@ fis <- cfg |> mutate(m = map(g, ajusta), b = map(m, coef), c0 = map_dbl(b, ~ .x[
   left_join(select(hw, host, link_reference_GBps), by = "host") |>
   mutate(frac_enlace = beta / link_reference_GBps, frac_enlace_2 = beta2 / link_reference_GBps, frac_enlace_3 = beta3 / link_reference_GBps)
 fr <- c(fis$frac_enlace, fis$frac_enlace_2, fis$frac_enlace_3)
-# Até onde o modelo pode chegar (05/12): o piso é o erro de prever o job novo pela própria média da célula nos jobs de
-# ajuste (1.760 números por campanha), e a razão erro/piso por configuração diz quanto sobra para o modelo
-piso_teste <- cfg |> mutate(e = map(g, function(g) { tr <- g[impar(g), ]; te <- g[!impar(g), ]
-  cm <- tr |> group_by(bytes, k) |> summarise(med = mean(us), .groups = "drop"); te <- left_join(te, cm, by = c("bytes", "k"))
-  tibble(err = abs(te$med / te$us - 1)) })) |> select(host, memoria, direcao, e) |> unnest(e)
+# Quanto sobra para o modelo (R-033): razão entre o erro do modelo e o baseline de célula pela mediana (o mais forte
+# dos três), por configuração, nos mesmos jobs pares. O baseline tem 1.760 números por campanha; não é um limite.
 razao_conf <- e_imp |> group_by(host, memoria, direcao) |> summarise(m = median(err), .groups = "drop") |>
-  left_join(piso_teste |> group_by(host, memoria, direcao) |> summarise(p = median(err), .groups = "drop"), by = c("host", "memoria", "direcao")) |>
-  mutate(r = m / p)
-write_csv(razao_conf |> transmute(host, memoria, direcao, erro_modelo = m, piso = p, razao = r), file.path(tab, "modelo-validacao-piso.csv"))
+  left_join(base_teste |> group_by(host, memoria, direcao) |> summarise(p = median(err_mediana), pm = median(err_media), .groups = "drop"),
+            by = c("host", "memoria", "direcao")) |> mutate(r = m / p)
+write_csv(razao_conf |> transmute(host, memoria, direcao, erro_modelo = m, baseline_mediana = p, baseline_media = pm, razao_mediana = r),
+          file.path(tab, "modelo-validacao-baseline.csv"))
 write_csv(fis, file.path(tab, "modelo-validacao-fisica.csv"))
 # alternativa rejeitada por critério físico: um c0 próprio em cada uma de 9 classes (o menor c0 entre classes e configurações)
 c0_nove <- cfg |> mutate(v = map_dbl(g, function(g) { b <- coef(ajusta(g, us ~ cls9 + k:cls9 + bytes))
   min(b[["(Intercept)"]] + c(0, b[paste0("cls9", cl9[-1])]), na.rm = TRUE) })) |> pull(v) |> min()
 
-# Figura V1 (material complementar): erro mediano de previsão por host, nos jobs retidos e na campanha de 28/10, com o piso
-vf <- por_host |> pivot_longer(c(interna, externa, piso), names_to = "tipo", values_to = "erro") |>
+# Figura V1 (material complementar): erro mediano de previsão por host, nos jobs retidos e na campanha de 28/10, com o
+# baseline de célula pela mediana (campanha final → 28/10)
+vf <- por_host |> pivot_longer(c(interna, externa, base_externo_mediana), names_to = "tipo", values_to = "erro") |>
   mutate(host = factor(nome(host), rev(nome(hw$host))),
-         tipo = factor(tipo, c("interna", "externa", "piso"), c("jobs retidos da campanha final", "campanha de 28/10 (externa)", "piso: médias de célula → 28/10")))
+         tipo = factor(tipo, c("interna", "externa", "base_externo_mediana"),
+                       c("jobs retidos da campanha final", "campanha de 28/10 (externa)", "baseline: mediana de célula → 28/10")))
 pv <- ggplot(vf, aes(100 * erro, host, colour = tipo, shape = tipo)) + geom_point(size = 2.2) +
   scale_colour_manual(values = c("#C60000", "#1E1E1E", "grey60"), name = NULL) + scale_shape_manual(values = c(16, 17, 4), name = NULL) +
   scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   labs(x = "erro relativo mediano de previsão (%)", y = NULL,
-       caption = legenda("Modelo escolhido (α em 6 classes de pedaço, cópia pequena e regime de banda; peso 1/variância da célula). Hosts na ordem do enlace; Lunaris e Sirius são AMD (HIP).",
+       caption = legenda("Modelo escolhido (3 caminhos, α em 7 classes de pedaço, banda em 3 trechos; peso 1/variância da célula). Hosts na ordem do enlace; Lunaris e Sirius são AMD (HIP).",
                          "Campanha final, jobs aprovados; campanha de 28/10, jobs aprovados.")) +
   tema_cmp223() + theme(legend.position = "top")
 ggsave(file.path(fig, "V1-validacao-modelo-por-host.pdf"), pv, width = 7, height = 4.2)
@@ -174,7 +189,8 @@ v <- tribble(~macro, ~valor,
   "nMVErroExterno", pct(r[["externa: campanha final → campanha de 28/10"]]$erro_mediano),
   "nMVErroExternoNvidia", pct(r[["externa: campanha final → campanha de 28/10"]]$erro_mediano_nvidia),
   "nMVErroExternoAmd", pct(r[["externa: campanha final → campanha de 28/10"]]$erro_mediano_amd),
-  "nMVPisoExterno", pct(r[["piso externo: média de cada célula da campanha final → 28/10"]]$erro_mediano),
+  "nMVBaseExterno", pct(r[["baseline externo: média de cada célula da campanha final → 28/10"]]$erro_mediano),
+  "nMVBaseExternoMediana", pct(r[["baseline externo: mediana de cada célula da campanha final → 28/10"]]$erro_mediano),
   "nMVJobsExternos", as.character(n_distinct(ext$job)),
   "nMVErroPesoRel", pct(r[["5 dobras, peso 1/t² (o anterior)"]]$erro_mediano),
   "nMVErroNoveCzero", pct(r[["5 dobras, c0 próprio em cada uma de 9 classes (sem leitura física)"]]$erro_mediano),
@@ -182,7 +198,7 @@ v <- tribble(~macro, ~valor,
   "nMVErroAnterior", pct(r[["5 dobras, modelo anterior (6 classes, peso 1/t²)"]]$erro_mediano),
   "nMVErroAnteriorAmd", pct(r[["5 dobras, modelo anterior (6 classes, peso 1/t²)"]]$erro_mediano_amd),
   "nMVErroCincoAmd", pct(r[["5 dobras de jobs"]]$erro_mediano_amd), "nMVErroCincoNvidia", pct(r[["5 dobras de jobs"]]$erro_mediano_nvidia),
-  "nMVPisoLunaris", pct(por_host$piso_interno[por_host$host == "lunaris"]), "nMVErroLunaris", pct(por_host$interna[por_host$host == "lunaris"]),
+  "nMVBaseLunaris", pct(por_host$base_mediana_interno[por_host$host == "lunaris"]), "nMVErroLunaris", pct(por_host$interna[por_host$host == "lunaris"]),
   "nMVCobertura", pct(sum(cob$cobertura * cob$n) / sum(cob$n)), "nMVCoberturaMin", pct(min(cob$cobertura)), "nMVCoberturaMax", pct(max(cob$cobertura)),
   "nMVCelulasDezPct", as.character(sum(abs(pr$razao - 1) > .1)), "nMVCelulas", formatC(nrow(pr), big.mark = ".", format = "d"),
   "nMVAnomalias", lista_anom, "nMVMudancaCampanhas", mud_txt, "nMVMudancaCelulas", as.character(nrow(mud2)),
@@ -192,17 +208,19 @@ v <- tribble(~macro, ~valor,
   "nMVGrandePageMin", virg(min((fis$c0 + fis$cg)[fis$memoria == "pageable"])), "nMVGrandePageMax", virg(max((fis$c0 + fis$cg)[fis$memoria == "pageable"])),
   "nMVGrandePageNeg", as.character(sum((fis$c0 + fis$cg)[fis$memoria == "pageable"] < 0)), "nMVConfPage", as.character(sum(fis$memoria == "pageable")),
   "nMVGrandePinMin", virg(min((fis$c0 + fis$cg)[fis$memoria == "pinned"])), "nMVGrandePinMax", virg(max((fis$c0 + fis$cg)[fis$memoria == "pinned"])),
-  "nMVPisoTeste", pct(median(piso_teste$err), 2), "nMVPisoTesteNvidia", pct(median(piso_teste$err[!piso_teste$host %in% amd]), 2),
-  "nMVPisoTesteAmd", pct(median(piso_teste$err[piso_teste$host %in% amd]), 2),
+  "nMVBaseMedia", pct(median(base_teste$err_media), 2), "nMVBaseMediana", pct(median(base_teste$err_mediana), 2),
+  "nMVBaseAparada", pct(median(base_teste$err_aparada), 2),
+  "nMVBaseMedianaNvidia", pct(median(base_teste$err_mediana[!base_teste$host %in% amd]), 2),
+  "nMVBaseMedianaAmd", pct(median(base_teste$err_mediana[base_teste$host %in% amd]), 2),
   "nMVRazaoConfMediana", virg(median(razao_conf$r)), "nMVRazaoConfMax", virg(max(razao_conf$r)),
   "nMVRazaoConfPior", { w <- razao_conf |> slice_max(r, n = 1); paste(nome(w$host), w$memoria, seta[w$direcao]) },
   "nMVErroTeste", pct(median(e_imp$err), 2),
   # custo fixo de uma cópia em pedaços pequenos, c0 + c_p (separados, c0 e c_p se compensam)
   "nMVFixoAmdMin", virg(min((fis$c0 + fis$cp)[fis$host %in% amd])), "nMVFixoAmdMax", virg(max((fis$c0 + fis$cp)[fis$host %in% amd])),
   "nMVFixoNvidiaMin", virg(min((fis$c0 + fis$cp)[!fis$host %in% amd])), "nMVFixoNvidiaMax", virg(max((fis$c0 + fis$cp)[!fis$host %in% amd])),
-  "nMVNoveCzeroMin", virg(c0_nove, 0), "nMVRazaoPisoMin", virg(min(por_host$interna / por_host$piso_interno)),
-  "nMVRazaoPisoMax", virg(max(por_host$interna / por_host$piso_interno)),
-  "nMVRazaoPisoLunaris", virg(por_host$interna[por_host$host == "lunaris"] / por_host$piso_interno[por_host$host == "lunaris"]),
+  "nMVNoveCzeroMin", virg(c0_nove, 0), "nMVRazaoBaseMin", virg(min(por_host$interna / por_host$base_mediana_interno)),
+  "nMVRazaoBaseMax", virg(max(por_host$interna / por_host$base_mediana_interno)),
+  "nMVRazaoBaseLunaris", virg(por_host$interna[por_host$host == "lunaris"] / por_host$base_mediana_interno[por_host$host == "lunaris"]),
   "nMVCzeroNeg", as.character(sum(fis$c0 < 0)), "nMVCzeroMin", virg(min(fis$c0)),
   "nMVLunarisPequenaMin", virg(min(lu$t[lu$bytes <= 16384])), "nMVLunarisPequenaMax", virg(max(lu$t[lu$bytes <= 16384])), "nMVLunarisSessenta", virg(lu$t[lu$bytes == 65536]), "nMVLatMin", virg(min(fis$lat)), "nMVLatMax", virg(max(fis$lat)))
 write_csv(v |> mutate(origem = "modelo-validacao-*.csv (entrega-e3/R/validacao_modelo.R)"), file.path(tab, "modelo-validacao-valores.csv"))

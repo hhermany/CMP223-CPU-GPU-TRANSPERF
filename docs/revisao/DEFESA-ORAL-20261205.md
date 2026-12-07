@@ -42,20 +42,19 @@ mas fica em 4,8% nas AMD. Os resíduos apontaram uma família de termos físicos
 caminho que o runtime usa (pedaços pequenos e grandes), o α em mais classes e uma banda que muda com o tamanho total.
 
 Para não escolher pelo mesmo dado em que meço o erro, a escolha foi feita só nos jobs de ajuste, por validação cruzada
-em cinco dobras de jobs, com o mesmo peso para NVIDIA e AMD, entre 1.152 candidatos (os limites de cada caminho fazem
-parte do candidato). Candidatos com banda acima do enlace ou α negativo saem, porque são fisicamente impossíveis.
-Refeita do zero na campanha de 28/10, a seleção dá o mesmo melhor modelo. Fiquei com o mais simples a até um
-erro-padrão do melhor nas duas campanhas (Hastie, Tibshirani e Friedman, sec. 7.10): 13 parâmetros por configuração.
-
-Os interceptos medem a diferença entre a primeira chamada e as seguintes. Com memória pageable, o do caminho grande é
-negativo em 16 das 22 configurações: a função retorna quando o pedaço chega ao estágio, e a chamada seguinte espera o
-DMA da anterior. O peso é o inverso da variância entre jobs de cada condição (a variância cresce como t^0,6, não como
-t; Aula 25).
+em cinco dobras de jobs, com o mesmo peso para NVIDIA e AMD, entre 1.152 candidatos. Candidatos com banda acima do
+enlace ou α negativo saem. Refeita do zero na campanha de 28/10, a seleção dá o mesmo melhor modelo; fiquei com o mais
+simples a até um erro-padrão dele nas duas campanhas: 13 parâmetros por configuração.
 
 Nos jobs que não entraram na escolha nem no ajuste, o modelo erra 0,92% (NVIDIA 0,8%, AMD 1,7%), e prevê a campanha de
-28/10 com 1,2%. Chegamos no limite? O piso é prever cada job pela média da própria condição: 0,55%, o ruído entre jobs.
-O modelo fica a 1,6 vez o piso em mediana por configuração; os candidatos que preveem melhor dão banda acima do enlace.
-A ANOVA podada erra 19,1%: diz o que pesa (B explica 76% da variação), mas não a forma do custo.
+28/10 com 1,2%. Como referência, prever cada job pela mediana da própria condição erra 0,49%: é a previsibilidade entre
+jobs, não um limite. O modelo fica a 1,7 vez isso por configuração, em mediana.
+
+É o melhor possível? Não afirmo isso. Testei 13 outras formas no mesmo protocolo, com uma regra fixada antes de rodar:
+custo por chamada contínuo no tamanho do pedaço (erra três vezes mais: nas AMD o custo cai em degrau entre 16 e
+64 KiB), banda saturante (pior), primeira chamada separada das seguintes (um pouco melhor, mas a menos de um
+erro-padrão e com 17 parâmetros). Nenhuma o superou por mais de um erro-padrão nas duas campanhas. É o melhor candidato
+admissível entre as famílias testadas.
 
 ## 6. O que significam os ICs?
 

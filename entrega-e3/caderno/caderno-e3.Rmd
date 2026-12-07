@@ -355,20 +355,40 @@ tab("modelo-final-diagnostico.csv") |> transmute(host, memoria, direcao, jobs, `
 fig("M10-modelo-final-qq.png", "M11-modelo-final-escala-locacao.png", "M12-modelo-final-diagnostico-44.png")
 ```
 
-Validação adicional do modelo escolhido (verificação de 05/12; `entrega-e3/R/validacao_modelo.R`): outras divisões, a campanha de 28/10 como validação externa, erro por fabricante, peso pela variância medida, o modelo anterior (6 classes) e um c0 por classe; e o piso, o erro de prever o job novo pela própria média de cada célula, com a razão erro do modelo/piso por configuração.
+Validação adicional do modelo escolhido (verificação de 05/12; `entrega-e3/R/validacao_modelo.R`): outras divisões, a campanha de 28/10 como validação externa, erro por fabricante, peso pela variância medida, o modelo anterior (6 classes) e um c0 por classe; e o baseline de célula, o erro de prever o job novo pela média, pela mediana ou pela média aparada de cada célula nos jobs de ajuste, com a razão erro do modelo/baseline pela mediana por configuração. O baseline mede a previsibilidade entre jobs; não é um limite matemático (revisão de 06/12, R-033).
 
 ```{r modelo-validacao}
 tab("modelo-validacao-resumo.csv") |> transmute(validacao, linhas, `erro mediano (%)` = v(100 * erro_mediano, 2), `p90 (%)` = v(100 * erro_p90, 1),
   `NVIDIA (%)` = v(100 * erro_mediano_nvidia, 2), `AMD (%)` = v(100 * erro_mediano_amd, 2)) |> knitr::kable(caption = "Erro relativo de previsão do modelo escolhido")
-pis <- tab("modelo-validacao-piso.csv")
-pis |> summarise(configuracoes = n(), `erro/piso mediano` = v(median(razao), 2), `erro/piso máximo` = v(max(razao), 2),
-  `configurações acima de 2× o piso` = sum(razao > 2)) |> knitr::kable(caption = "Erro do modelo escolhido (jobs pares) dividido pelo piso de cada configuração")
-pis |> slice_max(razao, n = 5) |> transmute(host, memoria, direcao, `modelo (%)` = v(100 * erro_modelo, 2), `piso (%)` = v(100 * piso, 2), `erro/piso` = v(razao, 2)) |>
-  knitr::kable(caption = "As cinco configurações mais longe do piso")
+tab("modelo-baseline-celula.csv") |> transmute(estimador, `erro mediano (%)` = v(100 * erro_mediano, 2), `NVIDIA (%)` = v(100 * nvidia, 2),
+  `AMD (%)` = v(100 * amd, 2), `p90 (%)` = v(100 * p90, 1)) |> knitr::kable(caption = "Baseline de célula nos jobs pares: prever pela média, pela mediana ou pela média aparada (10%) da célula nos ímpares")
+bas <- tab("modelo-validacao-baseline.csv")
+bas |> summarise(configuracoes = n(), `erro/baseline mediano` = v(median(razao_mediana), 2), `erro/baseline máximo` = v(max(razao_mediana), 2),
+  `configurações acima de 2× o baseline` = sum(razao_mediana > 2)) |> knitr::kable(caption = "Erro do modelo escolhido (jobs pares) dividido pelo baseline pela mediana de cada configuração")
+bas |> slice_max(razao_mediana, n = 5) |> transmute(host, memoria, direcao, `modelo (%)` = v(100 * erro_modelo, 2), `baseline, mediana (%)` = v(100 * baseline_mediana, 2),
+  `baseline, média (%)` = v(100 * baseline_media, 2), `erro/baseline` = v(razao_mediana, 2)) |>
+  knitr::kable(caption = "As cinco configurações mais longe do baseline")
 ```
 
 ```{r modelo-validacao-fig, out.width = "100%", echo = FALSE}
 fig("V1-validacao-modelo-por-host.png")
+```
+
+Formas fora da família do modelo escolhido, no mesmo protocolo (revisão de 06/12, R-032; `entrega-e3/R/modelo_alternativas.R`): custo por chamada contínuo em log2(B/K), banda saturante, primeira chamada separada das seguintes, α comum entre configurações, termo em K, perda do critério; cada uma sem restrições (a admissibilidade como filtro) e com as restrições físicas impostas no ajuste. Regra fixada antes de rodar: substitui o escolhido só se for admissível nas duas campanhas e melhor por mais de 1 EP nas duas, ou a até 1 EP com menos parâmetros. Os jobs pares entram só na última coluna.
+
+```{r modelo-alternativas}
+alt <- tab("modelo-alternativas.csv")
+alt |> transmute(modelo, ajuste, campanha, parametros = v(parametros, 2), `critério (%)` = v(100 * criterio, 2), `EP (%)` = v(100 * ep, 2),
+  `dif. para o v4 (%)` = v(100 * dif_v4, 2), `EP da dif. (%)` = v(100 * ep_dif_v4, 2), `p90 (%)` = v(100 * p90, 1),
+  `NVIDIA (%)` = v(100 * erro_nvidia, 2), `AMD (%)` = v(100 * erro_amd, 2), `bandas acima` = bandas_acima_do_enlace, `α < 0` = alfas_negativos,
+  `admissível nas duas` = adm_duas, `pares (%)` = v(100 * teste_total, 2), `cobertura IP95 (%)` = v(100 * cobertura_ip95, 1), substitui) |>
+  knitr::kable(caption = "Protótipos contra o modelo escolhido (v4): validação cruzada nas duas campanhas e, por último, os jobs pares")
+tab("modelo-alternativas-por-host.csv") |> filter(campanha == "final") |> mutate(e = v(100 * erro_mediano, 2)) |>
+  select(modelo, ajuste, host, e) |> pivot_wider(names_from = host, values_from = e) |>
+  knitr::kable(caption = "Erro mediano de validação cruzada por host, campanha final (%)")
+tab("modelo-alternativas-limites-fabricante.csv") |> group_by(campanha) |> mutate(across(c(nvidia, amd), ~ v(100 * .x, 2))) |> ungroup() |>
+  knitr::kable(caption = "Limites dos caminhos por fabricante: erro mediano de validação cruzada de cada par (lp, lg), por fabricante (%)")
+tab("modelo-alternativas-robustez.csv") |> select(-escolhido_txt) |> knitr::kable(caption = "Robustez da seleção do v4: outras sementes de dobra, 10 dobras e critério pela média")
 ```
 
 **Interpretação do autor [REVISAR]:** O modelo é t = c0 + c_p·[B/K ≤ 16 KiB] + α(B/K)·K + B/β, com outra banda marginal a partir de 16 MiB: um custo fixo, um custo extra para pedaços pequenos, um custo por chamada que depende do tamanho de cada pedaço e os bytes divididos pela banda. O modelo só estatístico erra mais (`r nm("nMFErroAnovaUm")`% contra `r nm("nMFErroEsc")`%), mesmo com parâmetros de sobra, porque trata os tamanhos como categorias e não tem a forma física da cópia. Ter um custo por chamada para cada classe de pedaço muda a recomendação: o custo de dividir uma cópia depende do tamanho do pedaço, não só do número de chamadas. O modelo vale na faixa medida (1 KiB a 256 MiB, até 64 chamadas); a pior configuração é `r nm("nMFPiorConf")`, com `r nm("nMFPiorErro")`%, e a causa física do degrau não foi confirmada.
