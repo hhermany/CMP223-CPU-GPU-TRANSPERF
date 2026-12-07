@@ -374,7 +374,7 @@ bas |> slice_max(razao_mediana, n = 5) |> transmute(host, memoria, direcao, `mod
 fig("V1-validacao-modelo-por-host.png")
 ```
 
-Escolha pelo protocolo v5 (07/12; registrado antes do cálculo em `docs/revisao/PROTOCOLO-V5-20261207.md`; `entrega-e3/R/modelo_v5.R`; R-032, R-035, R-037): 1.211 candidatos (família do v4, família primeira chamada/chamadas seguintes por classe e 11 protótipos), todos com as restrições físicas no ajuste; validação cruzada em 5 dobras de jobs nos ímpares, refeita do zero na campanha de 28/10; regra: o de menos parâmetros entre os que ficam a até 1 EP pareado (bootstrap pareado de jobs) do melhor nas duas campanhas. A regra do v4 (1 EP do critério do melhor) é relatada ao lado. Os jobs pares só depois da escolha.
+Escolha pelo protocolo v5 (07/12; registrado antes do cálculo em `docs/revisao/PROTOCOLO-V5-20261207.md`; `entrega-e3/R/modelo_v5.R`; R-032, R-035, R-037): 1.211 candidatos (família do v4, família primeira chamada/chamadas seguintes por classe e 11 protótipos), todos com as restrições físicas no ajuste; validação cruzada em 5 dobras de jobs nos ímpares, refeita do zero na campanha de 28/10; regra: o de menos parâmetros entre os que ficam a até 1 EP pareado (bootstrap pareado de jobs) do melhor nas duas campanhas. A regra do v4 (1 EP do critério do melhor) é relatada ao lado. Os jobs pares não entram na escolha; ressalva: os pares de um P3 (7 classes, banda em 3 trechos) já tinham sido vistos na rodada R-032, antes deste protocolo, e a evidência livre desse viés é a seleção refeita na campanha de 28/10.
 
 ```{r modelo-v5}
 s5 <- tab("modelo-v5-selecao.csv")

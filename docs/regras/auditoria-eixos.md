@@ -145,7 +145,7 @@ misturar as duas bases. Exemplo de por que não misturar: na p. 157, Hype5/Cidia
 
 | Peça final | SHA256 (12) |
 |---|---|
-| `report/relatorio.pdf` | `37680377fc2b` |
-| `report/material-complementar.pdf` | `bdb5de4a8001` |
+| `report/relatorio.pdf` | `7fc25ca5643a` |
+| `report/material-complementar.pdf` | `e48d921bc16e` |
 | `entrega-e3/slides/CMP223-E3-Apresentacao.pptx` | `2777b83dbd83` |
 <!-- /mapa-hashes -->
