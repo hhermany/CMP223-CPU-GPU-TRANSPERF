@@ -1,17 +1,35 @@
-# Validação do modelo do experimento — 05 e 06/12/2026
+# Validação do modelo do experimento — 05 a 07/12/2026
 
 Perguntas do Henrique: o modelo está adequado e validado pelo que foi ensinado (Aulas 23–25, Jain cap. 14–15)? "Quero
 o modelo adequado que funcione em ambos" (NVIDIA e AMD). "Chegamos no limite? Essa porcentagem é aceitável? Eu quero
 o ótimo."
 
-Resposta curta (revista em 06/12 após a revisão adversarial, achados R-032 a R-034): o modelo escolhido é o melhor
-candidato admissível entre as famílias testadas, dentro do protocolo registrado; não se afirma que seja o melhor modelo
-possível em sentido geral. Erra 0,92% nos jobs que não entraram na escolha nem no ajuste (NVIDIA 0,8%, AMD 1,7%). O
-baseline de célula, prever o job novo pela mediana da própria condição nos jobs de ajuste, erra 0,49% (pela média,
-0,55%); é uma referência da previsibilidade entre jobs, não um limite matemático. Por configuração, o modelo fica a 1,7
-vez esse baseline em mediana. Treze protótipos de outras formas, no mesmo protocolo, não o superaram por mais de 1 EP
-nas duas campanhas. Tudo sai do pipeline (`entrega-e3/R/modelo_final.R`, `validacao_modelo.R` e
-`modelo_alternativas.R`).
+Resposta curta (revista em 07/12, protocolo v5, achados R-032, R-035 e R-037): o modelo escolhido é o melhor entre os
+1.211 candidatos do protocolo registrado antes do cálculo (`docs/revisao/PROTOCOLO-V5-20261207.md`); não se afirma
+que seja o melhor modelo possível em sentido geral. É t = Σₛ [B/K ∈ s]·(fₛ + (K−1)·nₛ) + B/β(B), com 8
+classes de pedaço e banda em 5 trechos (21 parâmetros por configuração), ajustado com as restrições
+físicas. Erra 0,72% nos jobs que não entraram na escolha nem no ajuste (IC95% 0,70–0,74%;
+NVIDIA 0,7%, AMD 1,5%), contra 0,92% do v4, e 1,0% na campanha de 28/10.
+O baseline de célula (mediana da própria condição nos jobs de ajuste) erra 0,49%; é uma referência da
+previsibilidade entre jobs, não um limite. Por configuração, o modelo fica a 1,4 vezes esse baseline
+em mediana. Tudo sai do pipeline (`modelo_final.R`, `modelo_v5.R`, `validacao_modelo.R`; build 843641).
+
+## Versão 5 (07/12): o que mudou e por quê
+
+- R-035: a regra do v4 usava o EP do critério do melhor; com candidatos avaliados nos mesmos jobs, o certo é o EP da
+  diferença pareada. O v5 usa a pareada, fixada antes; a regra antiga é relatada ao lado (escolheria
+  7 classes, 19 parâmetros, 0,72% nos pares).
+- Um só estimador para todos os candidatos (com as restrições físicas no ajuste), em vez de filtrar os inadmissíveis.
+- Resultado da seleção: o escolhido é o melhor nas duas campanhas (1,26% e 1,10%) e o único equivalente
+  nas duas pela regra pareada; o v4 fica 0,23 e 0,15 pontos acima (EP pareado
+  0,02 e 0,02).
+- Robustez: mesmo escolhido em 5 de 5 variantes (sementes 1, 2, 3; 10 dobras; critério pela média).
+- Fronteira: 9 classes (−0,019 pontos na final, EP 0,015) e um nó em 256 KiB
+  (−0,012, EP 0,007) erram um pouco menos, por mais de 1 EP pareado. A grade registrada não
+  foi estendida depois de ver isso; fica declarado.
+- Inferência: 14 de 924 coeficientes no limite; Wald CR1 rejeita f = n em 44 e banda constante
+  em 44 das 44 configurações; cobertura do IP95 nos pares 94,3%.
+- As seções a partir de "Histórico" descrevem a versão 4 e ficam como registro.
 
 ## Histórico
 
@@ -20,7 +38,8 @@ nas duas campanhas. Tudo sai do pipeline (`entrega-e3/R/modelo_final.R`, `valida
 | 1 | a46b765 | 6 classes, peso 1/t² (8 parâmetros) | erro de 5,8% nas AMD |
 | 2 | f0171e1 | + cópia pequena + banda em degrau, peso 1/t² (11) | termos e limites escolhidos pelo erro dos mesmos jobs em que o erro era reportado; peso 1/t² contrariado pelos dados |
 | 3 | 2966837 | + cópia pequena + banda contínua, peso 1/variância (10) | família pequena (dois termos testados); α da classe de 1 MiB ou mais negativo no Lunaris na campanha de 28/10 |
-| 4 | este | 3 caminhos, α em 7 classes, banda em 3 trechos, peso 1/variância (13) | — |
+| 4 | a1d87d8 | 3 caminhos, α em 7 classes, banda em 3 trechos, peso 1/variância (13) | — |
+| 5 | este | 1ª chamada e seguintes em 8 classes, banda em 5 trechos, restrições físicas (21) | — |
 
 ## Protocolo da versão 4
 

@@ -1,0 +1,5 @@
+campanha,modelo,parametros,criterio,dif_escolhido,ep_pareado
+final,"P3 com 9 classes (16 MiB separado de 64 MiB ou mais), banda em 5 trechos",23,0.012378312804155578,-1.9230556418783906e-4,1.511803781928717e-4
+final,"P3 com 8 classes, banda em 6 trechos (mais um nó em 256 KiB)",22,0.012448673846937708,-1.219445214057091e-4,7.226211247896925e-5
+28/10,"P3 com 9 classes (16 MiB separado de 64 MiB ou mais), banda em 5 trechos",23,0.010800954416300135,-2.107191077825865e-4,9.219739336703565e-5
+28/10,"P3 com 8 classes, banda em 6 trechos (mais um nó em 256 KiB)",22,0.010953123268315934,-5.8550255766787185e-5,4.86145131053639e-5

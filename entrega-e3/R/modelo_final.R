@@ -28,7 +28,7 @@
 #     d) teste nos jobs pares, que não entram na seleção nem no ajuste.
 #     Fica fora por critério físico um c0 próprio em cada classe (c0 negativos de dezenas de µs, sem leitura física).
 #     Formas fora desta família (α contínuo, banda saturante, primeira chamada diferente das seguintes, agrupamento
-#     entre configurações, perda do critério) são testadas no mesmo protocolo em modelo_alternativas.R (R-032).
+#     entre configurações, perda do critério) foram testadas no protocolo v5, em modelo_v5.R (R-032, R-035).
 # Revisão de 04/12 (achados R-022, R-023 e R-024):
 #  - R-024: todos os modelos são comparados na MESMA população e com a MESMA agregação: o erro relativo de cada média
 #    de job retida (jobs pares), resumido pela mediana de todas essas médias (a mediana das 44 medianas por
@@ -365,6 +365,7 @@ comparacao <- comparacao |> left_join(melhor_aic, by = "modelo") |> mutate(vence
   arrange(parametros)
 comp_est <- comparacao |> filter(familia != "físico (WLS, peso 1/variância da célula)")
 write_csv(comparacao, file.path(tab, "modelo-final-comparacao.csv"))
+write_csv(conf_med, file.path(tab, "modelo-final-comparacao-configuracoes.csv"))   # usado por modelo_v5.R na figura M9
 
 # Coeficientes do modelo escolhido, ajustado em todos os jobs aprovados, com IC95% robusto por job (R-022). β2 e β3 são
 # as bandas marginais acima dos limites: 1/(b_bytes + b_h1) e 1/(b_bytes + b_h1 + b_h2), com o IC da soma pela mesma
@@ -399,7 +400,7 @@ pa5 <- ggplot(ax, aes(classe, est, group = host, colour = host, shape = host)) +
   labs(x = "tamanho do pedaço B/K (KiB)", y = "custo por chamada α (µs)", caption = "pinned, CPU→GPU; IC95%") + tema_slide() +
   guides(colour = guide_legend(nrow = 2), shape = guide_legend(nrow = 2)) +
   theme(legend.position = "top", legend.margin = margin(0, 0, 0, 0), legend.box.margin = margin(0, 0, -6, 0))
-salva_slide(pa5 + theme(axis.text.x = element_text(angle = 45, hjust = 1)), file.path(fig, "M13s-alfa-por-pedaco-slide.png"), 3.75, 3.7)
+# (a figura do slide passa a ser feita por modelo_v5.R, com o modelo escolhido pelo protocolo v5)
 
 # Diagnóstico do modelo escolhido (Aula 24; R-023) nas 44 configurações, ajuste em todos os jobs aprovados:
 # resíduo padronizado (linearidade e forma), Q-Q (normalidade), escala-locação (variância), ordem do job
@@ -422,8 +423,7 @@ pd <- ggplot(pdat, aes(tam, res)) + geom_hline(yintercept = c(-2, 2), colour = "
   labs(x = "tamanho da cópia B (categoria)", y = "resíduo padronizado",
        caption = legd("Pinned, da CPU para a GPU; os 4 valores de K juntos; tracejado em ±2. Linearidade: sem tendência com o tamanho.")) +
   tema_cmp223() + theme(axis.text.x = element_text(angle = 90, vjust = .5, hjust = 1))
-ggsave(file.path(fig, "M8-modelo-final-residuos.pdf"), pd, width = 10, height = 6.5)
-ggsave(file.path(fig, "M8-modelo-final-residuos.png"), pd, width = 10, height = 6.5, dpi = 150)
+# (M8, M10, M11 e M12 passam a ser feitas por modelo_v5.R, para o modelo escolhido pelo protocolo v5)
 pq <- ggplot(pdat, aes(sample = res)) + stat_qq(size = .4, alpha = .4) + stat_qq_line(colour = "#C60000") + facet_wrap(~host, ncol = 4) +
   labs(x = "quantil teórico da normal", y = "quantil do resíduo padronizado",
        caption = legd("Pinned, da CPU para a GPU. Normalidade: pontos sobre a reta; curva nas pontas = caudas pesadas.")) + tema_cmp223()
@@ -441,10 +441,6 @@ pr <- ggplot(rs, aes(100 * v, host, shape = conf, colour = conf)) + geom_vline(x
   labs(x = "% das médias de job da configuração", y = NULL, shape = NULL, colour = NULL,
        caption = legd("As 44 configurações host × memória × direção. Tracejado em 5%: a fração de |r| > 2 esperada numa normal.")) +
   tema_cmp223() + theme(legend.position = "bottom")
-for (x in list(list(pq, "M10-modelo-final-qq", 6.5), list(ps, "M11-modelo-final-escala-locacao", 6.5), list(pr, "M12-modelo-final-diagnostico-44", 6))) {
-  ggsave(file.path(fig, paste0(x[[2]], ".pdf")), x[[1]], width = 10, height = x[[3]])
-  ggsave(file.path(fig, paste0(x[[2]], ".png")), x[[1]], width = 10, height = x[[3]], dpi = 150)
-}
 
 # Figura da escolha (R-024): a mesma população e a mesma agregação para todos os modelos. Ponto cinza = mediana de uma
 # configuração; vermelho = mediana de todas as médias de job retidas, com IC95% por bootstrap de jobs.
@@ -460,8 +456,7 @@ pe <- ggplot(pts, aes(100 * med, modelo)) + geom_jitter(height = .15, width = 0,
   labs(x = "erro de previsão nos jobs fora do ajuste (%)", y = NULL,
        caption = NULL) +   # a legenda completa fica na legenda LaTeX (mesma população, bootstrap de jobs)
   tema_cmp223(8.5) + theme(axis.text = element_text(size = 7.5), axis.title = element_text(size = 8))
-ggsave(file.path(fig, "M9-escolha-do-modelo.pdf"), pe, width = 5.4, height = 2.75)   # tamanho de impressão (largura do texto): letra de 7,5 pt
-ggsave(file.path(fig, "M9-escolha-do-modelo.png"), pe, width = 5.4, height = 2.75, dpi = 200)
+# (a M9 passa a ser feita por modelo_v5.R, com o escolhido do protocolo v5 ao lado destes modelos)
 
 # Valores citados no texto (lidos por numeros.R)
 fr <- setNames(tabela_anova$frac, tabela_anova$termo)

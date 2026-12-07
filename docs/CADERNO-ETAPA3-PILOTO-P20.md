@@ -1410,3 +1410,19 @@ Pergunta: o modelo chegou no limite? Protocolo e resultado em `docs/revisao/VALI
   ajuste com restrições dá o mesmo.
 - Robustez: o mesmo modelo com outras 3 sementes de dobra e com 10 dobras; pela média do erro, o de 8 classes.
 - Achado: `construir.sbatch` (env -i) não passava `SLURM_CPUS_PER_TASK`; a seleção rodava em um núcleo.
+
+## 07/12 — Protocolo v5 da escolha do modelo (R-032, R-035, R-037)
+
+- O Codex mostrou (R-035) que a regra do v4 usava o EP do critério do melhor, e não o da diferença pareada; pela regra
+  pareada, o P3 (primeira chamada e chamadas seguintes por classe) ganhava do v4. Em vez de trocar a regra no meio,
+  registrei um protocolo novo antes de calcular (`docs/revisao/PROTOCOLO-V5-20261207.md`, commit 0b3a215).
+- Resultado (build 843641): 1.211 candidatos; escolhido o P3 com 8 classes e banda em 5
+  trechos (21 parâmetros), o melhor nas duas campanhas (1,26% e 1,10%) e o único equivalente nas
+  duas. Pares: 0,72% contra 0,92% do v4; 28/10: 1,0% contra 1,2%. Pela regra
+  do v4, seria o de 7 classes (0,72% nos pares).
+- Fronteira: o escolhido está na borda da grade; 9 classes ou um nó em 256 KiB erram centésimos de ponto a menos, por
+  mais de 1 EP pareado. Registrado; a grade não foi estendida depois de ver o resultado.
+- Bug meu, achado no teste local antes de qualquer número ir ao texto: `preve()` montava o erro dentro de `tibble()`
+  depois de criar a coluna `prev`, e `prev[te]` indexava a coluna (já filtrada) com o vetor lógico do grupo inteiro.
+  Corrigido; trava nova: o v4 por `preve()` reproduz o erro nos pares do `modelo_final.R` (0,916%).
+- R-037 resolvido por desenho: `modelo_alternativas.R` e as tabelas dele saíram do build.

@@ -252,16 +252,16 @@ def montar(saida):
     # 5. O modelo do experimento (Aulas 23 a 25; aula de 30/11: "construir o modelo é o mais importante da disciplina")
     s = S[4]; moldura(s, 'MODELO DO EXPERIMENTO (AULAS 23 A 25)', 'Modelo do tempo de cópia e erro de previsão', 5, total)
     texto(s, X0, Y0, Emu(7300000), Emu(900000), [
-        ('t = c₀ + cₚ[B/K≤' + N.get('nMFLimPeq', '?').replace('~', ' ') + '] + cg[B/K≥' + N.get('nMFLimGrande', '?').replace('~', ' ')
-         + '] + α(B/K)·K + B/β(B)', BRANCO, True, 18),
-        ('fixo + caminhos pequeno e grande + custo por chamada + bytes/banda (muda em '
-         + N.get('nMFLimBanda', '?').replace('~', ' ') + ' e ' + N.get('nMFLimBandaDois', '?').replace('~', ' ') + ')', VERM_CLARO, False, 14)], fundo=ESCURO)
+        ('t = Σₛ [B/K ∈ s]·(fₛ + (K−1)·nₛ) + B/β(B)', BRANCO, True, 18),
+        ('1ª chamada + cada chamada seguinte, pelo tamanho do pedaço B/K, + bytes/banda (nós em '
+         + N.get('nVCNos', '?').replace('~', ' ') + ')', VERM_CLARO, False, 14)], fundo=ESCURO)
     linhas = [
         ('Modelo testado', 'Parâmetros', 'Erro nos jobs fora do ajuste'),
         ('Só estatístico (ANOVA podada)', N.get('nMFParAnovaUm', '?'), N.get('nMFErroAnovaUm', '?') + '%'),
         ('Físico, 3 parâmetros (sem o pedaço)', N.get('nMFParHockney', '?'), N.get('nMFErroHockney', '?') + '%'),
         ('Físico, custo por chamada pelo pedaço', N.get('nMFParSeis', '?'), N.get('nMFErroSeis', '?') + '%'),
-        ('+ 3 caminhos e banda em 3 trechos', N.get('nMFParEsc', '?'), N.get('nMFErroEsc', '?') + '%'),
+        ('Anterior (v4)', N.get('nMFParEsc', '?'), N.get('nVCTesteVQuatro', '?') + '%'),
+        ('Escolhido (v5)', N.get('nVCParTotal', '?'), N.get('nVCTeste', '?') + '%'),
     ]
     tab = s.shapes.add_table(len(linhas), 3, X0, Emu(2450000), Emu(7300000), Emu(1900000)).table
     for c, w in enumerate([Emu(3700000), Emu(1400000), Emu(2200000)]):
@@ -278,23 +278,21 @@ def montar(saida):
         (f'O que pesa: tamanho B {N.get("nMFVarB", "?")}% da variação, chamadas K {N.get("nMFVarK", "?")}%, B × K {N.get("nMFVarBK", "?")}%, '
          f'máquina {N.get("nMFVarHost", "?")}%. Os resíduos do modelo de 3 parâmetros tinham forma: faltava o pedaço, não era ruído '
          '(5 testes, nenhum job descartado).', BRANCO, False, 14),
-        ('Erro fora do ajuste: ' + N.get('nMVErroNvidia', '?') + '% nas NVIDIA, ' + N.get('nMVErroAmd', '?') + '% nas AMD (6 classes: '
-         + N.get('nMFErroSeisAmd', '?') + '%). Custo fixo da cópia pequena: ' + N.get('nMVFixoAmdMin', '?') + '–' + N.get('nMVFixoAmdMax', '?')
-         + ' µs nas AMD (caminho do HIP). Baseline (mediana de cada célula): ' + N.get('nMVBaseMediana', '?') + '%; o modelo fica a '
-         + N.get('nMVRazaoConfMediana', '?') + '× ele. ' + N.get('nMAProtos', '?') + ' formas alternativas não o superaram.', VERM_CLARO, True, 14)], fundo=ESCURO)
-    notas(s, '90 s', 'Este é o modelo do experimento. O tempo de uma cópia é um custo fixo, mais o custo de cada chamada, mais os '
-          'bytes divididos pela banda. Testei um modelo só estatístico, com os fatores como categorias: ele diz o que pesa, o '
-          'tamanho e o número de chamadas, mas erra muito, porque não tem a forma física. O modelo de três parâmetros erra '
-          'menos, mas os resíduos tinham forma; com cinco testes vi que o problema era do modelo e não do experimento: o custo '
-          'de cada chamada muda com o tamanho do pedaço. Esse modelo ainda errava muito nas AMD; os resíduos apontaram termos '
-          'físicos: o custo da primeira chamada em cada caminho que o runtime usa (pedaços pequenos e grandes) e uma banda que '
-          'muda com o tamanho total. Escolhi por validação cruzada só nos jobs de ajuste, repeti a escolha do zero em outra '
-          'campanha e fiquei com o mais simples que não perde para o melhor nas duas; nenhum mais simples ficou. Com isso, o '
-          'modelo prevê os jobs que ficaram fora do ajuste com erro pequeno nos dois fabricantes, perto do baseline de prever '
-          'cada condição pela própria mediana, que não é um limite. Testei também outras formas no mesmo protocolo: custo por '
-          'chamada contínuo, banda saturante, primeira chamada separada; nenhuma superou este por mais de um erro-padrão nas '
-          'duas campanhas. É o melhor candidato entre as famílias testadas, não o melhor modelo possível. A causa física dos '
-          'degraus não foi confirmada.')
+        ('Escolha registrada antes: ' + N.get('nVCCand', '?') + ' candidatos, validação cruzada repetida em outra campanha. '
+         'Fora do ajuste: ' + N.get('nVCTesteNvidia', '?') + '% NVIDIA, ' + N.get('nVCTesteAmd', '?') + '% AMD; '
+         + N.get('nVCExterno', '?') + '% em outra campanha. Baseline (mediana de cada célula): ' + N.get('nMVBaseMediana', '?')
+         + '%; o modelo fica a ' + N.get('nMVRazaoConfMediana', '?') + '× ele.', VERM_CLARO, True, 14)], fundo=ESCURO)
+    notas(s, '90 s', 'Este é o modelo do experimento. O tempo de uma cópia é o custo da primeira chamada, mais o custo de '
+          'cada chamada seguinte, os dois dependendo do tamanho de cada pedaço, mais os bytes divididos pela banda, que muda '
+          'com o tamanho total. Testei um modelo só estatístico, com os fatores como categorias: ele diz o que pesa, o tamanho '
+          'e o número de chamadas, mas erra muito, porque não tem a forma física. O modelo de três parâmetros erra menos, mas '
+          'os resíduos tinham forma; com cinco testes vi que o problema era do modelo e não do experimento: o custo de cada '
+          'chamada muda com o tamanho do pedaço. Para escolher a forma final, registrei o protocolo antes de calcular: mais de '
+          'mil candidatos, todos com as restrições físicas, validação cruzada só nos jobs de ajuste, repetida do zero em outra '
+          'campanha, e o mais simples que fica a um erro-padrão do melhor nas duas. Só um passou, e é o melhor nas duas. Ele '
+          'prevê os jobs que ficaram fora do ajuste perto do baseline de prever cada condição pela própria mediana, que não é '
+          'um limite. É o melhor entre os candidatos testados, não o melhor modelo possível; a causa física dos custos não '
+          'foi confirmada.')
 
     # 6. Pinned × pageable e fracionamento
     s = S[5]; moldura(s, 'MEMÓRIA E GRANULARIDADE', 'Diferença entre memórias (pageable − pinned) e custo de dividir a cópia', 6, total)

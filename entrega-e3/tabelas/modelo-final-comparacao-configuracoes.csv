@@ -1,0 +1,529 @@
+modelo,host,memoria,direcao,med
+"ANOVA podada em 0,1%",beagle,pageable,D2H,0.15418317042024057
+"ANOVA podada em 0,1%",beagle,pageable,H2D,0.13885412518449441
+"ANOVA podada em 0,1%",beagle,pinned,D2H,0.055967413434425364
+"ANOVA podada em 0,1%",beagle,pinned,H2D,0.08704484733873696
+"ANOVA podada em 0,1%",blaise,pageable,D2H,0.11694465160177728
+"ANOVA podada em 0,1%",blaise,pageable,H2D,0.15019000664024504
+"ANOVA podada em 0,1%",blaise,pinned,D2H,0.08873401718449365
+"ANOVA podada em 0,1%",blaise,pinned,H2D,0.11145471818264559
+"ANOVA podada em 0,1%",cidia,pageable,D2H,0.07968993027068547
+"ANOVA podada em 0,1%",cidia,pageable,H2D,0.061277609508861075
+"ANOVA podada em 0,1%",cidia,pinned,D2H,0.047777406660957075
+"ANOVA podada em 0,1%",cidia,pinned,H2D,0.03600021269019025
+"ANOVA podada em 0,1%",draco3,pageable,D2H,0.1517795195280888
+"ANOVA podada em 0,1%",draco3,pageable,H2D,0.16469698739208705
+"ANOVA podada em 0,1%",draco3,pinned,D2H,0.2013385611311295
+"ANOVA podada em 0,1%",draco3,pinned,H2D,0.12779141561308466
+"ANOVA podada em 0,1%",grace2,pageable,D2H,0.13171984626342878
+"ANOVA podada em 0,1%",grace2,pageable,H2D,0.12069369348032968
+"ANOVA podada em 0,1%",grace2,pinned,D2H,0.03341277326520384
+"ANOVA podada em 0,1%",grace2,pinned,H2D,0.045752646371518255
+"ANOVA podada em 0,1%",hype5,pageable,D2H,0.09834473336072147
+"ANOVA podada em 0,1%",hype5,pageable,H2D,0.15046869856162265
+"ANOVA podada em 0,1%",hype5,pinned,D2H,0.027793557378831518
+"ANOVA podada em 0,1%",hype5,pinned,H2D,0.08923381606372238
+"ANOVA podada em 0,1%",lunaris,pageable,D2H,0.05115973294146281
+"ANOVA podada em 0,1%",lunaris,pageable,H2D,0.04158014805369878
+"ANOVA podada em 0,1%",lunaris,pinned,D2H,0.04781673830815246
+"ANOVA podada em 0,1%",lunaris,pinned,H2D,0.0882646323041384
+"ANOVA podada em 0,1%",poti2,pageable,D2H,0.10898086366128526
+"ANOVA podada em 0,1%",poti2,pageable,H2D,0.17961706423219356
+"ANOVA podada em 0,1%",poti2,pinned,D2H,0.08220141908402598
+"ANOVA podada em 0,1%",poti2,pinned,H2D,0.10096443118015046
+"ANOVA podada em 0,1%",saude,pageable,D2H,0.13967868191833738
+"ANOVA podada em 0,1%",saude,pageable,H2D,0.15539396304230546
+"ANOVA podada em 0,1%",saude,pinned,D2H,0.046629461704660355
+"ANOVA podada em 0,1%",saude,pinned,H2D,0.0541392268260458
+"ANOVA podada em 0,1%",sirius,pageable,D2H,0.04487250149138318
+"ANOVA podada em 0,1%",sirius,pageable,H2D,0.048438499118545295
+"ANOVA podada em 0,1%",sirius,pinned,D2H,0.0327109039286283
+"ANOVA podada em 0,1%",sirius,pinned,H2D,0.033283407746038024
+"ANOVA podada em 0,1%",tupi4,pageable,D2H,0.12263071551023971
+"ANOVA podada em 0,1%",tupi4,pageable,H2D,0.18095500340893936
+"ANOVA podada em 0,1%",tupi4,pinned,D2H,0.08261349660374832
+"ANOVA podada em 0,1%",tupi4,pinned,H2D,0.11140638902692171
+ANOVA podada em 1%,beagle,pageable,D2H,0.14905317093621612
+ANOVA podada em 1%,beagle,pageable,H2D,0.2697801542998214
+ANOVA podada em 1%,beagle,pinned,D2H,0.12310103724476723
+ANOVA podada em 1%,beagle,pinned,H2D,0.11978902089254428
+ANOVA podada em 1%,blaise,pageable,D2H,0.12413172319514959
+ANOVA podada em 1%,blaise,pageable,H2D,0.17713156144581937
+ANOVA podada em 1%,blaise,pinned,D2H,0.17315481312972308
+ANOVA podada em 1%,blaise,pinned,H2D,0.07725580578547753
+ANOVA podada em 1%,cidia,pageable,D2H,0.25601915179807466
+ANOVA podada em 1%,cidia,pageable,H2D,0.24685794537923383
+ANOVA podada em 1%,cidia,pinned,D2H,0.29049415848146365
+ANOVA podada em 1%,cidia,pinned,H2D,0.20373517611788894
+ANOVA podada em 1%,draco3,pageable,D2H,0.34913586998397195
+ANOVA podada em 1%,draco3,pageable,H2D,0.3235586634493264
+ANOVA podada em 1%,draco3,pinned,D2H,0.5808090756625515
+ANOVA podada em 1%,draco3,pinned,H2D,0.43580705726739977
+ANOVA podada em 1%,grace2,pageable,D2H,0.2792751894796476
+ANOVA podada em 1%,grace2,pageable,H2D,0.12224067797602423
+ANOVA podada em 1%,grace2,pinned,D2H,0.3034947952609329
+ANOVA podada em 1%,grace2,pinned,H2D,0.24667438576096037
+ANOVA podada em 1%,hype5,pageable,D2H,0.11565663469190857
+ANOVA podada em 1%,hype5,pageable,H2D,0.14044456106559344
+ANOVA podada em 1%,hype5,pinned,D2H,0.19581744382863914
+ANOVA podada em 1%,hype5,pinned,H2D,0.06986914760515894
+ANOVA podada em 1%,lunaris,pageable,D2H,0.22342345770552235
+ANOVA podada em 1%,lunaris,pageable,H2D,0.2371613098017173
+ANOVA podada em 1%,lunaris,pinned,D2H,0.3351757855913791
+ANOVA podada em 1%,lunaris,pinned,H2D,0.3016566554558745
+ANOVA podada em 1%,poti2,pageable,D2H,0.1816646983062688
+ANOVA podada em 1%,poti2,pageable,H2D,0.12045162128493928
+ANOVA podada em 1%,poti2,pinned,D2H,0.1362432201592259
+ANOVA podada em 1%,poti2,pinned,H2D,0.09601968782245698
+ANOVA podada em 1%,saude,pageable,D2H,0.14575907753148842
+ANOVA podada em 1%,saude,pageable,H2D,0.23690179681891427
+ANOVA podada em 1%,saude,pinned,D2H,0.19209872357318214
+ANOVA podada em 1%,saude,pinned,H2D,0.07731659829218723
+ANOVA podada em 1%,sirius,pageable,D2H,0.16336358983455174
+ANOVA podada em 1%,sirius,pageable,H2D,0.15164971270671088
+ANOVA podada em 1%,sirius,pinned,D2H,0.2215932578102665
+ANOVA podada em 1%,sirius,pinned,H2D,0.27885230414734125
+ANOVA podada em 1%,tupi4,pageable,D2H,0.14735273146032973
+ANOVA podada em 1%,tupi4,pageable,H2D,0.1051906426427471
+ANOVA podada em 1%,tupi4,pinned,D2H,0.12201708926556448
+ANOVA podada em 1%,tupi4,pinned,H2D,0.08714257784303159
+"escolhido: 3 caminhos, banda em 3 trechos",beagle,pageable,D2H,0.014742144947724495
+"escolhido: 3 caminhos, banda em 3 trechos",beagle,pageable,H2D,0.014769922555545066
+"escolhido: 3 caminhos, banda em 3 trechos",beagle,pinned,D2H,0.0030892626248799565
+"escolhido: 3 caminhos, banda em 3 trechos",beagle,pinned,H2D,0.002765132406261267
+"escolhido: 3 caminhos, banda em 3 trechos",blaise,pageable,D2H,0.012548118940835684
+"escolhido: 3 caminhos, banda em 3 trechos",blaise,pageable,H2D,0.01164144529959202
+"escolhido: 3 caminhos, banda em 3 trechos",blaise,pinned,D2H,0.006307733793027265
+"escolhido: 3 caminhos, banda em 3 trechos",blaise,pinned,H2D,0.006647326519248261
+"escolhido: 3 caminhos, banda em 3 trechos",cidia,pageable,D2H,0.012807356997593953
+"escolhido: 3 caminhos, banda em 3 trechos",cidia,pageable,H2D,0.005315932159455973
+"escolhido: 3 caminhos, banda em 3 trechos",cidia,pinned,D2H,0.009515273937137272
+"escolhido: 3 caminhos, banda em 3 trechos",cidia,pinned,H2D,0.006950687794343986
+"escolhido: 3 caminhos, banda em 3 trechos",draco3,pageable,D2H,0.01513913170358016
+"escolhido: 3 caminhos, banda em 3 trechos",draco3,pageable,H2D,0.024234824161081324
+"escolhido: 3 caminhos, banda em 3 trechos",draco3,pinned,D2H,0.004720397927030177
+"escolhido: 3 caminhos, banda em 3 trechos",draco3,pinned,H2D,0.009872177213788972
+"escolhido: 3 caminhos, banda em 3 trechos",grace2,pageable,D2H,0.0058080743052239
+"escolhido: 3 caminhos, banda em 3 trechos",grace2,pageable,H2D,0.010585645548610065
+"escolhido: 3 caminhos, banda em 3 trechos",grace2,pinned,D2H,0.003495569908366698
+"escolhido: 3 caminhos, banda em 3 trechos",grace2,pinned,H2D,0.004855352154000198
+"escolhido: 3 caminhos, banda em 3 trechos",hype5,pageable,D2H,0.008118270552182139
+"escolhido: 3 caminhos, banda em 3 trechos",hype5,pageable,H2D,0.019613472165630974
+"escolhido: 3 caminhos, banda em 3 trechos",hype5,pinned,D2H,0.005373602841189649
+"escolhido: 3 caminhos, banda em 3 trechos",hype5,pinned,H2D,0.006587105536118604
+"escolhido: 3 caminhos, banda em 3 trechos",lunaris,pageable,D2H,0.026256619803737676
+"escolhido: 3 caminhos, banda em 3 trechos",lunaris,pageable,H2D,0.024955522995897084
+"escolhido: 3 caminhos, banda em 3 trechos",lunaris,pinned,D2H,0.011777908459733455
+"escolhido: 3 caminhos, banda em 3 trechos",lunaris,pinned,H2D,0.011890680838630846
+"escolhido: 3 caminhos, banda em 3 trechos",poti2,pageable,D2H,0.012683932761871403
+"escolhido: 3 caminhos, banda em 3 trechos",poti2,pageable,H2D,0.020586276323803013
+"escolhido: 3 caminhos, banda em 3 trechos",poti2,pinned,D2H,0.009288693846479526
+"escolhido: 3 caminhos, banda em 3 trechos",poti2,pinned,H2D,0.010929332371956549
+"escolhido: 3 caminhos, banda em 3 trechos",saude,pageable,D2H,0.01274843297278045
+"escolhido: 3 caminhos, banda em 3 trechos",saude,pageable,H2D,0.012054602904417823
+"escolhido: 3 caminhos, banda em 3 trechos",saude,pinned,D2H,0.0035172791182328366
+"escolhido: 3 caminhos, banda em 3 trechos",saude,pinned,H2D,0.007573190503126378
+"escolhido: 3 caminhos, banda em 3 trechos",sirius,pageable,D2H,0.023052412933890987
+"escolhido: 3 caminhos, banda em 3 trechos",sirius,pageable,H2D,0.029199303559570285
+"escolhido: 3 caminhos, banda em 3 trechos",sirius,pinned,D2H,0.008599338887322533
+"escolhido: 3 caminhos, banda em 3 trechos",sirius,pinned,H2D,0.008471642963974336
+"escolhido: 3 caminhos, banda em 3 trechos",tupi4,pageable,D2H,0.011873757147557817
+"escolhido: 3 caminhos, banda em 3 trechos",tupi4,pageable,H2D,0.01157721911235184
+"escolhido: 3 caminhos, banda em 3 trechos",tupi4,pinned,D2H,0.008803596209245278
+"escolhido: 3 caminhos, banda em 3 trechos",tupi4,pinned,H2D,0.015466592411775844
+físico + cópia pequena,beagle,pageable,D2H,0.017452450613202407
+físico + cópia pequena,beagle,pageable,H2D,0.020822426245231812
+físico + cópia pequena,beagle,pinned,D2H,0.0030377776495379848
+físico + cópia pequena,beagle,pinned,H2D,0.002763948225061214
+físico + cópia pequena,blaise,pageable,D2H,0.014030465631375076
+físico + cópia pequena,blaise,pageable,H2D,0.016172520998389964
+físico + cópia pequena,blaise,pinned,D2H,0.014122585886311474
+físico + cópia pequena,blaise,pinned,H2D,0.015050120309117667
+físico + cópia pequena,cidia,pageable,D2H,0.014291861916017341
+físico + cópia pequena,cidia,pageable,H2D,0.008759033004029228
+físico + cópia pequena,cidia,pinned,D2H,0.010257696278422122
+físico + cópia pequena,cidia,pinned,H2D,0.008145346373483226
+físico + cópia pequena,draco3,pageable,D2H,0.016713682301148253
+físico + cópia pequena,draco3,pageable,H2D,0.02424724516260956
+físico + cópia pequena,draco3,pinned,D2H,0.005418129676662186
+físico + cópia pequena,draco3,pinned,H2D,0.009776405238777593
+físico + cópia pequena,grace2,pageable,D2H,0.009669646826884034
+físico + cópia pequena,grace2,pageable,H2D,0.02927940158129263
+físico + cópia pequena,grace2,pinned,D2H,0.003756658454807123
+físico + cópia pequena,grace2,pinned,H2D,0.007138709713323201
+físico + cópia pequena,hype5,pageable,D2H,0.011034947252901627
+físico + cópia pequena,hype5,pageable,H2D,0.018165911728616167
+físico + cópia pequena,hype5,pinned,D2H,0.007437899652511866
+físico + cópia pequena,hype5,pinned,H2D,0.007666277524695311
+físico + cópia pequena,lunaris,pageable,D2H,0.03626153699691171
+físico + cópia pequena,lunaris,pageable,H2D,0.03630611423010634
+físico + cópia pequena,lunaris,pinned,D2H,0.01298036884096628
+físico + cópia pequena,lunaris,pinned,H2D,0.03595763449825011
+físico + cópia pequena,poti2,pageable,D2H,0.013888808398775442
+físico + cópia pequena,poti2,pageable,H2D,0.02832073896487123
+físico + cópia pequena,poti2,pinned,D2H,0.01533417595671275
+físico + cópia pequena,poti2,pinned,H2D,0.018005213046212713
+físico + cópia pequena,saude,pageable,D2H,0.0131665774589166
+físico + cópia pequena,saude,pageable,H2D,0.012213819564146293
+físico + cópia pequena,saude,pinned,D2H,0.006735403575436744
+físico + cópia pequena,saude,pinned,H2D,0.00800401658728047
+físico + cópia pequena,sirius,pageable,D2H,0.029749858502956764
+físico + cópia pequena,sirius,pageable,H2D,0.032249981298989316
+físico + cópia pequena,sirius,pinned,D2H,0.011078839394858767
+físico + cópia pequena,sirius,pinned,H2D,0.01568130408662559
+físico + cópia pequena,tupi4,pageable,D2H,0.012126737221643712
+físico + cópia pequena,tupi4,pageable,H2D,0.015294193094297219
+físico + cópia pequena,tupi4,pinned,D2H,0.01634185684174825
+físico + cópia pequena,tupi4,pinned,H2D,0.017546411125407165
+físico + cópia pequena + banda 2,beagle,pageable,D2H,0.017241001252857515
+físico + cópia pequena + banda 2,beagle,pageable,H2D,0.012555603734026859
+físico + cópia pequena + banda 2,beagle,pinned,D2H,0.003194605006692647
+físico + cópia pequena + banda 2,beagle,pinned,H2D,0.002758727668473993
+físico + cópia pequena + banda 2,blaise,pageable,D2H,0.011965806031741943
+físico + cópia pequena + banda 2,blaise,pageable,H2D,0.012459421699788586
+físico + cópia pequena + banda 2,blaise,pinned,D2H,0.008111768300308913
+físico + cópia pequena + banda 2,blaise,pinned,H2D,0.007892721432882768
+físico + cópia pequena + banda 2,cidia,pageable,D2H,0.012698980585796847
+físico + cópia pequena + banda 2,cidia,pageable,H2D,0.006398295033456019
+físico + cópia pequena + banda 2,cidia,pinned,D2H,0.009202088198792806
+físico + cópia pequena + banda 2,cidia,pinned,H2D,0.007681889833519652
+físico + cópia pequena + banda 2,draco3,pageable,D2H,0.016618651669376296
+físico + cópia pequena + banda 2,draco3,pageable,H2D,0.024453605461833394
+físico + cópia pequena + banda 2,draco3,pinned,D2H,0.004759675427741078
+físico + cópia pequena + banda 2,draco3,pinned,H2D,0.009734133992476472
+físico + cópia pequena + banda 2,grace2,pageable,D2H,0.008201470549474545
+físico + cópia pequena + banda 2,grace2,pageable,H2D,0.025181527688281337
+físico + cópia pequena + banda 2,grace2,pinned,D2H,0.0036658119714262135
+físico + cópia pequena + banda 2,grace2,pinned,H2D,0.008763822744529231
+físico + cópia pequena + banda 2,hype5,pageable,D2H,0.008378365616341012
+físico + cópia pequena + banda 2,hype5,pageable,H2D,0.021920121367273386
+físico + cópia pequena + banda 2,hype5,pinned,D2H,0.007054876865660037
+físico + cópia pequena + banda 2,hype5,pinned,H2D,0.006327750834010352
+físico + cópia pequena + banda 2,lunaris,pageable,D2H,0.036170692535684446
+físico + cópia pequena + banda 2,lunaris,pageable,H2D,0.043396304318242394
+físico + cópia pequena + banda 2,lunaris,pinned,D2H,0.012250100411331937
+físico + cópia pequena + banda 2,lunaris,pinned,H2D,0.01258036145694108
+físico + cópia pequena + banda 2,poti2,pageable,D2H,0.012651844146988948
+físico + cópia pequena + banda 2,poti2,pageable,H2D,0.02181046715225568
+físico + cópia pequena + banda 2,poti2,pinned,D2H,0.010722991759185285
+físico + cópia pequena + banda 2,poti2,pinned,H2D,0.020240976139457422
+físico + cópia pequena + banda 2,saude,pageable,D2H,0.011488655337768744
+físico + cópia pequena + banda 2,saude,pageable,H2D,0.012441471759306235
+físico + cópia pequena + banda 2,saude,pinned,D2H,0.004641280853024236
+físico + cópia pequena + banda 2,saude,pinned,H2D,0.008936312107345457
+físico + cópia pequena + banda 2,sirius,pageable,D2H,0.026555966263294994
+físico + cópia pequena + banda 2,sirius,pageable,H2D,0.028678466432838313
+físico + cópia pequena + banda 2,sirius,pinned,D2H,0.009923440556649933
+físico + cópia pequena + banda 2,sirius,pinned,H2D,0.01112557576138117
+físico + cópia pequena + banda 2,tupi4,pageable,D2H,0.011624568899999308
+físico + cópia pequena + banda 2,tupi4,pageable,H2D,0.014320201115395451
+físico + cópia pequena + banda 2,tupi4,pinned,D2H,0.011547338641388516
+físico + cópia pequena + banda 2,tupi4,pinned,H2D,0.019227733419506208
+"físico, 3 parâmetros (Hockney)",beagle,pageable,D2H,0.11855452834673427
+"físico, 3 parâmetros (Hockney)",beagle,pageable,H2D,0.17666884115999582
+"físico, 3 parâmetros (Hockney)",beagle,pinned,D2H,0.009414845886765985
+"físico, 3 parâmetros (Hockney)",beagle,pinned,H2D,0.023843775329046496
+"físico, 3 parâmetros (Hockney)",blaise,pageable,D2H,0.28213159975840596
+"físico, 3 parâmetros (Hockney)",blaise,pageable,H2D,0.10827045887950869
+"físico, 3 parâmetros (Hockney)",blaise,pinned,D2H,0.015298420971868922
+"físico, 3 parâmetros (Hockney)",blaise,pinned,H2D,0.020544354849971677
+"físico, 3 parâmetros (Hockney)",cidia,pageable,D2H,0.0831310106154119
+"físico, 3 parâmetros (Hockney)",cidia,pageable,H2D,0.08336806809613855
+"físico, 3 parâmetros (Hockney)",cidia,pinned,D2H,0.028137790124339566
+"físico, 3 parâmetros (Hockney)",cidia,pinned,H2D,0.05097747486770335
+"físico, 3 parâmetros (Hockney)",draco3,pageable,D2H,0.027421681604263615
+"físico, 3 parâmetros (Hockney)",draco3,pageable,H2D,0.22684453937740112
+"físico, 3 parâmetros (Hockney)",draco3,pinned,D2H,0.008772115167085518
+"físico, 3 parâmetros (Hockney)",draco3,pinned,H2D,0.01799326952735398
+"físico, 3 parâmetros (Hockney)",grace2,pageable,D2H,0.09561310844998878
+"físico, 3 parâmetros (Hockney)",grace2,pageable,H2D,0.10646827894048039
+"físico, 3 parâmetros (Hockney)",grace2,pinned,D2H,0.007961146172497498
+"físico, 3 parâmetros (Hockney)",grace2,pinned,H2D,0.014233318741028369
+"físico, 3 parâmetros (Hockney)",hype5,pageable,D2H,0.13697270809254558
+"físico, 3 parâmetros (Hockney)",hype5,pageable,H2D,0.09525428579476444
+"físico, 3 parâmetros (Hockney)",hype5,pinned,D2H,0.015221912751400307
+"físico, 3 parâmetros (Hockney)",hype5,pinned,H2D,0.022593394092925573
+"físico, 3 parâmetros (Hockney)",lunaris,pageable,D2H,0.1805716810663457
+"físico, 3 parâmetros (Hockney)",lunaris,pageable,H2D,0.1410174743442809
+"físico, 3 parâmetros (Hockney)",lunaris,pinned,D2H,0.29870139845530486
+"físico, 3 parâmetros (Hockney)",lunaris,pinned,H2D,0.21333631339740608
+"físico, 3 parâmetros (Hockney)",poti2,pageable,D2H,0.12457632042823871
+"físico, 3 parâmetros (Hockney)",poti2,pageable,H2D,0.0648117803672939
+"físico, 3 parâmetros (Hockney)",poti2,pinned,D2H,0.03379878087538295
+"físico, 3 parâmetros (Hockney)",poti2,pinned,H2D,0.08551340509924021
+"físico, 3 parâmetros (Hockney)",saude,pageable,D2H,0.11629320018430024
+"físico, 3 parâmetros (Hockney)",saude,pageable,H2D,0.049170245670056824
+"físico, 3 parâmetros (Hockney)",saude,pinned,D2H,0.024723625676980956
+"físico, 3 parâmetros (Hockney)",saude,pinned,H2D,0.02289467005890887
+"físico, 3 parâmetros (Hockney)",sirius,pageable,D2H,0.12534852642865796
+"físico, 3 parâmetros (Hockney)",sirius,pageable,H2D,0.04927046517913106
+"físico, 3 parâmetros (Hockney)",sirius,pinned,D2H,0.07884358208963645
+"físico, 3 parâmetros (Hockney)",sirius,pinned,H2D,0.1432011841398907
+"físico, 3 parâmetros (Hockney)",tupi4,pageable,D2H,0.0850451584458426
+"físico, 3 parâmetros (Hockney)",tupi4,pageable,H2D,0.049317351225970585
+"físico, 3 parâmetros (Hockney)",tupi4,pinned,D2H,0.03972254500461249
+"físico, 3 parâmetros (Hockney)",tupi4,pinned,H2D,0.08634516265626022
+"físico, banda em degrau (acima do enlace)",beagle,pageable,D2H,0.017095682039467746
+"físico, banda em degrau (acima do enlace)",beagle,pageable,H2D,0.008255554095328344
+"físico, banda em degrau (acima do enlace)",beagle,pinned,D2H,0.003230056448311926
+"físico, banda em degrau (acima do enlace)",beagle,pinned,H2D,0.0027086528650718416
+"físico, banda em degrau (acima do enlace)",blaise,pageable,D2H,0.013652980037766608
+"físico, banda em degrau (acima do enlace)",blaise,pageable,H2D,0.011965502319861397
+"físico, banda em degrau (acima do enlace)",blaise,pinned,D2H,0.008486595538960752
+"físico, banda em degrau (acima do enlace)",blaise,pinned,H2D,0.0077882621898129716
+"físico, banda em degrau (acima do enlace)",cidia,pageable,D2H,0.012638004109184711
+"físico, banda em degrau (acima do enlace)",cidia,pageable,H2D,0.004757642947972648
+"físico, banda em degrau (acima do enlace)",cidia,pinned,D2H,0.004950624621430961
+"físico, banda em degrau (acima do enlace)",cidia,pinned,H2D,0.005318995150485042
+"físico, banda em degrau (acima do enlace)",draco3,pageable,D2H,0.012610684838681666
+"físico, banda em degrau (acima do enlace)",draco3,pageable,H2D,0.01528274562045219
+"físico, banda em degrau (acima do enlace)",draco3,pinned,D2H,0.004611474365505144
+"físico, banda em degrau (acima do enlace)",draco3,pinned,H2D,0.009274399519373942
+"físico, banda em degrau (acima do enlace)",grace2,pageable,D2H,0.007972776868257037
+"físico, banda em degrau (acima do enlace)",grace2,pageable,H2D,0.02806467404440951
+"físico, banda em degrau (acima do enlace)",grace2,pinned,D2H,0.0038744780082705255
+"físico, banda em degrau (acima do enlace)",grace2,pinned,H2D,0.006866263445211658
+"físico, banda em degrau (acima do enlace)",hype5,pageable,D2H,0.007815786691844108
+"físico, banda em degrau (acima do enlace)",hype5,pageable,H2D,0.01734177096088272
+"físico, banda em degrau (acima do enlace)",hype5,pinned,D2H,0.005084925443434033
+"físico, banda em degrau (acima do enlace)",hype5,pinned,H2D,0.006504570448802751
+"físico, banda em degrau (acima do enlace)",lunaris,pageable,D2H,0.03335736579513826
+"físico, banda em degrau (acima do enlace)",lunaris,pageable,H2D,0.04052933785632283
+"físico, banda em degrau (acima do enlace)",lunaris,pinned,D2H,0.012412982147629375
+"físico, banda em degrau (acima do enlace)",lunaris,pinned,H2D,0.012659734892337484
+"físico, banda em degrau (acima do enlace)",poti2,pageable,D2H,0.012997262245609324
+"físico, banda em degrau (acima do enlace)",poti2,pageable,H2D,0.019387712382676378
+"físico, banda em degrau (acima do enlace)",poti2,pinned,D2H,0.009077588476279652
+"físico, banda em degrau (acima do enlace)",poti2,pinned,H2D,0.02122423865258724
+"físico, banda em degrau (acima do enlace)",saude,pageable,D2H,0.012325640807612753
+"físico, banda em degrau (acima do enlace)",saude,pageable,H2D,0.00958822858270218
+"físico, banda em degrau (acima do enlace)",saude,pinned,D2H,0.004334442224347753
+"físico, banda em degrau (acima do enlace)",saude,pinned,H2D,0.004919227613867715
+"físico, banda em degrau (acima do enlace)",sirius,pageable,D2H,0.022833271355124647
+"físico, banda em degrau (acima do enlace)",sirius,pageable,H2D,0.028734332489356425
+"físico, banda em degrau (acima do enlace)",sirius,pinned,D2H,0.009917134009088464
+"físico, banda em degrau (acima do enlace)",sirius,pinned,H2D,0.009755358399731065
+"físico, banda em degrau (acima do enlace)",tupi4,pageable,D2H,0.012208336758032363
+"físico, banda em degrau (acima do enlace)",tupi4,pageable,H2D,0.013571993108630696
+"físico, banda em degrau (acima do enlace)",tupi4,pinned,D2H,0.009169258788288798
+"físico, banda em degrau (acima do enlace)",tupi4,pinned,H2D,0.015773708706627608
+"físico, c0 em 9 classes (sem leitura física)",beagle,pageable,D2H,0.014996836310804437
+"físico, c0 em 9 classes (sem leitura física)",beagle,pageable,H2D,0.010042719453627554
+"físico, c0 em 9 classes (sem leitura física)",beagle,pinned,D2H,0.0034027681288028256
+"físico, c0 em 9 classes (sem leitura física)",beagle,pinned,H2D,0.002465759961345811
+"físico, c0 em 9 classes (sem leitura física)",blaise,pageable,D2H,0.012642656984335527
+"físico, c0 em 9 classes (sem leitura física)",blaise,pageable,H2D,0.011860479636762455
+"físico, c0 em 9 classes (sem leitura física)",blaise,pinned,D2H,0.009775015620564825
+"físico, c0 em 9 classes (sem leitura física)",blaise,pinned,H2D,0.00985094775533732
+"físico, c0 em 9 classes (sem leitura física)",cidia,pageable,D2H,0.011756610425582674
+"físico, c0 em 9 classes (sem leitura física)",cidia,pageable,H2D,0.005220264523545095
+"físico, c0 em 9 classes (sem leitura física)",cidia,pinned,D2H,0.006531310382971402
+"físico, c0 em 9 classes (sem leitura física)",cidia,pinned,H2D,0.0050097938591250925
+"físico, c0 em 9 classes (sem leitura física)",draco3,pageable,D2H,0.013485718647632617
+"físico, c0 em 9 classes (sem leitura física)",draco3,pageable,H2D,0.013638710106764367
+"físico, c0 em 9 classes (sem leitura física)",draco3,pinned,D2H,0.004901964250059955
+"físico, c0 em 9 classes (sem leitura física)",draco3,pinned,H2D,0.008839290771193772
+"físico, c0 em 9 classes (sem leitura física)",grace2,pageable,D2H,0.007272320013993829
+"físico, c0 em 9 classes (sem leitura física)",grace2,pageable,H2D,0.014555294276995454
+"físico, c0 em 9 classes (sem leitura física)",grace2,pinned,D2H,0.0037894715281197814
+"físico, c0 em 9 classes (sem leitura física)",grace2,pinned,H2D,0.006807876530209627
+"físico, c0 em 9 classes (sem leitura física)",hype5,pageable,D2H,0.009587150437096226
+"físico, c0 em 9 classes (sem leitura física)",hype5,pageable,H2D,0.016060776016637586
+"físico, c0 em 9 classes (sem leitura física)",hype5,pinned,D2H,0.006490888927269197
+"físico, c0 em 9 classes (sem leitura física)",hype5,pinned,H2D,0.006222102935135263
+"físico, c0 em 9 classes (sem leitura física)",lunaris,pageable,D2H,0.026586960927123496
+"físico, c0 em 9 classes (sem leitura física)",lunaris,pageable,H2D,0.023321562900741145
+"físico, c0 em 9 classes (sem leitura física)",lunaris,pinned,D2H,0.013809052973658439
+"físico, c0 em 9 classes (sem leitura física)",lunaris,pinned,H2D,0.018485123067633794
+"físico, c0 em 9 classes (sem leitura física)",poti2,pageable,D2H,0.01388218502496976
+"físico, c0 em 9 classes (sem leitura física)",poti2,pageable,H2D,0.01693045804525227
+"físico, c0 em 9 classes (sem leitura física)",poti2,pinned,D2H,0.013696712159968077
+"físico, c0 em 9 classes (sem leitura física)",poti2,pinned,H2D,0.018098335625160923
+"físico, c0 em 9 classes (sem leitura física)",saude,pageable,D2H,0.01387192800720942
+"físico, c0 em 9 classes (sem leitura física)",saude,pageable,H2D,0.011905205795395241
+"físico, c0 em 9 classes (sem leitura física)",saude,pinned,D2H,0.004213474685282749
+"físico, c0 em 9 classes (sem leitura física)",saude,pinned,H2D,0.006090497430965423
+"físico, c0 em 9 classes (sem leitura física)",sirius,pageable,D2H,0.019364184137288472
+"físico, c0 em 9 classes (sem leitura física)",sirius,pageable,H2D,0.02407850795115567
+"físico, c0 em 9 classes (sem leitura física)",sirius,pinned,D2H,0.010323560917904769
+"físico, c0 em 9 classes (sem leitura física)",sirius,pinned,H2D,0.008946101771379278
+"físico, c0 em 9 classes (sem leitura física)",tupi4,pageable,D2H,0.012235920451145656
+"físico, c0 em 9 classes (sem leitura física)",tupi4,pageable,H2D,0.009732414892446969
+"físico, c0 em 9 classes (sem leitura física)",tupi4,pinned,D2H,0.014186316570693271
+"físico, c0 em 9 classes (sem leitura física)",tupi4,pinned,H2D,0.017819146444252473
+"físico, pedaço em 2 classes",beagle,pageable,D2H,0.08315898035373057
+"físico, pedaço em 2 classes",beagle,pageable,H2D,0.10456170498029035
+"físico, pedaço em 2 classes",beagle,pinned,D2H,0.004387210733658959
+"físico, pedaço em 2 classes",beagle,pinned,H2D,0.005575520068010858
+"físico, pedaço em 2 classes",blaise,pageable,D2H,0.10182570130151958
+"físico, pedaço em 2 classes",blaise,pageable,H2D,0.10121781066206033
+"físico, pedaço em 2 classes",blaise,pinned,D2H,0.022692158102294836
+"físico, pedaço em 2 classes",blaise,pinned,H2D,0.029101684931177943
+"físico, pedaço em 2 classes",cidia,pageable,D2H,0.058077167602675034
+"físico, pedaço em 2 classes",cidia,pageable,H2D,0.06596393828153585
+"físico, pedaço em 2 classes",cidia,pinned,D2H,0.024940026258623564
+"físico, pedaço em 2 classes",cidia,pinned,H2D,0.05347480718645713
+"físico, pedaço em 2 classes",draco3,pageable,D2H,0.04081831111361298
+"físico, pedaço em 2 classes",draco3,pageable,H2D,0.08587100326986125
+"físico, pedaço em 2 classes",draco3,pinned,D2H,0.0055734405185666296
+"físico, pedaço em 2 classes",draco3,pinned,H2D,0.012274309366875295
+"físico, pedaço em 2 classes",grace2,pageable,D2H,0.06465378457506228
+"físico, pedaço em 2 classes",grace2,pageable,H2D,0.08651250057072424
+"físico, pedaço em 2 classes",grace2,pinned,D2H,0.005750481888120801
+"físico, pedaço em 2 classes",grace2,pinned,H2D,0.01653769151484158
+"físico, pedaço em 2 classes",hype5,pageable,D2H,0.09368419940698755
+"físico, pedaço em 2 classes",hype5,pageable,H2D,0.060924259384962196
+"físico, pedaço em 2 classes",hype5,pinned,D2H,0.011695627314373803
+"físico, pedaço em 2 classes",hype5,pinned,H2D,0.011221842458744203
+"físico, pedaço em 2 classes",lunaris,pageable,D2H,0.11859894552451944
+"físico, pedaço em 2 classes",lunaris,pageable,H2D,0.13120935647413107
+"físico, pedaço em 2 classes",lunaris,pinned,D2H,0.03294877178032789
+"físico, pedaço em 2 classes",lunaris,pinned,H2D,0.04715879330463332
+"físico, pedaço em 2 classes",poti2,pageable,D2H,0.05129281069098422
+"físico, pedaço em 2 classes",poti2,pageable,H2D,0.057884568528523014
+"físico, pedaço em 2 classes",poti2,pinned,D2H,0.02343015602397593
+"físico, pedaço em 2 classes",poti2,pinned,H2D,0.07002340908276009
+"físico, pedaço em 2 classes",saude,pageable,D2H,0.08183932494647427
+"físico, pedaço em 2 classes",saude,pageable,H2D,0.05146461273257663
+"físico, pedaço em 2 classes",saude,pinned,D2H,0.006574207677404348
+"físico, pedaço em 2 classes",saude,pinned,H2D,0.024749412471403356
+"físico, pedaço em 2 classes",sirius,pageable,D2H,0.09306966415359191
+"físico, pedaço em 2 classes",sirius,pageable,H2D,0.049281538591097976
+"físico, pedaço em 2 classes",sirius,pinned,D2H,0.01168513823946334
+"físico, pedaço em 2 classes",sirius,pinned,H2D,0.03519266569639394
+"físico, pedaço em 2 classes",tupi4,pageable,D2H,0.057477995141723734
+"físico, pedaço em 2 classes",tupi4,pageable,H2D,0.04558999102062608
+"físico, pedaço em 2 classes",tupi4,pinned,D2H,0.03344453774527889
+"físico, pedaço em 2 classes",tupi4,pinned,H2D,0.049150101413237425
+"físico, pedaço em 3 classes",beagle,pageable,D2H,0.06099293438306676
+"físico, pedaço em 3 classes",beagle,pageable,H2D,0.0808682925112568
+"físico, pedaço em 3 classes",beagle,pinned,D2H,0.004061145242962987
+"físico, pedaço em 3 classes",beagle,pinned,H2D,0.005582957625933596
+"físico, pedaço em 3 classes",blaise,pageable,D2H,0.07887077229531553
+"físico, pedaço em 3 classes",blaise,pageable,H2D,0.0457710608234748
+"físico, pedaço em 3 classes",blaise,pinned,D2H,0.021626927481246967
+"físico, pedaço em 3 classes",blaise,pinned,H2D,0.019049184220253833
+"físico, pedaço em 3 classes",cidia,pageable,D2H,0.03194834898859749
+"físico, pedaço em 3 classes",cidia,pageable,H2D,0.04025291455720572
+"físico, pedaço em 3 classes",cidia,pinned,D2H,0.023084046460296603
+"físico, pedaço em 3 classes",cidia,pinned,H2D,0.05252780333612352
+"físico, pedaço em 3 classes",draco3,pageable,D2H,0.019891762842796576
+"físico, pedaço em 3 classes",draco3,pageable,H2D,0.08558149684707014
+"físico, pedaço em 3 classes",draco3,pinned,D2H,0.00525949608459945
+"físico, pedaço em 3 classes",draco3,pinned,H2D,0.012555408169140792
+"físico, pedaço em 3 classes",grace2,pageable,D2H,0.019597850409673254
+"físico, pedaço em 3 classes",grace2,pageable,H2D,0.057638624594051176
+"físico, pedaço em 3 classes",grace2,pinned,D2H,0.003768723142337967
+"físico, pedaço em 3 classes",grace2,pinned,H2D,0.010605676212067712
+"físico, pedaço em 3 classes",hype5,pageable,D2H,0.05457232230547793
+"físico, pedaço em 3 classes",hype5,pageable,H2D,0.05972399964911339
+"físico, pedaço em 3 classes",hype5,pinned,D2H,0.011521471929681094
+"físico, pedaço em 3 classes",hype5,pinned,H2D,0.011148667742948875
+"físico, pedaço em 3 classes",lunaris,pageable,D2H,0.09591821423387181
+"físico, pedaço em 3 classes",lunaris,pageable,H2D,0.07774093327431325
+"físico, pedaço em 3 classes",lunaris,pinned,D2H,0.03387626715371131
+"físico, pedaço em 3 classes",lunaris,pinned,H2D,0.04134869045529186
+"físico, pedaço em 3 classes",poti2,pageable,D2H,0.034131365632285915
+"físico, pedaço em 3 classes",poti2,pageable,H2D,0.04654133416365577
+"físico, pedaço em 3 classes",poti2,pinned,D2H,0.022774832970388566
+"físico, pedaço em 3 classes",poti2,pinned,H2D,0.06596729615124967
+"físico, pedaço em 3 classes",saude,pageable,D2H,0.06145543712485446
+"físico, pedaço em 3 classes",saude,pageable,H2D,0.04859442426694077
+"físico, pedaço em 3 classes",saude,pinned,D2H,0.006092329907755115
+"físico, pedaço em 3 classes",saude,pinned,H2D,0.021813869845946375
+"físico, pedaço em 3 classes",sirius,pageable,D2H,0.06613651631718556
+"físico, pedaço em 3 classes",sirius,pageable,H2D,0.03136611736736806
+"físico, pedaço em 3 classes",sirius,pinned,D2H,0.011427787063255536
+"físico, pedaço em 3 classes",sirius,pinned,H2D,0.034203227188612725
+"físico, pedaço em 3 classes",tupi4,pageable,D2H,0.027089764879118162
+"físico, pedaço em 3 classes",tupi4,pageable,H2D,0.030093031610701648
+"físico, pedaço em 3 classes",tupi4,pinned,D2H,0.03903941917224804
+"físico, pedaço em 3 classes",tupi4,pinned,H2D,0.04858601075887317
+"físico, pedaço em 6 classes",beagle,pageable,D2H,0.017561521268621906
+"físico, pedaço em 6 classes",beagle,pageable,H2D,0.02026575484105777
+"físico, pedaço em 6 classes",beagle,pinned,D2H,0.003363071294631788
+"físico, pedaço em 6 classes",beagle,pinned,H2D,0.0028597784257282897
+"físico, pedaço em 6 classes",blaise,pageable,D2H,0.016290479117339794
+"físico, pedaço em 6 classes",blaise,pageable,H2D,0.016302561663373162
+"físico, pedaço em 6 classes",blaise,pinned,D2H,0.021801265289115496
+"físico, pedaço em 6 classes",blaise,pinned,H2D,0.014943072925946502
+"físico, pedaço em 6 classes",cidia,pageable,D2H,0.01410011304280313
+"físico, pedaço em 6 classes",cidia,pageable,H2D,0.009031548640707463
+"físico, pedaço em 6 classes",cidia,pinned,D2H,0.010191705676440649
+"físico, pedaço em 6 classes",cidia,pinned,H2D,0.008208206829958906
+"físico, pedaço em 6 classes",draco3,pageable,D2H,0.016150089378214435
+"físico, pedaço em 6 classes",draco3,pageable,H2D,0.024078646654442176
+"físico, pedaço em 6 classes",draco3,pinned,D2H,0.00511323444301783
+"físico, pedaço em 6 classes",draco3,pinned,H2D,0.01961904357670372
+"físico, pedaço em 6 classes",grace2,pageable,D2H,0.00973589375619906
+"físico, pedaço em 6 classes",grace2,pageable,H2D,0.028133331095837055
+"físico, pedaço em 6 classes",grace2,pinned,D2H,0.0036748271518687314
+"físico, pedaço em 6 classes",grace2,pinned,H2D,0.00712613990942112
+"físico, pedaço em 6 classes",hype5,pageable,D2H,0.011753906826526744
+"físico, pedaço em 6 classes",hype5,pageable,H2D,0.0177054319913117
+"físico, pedaço em 6 classes",hype5,pinned,D2H,0.007799415881365373
+"físico, pedaço em 6 classes",hype5,pinned,H2D,0.008553104065789099
+"físico, pedaço em 6 classes",lunaris,pageable,D2H,0.09558368753485168
+"físico, pedaço em 6 classes",lunaris,pageable,H2D,0.07616780027917058
+"físico, pedaço em 6 classes",lunaris,pinned,D2H,0.03052323650042035
+"físico, pedaço em 6 classes",lunaris,pinned,H2D,0.037756255360364456
+"físico, pedaço em 6 classes",poti2,pageable,D2H,0.014062667235213083
+"físico, pedaço em 6 classes",poti2,pageable,H2D,0.027756369950799276
+"físico, pedaço em 6 classes",poti2,pinned,D2H,0.01589945069037734
+"físico, pedaço em 6 classes",poti2,pinned,H2D,0.04077459413479256
+"físico, pedaço em 6 classes",saude,pageable,D2H,0.015372709282860364
+"físico, pedaço em 6 classes",saude,pageable,H2D,0.012506285733625697
+"físico, pedaço em 6 classes",saude,pinned,D2H,0.00544694438433308
+"físico, pedaço em 6 classes",saude,pinned,H2D,0.012788516870755159
+"físico, pedaço em 6 classes",sirius,pageable,D2H,0.07001123319814145
+"físico, pedaço em 6 classes",sirius,pageable,H2D,0.0340080950157291
+"físico, pedaço em 6 classes",sirius,pinned,D2H,0.01147991910691222
+"físico, pedaço em 6 classes",sirius,pinned,H2D,0.034826968466296654
+"físico, pedaço em 6 classes",tupi4,pageable,D2H,0.012777140886878428
+"físico, pedaço em 6 classes",tupi4,pageable,H2D,0.019450396556965427
+"físico, pedaço em 6 classes",tupi4,pinned,D2H,0.026453485201505735
+"físico, pedaço em 6 classes",tupi4,pinned,H2D,0.0213327470272724
+tabela completa (média por célula),beagle,pageable,D2H,0.012134244106118075
+tabela completa (média por célula),beagle,pageable,H2D,0.005590814590921972
+tabela completa (média por célula),beagle,pinned,D2H,0.0024371337242746734
+tabela completa (média por célula),beagle,pinned,H2D,0.0018719816990405438
+tabela completa (média por célula),blaise,pageable,D2H,0.007513338174955393
+tabela completa (média por célula),blaise,pageable,H2D,0.007195122838519833
+tabela completa (média por célula),blaise,pinned,D2H,0.0035913468771914584
+tabela completa (média por célula),blaise,pinned,H2D,0.0033177734569439657
+tabela completa (média por célula),cidia,pageable,D2H,0.008707012160069104
+tabela completa (média por célula),cidia,pageable,H2D,0.003710905096613651
+tabela completa (média por célula),cidia,pinned,D2H,0.003738812780956457
+tabela completa (média por célula),cidia,pinned,H2D,0.0034433020218019015
+tabela completa (média por célula),draco3,pageable,D2H,0.007413152301075248
+tabela completa (média por célula),draco3,pageable,H2D,0.005560030120611431
+tabela completa (média por célula),draco3,pinned,D2H,0.0037346328471183163
+tabela completa (média por célula),draco3,pinned,H2D,0.006076883191726121
+tabela completa (média por célula),grace2,pageable,D2H,0.004651102267828005
+tabela completa (média por célula),grace2,pageable,H2D,0.005083464764495504
+tabela completa (média por célula),grace2,pinned,D2H,0.0031563856353755445
+tabela completa (média por célula),grace2,pinned,H2D,0.0036466644433682804
+tabela completa (média por célula),hype5,pageable,D2H,0.0056847386313465045
+tabela completa (média por célula),hype5,pageable,H2D,0.009749803114690012
+tabela completa (média por célula),hype5,pinned,D2H,0.004261424918931641
+tabela completa (média por célula),hype5,pinned,H2D,0.005937727420449304
+tabela completa (média por célula),lunaris,pageable,D2H,0.018091285751303428
+tabela completa (média por célula),lunaris,pageable,H2D,0.01565078435666258
+tabela completa (média por célula),lunaris,pinned,D2H,0.006910480073100795
+tabela completa (média por célula),lunaris,pinned,H2D,0.008406782931545023
+tabela completa (média por célula),poti2,pageable,D2H,0.010496922255427078
+tabela completa (média por célula),poti2,pageable,H2D,0.00739075070251085
+tabela completa (média por célula),poti2,pinned,D2H,0.004956697323373522
+tabela completa (média por célula),poti2,pinned,H2D,0.004896095962637958
+tabela completa (média por célula),saude,pageable,D2H,0.015606902896657893
+tabela completa (média por célula),saude,pageable,H2D,0.007959380181263506
+tabela completa (média por célula),saude,pinned,D2H,0.0039538949575921
+tabela completa (média por célula),saude,pinned,H2D,0.0032893632212835813
+tabela completa (média por célula),sirius,pageable,D2H,0.011591233495849312
+tabela completa (média por célula),sirius,pageable,H2D,0.01073957065239612
+tabela completa (média por célula),sirius,pinned,D2H,0.005848278994284965
+tabela completa (média por célula),sirius,pinned,H2D,0.006532141228338934
+tabela completa (média por célula),tupi4,pageable,D2H,0.010942072404169641
+tabela completa (média por célula),tupi4,pageable,H2D,0.0063767693390827445
+tabela completa (média por célula),tupi4,pinned,D2H,0.004345436289128505
+tabela completa (média por célula),tupi4,pinned,H2D,0.0043382714404099475

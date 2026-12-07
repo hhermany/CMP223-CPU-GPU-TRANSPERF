@@ -6,8 +6,8 @@
 #SBATCH --partition=shared
 #SBATCH --qos=medium
 #SBATCH --time=06:00:00
-#SBATCH --mem=16G
-#SBATCH --cpus-per-task=8
+#SBATCH --mem=24G
+#SBATCH --cpus-per-task=16
 #SBATCH --exclude=bali2
 #SBATCH --output=logs-r/entrega-e3-%j.log
 set -euo pipefail
@@ -49,8 +49,8 @@ R "$E/R/contrastes.R" "$DADOS" "$HW" "$TAB" "$FIG"                # blocking por
 R "$E/R/custo_por_pedaco.R" "$TAB" "$HW" "$FIG"                  # G4: custo por chamada pelo tamanho do pedaço (achado dos resíduos, 26/11)
 R "$E/R/modelo.R" "$DADOS" "$HW" "$TAB" "$FIG"                   # modelo linear revisto (Aulas 23 a 25): IC, diagnóstico, interação host, regimes
 R "$E/R/modelo_final.R" "$TAB" "$HW" "$FIG" "$ANT"            # o modelo do experimento: estatístico × físico, parcimônia, validação (Aula 25, 30/11)
-R "$E/R/validacao_modelo.R" "$TAB" "$HW" "$FIG" "$DADOS" "$ANT"   # validação adicional do modelo: outras divisões, campanha de 28/10, fabricante, cobertura, peso
-R "$E/R/modelo_alternativas.R" "$TAB" "$HW" "$ANT"              # famílias fora da v4 no mesmo protocolo, robustez da seleção, baseline de célula (R-032, R-033)
+R "$E/R/modelo_v5.R" "$TAB" "$HW" "$ANT" "$FIG"                 # seleção pelo protocolo v5 (docs/revisao/PROTOCOLO-V5-20261207.md): 1.211 candidatos, regra pareada, teste, inferência (R-032, R-035, R-037)
+R "$E/R/validacao_modelo.R" "$TAB" "$HW" "$FIG" "$DADOS" "$ANT"   # validação adicional do escolhido: outras divisões, campanha de 28/10, fabricante, cobertura, baseline de célula (R-033)
 R "$E/R/sensibilidade_aprovados.R" "$TAB/medias-por-job.csv" "$HW" "$TAB" "$FIG"   # aprovados × todos por condição (R-021)
 python3 scripts/sementes_repetidas.py "$TAB/sementes-repetidas.csv" formal-20261028=dados/campanhas/formal-20261028/registro-formal.jsonl \
   formal2-20261121=manuscript/etapa3-formal2-20261121/registro-formal2.jsonl "$NOME=$(ls "$CAMP"/registro-*.jsonl | head -1)"   # R-018
@@ -67,7 +67,7 @@ R "$E/R/caderno.R" "$DADOS" "$HW"                               # caderno final 
 # Resíduos (M1-M4, M8: 14.550 pontos cada) entram no complementar como PNG: em vetor pesavam 2 MB e travavam o leitor de PDF.
 mkdir -p report/figuras/e3 report/tabelas/e3
 cp $FIG/F1-ranking-pinned-H2D-K1.pdf $FIG/F2-histogramas-media-mediana.pdf $FIG/F3-boxplot-hosts.pdf $FIG/F4-aquecimento-por-repeticao.pdf $FIG/G1-memoria-a-pequenos.pdf $FIG/G1-memoria-b-grandes.pdf $FIG/G2-direcao-b-grandes.pdf $FIG/G3-granularidade-a-pequenos.pdf $FIG/F5-vazao-por-tamanho.pdf $FIG/F6-mesma-gpu.pdf $FIG/F2z-histogramas-256MiB-forma.pdf $FIG/D1-desenho-do-experimento.pdf $FIG/F10-tempo-3-tamanhos.pdf $FIG/F8-competicao-grande.pdf $FIG/F8-competicao-pequeno.pdf $FIG/F2zc-histogramas-256MiB-sensibilidade-classes.pdf $FIG/M1-residuo-por-tamanho.pdf $FIG/M2-residuo-qq.pdf $FIG/M3-residuo-por-ordem.pdf $FIG/M4-escala-locacao.pdf $FIG/M5-modelo-predicao-tamanho.pdf $FIG/M6-modelo-predicao-chamadas.pdf $FIG/G4-custo-por-pedaco-a-htod.pdf $FIG/G4-custo-por-pedaco-b-dtoh.pdf $FIG/M7-alocacao-variacao.pdf $FIG/M8-modelo-final-residuos.pdf $FIG/M9-escolha-do-modelo.pdf $FIG/M1-residuo-por-tamanho.png $FIG/M2-residuo-qq.png $FIG/M3-residuo-por-ordem.png $FIG/M4-escala-locacao.png $FIG/M8-modelo-final-residuos.png $FIG/P1-picos-condicao-anterior.pdf $FIG/P2-picos-entre-jobs.pdf $FIG/A10p-tempo-todos-tamanhos.pdf $FIG/F2c-histogramas-sensibilidade-classes.pdf $FIG/M10-modelo-final-qq.png $FIG/M11-modelo-final-escala-locacao.png $FIG/M12-modelo-final-diagnostico-44.pdf $FIG/V1-validacao-modelo-por-host.pdf $FIG/S1-sensibilidade-aprovados-todos.pdf report/figuras/e3/
-cp $TAB/sensibilidade-aprovados-todos.tex $TAB/tabela-lideres.tex $TAB/tabela-dispersao.tex $TAB/configuracao-media.tex $TAB/numeros.tex $TAB/modelo.tex $TAB/modelo-alternativas.tex $TAB/precisao-hosts.tex $TAB/ficha-hosts.tex report/tabelas/e3/
+cp $TAB/sensibilidade-aprovados-todos.tex $TAB/tabela-lideres.tex $TAB/tabela-dispersao.tex $TAB/configuracao-media.tex $TAB/numeros.tex $TAB/modelo.tex $TAB/modelo-v5-alternativas.tex $TAB/precisao-hosts.tex $TAB/ficha-hosts.tex report/tabelas/e3/
 # Todo número citado no relatório tem de existir em numeros.tex (nenhum número digitado à mão).
 FALTAM=$(comm -23 <(grep -ohE '\\n[A-Z][A-Za-z]+' report/sections/*.tex | sed 's/^.//' | sort -u) <(cut -d, -f1 "$TAB/numeros.csv" | tail -n +2 | sort -u))
 [ -z "$FALTAM" ] || { echo "MACROS_SEM_VALOR: $FALTAM"; exit 1; }

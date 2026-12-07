@@ -344,10 +344,10 @@ tab("modelo-final-coeficientes.csv") |> filter(host == "poti2", memoria == "pinn
 fig("M9-escolha-do-modelo.png", "M8-modelo-final-residuos.png")
 ```
 
-Diagnóstico do modelo escolhido nas 44 configurações (R-023): resíduos, QQ, escala-locação e influência (distância de Cook).
+Diagnóstico do modelo escolhido pelo protocolo v5 nas 44 configurações (R-023; `modelo_v5.R`): resíduos, QQ, escala-locação e influência (distância de Cook). As figuras M8 e M9 acima, e M10 a M12, são do escolhido.
 
 ```{r modelo-final-diag}
-tab("modelo-final-diagnostico.csv") |> transmute(host, memoria, direcao, jobs, `|r| > 2 (%)` = v(100 * frac_res_acima_2, 1),
+tab("modelo-v5-diagnostico.csv") |> transmute(host, memoria, direcao, jobs, `|r| > 2 (%)` = v(100 * frac_res_acima_2, 1),
   `correlação QQ` = v(cor_qq, 3), `Cook > 4/n (%)` = v(100 * frac_cook_acima_4n, 1)) |> knitr::kable(caption = "Diagnóstico por configuração")
 ```
 
@@ -374,24 +374,29 @@ bas |> slice_max(razao_mediana, n = 5) |> transmute(host, memoria, direcao, `mod
 fig("V1-validacao-modelo-por-host.png")
 ```
 
-Formas fora da família do modelo escolhido, no mesmo protocolo (revisão de 06/12, R-032; `entrega-e3/R/modelo_alternativas.R`): custo por chamada contínuo em log2(B/K), banda saturante, primeira chamada separada das seguintes, α comum entre configurações, termo em K, perda do critério; cada uma sem restrições (a admissibilidade como filtro) e com as restrições físicas impostas no ajuste. Regra fixada antes de rodar: substitui o escolhido só se for admissível nas duas campanhas e melhor por mais de 1 EP nas duas, ou a até 1 EP com menos parâmetros. Os jobs pares entram só na última coluna.
+Escolha pelo protocolo v5 (07/12; registrado antes do cálculo em `docs/revisao/PROTOCOLO-V5-20261207.md`; `entrega-e3/R/modelo_v5.R`; R-032, R-035, R-037): 1.211 candidatos (família do v4, família primeira chamada/chamadas seguintes por classe e 11 protótipos), todos com as restrições físicas no ajuste; validação cruzada em 5 dobras de jobs nos ímpares, refeita do zero na campanha de 28/10; regra: o de menos parâmetros entre os que ficam a até 1 EP pareado (bootstrap pareado de jobs) do melhor nas duas campanhas. A regra do v4 (1 EP do critério do melhor) é relatada ao lado. Os jobs pares só depois da escolha.
 
-```{r modelo-alternativas}
-alt <- tab("modelo-alternativas.csv")
-alt |> transmute(modelo, ajuste, campanha, parametros = v(parametros, 2), `critério (%)` = v(100 * criterio, 2), `EP (%)` = v(100 * ep, 2),
-  `dif. para o v4 (%)` = v(100 * dif_v4, 2), `EP da dif. (%)` = v(100 * ep_dif_v4, 2), `p90 (%)` = v(100 * p90, 1),
-  `NVIDIA (%)` = v(100 * erro_nvidia, 2), `AMD (%)` = v(100 * erro_amd, 2), `bandas acima` = bandas_acima_do_enlace, `α < 0` = alfas_negativos,
-  `admissível nas duas` = adm_duas, `pares (%)` = v(100 * teste_total, 2), `cobertura IP95 (%)` = v(100 * cobertura_ip95, 1), substitui) |>
-  knitr::kable(caption = "Protótipos contra o modelo escolhido (v4): validação cruzada nas duas campanhas e, por último, os jobs pares")
-tab("modelo-alternativas-por-host.csv") |> filter(campanha == "final") |> mutate(e = v(100 * erro_mediano, 2)) |>
-  select(modelo, ajuste, host, e) |> pivot_wider(names_from = host, values_from = e) |>
-  knitr::kable(caption = "Erro mediano de validação cruzada por host, campanha final (%)")
-tab("modelo-alternativas-limites-fabricante.csv") |> group_by(campanha) |> mutate(across(c(nvidia, amd), ~ v(100 * .x, 2))) |> ungroup() |>
-  knitr::kable(caption = "Limites dos caminhos por fabricante: erro mediano de validação cruzada de cada par (lp, lg), por fabricante (%)")
-tab("modelo-alternativas-robustez.csv") |> select(-escolhido_txt) |> knitr::kable(caption = "Robustez da seleção do v4: outras sementes de dobra, 10 dobras e critério pela média")
+```{r modelo-v5}
+s5 <- tab("modelo-v5-selecao.csv")
+s5 |> group_by(campanha) |> summarise(candidatos = n(), `equivalentes nas duas (pareada)` = sum(equivalente_nas_duas),
+  `equivalentes nas duas (regra do v4)` = sum(equivalente_regra_v4)) |> knitr::kable(caption = "Seleção v5: candidatos e equivalentes pelas duas regras")
+s5 |> group_by(campanha) |> slice_min(criterio, n = 10, with_ties = FALSE) |> ungroup() |>
+  transmute(campanha, modelo, parametros, `critério (%)` = v(100 * criterio, 2), `dif. para o melhor (%)` = v(100 * dif_melhor, 3),
+            `EP pareado (%)` = v(100 * ep_pareado_melhor, 3), `NVIDIA (%)` = v(100 * erro_nvidia, 2), `AMD (%)` = v(100 * erro_amd, 2), escolhido, escolhido_regra_v4) |>
+  knitr::kable(caption = "Os dez melhores candidatos em cada campanha")
+tab("modelo-v5-alternativas.csv") |> mutate(across(c(fin, ant, dfin, dant, efin, eant, pares), ~ v(100 * .x, 2))) |>
+  knitr::kable(caption = "Escolhido, regra do v4, v4, P3 original e protótipos: critério, diferença para o escolhido (EP pareado) e erro nos pares (%)")
+tab("modelo-v5-robustez.csv") |> knitr::kable(caption = "Robustez da regra: outras sementes de dobra, 10 dobras e critério pela média")
+tab("modelo-v5-fronteira.csv") |> mutate(across(where(is.numeric), ~ v(100 * .x, 3))) |> knitr::kable(caption = "Além da borda da grade: 9 classes e nó em 256 KiB (fora da seleção)")
+tab("modelo-v5-validacao.csv") |> knitr::kable(digits = 4, caption = "Teste nos pares, divisão inversa, 5 dobras e campanha de 28/10: escolhido, v4 e regra do v4")
+tab("modelo-v5-testes-wald.csv") |> summarise(configuracoes = n(), `rejeita f = n (p < 0,001)` = sum(p_primeira_igual_seguintes < .001, na.rm = TRUE),
+  `rejeita banda constante (p < 0,001)` = sum(p_banda_constante < .001, na.rm = TRUE), `coeficientes no limite` = sum(no_limite)) |>
+  knitr::kable(caption = "Wald com erro-padrão agrupado por job, nos coeficientes fora do limite")
+tab("modelo-v5-coeficientes.csv") |> filter(host == "poti2", memoria == "pinned", direcao == "H2D") |>
+  knitr::kable(digits = 2, caption = "Coeficientes do escolhido com IC95% por bootstrap de jobs: exemplo Poti2, pinned, CPU→GPU")
 ```
 
-**Interpretação do autor [REVISAR]:** O modelo é t = c0 + c_p·[B/K ≤ 16 KiB] + α(B/K)·K + B/β, com outra banda marginal a partir de 16 MiB: um custo fixo, um custo extra para pedaços pequenos, um custo por chamada que depende do tamanho de cada pedaço e os bytes divididos pela banda. O modelo só estatístico erra mais (`r nm("nMFErroAnovaUm")`% contra `r nm("nMFErroEsc")`%), mesmo com parâmetros de sobra, porque trata os tamanhos como categorias e não tem a forma física da cópia. Ter um custo por chamada para cada classe de pedaço muda a recomendação: o custo de dividir uma cópia depende do tamanho do pedaço, não só do número de chamadas. O modelo vale na faixa medida (1 KiB a 256 MiB, até 64 chamadas); a pior configuração é `r nm("nMFPiorConf")`, com `r nm("nMFPiorErro")`%, e a causa física do degrau não foi confirmada.
+**Interpretação do autor [REVISAR]:** O modelo é t = Σ_s [B/K ∈ s]·(f_s + (K − 1)·n_s) + B/β(B), com a banda em 5 trechos (nós em 1, 4, 16 e 64 MiB): o custo da primeira chamada e o de cada chamada seguinte, que dependem do tamanho de cada pedaço, e os bytes divididos pela banda. O modelo só estatístico erra mais (`r nm("nMFErroAnovaUm")`% contra `r nm("nVCTeste")`%), mesmo com parâmetros de sobra, porque trata os tamanhos como categorias e não tem a forma física da cópia. Ter um custo por chamada para cada classe de pedaço muda a recomendação: o custo de dividir uma cópia depende do tamanho do pedaço, não só do número de chamadas. O modelo vale na faixa medida (1 KiB a 256 MiB, até 64 chamadas); a pior configuração é `r nm("nVCPiorConf")`, com `r nm("nVCPiorErro")`%, e a causa física do degrau não foi confirmada.
 
 # 7c. Testes registrados antes da coleta: o limiar do pedaço (A2) e as versões do benchmark (A6)
 

@@ -36,25 +36,33 @@ líder se distingue do 2º em 134 das 160 condições; nas outras 26 a diferenç
 
 ## 5. Por que este modelo?
 
-O modelo físico t = c0 + α(B/K)·K + B/β tem custo fixo, custo por chamada e banda. Com α único (3 parâmetros), os
-resíduos tinham forma: o custo por chamada muda com o tamanho do pedaço. Com α em seis classes, o erro cai para 1,3%,
-mas fica em 4,8% nas AMD. Os resíduos apontaram uma família de termos físicos: o custo da primeira chamada em cada
-caminho que o runtime usa (pedaços pequenos e grandes), o α em mais classes e uma banda que muda com o tamanho total.
+O tempo de uma cópia é t = Σₛ [B/K ∈ s]·(fₛ + (K−1)·nₛ) + B/β(B): em cada classe s do tamanho do pedaço B/K, o custo
+da primeira chamada (fₛ) e o de cada chamada seguinte (nₛ), mais os bytes divididos por uma banda que muda com o
+tamanho total (nós em 1, 4, 16 e 64 MiB). São 21 parâmetros por configuração. Com α único (3 parâmetros), os resíduos
+tinham forma: o custo por chamada muda com o tamanho do pedaço; com α em seis classes, o erro cai para 1,3%,
+mas fica em 4,8% nas AMD.
 
-Para não escolher pelo mesmo dado em que meço o erro, a escolha foi feita só nos jobs de ajuste, por validação cruzada
-em cinco dobras de jobs, com o mesmo peso para NVIDIA e AMD, entre 1.152 candidatos. Candidatos com banda acima do
-enlace ou α negativo saem. Refeita do zero na campanha de 28/10, a seleção dá o mesmo melhor modelo; fiquei com o mais
-simples a até um erro-padrão dele nas duas campanhas: 13 parâmetros por configuração.
+Como escolhi: registrei o protocolo antes de calcular (docs/revisao/PROTOCOLO-V5-20261207.md). São 1.211
+candidatos de três famílias (a do modelo anterior, a de primeira chamada e chamadas seguintes por classe e
+11 protótipos de outras formas), todos ajustados com as restrições físicas (banda até a do enlace, custos
+≥ 0). A escolha usa só os jobs de ajuste, por validação cruzada em dobras de jobs, com o mesmo peso para NVIDIA e AMD,
+e é refeita do zero na campanha de 28/10. Fico com o de menos parâmetros entre os que ficam a até um erro-padrão
+pareado do melhor nas duas campanhas (Hastie, Tibshirani e Friedman, sec. 7.10). Só um passou, e ele é o melhor nas
+duas: 1,26% contra 1,48% do v4 (EP pareado da diferença 0,02).
 
-Nos jobs que não entraram na escolha nem no ajuste, o modelo erra 0,92% (NVIDIA 0,8%, AMD 1,7%), e prevê a campanha de
-28/10 com 1,2%. Como referência, prever cada job pela mediana da própria condição erra 0,49%: é a previsibilidade entre
-jobs, não um limite. O modelo fica a 1,7 vez isso por configuração, em mediana.
+Por que mudei a regra (R-035): a seleção do v4 usava o erro-padrão do critério do melhor. Como todos os candidatos são
+avaliados nos mesmos jobs, o certo é o erro-padrão da diferença, que é menor. Relato as duas: pela regra antiga, o
+escolhido seria o mesmo modelo com 7 classes (19 parâmetros), que erra
+0,72% nos pares.
 
-É o melhor possível? Não afirmo isso. Testei 13 outras formas no mesmo protocolo, com uma regra fixada antes de rodar:
-custo por chamada contínuo no tamanho do pedaço (erra três vezes mais: nas AMD o custo cai em degrau entre 16 e
-64 KiB), banda saturante (pior), primeira chamada separada das seguintes (um pouco melhor, mas a menos de um
-erro-padrão e com 17 parâmetros). Nenhuma o superou por mais de um erro-padrão nas duas campanhas. É o melhor candidato
-admissível entre as famílias testadas.
+Resultado nos jobs que não entraram na escolha nem no ajuste: 0,72% (IC95% 0,70–0,74%;
+NVIDIA 0,7%, AMD 1,5%), contra 0,92% do v4; na campanha de 28/10, 1,0%.
+Como referência, prever cada job pela mediana da própria condição erra 0,49%: é a previsibilidade entre
+jobs, não um limite. O modelo fica a 1,4 vezes isso por configuração, em mediana.
+
+É o melhor possível? Não afirmo isso. É o melhor entre os candidatos do protocolo registrado. Fora da grade, com 9
+classes ou um nó a mais na banda, o erro cai ainda alguns centésimos de ponto (−0,019 e
+−0,012 na final). Não estendi a grade depois de ver isso.
 
 ## 6. O que significam os ICs?
 

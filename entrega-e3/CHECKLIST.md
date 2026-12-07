@@ -283,3 +283,26 @@ Detalhe por achado (arquivo/seção, regra, evidência, correção, estado) em `
 - `construir.sbatch` não passava `SLURM_CPUS_PER_TASK` (env -i): corrigido.
 - R-034: a comparação com Boyer et al. (só nos documentos internos) saiu.
 - Fica com o Henrique (R-030): os `\rascunho` e `[REVISAR]` e a reescrita das conclusões com as palavras dele.
+
+## Item 56 (07/12): protocolo v5 da escolha do modelo (R-032, R-035, R-037) — pronto para revisão
+
+- Protocolo registrado antes de qualquer conta: `docs/revisao/PROTOCOLO-V5-20261207.md` (commit 0b3a215).
+- `entrega-e3/R/modelo_v5.R` (no build, depois de `modelo_final.R`) e `entrega-e3/R/modelo_comum.R` (funções comuns):
+  1.211 candidatos (família v4, família primeira chamada/chamadas seguintes por classe, protótipos), estimador único
+  com as restrições físicas, validação cruzada em 5 dobras de jobs nos ímpares, refeita na campanha de 28/10, regra de
+  1 EP pareado; a regra do v4 é relatada ao lado (R-035).
+- Escolhido: primeira chamada e chamadas seguintes em 8 classes, banda em 5 trechos (21
+  parâmetros por configuração); o melhor nas duas campanhas e o único equivalente nas duas. Pares: 0,72% (IC95%
+  0,70–0,74%), contra 0,92% do v4; 28/10: 1,0%.
+- Robustez: o mesmo escolhido em 5 de 5 variantes. Fronteira: 9 classes e um nó em 256 KiB erram
+  centésimos de ponto a menos (mais que 1 EP pareado); a grade registrada não foi estendida.
+- Inferência: IC por bootstrap de jobs (4.000 reamostragens, com as restrições), Wald CR1 nos coeficientes fora do
+  limite (f = n rejeitada em 44 de 44; banda constante em 44).
+- R-037 resolvido por desenho: `modelo_alternativas.R` e as tabelas dele saíram; a Tabela 9 (`modelo-v5-alternativas.tex`)
+  separa o critério de validação cruzada (duas campanhas) do erro nos pares (só depois da escolha).
+- `validacao_modelo.R` passou a validar o escolhido (com o v4 como comparação); figuras M8 a M13s feitas por
+  `modelo_v5.R`. Bug achado e corrigido antes do relatório: na previsão dos pares, `tibble()` reusava as colunas
+  recém-criadas; trava nova exige que o v4 por essa função reproduza o erro do `modelo_final.R`.
+- Textos: Seção 5 (corpo em 15 páginas), complementar (escolha, regra, robustez e fronteira, inferência, exemplo,
+  diagnóstico), caderno, slides 5 e 8, cola, resumo e conclusões (só fórmula e macros no `\rascunho`).
+- Fica com o Henrique (R-030): os `\rascunho` e `[REVISAR]`.
