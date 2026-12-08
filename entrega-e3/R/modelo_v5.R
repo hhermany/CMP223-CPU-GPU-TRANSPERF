@@ -68,6 +68,41 @@ por_campanha <- function(semente = 20261205, nd = 5) lapply(c(final = "final", `
 t0 <- Sys.time()
 P0 <- por_campanha()
 cat("V5_AVALIADOS", length(cand), "candidatos nas duas campanhas em", format(round(Sys.time() - t0)), "\n")
+
+# ---------------------------------------------------------------------------------------------------------------
+# R-041: registro e conferência do NNLS. Cada ajuste restrito já é verificado em ajusta() (convergência sem atingir
+# maxit, coeficientes finitos, KKT do problema completo abaixo de TOL_KKT); qualquer falha para o build. Aqui: o resumo
+# de todos os ajustes da seleção e uma conferência por outra implementação (L-BFGS-B de optim(), com limites) em
+# 20 pares candidato × configuração sorteados, ajustados com todos os jobs aprovados.
+nn <- do.call(rbind, lapply(P0, function(p) do.call(rbind, lapply(p$R, `[[`, "nnls"))))
+nnls_res <- tibble(ajustes = sum(nn[, "ajustes"]), iteracoes_max = max(nn[, "iteracoes_max"]), kkt_max = max(nn[, "kkt_max"]),
+                   tolerancia_kkt = TOL_KKT, atingiram_maxit = 0L, coeficientes_indefinidos = 0L)
+set.seed(20261210)
+cfg_l <- unidades(fin_todos, "config"); ids_c <- which(map_lgl(cand, function(c) is.null(c$md$nivel) && !isTRUE(c$md$sat) && is.null(c$md$perda)))
+amostra <- tibble(i = sample(ids_c, 20, replace = TRUE), u = sample(names(cfg_l), 20, replace = TRUE))
+indep <- bind_rows(pmap_l(seq_len(nrow(amostra)), function(r) {
+  c <- cand[[amostra$i[r]]]; g <- cfg_l[[amostra$u[r]]]; X <- c$md$X(g); L0 <- L0_de(g); nm <- colnames(X)
+  w <- 1 / ave(g$us, paste(g$bytes, g$k), FUN = sd)^2; b1 <- ajusta(X, g$us, w, TRUE, L0)
+  yy <- g$us - L0 * rowSums(X[, e_s(nm), drop = FALSE]); sw <- sqrt(w); Xw <- X * sw; yw <- yy * sw
+  sc <- sqrt(colSums(Xw^2)); sc[sc == 0] <- 1; Xs <- sweep(Xw, 2, sc, "/"); lb <- limitada(nm, TRUE)
+  f <- function(t) sum((yw - Xs %*% t)^2); gr <- function(t) -2 * drop(crossprod(Xs, yw - Xs %*% t))
+  o <- optim(rep(0, ncol(Xs)), f, gr,   # parte do zero, não da solução do NNLS
+              method = "L-BFGS-B", lower = ifelse(lb, 0, -Inf),
+             control = list(maxit = 20000, factr = 1, pgtol = 0))
+  b2 <- o$par / sc; p1 <- prediz(X, b1, TRUE, L0); p2 <- prediz(X, b2, TRUE, L0)
+  tibble(candidato = c$nome, configuracao = amostra$u[r], colunas = ncol(X), sq_nnls = sum((yw - Xw %*% b1)^2), sq_lbfgsb = o$value,
+         dif_relativa_sq = (o$value - sum((yw - Xw %*% b1)^2)) / sum((yw - Xw %*% b1)^2), dif_max_previsao = max(abs(p2 / p1 - 1)),
+         convergiu_lbfgsb = o$convergence == 0) }))
+write_csv(bind_cols(nnls_res, tibble(conferencia_pares = nrow(indep), conferencia_dif_sq_min = min(indep$dif_relativa_sq),
+                    conferencia_dif_previsao_max = max(indep$dif_max_previsao))), file.path(tab, "modelo-v5-nnls.csv"))
+write_csv(indep, file.path(tab, "modelo-v5-nnls-conferencia.csv"))
+# o NNLS nunca fica acima do L-BFGS-B (que parte de outro ponto e para pela própria tolerância) além do arredondamento
+stopifnot(all(indep$dif_relativa_sq > -1e-8))
+cat("V5_NNLS", nnls_res$ajustes, "ajustes restritos na seleção; todos convergiram (0 em maxit, 0 coeficientes indefinidos);",
+    "iterações máx.", nnls_res$iteracoes_max, "; resíduo KKT máx.", signif(nnls_res$kkt_max, 3), "(tolerância", TOL_KKT, ")\n")
+cat("V5_NNLS_INDEPENDENTE", nrow(indep), "pares candidato × configuração contra L-BFGS-B: diferença relativa da soma de quadrados de",
+    signif(min(indep$dif_relativa_sq), 3), "a", signif(max(indep$dif_relativa_sq), 3), "; previsão difere no máximo",
+    signif(max(indep$dif_max_previsao), 3), "\n")
 # conferência: as mesmas dobras do v4 (o v4 com restrições é admissível e dá o mesmo critério da seleção v4)
 sel4 <- read_csv(file.path(tab, "modelo-final-selecao.csv"), show_col_types = FALSE) |> filter(escolhido)
 stopifnot(abs(crit(P0$final$R[[id_v4]]$err, P0$final$nv) - sel4$criterio[startsWith(sel4$campanha, "final")]) < 1e-9,
@@ -123,7 +158,7 @@ rob <- bind_rows(rob_lin(G0, "registrada: dobras com semente 20261205, 5 dobras,
 for (v in list(list(1, 5), list(2, 5), list(3, 5), list(20261205, 10))) {
   Pv <- por_campanha(v[[1]], v[[2]]); rob <- bind_rows(rob, rob_lin(regra(Pv), sprintf("dobras com semente %s, %d dobras", v[[1]], v[[2]]))); rm(Pv); invisible(gc()) }
 write_csv(rob, file.path(tab, "modelo-v5-robustez.csv"))
-cat("V5_ROBUSTEZ", sum(rob$igual_ao_registrado), "de", nrow(rob), "variantes escolhem o mesmo modelo\n")
+cat("V5_ROBUSTEZ", sum(rob$igual_ao_registrado[-1]), "de", nrow(rob) - 1, "variantes (além da regra registrada, 1ª linha de modelo-v5-robustez.csv) escolhem o mesmo modelo\n")
 ext_c <- list(list(nome = "P3 com 9 classes (16 MiB separado de 64 MiB ou mais), banda em 5 trechos", par = 2 * 9 + 5, md = list(X = function(g) X_p3(g, 9, unname(NOS)))),
               list(nome = "P3 com 8 classes, banda em 6 trechos (mais um nó em 256 KiB)", par = 2 * 8 + 6, md = list(X = function(g) X_p3(g, 8, c(2^18, unname(NOS))))))
 fronteira <- bind_rows(lapply(names(P0), function(cp) { p <- P0[[cp]]; cbE <- G0$tab[[cp]]$cbm[ESC, ]
@@ -286,8 +321,8 @@ pe <- ggplot(pts, aes(100 * med, modelo)) + geom_jitter(height = .15, width = 0,
   geom_text(data = cmp, aes(100 * erro_mediano, label = paste0(virg(100 * erro_mediano), "% · ", fmtn(parametros), " parâmetros")), hjust = -0.15, vjust = -0.7, size = 2.5) +
   scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .12))) + labs(x = "erro de previsão nos jobs fora do ajuste (%)", y = NULL, caption = NULL) +
   tema_cmp223(8.5) + theme(axis.text = element_text(size = 7.5), axis.title = element_text(size = 8))
-ggsave(file.path(fig, "M9-escolha-do-modelo.pdf"), pe, width = 5.4, height = 2.9)
-ggsave(file.path(fig, "M9-escolha-do-modelo.png"), pe, width = 5.4, height = 2.9, dpi = 200)
+ggsave(file.path(fig, "M9-escolha-do-modelo.pdf"), pe, width = 5.4, height = 2.65)
+ggsave(file.path(fig, "M9-escolha-do-modelo.png"), pe, width = 5.4, height = 2.65, dpi = 200)
 
 # ---------------------------------------------------------------------------------------------------------------
 # Tabela do material complementar: o escolhido, o da regra do v4, o melhor da família do v4, o v4, o P3 original e os
@@ -319,6 +354,7 @@ writeLines(c("% Gerado por entrega-e3/R/modelo_v5.R a partir de modelo-v5-seleca
 # ---------------------------------------------------------------------------------------------------------------
 # Valores citados no texto (prefixo nVC)
 pct <- function(x, d = 1) virg(100 * x, d)
+cient <- function(x) { if (x == 0) return("0"); e <- floor(log10(abs(x))); paste0("$", sub("\\.", "{,}", sprintf("%.1f", x / 10^e)), " \\times 10^{", e, "}$") }
 v5 <- function(rot) val[val$validacao == rot, ]
 co <- coefs; bnd <- co |> filter(tipo == "banda do trecho (GB/s)") |> mutate(frac = est / enlace)
 fn <- co |> filter(tipo != "banda do trecho (GB/s)") |> mutate(fab = ifelse(host %in% amd, "amd", "nvidia"))
@@ -340,6 +376,9 @@ mac <- tribble(~macro, ~valor,
   "nVCEpParVQuatroFin", pct(sd(G0$tab$final$cbm[id_v4, ] - G0$tab$final$cbm[ESC, ]), 2), "nVCEpParVQuatroAnt", pct(sd(G0$tab$`28/10`$cbm[id_v4, ] - G0$tab$`28/10`$cbm[ESC, ]), 2),
   "nVCRegraVQuatroFin", pct(G0$tab$final$cr[G0$esc4], 2), "nVCRegraVQuatroAnt", pct(G0$tab$`28/10`$cr[G0$esc4], 2),
   "nVCPTresFin", pct(G0$tab$final$cr[id_p3], 2), "nVCPTresAnt", pct(G0$tab$`28/10`$cr[id_p3], 2),
+  "nVCNnlsAjustes", fmtn(as.integer(nnls_res$ajustes)), "nVCNnlsItMax", as.character(nnls_res$iteracoes_max), "nVCKktMax", cient(nnls_res$kkt_max),
+  "nVCKktTol", cient(TOL_KKT), "nVCLbfgsN", as.character(nrow(indep)), "nVCLbfgsDif", cient(max(abs(indep$dif_relativa_sq))),
+  "nVCPTresTeste", pct(tt$pares[tt$i == id_p3], 2), "nVCPTresClasses", as.character(cand[[id_p3]]$ncl),
   "nVCEquivalentes", as.character(sum(G0$eq)), "nVCEquivalentesVQuatro", as.character(sum(G0$eq4)),
   "nVCRobIgual", as.character(sum(rob$igual_ao_registrado[-1])), "nVCRobN", as.character(nrow(rob) - 1),   # sem a linha da própria regra registrada
   "nVCRobMedia", if (rob$igual_ao_registrado[rob$variante == "critério pela média do erro"]) "o mesmo" else tex_esc(rob$escolhido[rob$variante == "critério pela média do erro"]),

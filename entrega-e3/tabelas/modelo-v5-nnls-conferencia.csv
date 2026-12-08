@@ -1,0 +1,21 @@
+candidato,configuracao,colunas,sq_nnls,sq_lbfgsb,dif_relativa_sq,dif_max_previsao,convergiu_lbfgsb
+"v4: cópia pequena até 256 KiB, caminho grande desde 1 MiB, α em 8 classes, nós em 1 MiB",saude pinned H2D,13,8857.203535381801,8857.203535381792,-1.0268418221843689e-15,3.2165079488777337e-9,TRUE
+"v4: cópia pequena até 1 KiB, caminho grande desde 1 MiB, α em 6 classes, nós em 1+4+16 MiB",lunaris pinned H2D,13,8443.145373972935,8443.145373972937,2.1543978256647358e-16,4.050968227531371e-9,TRUE
+"v4: caminho grande desde 256 KiB, α em 7 classes, nós em 1+4+16 MiB",poti2 pageable H2D,13,14790.129881798513,14790.129881798517,2.4597341850045515e-16,1.930731574617539e-9,TRUE
+"v4: cópia pequena até 64 KiB, α em 6 classes, nós em 1 MiB",grace2 pageable D2H,10,27654.329039444292,27654.329039444274,-6.577593695914195e-16,8.862410805221543e-10,TRUE
+"v4: cópia pequena até 4 KiB, caminho grande desde 256 KiB, α em 7 classes, banda única",lunaris pinned D2H,11,7946.655128136422,7946.655128136416,-6.867000168808494e-16,8.513003635357563e-9,FALSE
+"v4: cópia pequena até 1 KiB, caminho grande desde 1 MiB, α em 7 classes, nós em 4+64 MiB",saude pinned H2D,13,2055.8812350385138,2055.8812350385106,-1.5483537676949592e-15,3.3120184372847916e-10,FALSE
+"v4: cópia pequena até 1 KiB, caminho grande desde 4 MiB, α em 7 classes, nós em 64 MiB",draco3 pinned D2H,12,6330.932150941487,6330.93215094146,-4.16610788468055e-15,1.836901297735949e-9,FALSE
+"v4: cópia pequena até 64 KiB, caminho grande desde 256 KiB, α em 8 classes, nós em 1+4 MiB",grace2 pageable H2D,14,762943.3724172149,762943.372417215,1.5258710677058374e-16,1.9814377028026797e-8,TRUE
+"v4: cópia pequena até 256 KiB, α em 7 classes, nós em 1 MiB",blaise pageable D2H,11,1168.3526287028046,1168.3526287028071,2.1407153700270085e-15,4.689861388129657e-9,TRUE
+"v4: cópia pequena até 64 KiB, caminho grande desde 1 MiB, α em 8 classes, nós em 1+16 MiB",beagle pinned D2H,14,1094.6812194826591,1094.6812194826641,4.569568538058166e-15,4.145103926767035e-9,TRUE
+"v4: cópia pequena até 16 KiB, α em 6 classes, nós em 1+4+16 MiB",beagle pinned H2D,12,1582.6060226990799,1582.6060226990826,1.7240450662922725e-15,2.3878854449321807e-9,TRUE
+"v4: cópia pequena até 64 KiB, caminho grande desde 1 MiB, α em 8 classes, nós em 64 MiB",saude pageable H2D,13,11516.189726888573,11516.189726888571,-1.5795062834878359e-16,2.851341496246107e-9,TRUE
+"v4: cópia pequena até 16 KiB, caminho grande desde 1 MiB, α em 6 classes, nós em 16 MiB",draco3 pageable D2H,11,40694.1101327775,40694.11013277741,-2.324352312306691e-15,8.349509972305214e-10,FALSE
+"v4: caminho grande desde 256 KiB, α em 7 classes, nós em 1+16+64 MiB",draco3 pageable D2H,13,22354.566732262323,22354.566732262334,4.882195460099901e-16,3.572317330835517e-9,TRUE
+"v4: cópia pequena até 16 KiB, caminho grande desde 4 MiB, α em 7 classes, nós em 1+4+16 MiB",cidia pageable D2H,14,2370.1940007922844,2370.1940007923017,7.290710940922692e-15,1.5894966010066014e-8,TRUE
+"v4: α em 8 classes, nós em 4+64 MiB",cidia pinned D2H,12,8762.28329744517,8762.283297445098,-8.303723318675266e-15,3.0899093284020296e-9,TRUE
+"v4: caminho grande desde 4 MiB, α em 6 classes, nós em 4+64 MiB",blaise pinned H2D,11,15815.878059359007,15815.878059359009,1.150103330791346e-16,7.748699459853015e-10,FALSE
+"v4: cópia pequena até 4 KiB, caminho grande desde 1 MiB, α em 6 classes, nós em 1+4+64 MiB",grace2 pinned H2D,13,8625.528470986252,8625.528470986317,7.591838430296592e-15,7.026319526204361e-10,TRUE
+"v4: cópia pequena até 16 KiB, caminho grande desde 1 MiB, α em 7 classes, nós em 1 MiB",beagle pinned H2D,12,1491.245077281676,1491.245077281668,-5.3365330499662385e-15,1.92351712335892e-9,FALSE
+"v4: cópia pequena até 1 KiB, caminho grande desde 1 MiB, α em 6 classes, nós em 1+4+16 MiB",poti2 pinned D2H,13,15639.660277503197,15639.66027750321,8.141433764476725e-16,1.6216533671453703e-9,FALSE

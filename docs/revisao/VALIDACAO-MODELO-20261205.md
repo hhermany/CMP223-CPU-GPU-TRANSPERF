@@ -5,8 +5,8 @@ o modelo adequado que funcione em ambos" (NVIDIA e AMD). "Chegamos no limite? Es
 o ótimo."
 
 Resposta curta (revista em 07/12, protocolo v5, achados R-032, R-035 e R-037): o modelo escolhido é o melhor entre os
-1.211 candidatos do protocolo registrado antes do cálculo (`docs/revisao/PROTOCOLO-V5-20261207.md`); não se afirma
-que seja o melhor modelo possível em sentido geral. É t = Σₛ [B/K ∈ s]·(fₛ + (K−1)·nₛ) + B/β(B), com 8
+1.211 candidatos do protocolo registrado antes do cálculo (`docs/revisao/PROTOCOLO-V5-20261207.md`); é o melhor
+candidato dentro da grade e do protocolo registrados, e está na borda da grade. É t = Σₛ [B/K ∈ s]·(fₛ + (K−1)·nₛ) + B/β(B), com 8
 classes de pedaço e banda em 5 trechos (21 parâmetros por configuração), ajustado com as restrições
 físicas. Erra 0,72% nos jobs que não entraram na escolha nem no ajuste (IC95% 0,70–0,74%;
 NVIDIA 0,7%, AMD 1,5%), contra 0,92% do v4, e 1,0% na campanha de 28/10.
@@ -23,10 +23,20 @@ em mediana. Tudo sai do pipeline (`modelo_final.R`, `modelo_v5.R`, `validacao_mo
 - Resultado da seleção: o escolhido é o melhor nas duas campanhas (1,26% e 1,10%) e o único equivalente
   nas duas pela regra pareada; o v4 fica 0,23 e 0,15 pontos acima (EP pareado
   0,02 e 0,02).
-- Robustez: mesmo escolhido em 5 de 5 variantes (sementes 1, 2, 3; 10 dobras; critério pela média).
+- Robustez: mesmo escolhido em 5 de 5 variantes (sementes 1, 2, 3; 10 dobras; critério pela média), além da regra
+  registrada, que é a 1ª linha de modelo-v5-robustez.csv (por isso o CSV tem 6 linhas; R-040).
+- R-039: os pares não participaram da seleção numérica, mas a família P3 entrou por uma análise exploratória anterior
+  (R-032) que já tinha visto um P3 nos pares (0,83%); o protocolo v5 foi registrado depois disso. O resultado v5 é
+  uma confirmação condicionada, não uma comparação confirmatória independente; a seleção refeita em 28/10 é
+  replicação adicional, mas não apaga o caminho bifurcado.
 - Fronteira: 9 classes (−0,019 pontos na final, EP 0,015) e um nó em 256 KiB
   (−0,012, EP 0,007) erram um pouco menos, por mais de 1 EP pareado. A grade registrada não
   foi estendida depois de ver isso; fica declarado.
+- NNLS (R-041): 651.420 ajustes restritos verificados no build (convergência, coeficientes finitos, KKT com
+  tolerância 1e-6): todos convergiram, no máximo 24 iterações, resíduo KKT máximo 1,6e-15; contra L-BFGS-B em 20 pares
+  sorteados, mesma soma de quadrados (diferença relativa ≤ 8,3e-15).
+- Fronteira (R-042): os vizinhos além da borda foram avaliados depois da escolha e não fazem parte dos 1.211; a borda
+  indica possível subajuste da grade; o modelo não foi trocado sem novo protocolo.
 - Inferência: 14 de 924 coeficientes no limite; Wald CR1 rejeita f = n em 44 e banda constante
   em 44 das 44 configurações; cobertura do IP95 nos pares 94,3%.
 - As seções a partir de "Histórico" descrevem a versão 4 e ficam como registro.

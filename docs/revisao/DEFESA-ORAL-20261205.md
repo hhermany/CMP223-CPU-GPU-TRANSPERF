@@ -60,7 +60,12 @@ NVIDIA 0,7%, AMD 1,5%), contra 0,92% do v4; na campanha de 28/10, 1,0%.
 Como referência, prever cada job pela mediana da própria condição erra 0,49%: é a previsibilidade entre
 jobs, não um limite. O modelo fica a 1,4 vezes isso por configuração, em mediana.
 
-É o melhor possível? Não afirmo isso. É o melhor entre os candidatos do protocolo registrado. Fora da grade, com 9
+Ressalva que eu mesmo digo (R-039): os pares não entraram na seleção numérica dos 1.211 candidatos, mas a família
+escolhida entrou no protocolo porque uma análise exploratória anterior (R-032) já tinha visto um modelo dela nos
+pares (0,83%). O protocolo foi registrado depois disso. Então o 0,72% é uma confirmação condicionada, não uma prova
+cega; a seleção refeita do zero na campanha de 28/10 é replicação adicional, mas não apaga esse caminho.
+
+É o melhor candidato dentro da grade e do protocolo registrados, e só isso se afirma. Fora da grade, com 9
 classes ou um nó a mais na banda, o erro cai ainda alguns centésimos de ponto (−0,019 e
 −0,012 na final). Não estendi a grade depois de ver isso.
 

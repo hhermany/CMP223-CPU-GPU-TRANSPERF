@@ -374,7 +374,7 @@ bas |> slice_max(razao_mediana, n = 5) |> transmute(host, memoria, direcao, `mod
 fig("V1-validacao-modelo-por-host.png")
 ```
 
-Escolha pelo protocolo v5 (07/12; registrado antes do cálculo em `docs/revisao/PROTOCOLO-V5-20261207.md`; `entrega-e3/R/modelo_v5.R`; R-032, R-035, R-037): 1.211 candidatos (família do v4, família primeira chamada/chamadas seguintes por classe e 11 protótipos), todos com as restrições físicas no ajuste; validação cruzada em 5 dobras de jobs nos ímpares, refeita do zero na campanha de 28/10; regra: o de menos parâmetros entre os que ficam a até 1 EP pareado (bootstrap pareado de jobs) do melhor nas duas campanhas. A regra do v4 (1 EP do critério do melhor) é relatada ao lado. Os jobs pares não entram na escolha; ressalva: os pares de um P3 (7 classes, banda em 3 trechos) já tinham sido vistos na rodada R-032, antes deste protocolo, e a evidência livre desse viés é a seleção refeita na campanha de 28/10.
+Escolha pelo protocolo v5 (07/12; registrado antes do cálculo em `docs/revisao/PROTOCOLO-V5-20261207.md`; `entrega-e3/R/modelo_v5.R`; R-032, R-035, R-037): 1.211 candidatos (família do v4, família primeira chamada/chamadas seguintes por classe e 11 protótipos), todos com as restrições físicas no ajuste; validação cruzada em 5 dobras de jobs nos ímpares, refeita do zero na campanha de 28/10; regra: o de menos parâmetros entre os que ficam a até 1 EP pareado (bootstrap pareado de jobs) do melhor nas duas campanhas. A regra do v4 (1 EP do critério do melhor) é relatada ao lado. Os pares não participaram da seleção numérica dos 1.211 candidatos. Entretanto, a inclusão da família P3 foi motivada por uma análise exploratória anterior (R-032) que já tinha observado o erro nos pares de um P3 (7 classes, banda em 3 trechos), e o protocolo v5 foi registrado depois dessa observação: o resultado v5 é uma confirmação condicionada dessa hipótese, apoiada pela replicação por validação cruzada na campanha de 28/10, que não apaga o caminho bifurcado (R-039). O escolhido é o melhor candidato dentro da grade e do protocolo registrados e está na borda da grade; os vizinhos além da borda (9 classes; nó em 256 KiB) erram menos por mais de 1 EP pareado, foram avaliados depois da escolha e ficam como limitação exploratória (R-042).
 
 ```{r modelo-v5}
 s5 <- tab("modelo-v5-selecao.csv")
@@ -386,7 +386,8 @@ s5 |> group_by(campanha) |> slice_min(criterio, n = 10, with_ties = FALSE) |> un
   knitr::kable(caption = "Os dez melhores candidatos em cada campanha")
 tab("modelo-v5-alternativas.csv") |> mutate(across(c(fin, ant, dfin, dant, efin, eant, pares), ~ v(100 * .x, 2))) |>
   knitr::kable(caption = "Escolhido, regra do v4, v4, P3 original e protótipos: critério, diferença para o escolhido (EP pareado) e erro nos pares (%)")
-tab("modelo-v5-robustez.csv") |> knitr::kable(caption = "Robustez da regra: outras sementes de dobra, 10 dobras e critério pela média")
+tab("modelo-v5-robustez.csv") |> knitr::kable(caption = "Robustez: a regra registrada (1ª linha) e as 5 variantes (outras sementes de dobra, 10 dobras, critério pela média)")
+tab("modelo-v5-nnls.csv") |> knitr::kable(caption = "NNLS (R-041): ajustes restritos da seleção, iterações, resíduo KKT máximo e conferência contra L-BFGS-B")
 tab("modelo-v5-fronteira.csv") |> mutate(across(where(is.numeric), ~ v(100 * .x, 3))) |> knitr::kable(caption = "Além da borda da grade: 9 classes e nó em 256 KiB (fora da seleção)")
 tab("modelo-v5-validacao.csv") |> knitr::kable(digits = 4, caption = "Teste nos pares, divisão inversa, 5 dobras e campanha de 28/10: escolhido, v4 e regra do v4")
 tab("modelo-v5-testes-wald.csv") |> summarise(configuracoes = n(), `rejeita f = n (p < 0,001)` = sum(p_primeira_igual_seguintes < .001, na.rm = TRUE),

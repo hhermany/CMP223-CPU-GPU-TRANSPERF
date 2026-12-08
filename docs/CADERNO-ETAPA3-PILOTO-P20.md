@@ -1426,3 +1426,15 @@ Pergunta: o modelo chegou no limite? Protocolo e resultado em `docs/revisao/VALI
   depois de criar a coluna `prev`, e `prev[te]` indexava a coluna (já filtrada) com o vetor lógico do grupo inteiro.
   Corrigido; trava nova: o v4 por `preve()` reproduz o erro nos pares do `modelo_final.R` (0,916%).
 - R-037 resolvido por desenho: `modelo_alternativas.R` e as tabelas dele saíram do build.
+
+## 07/12 (noite) — Revisão do v5: R-039 a R-042 (build 843657)
+
+- R-041: verificação formal do NNLS no build. 651.420 ajustes restritos da seleção: todos convergiram (0 em maxit,
+  0 coeficientes indefinidos), no máximo 24 iterações, resíduo KKT máximo 1,6e-15 (tolerância 1e-6). Contra L-BFGS-B
+  em 20 pares sorteados: soma de quadrados igual até 8,3e-15 relativo. O resultado da seleção não muda.
+- R-040: o revisor leu "6 de 6" no log; o certo é 5 de 5 variantes, além da regra registrada (1ª linha do CSV). Log
+  corrigido.
+- R-039: texto passa a tratar o v5 como confirmação condicionada: os pares não entraram na seleção numérica, mas a
+  família P3 entrou por análise exploratória que já tinha visto os pares de um P3 (R-032).
+- R-042: "melhor candidato dentro da grade e do protocolo registrados"; a borda da grade indica possível subajuste.
+- Modelo, números e figuras do v5 iguais aos do build 843641 (a não ser a altura da M9).

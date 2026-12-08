@@ -294,15 +294,46 @@ Detalhe por achado (arquivo/seção, regra, evidência, correção, estado) em `
 - Escolhido: primeira chamada e chamadas seguintes em 8 classes, banda em 5 trechos (21
   parâmetros por configuração); o melhor nas duas campanhas e o único equivalente nas duas. Pares: 0,72% (IC95%
   0,70–0,74%), contra 0,92% do v4; 28/10: 1,0%.
-- Robustez: o mesmo escolhido em 5 de 5 variantes. Fronteira: 9 classes e um nó em 256 KiB erram
+- Robustez: o mesmo escolhido em 5 de 5 variantes (além da regra registrada, que é a 1ª linha do CSV). Fronteira: 9 classes e um nó em 256 KiB erram
   centésimos de ponto a menos (mais que 1 EP pareado); a grade registrada não foi estendida.
 - Inferência: IC por bootstrap de jobs (4.000 reamostragens, com as restrições), Wald CR1 nos coeficientes fora do
   limite (f = n rejeitada em 44 de 44; banda constante em 44).
 - R-037 resolvido por desenho: `modelo_alternativas.R` e as tabelas dele saíram; a Tabela 9 (`modelo-v5-alternativas.tex`)
-  separa o critério de validação cruzada (duas campanhas) do erro nos pares (só depois da escolha).
+  separa o critério de validação cruzada (duas campanhas) do erro nos pares (fora da seleção numérica; ver R-039).
 - `validacao_modelo.R` passou a validar o escolhido (com o v4 como comparação); figuras M8 a M13s feitas por
   `modelo_v5.R`. Bug achado e corrigido antes do relatório: na previsão dos pares, `tibble()` reusava as colunas
   recém-criadas; trava nova exige que o v4 por essa função reproduza o erro do `modelo_final.R`.
 - Textos: Seção 5 (corpo em 15 páginas), complementar (escolha, regra, robustez e fronteira, inferência, exemplo,
   diagnóstico), caderno, slides 5 e 8, cola, resumo e conclusões (só fórmula e macros no `\rascunho`).
 - Fica com o Henrique (R-030): os `\rascunho` e `[REVISAR]`.
+
+## Item 57 (07/12): correções da revisão do v5 (R-039, R-040, R-041, R-042) — pronto para revisão
+
+Build 843657 (Slurm, 2 h 22 min, COMPLETED). Arquivos alterados: `entrega-e3/R/modelo_comum.R`, `entrega-e3/R/modelo_v5.R`,
+`report/sections/05-resultados.tex`, `report/sections/c1-complementar.tex`, `entrega-e3/caderno/caderno-e3.Rmd`,
+`entrega-e3/slides/gerar_slides_e3.py`, `entrega-e3/cola/COLA-template.md`, `docs/revisao/DEFESA-ORAL-20261205.md`,
+`docs/revisao/VALIDACAO-MODELO-20261205.md`; saídas novas `modelo-v5-nnls.csv` e `modelo-v5-nnls-conferencia.csv`.
+
+- R-041 (NNLS/KKT): `nnls()` devolve iterações e convergência; `ajusta()` verifica cada ajuste restrito (convergência
+  sem atingir maxit, coeficientes finitos, KKT do problema ponderado completo com tolerância documentada TOL_KKT = 1e-6,
+  resíduo normalizado g_j/(||Xw_j|| ||yw||)) e para o build com NNLS_NAO_CONVERGIU, NNLS_COEFICIENTE_INDEFINIDO ou
+  NNLS_KKT_FALHOU. Log (V5_NNLS): 651.420 ajustes restritos na seleção, todos convergiram, 0 em maxit, 0 coeficientes
+  indefinidos, no máximo 24 iterações, resíduo KKT máximo 1,6e-15. Conferência independente (V5_NNLS_INDEPENDENTE):
+  20 pares candidato × configuração sorteados contra L-BFGS-B de optim() partindo do zero; diferença relativa da soma
+  de quadrados de −8,3e-15 a 7,6e-15, previsão difere no máximo 2,0e-8.
+- R-040 (robustez): mantido 5 de 5, que é o correto. `modelo-v5-robustez.csv` tem 6 linhas porque a 1ª é a própria
+  regra registrada (rotulada "registrada: ..."), não uma variante; as variantes do protocolo são 5 (sementes 1, 2, 3;
+  10 dobras; critério pela média). O log dizia "6 de 6" porque contava a regra; agora diz "5 de 5 variantes (além da
+  regra registrada)". O complementar diz que a 1ª linha do CSV é a regra.
+- R-039 (transparência): relatório, complementar, caderno, slides (texto e notas), cola e defesa dizem que os pares
+  não participaram da seleção numérica dos 1.211 candidatos, que a família P3 entrou por uma análise exploratória
+  anterior (R-032) que já tinha visto um P3 nos pares (0,83%), que o protocolo foi registrado depois disso, que o
+  resultado v5 é confirmação condicionada e que a replicação em 28/10 não apaga o caminho bifurcado.
+- R-042 (fronteira): textos usam "melhor candidato dentro da grade e do protocolo registrados"; os vizinhos além da
+  borda (9 classes; nó em 256 KiB) são melhores por mais de 1 EP pareado, foram avaliados depois da escolha, não estão
+  nos 1.211, e a borda indica possível subajuste da grade; o modelo não foi trocado sem novo protocolo.
+- Validadores: V5_CANDIDATOS, V5_CONFERE, V5_CONFERE_TESTE, V5_INFERENCIA, V5_NNLS, V5_ROBUSTEZ, ENTREGA_E3_DADOS_OK;
+  verificar_dados_git, conferir_slides, mapa_figuras_hashes e auditar_numeros_digitados --estrito no commit.
+  Corpo do relatório em 15 páginas (M9 com altura 2,65 in).
+- Única ocorrência restante de "só depois da escolha": `docs/revisao/PROTOCOLO-V5-20261207.md`, o documento
+  registrado, que não se edita depois do registro (a ressalva está nos textos da entrega).

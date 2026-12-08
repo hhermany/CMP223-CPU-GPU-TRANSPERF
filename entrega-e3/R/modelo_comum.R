@@ -86,18 +86,31 @@ modelos <- list(
 
 # ---------------------------------------------------------------------------------------------------------------
 # Ajuste. lm.wfit sem restrições; com restrições, NNLS com as colunas livres projetadas fora.
+# NNLS de Lawson e Hanson. Devolve os coeficientes com os atributos "iteracoes" e "convergiu" (TRUE só quando o laço
+# termina pela condição de otimalidade, não por maxit; R-041). A verificação KKT do problema completo fica em ajusta().
 nnls <- function(A, b, tol = 1e-10, maxit = 30 * ncol(A)) {
   n <- ncol(A); sc <- sqrt(colSums(A^2)); sc[sc == 0] <- 1; A <- sweep(A, 2, sc, "/")
-  x <- numeric(n); P <- logical(n); w <- drop(crossprod(A, b)); it <- 0
-  while (any(!P & w > tol * max(1, abs(w))) && it < maxit) {
-    it <- it + 1; j <- which(!P)[which.max(w[!P])]; P[j] <- TRUE
+  x <- numeric(n); P <- logical(n); w <- drop(crossprod(A, b)); it <- 0; conv <- FALSE
+  repeat {
+    if (!any(!P & w > tol * max(1, abs(w)))) { conv <- TRUE; break }
+    if (it >= maxit) break
+    it <- it + 1; j <- which(!P)[which.max(w[!P])]; P[j] <- TRUE; inner <- 0
     repeat {
+      inner <- inner + 1; if (inner > 3 * n) stop("NNLS_NAO_CONVERGIU: laço interno sem saída")
       z <- numeric(n); cz <- qr.coef(qr(A[, P, drop = FALSE]), b); cz[is.na(cz)] <- 0; z[P] <- cz
       if (all(z[P] > tol)) break
       Q <- P & z <= tol; al <- min(x[Q] / (x[Q] - z[Q])); x <- x + al * (z - x); P <- P & x > tol; x[!P] <- 0
       if (!any(P)) { z <- x; break } }
     x <- z; w <- drop(crossprod(A, b - A %*% x)) }
-  x / sc }
+  structure(x / sc, iteracoes = it, convergiu = conv) }
+# Tolerância KKT (R-041), no problema ponderado completo min ||Xw b − yw||², com g = Xw'(yw − Xw b) e a escala
+# normalizada g_j / (||Xw_j|| ||yw||) (o cosseno entre a coluna e o resíduo): |g| ≤ TOL_KKT nas colunas livres e nas
+# limitadas com coeficiente > 0; g ≤ TOL_KKT nas limitadas em zero; coeficientes limitados ≥ 0; tudo finito.
+TOL_KKT <- 1e-6
+kkt <- function(Xw, yw, b, lb) {
+  g <- drop(crossprod(Xw, yw - Xw %*% b)); den <- sqrt(colSums(Xw^2)) * sqrt(sum(yw^2)); den[den == 0] <- 1; g <- g / den
+  ativo <- !lb | b > 0
+  max(c(abs(g[ativo]), pmax(g[!ativo], 0), pmax(-b[lb], 0) / pmax(1, abs(b[lb])), 0)) }
 # nomes com ou sem o prefixo "<memória> <direção>|" das colunas próprias de cada configuração nos agrupados
 e_s <- function(nm) grepl("(^|\\|)s[0-9]+$", nm)
 limitada <- function(nm, restrito) grepl("(^|\\|)(a|f|n)[0-9]+$|(^|\\|)lam$", nm) | (restrito & e_s(nm))
@@ -111,9 +124,14 @@ ajusta <- function(X, y, w, restrito, L0, perda = "ls") {
   sw <- sqrt(w); Xw <- X * sw; yw <- yy * sw; lb <- limitada(nm, TRUE); b <- setNames(numeric(ncol(X)), nm)
   if (any(!lb)) { qf <- qr(Xw[, !lb, drop = FALSE]); Q <- qr.Q(qf)[, seq_len(qf$rank), drop = FALSE]
     C <- Xw[, lb, drop = FALSE]; Cp <- C - Q %*% crossprod(Q, C); yp <- yw - Q %*% crossprod(Q, yw)
-    b[lb] <- nnls(Cp, drop(yp)); f <- qr.coef(qf, yw - C %*% b[lb]); f[is.na(f)] <- 0; b[!lb] <- f
-  } else b[] <- nnls(Xw, yw)
-  b }
+    r <- nnls(Cp, drop(yp)); b[lb] <- r; f <- qr.coef(qf, yw - C %*% b[lb]); f[is.na(f)] <- 0; b[!lb] <- f
+  } else { r <- nnls(Xw, yw); b[] <- r }
+  # verificação de cada ajuste restrito (R-041): o build para se o NNLS não convergiu ou se o KKT falhou
+  k <- kkt(Xw, yw, b, lb)
+  if (!isTRUE(attr(r, "convergiu"))) stop(sprintf("NNLS_NAO_CONVERGIU: maxit atingido (%d iterações, %d colunas)", attr(r, "iteracoes"), ncol(X)))
+  if (any(!is.finite(b))) stop("NNLS_COEFICIENTE_INDEFINIDO")
+  if (k > TOL_KKT) stop(sprintf("NNLS_KKT_FALHOU: resíduo KKT %.3g > %.0e (%d colunas)", k, TOL_KKT, ncol(X)))
+  structure(b, iteracoes = attr(r, "iteracoes"), kkt = k) }
 prediz <- function(X, b, restrito, L0) drop(X %*% b) + if (restrito) L0 * rowSums(X[, e_s(colnames(X)), drop = FALSE]) else 0
 # Inclinações (µs/byte) que a banda tem de respeitar e α que têm de ser ≥ 0, por configuração da unidade
 checa <- function(b, nm_cfg, restrito, L0, B0 = NA) {
@@ -143,9 +161,12 @@ avalia <- function(md, dd, restrito, nd = 5) {
   nivel <- if (is.null(md$nivel)) "config" else md$nivel; perda <- if (is.null(md$perda)) "ls" else md$perda
   b0s <- if (isTRUE(md$sat)) B0S else NA
   us <- unidades(dd, nivel)
+  nn <- c(ajustes = 0, iteracoes_max = 0, kkt_max = 0)   # registro dos ajustes restritos (R-041)
+  reg <- function(b) if (restrito) nn <<- c(ajustes = nn[["ajustes"]] + 1, iteracoes_max = max(nn[["iteracoes_max"]], attr(b, "iteracoes")),
+                                             kkt_max = max(nn[["kkt_max"]], attr(b, "kkt")))
   ajuste_b0 <- function(g, tr, w) {   # escolhe B0 no treino (menor soma de quadrados ponderada) quando a banda é saturante
     best <- NULL; for (B0 in b0s) { X <- X_unid(md, g, nivel, if (is.na(B0)) NULL else B0); L0 <- L0_de(g)
-      b <- ajusta(X[tr, , drop = FALSE], g$us[tr], w, restrito, L0, perda)
+      b <- ajusta(X[tr, , drop = FALSE], g$us[tr], w, restrito, L0, perda); if (perda == "ls") reg(b)
       sq <- sum(w * (g$us[tr] - prediz(X[tr, , drop = FALSE], b, restrito, L0))^2)
       if (is.null(best) || sq < best$sq) best <- list(sq = sq, b = b, X = X, B0 = B0) }
     best }
@@ -162,7 +183,7 @@ avalia <- function(md, dd, restrito, nd = 5) {
     list(cv = cv, banda = sum(!ck["banda", ]), alfa = sum(!ck["alfa", ]), B0 = tudo$B0) })
   cv <- bind_rows(lapply(r, `[[`, "cv")) |> arrange(id)
   list(err = cv$err, bandas_acima = sum(map_int(r, "banda")), alfas_negativos = sum(map_int(r, "alfa")),
-       B0_mediano = if (isTRUE(md$sat)) median(map_dbl(r, "B0")) else NA_real_) }
+       B0_mediano = if (isTRUE(md$sat)) median(map_dbl(r, "B0")) else NA_real_, nnls = nn) }
 n_par <- function(md, dd) {   # parâmetros por configuração (nos agrupados, os comuns divididos entre as configurações)
   g <- dd[dd$host == dd$host[1], ]; nivel <- if (is.null(md$nivel)) "config" else md$nivel; u <- unidades(g, nivel)
   X <- X_unid(md, u[[1]], nivel, if (isTRUE(md$sat)) B0S[1] else NULL); ncfg <- n_distinct(paste(g$memoria, g$direcao))

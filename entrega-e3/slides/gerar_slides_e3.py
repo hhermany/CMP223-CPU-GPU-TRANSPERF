@@ -18,6 +18,7 @@ Uso: python3 entrega-e3/slides/gerar_slides_e3.py [--saida entrega-e3/slides/CMP
 import argparse
 import copy
 import csv
+import re
 from pathlib import Path
 
 from pptx import Presentation
@@ -39,6 +40,8 @@ def numeros():
     n = {}
     for r in csv.DictReader(open(NUM, encoding='utf-8')):
         v = r['valor'].replace('~', ' ').replace('$-$', '−').replace('\\%', '%').replace('$\\mu$', 'µ').replace('$< 10^{-6}$', '< 10⁻⁶').replace('\\_', '_').replace(' $\\times$ ', ' × ').replace('$\\rightarrow$', '→').replace('$\\alpha$', 'α')
+        v = re.sub(r'\$(\d+)\{,\}(\d) \\times 10\^\{(-?\d+)\}\$', lambda m: m.group(1) + ',' + m.group(2) + '×10'
+                   + m.group(3).translate(str.maketrans('-0123456789', '⁻⁰¹²³⁴⁵⁶⁷⁸⁹')), v)   # notação científica (R-041)
         assert '$' not in v and '\\' not in v, (r['macro'], v)   # nenhum LaTeX nos slides
         n[r['macro']] = v
     return n
@@ -278,8 +281,8 @@ def montar(saida):
         (f'O que pesa: tamanho B {N.get("nMFVarB", "?")}% da variação, chamadas K {N.get("nMFVarK", "?")}%, B × K {N.get("nMFVarBK", "?")}%, '
          f'máquina {N.get("nMFVarHost", "?")}%. Os resíduos do modelo de 3 parâmetros tinham forma: faltava o pedaço, não era ruído '
          '(5 testes, nenhum job descartado).', BRANCO, False, 14),
-        ('Escolha registrada antes: ' + N.get('nVCCand', '?') + ' candidatos, validação cruzada repetida em outra campanha. '
-         'Fora do ajuste: ' + N.get('nVCTesteNvidia', '?') + '% NVIDIA, ' + N.get('nVCTesteAmd', '?') + '% AMD; '
+        ('Protocolo registrado após análise exploratória: ' + N.get('nVCCand', '?') + ' candidatos, validação cruzada em 2 campanhas; '
+         'melhor dentro da grade registrada (confirmação condicionada). Fora do ajuste: ' + N.get('nVCTesteNvidia', '?') + '% NVIDIA, ' + N.get('nVCTesteAmd', '?') + '% AMD; '
          + N.get('nVCExterno', '?') + '% em outra campanha. Baseline (mediana de cada célula): ' + N.get('nMVBaseMediana', '?')
          + '%; o modelo fica a ' + N.get('nMVRazaoConfMediana', '?') + '× ele.', VERM_CLARO, True, 14)], fundo=ESCURO)
     notas(s, '90 s', 'Este é o modelo do experimento. O tempo de uma cópia é o custo da primeira chamada, mais o custo de '
@@ -287,12 +290,14 @@ def montar(saida):
           'com o tamanho total. Testei um modelo só estatístico, com os fatores como categorias: ele diz o que pesa, o tamanho '
           'e o número de chamadas, mas erra muito, porque não tem a forma física. O modelo de três parâmetros erra menos, mas '
           'os resíduos tinham forma; com cinco testes vi que o problema era do modelo e não do experimento: o custo de cada '
-          'chamada muda com o tamanho do pedaço. Para escolher a forma final, registrei o protocolo antes de calcular: mais de '
+          'chamada muda com o tamanho do pedaço. Para escolher a forma final, registrei um protocolo antes de calcular: mais de '
           'mil candidatos, todos com as restrições físicas, validação cruzada só nos jobs de ajuste, repetida do zero em outra '
-          'campanha, e o mais simples que fica a um erro-padrão do melhor nas duas. Só um passou, e é o melhor nas duas. Ele '
-          'prevê os jobs que ficaram fora do ajuste perto do baseline de prever cada condição pela própria mediana, que não é '
-          'um limite. É o melhor entre os candidatos testados, não o melhor modelo possível; a causa física dos custos não '
-          'foi confirmada.')
+          'campanha, e o mais simples que fica a um erro-padrão do melhor nas duas. Só um passou, e é o melhor nas duas. '
+          'Ressalva honesta: a família escolhida entrou porque uma análise exploratória anterior já tinha visto um modelo '
+          'dela nos jobs de teste; por isso o resultado é uma confirmação condicionada, não cega. Ele prevê os jobs que '
+          'ficaram fora do ajuste perto do baseline de prever cada condição pela própria mediana, que não é um limite. É o '
+          'melhor candidato dentro da grade e do protocolo registrados, e está na borda da grade: modelos um pouco maiores, '
+          'avaliados depois, erram centésimos de ponto a menos. A causa física dos custos não foi confirmada.')
 
     # 6. Pinned × pageable e fracionamento
     s = S[5]; moldura(s, 'MEMÓRIA E GRANULARIDADE', 'Diferença entre memórias (pageable − pinned) e custo de dividir a cópia', 6, total)
