@@ -18,7 +18,7 @@ set -eu
 CF=$(git rev-parse HEAD); C=${CF:0:7}; T=$(date -u +%Y%m%dT%H%MZ); N=CMP223-Etapa3-HenriqueHermany-$C
 OUT=$HOME/cmp223-entregas/moodle-$T-$C; mkdir -p "$OUT"
 W=$(mktemp -d -p "$HOME" cmp223-moodle-XXXX); V=$(mktemp -d -p "$HOME" cmp223-moodle-XXXX); trap 'rm -rf "$W" "$V"' EXIT
-LIMITE=$((155 * 1024 * 1024 / 10))   # 15,5 MiB: margem sob os 16 MB do Moodle
+LIMITE=15500000   # 15,5 MB decimais: margem sob os 16 MB do Moodle, em qualquer das duas contas (MB ou MiB)
 echo "commit=$CF no=$(hostname) data=$T"
 [ -z "$(git status --porcelain --untracked-files=no)" ] || echo "AVISO: há mudanças não commitadas; o pacote usa só o commit $C"
 MARCAS=$(( $(grep -o '\\rascunho{\|\\acompletar{' report/sections/*.tex | wc -l || true) + $(grep -o '\[REVISAR\]' entrega-e3/caderno/caderno-e3.Rmd | wc -l || true) ))
@@ -29,7 +29,7 @@ if [ "${FINAL:-0}" = 1 ] && [ "$MARCAS" -ne 0 ]; then echo "PACOTE_MOODLE_FALHOU
 git archive --format=tar --prefix=$N/ HEAD -- README.md LICENSE LICENSE-DADOS.md CITATION.cff \
   entrega-e3 report docs workflow scripts analysis benchmark tests reproducibility/README.md \
   reproducibility/guix-pack-832008 manuscript/etapa3-revisao-20261121/hardware-ordem-e-controles.csv \
-  manuscript/etapa3-campanha3 ':(exclude)entrega-e3/figuras' ':(exclude)docs/historico' | tar -x -C "$W"
+  manuscript/etapa3-campanha3 ':(exclude)entrega-e3/figuras' ':(exclude)docs/historico' ':(exclude)entrega-e3/slides/*.pdf' | tar -x -C "$W"
 P=$W/$N; mkdir -p "$P/EVIDENCIAS"
 # Figuras do relatório: só as que algum .tex inclui
 python3 - "$P/report" <<'F'
@@ -86,7 +86,7 @@ Pacote gerado em $T a partir do commit $CF (ramo etapa3). É autossuficiente: ne
 - **Relatório:** \`report/relatorio.pdf\` (ACM) e \`report/material-complementar.pdf\`; fontes LaTeX em \`report/\`.
 - **Caderno RMarkdown:** \`entrega-e3/caderno/caderno-e3.Rmd\` (código, resultado e interpretação) e
   \`caderno-e3.html\` (abre no navegador; imagens reduzidas para caber no limite, nenhuma retirada).
-- **Slides:** \`entrega-e3/slides/\`.
+- **Slides:** \`entrega-e3/slides/\` (PowerPoint; o PDF fica fora pelo limite de tamanho).
 - **Uso de IA:** seção final do relatório e \`docs/uso-de-ia.md\` (registro por sessão).
 - **Declaração de autoria:** \`DECLARACAO-DE-AUTORIA.md\`.
 - **Decisões datadas:** \`docs/CADERNO-ETAPA3-PILOTO-P20.md\`; estado da entrega: \`entrega-e3/CHECKLIST.md\`.
