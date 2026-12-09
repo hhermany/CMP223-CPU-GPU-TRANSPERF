@@ -11,7 +11,7 @@
 
 <meta name="author" content="Henrique Hermany (Grupo H)" />
 
-<meta name="date" content="2026-07-12" />
+<meta name="date" content="2026-09-12" />
 
 <title>CMP223 — Etapa 3: qual host do PCAD copia mais rápido entre RAM e GPU?</title>
 
@@ -367,7 +367,7 @@ display: none;
 <h1 class="title toc-ignore">CMP223 — Etapa 3: qual host do PCAD copia
 mais rápido entre RAM e GPU?</h1>
 <h4 class="author">Henrique Hermany (Grupo H)</h4>
-<h4 class="date">07/12/2026</h4>
+<h4 class="date">09/12/2026</h4>
 
 </div>
 
@@ -2928,9 +2928,10 @@ hosts, e o efeito foi medido à parte e declarado.</p>
 cada chamada a mais, e β é a banda que a cópia atinge quando o tamanho
 cresce; o tamanho n½ = (c0 + α)·β diz a partir de onde a cópia aproveita
 o enlace (26 KiB a 1,1 MiB, conforme o host). Abaixo de n½, vale agrupar
-cópias; acima, vale olhar a banda. O modelo de 3 parâmetros erra mais
-nas AMD (11,4% a 20,8%), porque lá o custo por chamada muda com o
-tamanho do pedaço.</p>
+cópias; acima, vale olhar a banda. Este é o primeiro passo do modelo (3
+parâmetros por configuração, seção 7a). Ele erra mais nas AMD (11,4% a
+20,8%), porque lá o custo por chamada muda com o tamanho do pedaço; o
+modelo final (seção 7b) incorpora isso.</p>
 </div>
 <div id="a.-modelo-linear-revisto-ic-diagnóstico-host-como-fator-e-alocação-de-variação-aulas-23-24-e-25" class="section level1">
 <h1>7a. Modelo linear revisto: IC, diagnóstico, host como fator e
@@ -7560,9 +7561,12 @@ no mesmo job.</p>
 <h1>8. Conclusão e recomendações</h1>
 <p><strong>Take away [REVISAR]:</strong> A máquina que copia mais rápido
 depende do tamanho da cópia (Poti2 de 1 KiB a 64 KiB; Tupi4 em 256 KiB;
-Grace2 de 1 MiB a 16 MiB; Sirius de 64 MiB a 256 MiB), e o modelo t = c0
-+ c_p + α(B/K)·K + B/β explica por quê, com erro mediano de 0,92% nos
-jobs que não entraram no ajuste (0,7% nas NVIDIA, 1,5% nas AMD).</p>
+Grace2 de 1 MiB a 16 MiB; Sirius de 64 MiB a 256 MiB), e o modelo do
+experimento, t = Σ_s [B/K ∈ s]·(f_s + (K − 1)·n_s) + B/β(B), explica por
+quê: o custo de cada chamada, que depende do tamanho do pedaço, pesa nas
+cópias pequenas, e a banda, nas grandes. Ele prevê os jobs que não
+entraram no ajuste com erro mediano de 0,72% (0,7% nas NVIDIA, 1,5% nas
+AMD), contra 5,1% do modelo de Hockney de 3 parâmetros.</p>
 <p><strong>Recomendações [REVISAR]:</strong> (1) agrupe cópias pequenas:
 dividir 1 KiB em 64 chamadas custou de 207 µs a 1,31 ms a mais
 (diferença no mesmo job, IC95% por host em
@@ -7590,7 +7594,7 @@ numa pasta nova, roda tudo e compara as tabelas.</p>
 <pre class="r"><code>cat(&quot;campanha:&quot;, basename(params$dados), &quot;\n&quot;)</code></pre>
 <pre><code>## campanha: campanha3-20261122</code></pre>
 <pre class="r"><code>cat(&quot;commit:&quot;, tryCatch(system(&quot;git rev-parse --short HEAD&quot;, intern = TRUE), error = function(e) &quot;?&quot;), &quot;\n&quot;)</code></pre>
-<pre><code>## commit: 2ad63af</code></pre>
+<pre><code>## commit: 1d54417</code></pre>
 <pre class="r"><code>cat(&quot;jobs:&quot;, nrow(jobs), &quot;| aprovados:&quot;, sum(!jobs$reprovado), &quot;\n&quot;)</code></pre>
 <pre><code>## jobs: 485 | aprovados: 428</code></pre>
 </div>

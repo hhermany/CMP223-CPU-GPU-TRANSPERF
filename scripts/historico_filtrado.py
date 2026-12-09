@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cria um git bundle com TODO o histórico (commits, datas, autores, mensagens, ramos) e só os arquivos pequenos de
-texto e código. Os arquivos grandes ou binários (dados brutos, PDFs, figuras, pacotes) saem do histórico, mas o
+texto e código (sem tabelas .csv, registros .jsonl e hashes, que estão no último commit). Os arquivos grandes ou binários (dados brutos, PDFs, figuras, pacotes) saem do histórico, mas o
 caminho de cada um continua listado em HISTORICO-GIT.txt; o conteúdo deles está no último commit ou tem SHA-256.
 
 Uso, na raiz do repositório: python3 scripts/historico_filtrado.py <saida.bundle> [limite_bytes=100000]
@@ -9,7 +9,7 @@ Só biblioteca padrão. Saída: HISTORICO_FILTRADO_OK <bytes> <blobs mantidos> <
 import os, subprocess, sys, tempfile
 
 TEXTO = {'.md', '.txt', '.tex', '.bib', '.R', '.r', '.Rmd', '.py', '.sh', '.sbatch', '.cu', '.cpp', '.c', '.h', '.hpp',
-         '.json', '.jsonl', '.yml', '.yaml', '.scm', '.nix', '.lock', '.cfg', '.toml', '.mk', '.cff', '.sha256', '.csv',
+         '.json', '.yml', '.yaml', '.scm', '.nix', '.lock', '.cfg', '.toml', '.mk', '.cff',
          '.mjs', '.js', '.cls', '.bst', '.gitignore', '.gitattributes', ''}
 saida = sys.argv[1]
 limite = int(sys.argv[2]) if len(sys.argv) > 2 else 100_000
