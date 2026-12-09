@@ -48,8 +48,8 @@ O GitHub mostra o branch `main`, parado em 11/09. Por isso:
 
 1. **Identidade visual:** a E3 parte deste deck da E2. Mesmo modelo, cores, fontes, rodapé e logo, e a mesma pergunta
    no slide 1. Muda o conteúdo, não o visual (`slides.md`).
-2. **Relatório:** parte do relatório da E2 (9 páginas, ACM). Cresce só com o que responde às falhas acima, até 15
-   páginas sem as referências.
+2. **Relatório:** parte do relatório da E2 (9 páginas, ACM). Cresce com o que responde às falhas acima, sem limite de
+   páginas (09/12), conciso e sem excesso de prosa.
 3. **DIFF:** o slide 9 foi apresentado (Henrique, 21/11) e a nota foi 0. Causa (professor, 24/11): ele esperava um
    slide sobre as dificuldades. Na E3 as dificuldades têm um slide próprio, com poucas palavras, cada uma com o
    problema, a solução e a evidência, e a seção no relatório.

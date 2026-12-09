@@ -28,7 +28,7 @@ Henrique Hermany. Um microbenchmark próprio em CUDA/HIP mede cópias síncronas
 
 | Peça | Onde |
 |---|---|
-| Relatório final (ACM acmsmall, 15 páginas) e material complementar | [`report/relatorio.pdf`](report/relatorio.pdf), [`report/material-complementar.pdf`](report/material-complementar.pdf); fontes em `report/` |
+| Relatório final (ACM acmsmall, sem limite de páginas) e material complementar | [`report/relatorio.pdf`](report/relatorio.pdf), [`report/material-complementar.pdf`](report/material-complementar.pdf); fontes em `report/` |
 | Caderno RMarkdown (código, resultado e interpretação) | [`entrega-e3/caderno/caderno-e3.Rmd`](entrega-e3/caderno/caderno-e3.Rmd); versão renderizada em `entrega-e3/caderno/caderno-e3.html` |
 | Slides da apresentação (8 slides, 10 min) | [`entrega-e3/slides/CMP223-E3-Apresentacao.pptx`](entrega-e3/slides/CMP223-E3-Apresentacao.pptx) e `.pdf`, gerados por `entrega-e3/slides/gerar_slides_e3.py` |
 | Tabelas e figuras (geradas pelo build) | `entrega-e3/tabelas/`, `entrega-e3/figuras/` |

@@ -47,8 +47,10 @@ Causas dadas pelo professor por e-mail em 24/11 (detalhe em `norte-etapa2.md`):
   - discussão crítica com interpretação, validação e limitações;
   - conclusões e recomendações com implicações práticas.
 - **Relatório:** template ACM *Primary Article* 2.14 (`sample-acmsmall.tex`). O enunciado não fixa número de páginas.
-  Decisão do autor (21/11): **no máximo 15 páginas, sem contar as referências**, até o professor indicar outro
-  limite.
+  **Sem limite de páginas** (orientação do professor, confirmada pelo autor em 09/12/2026; a meta de 15 páginas de
+  21/11 foi retirada). O relatório precisa ser conciso e coeso, em linguagem que uma pessoa lê sem esforço, e mostrar
+  o trabalho do semestre inteiro, sem ser vago e sem excesso de prosa. Guia de escrita: Strunk e White, *The
+  Elements of Style*; Hirsch, *Essential Communication Strategies*; Zobel, *Writing for Computer Science*.
 - **Reprodutibilidade:** qualquer conclusão precisa ser auditável por cadernos que vão do projeto experimental à
   análise.
 - **Uso de IA:** permitido, mas declarado no relatório **e nas apresentações**, com os 6 itens:
@@ -78,6 +80,6 @@ Causas dadas pelo professor por e-mail em 24/11 (detalhe em `norte-etapa2.md`):
 | MODEL | 2 | Modelo linear revisto com as aulas de regressão; diagnóstico de resíduos |
 | REV | 4 | Introdução curta: motivação, pergunta, contribuição |
 | FORM | 2 | Template ACM compilando sem erro e sem marcas de pendência |
-| RELAT | 6 | Relatório com uma mensagem, figuras legíveis, no máximo 15 páginas sem contar as referências |
+| RELAT | 6 | Relatório com uma mensagem, figuras legíveis, conciso e completo (sem limite de páginas) |
 | APRES | 4 | No máximo 8 slides, take away no 1º e no último, slide de dificuldades, ensaio cronometrado |
 | OPIN | 10 | Tudo acima, mais o domínio do autor na sabatina |

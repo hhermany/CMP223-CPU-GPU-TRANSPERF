@@ -1438,3 +1438,15 @@ Pergunta: o modelo chegou no limite? Protocolo e resultado em `docs/revisao/VALI
   família P3 entrou por análise exploratória que já tinha visto os pares de um P3 (R-032).
 - R-042: "melhor candidato dentro da grade e do protocolo registrados"; a borda da grade indica possível subajuste.
 - Modelo, números e figuras do v5 iguais aos do build 843641 (a não ser a altura da M9).
+
+## 09/12/2026: regras finais da entrega e reescrita do relatório
+
+**Regras do autor (09/12):** o relatório não tem limite de páginas (a meta de 15 páginas de 21/11 caiu); precisa ser
+conciso, coeso, legível por uma pessoa e mostrar o trabalho do semestre. Seguir o enunciado da E3 (análise completa,
+discussão, conclusões e aprendizados), os pesos dos critérios e os requisitos transversais (template ACM, guia de
+escrita de Strunk e White, Hirsch e Zobel; reprodutibilidade por cadernos; IA declarada com os 6 itens; .tgz com a
+declaração de autoria). O Moodle aceita até 16 MB e não aceita link como evidência.
+
+**Feito:** relatório reescrito pelo guia (ver CHECKLIST, seção de 09/12); seção Aprendizados; figuras e tabelas de
+volta ao corpo; modelo final coerente em todo o texto; pacote do Moodle refeito sem links, com histórico do Git
+filtrado (`scripts/historico_filtrado.py`), manifesto dos dados brutos e caderno HTML reduzido.

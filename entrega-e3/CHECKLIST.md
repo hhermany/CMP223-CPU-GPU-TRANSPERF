@@ -25,7 +25,7 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 6 | Precisão por host só com jobs aprovados (meta ±5%) | Aula 21 | `tabelas/precisao-por-host.csv` | ✔ campanha 3, build 841833 · meta em 1.751 de 1.760 |
 | 7 | Verificação das medidas: gráficos V1-V4 e taxa de rejeição | Aula 22 | `dados/<campanha>/verificacao-*.png` | ✔ campanha 3, build 841833 · verificação dentro do job: 57 de 485 reprovados e repostos |
 | 8 | Caderno final Rmd (código + interpretação do Henrique) | Critério LIT | — | pronta para revisão: `caderno/caderno-e3.Rmd` completo (seções 1 a 10) · campos "Interpretação do autor", take away, recomendações e limitações redigidos pelo construtor (03/12) e marcados `[REVISAR]` para o autor reescrever |
-| 9 | Relatório ACM: resposta da E3 integrada, compila sem erro, no máximo 15 páginas sem as referências | Critérios RESUL, RELAT, FORM; decisão do autor (15 páginas) | `report/relatorio.tex` + `report/material-complementar.tex` | pronta para revisão (03/12): corpo em 15 páginas (referências começam no topo da página 16), compila sem referência indefinida; o que saiu foi para o material complementar (23 páginas), sem perda: Holm e G1b, detalhe do pedaço, modelo de 3 parâmetros com os 5 testes e o uso, confiança no ranking, P1, aquecimento, direção por host, configuração média, administração do PCAD. PDF em `report/relatorio.pdf` e `report/material-complementar.pdf` |
+| 9 | Relatório ACM: resposta da E3 integrada, compila sem erro, conciso e completo, **sem limite de páginas** (09/12; a meta de 15 páginas foi retirada) | Critérios RESUL, RELAT, FORM, DISC, CONCL | `report/relatorio.tex` + `report/material-complementar.tex` | pronta para revisão (03/12): corpo em 15 páginas (referências começam no topo da página 16), compila sem referência indefinida; o que saiu foi para o material complementar (23 páginas), sem perda: Holm e G1b, detalhe do pedaço, modelo de 3 parâmetros com os 5 testes e o uso, confiança no ranking, P1, aquecimento, direção por host, configuração média, administração do PCAD. PDF em `report/relatorio.pdf` e `report/material-complementar.pdf` |
 | 10 | Slides: refazer com a identidade visual da E1/E2 e a pergunta de pesquisa | Crítica do Henrique, 21/11 | `slides/` | refeitos sobre o deck da E2; 29/11: figuras de slide com letra maior (D1s, F10s), slide 7 em 14 pt, 6 itens de IA no slide 8 · pronta para revisão |
 | 11 | Pacote .tgz final conferido numa cópia limpa | Entrega | `scripts/empacotar_etapa3_final.sbatch` | ✔ PACOTE_OK (job 843012, commit 0a5c77d): hashes, dados brutos, citações e PDF incluídos; **o build inteiro refeito no pacote extraído deu as 58 tabelas idênticas** · o pacote final sai depois que o autor tirar as marcas (a trava falha com marcas) |
 | 12 | COV, quartis e SIQR junto de toda média e mediana | Aula 20 | `tabelas/tabela-dispersao.tex`, `tabelas/dispersao-host-condicao.csv`, `tabelas/dispersao-por-host.csv` | ✔ campanha 3, build 841833 |
@@ -71,7 +71,7 @@ O norte é a E2 entregue mais as notas dela (`docs/regras/norte-etapa2.md`). Nen
 6. ✔ Campanha 3 nos 11 hosts (item 29).
 7. ✔ Relatório e slides a partir dos da E2, corrigindo cada linha de `norte-etapa2.md` (itens 9, 10, 23, 24). Resta o autor reescrever os textos marcados (`\rascunho`, `[REVISAR]`).
 
-## Corte do relatório: meta de no máximo 15 páginas sem as referências (decisão do autor, 21/11)
+## Corte do relatório (histórico): a meta de 15 páginas de 21/11 foi retirada em 09/12; o relatório não tem limite de páginas
 
 - Histórico (21/11): o relatório tinha 31 páginas. Em 29/11: o texto vai até a página 17 (referências começam na 17), depois da seção dos dois picos; o corte final é do autor (Discussão, Conclusões e Uso de IA).
 - Ainda há figuras antigas com razão no eixo y:
@@ -337,3 +337,26 @@ Build 843657 (Slurm, 2 h 22 min, COMPLETED). Arquivos alterados: `entrega-e3/R/m
   Corpo do relatório em 15 páginas (M9 com altura 2,65 in).
 - Única ocorrência restante de "só depois da escolha": `docs/revisao/PROTOCOLO-V5-20261207.md`, o documento
   registrado, que não se edita depois do registro (a ressalva está nos textos da entrega).
+
+## 09/12/2026: regras novas do autor e plano final (auditoria de 09/12)
+
+Regras: relatório **sem limite de páginas**, conciso e completo, escrito pelo guia de Strunk e White, Hirsch e Zobel;
+objetivo da E3 com **aprendizados**; pacote no Moodle de **no máximo 16 MB e sem links** (tudo dentro do .tgz, com
+datas). Estado:
+
+- [x] Trava das 15 páginas retirada (README, `docs/regras/pergunta-e-criterios.md`, `norte-etapa2.md`, item 9).
+- [x] Relatório reescrito: resumo curto; introdução com contribuições e H4 no modelo final; sem caminhos de arquivo
+  nem "Aula N" no texto corrido; modelo final (Equação do modelo) coerente em resumo, introdução, 5.2, 5.7,
+  discussão e conclusões; frase do relógio corrigida ("em 0 deles"); tabelas e figuras que tinham ido para o
+  complementar por falta de espaço voltaram ao corpo (resposta, ficha, desvios, dimensionamento, histogramas,
+  pinned grandes, granularidade, custo por pedaço, direção, alocação); nova seção **Aprendizados**; seção de
+  reprodutibilidade descreve o pacote, sem depender de link.
+- [x] Caderno: take away e ficha coerentes com o modelo final.
+- [x] `scripts/empacotar_moodle.sbatch` refeito (limite 15,5 MiB, sem links, EVIDENCIAS/ com histórico do Git,
+  bundle do histórico só com texto, manifesto SHA-256 e data de cada dado bruto, médias por job, HTML do caderno
+  reduzido por `scripts/reduzir_html.py`; `FINAL=1` reprova com marcas).
+- [ ] Autor: ler e aprovar os textos marcados (`\rascunho` no relatório, `[REVISAR]` no caderno); depois trocar a
+  definição de `\rascunho` por texto normal e tirar `[REVISAR]`.
+- [ ] Revisor (Codex): re-revisão do texto novo e de R-039 a R-042.
+- [ ] Slides conferidos contra o relatório novo (o autor edita o PPT).
+- [ ] Pacote final: `FINAL=1 sbatch scripts/empacotar_moodle.sbatch` → PACOTE_MOODLE_OK.

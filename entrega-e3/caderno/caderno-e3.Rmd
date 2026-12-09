@@ -258,7 +258,7 @@ tab("numa-diferencas-destaques.csv") |> knitr::kable(digits = 2, caption = "CPU 
 read_csv(p(file.path(params$tab, "ficha-hosts.csv")), show_col_types = FALSE) |> knitr::kable(digits = 3)
 ```
 
-**Interpretação do autor [REVISAR]:** α é quanto custa cada chamada a mais, e β é a banda que a cópia atinge quando o tamanho cresce; o tamanho n½ = (c0 + α)·β diz a partir de onde a cópia aproveita o enlace (`r nm("nNMeioMin")` a `r nm("nNMeioMax")`, conforme o host). Abaixo de n½, vale agrupar cópias; acima, vale olhar a banda. O modelo de 3 parâmetros erra mais nas AMD (`r nm("nModErroAMDMin")`% a `r nm("nModErroAMDMax")`%), porque lá o custo por chamada muda com o tamanho do pedaço.
+**Interpretação do autor [REVISAR]:** α é quanto custa cada chamada a mais, e β é a banda que a cópia atinge quando o tamanho cresce; o tamanho n½ = (c0 + α)·β diz a partir de onde a cópia aproveita o enlace (`r nm("nNMeioMin")` a `r nm("nNMeioMax")`, conforme o host). Abaixo de n½, vale agrupar cópias; acima, vale olhar a banda. Este é o primeiro passo do modelo (3 parâmetros por configuração, seção 7a). Ele erra mais nas AMD (`r nm("nModErroAMDMin")`% a `r nm("nModErroAMDMax")`%), porque lá o custo por chamada muda com o tamanho do pedaço; o modelo final (seção 7b) incorpora isso.
 
 # 7a. Modelo linear revisto: IC, diagnóstico, host como fator e alocação de variação (Aulas 23, 24 e 25)
 
@@ -417,7 +417,7 @@ Resultado registrado (`docs/ACHADOS-E3.md`, A2 e A6): P1 em 2 de 4 hosts, abaixo
 
 # 8. Conclusão e recomendações
 
-**Take away [REVISAR]:** A máquina que copia mais rápido depende do tamanho da cópia (`r nm("nFaixasLider")`), e o modelo t = c0 + c_p + α(B/K)·K + B/β explica por quê, com erro mediano de `r nm("nMFErroEsc")`% nos jobs que não entraram no ajuste (`r nm("nMVErroNvidia")`% nas NVIDIA, `r nm("nMVErroAmd")`% nas AMD).
+**Take away [REVISAR]:** A máquina que copia mais rápido depende do tamanho da cópia (`r nm("nFaixasLider")`), e o modelo do experimento, t = Σ_s [B/K ∈ s]·(f_s + (K − 1)·n_s) + B/β(B), explica por quê: o custo de cada chamada, que depende do tamanho do pedaço, pesa nas cópias pequenas, e a banda, nas grandes. Ele prevê os jobs que não entraram no ajuste com erro mediano de `r nm("nVCTeste")`% (`r nm("nVCTesteNvidia")`% nas NVIDIA, `r nm("nVCTesteAmd")`% nas AMD), contra `r nm("nMFErroHockney")`% do modelo de Hockney de 3 parâmetros.
 
 **Recomendações [REVISAR]:** (1) agrupe cópias pequenas: dividir 1 KiB em 64 chamadas custou de `r nm("nFracUmKiBMin")` µs a `r nm("nFracUmKiBMax")` ms a mais (diferença no mesmo job, IC95% por host em `contrastes-*.csv`); (2) use memória pinned a partir de 64 KiB: em 256 MiB, ela economizou de `r nm("nGanhoPinnedHtwoDMin")` a `r nm("nGanhoPinnedHtwoDMax")` ms por cópia CPU→GPU (IC95% por host na ficha, seção 7); (3) prenda o processo a uma CPU do nó NUMA da GPU: no Grace2, a cópia pageable D2H de 256 MiB caiu de `r nm("nNumaPagCpuZeroGraceDois")` para `r nm("nNumaPagLocalGraceDois")` ms.
 

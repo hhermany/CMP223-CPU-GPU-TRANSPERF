@@ -1,0 +1,11 @@
+\section{Aprendizados}\label{sec:aprendizados}
+\rascunho{O semestre mudou a forma de medir mais do que os números. Registramos aqui o que aprendemos, na ordem em que aprendemos.}
+\rascunho{\begin{enumerate}
+\item \textbf{A réplica é o job, não a repetição.} Na Etapa 2, usamos três jobs por configuração. As repetições de um job não são independentes, e o piloto de 20 jobs mostrou que três jobs não atingem a meta de precisão. Foi a variação entre médias de job, e não a das repetições, que fixou o número de jobs de cada configuração.
+\item \textbf{Comparar pela diferença no mesmo job, e não pela razão.} Pinned e pageable, H2D e D2H, K = 1 e K = 64 rodam no mesmo job. A diferença entre elas, em microssegundos ou milissegundos, cancela o que muda de um job para outro e tem unidade que quem programa entende; a razão esconde o tamanho do efeito.
+\item \textbf{Olhar a forma antes de resumir.} Os histogramas mostraram cauda à direita e, em algumas condições, dois picos. Explicar os dois picos (a condição anterior no mesmo job, jobs inteiros mais lentos) foi o que justificou manter a média e mostrar a mediana ao lado.
+\item \textbf{Verificar cada job antes de usá-lo.} Regras de tendência e de deslocamento entre jobs, fixadas antes da coleta e aplicadas no próprio nó, separaram o problema do host do problema do experimento, sem decidir depois o que descartar.
+\item \textbf{Deixar o resíduo apontar o que falta no modelo.} O modelo de três parâmetros errava pouco em mediana, mas os resíduos tinham o mesmo sinal em todos os jobs de uma condição. Isso apontou um fator ausente, o tamanho de cada pedaço, que depois se confirmou nos dados e na campanha anterior.
+\item \textbf{Registrar antes de olhar.} Planos, previsões e o protocolo de escolha do modelo foram para o repositório antes de cada coleta ou cálculo. Quando uma previsão falhou (a ordem dos hosts pela cópia de memória da CPU), o registro impediu que a falha virasse acerto depois.
+\item \textbf{Comparar sistemas, não GPUs.} A mesma placa entregou throughputs muito diferentes em hosts diferentes. A pergunta ``qual GPU copia mais rápido'' só tem resposta como ``qual sistema'', e em cada condição.
+\end{enumerate}}
