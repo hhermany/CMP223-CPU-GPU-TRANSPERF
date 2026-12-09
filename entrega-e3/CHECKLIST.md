@@ -358,5 +358,6 @@ datas). Estado:
 - [ ] Autor: ler e aprovar os textos marcados (`\rascunho` no relatório, `[REVISAR]` no caderno); depois trocar a
   definição de `\rascunho` por texto normal e tirar `[REVISAR]`.
 - [ ] Revisor (Codex): re-revisão do texto novo e de R-039 a R-042.
-- [ ] Slides conferidos contra o relatório novo (o autor edita o PPT).
-- [ ] Pacote final: `FINAL=1 sbatch scripts/empacotar_moodle.sbatch` → PACOTE_MOODLE_OK.
+- [x] Slides conferidos contra o relatório novo (09/12, dfccc9d): SLIDES_CONFERIDOS_OK; slide 7 (pacote sem links, até 16 MB) e slide 8 (IA na última seção) corrigidos por scripts/corrigir_deck_20261209.py. MAPA_HASHES_OK; verificar_dados_git OK; acmart.cls v2.14. O autor ainda edita o PPT; o PDF dos slides fica fora do pacote.
+- [x] Ensaio do pacote: PACOTE_MOODLE_OK, 15.227.651 bytes (job 844255, dfccc9d).
+- [ ] Pacote final: `FINAL=1 sbatch scripts/empacotar_moodle.sbatch` → PACOTE_MOODLE_OK (depois que o autor tirar as marcas).

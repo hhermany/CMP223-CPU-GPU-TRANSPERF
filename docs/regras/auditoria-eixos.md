@@ -107,16 +107,11 @@ misturar as duas bases. Exemplo de por que não misturar: na p. 157, Hype5/Cidia
 |---|---|---|---|
 | complementar | c1-complementar.tex | `figuras/e3/A10p-tempo-todos-tamanhos.pdf` | `c28f91053ee0` |
 | complementar | c1-complementar.tex | `figuras/e3/D1-desenho-do-experimento.pdf` | `d776f4a77b55` |
-| complementar | c1-complementar.tex | `figuras/e3/F2-histogramas-media-mediana.pdf` | `61d76060d8ce` |
 | complementar | c1-complementar.tex | `figuras/e3/F2c-histogramas-sensibilidade-classes.pdf` | `23a5dd1e73d7` |
 | complementar | c1-complementar.tex | `figuras/e3/F2z-histogramas-256MiB-forma.pdf` | `92ac40e55adc` |
 | complementar | c1-complementar.tex | `figuras/e3/F3-boxplot-hosts.pdf` | `56cdd017f182` |
 | complementar | c1-complementar.tex | `figuras/e3/F4-aquecimento-por-repeticao.pdf` | `0be2221ddc4d` |
 | complementar | c1-complementar.tex | `figuras/e3/F6-mesma-gpu.pdf` | `92a9861a0a87` |
-| complementar | c1-complementar.tex | `figuras/e3/G1-memoria-b-grandes.pdf` | `928b1286817e` |
-| complementar | c1-complementar.tex | `figuras/e3/G2-direcao-b-grandes.pdf` | `d93da29ca13b` |
-| complementar | c1-complementar.tex | `figuras/e3/G3-granularidade-a-pequenos.pdf` | `d359ae03d514` |
-| complementar | c1-complementar.tex | `figuras/e3/G4-custo-por-pedaco-a-htod.pdf` | `7a1c7198a1f7` |
 | complementar | c1-complementar.tex | `figuras/e3/M1-residuo-por-tamanho.png` | `9aad853f2f5d` |
 | complementar | c1-complementar.tex | `figuras/e3/M10-modelo-final-qq.png` | `bdd6990aed58` |
 | complementar | c1-complementar.tex | `figuras/e3/M11-modelo-final-escala-locacao.png` | `276c09274de1` |
@@ -126,17 +121,22 @@ misturar as duas bases. Exemplo de por que não misturar: na p. 157, Hype5/Cidia
 | complementar | c1-complementar.tex | `figuras/e3/M4-escala-locacao.png` | `57a38da3ada7` |
 | complementar | c1-complementar.tex | `figuras/e3/M5-modelo-predicao-tamanho.pdf` | `3ba256f2e2e9` |
 | complementar | c1-complementar.tex | `figuras/e3/M6-modelo-predicao-chamadas.pdf` | `45a3b3fbc4c9` |
-| complementar | c1-complementar.tex | `figuras/e3/M7-alocacao-variacao.pdf` | `859d850e9b73` |
 | complementar | c1-complementar.tex | `figuras/e3/M8-modelo-final-residuos.png` | `ec9f6db4cd6b` |
 | complementar | c1-complementar.tex | `figuras/e3/P1-picos-condicao-anterior.pdf` | `e1c4cc9b820c` |
 | complementar | c1-complementar.tex | `figuras/e3/P2-picos-entre-jobs.pdf` | `7223822ff841` |
 | complementar | c1-complementar.tex | `figuras/e3/S1-sensibilidade-aprovados-todos.pdf` | `47c8160cf5b8` |
 | complementar | c1-complementar.tex | `figuras/e3/V1-validacao-modelo-por-host.pdf` | `e4f8a81d7f52` |
-| complementar | c1-complementar.tex | `figuras/fig-dimensionamento.pdf` | `c597dc7ed7f3` |
+| relatório | 04-projeto-experimental.tex | `figuras/fig-dimensionamento.pdf` | `c597dc7ed7f3` |
 | relatório | 05-resultados.tex | `figuras/e3/F5-vazao-por-tamanho.pdf` | `05fc11f636dd` |
 | relatório | 05-resultados.tex | `figuras/e3/G1-memoria-a-pequenos.pdf` | `66597e7aa7f6` |
+| relatório | 05-resultados.tex | `figuras/e3/G1-memoria-b-grandes.pdf` | `928b1286817e` |
+| relatório | 05-resultados.tex | `figuras/e3/G2-direcao-b-grandes.pdf` | `d93da29ca13b` |
+| relatório | 05-resultados.tex | `figuras/e3/G3-granularidade-a-pequenos.pdf` | `d359ae03d514` |
+| relatório | 05-resultados.tex | `figuras/e3/G4-custo-por-pedaco-a-htod.pdf` | `7a1c7198a1f7` |
+| relatório | 05-resultados.tex | `figuras/e3/M7-alocacao-variacao.pdf` | `859d850e9b73` |
 | relatório | 05-resultados.tex | `figuras/e3/M9-escolha-do-modelo.pdf` | `d134becd32bd` |
 | relatório | 05a-ranking-hosts.tex | `figuras/e3/F10-tempo-3-tamanhos.pdf` | `9384b10bd73d` |
+| relatório | 05a-ranking-hosts.tex | `figuras/e3/F2-histogramas-media-mediana.pdf` | `61d76060d8ce` |
 | slides | gerar_slides_e3.py | `entrega-e3/figuras/D1s-desenho-slide.png` | `f7dd16ee2e9a` |
 | slides | gerar_slides_e3.py | `entrega-e3/figuras/F10s-tempo-3-tamanhos-slide.png` | `329e66c51b40` |
 | slides | gerar_slides_e3.py | `entrega-e3/figuras/G1s-memoria-slide.png` | `5a75c80471e7` |
@@ -145,7 +145,7 @@ misturar as duas bases. Exemplo de por que não misturar: na p. 157, Hype5/Cidia
 
 | Peça final | SHA256 (12) |
 |---|---|
-| `report/relatorio.pdf` | `2b7ff9b758ab` |
-| `report/material-complementar.pdf` | `3655103b12b2` |
+| `report/relatorio.pdf` | `8f8c6cfdf898` |
+| `report/material-complementar.pdf` | `4d1e87af927b` |
 | `entrega-e3/slides/CMP223-E3-Apresentacao.pptx` | `e859a8520427` |
 <!-- /mapa-hashes -->
