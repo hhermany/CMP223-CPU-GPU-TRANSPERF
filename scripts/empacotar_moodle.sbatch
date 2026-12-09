@@ -29,7 +29,7 @@ if [ "${FINAL:-0}" = 1 ] && [ "$MARCAS" -ne 0 ]; then echo "PACOTE_MOODLE_FALHOU
 git archive --format=tar --prefix=$N/ HEAD -- README.md LICENSE LICENSE-DADOS.md CITATION.cff \
   entrega-e3 report docs workflow scripts analysis benchmark tests reproducibility/README.md \
   reproducibility/guix-pack-832008 manuscript/etapa3-revisao-20261121/hardware-ordem-e-controles.csv \
-  manuscript/etapa3-campanha3 ':(exclude)entrega-e3/figuras' ':(exclude)docs/historico' ':(exclude)entrega-e3/slides/*.pdf' | tar -x -C "$W"
+  manuscript/etapa3-campanha3 manuscript/etapa3-formal/modelos/modelo-alfa-beta.csv ':(exclude)entrega-e3/figuras' ':(exclude)docs/historico' ':(exclude)entrega-e3/slides/*.pdf' | tar -x -C "$W"
 P=$W/$N; mkdir -p "$P/EVIDENCIAS"
 # Figuras do relatório: só as que algum .tex inclui
 python3 - "$P/report" <<'F'
