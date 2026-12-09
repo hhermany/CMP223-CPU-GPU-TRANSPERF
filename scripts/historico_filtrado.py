@@ -54,7 +54,7 @@ chk = subprocess.run(['git', 'cat-file', '--batch-check'], input='\n'.join(shas)
                      check=True, capture_output=True).stdout.decode().splitlines()
 tam = {l.split()[0]: int(l.split()[2]) for l in chk if len(l.split()) == 3}
 manter = {s for s in shas if tam.get(s, limite + 1) <= limite and all(ext(c) in TEXTO for c in usos[s])}
-marca = {s: k + 1 for k, s in enumerate(sorted(manter))}
+marca = {s: 50_000_000 + k for k, s in enumerate(sorted(manter))}   # longe das marcas dos commits do fast-export
 # 4) Novo fluxo: blobs mantidos com marca, depois os commits com as referências trocadas
 with tempfile.TemporaryDirectory(dir=os.path.expanduser('~')) as d:
     novo = os.path.join(d, 'fluxo')
