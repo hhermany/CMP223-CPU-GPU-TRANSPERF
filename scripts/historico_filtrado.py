@@ -9,7 +9,7 @@ Só biblioteca padrão. Saída: HISTORICO_FILTRADO_OK <bytes> <blobs mantidos> <
 import os, subprocess, sys, tempfile
 
 TEXTO = {'.md', '.txt', '.tex', '.bib', '.R', '.r', '.Rmd', '.py', '.sh', '.sbatch', '.cu', '.cpp', '.c', '.h', '.hpp',
-         '.json', '.yml', '.yaml', '.scm', '.nix', '.lock', '.cfg', '.toml', '.mk', '.cff',
+         '.yml', '.yaml', '.scm', '.nix', '.lock', '.cfg', '.toml', '.mk', '.cff',
          '.mjs', '.js', '.cls', '.bst', '.gitignore', '.gitattributes', ''}
 FORA = ('manuscript/', 'docs/historico/', 'historico/', 'reproducibility/evidence-archives/', 'presentation/', 'proposal/',
         'dados/', 'results/', 'campaigns/')   # evidências antigas e dados: listados em HISTORICO-GIT.txt
