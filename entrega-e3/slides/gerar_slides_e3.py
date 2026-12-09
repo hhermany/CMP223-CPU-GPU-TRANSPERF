@@ -318,7 +318,7 @@ def montar(saida):
     itens = [
         ('Repetições aceitas sem conferência (E2)', 'Verificação R1/R2 dentro de cada job, com reposição', 'scripts/verificar_medidas.py'),
         ('Aquecimento misturado às medidas', 'Passadas de aquecimento à parte; número escolhido por piloto (Jain, cap. 25)', 'entrega-e3/R/aquecimento_jain.R'),
-        ('Pacote da E2 sem o .Rmd e o pack Guix', 'Pacote = diretório inteiro; script confere cada arquivo citado', 'scripts/conferir_citacoes_pacote.py'),
+        ('Pacote da E2 sem o .Rmd e o pack Guix', 'Pacote sem links, até 16 MB: último commit, histórico do Git e SHA-256 dos dados; script confere cada arquivo citado', 'scripts/empacotar_moodle.sbatch'),
         ('Grace2 é ARM: o R do Guix não roda lá', 'Gráficos do job adiados e gerados num nó x86', 'workflow/graficos-pendentes.sbatch'),
         ('Resíduos do modelo com forma, não ruído', '5 testes: experimento válido; modelo ganhou o tamanho do pedaço B/K', 'docs/INVESTIGACAO-RESIDUOS-20261126.md'),
         ('Build travado no R (34 threads num nó cheio)', 'Threads fixadas em 1 dentro do env -i; build completo', 'entrega-e3/construir.sbatch'),
@@ -349,7 +349,7 @@ def montar(saida):
         ('Reproduzir tudo com um comando', VERMELHO, True, 16),
         ('sbatch entrega-e3/construir.sbatch', ESCURO, True, 15),
         ('Ferramentas: CUDA/HIP (benchmark) · Slurm (todos os jobs) · Guix (todo o R) · R/tidyverse · RMarkdown (caderno) · Python (só biblioteca padrão) · Git · LaTeX', ESCURO, False, 14),
-        ('Uso de IA (os 6 itens do enunciado; detalhe na Seção 9 do relatório)', VERMELHO, True, 14),
+        ('Uso de IA (os 6 itens do enunciado; detalhe na última seção do relatório)', VERMELHO, True, 14),
         ('(1) Claude Code e ChatGPT/Codex; (2) autonomia supervisionada, cada passo em commit; (3) dados: o repositório e os '
          'dados brutos do PCAD; (4) só entra o que o pipeline reproduz; (5) conferi cada número e figura; (6) scripts, figuras '
          'e rascunhos dos textos com IA; revisão, decisões e interpretação final minhas.', ESCURO, False, 14)])
