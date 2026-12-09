@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Reduz um HTML autocontido do RMarkdown: cada imagem PNG embutida (base64) é redimensionada para no máximo
-LARGURA px e salva com paleta de 256 cores. Nenhuma imagem é retirada. Precisa do Pillow; sem ele, sai com 1.
+LARGURA px e salva com paleta de 128 cores. Nenhuma imagem é retirada. Precisa do Pillow; sem ele, sai com 1.
 Uso: python3 scripts/reduzir_html.py caderno.html [largura=1400]
 """
 import base64, io, re, sys
@@ -17,7 +17,7 @@ def reduz(m):
     im = Image.open(io.BytesIO(base64.b64decode(m.group(2))))
     if im.width > LARG:
         im = im.resize((LARG, round(im.height * LARG / im.width)), Image.LANCZOS)
-    im = im.convert('RGB').quantize(colors=256, method=Image.Quantize.MEDIANCUT)
+    im = im.convert('RGB').quantize(colors=128, method=Image.Quantize.MEDIANCUT)
     b = io.BytesIO(); im.save(b, 'PNG', optimize=True); n += 1
     novo = base64.b64encode(b.getvalue()).decode()
     return m.group(1) + (novo if len(novo) < len(m.group(2)) else m.group(2))

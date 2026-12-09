@@ -11,6 +11,8 @@ import os, subprocess, sys, tempfile
 TEXTO = {'.md', '.txt', '.tex', '.bib', '.R', '.r', '.Rmd', '.py', '.sh', '.sbatch', '.cu', '.cpp', '.c', '.h', '.hpp',
          '.json', '.yml', '.yaml', '.scm', '.nix', '.lock', '.cfg', '.toml', '.mk', '.cff',
          '.mjs', '.js', '.cls', '.bst', '.gitignore', '.gitattributes', ''}
+FORA = ('manuscript/', 'docs/historico/', 'historico/', 'reproducibility/evidence-archives/', 'presentation/', 'proposal/',
+        'dados/', 'results/', 'campaigns/')   # evidências antigas e dados: listados em HISTORICO-GIT.txt
 saida = sys.argv[1]
 limite = int(sys.argv[2]) if len(sys.argv) > 2 else 100_000
 
@@ -53,7 +55,7 @@ shas = list(usos)
 chk = subprocess.run(['git', 'cat-file', '--batch-check'], input='\n'.join(shas).encode() + b'\n',
                      check=True, capture_output=True).stdout.decode().splitlines()
 tam = {l.split()[0]: int(l.split()[2]) for l in chk if len(l.split()) == 3}
-manter = {s for s in shas if tam.get(s, limite + 1) <= limite and all(ext(c) in TEXTO for c in usos[s])}
+manter = {s for s in shas if tam.get(s, limite + 1) <= limite and all(ext(c) in TEXTO and not c.startswith(FORA) for c in usos[s])}
 marca = {s: 50_000_000 + k for k, s in enumerate(sorted(manter))}   # longe das marcas dos commits do fast-export
 # 4) Novo fluxo: blobs mantidos com marca, depois os commits com as referências trocadas
 with tempfile.TemporaryDirectory(dir=os.path.expanduser('~')) as d:
