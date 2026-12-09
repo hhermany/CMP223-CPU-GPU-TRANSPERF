@@ -63,13 +63,15 @@ desvio em %, histogramas começando no quantil 0,5%, tamanho em escala log). Ant
    ou a de 28/10).
 9. **Picos múltiplos.** Separar picos entre jobs de picos dentro do job. Nunca atribuir uma causa física (NUMA,
    clock, driver) sem um teste controlado.
-10. **Modelo de custo** t = c0 + α·K + B/β (regras da seção "Regressão" abaixo, Aulas 23 a 25). Só vale como
+10. **Modelo de custo.** Modelo final (09/12): t = Σ_s [B/K ∈ s](f_s + (K−1)n_s) + B/β(B), escolhido pelo protocolo v5
+    (`docs/revisao/`, Seção 5.7 do relatório). O primeiro passo, descrito abaixo, foi t = c0 + α·K + B/β (regras da seção "Regressão" abaixo, Aulas 23 a 25). Só vale como
     aproximação dentro da faixa medida. Mudanças de regime, como a Draco3 com parcelas de 16 KiB ou a pageable com
     dois regimes, são testadas como modelos aninhados, não escolhidas a olho.
 
 ## Regressão e modelo linear (Aulas 23, 24 e 25; Jain, caps. 14 e 15)
 
-O que as aulas pedem e como se aplica ao modelo t = c0 + α·K + B/β (`entrega-e3/R/modelo.R`):
+O que as aulas pedem e como se aplica ao primeiro passo do modelo, t = c0 + α·K + B/β (`entrega-e3/R/modelo.R`); as
+mesmas regras valem para o modelo final (`entrega-e3/R/modelo_v5.R`):
 
 1. **Mínimos quadrados em y** (Aula 23): o projeto controla B e K e mede o tempo com ruído; por isso `lm(t ~ k + bytes)`.
    O modelo é linear nos parâmetros: c0 é o intercepto (custo fixo), α o coeficiente de K (custo por chamada) e 1/β

@@ -240,7 +240,7 @@ O enlace PCIe e o estado da GPU foram lidos ao fim de cada job, e não durante a
 
 Poti2 e Tupi4 entregaram, em pinned H2D nos tamanhos grandes, menos que na campanha de 28/10, com driver, runtime, kernel e enlace registrados iguais. Um teste das duas versões do benchmark no mesmo job (\texttt{scripts/ab\_versoes\_benchmark.sbatch}) mediu o mesmo throughput com as duas: a mudança é do nó (BIOS, firmware ou slot), não do código, e a posição desses hosts nos tamanhos grandes vale para o estado atual dos nós.
 
-% Movido do corpo do relatório no corte para 15 páginas (03/12/2026), sem alteração de conteúdo.
+% Detalhe do modelo (o corpo do relatório resume).
 \subsection{Comparações pinned $\times$ pageable com correção de Holm}\label{sec:holm}
 Esses IC são individuais por condição: sem correção, a pageable é mais rápida em \nContrasteMemoriaNegativo{} das \nContrasteMemoriaTotal{} comparações e a pinned em \nContrasteMemoriaPositivo. Com a correção de Holm, que controla a chance de ao menos um falso positivo em cada família (\nHolmMemTotal{} comparações pinned $\times$ pageable e \nHolmGranTotal{} de K contra K = 1; teste t das médias de job, o mesmo do IC), a pageable continua mais rápida em \nHolmMemPageable{} comparações e a pinned em \nHolmMemPinned, e K maior continua mais lento em \nHolmGranMaisLento. Nas NVIDIA, em H2D até 16~KiB, a pageable é mais rápida após a correção em \nHolmHdoisKUm{} das \nHolmHdoisKUmTotal{} combinações com K = 1 e em \nHolmHdoisKMais{} das \nHolmHdoisKMaisTotal{} com K = 4, 16 e 64.
 

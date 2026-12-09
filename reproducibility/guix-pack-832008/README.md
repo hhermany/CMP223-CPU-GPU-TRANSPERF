@@ -24,4 +24,5 @@ usado em todos os builds da Etapa 3 (o commit e o job de cada build estão no lo
 **Como refazer:** `sbatch reconstruir-pack.sbatch` numa máquina com Guix. O mesmo commit do canal e o mesmo
 manifesto devem dar o mesmo caminho no store (`PACK_MESMO_CAMINHO_OK`), que identifica as entradas do ambiente.
 
-**Onde está o binário:** no PCAD, conta hhermany, no caminho e com o SHA-256 de `environment.json`.
+**Onde está o binário:** no PCAD (conta hhermany, caminho e SHA-256 em `environment.json`) e no depósito de dados
+do relatório (Zenodo, DOI 10.5281/zenodo.24807797, publicado em 04/12/2026), junto com os dados brutos.

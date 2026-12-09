@@ -185,3 +185,24 @@ A pedido do autor, o Claude Code (Claude Opus 5.5) escreveu e executou, só no P
 **Complemento de 02/11/2026.** A pedido do autor, o Claude Code escreveu a tabela do projeto experimental gerada por código e sua conferência contra o realizado, a extração da distribuição das repetições, do efeito de ordem e do inventário de controles do ambiente, a figura de distribuição, o caderno RMarkdown das campanhas complementares e o documento de controle experimental. Uma primeira versão do histograma, com classes largas demais, foi descartada depois da revisão visual. Todos os números do texto vêm dos arquivos de resultado gerados por esses scripts.
 
 **Erro do agente, 02/11/2026:** o documento de conformidade dizia "repositório público"; a consulta à API pública do GitHub mostrou que ele é privado. Corrigido no mesmo dia, junto com a auditoria de integridade que trouxe para o Git os dados brutos, a receita do ambiente Guix e as licenças escolhidas pelo autor.
+
+## Claude Code (Anthropic) — reescrita do relatório e pacote do Moodle (09/12/2026)
+
+Pedido do autor (09/12): retirar a meta de 15 páginas, reescrever o relatório pelo guia de escrita indicado no
+enunciado (Strunk e White, Hirsch, Zobel) e montar um pacote de até 16 MB sem depender de links. O Claude Code
+(Claude Opus 5.5) trabalhou no PCAD, por Slurm, e numa cópia de trabalho na nuvem, com conferência no PCAD.
+
+**O que o agente fez:** reescreveu resumo, introdução, resultados, discussão e reprodutibilidade; levou o modelo
+final a todas as seções; trouxe de volta ao corpo as figuras e tabelas que tinham ido para o complementar; redigiu
+os rascunhos marcados das conclusões, das recomendações e da nova seção de aprendizados (o autor reescreve);
+refez `scripts/empacotar_moodle.sbatch` (histórico do Git com datas, bundle do histórico só com texto,
+manifesto SHA-256 dos dados brutos, HTML do caderno reduzido, declaração de autoria); escreveu
+`scripts/historico_filtrado.py`, `scripts/reduzir_html.py` e `entrega-e3/renderizar_caderno.sbatch`; corrigiu dois
+textos do deck (`scripts/corrigir_deck_20261209.py`); e versionou a receita do pack Guix
+(`reproducibility/guix-pack-832008/`), cujo script de construção estava só no repositório de preparação.
+
+**Verificação:** nenhum número foi digitado (`auditar_numeros_digitados.py`); relatório compilado sem referência
+indefinida; `conferir_slides.py`, `mapa_figuras_hashes.py` e `verificar_dados_git.py` passaram; pacote conferido
+numa cópia extraída (obrigatórios, citações, bundle clonável, tamanho). Nenhuma medição foi alterada.
+**Erros do agente, corrigidos no mesmo dia:** marcas do fast-export colidindo com as dos commits (o histórico
+filtrado falhou na primeira execução) e três rodadas para trazer o pacote abaixo do limite.
