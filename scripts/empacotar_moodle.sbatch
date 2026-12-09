@@ -44,7 +44,7 @@ print(f'figuras do relatório: {sum(1 for f in (r / "figuras").rglob("*") if f.i
 F
 # Caderno HTML menor: as imagens embutidas são reduzidas (largura máxima 1400 px), sem tirar nenhuma
 # (Pillow num venv do usuário: python3 -m venv ~/venv-pil && ~/venv-pil/bin/pip install pillow)
-"${PYPIL:-$HOME/venv-pil/bin/python3}" scripts/reduzir_html.py "$P/entrega-e3/caderno/caderno-e3.html" 800 || echo "AVISO: caderno HTML não reduzido"
+"${PYPIL:-$HOME/venv-pil/bin/python3}" scripts/reduzir_html.py "$P/entrega-e3/caderno/caderno-e3.html" 700 || echo "AVISO: caderno HTML não reduzido"
 
 # 2) Evidências dos dados brutos: SHA-256, tamanho e data de entrada no Git de cada arquivo; registros das campanhas
 python3 - "$P/EVIDENCIAS" <<'D'
@@ -67,7 +67,7 @@ print(f'dados brutos: {len(arqs)} arquivos, {tot / 2**20:.0f} MiB, com SHA-256 e
 D
 git ls-files dados | grep -E '(registro[^/]*\.jsonl|CAMPANHA\.json)$' | tar -cf - -T - | tar -x -C "$P"   # SHA-256 de cada arquivo: no manifesto
 # 3) Histórico do Git: texto com datas e arquivos de cada commit, e bundle com o histórico inteiro (só texto pequeno)
-git log --all --date=iso --format='commit %H%nData: %ad%nAutor: %an%nRamos: %D%n%n    %s%n%b' --name-status > "$P/EVIDENCIAS/HISTORICO-GIT.txt"
+git log --all --date=iso --format='commit %H%nData: %ad%nAutor: %an%nRamos: %D%n%n    %s%n%b' --name-status | grep -vE $'^[ACDMRT][0-9]*\tdados/' > "$P/EVIDENCIAS/HISTORICO-GIT.txt"   # todos os commits; arquivos de dados/: data no manifesto
 git for-each-ref --format='%(refname:short) %(objectname:short) %(committerdate:iso)' > "$P/EVIDENCIAS/RAMOS-E-TAGS.txt"
 python3 scripts/historico_filtrado.py "$P/EVIDENCIAS/historico-completo-texto.bundle" 20000
 # 4) Ambiente: o pack Guix usado (502 MB) não cabe; vão os manifestos e canais que o recriam e o hash do pack
@@ -99,7 +99,8 @@ Pacote gerado em $T a partir do commit $CF (ramo etapa3). É autossuficiente: ne
 - Ambiente do R: \`reproducibility/guix-pack-832008/\` (manifestos e canais Guix) e \`EVIDENCIAS/AMBIENTE-GUIX.txt\`.
 
 ## Evidências com data (pasta EVIDENCIAS/)
-- \`HISTORICO-GIT.txt\`: cada commit de todos os ramos, com data, autor, mensagem e arquivos alterados.
+- \`HISTORICO-GIT.txt\`: cada commit de todos os ramos, com data, autor, mensagem e arquivos alterados (os de
+  \`dados/\` têm a data de entrada no manifesto abaixo).
 - \`historico-completo-texto.bundle\`: o repositório com o histórico inteiro, só com o código e os textos
   de até 20 KB (tabelas, planos .json, registros e evidências antigas ficam fora do histórico, listados em HISTORICO-GIT.txt). Abrir com \`git clone -b etapa3 historico-completo-texto.bundle repo\`.
 - \`MANIFESTO-DADOS-BRUTOS.tsv\`: SHA-256, tamanho e data de entrada no Git de cada arquivo de dados brutos.
