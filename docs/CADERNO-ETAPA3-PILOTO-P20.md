@@ -1450,3 +1450,14 @@ declaração de autoria). O Moodle aceita até 16 MB e não aceita link como evi
 **Feito:** relatório reescrito pelo guia (ver CHECKLIST, seção de 09/12); seção Aprendizados; figuras e tabelas de
 volta ao corpo; modelo final coerente em todo o texto; pacote do Moodle refeito sem links, com histórico do Git
 filtrado (`scripts/historico_filtrado.py`), manifesto dos dados brutos e caderno HTML reduzido.
+
+## 09/12/2026: o que faltou do Guix na E2 e a solução
+
+O professor (e-mail de 24/11) cobrou que o pack Guix e o script Slurm citados nos slides ("Guix (pack fixado, job
+832008)") não estavam no pacote. O binário do pack tem 502 MB e não cabe; o que faltava era a **receita versionada**:
+o script que construiu o pack (`scripts/retomar_guix_isolado.sh` e o bootstrap `inside.sh`) estava só no repositório
+de preparação (`~/cmp223-preflight-819298`), fora do repositório da entrega. Agora `reproducibility/guix-pack-832008/`
+traz: canal fixado no commit 230aa37, manifesto, caminho do pack no store, SHA-256, `sessionInfo()` do R dentro do
+ambiente (R 4.5.2), os dois scripts que construíram o pack (cópias fiéis, com a origem no cabeçalho),
+`reconstruir-pack.sbatch` (refaz com `guix time-machine` e compara caminho e SHA-256) e um README. O empacotamento
+reprova o pacote se faltar algum deles.

@@ -96,7 +96,8 @@ Pacote gerado em $T a partir do commit $CF (ramo etapa3). É autossuficiente: ne
   tabelas, figuras, números do texto e o caderno). Em cópia limpa: \`sbatch entrega-e3/testar-copia-limpa.sbatch\`.
 - Coleta: planos em \`workflow/\` (registrados em commit antes de cada campanha), benchmark em \`benchmark/\`,
   scripts Slurm de coleta em \`workflow/\` e \`scripts/\`.
-- Ambiente do R: \`reproducibility/guix-pack-832008/\` (manifestos e canais Guix) e \`EVIDENCIAS/AMBIENTE-GUIX.txt\`.
+- Ambiente do R: \`reproducibility/guix-pack-832008/\` (README: canal fixado, manifesto, script Slurm que
+  construiu o pack, SHA-256 e \`reconstruir-pack.sbatch\`, que o refaz e confere) e \`EVIDENCIAS/AMBIENTE-GUIX.txt\`.
 
 ## Evidências com data (pasta EVIDENCIAS/)
 - \`HISTORICO-GIT.txt\`: cada commit de todos os ramos, com data, autor, mensagem e arquivos alterados (os de
@@ -135,7 +136,7 @@ echo "por pasta (KiB):"; (cd "$P" && du -sk * EVIDENCIAS/* | sort -rn | head -20
 tar -xzf "$OUT/$N.tgz" -C "$V"; X=$V/$N; ERR=0
 for f in report/relatorio.pdf report/material-complementar.pdf report/relatorio.tex entrega-e3/caderno/caderno-e3.Rmd \
          entrega-e3/caderno/caderno-e3.html entrega-e3/construir.sbatch entrega-e3/testar-copia-limpa.sbatch \
-         workflow/rscript-guix.sbatch reproducibility/guix-pack-832008 docs/uso-de-ia.md entrega-e3/tabelas/medias-por-job.csv \
+         workflow/rscript-guix.sbatch reproducibility/guix-pack-832008/README.md reproducibility/guix-pack-832008/construir-pack-guix.sh reproducibility/guix-pack-832008/reconstruir-pack.sbatch reproducibility/guix-pack-832008/bootstrap-channels.scm reproducibility/guix-pack-832008/analysis-manifest.scm docs/uso-de-ia.md entrega-e3/tabelas/medias-por-job.csv \
          entrega-e3/tabelas/numeros.csv EVIDENCIAS/HISTORICO-GIT.txt EVIDENCIAS/historico-completo-texto.bundle \
          EVIDENCIAS/MANIFESTO-DADOS-BRUTOS.tsv LEIA-ME.md DECLARACAO-DE-AUTORIA.md; do
   [ -e "$X/$f" ] && echo "OK obrigatório $f" || { echo "FALTA obrigatório $f"; ERR=1; }
