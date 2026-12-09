@@ -44,7 +44,7 @@ print(f'figuras do relatório: {sum(1 for f in (r / "figuras").rglob("*") if f.i
 F
 # Caderno HTML menor: as imagens embutidas são reduzidas (largura máxima 1400 px), sem tirar nenhuma
 # (Pillow num venv do usuário: python3 -m venv ~/venv-pil && ~/venv-pil/bin/pip install pillow)
-"${PYPIL:-$HOME/venv-pil/bin/python3}" scripts/reduzir_html.py "$P/entrega-e3/caderno/caderno-e3.html" 900 || echo "AVISO: caderno HTML não reduzido"
+"${PYPIL:-$HOME/venv-pil/bin/python3}" scripts/reduzir_html.py "$P/entrega-e3/caderno/caderno-e3.html" 800 || echo "AVISO: caderno HTML não reduzido"
 
 # 2) Evidências dos dados brutos: SHA-256, tamanho e data de entrada no Git de cada arquivo; registros das campanhas
 python3 - "$P/EVIDENCIAS" <<'D'
@@ -69,7 +69,7 @@ git ls-files dados | grep -E '(registro[^/]*\.jsonl|CAMPANHA\.json)$' | tar -cf 
 # 3) Histórico do Git: texto com datas e arquivos de cada commit, e bundle com o histórico inteiro (só texto pequeno)
 git log --all --date=iso --format='commit %H%nData: %ad%nAutor: %an%nRamos: %D%n%n    %s%n%b' --name-status > "$P/EVIDENCIAS/HISTORICO-GIT.txt"
 git for-each-ref --format='%(refname:short) %(objectname:short) %(committerdate:iso)' > "$P/EVIDENCIAS/RAMOS-E-TAGS.txt"
-python3 scripts/historico_filtrado.py "$P/EVIDENCIAS/historico-completo-texto.bundle" 30000
+python3 scripts/historico_filtrado.py "$P/EVIDENCIAS/historico-completo-texto.bundle" 20000
 # 4) Ambiente: o pack Guix usado (502 MB) não cabe; vão os manifestos e canais que o recriam e o hash do pack
 PACK=${CMP223_RUNTIME:-$HOME/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008}
 { echo "Ambiente do R usado em todos os builds da Etapa 3 (pack Guix do job 832008)."
@@ -101,7 +101,7 @@ Pacote gerado em $T a partir do commit $CF (ramo etapa3). É autossuficiente: ne
 ## Evidências com data (pasta EVIDENCIAS/)
 - \`HISTORICO-GIT.txt\`: cada commit de todos os ramos, com data, autor, mensagem e arquivos alterados.
 - \`historico-completo-texto.bundle\`: o repositório com o histórico inteiro, só com o código e os textos
-  de até 30 KB (tabelas, planos .json, registros e evidências antigas ficam fora do histórico, listados em HISTORICO-GIT.txt). Abrir com \`git clone -b etapa3 historico-completo-texto.bundle repo\`.
+  de até 20 KB (tabelas, planos .json, registros e evidências antigas ficam fora do histórico, listados em HISTORICO-GIT.txt). Abrir com \`git clone -b etapa3 historico-completo-texto.bundle repo\`.
 - \`MANIFESTO-DADOS-BRUTOS.tsv\`: SHA-256, tamanho e data de entrada no Git de cada arquivo de dados brutos.
 - \`dados/\`: registro de cada campanha (uma linha por job, com horário, nó e hash do pacote do job).
 - \`entrega-e3/tabelas/\`: resultados de cada análise, inclusive \`medias-por-job.csv\` (média e mediana de cada
