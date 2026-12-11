@@ -33,10 +33,12 @@ As 160 condições nas 11 configurações dão 1.760 combinações, cada uma com
 
 
 \subsection{Unidade amostral e meta de precisão}
-A unidade amostral é o job (uma alocação, a replicação da proposta): as 30 repetições de uma condição dentro de um job não são réplicas independentes. O estimando principal é a média, entre jobs com pesos iguais, das médias de cada job; o secundário, definido antes da coleta formal, é a média entre jobs das medianas de cada job, robusta a picos raros dentro do job. A meta da proposta é um IC95\% individual por condição com meia-largura relativa $h_{95,\%} = 100\, t_{0,975;J-1}\, s/(\sqrt{J}\,\bar{x}) \le 5\%$~\cite{jain1991}, com $s$ o desvio-padrão entre as J médias (ou medianas) de job; nas tabelas e figuras, $h$.
+A unidade amostral é o job, uma alocação do Slurm. As 30 repetições de uma condição dentro de um job não são réplicas independentes, porque compartilham o mesmo nó e o mesmo momento. Por isso, a estimativa de cada condição é a média das médias de job, com o mesmo peso para cada job. A média das medianas de job, definida antes da coleta, é a estimativa secundária, menos sensível a picos raros dentro de um job. A meta da proposta é que o IC95\% de cada condição tenha meia-largura de até 5\% da média:
+\[ h = 100\, t_{0,975;\,J-1}\, \frac{s}{\sqrt{J}\,\bar{x}} \le 5\%, \]
+em que $s$ é o desvio-padrão entre as $J$ médias de job e $\bar{x}$ é a média delas~\cite{jain1991}.
 
 \subsection{Dimensionamento e campanhas}
-Um piloto de 20 jobs por configuração (220 jobs) estimou o desvio entre médias de job; com N = 30 fixo~\cite{kalibera2013}, o J de cada configuração é o menor que atinge a meta na pior das 160 condições, pela média ou, no Tupi4, pela mediana (de 12 a 115 jobs; Seção~\ref{sec:desvios}). A campanha final (campanha 3, 22/11) usou os mesmos J, com reposição dos jobs reprovados até 25\% de J, e teve \nVerJobs{} jobs, \nJobsAprovados{} deles aprovados. A Figura~\ref{fig:dimensionamento} mostra o J de cada configuração e de onde ele veio. A campanha de 28/10 e quatro campanhas complementares usaram o mesmo desenho (material complementar, Seção~\ref{C-sec:dimensionamento-detalhe}).
+Um piloto de 20 jobs por configuração (220 jobs) estimou quanto a média varia de um job para outro. Com N = 30 repetições fixas~\cite{kalibera2013}, o número de jobs J de cada configuração é o menor que atinge a meta na pior das 160 condições. Ele vai de 12 a 115 jobs; no Tupi4, a meta foi calculada pela mediana (Seção~\ref{sec:desvios}). A campanha final (campanha 3, 22/11) usou esses J e repôs os jobs reprovados, até 25\% de J por host. Foram \nVerJobs{} jobs, \nJobsAprovados{} deles aprovados. A Figura~\ref{fig:dimensionamento} mostra o J de cada configuração e de onde ele veio. A campanha de 28/10 e quatro campanhas complementares usaram o mesmo desenho (material complementar, Seção~\ref{C-sec:dimensionamento-detalhe}).
 
 \begin{figure}[t]
 \centering
