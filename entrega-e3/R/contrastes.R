@@ -39,7 +39,9 @@ cores_de <- list(direcao = c(H2D = "#C60000", D2H = "#1E1E1E"), memoria = c(pinn
                  K = c("4" = "grey55", "16" = "#C60000", "64" = "#1E1E1E"))
 graf <- function(d, cor, nome_cor, ytit, arq, legenda) {
   graf1(d |> filter(bytes <= 262144), cor, nome_cor, ytit, paste0(arq, "-a-pequenos"), paste(legenda, "Tamanhos de 1 KiB a 256 KiB."))
-  graf1(d |> filter(bytes >= 1048576), cor, nome_cor, ytit, paste0(arq, "-b-grandes"), paste(legenda, "Tamanhos de 1 MiB a 256 MiB."))
+  # Tamanhos grandes em ms (auditoria 10/12): diferenças de milhares de µs ficam legíveis, e as legendas e o texto já falam em ms.
+  graf1(d |> filter(bytes >= 1048576) |> mutate(across(c(dif_us, ic_inf, ic_sup), ~ .x / 1000)), cor, nome_cor, sub("µs", "ms", ytit),
+        paste0(arq, "-b-grandes"), paste(legenda, "Tamanhos de 1 MiB a 256 MiB."))
 }
 graf1 <- function(d, cor, nome_cor, ytit, arq, legenda_txt) {
   cores <- cores_de[[cor]]
@@ -55,8 +57,8 @@ graf1 <- function(d, cor, nome_cor, ytit, arq, legenda_txt) {
     labs(x = "tamanho total B", y = ytit, colour = nome_cor, fill = nome_cor, linetype = nome_cor, shape = nome_cor,
          caption = legenda(legenda_txt, largura = 110)) +
     tema_cmp223(9) + theme(legend.position = "top", axis.text.x = element_text(angle = 30, hjust = 1))
-  ggsave(file.path(fig, paste0(arq, ".pdf")), p, width = 10, height = 6.5, device = cairo_pdf)
-  ggsave(file.path(fig, paste0(arq, ".png")), p, width = 10, height = 6.5, dpi = 150)
+  ggsave(file.path(fig, paste0(arq, ".pdf")), p, width = 7, height = 5.4, device = cairo_pdf)   # 7 in: letra legível no relatório (auditoria 10/12)
+  ggsave(file.path(fig, paste0(arq, ".png")), p, width = 7, height = 5.4, dpi = 200)
 }
 graf(mem |> filter(k == 1), "direcao", "direção", "t(pageable) − t(pinned)  [µs]", "G1-memoria",
      "Diferença pareada no mesmo job, K = 1, média e IC95% entre jobs aprovados. Acima de zero: a pinned é mais rápida.")

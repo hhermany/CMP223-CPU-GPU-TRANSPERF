@@ -16,7 +16,7 @@ Com o número de jobs dimensionado por um piloto e fixado antes da coleta, a met
 \paragraph{Para quem programa aplicações com GPU}
 \rascunho{\begin{enumerate}
 \item Compare o tamanho de cada chamada com o $n_{1/2}$ da configuração (Tabela~\ref{tab:ficha}): abaixo dele, a cópia paga sobretudo o custo fixo, e agrupar cópias compensa; acima, o enlace domina.
-\item Agrupe cópias pequenas. Cada chamada adicional custou de \nAlfaMin{} a \nAlfaMax~$\mu$s nas configurações medidas, e dividir 1~KiB em 64 chamadas custou de \nFracUmKiBMin~$\mu$s a \nFracUmKiBMax~ms a mais que uma chamada única.
+\item Agrupe cópias pequenas. Cada chamada adicional custou de \nFracPorChamadaMin{} a \nFracPorChamadaMax~$\mu$s nas configurações medidas (1~KiB, pinned, CPU$\rightarrow$GPU), e dividir 1~KiB em 64 chamadas custou de \nFracUmKiBMin~$\mu$s a \nFracUmKiBMax~ms a mais que uma chamada única.
 \item Use memória pinned para transferências a partir de 64~KiB: em 256~MiB, ela economizou de \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms por cópia H2D. Ela compensa mais nos hosts cuja CPU copia memória mais devagar que o enlace transfere. Para cópias H2D de até 16~KiB nas GPUs NVIDIA medidas, a pageable foi ligeiramente mais rápida; nas AMD, a pinned nunca foi mais lenta.
 \item Estime o custo de uma transferência pela Equação~\ref{eq:modelo}, com os parâmetros da configuração, que acompanham o caderno. Não extrapole além de 256~MiB nem de 64 chamadas.
 \item Com memória pageable, não suponha custos iguais nas duas direções, e prenda o processo a uma CPU do nó NUMA da GPU: no Grace2, a cópia pageable D2H de 256~MiB levou \nNumaPagLocalGraceDois~ms com a CPU local, contra \nNumaPagCpuZeroGraceDois~ms com a CPU 0.

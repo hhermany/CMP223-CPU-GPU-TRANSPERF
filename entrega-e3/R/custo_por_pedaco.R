@@ -36,11 +36,11 @@ for (d in c("H2D", "D2H")) {
     scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .06))) +
     scale_colour_manual(values = c("4" = "#1E1E1E", "16" = "#C60000", "64" = "grey55")) +
     labs(x = "tamanho de cada pedaço B/K", y = "acréscimo por chamada adicional (µs)", colour = "K",
-         caption = legenda(sprintf("Pinned, %s. Acréscimo por chamada = [t(K) − t(1)] / (K − 1), diferença medida no mesmo job (blocking), média entre jobs aprovados com IC95%%. O modelo supõe esse valor constante (α); se ele sobe com o tamanho do pedaço, o custo de cada chamada depende de B/K. Pontos de K diferentes com o mesmo pedaço aparecem lado a lado. Eixo y a partir de zero; escala própria por host.", ifelse(d == "H2D", "CPU→GPU", "GPU→CPU")), largura = 125)) +
-    tema_cmp223(9) + theme(axis.text.x = element_text(angle = 60, hjust = 1))
+         caption = legenda(sprintf("Pinned, %s. Acréscimo por chamada = [t(K) − t(1)] / (K − 1), diferença medida no mesmo job (blocking), média entre jobs aprovados com IC95%%. O modelo supõe esse valor constante (α); se ele sobe com o tamanho do pedaço, o custo de cada chamada depende de B/K. Pontos de K diferentes com o mesmo pedaço aparecem lado a lado. Eixo y a partir de zero; escala própria por host.", ifelse(d == "H2D", "CPU→GPU", "GPU→CPU")), largura = 115)) +
+    tema_cmp223(9) + theme(axis.text.x = element_text(angle = 60, hjust = 1, size = rel(0.85)))
   nome <- paste0("G4-custo-por-pedaco-", ifelse(d == "H2D", "a-htod", "b-dtoh"))
-  ggsave(file.path(fig, paste0(nome, ".pdf")), p, width = 11, height = 7.5, device = cairo_pdf)
-  ggsave(file.path(fig, paste0(nome, ".png")), p, width = 11, height = 7.5, dpi = 140)
+  ggsave(file.path(fig, paste0(nome, ".pdf")), p, width = 7.5, height = 6.2, device = cairo_pdf)   # letra legível no relatório (auditoria 10/12)
+  ggsave(file.path(fig, paste0(nome, ".png")), p, width = 7.5, height = 6.2, dpi = 200)
 }
 # Versão para slide: três hosts representativos (duas NVIDIA de gerações diferentes e uma AMD), fonte grande
 ps <- ggplot(g |> filter(direcao == "H2D", host %in% c("cidia", "grace2", "sirius")), aes(pedaco_rot, por_chamada, colour = K)) +

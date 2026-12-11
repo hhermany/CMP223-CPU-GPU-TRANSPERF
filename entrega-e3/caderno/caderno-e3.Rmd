@@ -1,5 +1,5 @@
 ---
-title: "CMP223 — Etapa 3: qual host do PCAD copia mais rápido entre RAM e GPU?"
+title: "CMP223 — Etapa 3: medição experimental do custo de transferência entre RAM e GPURAM"
 author: "Henrique Hermany (Grupo H)"
 date: "`r format(Sys.Date(), '%d/%m/%Y')`"
 output:

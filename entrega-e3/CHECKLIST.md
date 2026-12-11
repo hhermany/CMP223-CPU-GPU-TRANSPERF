@@ -360,4 +360,12 @@ datas). Estado:
 - [ ] Revisor (Codex): re-revisão do texto novo e de R-039 a R-042.
 - [x] Slides conferidos contra o relatório novo (09/12, dfccc9d): SLIDES_CONFERIDOS_OK; slide 7 (pacote sem links, até 16 MB) e slide 8 (IA na última seção) corrigidos por scripts/corrigir_deck_20261209.py. MAPA_HASHES_OK; verificar_dados_git OK; acmart.cls v2.14. O autor ainda edita o PPT; o PDF dos slides fica fora do pacote.
 - [x] Ensaio do pacote: PACOTE_MOODLE_OK, 15.227.651 bytes (job 844255, dfccc9d).
+- [x] Auditoria de 10/12 pela tabela de critérios (Projeto.pdf 4.1), corrigida: (1) figuras do relatório com letra
+  legível (F5, G1, G2, G3, G4, F2 salvas em 7 in; antes 10 in reduzidas a ~3 pt), M9 sem rótulos sobrepostos;
+  (2) Figura 1 passa a mostrar a campanha final (`entrega-e3/R/dimensionamento.R`, F1d), não a de 28/10;
+  (3) Figuras 6 e 9 (tamanhos grandes) em ms, como as legendas e o texto; (4) "D2H é mais rápido ... por −0,2 a
+  5,8 ms" reescrito ($t_{H2D} - t_{D2H}$ vai de ... a ...); (5) recomendação (2) usa o custo medido por chamada
+  (o mesmo da Seção 5.5 e da Tabela 5), não o α do modelo; (6) título do caderno = título do trabalho;
+  (7) "nenhuma medição rodou no nó de acesso". Reprodução local independente: verificação 57 de 485 (49 R1, 10 R2),
+  contrastes 1.311/5/4 e 397/431/52, média × mediana 157 e 1.714, iguais ao build.
 - [ ] Pacote final: `FINAL=1 sbatch scripts/empacotar_moodle.sbatch` → PACOTE_MOODLE_OK (depois que o autor tirar as marcas).

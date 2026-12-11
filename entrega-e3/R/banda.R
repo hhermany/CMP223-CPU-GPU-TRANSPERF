@@ -20,18 +20,18 @@ teto <- read_csv(file.path(dirname(a[1]), "tabela-hosts.csv"), col_types = cols(
             rotulo = paste0("teto ", gsub("\\$\\\\times\\$", "×", pcie), ": ", formatC(teto, format = "f", digits = 1, decimal.mark = ","), " GB/s"))
 p <- ggplot(d, aes(tamanho, vazao, colour = serie, group = serie)) +
   geom_hline(data = teto, aes(yintercept = teto), linetype = "dashed", colour = "grey45", linewidth = .35) +
-  geom_text(data = teto |> mutate(tamanho = factor(levels(d$tamanho)[1], levels = levels(d$tamanho))), aes(x = tamanho, y = teto, label = rotulo), inherit.aes = FALSE, hjust = 0, vjust = 1.5, size = 2.6, colour = "grey30") +
+  geom_text(data = teto |> mutate(tamanho = factor(levels(d$tamanho)[1], levels = levels(d$tamanho))), aes(x = tamanho, y = teto, label = rotulo, vjust = ifelse(teto < 20, -0.5, 1.5)), inherit.aes = FALSE, hjust = 0, size = 2.6, colour = "grey30") +   # enlace lento: rótulo acima do tracejado, sem cobrir as curvas
   geom_line(linewidth = .4) + geom_point(size = .9) +
   geom_errorbar(aes(ymin = v_inf, ymax = v_sup), width = .3, linewidth = .3) +
   facet_wrap(~host, ncol = 4) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   scale_colour_manual(values = c("pinned CPU→GPU" = "#C60000", "pinned GPU→CPU" = "#F08080",
                                  "pageable CPU→GPU" = "#1E1E1E", "pageable GPU→CPU" = "grey60")) +
-  labs(x = "tamanho do buffer B", y = "vazão efetiva B / tempo (GB/s)", colour = NULL,
+  labs(x = "tamanho do buffer B", y = "throughput efetivo B / tempo (GB/s)", colour = NULL,
        caption = legenda("K = 1. Ponto = B dividido pela média das médias de job (jobs aprovados); traço = IC95%. Tracejado = teto teórico do enlace PCIe do host (geração e largura lidas na GPU usada). Mesma escala em todos os hosts, a partir de zero. Hosts do pior para o melhor enlace.", largura = 110)) +
   tema_cmp223(9) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
-ggsave(file.path(out, "F5-vazao-por-tamanho.pdf"), p, width = 10, height = 7, device = cairo_pdf)
-ggsave(file.path(out, "F5-vazao-por-tamanho.png"), p, width = 10, height = 7, dpi = 170)
+ggsave(file.path(out, "F5-vazao-por-tamanho.pdf"), p, width = 7, height = 5.6, device = cairo_pdf)   # 7 in: no relatório a letra fica legível (auditoria 10/12)
+ggsave(file.path(out, "F5-vazao-por-tamanho.png"), p, width = 7, height = 5.6, dpi = 200)
 cat("BANDA_OK\n")
 # F6: a mesma GPU em enlaces diferentes e GPUs diferentes no mesmo enlace (substitui a fig-mesma-gpu da E2, que tinha
 # o tamanho em escala log). Pinned, CPU→GPU, K = 1; mesmas regras de eixo da F5.
@@ -51,7 +51,7 @@ p6 <- ggplot(d6, aes(tamanho, vazao, colour = host, shape = host, group = host))
   facet_wrap(~grupo, ncol = 3) +
   scale_colour_manual(values = cor6) + scale_shape_manual(values = forma6) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
-  labs(x = "tamanho do buffer B", y = "vazão efetiva B / tempo (GB/s)", colour = NULL, shape = NULL,
+  labs(x = "tamanho do buffer B", y = "throughput efetivo B / tempo (GB/s)", colour = NULL, shape = NULL,
        caption = legenda("Pinned, CPU→GPU, K = 1; ponto = B dividido pela média das médias de job (jobs aprovados); traço = IC95%. Mesma escala nos três painéis, a partir de zero.", largura = 110)) +
   tema_cmp223(9) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
 ggsave(file.path(out, "F6-mesma-gpu.pdf"), p6, width = 10, height = 4, device = cairo_pdf)

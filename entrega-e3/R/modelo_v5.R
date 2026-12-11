@@ -315,14 +315,18 @@ conf_med <- bind_rows(read_csv(file.path(tab, "modelo-final-comparacao-configura
                       e_te |> group_by(host, memoria, direcao) |> summarise(med = median(err), .groups = "drop") |> mutate(modelo = NOME_ESC))
 write_csv(comp, file.path(tab, "modelo-v5-comparacao.csv"))
 ord_m <- comp$modelo; pts <- conf_med |> mutate(modelo = factor(modelo, rev(ord_m))); cmp <- comp |> mutate(modelo = factor(modelo, rev(ord_m)))
+x_max_m9 <- 1.04 * max(100 * pts$med, 100 * cmp$erro_sup, na.rm = TRUE); x_rot_m9 <- 1.03 * x_max_m9
 pe <- ggplot(pts, aes(100 * med, modelo)) + geom_jitter(height = .15, width = 0, size = 1, alpha = .5, colour = "grey40") +
   geom_errorbarh(data = cmp, aes(y = modelo, xmin = 100 * erro_inf, xmax = 100 * erro_sup), height = .3, colour = "#C60000", inherit.aes = FALSE) +
   geom_point(data = cmp, aes(100 * erro_mediano), size = 3, colour = "#C60000") +
-  geom_text(data = cmp, aes(100 * erro_mediano, label = paste0(virg(100 * erro_mediano), "% · ", fmtn(parametros), " parâmetros")), hjust = -0.15, vjust = -0.7, size = 2.5) +
-  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .12))) + labs(x = "erro de previsão nos jobs fora do ajuste (%)", y = NULL, caption = NULL) +
-  tema_cmp223(8.5) + theme(axis.text = element_text(size = 7.5), axis.title = element_text(size = 8))
-ggsave(file.path(fig, "M9-escolha-do-modelo.pdf"), pe, width = 5.4, height = 2.65)
-ggsave(file.path(fig, "M9-escolha-do-modelo.png"), pe, width = 5.4, height = 2.65, dpi = 200)
+  # Rótulos numa coluna à direita do painel (auditoria 10/12): acima dos pontos eles se sobrepunham e o primeiro era cortado.
+  geom_text(data = cmp, aes(x = x_rot_m9, y = modelo, label = paste0(virg(100 * erro_mediano), "% · ", fmtn(parametros), " parâmetros")),
+            hjust = 0, size = 2.5, inherit.aes = FALSE) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0))) + coord_cartesian(xlim = c(0, x_max_m9), clip = "off") +
+  labs(x = "erro de previsão nos jobs fora do ajuste (%)", y = NULL, caption = NULL) +
+  tema_cmp223(8.5) + theme(axis.text = element_text(size = 7.5), axis.title = element_text(size = 8), plot.margin = margin(5, 92, 5, 5))
+ggsave(file.path(fig, "M9-escolha-do-modelo.pdf"), pe, width = 5.4, height = 2.9)
+ggsave(file.path(fig, "M9-escolha-do-modelo.png"), pe, width = 5.4, height = 2.9, dpi = 200)
 
 # ---------------------------------------------------------------------------------------------------------------
 # Tabela do material complementar: o escolhido, o da regra do v4, o melhor da família do v4, o v4, o P3 original e os

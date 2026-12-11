@@ -20,18 +20,18 @@ jan <- x |> group_by(host, tamanho) |> summarise(lo = 0, hi = quantile(us, .995)
 xw <- x |> inner_join(jan, by = c("host", "tamanho")) |> filter(us >= lo, us <= hi)
 lin <- lin |> inner_join(jan, by = c("host", "tamanho"))
 p <- ggplot(xw, aes(us, weight = 1 / n)) + geom_histogram(bins = 40, fill = "grey55") +   # altura = fração das medidas (checklist da Aula 19)
-  geom_text(data = jan, aes(x = Inf, y = Inf, label = paste0(fora, " de ", n, "\nacima")), hjust = 1.05, vjust = 1.2, size = 2, inherit.aes = FALSE) +
+  geom_text(data = jan, aes(x = -Inf, y = Inf, label = paste0(fora, " de ", n, "\nacima")), hjust = -0.08, vjust = 1.2, size = 2, inherit.aes = FALSE) +
   geom_vline(data = lin, aes(xintercept = media, colour = "média"), linewidth = .5) +
   geom_vline(data = lin, aes(xintercept = mediana, colour = "mediana"), linewidth = .5, linetype = "dashed") +
   facet_wrap(tamanho ~ host, scales = "free", ncol = 6) +   # 4 linhas de 6: legível na largura de uma página
-  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03))) +
-  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
+  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03)), n.breaks = 4) +
+  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05)), n.breaks = 4) +
   scale_colour_manual(values = c("média" = "#b2182b", "mediana" = "#2166ac")) +
   labs(x = "tempo de uma transferência (µs)", y = "fração das medidas", colour = NULL,
        caption = legenda("Altura = fração das medidas do painel (0 a 1). Linha cheia = média; tracejada = mediana (de todas as medidas). 40 classes; eixo x a partir de zero até o quantil 99,5% de cada host; o número acima dele está no painel.", largura = 110)) +
-  tema_cmp223(9) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
-ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 10, height = 8, device = cairo_pdf)
-ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 10, height = 8, dpi = 170)
+  tema_cmp223(9) + theme(legend.position = "top", axis.text = element_text(size = rel(0.75)), axis.text.x = element_text(angle = 45, hjust = 1), strip.text = element_text(size = rel(0.85)))
+ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 7.2, height = 7.4, device = cairo_pdf)   # letra legível no relatório (auditoria 10/12)
+ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 7.2, height = 7.4, dpi = 200)
 # F2s: versão para slide, 4 hosts (os três líderes do recorte central e um com dois picos), letras maiores.
 xs <- xw |> filter(host %in% c("poti2", "grace2", "sirius", "hype5")) |> mutate(host = droplevels(host))
 ls <- lin |> filter(host %in% levels(xs$host))

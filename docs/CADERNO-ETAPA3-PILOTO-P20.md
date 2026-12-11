@@ -1461,3 +1461,13 @@ traz: canal fixado no commit 230aa37, manifesto, caminho do pack no store, SHA-2
 ambiente (R 4.5.2), os dois scripts que construíram o pack (cópias fiéis, com a origem no cabeçalho),
 `reconstruir-pack.sbatch` (refaz com `guix time-machine` e compara caminho e SHA-256) e um README. O empacotamento
 reprova o pacote se faltar algum deles.
+
+## 10/12/2026: auditoria pela tabela de critérios e correções de figura e texto
+
+Auditoria de cada critério da E3 (DESC a OPIN) no relatório, no complementar, no caderno, nos slides e no PCAD.
+Correções: figuras do relatório salvas em 7 in (a letra caía a ~3 pt com as de 10 in reduzidas pela altura), M9 com os
+rótulos numa coluna, Figura 1 da campanha final (F1d, `entrega-e3/R/dimensionamento.R`), tamanhos grandes das
+Figuras 6 e 9 em ms, frase da direção com sinal correto, recomendação (2) com o custo medido por chamada, título do
+caderno igual ao do trabalho. Nenhum número muda: as tabelas são as mesmas; o build refaz as figuras.
+Conferência independente fora do PCAD (R 4.3.3, local): `verificar_campanha.py` deu 57 de 485 reprovados (49 R1,
+10 R2); `contrastes.R` deu 1.311/5/4 (K) e 397/431/52 (direção); `histogramas.R` deu 157 e 1.714 (média × mediana).
