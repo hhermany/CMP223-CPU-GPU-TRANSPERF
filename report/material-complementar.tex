@@ -2,23 +2,18 @@
 % Classe acmart.cls e estilo ACM-Reference-Format.bst da v2.14, os mesmos da Etapa 1 (tag etapa1-2026-09-10).
 % Cada seção está num arquivo em sections/; este arquivo só junta as partes. Compilar no Overleaf: pdfLaTeX + BibTeX.
 % Figuras e tabelas são geradas por código: analysis/figuras_relatorio.R e analysis/tabela_ambiente.py.
-\documentclass[acmsmall]{acmart}% como no sample-acmsmall.tex do Primary Article Template 2.14 (enunciado, seção 5.1)
+\documentclass[acmsmall,nonacm]{acmart}% formato acmsmall do sample-acmsmall.tex, Primary Article Template 2.14 (enunciado, 5.1);
+% nonacm: opção da própria classe para trabalho que não será publicado pela ACM (sem periódico, volume e DOI fictícios do modelo).
 \usepackage[portuguese]{babel}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{xr}
 \externaldocument[R-]{relatorio}
-% Metadados do sample-acmsmall.tex. Os campos de periódico (JACM, volume, número, artigo, DOI) são os do modelo;
-% o direito autoral fica "none" porque o trabalho não é licenciado à ACM.
+% Sem metadados de periódico: o relatório é um trabalho de disciplina, sem DOI. O direito autoral fica "none" porque
+% o trabalho não é licenciado à ACM (decisão do autor, 10/12).
 \setcopyright{none}
 \copyrightyear{2026}
 \acmYear{2026}
-\acmDOI{XXXXXXX.XXXXXXX}
-\acmJournal{JACM}
-\acmVolume{37}
-\acmNumber{4}
-\acmArticle{111}
-\acmMonth{12}
 \input{tabelas/e3/numeros}
 \long\def\acompletar#1{\begingroup\color{red}[A COMPLETAR: #1]\endgroup}
 % \rascunho: texto redigido pelo Claude a pedido do autor (03/12), em azul, para o autor revisar e reescrever com as próprias palavras.

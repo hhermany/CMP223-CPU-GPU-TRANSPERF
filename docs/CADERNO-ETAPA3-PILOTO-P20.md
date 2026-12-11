@@ -1471,3 +1471,6 @@ Figuras 6 e 9 em ms, frase da direção com sinal correto, recomendação (2) co
 caderno igual ao do trabalho. Nenhum número muda: as tabelas são as mesmas; o build refaz as figuras.
 Conferência independente fora do PCAD (R 4.3.3, local): `verificar_campanha.py` deu 57 de 485 reprovados (49 R1,
 10 R2); `contrastes.R` deu 1.311/5/4 (K) e 397/431/52 (direção); `histogramas.R` deu 157 e 1.714 (média × mediana).
+Decisão do autor (10/12, noite): relatório e complementar com a opção `nonacm` da própria classe acmart (mesmo
+template 2.14, formato acmsmall). Os campos de periódico do sample (J. ACM, Vol. 37, No. 4, Article 111, DOI
+XXXXXXX) eram fictícios e só servem a artigo publicado pela ACM; o relatório é trabalho de disciplina, sem DOI.
