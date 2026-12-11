@@ -2,15 +2,23 @@
 % Classe acmart.cls e estilo ACM-Reference-Format.bst da v2.14, os mesmos da Etapa 1 (tag etapa1-2026-09-10).
 % Cada seção está num arquivo em sections/; este arquivo só junta as partes. Compilar no Overleaf: pdfLaTeX + BibTeX.
 % Figuras e tabelas são geradas por código: analysis/figuras_relatorio.R e analysis/tabela_ambiente.py.
-\documentclass[acmsmall,nonacm]{acmart}
+\documentclass[acmsmall]{acmart}% como no sample-acmsmall.tex do Primary Article Template 2.14 (enunciado, seção 5.1)
 \usepackage[portuguese]{babel}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{xr}
 \externaldocument[C-]{material-complementar}
+% Metadados do sample-acmsmall.tex. Os campos de periódico (JACM, volume, número, artigo, DOI) são os do modelo;
+% o direito autoral fica "none" porque o trabalho não é licenciado à ACM.
 \setcopyright{none}
-\settopmatter{printacmref=false}
-\renewcommand\footnotetextcopyrightpermission[1]{}
+\copyrightyear{2026}
+\acmYear{2026}
+\acmDOI{XXXXXXX.XXXXXXX}
+\acmJournal{JACM}
+\acmVolume{37}
+\acmNumber{4}
+\acmArticle{111}
+\acmMonth{12}
 \long\def\acompletar#1{\begingroup\color{red}[A COMPLETAR: #1]\endgroup}
 % Todo número do texto vem de tabelas/e3/numeros.tex, gerado por entrega-e3/R/numeros.R (construir.sbatch).
 \input{tabelas/e3/numeros}
