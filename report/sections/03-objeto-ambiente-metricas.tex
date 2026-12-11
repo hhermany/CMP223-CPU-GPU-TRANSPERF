@@ -26,3 +26,17 @@ A Tabela~\ref{tab:ambiente} resume as onze configurações, a partir dos registr
 \scriptsize
 \input{tabelas/ambiente.tex}
 \end{table}
+
+\subsection{Ferramentas}\label{sec:ferramentas}
+Cada ferramenta tem um papel no fluxo, da coleta ao texto:
+\begin{itemize}
+\item \textbf{Medição:} benchmark próprio em CUDA (nvcc) e HIP (hipcc), um para cada fabricante de GPU.
+\item \textbf{Execução:} Slurm em todos os jobs de medição e de análise, inclusive os de R.
+\item \textbf{Ambiente de análise:} pack Guix com R fixado num commit do Guix (Seção de reprodutibilidade).
+\item \textbf{Análise e figuras:} R com tidyverse (dplyr, tidyr, readr, ggplot2, purrr).
+\item \textbf{Caderno de laboratório:} RMarkdown, com código, resultado e interpretação juntos.
+\item \textbf{Verificação e auditoria:} Python 3, só com a biblioteca padrão, para verificar cada job, auditar os números do texto e montar o pacote.
+\item \textbf{Versionamento e texto:} Git para tudo; \LaTeX{} com o template ACM.
+\end{itemize}
+Snakemake e Nix foram usados só na Etapa 1; Jupyter e Docker, não.
+
