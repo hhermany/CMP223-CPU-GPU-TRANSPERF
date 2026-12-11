@@ -5,9 +5,9 @@
 #SBATCH --job-name=cmp223-e3-limpa
 #SBATCH --partition=shared
 #SBATCH --qos=medium
-#SBATCH --time=02:00:00
-#SBATCH --mem=16G
-#SBATCH --cpus-per-task=1
+#SBATCH --time=06:00:00
+#SBATCH --mem=24G
+#SBATCH --cpus-per-task=16   # como o construir.sbatch: com 1 CPU a selecao do modelo v5 passou de 6 h (job 844445)
 #SBATCH --exclude=bali2
 #SBATCH --output=logs-r/entrega-e3-limpa-%j.log
 set -euo pipefail
