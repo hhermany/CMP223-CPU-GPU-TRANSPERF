@@ -352,7 +352,7 @@ def montar(saida):
         ('Uso de IA (os 6 itens do enunciado; detalhe na última seção do relatório)', VERMELHO, True, 14),
         ('(1) Claude Code e ChatGPT/Codex; (2) autonomia supervisionada, cada passo em commit; (3) dados: o repositório e os '
          'dados brutos do PCAD; (4) só entra o que o pipeline reproduz; (5) conferi cada número e figura; (6) scripts, figuras '
-         'e rascunhos dos textos com IA; revisão, decisões e interpretação final minhas.', ESCURO, False, 14)])
+         'e rascunhos dos textos com IA; desenho do workload, revisão, decisões e interpretação final minhas.', ESCURO, False, 14)])
     notas(s, '60 s', 'Resumo: o host mais rápido muda com o tamanho da cópia, e o modelo do experimento explica por quê: custo fixo, custo de cada chamada, que depende do tamanho do pedaço, e bytes divididos pela banda. Tudo o que mostrei sai de um comando, a partir '
           'dos dados brutos, num ambiente fixado; os arquivos estão no pacote entregue.')
 
