@@ -368,4 +368,5 @@ datas). Estado:
   (o mesmo da Seção 5.5 e da Tabela 5), não o α do modelo; (6) título do caderno = título do trabalho;
   (7) "nenhuma medição rodou no nó de acesso". Reprodução local independente: verificação 57 de 485 (49 R1, 10 R2),
   contrastes 1.311/5/4 e 397/431/52, média × mediana 157 e 1.714, iguais ao build.
+- [x] Teste em copia limpa no commit 1d78797 (job 844472, 16 CPUs, 2h35, 11/12): COPIA_LIMPA_REPRODUZ_OK, 0 tabelas diferentes. O 844445 (1 CPU) estourou 6 h sem resultado. Repetir no commit final antes do pacote.
 - [ ] Pacote final: `FINAL=1 sbatch scripts/empacotar_moodle.sbatch` → PACOTE_MOODLE_OK (depois que o autor tirar as marcas).

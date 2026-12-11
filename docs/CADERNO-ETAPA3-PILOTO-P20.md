@@ -1474,3 +1474,5 @@ Conferência independente fora do PCAD (R 4.3.3, local): `verificar_campanha.py`
 Decisão do autor (10/12, noite): relatório e complementar com a opção `nonacm` da própria classe acmart (mesmo
 template 2.14, formato acmsmall). Os campos de periódico do sample (J. ACM, Vol. 37, No. 4, Article 111, DOI
 XXXXXXX) eram fictícios e só servem a artigo publicado pela ACM; o relatório é trabalho de disciplina, sem DOI.
+
+11/12/2026: teste em copia limpa no commit 1d78797 (job 844472, 16 CPUs, 2h35): COPIA_LIMPA_REPRODUZ_OK, 0 tabelas diferentes. O job 844445 (10/12, 1 CPU) foi cancelado pelo limite de 6 h na selecao do modelo v5; o script passou a pedir 16 CPUs e 24 GB, como o construir.sbatch.
