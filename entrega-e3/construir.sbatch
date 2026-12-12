@@ -56,6 +56,7 @@ python3 scripts/sementes_repetidas.py "$TAB/sementes-repetidas.csv" formal-20261
   formal2-20261121=manuscript/etapa3-formal2-20261121/registro-formal2.jsonl "$NOME=$(ls "$CAMP"/registro-*.jsonl | head -1)"   # R-018
 R "$E/R/banda.R" "$TAB/ranking-host-condicao.csv" "$HW" "$FIG"  # F5 vazão por tamanho, F6 mesma GPU (eixos a partir de zero)
 R "$E/R/competicao.R" "$TAB/ranking-host-condicao.csv" "$TAB/medias-por-job.csv" "$HW" "$FIG"  # F8/F9 comparação dos 11 hosts no mesmo espaço
+R "$E/R/slides_e3.R" "$TAB" "$HW" "$FIG" "$DADOS"                    # figuras S2/S5/S6 e slides-valores.csv dos slides refeitos (autor, 12/12)
 R "$E/R/diagrama_doe.R" "$TAB/precisao-por-host.csv" "$FIG"   # D1 desenho do experimento (item 34)
 R "$E/R/dimensionamento.R" "$PLANO" manuscript/etapa3-piloto-p20/analise-final-20261028/mediana-resumo.json "$TAB/precisao-por-host.csv" "$HW" "$FIG"   # F1d: J do plano e meta na campanha final (auditoria 10/12)
 R "$E/R/robustez.R" "$DADOS" "$HW" "$TAB"                       # influência de um job, lag entre jobs, falhas de precisão

@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Trava dos slides da E3 (regra do autor de 04/12/2026; docs/regras/04-slides.md).
+"""Trava dos slides da E3 (regras do autor de 04/12/2026 e de 12/12/2026; docs/regras/slides.md).
+
+12/12/2026: o autor trocou a identidade da E2 por um deck limpo para projetor ruim (fundo branco, nenhuma caixa
+escura, letra grande). A trava deixou de exigir C60000/1E1E1E e passou a exigir o contrário.
 
 Falha se o deck:
   - não tiver de 6 a 8 slides;
   - não trouxer, no slide 1, o título e a pergunta de pesquisa da E2, palavra por palavra;
   - tiver frases da receita de texto de IA que o autor rejeita (título-pergunta, "depende do tamanho",
     "como medimos", "do pior para o melhor", "a pergunta que faltou", "take away", "resultado central");
-  - tiver texto do conteúdo abaixo de 14 pt (rodapé, número do slide e rótulo do topo, da identidade da E2, ficam de fora);
-  - perder a identidade da E2 (Arial, vermelho C60000, caixas 1E1E1E);
-  - tiver figura cuja letra projetada fique abaixo de 14 pt (achado R-026): cada figura de slide é salva com um
+  - tiver texto do conteúdo abaixo de 18 pt (rodapé e número do slide ficam de fora);
+  - tiver fundo que não seja branco, forma com preenchimento escuro (luminância < 0,6) ou fonte que não seja Arial;
+  - tiver figura cuja letra projetada fique abaixo de 18 pt (achado R-026): cada figura de slide é salva com um
     .fonte.json (tamanho do arquivo e menor letra, em entrega-e3/figuras/), e a letra projetada é a menor letra vezes a
     largura colocada no slide dividida pela largura do arquivo.
 
@@ -56,14 +59,14 @@ def main(deck):
             cx, cy = (int(v) for v in re.search(r'<a:ext cx="(\d+)" cy="(\d+)"', pic).groups())
             lado = figs / re.sub(r'\.png$', '.fonte.json', nome)
             if not lado.exists():
-                if nome.endswith('-slide.png'):
+                if nome != 'Logo INF':
                     erros.append(f'slide {i}: figura {nome} sem .fonte.json (letra projetada desconhecida)')
                 continue
             f = json.loads(lado.read_text())
             larg_in, alt_in = cx / 914400, cy / 914400
             efetiva = f['menor_fonte_pt'] * larg_in / f['largura_in']
-            if efetiva < 13.95:
-                erros.append(f'slide {i}: figura {nome} com letra projetada de {efetiva:.1f} pt (mínimo 14)')
+            if efetiva < 17.95:
+                erros.append(f'slide {i}: figura {nome} com letra projetada de {efetiva:.1f} pt (mínimo 18)')
             if abs((alt_in / larg_in) / (f['altura_in'] / f['largura_in']) - 1) > 0.02:
                 erros.append(f'slide {i}: figura {nome} distorcida (proporção diferente da salva)')
             print(f'figura slide {i}: {nome}: letra projetada {efetiva:.1f} pt')
@@ -81,15 +84,22 @@ def main(deck):
                     erros.append(f'slide {i}: frase de receita de IA ("{padrao}"): {t[:90]}')
             if t.endswith('?') and PERGUNTA not in re.sub(r'\s+', ' ', t):
                 erros.append(f'slide {i}: título ou frase em forma de pergunta: {t[:90]}')
-            pequenos = [s for s in tam if s < 14]
-            if pequenos and not t.isupper():  # o rótulo vermelho do topo (caixa alta, 10 pt) é a identidade da E2
-                erros.append(f'slide {i}: {min(pequenos):g} pt (mínimo 14): {t[:60]}')
-    tema = ''.join(z.read(n).decode('utf-8') for n in z.namelist() if n.startswith('ppt/theme/'))
-    for nome, alvo in (('vermelho C60000', 'C60000'), ('caixa escura 1E1E1E', '1E1E1E')):
-        if alvo.lower() not in tudo.lower():
-            erros.append(f'identidade da E2: falta {nome}')
-    if 'Arial' not in tudo + tema:
-        erros.append('identidade da E2: fonte Arial ausente')
+            pequenos = [s for s in tam if s < 18]
+            if pequenos:
+                erros.append(f'slide {i}: {min(pequenos):g} pt (mínimo 18): {t[:60]}')
+        preench = [re.sub(r'<a:ln\b.*?</a:ln>', '', b, flags=re.S) for b in re.findall(r'<p:spPr\b[^>]*>(.*?)</p:spPr>', xml, flags=re.S)]
+        for cor in (c for b in preench for c in re.findall(r'<a:solidFill><a:srgbClr val="([0-9A-Fa-f]{6})"', b)):
+            r, g, b = (int(cor[k:k + 2], 16) / 255 for k in (0, 2, 4))
+            if 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.6:
+                erros.append(f'slide {i}: forma com preenchimento escuro #{cor} (decisão de 12/12: nenhuma caixa escura)')
+        fundo = re.search(r'<p:bg>.*?<a:srgbClr val="([0-9A-Fa-f]{6})"', xml, flags=re.S)
+        if not fundo or fundo.group(1).upper() != 'FFFFFF':
+            erros.append(f'slide {i}: fundo não é branco')
+        fontes = set(re.findall(r'<a:latin typeface="([^"]+)"', xml))
+        if fontes - {'Arial'}:
+            erros.append(f'slide {i}: fonte diferente de Arial: {sorted(fontes - {"Arial"})}')
+    if 'Arial' not in tudo:
+        erros.append('fonte Arial ausente')
     for e in erros:
         print('ERRO', e)
     print('SLIDES_CONFERIDOS_OK' if not erros else f'SLIDES_COM_PROBLEMA {len(erros)}')

@@ -1,0 +1,26 @@
+chave,valor
+s4_rep_total,57
+s4_jobs_total,485
+lid_pinned_4KiB,Poti2 · RTX 4070
+lid_pinned_1MiB,Grace2 · L40S
+lid_pinned_256MiB,Sirius · RX 7900 XT
+lid_pageable_4KiB,Poti2 · RTX 4070
+lid_pageable_1MiB,Poti2 · RTX 4070
+lid_pageable_256MiB,Lunaris · RX 7900 XT
+s7_hosts,"RTX 4070, L40S, RX 7900 XT"
+s4_1,63% a 90%
+s4_2,5% a 25%
+s4_3,4% a 10%
+s4_4,"0,5% a 3,1%"
+s4_5,"até 0,04%"
+gpu_beagle,GTX 1080 Ti
+gpu_draco3,Tesla K20m
+gpu_blaise,Tesla P100
+gpu_cidia,RTX 2080 Ti
+gpu_hype5,Tesla K80
+gpu_saude,GTX 1080 Ti
+gpu_grace2,L40S
+gpu_lunaris,RX 7900 XT
+gpu_poti2,RTX 4070
+gpu_sirius,RX 7900 XT
+gpu_tupi4,RTX 4090

@@ -1,5 +1,32 @@
 # Apresentação final: identidade visual e roteiro
 
+## Decisão do autor de 12/12/2026 (vale sobre o resto deste arquivo)
+
+O autor reprovou o deck na identidade da E2 (poluído, caixas escuras, letra pequena para projetor ruim) e depois as
+versões v1 a v4 refeitas do zero. A versão em vigor é a v5, montada a partir do relatório (PDF) e com figuras em R
+a partir das tabelas do PCAD. Passa a valer:
+
+- **Base:** o relatório. Cada slide repete um resultado que já está no PDF, com a mesma tabela de origem.
+- **Fora:** comparação com a Etapa 2, história da placa ou do enlace de cada host, slogans ("medir o que os guias só
+  recomendam" e parecidos), o termo "take away" ou rótulo parecido, frases de efeito.
+- **Roteiro (8 slides):** título e pergunta; o que foi medido (métrica, pageable e pinned, fatores e os 10 tamanhos,
+  11 máquinas); como foi medido (DOE fatorial, ordem sorteada, piloto, teste no nó); jobs por máquina (S4); quem copia
+  mais rápido, com pinned e com pageable, nas 11 máquinas e em 3 tamanhos (S5); custo de dividir a cópia (S6); fatores
+  e parâmetros: modelo clássico contra modelo final (S7); conclusões, recomendações, limitações e uso de IA.
+- **Títulos:** rótulos secos em linguagem comum. Sem título-pergunta de efeito.
+- **Identidade:** fundo branco, texto preto, Arial, logo do INF e rodapé discreto. Nenhuma caixa escura. Cores dos
+  gráficos: Okabe-Ito (azul `0072B2`, laranja `E69F00`, verde `009E73`).
+- **Letra:** título >= 30 pt, texto >= 18 pt, letra projetada das figuras >= 18 pt.
+- **Figuras:** só em R (`entrega-e3/R/slides_e3.R`, rodado pelo Slurm no PCAD), nunca em Python. Grandeza medida no
+  eixo, a partir do zero, IC95%, máquinas na ordem de hardware do relatório.
+- **Geração:** `entrega-e3/R/slides_e3.R` (S4 a S7 e `tabelas/slides-valores.csv`, também chamado por
+  `construir.sbatch`) e `entrega-e3/slides/gerar_slides_e3.py` (deck e `ROTEIRO-E-PERGUNTAS.md`). A trava
+  `scripts/conferir_slides.py` exige fundo branco, nenhum preenchimento escuro, Arial, os mínimos acima e um
+  `.fonte.json` para cada figura.
+- Continuam valendo: um deck só, título e pergunta fixos (travas 2 e 3), de 6 a 8 slides, nenhum número digitado.
+
+## Regras anteriores (04/12/2026), no que não conflitam com a decisão acima
+
 **Regra principal:** a apresentação final **parte do deck da Etapa 2**
 (`presentation/etapa2-final/CMP223-Etapa2-Apresentacao.pptx`), que vem da linha visual da Etapa 1. Não se cria
 identidade nova. Mudam o conteúdo e o número de slides; o visual não muda. Uma versão feita do zero, com outras
