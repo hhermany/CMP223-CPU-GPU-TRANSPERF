@@ -3,7 +3,7 @@
 O projeto tem cinco fatores de dois tipos (Tabela~\ref{tab:fatores}). Os quatro da proposta são manipulados: o projeto escolhe o nível e sorteia a ordem. Por isso o efeito deles tem interpretação causal dentro de cada configuração. O quinto, a configuração (o host), é observado: não se sorteia, e GPU, enlace PCIe, CPU, driver e sistema mudam juntos com ela; as comparações entre configurações são observacionais e descrevem sistemas completos.
 
 \begin{table}[h]
-\caption{Fatores do projeto. Os quatro primeiros formam as 160 condições, medidas em todas as configurações.}
+\caption{Fatores do projeto. Os quatro primeiros formam as 160 condições de cada configuração.}
 \label{tab:fatores}
 \small
 \begin{tabular}{@{}llll@{}}
@@ -19,38 +19,38 @@ Configuração (host) & observado, não sorteado & as 11 da Tabela~\ref{tab:ambi
 \end{tabular}
 \end{table}
 
-Fatorial completo: as 10 $\times$ 2 $\times$ 2 $\times$ 4 = 160 condições da proposta, as mesmas em todas as configurações. Cada job mede as 160 condições N = 30 vezes, numa ordem embaralhada a cada repetição por semente registrada, depois de cinco aquecimentos por condição. A tabela do projeto é gerada por código a cada build, a partir do plano registrado, e conferida contra o que a campanha final de fato executou. Os \nProjJobsReal{} jobs (\nProjJobsPlano{} planejados e \nProjReposicoes{} reposições) usam a semente prevista no plano. As \nProjRepeticoes{} repetições são permutações das 160 condições, com \nProjOrdensDistintas{} ordens distintas. Na campanha de 28/10, a posição na ordem muda o tempo em menos de 1\% em média, e o número da repetição, em até 2\%.
+Fatorial completo: as 10 $\times$ 2 $\times$ 2 $\times$ 4 = 160 condições da proposta, as mesmas em todas as configurações. Cada job mede as 160 condições N = 30 vezes, numa ordem embaralhada a cada repetição por semente registrada, depois de cinco aquecimentos por condição. A tabela do projeto é gerada por código a cada build, do plano registrado, e conferida contra o que a campanha executou. Os \nProjJobsReal{} jobs (\nProjJobsPlano{} planejados e \nProjReposicoes{} reposições) usam a semente prevista no plano. As \nProjRepeticoes{} repetições são permutações das 160 condições, com \nProjOrdensDistintas{} ordens distintas. Na campanha de 28/10, a posição na ordem muda o tempo em menos de 1\% em média, e a repetição, em até 2\%.
 
 O tamanho de cada pedaço, $c = B/K$, é um fator derivado: não é sorteado à parte, mas o fatorial completo cobre $c$ de 16~B a 64~MiB, e a análise o usa como fator (Seção~\ref{sec:modelo}).
 
 \subsection{Estratégia de análise}\label{sec:estrategia}
-As 160 condições nas 11 configurações dão 1.760 combinações, cada uma com J jobs; as figuras não as mostram uma a uma. Cada análise muda um fator e mantém os outros fixos (diagrama na Figura~\ref{C-fig:desenho} do material complementar):
+As 160 condições nas 11 configurações dão 1.760 combinações; as figuras não as mostram uma a uma. Cada análise muda um fator e fixa os outros (Figura~\ref{C-fig:desenho} do complementar):
 \begin{itemize}
-\item \emph{Entre configurações}, na mesma condição: em cada uma das 160 condições, as 11 configurações são ordenadas pelo tempo médio, com IC95\%, e a diferença para a seguinte é testada (Seção~\ref{sec:ranking}). Configurações nunca são comparadas em condições diferentes. A comparação é feita condição a condição, e não por uma média geral da configuração, porque o efeito da configuração depende de B: o líder muda com o tamanho (Seção~\ref{sec:ranking}), e uma média geral esconderia essa troca.
+\item \emph{Entre configurações}, na mesma condição: em cada uma das 160 condições, as 11 configurações são ordenadas pelo tempo médio, com IC95\%, e a diferença para a seguinte é testada (Seção~\ref{sec:ranking}). Configurações nunca são comparadas em condições diferentes, nem por uma média geral, porque o efeito da configuração depende de B: o líder muda com o tamanho (Seção~\ref{sec:ranking}), e uma média geral esconderia essa troca.
 \item \emph{Dentro de cada configuração}, no mesmo job: o efeito de M, D e K é a diferença B $-$ A medida no mesmo job (blocking), em $\mu$s ou ms (Seção~\ref{sec:resposta}).
-\item \emph{Condição de referência}: pinned, H2D, K = 1, a cópia mais simples na direção que é o foco da proposta. As figuras principais fixam essa condição e variam B; as demais mostram o que muda com M, D e K. As 1.760 combinações completas estão no atlas do material complementar.
+\item \emph{Condição de referência}: pinned, H2D, K = 1, a cópia mais simples na direção que é o foco da proposta. As figuras principais fixam essa condição e variam B; as demais mostram o que muda com M, D e K. As 1.760 combinações estão no atlas do complementar.
 \end{itemize}
 
 
 \subsection{Unidade amostral e meta de precisão}
-A unidade amostral é o job, uma alocação do Slurm. As 30 repetições de uma condição dentro de um job não são réplicas independentes, porque compartilham o mesmo nó e o mesmo momento. Por isso, a estimativa de cada condição é a média das médias de job, com o mesmo peso para cada job. A média das medianas de job, definida antes da coleta, é a estimativa secundária, menos sensível a picos raros dentro de um job. A meta da proposta é que o IC95\% de cada condição tenha meia-largura de até 5\% da média:
+A unidade amostral é o job, uma alocação do Slurm. As 30 repetições de uma condição dentro de um job não são réplicas independentes, porque compartilham o mesmo nó e o mesmo momento. Por isso, a estimativa de cada condição é a média das médias de job, com o mesmo peso para cada job. A média das medianas de job, definida antes da coleta, é a estimativa secundária, menos sensível a picos raros. A meta da proposta é um IC95\% com meia-largura de até 5\% da média:
 \[ h = 100\, t_{0,975;\,J-1}\, \frac{s}{\sqrt{J}\,\bar{x}} \le 5\%, \]
 em que $s$ é o desvio-padrão entre as $J$ médias de job e $\bar{x}$ é a média delas~\cite{jain1991}.
 
 \subsection{Dimensionamento e campanhas}
-Um piloto de 20 jobs por configuração (220 jobs) estimou quanto a média varia de um job para outro. Com N = 30 repetições fixas~\cite{kalibera2013}, o número de jobs J de cada configuração é o menor que atinge a meta na pior das 160 condições. Ele vai de 12 a 115 jobs; no Tupi4, a meta foi calculada pela mediana (Seção~\ref{sec:desvios}). A campanha final (campanha 3, 22/11) usou esses J e repôs os jobs reprovados, até 25\% de J por host. Foram \nVerJobs{} jobs, \nJobsAprovados{} deles aprovados. A Figura~\ref{fig:dimensionamento} mostra o J de cada configuração e de onde ele veio. A campanha de 28/10 e quatro campanhas complementares usaram o mesmo desenho (material complementar, Seção~\ref{C-sec:dimensionamento-detalhe}).
+Um piloto de 20 jobs por configuração (220 jobs) estimou a variação da média entre jobs. Com N = 30 repetições fixas~\cite{kalibera2013}, o número de jobs J de cada configuração é o menor que atinge a meta na pior das 160 condições. Ele vai de 12 a 115 jobs; no Tupi4, a meta foi calculada pela mediana (Seção~\ref{sec:desvios}). A campanha final (22/11) usou esses J e repôs os reprovados, até 25\% de J por host. Foram \nVerJobs{} jobs, \nJobsAprovados{} deles aprovados. A Figura~\ref{fig:dimensionamento} mostra o J de cada configuração. A campanha de 28/10 e quatro campanhas complementares usaram o mesmo desenho (complementar, Seção~\ref{C-sec:dimensionamento-detalhe}).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figuras/e3/F1d-dimensionamento.pdf}
-\caption{Jobs por configuração (J), com 30 repetições por job. O J de cada configuração foi fixado a partir do piloto (20 jobs por configuração, linha tracejada) como o maior J conservador entre os dois estimandos e registrado no plano antes da coleta; a cor indica o estimando que o determinou. No Tupi4, a média exigiria 2.039 jobs. Rótulos: jobs aprovados e condições, das 160, que atingiram a meta de 5\% na campanha final, só com os jobs aprovados.}
+\caption{Jobs por configuração (J), com 30 repetições por job. O J de cada configuração foi fixado a partir do piloto (20 jobs por configuração, linha tracejada) como o maior J conservador dos dois estimandos, registrado antes da coleta; a cor indica o estimando que o determinou. No Tupi4, a média exigiria 2.039 jobs. Rótulos: jobs aprovados e condições, das 160, na meta de 5\% (campanha final, jobs aprovados).}
 \label{fig:dimensionamento}
 \end{figure}
 
 
 
 \subsection{Desvios em relação à proposta}\label{sec:desvios}
-A Tabela~\ref{tab:desvios} lista o que mudou entre a proposta (Etapa 1) e a execução, e por quê. Os fatores, os níveis, as métricas, a meta de precisão e a pergunta de pesquisa são os da proposta. A mudança principal é a janela cronometrada, que agora termina numa sincronização final, e não no retorno da última chamada.
+A Tabela~\ref{tab:desvios} lista o que mudou entre a proposta (Etapa 1) e a execução, e por quê. Fatores, níveis, métricas, meta de precisão e pergunta de pesquisa são os da proposta. A mudança principal: a janela cronometrada agora termina numa sincronização final, não no retorno da última chamada.
 
 \begin{table}[t]
 \caption{Desvios da execução em relação à proposta (Etapa 1) e sua justificativa.}

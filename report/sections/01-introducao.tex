@@ -6,7 +6,7 @@ Este trabalho responde à pergunta formulada na proposta (Etapa 1): \emph{Como o
 As contribuições são quatro:
 \begin{enumerate}
 \item um fatorial completo de 160 condições medido em onze configurações, com o número de jobs dimensionado por um piloto para uma precisão fixada e verificado em dados novos;
-\item a resposta, condição a condição, a qual host copia mais rápido, com IC95\% e testes corrigidos para comparações múltiplas;
+\item qual host copia mais rápido em cada condição, com IC95\% e correção de Holm;
 \item o modelo do experimento. O tempo de uma cópia é o custo da primeira chamada mais o de cada chamada seguinte, que dependem do tamanho de cada pedaço B/K, mais os bytes divididos por uma banda que cresce com B. O modelo foi escolhido por um protocolo registrado antes do cálculo e validado em jobs que não entraram no ajuste;
 \item um fluxo de coleta e análise em que cada job é verificado no próprio nó e cada número do texto é refeito, a partir das medições originais, por um único comando.
 \end{enumerate}

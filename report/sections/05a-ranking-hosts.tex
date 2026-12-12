@@ -8,18 +8,18 @@ No conjunto das 160 condições, os primeiros lugares ficam assim: \nLideresList
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figuras/e3/F10-tempo-3-tamanhos.pdf}
-\caption{Quanto tempo cada host leva para copiar da CPU para a GPU (K = 1) em três tamanhos, com memória pinned (em cima) e pageable (embaixo): barras do mais rápido ao mais lento, a partir de zero, com o tempo médio escrito e, entre parênteses, quanto tempo a mais que o 1º da mesma memória; o mesmo tamanho tem a mesma escala nas duas memórias. Barra = média das médias de job (jobs aprovados); traço = IC95\%; pontos = cada job. Vermelho = líder e hosts sem diferença detectada para ele (Welch, Holm nos 55 pares da condição). Os 10 tamanhos, nas quatro combinações de memória e direção: Seção~\ref{C-sec:atlas} do material complementar.}
+\caption{Quanto tempo cada host leva para copiar da CPU para a GPU (K = 1) em três tamanhos, com memória pinned (em cima) e pageable (embaixo): barras do mais rápido ao mais lento, a partir de zero, com o tempo médio escrito e, entre parênteses, quanto tempo a mais que o 1º da mesma memória; o mesmo tamanho tem a mesma escala nas duas memórias. Barra = média das médias de job (jobs aprovados); traço = IC95\%; pontos = cada job. Azul = líder e hosts sem diferença detectada para ele (Welch, Holm nos 55 pares da condição). Os 10 tamanhos, nas quatro combinações de memória e direção: Seção~\ref{C-sec:atlas} do material complementar.}
 \label{fig:ranking}
 \end{figure}
 
 \begin{table}[t]
-\caption{O 1º grupo em cada tamanho, memória e direção (K = 1): o líder (negrito) e os hosts sem diferença detectada para ele (Welch nas médias de job, Holm nos 55 pares da condição). Jobs aprovados da campanha final.}
+\caption{O 1º grupo em cada tamanho, memória e direção (K = 1): o líder (negrito) e os hosts sem diferença detectada para ele (Welch nas médias de job, Holm nos 55 pares). Jobs aprovados, campanha final.}
 \label{tab:lideres}
 \footnotesize
 \input{tabelas/e3/tabela-lideres.tex}
 \end{table}
 
-\paragraph{Quanto confiar no ranking.} Retirar um job de cada vez não troca o líder em \nLiderEstavelUmJob{} das 160 condições; a autocorrelação entre médias de job passa do limite de 1\% em \nLagDependentes{} das 1.760 combinações, contra cerca de \nLagEsperado{} esperadas por acaso; e a meta de precisão foi atingida em \nMetaAtingida{} das 1.760 (detalhes na Seção~\ref{C-sec:confianca} do material complementar). Um ``host médio'', a média das onze médias de host, não fica a $\pm$10\% de nenhum host real em \nConfMediaSemHost{} das 160 condições (Seção~\ref{C-sec:configmedia}); por isso os hosts ficam separados em todos os resultados.
+\paragraph{Quanto confiar no ranking.} Retirar um job de cada vez não troca o líder em \nLiderEstavelUmJob{} das 160 condições; a autocorrelação entre médias de job passa do limite de 1\% em \nLagDependentes{} das 1.760 combinações, contra cerca de \nLagEsperado{} esperadas por acaso; e a meta de precisão foi atingida em \nMetaAtingida{} das 1.760 (Seção~\ref{C-sec:confianca} do complementar). Um ``host médio'', a média das onze médias de host, não fica a $\pm$10\% de nenhum host real em \nConfMediaSemHost{} das 160 condições (Seção~\ref{C-sec:configmedia}); por isso os hosts ficam separados em todos os resultados.
 
 \paragraph{Forma das medidas, média ou mediana.} Antes de resumir as medidas, olhamos a forma delas (Figura~\ref{fig:histogramas}). Jain~\cite{jain1991} escolhe o índice de tendência central por três critérios: o tipo da variável, o significado do total e a forma da distribuição. O tempo é contínuo, e a soma dos tempos é o tempo gasto em cópias, o que indica a média. Mas há cauda à direita: a assimetria passa de 1 em \nAssimetricas{} das 1.760 combinações, e isso pede cuidado com a média.
 Mantivemos a média como estimativa principal e mostramos a mediana ao lado. A escolha não muda a resposta: o líder é o mesmo pela média e pela mediana em \nLiderIgualMediaMediana{} das 160 condições, e a posição de cada host é a mesma em \nPosicoesIguaisMediaMediana{} das 1.760 combinações. Média com IC e mediana com SIQR de cada combinação: Tabela~\ref{C-tab:dispersao} do material complementar. O coeficiente de variação (COV) das medidas tem mediana de \nCovMedidasMin\% a \nCovMedidasMax\% conforme o host; o COV entre médias de job, de \nCovJobsMin\% a \nCovJobsMax\%.
