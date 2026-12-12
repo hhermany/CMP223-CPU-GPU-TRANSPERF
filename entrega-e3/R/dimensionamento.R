@@ -37,7 +37,7 @@ desenha <- function() {
   for (nm in c("xlab-b", "guide-box", "guide-box-bottom")) {   # estende o título do eixo e a legenda por todas as colunas
     i <- which(g$layout$name == nm); if (length(i)) { g$layout$l[i] <- 1; g$layout$r[i] <- ncol(g) }
   }
-  grid::grid.newpage(); grid::grid.draw(g); invisible(dev.off())
+  grid::grid.draw(g); invisible(dev.off())   # sem grid.newpage(): com o ggplot2 4, ggplotGrob já abre a página, e outra deixaria a 1ª em branco
 }
 cairo_pdf(file.path(fig, "F1d-dimensionamento.pdf"), width = 6.5, height = 4.2); desenha()
 png(file.path(fig, "F1d-dimensionamento.png"), width = 6.5, height = 4.2, units = "in", res = 200, type = "cairo"); desenha()
