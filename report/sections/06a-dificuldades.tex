@@ -1,7 +1,7 @@
 % Dificuldades e soluções (critério DIFF). Cada item tem registro datado em docs/CADERNO-ETAPA3-PILOTO-P20.md.
 \subsection{Dificuldades encontradas e como foram resolvidas}\label{sec:dificuldades}
 \begin{itemize}
-\item \textbf{Medir só a cópia.} Na Etapa 1, a janela terminava no retorno da última chamada, antes do fim da cópia; agora, numa sincronização final (protocolo \texttt{completion-sync-v3-integrity}). Casos adversariais e a conferência do conteúdo de cada cópia validam o protocolo (Seção~\ref{sec:desvios}).
+\item \textbf{Medir só a cópia.} Parar o relógio no retorno da última chamada pode cortar a cópia; a janela termina numa sincronização final (protocolo \texttt{completion-sync-v3-integrity}). Casos adversariais e a conferência do conteúdo de cada cópia validam o protocolo (Seção~\ref{sec:desvios}).
 \item \textbf{Quantas repetições e quantos jobs.} Um piloto de 20 jobs por host mostrou que 3 jobs não atingem a meta; o $J$ de cada host (12 a 115) veio da variação entre jobs. No Tupi4, a meta pela média exigiria 2.039 jobs; usamos a mediana, como registrado antes da coleta.
 \item \textbf{Saúde instável.} O tempo deriva dentro do job nas duas campanhas. A verificação feita dentro do workload (Seção~\ref{sec:verificacao}) detecta esse caso e repõe o job, sem apagar o job reprovado.
 \item \textbf{Lunaris com um job inteiro mais lento}, só em pageable D2H. Um diagnóstico com 40 jobs, registrado antes, não o repetiu, e o job foi mantido (complementar, Seção~\ref{C-sec:variabilidade}).

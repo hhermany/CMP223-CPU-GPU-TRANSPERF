@@ -14,17 +14,17 @@ Onde a taxa de reprovação é alta, o padrão é o mesmo: o tempo cai ao longo 
 \paragraph{Aquecimento.} Cada condição tem 5 execuções de aquecimento fora da janela cronometrada, e o número de passadas completas antes das medidas, escolhido por piloto pelo método de remoção do transiente de Jain~\cite{jain1991}, foi zero. Sem a 1ª repetição medida, o 1º lugar fica igual em \nAqLiderIgual{} das 160 condições e a maior mudança de média é de \nAqMudancaMax\% (Seção~\ref{C-sec:aquecimento} do material complementar).
 
 \subsection{Desvios em relação à proposta}\label{sec:desvios}
-A Tabela~\ref{tab:desvios} lista o que mudou entre a proposta (Etapa 1) e a execução, e por quê. Fatores, níveis, métricas, meta de precisão e pergunta de pesquisa são os da proposta. A mudança principal: a janela cronometrada agora termina numa sincronização final, não no retorno da última chamada.
+A Tabela~\ref{tab:desvios} lista o que mudou entre a proposta e a execução, e o motivo de cada uma. Fatores, níveis, métricas, meta de precisão e pergunta de pesquisa são os da proposta. A mudança principal: a janela cronometrada agora termina numa sincronização final, não no retorno da última chamada.
 
 \begin{table}[H]
-\caption{Desvios da execução em relação à proposta (Etapa 1) e sua justificativa.}
+\caption{Desvios da execução em relação à proposta e sua justificativa.}
 \label{tab:desvios}
 \tabelacheia
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}}
 \toprule
-Proposta (Etapa 1) & Execução & Justificativa \\
+Proposta & Execução & Justificativa \\
 \midrule
-A janela termina no retorno da última chamada. & Termina numa sincronização final (\texttt{cudaDeviceSynchronize} ou \texttt{hipDeviceSynchronize}) em toda a Etapa 3. & Garante que a cópia acabou antes de o relógio parar. \\
+A janela termina no retorno da última chamada. & Termina numa sincronização final (\texttt{cudaDeviceSynchronize} ou \texttt{hipDeviceSynchronize}) em todas as campanhas. & Garante que a cópia acabou antes de o relógio parar. \\
 Nenhuma política NUMA forçada; a afinidade dada pelo Slurm é registrada. & Processo preso à CPU 0, a primeira do Slurm; em Cidia, Hype5, Draco3 e Grace2, ela fica no soquete oposto ao da GPU. & Escolha fixa e registrada; o efeito foi medido à parte (Seção~\ref{sec:ambiente}). \\
 Piloto com $n_0 = 10$ observações por condição e $n_p$ replicações por plataforma. & Dois níveis: N = 30 repetições por job e J jobs por configuração, fixado por um piloto de 20 jobs. & As repetições de um job não são independentes; uma repetição custa quase o que custa um job novo, e mais jobs valem mais~\cite{kalibera2013}. \\
 Estimando: a média. & Mais um estimando, secundário, definido antes da coleta: a média entre jobs das medianas de job. & Robusto a picos raros dentro do job. \\
