@@ -30,10 +30,15 @@ p <- ggplot(d, aes(J, rotulo, fill = def)) + geom_col(width = 0.68) +
   # dos hosts à esquerda empurram o painel para a direita, e o centro do painel não é o centro da figura.
   tema_cmp223(10) + theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
                           legend.position = "bottom", legend.direction = "horizontal")
-g <- ggplotGrob(p)
-for (nm in c("xlab-b", "guide-box", "guide-box-bottom")) {   # estende o título do eixo e a legenda por todas as colunas
-  i <- which(g$layout$name == nm); if (length(i)) { g$layout$l[i] <- 1; g$layout$r[i] <- ncol(g) }
+# A grade é montada com o dispositivo de saída já aberto: as larguras dos textos vêm da fonte que vai ser desenhada
+# (montada antes, com outro dispositivo, os nomes dos hosts saíam cortados e a legenda sobreposta).
+desenha <- function() {
+  g <- ggplotGrob(p)
+  for (nm in c("xlab-b", "guide-box", "guide-box-bottom")) {   # estende o título do eixo e a legenda por todas as colunas
+    i <- which(g$layout$name == nm); if (length(i)) { g$layout$l[i] <- 1; g$layout$r[i] <- ncol(g) }
+  }
+  grid::grid.newpage(); grid::grid.draw(g); invisible(dev.off())
 }
-cairo_pdf(file.path(fig, "F1d-dimensionamento.pdf"), width = 6.5, height = 4.2); grid::grid.newpage(); grid::grid.draw(g); invisible(dev.off())
-png(file.path(fig, "F1d-dimensionamento.png"), width = 6.5, height = 4.2, units = "in", res = 200); grid::grid.newpage(); grid::grid.draw(g); invisible(dev.off())
+cairo_pdf(file.path(fig, "F1d-dimensionamento.pdf"), width = 6.5, height = 4.2); desenha()
+png(file.path(fig, "F1d-dimensionamento.png"), width = 6.5, height = 4.2, units = "in", res = 200, type = "cairo"); desenha()
 cat("DIMENSIONAMENTO_OK", sum(d$na_meta), "de", 160 * nrow(d), "na meta\n")
