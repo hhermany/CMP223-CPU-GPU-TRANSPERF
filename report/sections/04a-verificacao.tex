@@ -12,3 +12,26 @@ Na campanha 3 (\nCampanha), a verificação rodou dentro de cada job, no própri
 Onde a taxa de reprovação é alta, o padrão é o mesmo: o tempo cai ao longo do job, sobretudo nas cópias pequenas. A deriva típica nas condições marcadas fica em poucos por cento, abaixo da meta de $\pm$5\%. As regras, fixadas antes da coleta, não foram mudadas. Excluir os reprovados quase não muda a ordem dos hosts: o líder é o mesmo em \nLiderIgualAprovadosTodos{} das 160 condições, e a posição de cada host é a mesma em \nPosicoesIguaisAprovadosTodos{} das 1.760 combinações. Algumas médias mudam: a média só com os aprovados difere da média com todos os jobs em mais de 1\% em \nSensCondAcimaUm{} das \nSensCondTotal{} combinações, e no máximo \nSensDeltaMaxSinal\% (\nSensDeltaMaxHost, \nSensDeltaMaxCond; Seção~\ref{C-sec:sensibilidade}). As estimativas do texto usam os jobs aprovados; a base com todos os jobs fica como análise de sensibilidade. Uma limitação da regra R1 é que ela reprova pela significância da tendência, e não pelo tamanho dela. Com os jobs aprovados, a meta de precisão (IC95\% de até $\pm$5\% da média) foi atingida em \nMetaAtingida{} das 1.760 combinações.
 
 \paragraph{Aquecimento.} Cada condição tem 5 execuções de aquecimento fora da janela cronometrada, e o número de passadas completas antes das medidas, escolhido por piloto pelo método de remoção do transiente de Jain~\cite{jain1991}, foi zero. Sem a 1ª repetição medida, o 1º lugar fica igual em \nAqLiderIgual{} das 160 condições e a maior mudança de média é de \nAqMudancaMax\% (Seção~\ref{C-sec:aquecimento} do material complementar).
+
+\subsection{Desvios em relação à proposta}\label{sec:desvios}
+A Tabela~\ref{tab:desvios} lista o que mudou entre a proposta (Etapa 1) e a execução, e por quê. Fatores, níveis, métricas, meta de precisão e pergunta de pesquisa são os da proposta. A mudança principal: a janela cronometrada agora termina numa sincronização final, não no retorno da última chamada.
+
+\begin{table}[H]
+\caption{Desvios da execução em relação à proposta (Etapa 1) e sua justificativa.}
+\label{tab:desvios}
+\tabelacheia
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}}
+\toprule
+Proposta (Etapa 1) & Execução & Justificativa \\
+\midrule
+A janela termina no retorno da última chamada. & Termina numa sincronização final (\texttt{cudaDeviceSynchronize} ou \texttt{hipDeviceSynchronize}) em toda a Etapa 3. & Garante que a cópia acabou antes de o relógio parar. \\
+Nenhuma política NUMA forçada; a afinidade dada pelo Slurm é registrada. & Processo preso à CPU 0, a primeira do Slurm; em Cidia, Hype5, Draco3 e Grace2, ela fica no soquete oposto ao da GPU. & Escolha fixa e registrada; o efeito foi medido à parte (Seção~\ref{sec:ambiente}). \\
+Piloto com $n_0 = 10$ observações por condição e $n_p$ replicações por plataforma. & Dois níveis: N = 30 repetições por job e J jobs por configuração, fixado por um piloto de 20 jobs. & As repetições de um job não são independentes; uma repetição custa quase o que custa um job novo, e mais jobs valem mais~\cite{kalibera2013}. \\
+Estimando: a média. & Mais um estimando, secundário, definido antes da coleta: a média entre jobs das medianas de job. & Robusto a picos raros dentro do job. \\
+Replicações fixadas de forma conservadora pela meta. & Tupi4: pela média, a meta exigiria 2.039 jobs; J = 51 veio da mediana, decisão registrada antes da coleta. & J pela média era inviável. Em 28/10, o Tupi4 atingiu a meta também pela média: os picos raros foram menos frequentes. \\
+$\eta_{\mathrm{link}}$ por condição $(B,M,K)$. & Calculado nas 160 condições; no texto, só na saturação (256~MiB, pinned, K = 1). & Abaixo da saturação, manda o custo fixo por chamada, e o indicador não mede o enlace. \\
+Média com $s$ e $CV = 100\,s/\bar{x}$. & Dispersão entre jobs pela meia-largura do IC95\%; $s$ e CV estão nos CSV de cada análise. & O IC já combina $s$ e J; os 1.760 valores de $s$ e CV não cabem no texto. \\
+B e K quantitativos. & Categóricos (10 e 4 níveis) na alocação de variação; quantitativos no modelo de custo. & A alocação não impõe forma funcional; o modelo de custo testa a forma. \\
+\bottomrule
+\end{tabular}
+\end{table}

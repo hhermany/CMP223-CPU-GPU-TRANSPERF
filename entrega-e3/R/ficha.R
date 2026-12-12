@@ -32,12 +32,16 @@ ficha <- lapply(ordem_hw, function(h) {
          pageable_menos_pinned_256MiB_ms = g[1], gp_ic_inf = g[2], gp_ic_sup = g[3])
 }) |> bind_rows()
 write_csv(ficha, file.path(tab, "ficha-hosts.csv"))
-lin <- with(ficha, sprintf("%s & %s [%s; %s] & %s & %s & %s & %s & %s\\%% & %s\\%% & %s [%s; %s] \\\\",
-  host, virg(lat_1KiB_us, 2), virg(lat_ic_inf, 2), virg(lat_ic_sup, 2), virg(vazao_256MiB_GBs, 2),
+cap <- function(h) paste0(toupper(substr(h, 1, 1)), substring(h, 2))
+lin <- with(ficha, sprintf("%s & %s $\\pm$ %s & %s & %s & %s & %s & %s\\%% & %s\\%% & %s $\\pm$ %s & %s \\\\",
+  cap(host), virg(lat_1KiB_us, 2), virg((lat_ic_sup - lat_ic_inf) / 2, 2), virg(vazao_256MiB_GBs, 2),
   virg(c0_us, 1), virg(alfa_us_por_chamada, 1), virg(beta_GBs, 2), virg(100 * erro_rel_mediano_modelo, 1), virg(100 * erro_rel_max_modelo, 1),
-  virg(pageable_menos_pinned_256MiB_ms, 2), virg(gp_ic_inf, 2), virg(gp_ic_sup, 2)))
+  virg(pageable_menos_pinned_256MiB_ms, 2), virg((gp_ic_sup - gp_ic_inf) / 2, 2), virg((c0_us + alfa_us_por_chamada) * beta_GBs * 1000 / 1024, 0)))
+# n1/2 = (c0 + α)·β, o tamanho em que o throughput chega à metade do de saturação (Hockney), em KiB.
+# Média ± meia-largura do IC95% (t, simétrico): mesma informação de [inf; sup], mais curta (tabelas na largura do texto, autor 12/12).
 writeLines(c("% Gerado por entrega-e3/R/ficha.R. CPU→GPU; jobs aprovados; hosts do pior para o melhor enlace.",
-  "\\begin{tabular}{@{}lrrrrrrrr@{}}", "\\toprule",
-  "Host & 1 KiB ($\\mu$s, IC95\\%) & Vazão 256 MiB (GB/s) & $c_0$ ($\\mu$s) & $\\alpha$ ($\\mu$s/chamada) & $\\beta$ (GB/s) & Erro mediano & Erro máx. & Pageable$-$pinned 256 MiB (ms, IC95\\%) \\\\ \\midrule",
+  "\\begin{tabular}{@{}lrrrrrrrrr@{}}", "\\toprule",
+  "Host & 1 KiB & Vazão em & $c_0$ & $\\alpha$ & $\\beta$ & Erro & Erro & Pageable $-$ pinned & $n_{1/2}$ \\\\",
+  " & ($\\mu$s) & 256 MiB (GB/s) & ($\\mu$s) & ($\\mu$s/chamada) & (GB/s) & mediano & máximo & em 256 MiB (ms) & (KiB) \\\\ \\midrule",
   lin, "\\bottomrule", "\\end{tabular}"), file.path(tab, "ficha-hosts.tex"))
 print(as.data.frame(ficha |> mutate(across(where(is.numeric), ~ round(.x, 3)))))

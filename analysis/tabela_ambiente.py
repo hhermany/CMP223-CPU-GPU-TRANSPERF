@@ -18,7 +18,7 @@ from comum_campanha import membros, registro  # noqa: E402
 
 GPU = dict(beagle='GTX 1080 Ti', saude='GTX 1080 Ti', cidia='RTX 2080 Ti', poti2='RTX 4070', tupi4='RTX 4090', grace2='L40S',
            lunaris='RX 7900 XT', sirius='RX 7900 XT', hype5='Tesla K80', draco3='Tesla K20m', blaise='Tesla P100')
-ORDEM = ['beagle', 'saude', 'cidia', 'poti2', 'tupi4', 'grace2', 'lunaris', 'sirius', 'hype5', 'draco3', 'blaise']
+ORDEM = ['beagle', 'draco3', 'blaise', 'cidia', 'hype5', 'saude', 'grace2', 'lunaris', 'poti2', 'sirius', 'tupi4']  # ordem de hardware do relatório (pior para o melhor enlace), a mesma de hardware-ordem-e-controles.csv
 
 
 def campo(texto, chave):
@@ -77,11 +77,11 @@ def main():
         w = csv.DictWriter(fh, fieldnames=list(linhas[0])); w.writeheader(); w.writerows(linhas)
     esc = lambda s: s.replace('_', r'\_').replace('×', r'$\times$')
     tex = [r'% Gerado por analysis/tabela_ambiente.py a partir dos registros do primeiro job formal de cada host.',
-           r'\begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{3.3cm} l l l l l@{}}', r'\toprule', r'Host & GPU & CPU (soquetes $\times$ núcleos) & Memória & Runtime & Driver & Enlace (máx.) & NUMA \\', r'\midrule']
+           r'\begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{2.7cm} l l l l l@{}}', r'\toprule', r'Host & GPU & CPU (soquetes $\times$ núcleos) & Memória & Runtime & Driver & Enlace PCIe & NUMA \\', r'\midrule']
     for l in linhas:
-        tex.append(' & '.join(esc(x) for x in [l['host'], l['gpu'], f"{l['cpu']} ({l['sockets']}$\\times${l['nucleos_por_socket']})",
+        tex.append(' & '.join(esc(x) for x in [l['host'].capitalize(), l['gpu'], f"{l['cpu']} ({l['sockets']}$\\times${l['nucleos_por_socket']})",
                                                   l['memoria'], l['runtime'], l['driver_nvidia'] or '--',
-                                                  l['enlace'] + (f" ({l['enlace_max']})" if l['enlace_max'] and l['enlace_max'] != l['enlace'] else ''),
+                                                  l['enlace'] + (f" (máx. {l['enlace_max'].split(' ', 1)[-1]})" if l['enlace_max'] and l['enlace_max'] != l['enlace'] else ''),
                                                   str(l['gpu_numa_node']) if l['gpu_numa_node'] != '' else '--']) + r' \\')
     tex += [r'\bottomrule', r'\end{tabular}']
     a.tex.write_text('\n'.join(tex) + '\n')

@@ -8,6 +8,9 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{xr}
+\usepackage{float}% [H]: cada figura e tabela fica no ponto do texto, entre parágrafos (autor, 12/12)
+% Todas as tabelas com a mesma letra e a largura do texto (autor, 12/12): tabular vira tabular* de \linewidth.
+\newcommand{\tabelacheia}{\footnotesize\setlength{\tabcolsep}{4pt}\renewenvironment{tabular}[1]{\csname tabular*\endcsname{\linewidth}{@{\extracolsep{\fill}}##1}}{\csname endtabular*\endcsname}}
 \externaldocument[C-]{material-complementar}
 % Sem metadados de periódico: o relatório é um trabalho de disciplina, sem DOI. O direito autoral fica "none" porque
 % o trabalho não é licenciado à ACM (decisão do autor, 10/12).
@@ -27,6 +30,7 @@
 \email{henrique.hermany@inf.ufrgs.br}
 \renewcommand{\shortauthors}{Hermany}
 
+\raggedbottom% com [H], a sobra fica no pé da página, sem esticar o espaço entre parágrafos
 \setlength{\emergencystretch}{3em}% evita linhas que saem da margem com caminhos em \texttt
 \begin{document}
 

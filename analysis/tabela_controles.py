@@ -11,7 +11,7 @@ Uso: tabela_controles.py <controles-por-job.csv> <ambiente.csv> <saída.csv> <sa
 import csv
 import sys
 
-ORDEM = ['beagle', 'saude', 'cidia', 'poti2', 'tupi4', 'grace2', 'lunaris', 'sirius', 'hype5', 'draco3', 'blaise']
+ORDEM = ['beagle', 'draco3', 'blaise', 'cidia', 'hype5', 'saude', 'grace2', 'lunaris', 'poti2', 'sirius', 'tupi4']  # ordem de hardware do relatório (pior para o melhor enlace), a mesma de hardware-ordem-e-controles.csv
 
 
 def unico(vals):
@@ -38,7 +38,7 @@ def main():
         linhas.append(dict(
             host=h, jobs=len(cs),
             gpu_numa=numa + (' (oposto)' if numa != '0' else ''),
-            enlace=a['enlace'] + ('' if a['enlace'] == a['enlace_max'] else f" (máx. {a['enlace_max']})"),
+            enlace=a['enlace'] + ('' if a['enlace'] == a['enlace_max'] else f" (máx. {a['enlace_max'].split(' ', 1)[-1]})"),
             governor=gov if gov != 'indisponível' else 'não exposto',
             turbo={'1': 'ligado', '0': 'desligado'}.get(boost, 'não exposto'),
             smt={'1': 'sim', '0': 'não'}.get(smt, smt),

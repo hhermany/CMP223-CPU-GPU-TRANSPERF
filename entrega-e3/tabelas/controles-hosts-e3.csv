@@ -1,12 +1,12 @@
 host,jobs,gpu_numa,enlace,governor,turbo,smt,numa_balancing,temp_gpu
-beagle,21,0,Gen2 ×8 (máx. Gen2 ×16),não exposto,não exposto,sim,ligado,60–62
-saude,28,0,Gen3 ×16,performance,ligado,sim,desligado,46–49
-cidia,48,1 (oposto),Gen3 ×16,performance,ligado,sim,ligado,69–72
-poti2,29,0,Gen4 ×16,performance,ligado,sim,desligado,51–57
-tupi4,57,0,Gen4 ×16,performance,ligado,sim,desligado,41–57
-grace2,116,1 (oposto),Gen4 ×16,performance,desligado,não,desligado,55–58
-lunaris,32,0,Gen4 ×16,performance,ligado,sim,desligado,não registrada
-sirius,12,0,Gen4 ×16,performance,ligado,sim,desligado,não registrada
-hype5,24,1 (oposto),Gen3 ×16,performance,ligado,sim,desligado,57
+beagle,21,0,Gen2 ×8 (máx. ×16),não exposto,não exposto,sim,ligado,60–62
 draco3,101,1 (oposto),Gen2 ×16,performance,ligado,sim,ligado,37–42
 blaise,17,0,Gen3 ×16,performance,ligado,sim,ligado,34–38
+cidia,48,1 (oposto),Gen3 ×16,performance,ligado,sim,ligado,69–72
+hype5,24,1 (oposto),Gen3 ×16,performance,ligado,sim,desligado,57
+saude,28,0,Gen3 ×16,performance,ligado,sim,desligado,46–49
+grace2,116,1 (oposto),Gen4 ×16,performance,desligado,não,desligado,55–58
+lunaris,32,0,Gen4 ×16,performance,ligado,sim,desligado,não registrada
+poti2,29,0,Gen4 ×16,performance,ligado,sim,desligado,51–57
+sirius,12,0,Gen4 ×16,performance,ligado,sim,desligado,não registrada
+tupi4,57,0,Gen4 ×16,performance,ligado,sim,desligado,41–57
