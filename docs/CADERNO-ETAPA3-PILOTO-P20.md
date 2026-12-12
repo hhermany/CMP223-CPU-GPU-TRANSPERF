@@ -1476,3 +1476,15 @@ template 2.14, formato acmsmall). Os campos de periódico do sample (J. ACM, Vol
 XXXXXXX) eram fictícios e só servem a artigo publicado pela ACM; o relatório é trabalho de disciplina, sem DOI.
 
 11/12/2026: teste em copia limpa no commit 1d78797 (job 844472, 16 CPUs, 2h35): COPIA_LIMPA_REPRODUZ_OK, 0 tabelas diferentes. O job 844445 (10/12, 1 CPU) foi cancelado pelo limite de 6 h na selecao do modelo v5; o script passou a pedir 16 CPUs e 24 GB, como o construir.sbatch.
+
+## 12/12/2026: revisão do autor no PDF e correções
+
+O autor leu o PDF e pediu: reescrever o resumo (a introdução ficou), conclusões e aprendizados mais diretos e sem
+frases de efeito; incluir o que foi fixado, observado e não controlado no ambiente (estava na E2 e faltava no PDF);
+cores das figuras pensadas para o leitor, e não para a identidade dos slides; frases mais curtas, sem linhas que
+terminam em um quarto ou meia linha (Strunk e White, citado em aula); e-mail da UFRGS; sem Nix/Jupyter/Docker; nada
+de "desktop". Decisões: cabeçalho alternado das páginas mantido (padrão do acmart frente e verso); log do tempo
+mantido na alocação de variação (remédio da Aula 25 para a variância que cresce com o tempo), com a justificativa na
+legenda; migração para o Overleaf não feita, porque os números e as figuras saem do pipeline no Git. Medição das
+linhas curtas por script sobre o PDF (`pdftotext -bbox-layout`): de 79 para 7 fins de parágrafo abaixo de meia linha.
+Paleta conferida com o validador (separação CVD >= 13 ΔE; azul escuro × laranja claro distinguíveis em cinza).

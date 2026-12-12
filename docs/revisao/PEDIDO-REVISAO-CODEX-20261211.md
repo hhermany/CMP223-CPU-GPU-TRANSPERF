@@ -42,3 +42,15 @@ diante) e fechar R-039 a R-042 se resolvidos. A última revisão registrada é d
    Não reescrever; apontar só erro de fato ou número sem base.
 8. **Pacote:** depois que o autor aprovar os textos, o construtor roda `FINAL=1 sbatch scripts/empacotar_moodle.sbatch`.
    Conferir o pacote resultante como no pedido de 09/12, item 6.
+
+## Atualização de 12/12 (revisão do autor no PDF)
+
+Commits f254b05, d5c4834 e seguintes. Conferir também:
+
+9. **Seção 3.3 e Tabela 2 (nova):** fixado, observado e não controlado por host, gerado por
+   `analysis/tabela_controles.py` a partir de `repeticoes_formal.py` e `tabela_ambiente.py` na campanha final. Os
+   valores batem com os pacotes? A frase "nenhum variou dentro de um host, exceto a temperatura" é verdadeira?
+10. **Paleta das figuras do relatório:** Okabe-Ito em `entrega-e3/R/tema.R` (`COR_*`). Os slides continuam com a
+    identidade da E2 (G1s, G3s, F10s, M13s). Alguma legenda do texto ainda fala de "vermelho"?
+11. **Resumo, conclusões e aprendizados reescritos:** cada afirmação tem base, e cada número vem de macro?
+12. **Texto enxugado:** as frases cortadas para eliminar últimas linhas curtas perderam algum sentido?

@@ -369,4 +369,10 @@ datas). Estado:
   (7) "nenhuma medição rodou no nó de acesso". Reprodução local independente: verificação 57 de 485 (49 R1, 10 R2),
   contrastes 1.311/5/4 e 397/431/52, média × mediana 157 e 1.714, iguais ao build.
 - [x] Teste em copia limpa no commit 1d78797 (job 844472, 16 CPUs, 2h35, 11/12): COPIA_LIMPA_REPRODUZ_OK, 0 tabelas diferentes. O 844445 (1 CPU) estourou 6 h sem resultado. Repetir no commit final antes do pacote.
+- [x] Revisão do autor de 12/12 aplicada (f254b05, d5c4834): resumo reescrito; conclusões e aprendizados reescritos
+  em linguagem direta; nova Seção 3.3 e Tabela 2 (fixado, observado, não controlado, por host, campanha final,
+  `analysis/tabela_controles.py`); figuras do relatório com paleta Okabe-Ito (daltonismo e impressão em cinza), slides
+  com a identidade da E2; e-mail UFRGS; coluna "Nº de níveis"; sem Nix/Jupyter/Docker; "nós" no lugar de "desktops";
+  legenda do log (Aula 25); item 6 do uso de IA: "revisado e aprovado pelo autor"; texto enxugado (últimas linhas
+  abaixo de meia linha: de 79 para 7). Folha de revisão v2 com explicações enviada ao autor.
 - [ ] Pacote final: `FINAL=1 sbatch scripts/empacotar_moodle.sbatch` → PACOTE_MOODLE_OK (depois que o autor tirar as marcas).
