@@ -77,7 +77,7 @@ Forma das medidas e dispersão no recorte central, movidas do relatório (Seçã
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figuras/e3/F2z-histogramas-256MiB-forma.pdf}
-\caption{\textbf{Exceção declarada à origem em zero} (checklist da Aula 19: a origem é (0,0) ou a exceção é justificada). Com o eixo em zero (Figura~\ref{R-fig:histogramas}), cada histograma de 256~MiB é uma barra só, porque a dispersão é menor que 1\% do tempo. Aqui o eixo vai do quantil 0,5\% ao 99,5\% de cada host, só para ver a forma (dois picos ou um). Pinned, CPU$\rightarrow$GPU, K = 1, jobs aprovados. Cada painel tem a própria escala: esta figura não compara hosts.}
+\caption{\textbf{Exceção declarada à origem em zero} (checklist da Aula 19: a origem é (0,0) ou a exceção é justificada). Com o eixo em zero, cada histograma de 256~MiB seria uma barra só, porque a dispersão é menor que 1\% do tempo. Aqui o eixo vai do quantil 0,5\% ao 99,5\% de cada host, só para ver a forma (dois picos ou um). Pinned, CPU$\rightarrow$GPU, K = 1, jobs aprovados. Cada painel tem a própria escala: esta figura não compara hosts.}
 \label{fig:forma256}
 \end{figure}
 Na campanha de 28/10, comparamos a distribuição das repetições dentro do job e das médias de job entre jobs, em relação à mediana. Nas duas, a maior parte fica a até 1\% da mediana, com assimetria à direita: de \nCaudaMin\% a \nCaudaMax\% das repetições passam de 1,5 vez a mediana do job (limiar de pico, não comparação). Esses picos raros deixam a média do job, em mediana, \nInflacaoMediana\% acima da mediana (no máximo \nInflacaoMax\%), e por isso a média das medianas por job é o estimando secundário.

@@ -19,19 +19,41 @@ jan <- x |> group_by(host, tamanho) |> summarise(lo = 0, hi = quantile(us, .995)
   fora = sum(us > quantile(us, .995)), n = n(), .groups = "drop")
 xw <- x |> inner_join(jan, by = c("host", "tamanho")) |> filter(us >= lo, us <= hi)
 lin <- lin |> inner_join(jan, by = c("host", "tamanho"))
-p <- ggplot(xw, aes(us, weight = 1 / n)) + geom_histogram(bins = 40, fill = "grey55") +   # altura = fração das medidas (checklist da Aula 19)
-  geom_text(data = jan, aes(x = -Inf, y = Inf, label = paste0(fora, " de ", n, "\nacima")), hjust = -0.08, vjust = 1.2, size = 2, inherit.aes = FALSE) +
-  geom_vline(data = lin, aes(xintercept = media, colour = "média"), linewidth = .5) +
-  geom_vline(data = lin, aes(xintercept = mediana, colour = "mediana"), linewidth = .5, linetype = "dashed") +
-  facet_wrap(tamanho ~ host, scales = "free", ncol = 6) +   # 4 linhas de 6: legível na largura de uma página
-  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03)), n.breaks = 4) +
-  scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05)), n.breaks = 4) +
-  scale_colour_manual(values = c("média" = COR_VERMELHAO, "mediana" = COR_AZUL)) +
-  labs(x = "tempo de uma transferência (µs)", y = "fração das medidas", colour = NULL,
-       caption = legenda("Altura = fração das medidas do painel (0 a 1). Linha cheia = média; tracejada = mediana (de todas as medidas). 40 classes; eixo x a partir de zero até o quantil 99,5% de cada host; o número acima dele está no painel.", largura = 110)) +
-  tema_cmp223(9) + theme(legend.position = "top", axis.text = element_text(size = rel(0.75)), axis.text.x = element_text(angle = 45, hjust = 1), strip.text = element_text(size = rel(0.85)))
-ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 7.2, height = 7.4, device = cairo_pdf)   # letra legível no relatório (auditoria 10/12)
-ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 7.2, height = 7.4, dpi = 200)
+# F2 (refeita em 12/12 a pedido do autor): só 1 KiB, um painel por host, 4 por linha, letra maior. Em 256 MiB, com o
+# eixo em zero, cada painel seria uma barra só (dispersão < 1% do tempo); a forma ampliada fica na F2z do complementar.
+# Rótulo do painel = host · GPU e, na 2ª linha, quantas medidas e quantas além do eixo (nada de texto sobre as barras);
+# a legenda ocupa o 12º espaço, vazio, da grade.
+hwt <- read_csv(a[2], show_col_types = FALSE)
+rot <- setNames(paste0(toupper(substr(hwt$host, 1, 1)), substring(hwt$host, 2), " · ", hwt$gpu), hwt$host)
+j1 <- jan |> filter(tamanho == "1 KiB") |>
+  mutate(painel = sprintf("%s\nn = %s (%d fora)", rot[as.character(host)], format(n, big.mark = ".", decimal.mark = ",", trim = TRUE), fora))
+niv <- j1$painel[match(ordem_hw, as.character(j1$host))]
+painel <- function(d) d |> filter(tamanho == "1 KiB") |> left_join(select(j1, host, painel), by = "host") |> mutate(painel = factor(painel, niv))
+# Classes na faixa das medidas de cada host (40 classes da menor medida ao quantil 99,5%), e não na faixa do eixo: com o
+# eixo em zero, classes na faixa do eixo dariam 4 ou 5 barras por host e esconderiam a forma.
+cls <- xw |> filter(tamanho == "1 KiB") |> group_by(host) |> group_modify(function(d, k) {
+    br <- seq(min(d$us), max(d$us), length.out = 41); h <- hist(d$us, breaks = br, plot = FALSE)
+    tibble(x0 = head(br, -1), x1 = tail(br, -1), frac = h$counts / d$n[1]) }) |> ungroup() |> mutate(tamanho = "1 KiB")
+c1 <- painel(cls); l1 <- painel(lin)
+p <- ggplot(c1) + geom_rect(aes(xmin = x0, xmax = x1, ymin = 0, ymax = frac), fill = "grey55", colour = NA) +   # altura = fração das medidas
+  geom_vline(data = l1, aes(xintercept = media, colour = "média", linetype = "média"), linewidth = .7) +
+  geom_vline(data = l1, aes(xintercept = mediana, colour = "mediana", linetype = "mediana"), linewidth = .7) +
+  facet_wrap(~painel, ncol = 4, scales = "free") + expand_limits(x = 0, y = 0) +   # eixos em zero (Aula 19)
+  scale_x_continuous(expand = expansion(mult = c(0, .04)), breaks = scales::breaks_extended(4)) +
+  scale_y_continuous(expand = expansion(mult = c(0, .08)), breaks = scales::breaks_extended(3),
+                     labels = scales::label_percent(accuracy = 1)) +
+  scale_colour_manual(values = c("média" = COR_VERMELHAO, "mediana" = COR_AZUL), name = NULL) +
+  scale_linetype_manual(values = c("média" = "solid", "mediana" = "22"), name = NULL) +
+  labs(x = "tempo de uma cópia de 1 KiB (µs)", y = "fração das medidas por classe",
+       caption = legenda("Pinned, CPU→GPU, K = 1, todas as repetições dos jobs aprovados. Eixo x de zero ao quantil 99,5% de cada host;",
+                         "40 classes entre a menor medida e esse quantil; fora = medidas além do eixo.", largura = 92)) +
+  tema_cmp223(11) +
+  theme(legend.position = c(0.875, 0.15), legend.key.width = unit(22, "pt"), legend.text = element_text(size = rel(1.05)),
+        legend.background = element_blank(), strip.background = element_rect(fill = "grey92", colour = NA),
+        strip.text = element_text(size = rel(0.78), lineheight = 1.05, margin = margin(3, 0, 3, 0)), panel.grid.minor = element_blank(),
+        panel.spacing.x = unit(10, "pt"), panel.spacing.y = unit(8, "pt"))
+ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 7, height = 6.1, device = cairo_pdf)
+ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 7, height = 6.1, dpi = 200)
 # F2s: versão para slide, 4 hosts (os três líderes do recorte central e um com dois picos), letras maiores.
 xs <- xw |> filter(host %in% c("poti2", "grace2", "sirius", "hype5")) |> mutate(host = droplevels(host))
 ls <- lin |> filter(host %in% levels(xs$host))
@@ -39,7 +61,7 @@ ps <- ggplot(xs, aes(us, weight = 1 / n)) + geom_histogram(bins = 40, fill = "gr
   geom_vline(data = ls, aes(xintercept = media, colour = "média"), linewidth = .7) +
   geom_vline(data = ls, aes(xintercept = mediana, colour = "mediana"), linewidth = .7, linetype = "dashed") +
   facet_wrap(tamanho ~ host, scales = "free", ncol = 4) +
-  scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03))) +
+  expand_limits(x = 0) + scale_x_continuous(expand = expansion(mult = c(0, .03))) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   scale_colour_manual(values = c("média" = COR_VERMELHAO, "mediana" = COR_AZUL)) +
   labs(x = "tempo de uma transferência (µs)", y = "fração das medidas", colour = NULL) +
@@ -51,7 +73,7 @@ sens <- bind_rows(xw |> filter(tamanho == "1 KiB") |> mutate(classes = "20 class
 ps2 <- ggplot(mapping = aes(us, weight = 1 / n)) +
   geom_histogram(data = filter(sens, classes == "20 classes"), bins = 20, fill = "grey55") +
   geom_histogram(data = filter(sens, classes == "80 classes"), bins = 80, fill = "grey55") +
-  facet_wrap(host ~ classes, ncol = 2, scales = "free", labeller = labeller(.multi_line = FALSE)) + scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03))) +
+  facet_wrap(host ~ classes, ncol = 2, scales = "free", labeller = labeller(.multi_line = FALSE)) + expand_limits(x = 0) + scale_x_continuous(expand = expansion(mult = c(0, .03))) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
   labs(x = "tempo de uma cópia de 1 KiB (µs), de zero ao quantil 99,5%", y = "fração das medidas",
        caption = legenda("Mesmas medidas da F2 (pinned, CPU→GPU, K = 1, jobs aprovados) com 20 e 80 classes; altura = fração das medidas do host (0 a 1). Um pico que aparece numa largura e some na outra não sustenta conclusão.", largura = 95)) +
