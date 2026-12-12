@@ -19,41 +19,44 @@ jan <- x |> group_by(host, tamanho) |> summarise(lo = 0, hi = quantile(us, .995)
   fora = sum(us > quantile(us, .995)), n = n(), .groups = "drop")
 xw <- x |> inner_join(jan, by = c("host", "tamanho")) |> filter(us >= lo, us <= hi)
 lin <- lin |> inner_join(jan, by = c("host", "tamanho"))
-# F2 (refeita em 12/12 a pedido do autor): só 1 KiB, um painel por host, 4 por linha, letra maior. Em 256 MiB, com o
-# eixo em zero, cada painel seria uma barra só (dispersão < 1% do tempo); a forma ampliada fica na F2z do complementar.
-# Rótulo do painel = host · GPU e, na 2ª linha, quantas medidas e quantas além do eixo (nada de texto sobre as barras);
-# a legenda ocupa o 12º espaço, vazio, da grade.
+# F2 (refeita em 12/12 a pedido do autor): os 22 histogramas (11 hosts × 1 KiB e 256 MiB), cada host com o par lado a
+# lado. O eixo x é a diferença de cada medida para a mediana do próprio host, em µs: o zero está no eixo (é a mediana),
+# a grandeza continua sendo tempo medido, e a forma (cauda, dois picos) fica visível. Com o tempo absoluto e o eixo em
+# zero, a dispersão (1% a 5% do tempo) virava um risco encostado na borda e, em 256 MiB, uma barra só. Mesma lógica da
+# comparação por diferença (B − A) das Aulas 21 e 22. O valor da mediana vai no rótulo do painel.
 hwt <- read_csv(a[2], show_col_types = FALSE)
-rot <- setNames(paste0(toupper(substr(hwt$host, 1, 1)), substring(hwt$host, 2), " · ", hwt$gpu), hwt$host)
-j1 <- jan |> filter(tamanho == "1 KiB") |>
-  mutate(painel = sprintf("%s\nn = %s (%d fora)", rot[as.character(host)], format(n, big.mark = ".", decimal.mark = ",", trim = TRUE), fora))
-niv <- j1$painel[match(ordem_hw, as.character(j1$host))]
-painel <- function(d) d |> filter(tamanho == "1 KiB") |> left_join(select(j1, host, painel), by = "host") |> mutate(painel = factor(painel, niv))
-# Classes na faixa das medidas de cada host (40 classes da menor medida ao quantil 99,5%), e não na faixa do eixo: com o
-# eixo em zero, classes na faixa do eixo dariam 4 ou 5 barras por host e esconderiam a forma.
-cls <- xw |> filter(tamanho == "1 KiB") |> group_by(host) |> group_modify(function(d, k) {
-    br <- seq(min(d$us), max(d$us), length.out = 41); h <- hist(d$us, breaks = br, plot = FALSE)
-    tibble(x0 = head(br, -1), x1 = tail(br, -1), frac = h$counts / d$n[1]) }) |> ungroup() |> mutate(tamanho = "1 KiB")
-c1 <- painel(cls); l1 <- painel(lin)
-p <- ggplot(c1) + geom_rect(aes(xmin = x0, xmax = x1, ymin = 0, ymax = frac), fill = "grey55", colour = NA) +   # altura = fração das medidas
-  geom_vline(data = l1, aes(xintercept = media, colour = "média", linetype = "média"), linewidth = .7) +
-  geom_vline(data = l1, aes(xintercept = mediana, colour = "mediana", linetype = "mediana"), linewidth = .7) +
-  facet_wrap(~painel, ncol = 4, scales = "free") + expand_limits(x = 0, y = 0) +   # eixos em zero (Aula 19)
-  scale_x_continuous(expand = expansion(mult = c(0, .04)), breaks = scales::breaks_extended(4)) +
-  scale_y_continuous(expand = expansion(mult = c(0, .08)), breaks = scales::breaks_extended(3),
-                     labels = scales::label_percent(accuracy = 1)) +
+cap1 <- function(h) paste0(toupper(substr(h, 1, 1)), substring(h, 2))
+num <- function(v, d) format(round(v, d), nsmall = d, decimal.mark = ",", big.mark = ".", trim = TRUE)
+dv <- x |> group_by(host, tamanho) |> mutate(med = median(us), d = us - med) |> ungroup()
+jd <- dv |> group_by(host, tamanho) |> summarise(med = med[1], lo = quantile(d, .005), hi = quantile(d, .995), n = n(),
+        fora = sum(d < lo | d > hi), media = mean(d), .groups = "drop") |>
+  mutate(rotmed = ifelse(tamanho == "1 KiB", paste(num(med, 2), "µs"), paste(num(med / 1000, 2), "ms")),
+         painel = sprintf("%s · %s\nmediana %s", cap1(as.character(host)), tamanho, rotmed))
+niv <- unlist(lapply(ordem_hw, function(h) jd$painel[jd$host == h][order(jd$tamanho[jd$host == h])]))
+jd <- jd |> mutate(painel = factor(painel, niv))
+# 40 classes entre os quantis 0,5% e 99,5% da diferença; as medidas fora dessa janela (1% do total) entram nas
+# estatísticas e são contadas na legenda, não no desenho.
+cls <- dv |> inner_join(select(jd, host, tamanho, lo, hi, n, painel), by = c("host", "tamanho")) |> filter(d >= lo, d <= hi) |>
+  group_by(painel) |> group_modify(function(z, k) {
+    br <- seq(z$lo[1], z$hi[1], length.out = 41); h <- hist(z$d, breaks = br, plot = FALSE)
+    tibble(x0 = head(br, -1), x1 = tail(br, -1), frac = h$counts / z$n[1]) }) |> ungroup()
+p <- ggplot(cls) + geom_rect(aes(xmin = x0, xmax = x1, ymin = 0, ymax = frac), fill = "grey55", colour = "white", linewidth = .15) +
+  geom_vline(data = jd, aes(xintercept = 0, colour = "mediana", linetype = "mediana"), linewidth = .8) +
+  geom_vline(data = jd, aes(xintercept = media, colour = "média", linetype = "média"), linewidth = .8) +
+  facet_wrap(~painel, ncol = 4, scales = "free") + expand_limits(x = 0, y = 0) +
+  scale_x_continuous(breaks = function(l) { b <- pretty(l, n = 3, min.n = 2); b <- b[b >= l[1] & b <= l[2]]; if (length(b) > 3) b <- b[abs(b / (2 * diff(b)[1]) - round(b / (2 * diff(b)[1]))) < 1e-9]; b }, labels = scales::label_number(decimal.mark = ",", big.mark = ".", style_positive = "none")) +
+  scale_y_continuous(expand = expansion(mult = c(0, .06)), breaks = function(l) pretty(c(0, l[2]), n = 2), labels = scales::label_percent(accuracy = 1)) +
   scale_colour_manual(values = c("média" = COR_VERMELHAO, "mediana" = COR_AZUL), name = NULL) +
   scale_linetype_manual(values = c("média" = "solid", "mediana" = "22"), name = NULL) +
-  labs(x = "tempo de uma cópia de 1 KiB (µs)", y = "fração das medidas por classe",
-       caption = legenda("Pinned, CPU→GPU, K = 1, todas as repetições dos jobs aprovados. Eixo x de zero ao quantil 99,5% de cada host;",
-                         "40 classes entre a menor medida e esse quantil; fora = medidas além do eixo.", largura = 92)) +
-  tema_cmp223(11) +
-  theme(legend.position = c(0.875, 0.15), legend.key.width = unit(22, "pt"), legend.text = element_text(size = rel(1.05)),
-        legend.background = element_blank(), strip.background = element_rect(fill = "grey92", colour = NA),
-        strip.text = element_text(size = rel(0.78), lineheight = 1.05, margin = margin(3, 0, 3, 0)), panel.grid.minor = element_blank(),
-        panel.spacing.x = unit(10, "pt"), panel.spacing.y = unit(8, "pt"))
-ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 7, height = 6.1, device = cairo_pdf)
-ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 7, height = 6.1, dpi = 200)
+  labs(x = "diferença de cada medida para a mediana do host (µs)", y = "fração das medidas por classe",
+       caption = legenda(sprintf("%d das %s medidas (1%%) ficam fora do desenho, não das estatísticas.", sum(jd$fora), num(sum(jd$n), 0)), largura = 100)) +
+  tema_cmp223(12) +
+  theme(legend.position = "top", legend.key.width = unit(24, "pt"), legend.text = element_text(size = rel(1.05)),
+        strip.background = element_rect(fill = "grey92", colour = NA), strip.text = element_text(size = rel(0.72), lineheight = 1.05, margin = margin(3, 0, 3, 0)),
+        panel.grid.minor = element_blank(), axis.text = element_text(size = rel(0.85)),
+        panel.spacing.x = unit(12, "pt"), panel.spacing.y = unit(7, "pt"))
+ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 7, height = 8.4, device = cairo_pdf)
+ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 7, height = 8.4, dpi = 200)
 # F2s: versão para slide, 4 hosts (os três líderes do recorte central e um com dois picos), letras maiores.
 xs <- xw |> filter(host %in% c("poti2", "grace2", "sirius", "hype5")) |> mutate(host = droplevels(host))
 ls <- lin |> filter(host %in% levels(xs$host))

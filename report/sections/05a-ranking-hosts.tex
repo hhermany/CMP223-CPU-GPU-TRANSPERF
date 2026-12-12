@@ -27,8 +27,8 @@ No conjunto das 160 condições, os primeiros lugares ficam assim: \nLideresList
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{figuras/e3/F2-histogramas-media-mediana.pdf}
-\caption{Histogramas de todas as repetições dos jobs aprovados em 1~KiB (pinned, CPU$\rightarrow$GPU, K = 1), um painel por host. O eixo x começa em zero e vai até o quantil 99,5\% do host; 40 classes vão da menor medida a esse quantil, e o rótulo diz quantas ficaram além do eixo. Linha cheia: média; tracejada: mediana (de todas as medidas). Em 256~MiB, com o eixo em zero, cada histograma seria uma barra só, porque a dispersão é menor que 1\% do tempo; forma ampliada e sensibilidade a 20 e 80 classes: Figuras~\ref{C-fig:forma256} e~\ref{C-fig:classes} do material complementar.}
+\includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figuras/e3/F2-histogramas-media-mediana.pdf}
+\caption{Histogramas de todas as repetições dos jobs aprovados (pinned, CPU$\rightarrow$GPU, K = 1) em 1~KiB e 256~MiB, lado a lado por host. O eixo x é a diferença de cada medida para a mediana do próprio host, em $\mu$s: o zero é a mediana, cujo valor está no rótulo do painel. Assim o eixo mantém o zero e a grandeza medida (Aula 19), e a forma aparece; com o tempo absoluto e o eixo em zero, a dispersão, de 1\% a 5\% do tempo, viraria um traço na borda do painel. Linha tracejada: mediana; linha cheia: média. 40 classes entre os quantis 0,5\% e 99,5\%; sensibilidade a 20 e 80 classes e forma ampliada em 256~MiB: Figuras~\ref{C-fig:classes} e~\ref{C-fig:forma256} do material complementar.}
 \label{fig:histogramas}
 \end{figure}
 
