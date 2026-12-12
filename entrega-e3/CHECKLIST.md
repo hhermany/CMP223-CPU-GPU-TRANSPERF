@@ -376,3 +376,5 @@ datas). Estado:
   legenda do log (Aula 25); item 6 do uso de IA: "revisado e aprovado pelo autor"; texto enxugado (últimas linhas
   abaixo de meia linha: de 79 para 7). Folha de revisão v2 com explicações enviada ao autor.
 - [ ] Pacote final: `FINAL=1 sbatch scripts/empacotar_moodle.sbatch` → PACOTE_MOODLE_OK (depois que o autor tirar as marcas).
+
+- 12/12 16h: Controle experimental (3.3), Ferramentas e versoes (3.4, tabela gerada por analysis/tabela_ferramentas.py dos 485 jobs e do pack), projeto experimental detalhado (4.1 a 4.5) e Estrategia de analise (secao 5, nova); legendas centradas na figura inteira (tema.R) e F1d corrigida. Build 844694 (commit 0a59b5b + F1d ced3870): ENTREGA_E3_DADOS_OK, AUDITORIA_NUMEROS_OK, CADERNO_OK, FERRAMENTAS_OK 485 jobs.
