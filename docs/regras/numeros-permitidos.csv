@@ -108,3 +108,6 @@ c1-complementar.tex,80,"número de classes do histograma na sensibilidade (escol
 c1-complementar.tex,55,número de pares entre 11 configurações (11 x 10 / 2)
 04a-verificacao.tex,2.039,desenho: J que a média exigiria no Tupi4 (piloto de 26/10); Tabela 4 movida para a Seção 4.6 em 12/12
 04a-verificacao.tex,51,desenho: J do Tupi4 pela mediana (piloto de 26/10); Tabela 4 movida para a Seção 4.6 em 12/12
+04-projeto-experimental.tex,"1,3",fator do tempo limite de cada job no plano registrado (máximo do piloto x 1,3 + 120 s)
+04-projeto-experimental.tex,120,acréscimo em segundos do tempo limite de cada job no plano registrado
+04b-estrategia-analise.tex,55,número de pares entre 11 configurações (11 x 10 / 2)

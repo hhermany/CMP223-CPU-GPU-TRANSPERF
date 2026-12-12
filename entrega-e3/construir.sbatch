@@ -66,6 +66,7 @@ python3 analysis/repeticoes_formal.py --formal "$CAMP" --out "$CTL" > /dev/null
 python3 analysis/tabela_ambiente.py --formal "$CAMP" --csv "$CTL/ambiente.csv" --tex "$CTL/ambiente.tex" > /dev/null
 python3 analysis/tabela_controles.py "$CTL/controles-por-job.csv" "$CTL/ambiente.csv" "$TAB/controles-hosts-e3.csv" "$TAB/controles-hosts.tex"
 cp "$CTL/ambiente.tex" report/tabelas/ambiente.tex   # Tabela 1 do relatório, refeita da campanha final a cada build
+python3 analysis/tabela_ferramentas.py --formal "$CAMP" --pack reproducibility/guix-pack-832008 --cls report/acmart.cls --tex report/tabelas/ferramentas.tex --csv "$TAB/ferramentas.csv"   # ferramentas e versões, lidas dos jobs e do pack (autor, 12/12)
 R "$E/R/complementares.R" manuscript/etapa3-formal "$TAB"         # campanha de 28/10 e complementares, por diferença (auditoria do c1, 26/11)
 R "$E/R/numeros.R" "$TAB" "$HW" "$NOME" "$DADOS" "$ANT"                         # todo número citado no texto, como macro LaTeX (feedback de 24/11)
 python3 scripts/gerar_cola.py .                                 # cola da apresentação com os números deste build (03/12)

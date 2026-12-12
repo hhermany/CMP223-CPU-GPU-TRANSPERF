@@ -26,30 +26,32 @@ A Tabela~\ref{tab:ambiente} resume as onze configurações, a partir dos registr
 \input{tabelas/ambiente.tex}
 \end{table}
 
-\subsection{O que fixamos, o que observamos e o que não controlamos}\label{sec:controle}
-Sem acesso de administrador no PCAD, não podíamos fixar a frequência da CPU, o turbo, o SMT, os clocks da GPU nem a política de NUMA. Separamos, então, três grupos de fatores do ambiente.
+\subsection{Controle experimental}\label{sec:controle}
+Seguimos a fase de controle e coleta de Pinto, Nesi e Schnorr~\cite{pinto2020controle}: fixar o que o usuário pode fixar, conferir o nó antes de medir e registrar, de forma automática e em cada job, o que não pode ser fixado. Sem acesso de administrador no PCAD, não podíamos fixar a frequência da CPU, o turbo, o SMT, os clocks da GPU nem a política de NUMA. Os fatores do ambiente se dividem, então, em três grupos: os fixados pelo projeto, os observados em cada job e os não controlados~\cite{jain1991}.
 
-\emph{Fixados pelo projeto,} em todos os jobs: nó exclusivo e uma GPU; o processo preso à CPU~0; o mesmo código, compilado no nó e conferido por hash; o aquecimento; as repetições por condição; e a ordem das condições, sorteada a cada repetição com semente registrada (Seção~\ref{sec:projeto}).
+\paragraph{Fixados} Em todos os jobs: nó exclusivo, uma GPU e um job por vez em cada host; o processo preso à CPU~0 por \texttt{sched\_setaffinity}; a GPU medida escolhida pelo endereço PCI, sempre a mesma no host; o mesmo código-fonte, conferido por SHA-256 e compilado no próprio nó no início do job, com o hash do binário registrado; as opções de compilação; o aquecimento; as repetições por condição; o rastreamento desligado; e a ordem das condições, sorteada a cada repetição (Seção~\ref{sec:projeto}).
 
-\emph{Observados} em cada job (Tabela~\ref{tab:controle}): o nó NUMA da GPU, o enlace PCIe negociado, o governor e o turbo da CPU, o SMT, o NUMA balancing e a temperatura da GPU ao fim do job. Só a temperatura mudou dentro de um host na campanha final, e só poucos graus. Nos onze hosts, as huge pages transparentes ficaram em \texttt{always}, o ASPM em \texttt{default} e as GPUs NVIDIA com persistência ligada.
+\paragraph{Conferência do nó antes de medir} O job compara o nó com a referência do host, registrada no Git: a GPU medida no mesmo endereço PCI, o modelo e o enlace máximo de cada GPU, a largura negociada do enlace, o fabricante coerente com a API, o compilador, a exclusividade do nó e a fonte de relógio. Se uma conferência falha ou um campo não pode ser lido, o job não mede.
 
-\emph{Não controlados:} os clocks, a potência e a temperatura da GPU durante as cópias, o firmware e os serviços do nó. Eles entram na variação entre jobs, que o IC95\% de cada condição já inclui.
+\paragraph{Registro automático} Cada job grava o inventário da plataforma (\texttt{lstopo}, \texttt{lscpu}, \texttt{lspci}, \texttt{lsmod}, \texttt{lsmem}, \texttt{numactl}, as bibliotecas do binário por \texttt{ldd}, as variáveis de ambiente e do Slurm, \texttt{nvidia-smi} ou \texttt{rocm-smi}, as versões do compilador e do núcleo). O estado da CPU e do nó (governor, turbo, SMT, NUMA balancing, huge pages transparentes, ASPM, fonte de relógio, carga e memória) é lido antes e depois da coleta; a temperatura, o clock e a potência da GPU, ao fim do job. Tudo vai para o pacote do job, cujo SHA-256 a análise confere. Desse registro saem as Tabelas~\ref{tab:ambiente}, \ref{tab:controle} e~\ref{tab:ferramentas}.
+
+\paragraph{Observados} Em cada job (Tabela~\ref{tab:controle}): o nó NUMA da GPU, o enlace PCIe negociado, o governor e o turbo da CPU, o SMT, o NUMA balancing e a temperatura da GPU ao fim do job. Só a temperatura mudou dentro de um host na campanha final, e só poucos graus. Nos onze hosts, as huge pages transparentes ficaram em \texttt{always}, o ASPM em \texttt{default} e as GPUs NVIDIA com persistência ligada.
+
+\paragraph{Não controlados} Os clocks, a potência e a temperatura da GPU durante as cópias, o firmware e os serviços do nó. Eles entram na variação entre jobs, que o IC95\% de cada condição já inclui.
 
 \begin{table}[H]
-\caption{Ambiente observado na campanha final, na ordem da Tabela~\ref{tab:ambiente}. A CPU usada é a CPU~0, no nó NUMA~0; ``oposto'': a GPU está no outro soquete, e as cópias cruzam a ligação entre soquetes. Governor, turbo, SMT e NUMA balancing, lidos antes de cada job, não variaram dentro de um host. Temperatura da GPU ao fim de cada job, mínima e máxima entre os jobs (nvidia-smi; não registrada nas AMD).}
+\caption{Ambiente observado na campanha final, na ordem da Tabela~\ref{tab:ambiente}. ``Oposto'': a GPU está no soquete oposto ao da CPU~0, e as cópias cruzam a ligação entre os soquetes. Temperatura da GPU ao fim de cada job, mínima e máxima entre os jobs do host (lida pelo nvidia-smi; não registrada nas GPUs AMD).}
 \label{tab:controle}
 \tabelacheia
 \input{tabelas/e3/controles-hosts.tex}
 \end{table}
 
-\subsection{Ferramentas}\label{sec:ferramentas}
-Cada ferramenta tem um papel no fluxo, da coleta ao texto:
-\begin{itemize}
-\item \textbf{Medição:} benchmark próprio em CUDA (nvcc) e HIP (hipcc), um por fabricante.
-\item \textbf{Execução:} Slurm em todos os jobs de medição e de análise, inclusive os de R.
-\item \textbf{Ambiente de análise:} pack Guix com o R fixado num commit (ver Reprodutibilidade).
-\item \textbf{Análise e figuras:} R com tidyverse (dplyr, tidyr, readr, ggplot2, purrr).
-\item \textbf{Caderno de laboratório:} RMarkdown, com código, resultado e interpretação juntos.
-\item \textbf{Verificação:} Python 3 puro: verifica os jobs, audita os números e monta o pacote.
-\item \textbf{Versionamento e texto:} Git para tudo; \LaTeX{} com o template ACM.
-\end{itemize}
+\subsection{Ferramentas e versões}\label{sec:ferramentas}
+Como pede Schnorr~\cite{schnorr2026analise}, a Tabela~\ref{tab:ferramentas} registra as versões exatas de compiladores, opções e bibliotecas, lidas dos registros dos jobs da campanha final e do ambiente de análise, e não digitadas. A medição usa o toolkit de cada nó, compatível com o driver da GPU; por isso a versão muda entre os hosts (Tabela~\ref{tab:ambiente}). A análise roda num único pack Guix, construído a partir de um commit fixo do canal, com exatamente as mesmas versões em qualquer nó (ver a seção Reprodutibilidade, ao fim).
+
+\begin{table}[H]
+\caption{Ferramentas e versões, lidas dos registros de todos os jobs, do pack Guix e do build.}
+\label{tab:ferramentas}
+\tabelacheia
+\input{tabelas/ferramentas.tex}
+\end{table}

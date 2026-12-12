@@ -1,0 +1,41 @@
+\section{Estratégia de análise}\label{sec:estrategia}
+A análise é a segunda fase do processo de Pinto, Nesi e Schnorr~\cite{pinto2020controle}: roda depois da coleta, sem nova medição, a partir dos pacotes dos jobs. Cada passo responde a uma pergunta, com um critério fixado antes de ver o resultado, e é executado por um script do repositório chamado pelo build. A Tabela~\ref{tab:estrategia} resume os passos; o texto a seguir explica e justifica cada escolha de método.
+
+\begin{table}[H]
+\caption{Passos da análise, na ordem em que o build os executa. Todos usam só os jobs aprovados.}
+\label{tab:estrategia}
+\tabelacheia
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}}
+\toprule
+Passo & Pergunta & Método e critério & Script \\
+\midrule
+Verificação & As repetições de um job são réplicas válidas? & Regras R1 (tendência e dependência) e R2 (job fora da faixa do host), fixadas antes; reprovado é arquivado, nunca apagado & \texttt{verificar\_medidas.py}, \texttt{verificar\_campanha.py} \\
+Forma & Que medida resume a condição? & Histograma de todas as medidas antes do resumo; média e mediana pelos critérios de Jain; COV e SIQR; triagem de picos com regras escritas antes & \texttt{histogramas.R}, \texttt{dispersao.R}, \texttt{picos.R} \\
+Estimativa & Quanto tempo leva cada condição? & Média das médias de job; IC95\% t com $J-1$ graus de liberdade; meta $h \le 5\%$ & \texttt{sumarios.R} \\
+Entre hosts & Qual host copia mais rápido? & Welch nas médias de job; Holm nos 55 pares de hosts de cada condição; 1º grupo & \texttt{sumarios.R} \\
+Dentro do host & Quanto muda o tempo com M, D e K? & Diferença B $-$ A no mesmo job, com IC95\% entre jobs; nunca razão & \texttt{contrastes.R} \\
+Robustez & A conclusão depende de um job, da exclusão ou do aquecimento? & Retirada de um job por vez; lag~1 entre médias de job; aprovados $\times$ todos; sem a 1ª repetição; campanha de 28/10 & \texttt{robustez.R}, \texttt{sensibilidade\_aprovados.R}, \texttt{aquecimento.R} \\
+Modelo & Que equação explica o tempo? & Alocação de variação em $\log t$; mínimos quadrados ponderados com restrições físicas; seleção por protocolo registrado; teste em jobs fora do ajuste & \texttt{modelo\_final.R}, \texttt{modelo\_v5.R}, \texttt{validacao\_modelo.R} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Recorte das comparações} As 160 condições nas 11 configurações dão 1.760 combinações, e as figuras não as mostram uma a uma. Cada análise muda um fator e fixa os outros (Figura~\ref{C-fig:desenho} do material complementar). Configurações só são comparadas na mesma condição, nunca por uma média geral sobre as condições, que esconderia a troca de líder entre os tamanhos. A condição de referência é pinned, H2D, K = 1: a cópia mais simples, na direção que é o foco da proposta. As figuras principais fixam essa condição e variam B; as demais mostram o que muda com M, D e K. As 1.760 combinações aparecem, uma a uma, no atlas do material complementar (Seção~\ref{C-sec:atlas}).
+
+\paragraph{Verificação e base} Os jobs foram verificados no próprio nó, durante a coleta (Seção~\ref{sec:verificacao}). O build reaplica a verificação aos pacotes arquivados, na ordem de execução de cada host. As estimativas usam os jobs aprovados; a base com todos os jobs serve de análise de sensibilidade. Num job aprovado, nenhuma medida é removida: a regra de outlier (acima de $Q_3 + 3\,\mathrm{IQR}$) só marca.
+
+\paragraph{Forma antes do resumo} Antes de escolher a medida de centro, vemos o histograma de todas as repetições de cada host e condição~\cite{jain1991}. A média é a estimativa principal, porque o tempo total de uma sequência de cópias é a soma dos tempos, e a mediana por job fica ao lado como estimativa secundária. Cada centro vem com a variabilidade: COV das medidas, COV entre jobs e SIQR. Onde a forma tem dois picos, uma triagem com regras escritas antes testa três explicações, nesta ordem: cada job num pico, a condição medida imediatamente antes, ou uma deriva ao longo do job.
+
+\paragraph{Estimativa e precisão} A estimativa de cada combinação é a média das J médias de job, com IC95\% t de $J-1$ graus de liberdade. A meia-largura relativa $h$ é calculada em todas as 1.760 combinações; as que não atingem $h \le 5\%$ são listadas uma a uma, por host e condição, e não omitidas.
+
+\paragraph{Comparação entre hosts} Em cada condição, os hosts são ordenados pela média. Hosts diferentes não têm jobs pareados, nem a mesma variância, nem o mesmo J; por isso, cada par é comparado pelo teste de Welch~\cite{welch1947} nas médias de job, e os p-valores dos 55 pares de cada condição são corrigidos por Holm~\cite{holm1979}, antes de qualquer seleção pelo ranking. O 1º grupo é o líder mais os hosts sem diferença detectada para ele, sem encadear vizinhos. Quando o IC da diferença entre dois hosts contém zero, o texto diz ``diferença não detectada'', o que não prova que os dois sejam iguais.
+
+\paragraph{Comparação dentro do host} Pinned contra pageable, D2H contra H2D e K chamadas contra uma foram medidos no mesmo job. A comparação é a diferença B $-$ A calculada em cada job (pageable $-$ pinned, D2H $-$ H2D, K chamadas $-$ uma), com IC95\% t entre os jobs. Como o job é um bloco, a variação entre jobs se cancela, e o IC fica muito mais estreito do que o da diferença de duas médias independentes. A diferença sai em µs ou ms, nunca como razão. Ao contar as condições com diferença detectada, corrigimos os p-valores por Holm (complementar, Seção~\ref{C-sec:holm}).
+
+\paragraph{Robustez} Três perguntas que o IC não responde. A conclusão depende de um único job? Retiramos um job de cada vez e medimos a maior mudança da média; o 1º lugar é estável se nenhuma retirada troca o líder. As médias de job são independentes no tempo? Medimos a autocorrelação de lag~1 das médias na ordem de execução, onde $J \ge 10$, ao nível de 1\%. A exclusão dos reprovados ou o aquecimento mudam a resposta? Comparamos o ranking com e sem os reprovados e sem a 1ª repetição do job. A campanha de 28/10, com os mesmos hosts e condições, é réplica no tempo.
+
+\paragraph{Modelo} A alocação de variação, numa análise de variância de $\log t$ com todos os fatores e interações, mostra o que pesa no tempo. O modelo parte da forma física de Hockney~\cite{hockney1994}, custo fixo mais bytes divididos pela banda, e cresce só onde o diagnóstico dos resíduos mostra falta de ajuste. O ajuste é por mínimos quadrados ponderados, com peso igual ao inverso da variância de cada célula, porque o ruído cresce com o tempo, e com restrições físicas: custos não negativos e banda no máximo igual à do enlace. A escolha entre os candidatos seguiu um protocolo em commit antes do cálculo: erro relativo de previsão em cinco dobras de jobs inteiros de cada host, regra de um erro-padrão pareada e, entre os equivalentes, o de menos parâmetros. O escolhido é testado em jobs que não entraram no ajuste (ajuste nos ímpares, teste nos pares) e na campanha de 28/10.
+
+\paragraph{Hipóteses} Cada hipótese da Seção~\ref{sec:intro} tem um teste. H1 e H2 usam diferenças no mesmo job (K $-$ 1 e pageable $-$ pinned); H3a, a fração da variação da interação B $\times$ K; H3b, o sinal da diferença pageable $-$ pinned entre os tamanhos; H4, o erro relativo mediano de previsão fora do ajuste.
+
+\paragraph{Apresentação} As figuras de resultado mostram uma grandeza medida (tempo, vazão ou diferença de tempo), com o zero no eixo, o IC95\% desenhado e os hosts na ordem do enlace, do pior ao melhor. Onde cabe, cada job é um ponto, ao lado da média. Nenhum número do texto é digitado: todos saem do build como macros, e uma auditoria reprova número de resultado escrito à mão.

@@ -12,11 +12,16 @@ COR_DEMAIS <- "grey55"
 COR_K <- c("4" = "#6BAED6", "16" = "#2171B5", "64" = "#08306B")
 tema_cmp223 <- function(base = 9) {
   theme_bw(base_size = base) +
-    theme(plot.caption = element_text(hjust = 0.5, size = rel(0.9), lineheight = 1.2, margin = margin(t = 10)),
+    # Sem legenda dentro da figura (autor, 12/12): no relatório, o texto solto abaixo do eixo parecia parte do corpo do
+    # texto. A legenda é só a do LaTeX (\\caption), que já diz o recorte; a campanha está no início da Seção 5.
+    theme(plot.caption = element_blank(),
           plot.caption.position = "plot",
           plot.title = element_text(hjust = 0.5, face = "bold"),
           plot.title.position = "plot",
-          legend.position = "top")
+          legend.position = "top") +
+    # Legenda centrada na figura inteira, não no painel (autor, 12/12): com rótulos longos à esquerda (hosts), o centro do
+    # painel fica à direita do centro da figura. legend.location existe a partir do ggplot2 3.5 (o pack Guix tem o 4.0.1).
+    if (utils::packageVersion("ggplot2") >= "3.5.0") theme(legend.location = "plot") else theme()
 }
 # Quebra o texto da legenda em linhas de até `largura` caracteres, sem cortar palavras.
 # Proveniência (anotação da Aula 13): toda figura diz de que campanha vêm os dados; construir.sbatch exporta CMP223_CAMPANHA.

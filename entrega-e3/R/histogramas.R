@@ -51,9 +51,9 @@ p <- ggplot(cls) + geom_rect(aes(xmin = x0, xmax = x1, ymin = 0, ymax = frac), f
   labs(x = "diferença de cada medida para a mediana do host (µs)", y = "fração das medidas por classe",
        caption = legenda(sprintf("%d das %s medidas (1%%) ficam fora do desenho, não das estatísticas.", sum(jd$fora), num(sum(jd$n), 0)), largura = 100)) +
   tema_cmp223(12) +
-  theme(legend.position = "top", legend.key.width = unit(24, "pt"), legend.text = element_text(size = rel(1.05)),
+  theme(legend.position = "top", legend.key.width = unit(24, "pt"), legend.text = element_text(size = rel(0.95)),
         strip.background = element_rect(fill = "grey92", colour = NA), strip.text = element_text(size = rel(0.72), lineheight = 1.05, margin = margin(3, 0, 3, 0)),
-        panel.grid.minor = element_blank(), axis.text = element_text(size = rel(0.85)),
+        panel.grid.minor = element_blank(), axis.text = element_text(size = rel(0.85)), axis.title = element_text(size = rel(0.9)),
         panel.spacing.x = unit(12, "pt"), panel.spacing.y = unit(7, "pt"))
 ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 7, height = 8.4, device = cairo_pdf)
 ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 7, height = 8.4, dpi = 200)
