@@ -1,23 +1,8 @@
 \section*{Reprodutibilidade}
-Com os dados brutos, qualquer pessoa refaz cada número, tabela e figura do texto, inclusive a seleção e o ajuste do modelo, com o mesmo resultado. A Tabela~\ref{tab:repro} resume as garantias de cada fase.
+Seguimos o processo em duas fases de Pinto, Nesi e Schnorr~\cite{pinto2020controle}: controle e coleta, e análise reprodutível. O objetivo é manter rastreável toda a cadeia que liga o protocolo experimental ao texto, das medições brutas a cada figura, tabela e número publicado, para qualquer leitor.
 
-\begin{table}[H]
-\caption{O que garante a reprodução em cada fase do trabalho.}
-\label{tab:repro}
-\tabelacheia
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}}
-\toprule
-Fase & Mecanismo & Como se confere \\
-\midrule
-Projeto e coleta & Plano de cada campanha em commit antes da coleta, com as sementes que sorteiam a ordem das condições; jobs Slurm em nó exclusivo; benchmark compilado no nó e conferido por hash. & A tabela do projeto é refeita do plano e comparada com o que cada job executou (Seção~\ref{sec:projeto}). \\
-Verificação & Regras R1 e R2 fixadas antes da coleta e aplicadas no próprio nó; job reprovado arquivado, nunca apagado. & O build refaz a verificação de todos os jobs a partir das medições brutas. \\
-Ambiente de análise & Pack Guix com R e pacotes fixados num commit do canal; manifesto, SHA-256 do pack e script que o reconstrói. & As mesmas versões em qualquer nó; o SHA-256 confirma o pack. \\
-Análise, modelo e texto & Um comando, \texttt{sbatch entrega-e3/construir.sbatch}, refaz verificação, tabelas, figuras, seleção e ajuste do modelo e caderno; os números do texto saem do build como macros \LaTeX, e uma auditoria reprova qualquer número digitado à mão. & \texttt{testar-copia-limpa.sbatch} repete o build num clone novo e compara todas as tabelas, inclusive as do modelo: saem idênticas. \\
-Dados & Medições brutas no PCAD e num depósito público~\cite{hermany2026dados}, com o SHA-256 de cada arquivo no pacote; médias por job e condição no pacote. & Sem os brutos, as médias por job refazem o ranking, as comparações pareadas e o ajuste do modelo. \\
-\bottomrule
-\end{tabular}
-\end{table}
+\paragraph{Controle e coleta} Cada campanha parte de um plano em commit antes da coleta, com as sementes que sorteiam a ordem das condições; a tabela do projeto é refeita do plano e conferida contra o que cada job executou. Os jobs rodam pelo Slurm em nó exclusivo, com o benchmark compilado no nó e conferido por hash. As variáveis que não podíamos fixar (governor, turbo, SMT, temperatura da GPU) ficam registradas em cada job (Tabela~\ref{tab:controle}). Cada job é verificado no próprio nó por regras fixadas antes da coleta, e um job reprovado é arquivado e listado, nunca apagado.
 
-\paragraph{Conteúdo do pacote} O \texttt{.tgz} entregue não depende de nenhum link: traz este relatório e o material complementar com as fontes \LaTeX, o caderno RMarkdown e o HTML gerado, o código do benchmark e da análise, os scripts Slurm de coleta e de build, os planos de cada campanha, o caderno de decisões datado, o ambiente Guix e o histórico completo do Git, com a data e a mensagem de cada commit.
+\paragraph{Análise reprodutível} A análise roda em R dentro de um pack Guix fixado num commit do canal, com as mesmas versões de R e dos pacotes em qualquer nó. Um único comando, \texttt{sbatch entrega-e3/construir.sbatch}, refaz a partir das medições brutas a verificação de cada job, as tabelas, as figuras, a seleção e o ajuste do modelo, e o caderno RMarkdown, que reúne código, resultado e interpretação. Os números deste texto saem do mesmo build como macros \LaTeX, e uma auditoria reprova qualquer número digitado à mão. Para conferir, o build é repetido num clone novo do repositório, e todas as tabelas, inclusive as do modelo, saem idênticas às originais.
 
-\paragraph{Licenças} Código sob licença MIT; dados, figuras, tabelas e textos sob a licença CC BY 4.0.
+\paragraph{Disponibilidade} As medições brutas, em CSV, e o ambiente de análise estão num depósito com DOI~\cite{hermany2026dados}; o SHA-256 de cada arquivo confirma que os dados são os mesmos. Código, planos e caderno ficam no Git do projeto. Código sob licença MIT; dados, figuras, tabelas e textos sob CC BY 4.0.

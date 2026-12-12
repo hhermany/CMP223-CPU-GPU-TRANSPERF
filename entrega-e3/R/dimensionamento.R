@@ -16,7 +16,8 @@ d <- tibble(host = names(J), J = as.integer(J)) |>
   inner_join(hw, by = "host")
 stopifnot(nrow(d) == 11, all(d$condicoes == 160))
 d <- d |> mutate(def = ifelse(J == J_media_conservador, "média das médias de job", "mediana por job"),
-                 rotulo = factor(paste0(host, " · ", gpu), levels = paste0(host, " · ", gpu)[order(J)]),
+                 rotulo = factor(paste0(toupper(substr(host, 1, 1)), substring(host, 2), " · ", gpu),
+                                 levels = (paste0(toupper(substr(host, 1, 1)), substring(host, 2), " · ", gpu))[order(J)]),
                  txt = paste0("J = ", J, " · ", J_aprovados, " aprovados · ", na_meta, "/160 na meta",
                               ifelse(J_media_conservador > J, paste0("  (média: ", num(J_media_conservador), ")"), "")))
 p <- ggplot(d, aes(J, rotulo, fill = def)) + geom_col(width = 0.68) +
@@ -25,7 +26,12 @@ p <- ggplot(d, aes(J, rotulo, fill = def)) + geom_col(width = 0.68) +
   scale_x_continuous(limits = c(0, 250), breaks = c(0, 20, 50, 100), expand = c(0, 0)) +
   scale_fill_manual(values = c("média das médias de job" = COR_AZUL, "mediana por job" = COR_LARANJA), name = "J fixado por:") +
   labs(x = "J do plano (jobs de 30 repetições); tracejado: piloto de 20 jobs", y = NULL) +
-  tema_cmp223(10) + theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(), legend.position = "bottom")
+  # Legenda no canto vazio do painel e título do eixo alinhado à escala (autor, 12/12: a legenda abaixo parecia descentrada,
+  # porque o painel se estende à direita para caber os rótulos).
+  tema_cmp223(10) + theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
+                          legend.position = c(0.985, 0.04), legend.justification = c(1, 0), legend.direction = "vertical",
+                          legend.background = element_rect(fill = "white", colour = "grey80", linewidth = .3),
+                          axis.title.x = element_text(hjust = 0))
 ggsave(file.path(fig, "F1d-dimensionamento.pdf"), p, width = 6.5, height = 4.2, device = cairo_pdf)
 ggsave(file.path(fig, "F1d-dimensionamento.png"), p, width = 6.5, height = 4.2, dpi = 200)
 cat("DIMENSIONAMENTO_OK", sum(d$na_meta), "de", 160 * nrow(d), "na meta\n")

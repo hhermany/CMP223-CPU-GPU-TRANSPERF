@@ -1,5 +1,5 @@
 \section{Lições de método}\label{sec:aprendizados}
-\rascunho{\begin{enumerate}
+\begin{enumerate}
 \item \textbf{A réplica é o job, e não a repetição.} As 30 repetições de um job compartilham nó e momento: não são amostras independentes. O piloto de 20 jobs mostrou que três jobs não atingem a meta de precisão; o número de jobs vem da variação entre médias de job.
 \item \textbf{Alternativas se comparam pela diferença no mesmo job.} A diferença em $\mu$s ou ms, medida no mesmo job, cancela o que varia entre jobs e diz quanto tempo se ganha. Uma razão esconde a escala e muda de leitura conforme a alternativa tomada como referência.
 \item \textbf{A distribuição vem antes do resumo.} As repetições têm cauda à direita e, em algumas condições, dois picos. Só depois de explicar os picos (a cópia feita logo antes no job e jobs inteiros mais lentos) a média foi adotada como estimativa principal, com a mediana ao lado.
@@ -7,4 +7,4 @@
 \item \textbf{Resíduo com estrutura indica modelo incompleto.} O modelo de Hockney errava \nMFErroHockney\% em mediana, mas os resíduos de uma mesma condição tinham sempre o mesmo sinal. Faltava o tamanho de cada pedaço, o que se confirmou nos dados e numa campanha independente.
 \item \textbf{Planos e previsões são registrados antes da coleta.} Quando uma previsão falhou (a ordem dos hosts pela cópia na CPU), o registro em commit impediu reinterpretá-la depois.
 \item \textbf{A unidade de comparação é o sistema, e não a GPU.} A mesma GTX 1080 Ti entregou \nVazaoFichaBeagle{} e \nVazaoFichaSaude~GB/s em hosts diferentes; a configuração é um fator observado, e a resposta a ``qual copia mais rápido'' depende do sistema e da condição (Tabela~\ref{tab:lideres} e atlas do complementar).
-\end{enumerate}}
+\end{enumerate}
