@@ -26,7 +26,7 @@ p <- ggplot(xw, aes(us, weight = 1 / n)) + geom_histogram(bins = 40, fill = "gre
   facet_wrap(tamanho ~ host, scales = "free", ncol = 6) +   # 4 linhas de 6: legível na largura de uma página
   scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03)), n.breaks = 4) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05)), n.breaks = 4) +
-  scale_colour_manual(values = c("média" = "#b2182b", "mediana" = "#2166ac")) +
+  scale_colour_manual(values = c("média" = COR_VERMELHAO, "mediana" = COR_AZUL)) +
   labs(x = "tempo de uma transferência (µs)", y = "fração das medidas", colour = NULL,
        caption = legenda("Altura = fração das medidas do painel (0 a 1). Linha cheia = média; tracejada = mediana (de todas as medidas). 40 classes; eixo x a partir de zero até o quantil 99,5% de cada host; o número acima dele está no painel.", largura = 110)) +
   tema_cmp223(9) + theme(legend.position = "top", axis.text = element_text(size = rel(0.75)), axis.text.x = element_text(angle = 45, hjust = 1), strip.text = element_text(size = rel(0.85)))
@@ -41,7 +41,7 @@ ps <- ggplot(xs, aes(us, weight = 1 / n)) + geom_histogram(bins = 40, fill = "gr
   facet_wrap(tamanho ~ host, scales = "free", ncol = 4) +
   scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03))) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
-  scale_colour_manual(values = c("média" = "#b2182b", "mediana" = "#2166ac")) +
+  scale_colour_manual(values = c("média" = COR_VERMELHAO, "mediana" = COR_AZUL)) +
   labs(x = "tempo de uma transferência (µs)", y = "fração das medidas", colour = NULL) +
   tema_cmp223(15) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))
 ggsave(file.path(fig, "F2s-histogramas-slide.png"), ps, width = 12, height = 5, dpi = 170)

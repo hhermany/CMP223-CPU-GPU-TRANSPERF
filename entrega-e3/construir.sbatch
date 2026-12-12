@@ -60,6 +60,11 @@ R "$E/R/diagrama_doe.R" "$TAB/precisao-por-host.csv" "$FIG"   # D1 desenho do ex
 R "$E/R/dimensionamento.R" "$PLANO" manuscript/etapa3-piloto-p20/analise-final-20261028/mediana-resumo.json "$TAB/precisao-por-host.csv" "$HW" "$FIG"   # F1d: J do plano e meta na campanha final (auditoria 10/12)
 R "$E/R/robustez.R" "$DADOS" "$HW" "$TAB"                       # influência de um job, lag entre jobs, falhas de precisão
 python3 analysis/numa_diferencas.py --numa dados/campanhas/numa-20261102 --out "$TAB"   # afinidade NUMA como diferença de tempo (item 9)
+CTL=$(mktemp -d)   # controle do ambiente na campanha final: fixado, observado e não controlado, por host (pedido do autor, 12/12)
+python3 analysis/repeticoes_formal.py --formal "$CAMP" --out "$CTL" > /dev/null
+python3 analysis/tabela_ambiente.py --formal "$CAMP" --csv "$CTL/ambiente.csv" --tex "$CTL/ambiente.tex" > /dev/null
+python3 analysis/tabela_controles.py "$CTL/controles-por-job.csv" "$CTL/ambiente.csv" "$TAB/controles-hosts-e3.csv" "$TAB/controles-hosts.tex"
+cp "$CTL/ambiente.tex" report/tabelas/ambiente.tex   # Tabela 1 do relatório, refeita da campanha final a cada build
 R "$E/R/complementares.R" manuscript/etapa3-formal "$TAB"         # campanha de 28/10 e complementares, por diferença (auditoria do c1, 26/11)
 R "$E/R/numeros.R" "$TAB" "$HW" "$NOME" "$DADOS" "$ANT"                         # todo número citado no texto, como macro LaTeX (feedback de 24/11)
 python3 scripts/gerar_cola.py .                                 # cola da apresentação com os números deste build (03/12)
@@ -68,7 +73,7 @@ R "$E/R/caderno.R" "$DADOS" "$HW"                               # caderno final 
 # Resíduos (M1-M4, M8: 14.550 pontos cada) entram no complementar como PNG: em vetor pesavam 2 MB e travavam o leitor de PDF.
 mkdir -p report/figuras/e3 report/tabelas/e3
 cp $FIG/F1d-dimensionamento.pdf $FIG/F1-ranking-pinned-H2D-K1.pdf $FIG/F2-histogramas-media-mediana.pdf $FIG/F3-boxplot-hosts.pdf $FIG/F4-aquecimento-por-repeticao.pdf $FIG/G1-memoria-a-pequenos.pdf $FIG/G1-memoria-b-grandes.pdf $FIG/G2-direcao-b-grandes.pdf $FIG/G3-granularidade-a-pequenos.pdf $FIG/F5-vazao-por-tamanho.pdf $FIG/F6-mesma-gpu.pdf $FIG/F2z-histogramas-256MiB-forma.pdf $FIG/D1-desenho-do-experimento.pdf $FIG/F10-tempo-3-tamanhos.pdf $FIG/F8-competicao-grande.pdf $FIG/F8-competicao-pequeno.pdf $FIG/F2zc-histogramas-256MiB-sensibilidade-classes.pdf $FIG/M1-residuo-por-tamanho.pdf $FIG/M2-residuo-qq.pdf $FIG/M3-residuo-por-ordem.pdf $FIG/M4-escala-locacao.pdf $FIG/M5-modelo-predicao-tamanho.pdf $FIG/M6-modelo-predicao-chamadas.pdf $FIG/G4-custo-por-pedaco-a-htod.pdf $FIG/G4-custo-por-pedaco-b-dtoh.pdf $FIG/M7-alocacao-variacao.pdf $FIG/M8-modelo-final-residuos.pdf $FIG/M9-escolha-do-modelo.pdf $FIG/M1-residuo-por-tamanho.png $FIG/M2-residuo-qq.png $FIG/M3-residuo-por-ordem.png $FIG/M4-escala-locacao.png $FIG/M8-modelo-final-residuos.png $FIG/P1-picos-condicao-anterior.pdf $FIG/P2-picos-entre-jobs.pdf $FIG/A10p-tempo-todos-tamanhos.pdf $FIG/F2c-histogramas-sensibilidade-classes.pdf $FIG/M10-modelo-final-qq.png $FIG/M11-modelo-final-escala-locacao.png $FIG/M12-modelo-final-diagnostico-44.pdf $FIG/V1-validacao-modelo-por-host.pdf $FIG/S1-sensibilidade-aprovados-todos.pdf report/figuras/e3/
-cp $TAB/sensibilidade-aprovados-todos.tex $TAB/tabela-lideres.tex $TAB/tabela-dispersao.tex $TAB/configuracao-media.tex $TAB/numeros.tex $TAB/modelo.tex $TAB/modelo-v5-alternativas.tex $TAB/precisao-hosts.tex $TAB/ficha-hosts.tex report/tabelas/e3/
+cp $TAB/controles-hosts.tex $TAB/sensibilidade-aprovados-todos.tex $TAB/tabela-lideres.tex $TAB/tabela-dispersao.tex $TAB/configuracao-media.tex $TAB/numeros.tex $TAB/modelo.tex $TAB/modelo-v5-alternativas.tex $TAB/precisao-hosts.tex $TAB/ficha-hosts.tex report/tabelas/e3/
 # Todo número citado no relatório tem de existir em numeros.tex (nenhum número digitado à mão).
 FALTAM=$(comm -23 <(grep -ohE '\\n[A-Z][A-Za-z]+' report/sections/*.tex | sed 's/^.//' | sort -u) <(cut -d, -f1 "$TAB/numeros.csv" | tail -n +2 | sort -u))
 [ -z "$FALTAM" ] || { echo "MACROS_SEM_VALOR: $FALTAM"; exit 1; }

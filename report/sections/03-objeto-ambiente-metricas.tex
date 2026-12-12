@@ -27,6 +27,23 @@ A Tabela~\ref{tab:ambiente} resume as onze configurações, a partir dos registr
 \input{tabelas/ambiente.tex}
 \end{table}
 
+\subsection{O que fixamos, o que observamos e o que não controlamos}\label{sec:controle}
+Sem acesso de administrador no PCAD, não podíamos fixar a frequência da CPU, o turbo, o SMT, os clocks da GPU nem a política de NUMA. Separamos, então, três grupos de fatores do ambiente.
+
+\emph{Fixados pelo projeto,} iguais em todos os jobs: nó exclusivo e uma GPU; o processo preso à CPU~0; o mesmo código, compilado no nó e conferido por hash; o aquecimento antes das medidas; as repetições por condição; e a ordem das condições, sorteada a cada repetição com semente registrada (Seção~\ref{sec:projeto}).
+
+\emph{Observados,} lidos em cada job e resumidos na Tabela~\ref{tab:controle}: o nó NUMA da GPU, o enlace PCIe negociado, o governor e o turbo da CPU, o SMT, o NUMA balancing e a temperatura da GPU ao fim do job. Nenhum deles mudou dentro de um host na campanha final, exceto a temperatura, que variou poucos graus. Em todos os hosts, as huge pages transparentes ficaram em \texttt{always}, o ASPM do PCIe em \texttt{default} e as GPUs NVIDIA com persistência ligada.
+
+\emph{Não controlados:} os clocks, a potência e a temperatura da GPU durante as cópias, o firmware e os serviços do nó. Eles ficam na variação entre jobs de cada host, que a verificação de cada job e o IC95\% já levam em conta.
+
+\begin{table}[t]
+\caption{Ambiente observado na campanha final, por host, do pior para o melhor enlace. CPU usada: a CPU~0, no nó NUMA~0; ``oposto'': a GPU está no outro soquete, e as cópias atravessam a ligação entre soquetes. Enlace com o máximo entre parênteses quando difere. Governor, turbo, SMT e NUMA balancing lidos antes de cada job; nenhum variou dentro de um host. Temperatura da GPU ao fim de cada job, mínima e máxima (nvidia-smi; não registrada nas AMD).}
+\label{tab:controle}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\input{tabelas/e3/controles-hosts.tex}
+\end{table}
+
 \subsection{Ferramentas}\label{sec:ferramentas}
 Cada ferramenta tem um papel no fluxo, da coleta ao texto:
 \begin{itemize}
@@ -38,5 +55,5 @@ Cada ferramenta tem um papel no fluxo, da coleta ao texto:
 \item \textbf{Verificação e auditoria:} Python 3, só com a biblioteca padrão, para verificar cada job, auditar os números do texto e montar o pacote.
 \item \textbf{Versionamento e texto:} Git para tudo; \LaTeX{} com o template ACM.
 \end{itemize}
-Snakemake e Nix foram usados só na Etapa 1; Jupyter e Docker, não.
+
 

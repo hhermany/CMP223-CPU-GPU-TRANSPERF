@@ -12,7 +12,8 @@ Lê os 442 pacotes da campanha formal (SHA256 de pacote e CSV conferidos) e grav
 - aleatorizacao.csv: por host, se cada repetição é uma permutação de 1..160 e a fração de ordens distintas.
 - controles-por-job.csv e controles-hosts.csv: estado do ambiente lido antes do job (state-before.json e
   gpu_identity.txt): SMT, governor, driver de frequência, boost/turbo, NUMA balancing, THP, ASPM, clocksource,
-  modo de persistência e P-state da GPU medida. Só leitura; nada disso foi alterado (sem root no PCAD).
+  modo de persistência e P-state da GPU medida; temperatura, clock e potência da GPU ao fim do job (só por job).
+  Só leitura; nada disso foi alterado (sem root no PCAD).
 Uso: repeticoes_formal.py --formal <snapshot> --out <dir>
 """
 import argparse
@@ -103,6 +104,10 @@ def main():
         gi = [l.split(',') for l in m.get('/gpu_identity.txt', b'').decode(errors='replace').splitlines() if bus in l.upper()]
         linha['gpu_pstate'] = gi[0][4].strip() if gi and len(gi[0]) > 5 else 'indisponível (AMD ou sem registro)'
         linha['gpu_persistence_mode'] = gi[0][5].strip() if gi and len(gi[0]) > 5 else 'indisponível (AMD ou sem registro)'
+        # Temperatura, clock e potência da GPU medida, lidos uma vez ao fim do job (nvidia-smi); não durante as cópias.
+        linha['gpu_temp_c_fim'] = gi[0][6].strip() if gi and len(gi[0]) > 8 else ''
+        linha['gpu_clock_mhz_fim'] = gi[0][7].strip().replace(' MHz', '') if gi and len(gi[0]) > 8 else ''
+        linha['gpu_potencia_w_fim'] = gi[0][8].strip().replace(' W', '') if gi and len(gi[0]) > 8 else ''
         ctrl.append(linha)
 
     def grava(nome, linhas):
@@ -131,7 +136,7 @@ def main():
         cs = [c for c in ctrl if c['node'] == h]
         d = dict(node=h, jobs=len(cs))
         for k in cs[0]:
-            if k not in ('node', 'job', 'index', 'started_utc'):
+            if k not in ('node', 'job', 'index', 'started_utc', 'gpu_temp_c_fim', 'gpu_clock_mhz_fim', 'gpu_potencia_w_fim'):
                 vals = sorted({str(c[k]) for c in cs})
                 d[k] = vals[0] if len(vals) == 1 else 'VARIA: ' + ' | '.join(vals)
         agg.append(d)

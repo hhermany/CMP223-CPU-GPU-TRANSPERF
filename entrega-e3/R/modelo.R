@@ -180,10 +180,10 @@ ga <- aloc |> transmute(host, `B` = frac_B, `K` = frac_K, `B × K` = frac_BK, `t
   tidyr::pivot_longer(-host, names_to = "termo", values_to = "frac") |>
   mutate(host = factor(host, rev(ordem)), termo = factor(termo, c("B", "K", "B × K", "termos com M ou D", "resíduo (inclui jobs)")))
 pa <- ggplot(ga, aes(100 * frac, host, fill = termo)) + geom_col(width = .7) +
-  scale_fill_manual(values = c("B" = "#1E1E1E", "K" = "#C60000", "B × K" = "#2C7FB8",
-                               "termos com M ou D" = "grey65", "resíduo (inclui jobs)" = "#F4A460")) +
+  scale_fill_manual(values = c("B" = COR_AZUL, "K" = COR_LARANJA, "B × K" = COR_AZUL_CLARO,
+                               "termos com M ou D" = COR_ROXO, "resíduo (inclui jobs)" = "grey80")) +   # paleta do relatório
   scale_x_continuous(limits = c(0, 100.5), expand = c(0, 0)) +
-  labs(x = "% da soma de quadrados do log do tempo", y = NULL, fill = NULL,
+  labs(x = "% da variação de log(tempo) explicada por termo", y = NULL, fill = NULL,
        caption = legenda("Modelo saturado B × M × D × K (fatores categóricos) sobre o log das médias dos jobs aprovados, por host; sem termo de job, cuja variação fica no resíduo. B, K e B × K somam o resto; os termos com M ou D incluem as interações deles.", largura = 110)) +
   tema_cmp223(9) + theme(legend.position = "bottom")
 ggsave(file.path(fig, "M7-alocacao-variacao.pdf"), pa, width = 8, height = 5, device = cairo_pdf)

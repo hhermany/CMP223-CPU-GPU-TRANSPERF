@@ -3,6 +3,13 @@
 # Uso no início de cada script: source(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE))), "tema.R"))
 invisible(Sys.setlocale("LC_CTYPE", "C.UTF-8"))
 suppressMessages(library(ggplot2))
+# Paleta das figuras do RELATÓRIO (pedido do autor, 12/12): o PDF não segue a identidade visual dos slides; as cores
+# servem ao leitor. Okabe-Ito, segura para os três tipos de daltonismo e distinguível impressa em tons de cinza
+# (azul escuro × laranja claro); conferida com o validador de paleta (separação CVD >= 13 ΔE). Ordinais (K) usam uma
+# rampa de um só tom, do claro ao escuro. Os slides mantêm a identidade da E2 (vermelho C60000 e cinza escuro).
+COR_AZUL <- "#0072B2"; COR_LARANJA <- "#E69F00"; COR_AZUL_CLARO <- "#56B4E9"; COR_VERMELHAO <- "#D55E00"; COR_ROXO <- "#CC79A7"
+COR_DEMAIS <- "grey55"
+COR_K <- c("4" = "#6BAED6", "16" = "#2171B5", "64" = "#08306B")
 tema_cmp223 <- function(base = 9) {
   theme_bw(base_size = base) +
     theme(plot.caption = element_text(hjust = 0.5, size = rel(0.9), lineheight = 1.2, margin = margin(t = 10)),

@@ -260,12 +260,12 @@ write_csv(diag_tab, file.path(tab, "modelo-v5-diagnostico.csv"))
 tamanhos <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB", "4 MiB", "16 MiB", "64 MiB", "256 MiB")
 legd <- function(...) legenda(..., "Modelo escolhido (primeira chamada e chamadas seguintes por classe de pedaço, banda em 5 trechos; com as restrições físicas), ajuste ponderado (peso 1/variância da célula) com todos os jobs aprovados.")
 pdat <- dg |> filter(memoria == "pinned", direcao == "H2D") |> mutate(host = factor(host, ordem), tam = factor(tamanhos[log(bytes / 1024, 4) + 1], tamanhos))
-pd <- ggplot(pdat, aes(tam, res)) + geom_hline(yintercept = c(-2, 2), colour = "grey60", linetype = 2) + geom_hline(yintercept = 0, colour = "#C60000") +
+pd <- ggplot(pdat, aes(tam, res)) + geom_hline(yintercept = c(-2, 2), colour = "grey60", linetype = 2) + geom_hline(yintercept = 0, colour = COR_AZUL) +
   geom_jitter(width = .2, height = 0, size = .4, alpha = .3) + facet_wrap(~host, ncol = 4) +
   labs(x = "tamanho da cópia B (categoria)", y = "resíduo padronizado",
        caption = legd("Pinned, da CPU para a GPU; os 4 valores de K juntos; tracejado em ±2. Linearidade: sem tendência com o tamanho.")) +
   tema_cmp223() + theme(axis.text.x = element_text(angle = 90, vjust = .5, hjust = 1))
-pq <- ggplot(pdat, aes(sample = res)) + stat_qq(size = .4, alpha = .4) + stat_qq_line(colour = "#C60000") + facet_wrap(~host, ncol = 4) +
+pq <- ggplot(pdat, aes(sample = res)) + stat_qq(size = .4, alpha = .4) + stat_qq_line(colour = COR_AZUL) + facet_wrap(~host, ncol = 4) +
   labs(x = "quantil teórico da normal", y = "quantil do resíduo padronizado",
        caption = legd("Pinned, da CPU para a GPU. Normalidade: pontos sobre a reta; curva nas pontas = caudas pesadas.")) + tema_cmp223()
 ps <- ggplot(pdat, aes(ajustado / 1000, sqrt(abs(res)))) + geom_point(size = .4, alpha = .3) + facet_wrap(~host, ncol = 4, scales = "free_x") +
@@ -277,7 +277,7 @@ rs <- diag_tab |> mutate(host = factor(host, rev(ordem)), conf = paste(memoria, 
   pivot_longer(-c(host, conf), names_to = "medida", values_to = "v")
 pr <- ggplot(rs, aes(100 * v, host, shape = conf, colour = conf)) + geom_vline(xintercept = 5, colour = "grey60", linetype = 2) +
   geom_point(size = 2) + facet_wrap(~medida, ncol = 2) + scale_x_continuous(limits = c(0, NA)) +
-  scale_shape_manual(values = c(16, 17, 15, 4)) + scale_colour_manual(values = c("#C60000", "#7A0000", "#1E1E1E", "grey50")) +
+  scale_shape_manual(values = c(16, 17, 15, 4)) + scale_colour_manual(values = c(COR_AZUL, COR_LARANJA, COR_AZUL_CLARO, COR_VERMELHAO)) +
   labs(x = "% das médias de job da configuração", y = NULL, shape = NULL, colour = NULL,
        caption = legd("As 44 configurações host × memória × direção. Tracejado em 5%: a fração de |r| > 2 esperada numa normal.")) +
   tema_cmp223() + theme(legend.position = "bottom")
@@ -317,8 +317,8 @@ write_csv(comp, file.path(tab, "modelo-v5-comparacao.csv"))
 ord_m <- comp$modelo; pts <- conf_med |> mutate(modelo = factor(modelo, rev(ord_m))); cmp <- comp |> mutate(modelo = factor(modelo, rev(ord_m)))
 x_max_m9 <- 1.04 * max(100 * pts$med, 100 * cmp$erro_sup, na.rm = TRUE); x_rot_m9 <- 1.03 * x_max_m9
 pe <- ggplot(pts, aes(100 * med, modelo)) + geom_jitter(height = .15, width = 0, size = 1, alpha = .5, colour = "grey40") +
-  geom_errorbarh(data = cmp, aes(y = modelo, xmin = 100 * erro_inf, xmax = 100 * erro_sup), height = .3, colour = "#C60000", inherit.aes = FALSE) +
-  geom_point(data = cmp, aes(100 * erro_mediano), size = 3, colour = "#C60000") +
+  geom_errorbarh(data = cmp, aes(y = modelo, xmin = 100 * erro_inf, xmax = 100 * erro_sup), height = .3, colour = COR_AZUL, inherit.aes = FALSE) +
+  geom_point(data = cmp, aes(100 * erro_mediano), size = 3, colour = COR_AZUL) +
   # Rótulos numa coluna à direita do painel (auditoria 10/12): acima dos pontos eles se sobrepunham e o primeiro era cortado.
   geom_text(data = cmp, aes(x = x_rot_m9, y = modelo, label = paste0(virg(100 * erro_mediano), "% · ", fmtn(parametros), " parâmetros")),
             hjust = 0, size = 2.5, inherit.aes = FALSE) +

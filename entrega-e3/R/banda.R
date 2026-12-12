@@ -25,8 +25,8 @@ p <- ggplot(d, aes(tamanho, vazao, colour = serie, group = serie)) +
   geom_errorbar(aes(ymin = v_inf, ymax = v_sup), width = .3, linewidth = .3) +
   facet_wrap(~host, ncol = 4) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
-  scale_colour_manual(values = c("pinned CPU→GPU" = "#C60000", "pinned GPU→CPU" = "#F08080",
-                                 "pageable CPU→GPU" = "#1E1E1E", "pageable GPU→CPU" = "grey60")) +
+  scale_colour_manual(values = c("pinned CPU→GPU" = COR_AZUL, "pinned GPU→CPU" = COR_AZUL_CLARO,
+                                 "pageable CPU→GPU" = COR_VERMELHAO, "pageable GPU→CPU" = COR_LARANJA)) +   # paleta do relatório
   labs(x = "tamanho do buffer B", y = "throughput efetivo B / tempo (GB/s)", colour = NULL,
        caption = legenda("K = 1. Ponto = B dividido pela média das médias de job (jobs aprovados); traço = IC95%. Tracejado = teto teórico do enlace PCIe do host (geração e largura lidas na GPU usada). Mesma escala em todos os hosts, a partir de zero. Hosts do pior para o melhor enlace.", largura = 110)) +
   tema_cmp223(9) + theme(legend.position = "top", axis.text.x = element_text(angle = 45, hjust = 1))

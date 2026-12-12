@@ -23,7 +23,7 @@ p <- ggplot(d, aes(J, rotulo, fill = def)) + geom_col(width = 0.68) +
   geom_vline(xintercept = 20, linetype = 2, colour = "grey35") +
   geom_text(aes(x = pmax(J, 20) + 1.5, label = txt), hjust = 0, size = 2.7, colour = "grey15") +   # depois do tracejado do piloto
   scale_x_continuous(limits = c(0, 250), breaks = c(0, 20, 50, 100), expand = c(0, 0)) +
-  scale_fill_manual(values = c("média das médias de job" = "#C60000", "mediana por job" = "#9A9A9A"), name = "J fixado por:") +
+  scale_fill_manual(values = c("média das médias de job" = COR_AZUL, "mediana por job" = COR_LARANJA), name = "J fixado por:") +
   labs(x = "J do plano (jobs de 30 repetições); tracejado: piloto de 20 jobs", y = NULL) +
   tema_cmp223(10) + theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(), legend.position = "bottom")
 ggsave(file.path(fig, "F1d-dimensionamento.pdf"), p, width = 6.5, height = 4.2, device = cairo_pdf)

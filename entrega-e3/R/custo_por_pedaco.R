@@ -29,12 +29,12 @@ fx <- g |> filter(direcao == "H2D") |> mutate(fam = ifelse(host %in% amd, "AMD",
 write_csv(fx, file.path(tab, "custo-por-pedaco-faixas.csv"))
 write_csv(g |> select(host, direcao, bytes, k, pedaco, por_chamada, inf, sup), file.path(tab, "custo-por-pedaco.csv"))
 for (d in c("H2D", "D2H")) {
-  p <- ggplot(g |> filter(direcao == d), aes(pedaco_rot, por_chamada, colour = K)) +
+  p <- ggplot(g |> filter(direcao == d), aes(pedaco_rot, por_chamada, colour = K, shape = K)) +
     geom_errorbar(aes(ymin = inf, ymax = sup), width = .25, linewidth = .3, position = position_dodge(.5)) +
-    geom_point(size = 1, position = position_dodge(.5)) +
+    geom_point(size = 1.2, position = position_dodge(.5)) +
     facet_wrap(~host, ncol = 4, scales = "free_y") +
     scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .06))) +
-    scale_colour_manual(values = c("4" = "#1E1E1E", "16" = "#C60000", "64" = "grey55")) +
+    scale_colour_manual(values = COR_K) + scale_shape_manual(values = c("4" = 16, "16" = 17, "64" = 15)) +   # paleta do relatório
     labs(x = "tamanho de cada pedaço B/K", y = "acréscimo por chamada adicional (µs)", colour = "K",
          caption = legenda(sprintf("Pinned, %s. Acréscimo por chamada = [t(K) − t(1)] / (K − 1), diferença medida no mesmo job (blocking), média entre jobs aprovados com IC95%%. O modelo supõe esse valor constante (α); se ele sobe com o tamanho do pedaço, o custo de cada chamada depende de B/K. Pontos de K diferentes com o mesmo pedaço aparecem lado a lado. Eixo y a partir de zero; escala própria por host.", ifelse(d == "H2D", "CPU→GPU", "GPU→CPU")), largura = 115)) +
     tema_cmp223(9) + theme(axis.text.x = element_text(angle = 60, hjust = 1, size = rel(0.85)))

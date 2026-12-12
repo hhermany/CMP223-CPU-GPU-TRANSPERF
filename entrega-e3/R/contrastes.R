@@ -35,8 +35,8 @@ rot <- function(b) ifelse(b >= 2^20, paste(b / 2^20, "MiB"), paste(b / 2^10, "Ki
 # "a" = 1 KiB a 256 KiB (custo fixo domina), "b" = 1 MiB a 256 MiB (enlace domina).
 # Cores do tema (vermelho C60000, preto, cinza; nunca verde, checklist da Aula 19) e, além da cor, forma do ponto e
 # tipo de linha, para a figura continuar legível impressa em preto e branco.
-cores_de <- list(direcao = c(H2D = "#C60000", D2H = "#1E1E1E"), memoria = c(pinned = "#C60000", pageable = "#1E1E1E"),
-                 K = c("4" = "grey55", "16" = "#C60000", "64" = "#1E1E1E"))
+cores_de <- list(direcao = c(H2D = COR_AZUL, D2H = COR_LARANJA), memoria = c(pinned = COR_AZUL, pageable = COR_LARANJA),
+                 K = COR_K)   # paleta do relatório (tema.R); os slides passam as cores da identidade abaixo
 graf <- function(d, cor, nome_cor, ytit, arq, legenda) {
   graf1(d |> filter(bytes <= 262144), cor, nome_cor, ytit, paste0(arq, "-a-pequenos"), paste(legenda, "Tamanhos de 1 KiB a 256 KiB."))
   # Tamanhos grandes em ms (auditoria 10/12): diferenças de milhares de µs ficam legíveis, e as legendas e o texto já falam em ms.

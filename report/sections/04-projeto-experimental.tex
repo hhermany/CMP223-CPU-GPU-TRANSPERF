@@ -1,4 +1,4 @@
-\section{Projeto experimental}
+\section{Projeto experimental}\label{sec:projeto}
 \subsection{Fatores e ordem}
 O projeto tem cinco fatores de dois tipos (Tabela~\ref{tab:fatores}). Os quatro da proposta são manipulados: o projeto escolhe o nível e sorteia a ordem. Por isso o efeito deles tem interpretação causal dentro de cada configuração. O quinto, a configuração (o host), é observado: não se sorteia, e GPU, enlace PCIe, CPU, driver e sistema mudam juntos com ela; as comparações entre configurações são observacionais e descrevem sistemas completos.
 
@@ -8,7 +8,7 @@ O projeto tem cinco fatores de dois tipos (Tabela~\ref{tab:fatores}). Os quatro 
 \small
 \begin{tabular}{@{}llll@{}}
 \toprule
-Fator & Tipo & Níveis & Quantos \\
+Fator & Tipo & Níveis & Nº de níveis \\
 \midrule
 Tamanho total B & manipulado, sorteado & 1~KiB a 256~MiB, razão 4 & 10 \\
 Memória host M & manipulado, sorteado & pageable, pinned & 2 \\

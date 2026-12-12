@@ -1,28 +1,36 @@
 \section{Conclusões e recomendações}\label{sec:conclusoes}
-\rascunho{Nas onze configurações do PCAD, o custo de copiar dados entre a RAM e a GPU é dominado pelo tamanho total e pela granularidade, e cabe numa equação de poucos termos (Equação~\ref{eq:modelo}): o custo da primeira chamada e o de cada chamada seguinte, que dependem do tamanho de cada pedaço, mais os bytes divididos por uma banda que cresce com o tamanho. Ajustada em metade dos jobs, essa equação prevê a outra metade com erro mediano de \nVCTeste\% (\nVCTesteNvidia\% nas NVIDIA, \nVCTesteAmd\% nas AMD), contra \nMFErroHockney\% do modelo de Hockney e \nMFErroAnovaUm\% de um modelo só estatístico. Ela diz, para cada configuração, a partir de que tamanho a cópia aproveita o enlace.}
+\rascunho{A pergunta era quanto custa copiar dados entre a RAM e a GPU nos hosts do PCAD, e de que esse custo depende. Três respostas saem das medições.}
 
-\rascunho{O host mais rápido depende do tamanho: os desktops com Intel Core de 14ª geração (Poti2 e Tupi4) lideram as cópias pequenas, e o Grace2 e as duas AMD (Lunaris e Sirius), as grandes; \nNuncaLideram{} das onze configurações não lideram em nenhuma condição. A memória do host muda o custo em até dezenas de milissegundos por cópia grande, com um sinal que depende do tamanho, da direção e do fabricante. A direção importa com memória pageable. Throughput e custo por chamada acompanham o sistema mais do que o modelo da GPU, uma associação observacional, porque os sistemas diferem em vários componentes ao mesmo tempo.}
+\rascunho{\emph{O host mais rápido depende do tamanho da cópia.} Cópias pequenas pagam sobretudo o custo fixo de cada chamada, e nelas lideram os nós Poti2 e Tupi4, com CPUs Intel Core de 14ª geração. Cópias grandes pagam a banda do enlace, e nelas lideram o Grace2 e as duas AMD (Lunaris e Sirius). \nNuncaLideram{} das onze configurações não lideram em nenhuma condição. A Tabela~\ref{tab:lideres} dá o 1º grupo em cada caso.}
 
-\rascunho{Quanto às hipóteses, cujas versões precisas foram escritas depois de ver os dados da Etapa 2 e cujos testes são, por isso, exploratórios:
+\rascunho{\emph{A memória pinned compensa nas cópias grandes, não nas pequenas.} Em 256~MiB, ela economizou de \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms por cópia da CPU para a GPU. Em cópias de até 16~KiB nesse sentido, nas GPUs NVIDIA, a pageable foi um pouco mais rápida.}
+
+\rascunho{\emph{Dividir uma cópia em várias chamadas sempre custa mais.} Dividir foi mais lento em \nHolmGranMaisLento{} de \nHolmGranTotal{} comparações, com a correção de Holm. O custo de cada chamada a mais cresce com o tamanho de cada pedaço, e não é constante como supõe o modelo de Hockney.}
+
+\rascunho{Esses três efeitos cabem numa equação (Equação~\ref{eq:modelo}): o custo da primeira chamada e o de cada chamada seguinte, que dependem do tamanho de cada pedaço, mais os bytes divididos por uma banda que cresce com o tamanho. Ajustada em metade dos jobs, ela prevê a outra metade com erro mediano de \nVCTeste\% (\nVCTesteNvidia\% nas NVIDIA, \nVCTesteAmd\% nas AMD), contra \nMFErroHockney\% do modelo de Hockney e \nMFErroAnovaUm\% de um modelo só estatístico. Com ela, estima-se o custo de uma cópia em cada configuração.}
+
+\rascunho{As diferenças entre hosts são diferenças entre sistemas inteiros. A mesma GTX 1080 Ti entregou \nVazaoFichaBeagle{} ou \nVazaoFichaSaude~GB/s em hosts diferentes, porque o enlace e a CPU pesam tanto quanto a placa. Essa associação é observada, e não provada: os hosts diferem em várias peças ao mesmo tempo.}
+
+\rascunho{Quanto às hipóteses, escritas depois de ver os dados da Etapa 2 e, por isso, testadas de forma exploratória:
 \begin{itemize}
-\item \textbf{H1} resistiu: dividir a cópia foi mais lento em \nHolmGranMaisLento{} de \nHolmGranTotal{} comparações, com a correção de Holm.
-\item \textbf{H2} foi refutada para cópias H2D pequenas nas GPUs NVIDIA, em que a memória pageable foi mais rápida.
-\item \textbf{H3a} resistiu: a interação B $\times$ K responde por \nAlocBKMin\% a \nAlocBKMax\% da variação.
-\item \textbf{H3b} se sustenta pelas comparações pareadas, em que o sinal da diferença pageable $-$ pinned muda com B; não se sustenta pela alocação de variação, em que B, com uma faixa de $2^{18}$, domina a soma de quadrados.
-\item \textbf{H4} resistiu, mas só depois de refinada. O modelo de Hockney com um custo fixo por chamada cumpre o limite de 10\% nas NVIDIA com memória pinned (até \nModErroNVIDIAMaxGeral\%) e falha nas AMD (de \nModErroAMDMin\% a \nModErroAMDMax\%). O modelo final, com o custo por classe de pedaço e a banda dependente do tamanho, cumpre o limite em todas as configurações (pior: \nVCPiorErro\%).
+\item \textbf{H1} resistiu: dividir a cópia foi mais lento em \nHolmGranMaisLento{} de \nHolmGranTotal{} comparações.
+\item \textbf{H2} foi refutada nas cópias H2D pequenas das GPUs NVIDIA, em que a pageable foi mais rápida.
+\item \textbf{H3a} resistiu: a interação B $\times$ K explica de \nAlocBKMin\% a \nAlocBKMax\% da variação.
+\item \textbf{H3b} resistiu só em parte: o sinal de pageable $-$ pinned muda com B nas comparações pareadas, mas, na alocação de variação, o tamanho B domina tudo.
+\item \textbf{H4} resistiu depois de refinada. Com um custo fixo por chamada, o modelo cumpre o limite de 10\% nas NVIDIA com pinned (até \nModErroNVIDIAMaxGeral\%) e falha nas AMD (\nModErroAMDMin\% a \nModErroAMDMax\%). Com o custo por classe de pedaço e a banda dependente do tamanho, cumpre em todas as configurações (pior caso: \nVCPiorErro\%).
 \end{itemize}
-Com o número de jobs dimensionado por um piloto e fixado antes da coleta, a meta de precisão da proposta foi atingida em \nMetaAtingidaPct\% das combinações (\nMetaAtingida{} de 1.760).}
+A meta de precisão da proposta foi atingida em \nMetaAtingidaPct\% das combinações (\nMetaAtingida{} de 1.760).}
 
 \paragraph{Para quem programa aplicações com GPU}
 \rascunho{\begin{enumerate}
-\item Compare o tamanho de cada chamada com o $n_{1/2}$ da configuração (Tabela~\ref{tab:ficha}): abaixo dele, a cópia paga sobretudo o custo fixo, e agrupar cópias compensa; acima, o enlace domina.
-\item Agrupe cópias pequenas. Cada chamada adicional custou de \nFracPorChamadaMin{} a \nFracPorChamadaMax~$\mu$s nas configurações medidas (1~KiB, pinned, CPU$\rightarrow$GPU), e dividir 1~KiB em 64 chamadas custou de \nFracUmKiBMin~$\mu$s a \nFracUmKiBMax~ms a mais que uma chamada única.
-\item Use memória pinned para transferências a partir de 64~KiB: em 256~MiB, ela economizou de \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms por cópia H2D. Ela compensa mais nos hosts cuja CPU copia memória mais devagar que o enlace transfere. Para cópias H2D de até 16~KiB nas GPUs NVIDIA medidas, a pageable foi ligeiramente mais rápida; nas AMD, a pinned nunca foi mais lenta.
-\item Estime o custo de uma transferência pela Equação~\ref{eq:modelo}, com os parâmetros da configuração, que acompanham o caderno. Não extrapole além de 256~MiB nem de 64 chamadas.
-\item Com memória pageable, não suponha custos iguais nas duas direções, e prenda o processo a uma CPU do nó NUMA da GPU: no Grace2, a cópia pageable D2H de 256~MiB levou \nNumaPagLocalGraceDois~ms com a CPU local, contra \nNumaPagCpuZeroGraceDois~ms com a CPU 0.
-\item Para comparar sistemas, meça o throughput na própria configuração. A mesma GPU entregou \nVazaoFichaBeagle{} ou \nVazaoFichaSaude~GB/s em sistemas diferentes, e um host Gen3 $\times$16 entregou \nVazaoSaudeMenosCidia~GB/s menos que outro com o mesmo enlace.
+\item Compare o tamanho de cada chamada com o $n_{1/2}$ da configuração (Tabela~\ref{tab:ficha}). Abaixo dele, a cópia paga sobretudo o custo fixo, e agrupar compensa; acima, o enlace domina.
+\item Agrupe cópias pequenas. Cada chamada a mais custou de \nFracPorChamadaMin{} a \nFracPorChamadaMax~$\mu$s (1~KiB, pinned, CPU$\rightarrow$GPU); dividir 1~KiB em 64 chamadas custou de \nFracUmKiBMin~$\mu$s a \nFracUmKiBMax~ms a mais.
+\item Use memória pinned a partir de 64~KiB. Em 256~MiB, ela economizou de \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms por cópia H2D, mais nos hosts cuja CPU copia memória mais devagar que o enlace. Abaixo de 16~KiB, nas NVIDIA, a pageable foi um pouco mais rápida; nas AMD, a pinned nunca perdeu.
+\item Estime o custo de uma cópia pela Equação~\ref{eq:modelo}, com os parâmetros da configuração, que estão no caderno. Não extrapole além de 256~MiB nem de 64 chamadas.
+\item Com memória pageable, não suponha custos iguais nas duas direções, e prenda o processo a uma CPU do nó NUMA da GPU. No Grace2, a cópia pageable D2H de 256~MiB levou \nNumaPagLocalGraceDois~ms com a CPU local e \nNumaPagCpuZeroGraceDois~ms com a CPU 0.
+\item Para comparar sistemas, meça na própria configuração. A mesma GPU entregou \nVazaoFichaBeagle{} ou \nVazaoFichaSaude~GB/s em hosts diferentes, e um host Gen3 $\times$16 entregou \nVazaoSaudeMenosCidia~GB/s menos que outro com o mesmo enlace.
 \end{enumerate}}
 
-\paragraph{Para a avaliação de desempenho.} \rascunho{Um piloto curto bastou para dimensionar o número de jobs de cada configuração, e o custo medido de cada repetição mostrou que, aqui, mais jobs valem mais que mais repetições por job. Verificar cada job no próprio nó, por regras fixadas antes, evitou decidir depois da coleta o que descartar. Registrar plano e previsão antes de cada coleta e empacotar cada job com hash permite refazer todas as estatísticas a partir das medições originais.}
+\paragraph{Para a avaliação de desempenho.} \rascunho{Um piloto curto bastou para dimensionar o número de jobs, e o custo medido de cada repetição mostrou que, aqui, mais jobs valem mais que mais repetições por job. Verificar cada job no nó, por regras escritas antes, evitou escolher depois da coleta o que descartar. Com o plano registrado antes e cada job guardado com hash, todas as estatísticas podem ser refeitas das medições originais.}
 
-\paragraph{Trabalhos futuros.} \rascunho{Medir cópias assíncronas sobrepostas a kernels, em que o custo por chamada pode ser escondido; isolar, com acesso administrativo, a causa do throughput baixo do Cidia e do degrau no custo por pedaço; e estender o modelo além de 256~MiB e de 64 chamadas.}
+\paragraph{Trabalhos futuros.} \rascunho{Medir cópias assíncronas sobrepostas a kernels, em que o custo por chamada pode ser escondido; achar, com acesso de administrador, a causa do throughput baixo do Cidia e do degrau no custo por pedaço; e estender o modelo além de 256~MiB e de 64 chamadas.}

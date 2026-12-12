@@ -10,7 +10,7 @@
 #     claro (jitter), hosts ordenados do mais rápido (topo) ao mais lento em cada painel. Painéis: memória × direção.
 #     Buffer grande (256 MiB): vazão a partir de zero, com o teto do enlace. Buffer pequeno (4 KiB): tempo a partir de
 #     zero (a vazão de todos fica perto de zero). São pontos, não curvas: os 11 hosts cabem sem cruzar.
-# F9: em qual momento: posição (1 a 11) de cada host em cada tamanho; em vermelho o 1º grupo (sem diferença detectada
+# F9: em qual momento: posição (1 a 11) de cada host em cada tamanho; em azul o 1º grupo (sem diferença detectada
 #     para o líder, Welch, Holm nos 55 pares). Fora do corpo do relatório (decisão do autor, 22/11).
 # Uso: Rscript entrega-e3/R/competicao.R <ranking-host-condicao.csv> <medias-por-job.csv> <hardware.csv> <saida>
 suppressMessages({library(readr); library(dplyr); library(ggplot2)})
@@ -51,12 +51,12 @@ f8 <- function(B, vazao_no_eixo) {
     facet_wrap(~painel, scales = "free_y", ncol = 2) +
     scale_y_discrete(limits = rev, labels = function(x) sub("@.*", "", x)) +
     scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .03))) +
-    scale_colour_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = "#C60000", "demais" = "#1E1E1E")) +
+    scale_colour_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = COR_AZUL, "demais" = "#1E1E1E")) +
     labs(x = if (vazao_no_eixo) "vazão efetiva B / tempo (GB/s)" else "tempo médio da transferência (µs)", y = NULL, colour = NULL,
          title = sprintf("Quem transfere mais rápido com B = %s (K = 1)", rot(B)),
          caption = legenda(if (vazao_no_eixo) "Ponto = B dividido pela média das médias de job (jobs aprovados); traço = IC95%; pontos cinza = cada job. Barra vertical cinza = banda de referência do enlace PCIe negociado."
                            else "Ponto = média das médias de job (jobs aprovados); traço = IC95%; pontos cinza = cada job. Em buffers pequenos o tempo é dominado pelo custo fixo de cada chamada, por isso o eixo é o tempo (menor = melhor).",
-                           "Hosts do mais rápido (topo) ao mais lento em cada painel; vermelho = líder e hosts sem diferença detectada para ele (Welch, Holm nos 55 pares da condição).",
+                           "Hosts do mais rápido (topo) ao mais lento em cada painel; azul = líder e hosts sem diferença detectada para ele (Welch, Holm nos 55 pares da condição).",
                            largura = 120)) +
     tema_cmp223(9) + theme(panel.grid.major.y = element_blank())
 }
@@ -72,7 +72,7 @@ p9 <- ggplot(d9, aes(tamanho, host, fill = grp)) +
   geom_tile(colour = "white", linewidth = .6) +
   geom_text(aes(label = rank, colour = grupo == 1), size = 2.6, show.legend = FALSE) +
   facet_wrap(~painel, ncol = 2) +
-  scale_fill_manual(values = c("1º grupo" = "#C60000", "demais" = "grey92"), drop = FALSE) +
+  scale_fill_manual(values = c("1º grupo" = COR_AZUL, "demais" = "grey92"), drop = FALSE) +
   scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "#1E1E1E")) +
   labs(x = "tamanho do buffer B", y = "host (do pior enlace, embaixo, ao melhor, em cima)", fill = NULL,
        title = "Posição de cada host em cada tamanho (K = 1)",
@@ -110,7 +110,7 @@ f10 <- function(m, dd, tamanhos, titulo, tt = 2.5) {
     facet_wrap(~painel, scales = "free", ncol = length(tamanhos)) +
     scale_y_discrete(labels = function(x) sub(" [0-9]+$", "", x)) +
     scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .55)), labels = eixo_t) +
-    scale_fill_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = "#C60000", "demais" = "grey70")) +
+    scale_fill_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = COR_AZUL, "demais" = "grey70")) +
     labs(x = "tempo médio da transferência (cada painel com a sua escala, sempre a partir de zero)", y = NULL, fill = NULL,
          title = titulo,
          caption = legenda("Barra = média das médias de job (jobs aprovados); traço = IC95%; pontos = cada job. Texto = tempo médio e, entre parênteses,",
@@ -145,7 +145,7 @@ f10m <- function(dd, tamanhos, titulo, tt = 2.4) {
     facet_wrap(~painel, scales = "free", ncol = length(tamanhos)) +
     scale_y_discrete(labels = function(x) sub(" [a-z]+ [0-9]+$", "", x)) +
     scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .55)), labels = eixo_t) +
-    scale_fill_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = "#C60000", "demais" = "grey70")) +
+    scale_fill_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = COR_AZUL, "demais" = "grey70")) +
     labs(x = "tempo médio da transferência (o mesmo tamanho tem a mesma escala nas duas memórias; sempre a partir de zero)", y = NULL, fill = NULL,
          title = titulo,
          caption = legenda("Barra = média das médias de job (jobs aprovados); traço = IC95%; pontos = cada job. Texto = tempo médio e, entre parênteses,",
@@ -157,7 +157,7 @@ f10m <- function(dd, tamanhos, titulo, tt = 2.4) {
 # versão anterior (12 × 8,2 pol reduzida à largura do texto) o texto saía com cerca de 3 pt (achado R-026). Título e
 # legenda longa ficam na legenda LaTeX.
 p10 <- f10m("H2D", tres, NULL, tt = 6.3 / .pt) + labs(caption = NULL, x = "tempo médio (o mesmo tamanho tem a mesma escala nas duas memórias; a partir de zero)") +
-  scale_fill_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = "#C60000", "demais" = "grey70"),
+  scale_fill_manual(values = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = COR_AZUL, "demais" = "grey70"),
                     labels = c("1º grupo (sem diferença detectada para o líder; Welch, Holm nos 55 pares)" = "1º grupo: sem diferença detectada para o líder", "demais" = "demais")) +
   scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, 2.45)), n.breaks = 3, labels = eixo_t) +
   theme(text = element_text(size = 7), axis.text = element_text(size = 6.5), axis.title = element_text(size = 7), strip.text = element_text(size = 7),
@@ -192,7 +192,7 @@ cairo_pdf(pdf_a10p, width = 5.4, height = 8.2, onefile = TRUE)
 for (m in c("pinned", "pageable")) for (dd in c("H2D", "D2H"))
   print(f10(m, dd, sort(unique(g$bytes)), sprintf("Tempo por host: %s, %s, K = 1", m, ifelse(dd == "H2D", "CPU→GPU", "GPU→CPU")), tt = 1.75) +
         facet_wrap(~painel, scales = "free", ncol = 2) +
-        labs(caption = legenda("Barra = média das médias de job (jobs aprovados); traço = IC95%; pontos = cada job; vermelho = líder e hosts sem diferença",
+        labs(caption = legenda("Barra = média das médias de job (jobs aprovados); traço = IC95%; pontos = cada job; azul = líder e hosts sem diferença",
                                "detectada para ele (Welch, Holm nos 55 pares). Texto = tempo médio e quanto a mais que o 1º. Cada painel na sua escala, a partir de zero.", largura = 95)) +
         tema_cmp223(6.5) + theme(panel.grid.major.y = element_blank(), legend.position = "none", plot.margin = margin(2, 4, 2, 2)))
 invisible(dev.off())
