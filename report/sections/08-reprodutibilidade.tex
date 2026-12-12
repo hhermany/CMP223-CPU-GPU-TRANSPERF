@@ -1,5 +1,5 @@
 \section*{Reprodutibilidade}
-\paragraph{Ferramentas.} As ferramentas de coleta e de análise estão na Seção~\ref{sec:ferramentas}.
+\paragraph{Ferramentas.} As ferramentas de coleta e de análise, com o papel de cada uma, estão na Seção~\ref{sec:ferramentas}.
 
 \paragraph{O que o pacote entregue contém.} O \texttt{.tgz} entregue não depende de nenhum link e traz:
 \begin{itemize}
@@ -7,11 +7,11 @@
 \item o caderno RMarkdown, com código, resultado e interpretação, e o HTML gerado pelo build;
 \item os slides, o código do benchmark e da análise, e os scripts Slurm de coleta e de build;
 \item os planos de cada campanha, em commit antes da coleta, e o caderno de decisões datado;
-\item o ambiente de análise em Guix: o canal fixado num commit, o manifesto, o script que construiu o pack, o SHA-256 do pack e um script que o refaz e confere;
+\item o ambiente de análise em Guix: o canal fixado num commit, o manifesto, o script que construiu o pack, o SHA-256 do pack e um script que refaz o pack e confere o SHA-256;
 \item as tabelas, com a média de cada job em cada condição, e o SHA-256 de cada arquivo bruto;
-\item o histórico do Git, com a data e a mensagem de cada commit.
+\item o histórico completo do Git, com a data, o autor e a mensagem de cada commit.
 \end{itemize}
 
 \paragraph{Como refazer.} Um comando refaz tudo a partir dos dados brutos da campanha final, isto é, a verificação de cada job, as tabelas, as figuras, os números deste texto e o caderno: \texttt{sbatch entrega-e3/construir.sbatch}. Um segundo script repete o build num clone novo e compara as tabelas, que saem idênticas. As medições brutas de todas as campanhas da Etapa 3 não cabem no limite de tamanho da entrega. Elas ficam no PCAD e num depósito público de dados~\cite{hermany2026dados}; o SHA-256 de cada arquivo vai no pacote e permite conferir que são as mesmas. Mesmo sem elas, as tabelas do pacote, com a média de cada job em cada condição, permitem conferir o ranking, as comparações pareadas e o ajuste do modelo. Já a verificação dos jobs e os histogramas exigem os dados brutos.
 
-\paragraph{Licenças.} Código sob licença MIT; dados, figuras e textos sob CC BY 4.0.
+\paragraph{Licenças.} Código sob licença MIT; dados, figuras, tabelas e textos sob a licença CC BY 4.0.

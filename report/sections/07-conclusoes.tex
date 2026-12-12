@@ -1,11 +1,11 @@
 \section{Conclusões e recomendações}\label{sec:conclusoes}
-\rascunho{A pergunta era quanto custa copiar dados entre a RAM e a GPU nos hosts do PCAD, e de que esse custo depende. Três respostas saem das medições.}
+\rascunho{A pergunta era quanto custa copiar dados entre a RAM e a GPU nos onze hosts do PCAD, e de que esse custo depende. As medições dão três respostas, e uma única equação as reúne no fim.}
 
 \rascunho{\emph{O host mais rápido depende do tamanho da cópia.} Cópias pequenas pagam sobretudo o custo fixo de cada chamada, e nelas lideram os nós Poti2 e Tupi4, com CPUs Intel Core de 14ª geração. Cópias grandes pagam a banda do enlace, e nelas lideram o Grace2 e as duas AMD (Lunaris e Sirius). Das onze configurações, \nNuncaLideram{} não lideram em nenhuma condição. A Tabela~\ref{tab:lideres} dá o 1º grupo em cada caso.}
 
-\rascunho{\emph{A memória pinned compensa nas cópias grandes, não nas pequenas.} Em 256~MiB, ela economizou de \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms por cópia da CPU para a GPU. Em cópias de até 16~KiB nesse sentido, nas GPUs NVIDIA, a pageable foi um pouco mais rápida.}
+\rascunho{\emph{A memória pinned compensa nas cópias grandes, não nas pequenas.} Em 256~MiB, ela economizou de \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms por cópia da CPU para a GPU. Em cópias de até 16~KiB nesse sentido, nas GPUs NVIDIA, a pageable foi um pouco mais rápida, e no Poti2 e no Tupi4 também em 4 e 16~MiB.}
 
-\rascunho{\emph{Dividir uma cópia em várias chamadas sempre custa mais.} Dividir foi mais lento em \nHolmGranMaisLento{} de \nHolmGranTotal{} comparações, com a correção de Holm. O custo de cada chamada a mais cresce com o tamanho de cada pedaço, e não é constante como supõe o modelo de Hockney.}
+\rascunho{\emph{Dividir uma cópia em várias chamadas quase sempre custa mais.} Dividir foi mais lento em \nHolmGranMaisLento{} de \nHolmGranTotal{} comparações, com a correção de Holm. O custo de cada chamada a mais cresce com o tamanho de cada pedaço, e não é constante como supõe o modelo de Hockney, de custo fixo.}
 
 \rascunho{Esses três efeitos cabem numa equação (Equação~\ref{eq:modelo}): o custo da primeira chamada e o de cada chamada seguinte, que dependem do tamanho de cada pedaço, mais os bytes divididos por uma banda que cresce com o tamanho. Ajustada em metade dos jobs, ela prevê a outra metade com erro mediano de \nVCTeste\% (\nVCTesteNvidia\% nas NVIDIA, \nVCTesteAmd\% nas AMD), contra \nMFErroHockney\% do modelo de Hockney e \nMFErroAnovaUm\% de um modelo só estatístico. Com ela, estima-se o custo de uma cópia em cada configuração.}
 
@@ -16,19 +16,19 @@
 \item \textbf{H1} resistiu: dividir a cópia foi mais lento em \nHolmGranMaisLento{} de \nHolmGranTotal{} comparações.
 \item \textbf{H2} foi refutada nas cópias H2D pequenas das NVIDIA, em que a pageable venceu.
 \item \textbf{H3a} resistiu: a interação B $\times$ K explica de \nAlocBKMin\% a \nAlocBKMax\% da variação.
-\item \textbf{H3b} resistiu só em parte: o sinal de pageable $-$ pinned muda com B nas comparações pareadas, mas, na alocação de variação, o tamanho B domina tudo.
-\item \textbf{H4} resistiu depois de refinada. Com custo fixo por chamada, o modelo cumpre o limite de 10\% nas NVIDIA com pinned (até \nModErroNVIDIAMaxGeral\%) e falha nas AMD (\nModErroAMDMin\% a \nModErroAMDMax\%). Com o custo por classe de pedaço e a banda dependente do tamanho, cumpre em todas (pior: \nVCPiorErro\%).
+\item \textbf{H3b} resistiu só em parte: o sinal de pageable $-$ pinned muda com B nas comparações pareadas, mas, na alocação de variação, o tamanho B domina tudo e a memória pesa pouco.
+\item \textbf{H4} resistiu depois de refinada. Com custo fixo por chamada, o modelo cumpre o limite de 10\% nas NVIDIA com pinned (até \nModErroNVIDIAMaxGeral\%) e falha nas AMD (\nModErroAMDMin\% a \nModErroAMDMax\%). Com o custo por classe de pedaço e a banda dependente do tamanho, cumpre em todas as onze (pior: \nVCPiorErro\%).
 \end{itemize}
 A meta de precisão da proposta foi atingida em \nMetaAtingidaPct\% das combinações (\nMetaAtingida{} de 1.760).}
 
-\paragraph{Para quem programa aplicações com GPU}
+\paragraph{Para quem programa aplicações com GPU} Valem para as configurações e faixas medidas:
 \rascunho{\begin{enumerate}
-\item Compare o tamanho de cada chamada com o $n_{1/2}$ da configuração (Tabela~\ref{tab:ficha}). Abaixo dele, a cópia paga sobretudo o custo fixo, e agrupar compensa; acima, o enlace domina.
-\item Agrupe cópias pequenas. Cada chamada a mais custou de \nFracPorChamadaMin{} a \nFracPorChamadaMax~$\mu$s (1~KiB, pinned, CPU$\rightarrow$GPU); dividir 1~KiB em 64 chamadas custou de \nFracUmKiBMin~$\mu$s a \nFracUmKiBMax~ms a mais.
-\item Use memória pinned a partir de 64~KiB. Em 256~MiB, ela economizou de \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms por cópia H2D, mais onde a CPU copia memória mais devagar que o enlace. Até 16~KiB, nas NVIDIA, a pageable foi um pouco mais rápida; no Poti2 e no Tupi4, ela venceu também em 4 e 16~MiB H2D, nós cuja CPU copia memória mais rápido.
-\item Estime o custo de uma cópia pela Equação~\ref{eq:modelo}, com os parâmetros da configuração, que estão no caderno. Não extrapole além de 256~MiB nem de 64 chamadas.
+\item Compare o tamanho de cada chamada com o $n_{1/2}$ da configuração (Tabela~\ref{tab:ficha}). Abaixo dele, a cópia paga sobretudo o custo fixo, e agrupar compensa; acima, o enlace domina o tempo.
+\item Agrupe cópias pequenas. Cada chamada a mais custou de \nFracPorChamadaMin{} a \nFracPorChamadaMax~$\mu$s (1~KiB, pinned, CPU$\rightarrow$GPU); dividir 1~KiB em 64 chamadas custou de \nFracUmKiBMin~$\mu$s a \nFracUmKiBMax~ms a mais que em uma.
+\item Use memória pinned a partir de 64~KiB. Em 256~MiB, ela economizou de \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms por cópia H2D, mais onde a CPU copia memória mais devagar que o enlace. Até 16~KiB, nas NVIDIA, a pageable foi um pouco mais rápida; no Poti2 e no Tupi4, ela venceu também em 4 e 16~MiB H2D, nós cuja CPU copia memória mais rápido; neles, meça antes de escolher.
+\item Estime o custo de uma cópia pela Equação~\ref{eq:modelo}, com os parâmetros da configuração, que estão no caderno. Não extrapole além de 256~MiB nem de 64 chamadas, que é a faixa medida.
 \item Com pageable, não suponha os dois sentidos iguais e prenda o processo ao nó NUMA da GPU: no Grace2, a D2H de 256~MiB levou \nNumaPagLocalGraceDois~ms com a CPU local e \nNumaPagCpuZeroGraceDois~ms com a CPU 0.
-\item Para comparar sistemas, meça em cada um. A mesma GPU entregou \nVazaoFichaBeagle{} ou \nVazaoFichaSaude~GB/s em hosts diferentes, e um host Gen3 $\times$16, \nVazaoSaudeMenosCidia~GB/s menos que outro de mesmo enlace.
+\item Para comparar sistemas, meça em cada um. A mesma GPU entregou \nVazaoFichaBeagle{} ou \nVazaoFichaSaude~GB/s em hosts diferentes, e um host Gen3 $\times$16, \nVazaoSaudeMenosCidia~GB/s menos que outro com o mesmo enlace.
 \end{enumerate}}
 
 \paragraph{Para a avaliação de desempenho.} \rascunho{Um piloto curto bastou para dimensionar o número de jobs, e o custo de cada repetição mostrou que mais jobs valem mais que mais repetições. Verificar cada job no nó, por regras escritas antes, evitou escolher depois da coleta o que descartar. Com o plano registrado antes e cada job guardado com hash, toda estatística pode ser refeita dos dados brutos.}
