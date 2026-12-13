@@ -28,7 +28,7 @@ Henrique Hermany. Um microbenchmark próprio em CUDA/HIP mede cópias síncronas
 
 | Peça | Onde |
 |---|---|
-| Relatório final (ACM acmsmall, sem limite de páginas) e material complementar | [`report/relatorio.pdf`](report/relatorio.pdf), [`report/material-complementar.pdf`](report/material-complementar.pdf); fontes em `report/` |
+| Relatório final (ACM acmsmall, sem limite de páginas) com apêndice | [`report/relatorio.pdf`](report/relatorio.pdf); fontes em `report/` |
 | Caderno RMarkdown (código, resultado e interpretação) | [`entrega-e3/caderno/caderno-e3.Rmd`](entrega-e3/caderno/caderno-e3.Rmd); versão renderizada em `entrega-e3/caderno/caderno-e3.html` |
 | Slides da apresentação (8 slides, 10 min) | [`entrega-e3/slides/CMP223-E3-Apresentacao.pptx`](entrega-e3/slides/CMP223-E3-Apresentacao.pptx) e `.pdf`, gerados por `entrega-e3/slides/gerar_slides_e3.py` |
 | Tabelas e figuras (geradas pelo build) | `entrega-e3/tabelas/`, `entrega-e3/figuras/` |
@@ -50,7 +50,7 @@ sbatch scripts/empacotar_etapa3_final.sbatch   # pacote .tgz da entrega, validad
 ```
 
 - **Onde roda:** o R roda no pack Guix fixado (job 832008), sempre via Slurm, nunca no nó de acesso. Cada número do relatório é uma macro gerada por `entrega-e3/R/numeros.R`, e o build reprova número de resultado digitado à mão (`scripts/auditar_numeros_digitados.py`).
-- **O relatório:** compila com `pdflatex` e `bibtex` em `report/`, primeiro `material-complementar.tex` e depois `relatorio.tex`, porque os dois se referenciam por `xr`.
+- **O relatório:** compila com `pdflatex` e `bibtex` em `report/`: `relatorio.tex`, com o detalhe no apêndice.
 
 ## Ferramentas usadas na Etapa 3 (as mesmas da seção 8 do relatório e do slide 8)
 
@@ -73,12 +73,12 @@ Jupyter e Docker, que não foram usados.
 | Pasta | Etapa 3 | O que tem |
 |---|---|---|
 | `entrega-e3/` | **sim** | build (`construir.sbatch`), scripts R, tabelas, figuras, caderno, slides, checklist e cola da apresentação |
-| `report/` | **sim** | relatório e material complementar (LaTeX e PDF) |
+| `report/` | **sim** | relatório com apêndice (LaTeX e PDF) |
 | `benchmark/v3/` | **sim** | o benchmark CUDA/HIP da E3; os `.cu`/`.cpp` direto em `benchmark/` são a versão v2 das Etapas 1 e 2 |
 | `scripts/`, `workflow/` | **sim** | workload (descobre o nó, a GPU e o compilador), submissão das campanhas, verificação, empacotamento; os planos de campanha `workflow/*.json` têm o sha256 conferido no build |
 | `analysis/` | em parte | `verificar_campanha.py`, `verificacao_graficos.R` e `numa_diferencas.py` rodam no build; o resto é análise das Etapas 2 e 3 anterior à campanha final |
 | `dados/` | **sim** | dados brutos de cada job de todas as campanhas da E3 (`.tar.gz` + `.sha256`) e diagnósticos (relógio, NUMA, enlace) |
-| `manuscript/` | em parte | evidências das campanhas anteriores; o build lê `manuscript/etapa3-revisao-20261121/hardware-ordem-e-controles.csv`, `manuscript/etapa3-formal/` (campanha de 28/10, comparada no complementar) e `manuscript/etapa3-campanha3/` (testes registrados) |
+| `manuscript/` | em parte | evidências das campanhas anteriores; o build lê `manuscript/etapa3-revisao-20261121/hardware-ordem-e-controles.csv`, `manuscript/etapa3-formal/` (campanha de 28/10, comparada no apêndice) e `manuscript/etapa3-campanha3/` (testes registrados) |
 | `docs/` | **sim** | regras de método, achados, caderno datado, trilha de auditoria; índice em [`docs/README.md`](docs/README.md); `docs/historico/` guarda as notas das Etapas 1 e 2 |
 | `tests/` | **sim** | testes da verificação dos jobs, do ranking e da descoberta automática dos hosts |
 | `reproducibility/` | **sim** | manifestos e canais do pack Guix; logs e evidências das campanhas |
