@@ -32,7 +32,7 @@ A Tabela~\ref{tab:dispersao} resume a dispersão no recorte (pinned, CPU$\righta
 
 Dois tipos de variação aparecem. No primeiro, uma repetição isolada fica muito acima das outras do job: a média do job sobe, a mediana não. No segundo, um job inteiro fica mais lento: na campanha de 28/10, o job 833832 do Lunaris ficou acima de todos os outros em \nLuAcimaCond{} condições, todas pageable em D2H, sem registro do nó que o distinguisse. Um diagnóstico prévio mediu 40 jobs novos: nenhum foi lento (IC95\%: 0 a 8,8\% das alocações). A causa segue desconhecida; o job foi mantido.
 
-\label{sec:picos}\titulo{Distribuições com dois picos}Uma triagem com regras escritas antes acha dois picos em \nPicosTotal{} das \nPicosCondicoes{} combinações. Em \nPicosAnterior, o tempo depende da cópia feita logo antes no mesmo job (por exemplo, uma cópia grande na outra direção); em \nPicosEntreJobs, cada job fica num pico (Figura~\ref{fig:picosjobs}); em \nPicosDeriva, o tempo deriva ao longo do job; nas outras \nPicosSem{} (\nPicosSemHypeCinco{} delas no Hype5), não achamos associação. Como a ordem das condições é sorteada a cada repetição, a cópia anterior se distribui igualmente entre os hosts, e a média não fica enviesada.
+\label{sec:picos}\titulo{Distribuições com dois picos}Uma triagem com regras escritas antes acha dois picos em \nPicosTotal{} das \nPicosCondicoes{} combinações. Em \nPicosAnterior, o tempo depende da cópia feita logo antes no mesmo job (por exemplo, uma cópia grande na outra direção); em \nPicosEntreJobs, cada job fica num pico (Figura~\ref{fig:picosjobs}); em \nPicosDeriva, o tempo deriva ao longo do job; nas outras \nPicosSem{} (\nPicosSemHypeCinco{} delas no Hype5), não achamos associação com as explicações testadas.
 
 \begin{figure}[H]
 \centering
@@ -97,18 +97,8 @@ Teste & Acusaria o experimento se\ldots & Resultado \\ \midrule
 
 \begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figuras/e3/M8-modelo-final-residuos.png}\caption{Gráfico: resíduo do modelo escolhido, por tamanho.}\label{fig:res-final}\end{figure}
 
-\subsection{Robustez dos resultados}\label{sec:confianca}
-\titulo{Influência de um único job} Retirando um job por vez, a maior mudança de média foi \nLooMax\% (\nLooMaxHost, \nLooMaxCond), e em \nLiderEstavelUmJob{} das 160 condições nenhuma retirada isolada troca o host mais rápido da condição.
-
-\titulo{Independência das médias de job} A autocorrelação de lag~1 das médias de job, na ordem de execução, medida onde $J \ge 10$, passou do limite de 1\% em \nLagDependentes{} das 1.760 combinações, contra cerca de \nLagEsperado{} esperadas por acaso, sem sinal de dependência sistemática; nesses casos, o IC95\% pode subestimar a incerteza da média.
-
-\label{sec:sensibilidade}\titulo{Efeito da exclusão dos jobs reprovados}Em mediana, a média dos aprovados difere da de todos os jobs em \nSensMedianaAbs\%; passa de 1\% em \nSensCondAcimaUm{} das \nSensCondTotal{} combinações, e o maior desvio é \nSensDeltaMaxSinal\% (\nSensDeltaMaxHost, \nSensDeltaMaxCond). O texto usa os aprovados; todos os jobs ficam como análise de sensibilidade, que não muda as conclusões.
-
-\label{sec:aquecimento}\titulo{Suficiência do aquecimento}Sem a 1ª repetição de cada job, a posição de cada host fica igual em \nAqPosicoesIguais{} das 1.760 combinações, e o host mais rápido continua o mesmo em \nAqLiderIgual{} das 160 condições, e o aquecimento basta.
-
-\label{sec:holm}\titulo{Correção de Holm}Com a correção de Holm por família (\nHolmMemTotal{} comparações pinned $\times$ pageable e \nHolmGranTotal{} de K contra K = 1), a pageable continua mais rápida em \nHolmMemPageable{} comparações e a pinned em \nHolmMemPinned, e dividir a cópia continua mais lento em \nHolmGranMaisLento: nenhuma conclusão do texto principal muda com a correção.
-
-\label{sec:configmedia}\titulo{Representatividade de um host médio}A média das onze médias de host não fica a $\pm$10\% de nenhum host real em \nConfMediaSemHost{} das 160 condições; em 1~KiB, o host médio leva \nCfgUmKiBMedia~$\mu$s, entre \nCfgUmKiBMin{} e \nCfgUmKiBMax~$\mu$s. Por isso, os hosts ficam separados em todos os resultados, sem média geral entre eles, pois ela descreveria uma máquina que não existe.
+\subsection{Robustez dos resultados}\label{sec:confianca}\label{sec:sensibilidade}\label{sec:aquecimento}\label{sec:holm}\label{sec:configmedia}
+Estes testes completam os números das Seções~\ref{sec:verificacao} e~\ref{sec:ranking}. Retirar um job por vez muda uma média em no máximo \nLooMax\% (\nLooMaxHost, \nLooMaxCond). Sem a 1ª repetição de cada job, a posição de cada host fica igual em \nAqPosicoesIguais{} das 1.760 combinações. Em mediana, a média só com os jobs aprovados difere da média com todos os jobs em \nSensMedianaAbs\%. A autocorrelação de lag~1 foi medida onde $J \ge 10$; nas que passam do limite, o IC95\% pode subestimar a incerteza. Com a correção de Holm por família (\nHolmMemTotal{} comparações pinned $\times$ pageable e \nHolmGranTotal{} de K contra K = 1), nenhuma conclusão do texto muda. Em 1~KiB, o ``host médio'' levaria \nCfgUmKiBMedia~$\mu$s, entre \nCfgUmKiBMin{} e \nCfgUmKiBMax~$\mu$s: uma configuração que não existe.
 
 \subsection{Rastreabilidade e errata}\label{sec:rastreabilidade}
 Cada job grava um pacote com SHA-256, as sementes e uma linha no registro, mesmo em falha. Errata: nas campanhas de 28/10 e 21/11, o passo da regra de sementes era menor que o maior índice da Grace2, e \nSemFormalRep{} e \nSemFormalDoisRep{} sementes repetiram as da Lunaris. A semente só ordena as condições; nenhuma estimativa combina os dois hosts. A campanha final corrigiu o passo e repete \nSemCampTresRep{} sementes.
