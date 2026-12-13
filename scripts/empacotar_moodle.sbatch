@@ -9,7 +9,7 @@
 # com as datas: a fotografia do último commit (git archive HEAD, sem lixo de trabalho), o histórico inteiro do Git
 # (datas, autores, mensagens; os arquivos grandes saem do histórico, mas ficam listados), o SHA-256 e a data de
 # entrada de cada arquivo de dados brutos, as médias de cada job, os cadernos .Rmd e HTML, os .sbatch, o ambiente
-# Guix fixado, o relatório, o material complementar e os slides.
+# Guix fixado, o relatório e o material complementar (os slides da E3 não entram: autor, 13/12).
 # Lição da E2 (e-mail do professor, 24/11): faltaram o .Rmd, o pack Guix e o .sbatch citados. Por isso o script
 # reprova o pacote se faltar um obrigatório, se passar do limite ou se algo citado no texto faltar sem justificativa.
 # Uso, na raiz do repositório no PCAD:  sbatch scripts/empacotar_moodle.sbatch        (ensaio: aceita marcas)
@@ -86,7 +86,6 @@ Pacote gerado em $T a partir do commit $CF (ramo etapa3). É autossuficiente: ne
 - **Relatório:** \`report/relatorio.pdf\` (ACM, um PDF só, com o apêndice); fontes LaTeX em \`report/\`.
 - **Caderno RMarkdown:** \`entrega-e3/caderno/caderno-e3.Rmd\` (código, resultado e interpretação) e
   \`caderno-e3.html\` (abre no navegador; imagens reduzidas para caber no limite, nenhuma retirada).
-- **Slides:** \`entrega-e3/slides/\` (PowerPoint; o PDF fica fora pelo limite de tamanho).
 - **Uso de IA:** seção final do relatório e \`docs/uso-de-ia.md\` (registro por sessão).
 - **Declaração de autoria:** \`DECLARACAO-DE-AUTORIA.md\`.
 - **Decisões datadas:** \`docs/CADERNO-ETAPA3-PILOTO-P20.md\`; estado da entrega: \`entrega-e3/CHECKLIST.md\`.
@@ -123,7 +122,7 @@ Ao submeter esta solução da Etapa 3, eu, Henrique Hermany, declaro: (1) que a 
 autoria para o problema proposto; (2) que ela não foi copiada ou extraída, parcial ou integralmente, de nenhuma fonte
 além das públicas consultadas e corretamente referenciadas no trabalho; e (3) estar ciente de que o plágio é uma
 infração grave segundo o Código Disciplinar Discente da UFRGS. O uso de ferramentas de IA está declarado, com os seis
-itens pedidos, na última seção do relatório, nos slides e em docs/uso-de-ia.md.
+itens pedidos, na última seção do relatório e em docs/uso-de-ia.md.
 A
 (cd "$P" && find . -type f | LC_ALL=C sort | xargs -d '\n' sha256sum) > "$OUT/$N-inventario.sha256"
 cp "$OUT/$N-inventario.sha256" "$P/EVIDENCIAS/INVENTARIO-DO-PACOTE.sha256"
@@ -141,7 +140,6 @@ for f in report/relatorio.pdf report/relatorio.tex entrega-e3/caderno/caderno-e3
          EVIDENCIAS/MANIFESTO-DADOS-BRUTOS.tsv LEIA-ME.md DECLARACAO-DE-AUTORIA.md; do
   [ -e "$X/$f" ] && echo "OK obrigatório $f" || { echo "FALTA obrigatório $f"; ERR=1; }
 done
-ls "$X"/entrega-e3/slides/*.pptx >/dev/null 2>&1 && echo "OK obrigatório slides" || { echo "FALTA obrigatório slides .pptx"; ERR=1; }
 ls "$X"/entrega-e3/*.sbatch "$X"/workflow/*.sbatch >/dev/null && echo "OK obrigatório .sbatch ($(ls "$X"/entrega-e3/*.sbatch "$X"/workflow/*.sbatch | wc -l))"
 git clone -q -b etapa3 "$X/EVIDENCIAS/historico-completo-texto.bundle" "$V/clone" && echo "OK bundle: $(git -C "$V/clone" rev-list --all --count) commits, primeiro $(git -C "$V/clone" log --all --reverse --format=%ad --date=short | head -1)" || ERR=1
 python3 scripts/conferir_citacoes_pacote.py "$X" --saida "$OUT/$N-citacoes.csv" > "$OUT/$N-citacoes.log" || true
@@ -149,7 +147,8 @@ python3 - "$OUT/$N-citacoes.csv" <<'P' || ERR=1
 import csv, sys
 # Citados que não vão, com justificativa: dados brutos (SHA-256 no manifesto), evidências antigas e figuras do build
 fora = ('dados/', 'manuscript/', 'report/figuras/', 'presentation/', 'entrega-e3/figuras/', 'reproducibility/evidence-archives/',
-        'proposal/', 'docs/historico/', 'historico/')
+        'proposal/', 'docs/historico/', 'historico/',
+        'entrega-e3/slides/')   # slides da E3 fora desta entrega por decisão do autor (13/12): não estão prontos
 falta = [r for r in csv.DictReader(open(sys.argv[1])) if r['existe'] == 'False']
 ruins = [r for r in falta if not r['caminho'].startswith(fora)]
 print(f"citados ausentes: {len(falta)}; justificados (manifesto/histórico): {len(falta) - len(ruins)}; sem justificativa: {len(ruins)}")

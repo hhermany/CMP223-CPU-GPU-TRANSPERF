@@ -30,7 +30,6 @@ Henrique Hermany. Um microbenchmark próprio em CUDA/HIP mede cópias síncronas
 |---|---|
 | Relatório final (ACM acmsmall, sem limite de páginas) com apêndice | [`report/relatorio.pdf`](report/relatorio.pdf); fontes em `report/` |
 | Caderno RMarkdown (código, resultado e interpretação) | [`entrega-e3/caderno/caderno-e3.Rmd`](entrega-e3/caderno/caderno-e3.Rmd); versão renderizada em `entrega-e3/caderno/caderno-e3.html` |
-| Slides da apresentação (8 slides, 10 min) | [`entrega-e3/slides/CMP223-E3-Apresentacao.pptx`](entrega-e3/slides/CMP223-E3-Apresentacao.pptx) e `.pdf`, gerados por `entrega-e3/slides/gerar_slides_e3.py` |
 | Tabelas e figuras (geradas pelo build) | `entrega-e3/tabelas/`, `entrega-e3/figuras/` |
 | Todo número citado no texto | `entrega-e3/tabelas/numeros.csv` → `report/tabelas/e3/numeros.tex` (macros LaTeX) |
 | Dados brutos da campanha final (485 jobs, cada um com SHA-256) | `dados/campanhas/campanha3-20261122/`; o plano registrado antes da coleta está em `workflow/campanha3-etapa3-20261122.json` |
@@ -52,7 +51,7 @@ sbatch scripts/empacotar_etapa3_final.sbatch   # pacote .tgz da entrega, validad
 - **Onde roda:** o R roda no pack Guix fixado (job 832008), sempre via Slurm, nunca no nó de acesso. Cada número do relatório é uma macro gerada por `entrega-e3/R/numeros.R`, e o build reprova número de resultado digitado à mão (`scripts/auditar_numeros_digitados.py`).
 - **O relatório:** compila com `pdflatex` e `bibtex` em `report/`: `relatorio.tex`, com o detalhe no apêndice.
 
-## Ferramentas usadas na Etapa 3 (as mesmas da seção 8 do relatório e do slide 8)
+## Ferramentas usadas na Etapa 3 (as mesmas da seção 8 do relatório)
 
 | Ferramenta | Para quê | Onde roda |
 |---|---|---|
@@ -72,7 +71,7 @@ Jupyter e Docker, que não foram usados.
 
 | Pasta | Etapa 3 | O que tem |
 |---|---|---|
-| `entrega-e3/` | **sim** | build (`construir.sbatch`), scripts R, tabelas, figuras, caderno, slides, checklist e cola da apresentação |
+| `entrega-e3/` | **sim** | build (`construir.sbatch`), scripts R, tabelas, figuras, caderno, checklist e cola da apresentação |
 | `report/` | **sim** | relatório com apêndice (LaTeX e PDF) |
 | `benchmark/v3/` | **sim** | o benchmark CUDA/HIP da E3; os `.cu`/`.cpp` direto em `benchmark/` são a versão v2 das Etapas 1 e 2 |
 | `scripts/`, `workflow/` | **sim** | workload (descobre o nó, a GPU e o compilador), submissão das campanhas, verificação, empacotamento; os planos de campanha `workflow/*.json` têm o sha256 conferido no build |

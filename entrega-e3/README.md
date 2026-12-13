@@ -11,7 +11,6 @@ que depende do tamanho do pedaço, + bytes divididos pela banda).
 |---|---|
 | Relatório (ACM) e material complementar | `../report/relatorio.pdf`, `../report/material-complementar.pdf` (fontes em `../report/`) |
 | Caderno com código, resultados e interpretação | `caderno/caderno-e3.html` (fonte `caderno/caderno-e3.Rmd`) |
-| Slides da apresentação | `slides/CMP223-E3-Apresentacao.pptx` e `.pdf` (gerados por `slides/gerar_slides_e3.py`) |
 | Cola da apresentação (gerada pelo build) | `COLA-APRESENTACAO.md` (modelo em `cola/COLA-template.md`) |
 | Figuras e tabelas | `figuras/`, `tabelas/`; todo número citado está em `tabelas/numeros.csv` |
 | Scripts do build | `R/` (um script por peça), `construir.sbatch` |
