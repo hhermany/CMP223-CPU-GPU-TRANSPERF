@@ -174,8 +174,10 @@ tl <- g |> filter(grupo == 1) |> arrange(bytes, rank) |> group_by(memoria, direc
   summarise(hosts = paste(nm[host], collapse = ", "), lider = nm[host[1]], tempo_lider_us = media[1], n_grupo = n(), .groups = "drop") |>
   mutate(combo = paste(memoria, direcao))
 write_csv(tl |> select(memoria, direcao, bytes, lider, hosts, n_grupo, tempo_lider_us), file.path(dirname(a[1]), "tabela-lideres.csv"))
-# Líder em negrito; entre parênteses, os hosts sem diferença detectada para ele (autor, 13/12: a vírgula confundia).
-cel <- function(h) { p <- strsplit(h, ", ")[[1]]; paste0("\\textbf{", p[1], "}", if (length(p) > 1) paste0(" (", paste(p[-1], collapse = ", "), ")") else "") }
+# "Poti2 ou Tupi4" (autor, 13/12: os parênteses não diziam se o 2º estava atrás ou junto): o líder, em negrito, teve o
+# menor tempo médio; os outros nomes não se distinguem dele (Welch + Holm), então os dados não dizem qual é o mais rápido.
+cel <- function(h) { p <- strsplit(h, ", ")[[1]]; p[1] <- paste0("\\textbf{", p[1], "}")
+  if (length(p) == 1) p else paste(paste(p[-length(p)], collapse = ", "), "ou", p[length(p)]) }
 linhas <- sapply(sort(unique(tl$bytes)), function(b) {
   cs <- sapply(combos, function(cb) { x <- tl |> filter(bytes == b, combo == cb); cel(x$hosts) })
   paste0(ifelse(b >= 2^20, paste0(b / 2^20, "~MiB"), paste0(b / 2^10, "~KiB")), " & ", paste(cs, collapse = " & "), " \\\\")

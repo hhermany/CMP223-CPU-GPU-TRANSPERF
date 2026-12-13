@@ -36,6 +36,8 @@ nPosicoesIguaisAprovadosTodos,1.736,decisoes-ranking.csv
 nMetaAtingida,1.751,decisoes-ranking.csv
 nMetaFalhas,9,decisoes-ranking.csv
 nAssimetricas,1.356,ranking-host-condicao.csv
+nAssimetriaPositiva,1.533,ranking-host-condicao.csv
+nMediaAcimaMediana,1.305,ranking-host-condicao.csv
 nLooMax,"4,0",robustez-loo.csv
 nLooMaxHost,Hype5,robustez-loo.csv
 nLooMaxCond,pageable H2D 4~KiB,robustez-loo.csv

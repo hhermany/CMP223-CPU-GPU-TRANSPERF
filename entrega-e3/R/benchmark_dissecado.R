@@ -53,8 +53,8 @@ por_tamanho <- function(b) {
     scale_y_discrete(labels = nomes) +
     scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .09)), labels = eixo(f),
                        breaks = function(l) { b <- pretty(c(0, l[2]), n = 3); b[b <= 0.8 * l[2]] }) +   # sem rótulo na borda do painel
-    labs(subtitle = "Cor cheia: 1º grupo (o host mais rápido e os hosts sem diferença detectada para ele). Cor clara: os demais hosts.",
-         x = sprintf("tempo médio de uma transferência de %s (%s; cada painel com a sua escala, a partir de zero)", rot(b), if (ms) "ms" else "µs"),
+    labs(subtitle = sprintf("Eixo x: tempo médio de uma transferência de %s, em %s. Quanto menor a barra, mais rápido o host.", rot(b), if (ms) "ms" else "µs"),
+         x = sprintf("tempo (%s); cada painel com a sua escala, a partir de zero", if (ms) "ms" else "µs"),
          y = NULL) +
     tema_d() + theme(panel.grid.major.y = element_blank(), plot.subtitle = element_text(size = 6.8, hjust = 0.5, margin = margin(0, 0, 3, 0)))
 }
@@ -76,21 +76,25 @@ v <- r |> inner_join(hw2 |> select(host, grupo, rotulo, gen, lanes, link_referen
 por_geracao <- function(g) {
   x <- v |> filter(grupo == g)
   h <- hw2 |> filter(grupo == g)
-  teto <- h |> distinct(gen, lanes, link_reference_GBps) |> mutate(txt = sprintf("nominal Gen%d ×%d: %s GB/s", gen, lanes, num(link_reference_GBps)))
+  teto <- h |> distinct(gen, lanes, link_reference_GBps)
   cores <- setNames(COR_HOST[h$host], h$rotulo)
   ymax <- max(teto$link_reference_GBps) * 1.08
+  # Banda nominal (tracejado) marcada no próprio eixo y, sem texto dentro do painel (autor, 13/12: o rótulo cortava as
+  # curvas): as marcas comuns que ficam perto demais de um valor nominal saem, para os números não se encostarem.
+  nom <- sort(teto$link_reference_GBps)
+  marcas <- pretty(c(0, ymax), n = 4); marcas <- marcas[marcas <= ymax]
+  marcas <- marcas[sapply(marcas, function(m) all(abs(m - nom) > 0.12 * max(nom)))]
+  brk <- sort(c(marcas, nom)); lab <- ifelse(brk %in% nom, num(brk), formatC(brk, format = "fg", decimal.mark = ","))
   ggplot(x, aes(tamanho, vz, colour = rotulo, group = rotulo)) +
     geom_hline(data = teto, aes(yintercept = link_reference_GBps), linetype = "22", colour = "grey40", linewidth = .35) +
-    geom_text(data = teto, aes(x = 0.6, y = link_reference_GBps, label = txt), inherit.aes = FALSE, hjust = 0, vjust = 1.4,
-              size = 4.8 / .pt, colour = "grey30") +
     geom_line(linewidth = .45) +
     geom_errorbar(aes(ymin = vz_inf, ymax = vz_sup), width = .3, linewidth = .3) +
     geom_point(size = .9) +
     facet_grid(lin ~ col) +
     scale_colour_manual(values = cores, breaks = h$rotulo, name = NULL) +
     scale_x_discrete(breaks = levels(x$tamanho)[c(1, 4, 7, 10)]) +
-    scale_y_continuous(limits = c(0, ymax), expand = expansion(mult = c(0, 0)), n.breaks = 4) +
-    labs(x = "tamanho total B", y = "vazão efetiva B / tempo (GB/s), a partir de zero") +
+    scale_y_continuous(limits = c(0, ymax), expand = expansion(mult = c(0, 0)), breaks = brk, labels = lab) +
+    labs(x = "tamanho total B", y = "vazão efetiva B / tempo (GB/s); tracejado: banda nominal do enlace") +
     guides(colour = guide_legend(ncol = 1)) +
     tema_d() + theme(legend.text = element_text(size = 6.6), legend.key.width = unit(4, "mm"), legend.key.height = unit(2.6, "mm"),
                      legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(1, "mm"),

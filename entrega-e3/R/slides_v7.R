@@ -40,8 +40,8 @@ p4 <- ggplot(x, aes(us, host)) + geom_col(aes(fill = host, alpha = g), width = .
   scale_fill_manual(values = COR_HOST, guide = "none") +
   scale_alpha_manual(values = c("1º grupo" = 1, "demais" = .3), guide = "none") +
   scale_y_discrete(labels = nomes) + scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .2)), n.breaks = 4) +
-  labs(subtitle = "Cor cheia: o mais rápido e os sem diferença detectada para ele. Cor clara: os demais.",
-       x = "tempo médio de uma cópia (cada painel na sua escala, a partir de zero)", y = NULL) +
+  labs(subtitle = "Eixo x: tempo médio de uma cópia. Quanto menor a barra, mais rápido o host.",
+       x = "tempo (cada painel na sua escala, a partir de zero)", y = NULL) +
   tema_v() + theme(panel.grid.major.y = element_blank(), axis.title.x = element_text(size = f - 2), plot.subtitle = element_text(size = f - 2, hjust = 0.5))
 salva(p4, "V4-benchmark-tamanho", 12.1, 4.6)
 
@@ -57,12 +57,11 @@ teto <- h5 |> distinct(grupo, link_reference_GBps) |> mutate(txt = paste0("nomin
 fim <- v |> filter(bytes == max(bytes))
 p5 <- ggplot(v, aes(tam, vz, colour = rotulo, group = rotulo)) +
   geom_hline(data = teto, aes(yintercept = link_reference_GBps), linetype = "22", colour = "grey35", linewidth = .5) +
-  geom_text(data = teto, aes(x = 0.6, y = link_reference_GBps, label = txt), inherit.aes = FALSE, hjust = 0, vjust = 1.6,
-            size = (f - 2) / .pt, colour = "grey25") +
   geom_line(linewidth = .8) + geom_errorbar(aes(ymin = vi, ymax = vs), width = .3) + geom_point(size = 1.8) +
   facet_wrap(~grupo) + scale_colour_manual(values = setNames(COR_HOST[h5$host], h5$rotulo), name = NULL) +
   scale_x_discrete(breaks = levels(v$tam)[c(1, 4, 7, 10)]) +
-  scale_y_continuous(limits = c(0, 34), breaks = seq(0, 30, 10), expand = c(0, 0)) +
+  # Banda nominal (lida do CSV de hardware) no eixo y, sem texto no painel (autor, 13/12).
+  scale_y_continuous(limits = c(0, 34), breaks = sort(c(0, 10, 20, teto$link_reference_GBps)), labels = function(b) ifelse(b %in% teto$link_reference_GBps, num(b), num(b, 0)), expand = c(0, 0)) +
   labs(x = "tamanho total da cópia", y = "vazão (GB/s)") +
   guides(colour = guide_legend(ncol = 3, byrow = TRUE)) + tema_v() + theme(legend.text = element_text(size = f - 2), axis.title = element_text(size = f - 2), panel.spacing = unit(9, "mm"))
 salva(p5, "V5-benchmark-enlace", 12.1, 4.7)

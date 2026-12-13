@@ -73,6 +73,8 @@ put("nPosicoesIguaisAprovadosTodos", int(dec$posicoes_iguais_aprovados_todos), "
 put("nMetaAtingida", int(dec$meta_5pct_atingida), "decisoes-ranking.csv")
 put("nMetaFalhas", int(dec$host_condicao - dec$meta_5pct_atingida), "decisoes-ranking.csv")
 put("nAssimetricas", int(sum(rk$assimetria > 1, na.rm = TRUE)), "ranking-host-condicao.csv")
+put("nAssimetriaPositiva", int(sum(rk$assimetria > 0, na.rm = TRUE)), "ranking-host-condicao.csv")   # forma: cauda à direita (05c, 13/12)
+put("nMediaAcimaMediana", int(sum(rk$media > rk$mediana_bruta, na.rm = TRUE)), "ranking-host-condicao.csv")   # média das médias de job acima da mediana das medidas
 
 # Robustez (robustez.R)
 mx <- loo |> slice_max(mudanca_max_rel, n = 1, with_ties = FALSE)
