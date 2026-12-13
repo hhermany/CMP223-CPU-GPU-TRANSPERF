@@ -1,21 +1,38 @@
 % Gerado por analysis/tabela_ferramentas.py a partir dos registros de todos os jobs completos da campanha e do pack Guix. Não editar à mão.
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.53\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
 \toprule
-Ferramenta & Versão & Papel \\ \midrule
-CUDA (nvcc) & 11.8 (Draco3, Hype5); 12.3 (Beagle, Cidia); 12.4 (Blaise, Saude, Grace2, Poti2); 13.1 (Tupi4) & benchmark NVIDIA; host: g++-11 \\
-HIP (hipcc) & ROCm 7.0.1 (Sirius); 7.2.3 (Lunaris) & benchmark AMD; clang 20 e 22 \\
-Compilação & -O3 -std=c++17 & iguais em todos os jobs \\
-Linux & 6.1 (demais); 6.12 (Tupi4); glibc 2.36 & Debian; aarch64 no Grace2 \\
+Ferramenta & Versão & Onde & Papel \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Medição (em cada job, no nó)}} \\
+CUDA (nvcc) & 11.8 & Draco3, Hype5 & benchmark NVIDIA (g++-11) \\
+ & 12.3 & Beagle, Cidia &  \\
+ & 12.4 & Blaise, Saude, Grace2, Poti2 &  \\
+ & 13.1 & Tupi4 &  \\
 \addlinespace[2pt]
-Slurm & 23.02.0 & jobs de medição e de análise \\
+HIP (hipcc) & ROCm 7.0.1 (AMD clang 20) & Sirius & benchmark AMD \\
+ & ROCm 7.2.3 (AMD clang 22) & Lunaris &  \\
 \addlinespace[2pt]
-Guix (canal) & commit 230aa37 & pack igual em qualquer nó \\
-R & 4.5.2 & sumários, figuras, modelo \\
-tidyverse & dplyr 1.1.4, tidyr 1.3.1, readr 2.1.6, purrr 1.2.0, ggplot2 4.0.1 & dados e gráficos \\
-Caderno & rmarkdown 2.30, knitr 1.50, pandoc 2.19.2 & código, resultado e texto \\
-Python 3 & 3.11.2 (demais); 3.11.14 (Lunaris, Sirius); build: 3.11.2 & workload e verificação \\
+Opções de compilação & -O3 -std=c++17 & todos & iguais em todos os jobs \\
 \addlinespace[2pt]
-Git & 2.39.5 & código, planos e texto \\
-acmart (LaTeX) & 2.14 & template do relatório \\
+Linux & 6.1 & demais (aarch64 no Grace2) & Debian, glibc 2.36 \\
+ & 6.12 & Tupi4 &  \\
+\addlinespace[2pt]
+Python 3 & 3.11.2 & demais & workload e verificação no nó \\
+ & 3.11.14 & Lunaris, Sirius &  \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Análise (build no Slurm)}} \\
+Slurm & 23.02.0 & nó do build & jobs de medição e de análise \\
+Guix (canal) & commit 230aa37 & pack de análise & igual em qualquer nó \\
+R & 4.5.2 & pack de análise & sumários, figuras, modelo \\
+dplyr, tidyr & 1.1.4, 1.3.1 & pack de análise & manipulação dos dados \\
+readr, purrr & 2.1.6, 1.2.0 & pack de análise & leitura e ajustes em série \\
+ggplot2 & 4.0.1 & pack de análise & gráficos \\
+rmarkdown, knitr & 2.30, 1.50 & pack de análise & caderno do experimento \\
+pandoc & 2.19.2 & pack de análise & conversão do caderno \\
+Python 3 & 3.11.2 & nó do build & verificação, tabelas, auditoria \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Registro}} \\
+Git & 2.39.5 & repositório & código, planos, dados e texto \\
+acmart (LaTeX) & 2.14 & relatório & template ACM \\
 \bottomrule
 \end{tabular}

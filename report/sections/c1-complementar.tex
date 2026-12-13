@@ -316,6 +316,16 @@ Nas outras \nPicosSem, \nPicosSemHypeCinco{} delas no Hype5, os picos se alterna
 \label{fig:picos}
 \end{figure}
 
+\subsection{Vazão de cada host, por memória e direção}\label{sec:vazao-host}
+A Figura~\ref{fig:banda-host} separa por host as curvas de vazão das Figuras~\ref{R-fig:bench-pin-h2d} a~\ref{R-fig:bench-pag-d2h} do relatório (K = 1), com as quatro combinações de memória e direção no mesmo painel e a banda nominal do enlace do host.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{figuras/e3/F5-vazao-por-tamanho.pdf}
+\caption{Gráfico de linhas. Throughput efetivo (B/T) por tamanho, K = 1, por memória e direção, com IC95\% entre jobs. Escala comum, a partir de zero; tamanho como categoria. Hosts do pior para o melhor enlace.}
+\label{fig:banda-host}
+\end{figure}
+
 \subsection{O ranking com mais de uma chamada}\label{sec:atlas}
 O relatório mostra o ranking dos onze hosts nos 10 tamanhos com uma chamada (K = 1), nas quatro combinações de memória e direção (Figuras~\ref{R-fig:ranking} a~\ref{R-fig:ranking-pag-d2h}). As Figuras~\ref{fig:atlas-k4-pinned-h2d} a~\ref{fig:atlas-k64-pageable-d2h} completam as 160 condições: K = 4, 16 e 64 chamadas, com as mesmas regras (barras do mais rápido ao mais lento, a partir de zero, IC95\%, cada job como ponto e, em azul, o líder e os hosts sem diferença detectada para ele). Cada painel tem a sua escala, porque o tempo vai de microssegundos a dezenas de milissegundos.
 
@@ -405,7 +415,7 @@ O relatório mostra o ranking dos onze hosts nos 10 tamanhos com uma chamada (K 
 
 \clearpage
 \subsection{Quanto confiar no ranking}\label{sec:confianca}
-Três perguntas que o IC não responde foram verificadas nos jobs aprovados (\texttt{entrega-e3/R/robustez.R}).
+Três perguntas que o IC não responde foram verificadas nos jobs aprovados (\texttt{entrega-e3/\allowbreak R/\allowbreak robustez.R}).
 \begin{itemize}
 \item \emph{Um único job decide o resultado?} Retiramos um job de cada vez. A maior mudança de uma média foi de \nLooMax\%, no \nLooMaxHost{} em \nLooMaxCond, pela retirada do job de índice \nLooMaxJob; a mudança mediana foi de \nLooMediana\%. Em \nLiderEstavelUmJob{} das 160 condições, nenhuma retirada isolada de um job, de qualquer host, troca o líder. Nas \nLiderSensivelUmJob{} exceções, os pares líder e segundo são: \nLiderSensivelPares. Um critério mais conservador, que combina a pior retirada do líder com a melhor do segundo, sinaliza \nLiderSinalizadoCombinado{} condições (\texttt{robustez-lider.csv}).
 \item \emph{As médias de job são independentes?} O IC t supõe que sim. A autocorrelação de lag~1 das médias de job, na ordem de execução, passou do limite de 1\% em \nLagDependentes{} das 1.760 combinações, contra cerca de \nLagEsperado{} esperadas por acaso. Os hosts com 5 ou mais das 160 combinações dependentes (o esperado por acaso, a 1\%, é menos de 2 por host) são: \nLagHostsExcesso. Nesses casos as médias derivam ao longo da campanha, e o IC subestima a incerteza.

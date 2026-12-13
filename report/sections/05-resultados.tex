@@ -30,15 +30,8 @@ Plataforma do PCAD & O custo fixo depende do sistema: o mesmo chip AD102 leva \n
 \end{tabular}
 \end{table}
 
-\subsection{Throughput efetivo e onde ele satura}
-A Figura~\ref{fig:banda} mostra o throughput efetivo pelo tamanho total. Ele cresce até saturar, porque o custo fixo de cada chamada deixa de pesar. Em 256~MiB, com memória pinned, o throughput vai de \nVazaoMin~GB/s (\nVazaoMinHost) a \nVazaoMax~GB/s (\nVazaoMaxHost) e acompanha o enlace PCIe ($\eta_{\mathrm{link}}$ de \nEtaMin\% a \nEtaMax\%; Tabela~\ref{tab:resposta}). Com memória pageable, fica abaixo em quase todos os hosts e, em H2D, cai depois de um máximo intermediário em alguns deles; é a banda dependente do tamanho, que entra no modelo (Seção~\ref{sec:modelo}).
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{figuras/e3/F5-vazao-por-tamanho.pdf}
-\caption{Gráfico de linhas. Throughput efetivo (B/T) por tamanho, K = 1, por memória e direção, com IC95\% entre jobs. Escala comum, a partir de zero; tamanho como categoria. Hosts do pior para o melhor enlace.}
-\label{fig:banda}
-\end{figure}
+\subsection{Benchmark de banda: os onze hosts contra o enlace}\label{sec:benchmark}
+As Figuras~\ref{fig:bench-pin-h2d} a~\ref{fig:bench-pag-d2h} são o gráfico clássico dos benchmarks de transferência: a vazão efetiva (B/T) de cada host pelo tamanho total, com os onze hosts no mesmo gráfico, uma figura para cada memória e direção e um painel para cada K. As linhas tracejadas são a banda nominal de cada enlace na especificação PCI Express~\cite{pcisig}, isto é, o que o fabricante promete. A vazão cresce com o tamanho até saturar, porque o custo fixo de cada chamada deixa de pesar; fracionar em K chamadas atrasa a saturação, porque cada pedaço tem 1/K do tamanho. Em 256~MiB, com pinned, a vazão vai de \nVazaoMin~GB/s (\nVazaoMinHost) a \nVazaoMax~GB/s (\nVazaoMaxHost), de \nEtaMin\% a \nEtaMax\% da banda nominal do enlace (Tabela~\ref{tab:resposta}): nenhum host entrega a banda prometida. O enlace limita, mas não decide sozinho. Com o mesmo Gen4 ×16, Tupi4 e Poti2 saturam bem abaixo de Grace2, Lunaris e Sirius, nas duas direções; com o mesmo Gen3 ×16, os quatro hosts saturam em patamares diferentes (vazão de cada um na Tabela~\ref{tab:ficha}). Com pageable, a vazão fica abaixo da pinned em quase todos os hosts e, em CPU$\rightarrow$GPU, cai depois de um máximo intermediário em alguns deles; é a banda dependente do tamanho, que entra no modelo (Seção~\ref{sec:modelo}). Qual host é o mais rápido em cada ponto, com o teste estatístico, está nas Figuras~\ref{fig:ranking} a~\ref{fig:ranking-pag-d2h}.
 
 \begin{table}[H]
 \caption{Ficha de cada configuração (campanha final, jobs aprovados, memória pinned, CPU$\rightarrow$GPU; hosts do pior para o melhor enlace). Tempo de uma cópia de 1~KiB com K = 1 e diferença pageable $-$ pinned em 256~MiB, pareada no mesmo job: média $\pm$ meia-largura do IC95\%. Vazão: 256~MiB sobre o tempo médio. $c_0$, $\alpha$ e $\beta$: modelo de três parâmetros, o primeiro passo da Seção~\ref{sec:modelo}, com um só $\alpha$ por host, e seu erro mediano e máximo nos testes. $n_{1/2} = (c_0 + \alpha)\,\beta$: o tamanho em que o throughput chega à metade da saturação.}
@@ -46,6 +39,35 @@ A Figura~\ref{fig:banda} mostra o throughput efetivo pelo tamanho total. Ele cre
 \tabelacheia
 \input{tabelas/e3/ficha-hosts.tex}
 \end{table}
+
+\newcommand{\legendabench}{Vazão efetiva B/T (GB/s, a partir de zero) de cada host em cada tamanho total, com IC95\% entre jobs aprovados; um painel por K. Cor = host; símbolo = geração do enlace (triângulo Gen2, quadrado Gen3, círculo Gen4). Tracejado: banda nominal do enlace PCIe de cada geração. Escala comum em todas as figuras, para comparar memória e direção.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{figuras/e3/F12-benchmark-pinned-H2D.pdf}
+\caption{Gráfico de linhas. Benchmark de banda: memória pinned, CPU$\rightarrow$GPU. \legendabench}
+\label{fig:bench-pin-h2d}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{figuras/e3/F12-benchmark-pageable-H2D.pdf}
+\caption{Gráfico de linhas. Benchmark de banda: memória pageable, CPU$\rightarrow$GPU. \legendabench}
+\label{fig:bench-pag-h2d}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{figuras/e3/F12-benchmark-pinned-D2H.pdf}
+\caption{Gráfico de linhas. Benchmark de banda: memória pinned, GPU$\rightarrow$CPU. \legendabench}
+\label{fig:bench-pin-d2h}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{figuras/e3/F12-benchmark-pageable-D2H.pdf}
+\caption{Gráfico de linhas. Benchmark de banda: memória pageable, GPU$\rightarrow$CPU. \legendabench}
+\label{fig:bench-pag-d2h}
+\end{figure}
 
 \subsection{Memória pinned contra pageable}
 Pinned e pageable são medidas no mesmo job, e a comparação é a diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$, em unidade de tempo ($\mu$s ou ms), com IC95\% entre jobs (Figuras~\ref{fig:pinned} e~\ref{fig:pinnedb}). Três padrões aparecem.
@@ -64,7 +86,7 @@ Com memória pageable, a CPU copia os dados por um buffer intermediário antes d
 
 \begin{figure}[H]
 \includegraphics[width=\linewidth,height=0.53\textheight,keepaspectratio]{figuras/e3/G1-memoria-b-grandes.pdf}
-\caption{Gráfico de linhas. Cópias grandes: diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$ medida no mesmo job, K = 1, de 1~MiB a 256~MiB; mesmas convenções da Figura~\ref{fig:pinned} (acima de zero, pinned é mais rápida). Eixo em ms, escala por host.}
+\caption{Gráfico de linhas. Cópias grandes: diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$ medida no mesmo job, K = 1, de 1~MiB a 256~MiB; mesmas convenções da Figura~\ref{fig:pinned} (acima de zero, pinned vence). Eixo em ms, escala por host.}
 \label{fig:pinnedb}
 \end{figure}
 

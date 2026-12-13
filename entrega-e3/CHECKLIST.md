@@ -378,3 +378,5 @@ datas). Estado:
 - [ ] Pacote final: `FINAL=1 sbatch scripts/empacotar_moodle.sbatch` → PACOTE_MOODLE_OK (depois que o autor tirar as marcas).
 
 - 12/12 16h: Controle experimental (3.3), Ferramentas e versoes (3.4, tabela gerada por analysis/tabela_ferramentas.py dos 485 jobs e do pack), projeto experimental detalhado (4.1 a 4.5) e Estrategia de analise (secao 5, nova); legendas centradas na figura inteira (tema.R) e F1d corrigida. Build 844694 (commit 0a59b5b + F1d ced3870): ENTREGA_E3_DADOS_OK, AUDITORIA_NUMEROS_OK, CADERNO_OK, FERRAMENTAS_OK 485 jobs.
+
+- 13/12/2026: build 844759 (e0481f3 + fc21c99) com todos os _OK; F12 benchmark de banda dos 11 hosts (memoria x direcao, um painel por K, tetos PCIe por geracao), Fig. 1 com Blaise = Tesla P100-SXM2-16GB, F5 no complementar. PDFs candidatos: relatorio 37 p., complementar 41 p. Pronto para revisao.
