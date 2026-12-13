@@ -132,18 +132,18 @@ def main():
     # Uma linha por versão (autor, 12/12): a ferramenta e o papel só na 1ª linha de cada ferramenta.
     linhas = []   # (fase, ferramenta, versão, onde, papel)
     for n, (v, onde) in enumerate(por_versao('versao', cuda)):
-        linhas.append(('Medição', 'CUDA (nvcc)' if n == 0 else '', v, onde, f'benchmark NVIDIA; host {", ".join(ccbin)}' if n == 0 else ''))
+        linhas.append(('Medição', 'CUDA (nvcc)' if n == 0 else '', v, onde, f'benchmark NVIDIA ({", ".join(ccbin)})' if n == 0 else ''))
     for n, (v, onde) in enumerate(por_versao('versao', hip)):
         linhas.append(('Medição', 'HIP (hipcc)' if n == 0 else '', f'ROCm {v} (AMD clang {", ".join(clang_por_rocm.get(v, []))})', onde,
                        'benchmark AMD' if n == 0 else ''))
     linhas.append(('Medição', 'Opções de compilação', ' '.join(opcoes), 'todos', 'iguais em todos os jobs'))
     for n, (v, onde) in enumerate(por_versao('kernel')):
-        linhas.append(('Medição', 'Linux' if n == 0 else '', v, onde, f'Debian, glibc {", ".join(glibc)}; {so_arq}' if n == 0 else ''))
+        linhas.append(('Medição', 'Linux' if n == 0 else '', v, onde + (f' ({so_arq})' if onde == 'demais' else ''), f'Debian, glibc {", ".join(glibc)}' if n == 0 else ''))
     for n, (v, onde) in enumerate(por_versao('python')):
         linhas.append(('Medição', 'Python 3' if n == 0 else '', v, onde, 'workload e verificação no nó' if n == 0 else ''))
     linhas += [
         ('Análise', 'Slurm', slurm, 'nó do build', 'jobs de medição e de análise'),
-        ('Análise', 'Guix (canal)', f'commit {pk["guix"]}', 'pack de análise', 'mesmas versões em qualquer nó'),
+        ('Análise', 'Guix (canal)', f'commit {pk["guix"]}', 'pack de análise', 'igual em qualquer nó'),
         ('Análise', 'R', pk['r'], 'pack de análise', 'sumários, figuras, modelo'),
         ('Análise', 'dplyr, tidyr', f'{pk["r-dplyr"]}, {pk["r-tidyr"]}', 'pack de análise', 'manipulação dos dados'),
         ('Análise', 'readr, purrr', f'{pk["r-readr"]}, {pk["r-purrr"]}', 'pack de análise', 'leitura e ajustes em série'),
@@ -160,7 +160,7 @@ def main():
         w.writerows(linhas)
     nomes = {'Medição': 'Medição (em cada job, no nó)', 'Análise': 'Análise (build no Slurm)', 'Registro': 'Registro'}
     out = ['% Gerado por analysis/tabela_ferramentas.py a partir dos registros de todos os jobs completos da campanha e do pack Guix. Não editar à mão.',
-           r'\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}',
+           r'\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}@{}}',
            r'\toprule', r'Ferramenta & Versão & Onde & Papel \\']
     fase_ant = None
     for fase, ferr, ver, onde, papel in linhas:
