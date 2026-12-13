@@ -116,3 +116,7 @@ c1-complementar.tex,55,número de pares entre 11 configurações (11 x 10 / 2)
 05c-forma.tex,"0,5",parâmetro do histograma (quantil de corte do desenho); antes na legenda da figura
 05c-forma.tex,"99,5",parâmetro do histograma (quantil de corte do desenho); antes na legenda da figura
 05c-forma.tex,80,parâmetro da sensibilidade do histograma (número de classes); antes na legenda da figura
+05b-geracao.tex,"4,0",teto teórico PCIe Gen2 x8 (especificação; repetido na leitura dos gráficos por enlace, autor 13/12)
+05b-geracao.tex,"8,0",teto teórico PCIe Gen2 x16 (especificação; repetido na leitura dos gráficos por enlace, autor 13/12)
+05b-geracao.tex,"15,75",teto teórico PCIe Gen3 x16 (especificação; repetido na leitura dos gráficos por enlace, autor 13/12)
+05b-geracao.tex,"31,51",teto teórico PCIe Gen4 x16 (especificação; repetido na leitura dos gráficos por enlace, autor 13/12)
