@@ -55,6 +55,20 @@ put("nFaixasLiderPagDtoH", faixas("pageable", "D2H"), "ranking-host-condicao.csv
 v <- lider_b |> filter(bytes <= 2^20)
 put("nVantagemPequenosMin", virg(min(v$dif_prox), 2), "ranking-host-condicao.csv")
 put("nVantagemPequenosMax", virg(max(v$dif_prox), 2), "ranking-host-condicao.csv")
+# Tabela 7 (autor, 13/12): células com K = 1 em que o 2º colocado não difere do 1º (Welch + Holm), tamanho dessas
+# diferenças, e quantas vezes o Tupi4 teve média menor que o Poti2 (os dois alternam a posição).
+k1 <- rk |> filter(k == 1)
+emp <- k1 |> filter(primeiro_grupo, rank > 1) |>
+  inner_join(k1 |> filter(rank == 1) |> select(memoria, bytes, direcao, media_lider = media), by = c("memoria", "bytes", "direcao"))
+put("nEmpateCelulas", int(nrow(distinct(emp, memoria, bytes, direcao))), "ranking-host-condicao.csv")
+put("nEmpateDifMin", virg(min(emp$dif_lider), 3), "ranking-host-condicao.csv")
+put("nEmpateDifMax", virg(max(emp$dif_lider), 2), "ranking-host-condicao.csv")
+put("nEmpatePctMin", pct(min(emp$dif_lider / emp$media_lider)), "ranking-host-condicao.csv")
+put("nEmpatePctMax", pct(max(emp$dif_lider / emp$media_lider)), "ranking-host-condicao.csv")
+put("nEmpatePMin", virg(min(emp$p_lider_holm), 2), "ranking-host-condicao.csv")
+tp <- k1 |> filter(host %in% c("poti2", "tupi4")) |> select(memoria, bytes, direcao, host, media) |> pivot_wider(names_from = host, values_from = media)
+put("nTupiMenorKUm", int(sum(tp$tupi4 < tp$poti2)), "ranking-host-condicao.csv")
+put("nCondKUm", int(nrow(tp)), "ranking-host-condicao.csv")
 amd <- rc |> filter(bytes == 1024, host %in% c("lunaris", "sirius"))
 put("nTempoAMDUmKiBMin", virg(min(amd$media), 1), "ranking-host-condicao.csv")
 put("nTempoAMDUmKiBMax", virg(max(amd$media), 1), "ranking-host-condicao.csv")

@@ -66,7 +66,7 @@ Com memória pageable, a CPU copia os dados para um buffer pinned antes do DMA~\
 \subsection{Diagnóstico e escolha do modelo}\label{sec:modelo-detalhe}
 \titulo{Resíduos do primeiro modelo} Os resíduos do modelo $t = c_0 + \alpha K + B/\beta$ têm forma: agrupam-se por condição, com o mesmo sinal em todos os jobs (Figura~\ref{fig:res-tamanho}). Para decidir se isso acusa o experimento ou o modelo, fizemos os cinco testes da Tabela~\ref{tab:residuos}, com o critério escrito antes. Os cinco apontam para o modelo: faltava no modelo um termo para o tamanho de cada pedaço, B/K, e não um defeito da medição.
 
-\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figuras/e3/M1-residuo-por-tamanho.png}\caption{Gráfico: resíduo do modelo de três parâmetros, por tamanho.}\label{fig:res-tamanho}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figuras/e3/M1-residuo-por-tamanho.pdf}\caption{Gráfico: resíduo do modelo de três parâmetros, por tamanho.}\label{fig:res-tamanho}\end{figure}
 
 \begin{table}[H]
 \caption{Os resíduos vêm do experimento ou do modelo?}
@@ -95,7 +95,7 @@ Teste & Acusaria o experimento se\ldots & Resultado \\ \midrule
 \resizebox{\linewidth}{!}{\input{tabelas/e3/modelo-v5-alternativas.tex}}
 \end{table}
 
-\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.36\textheight,keepaspectratio]{figuras/e3/M8-modelo-final-residuos.png}\caption{Gráfico: resíduo do modelo escolhido, por tamanho.}\label{fig:res-final}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figuras/e3/M8-modelo-final-residuos.pdf}\caption{Gráfico: resíduo do modelo escolhido, por tamanho.}\label{fig:res-final}\end{figure}
 
 \subsection{Robustez dos resultados}\label{sec:confianca}\label{sec:sensibilidade}\label{sec:aquecimento}\label{sec:holm}\label{sec:configmedia}
 Estes testes completam os números das Seções~\ref{sec:verificacao} e~\ref{sec:ranking}. Retirar um job por vez muda uma média em no máximo \nLooMax\% (\nLooMaxHost, \nLooMaxCond). Sem a 1ª repetição de cada job, a posição de cada host fica igual em \nAqPosicoesIguais{} das 1.760 combinações. Em mediana, a média só com os jobs aprovados difere da média com todos os jobs em \nSensMedianaAbs\%. A autocorrelação de lag~1 foi medida onde $J \ge 10$; nas que passam do limite, o IC95\% pode subestimar a incerteza. Com a correção de Holm por família (\nHolmMemTotal{} comparações pinned $\times$ pageable e \nHolmGranTotal{} de K contra K = 1), nenhuma conclusão do texto muda. Em 1~KiB, o ``host médio'' levaria \nCfgUmKiBMedia~$\mu$s, entre \nCfgUmKiBMin{} e \nCfgUmKiBMax~$\mu$s: uma configuração que não existe.

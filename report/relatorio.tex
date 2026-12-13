@@ -77,9 +77,8 @@
 
 % Um PDF só (autor, 13/12): o antigo material complementar é o apêndice deste documento, logo após as referências (norma ACM).
 \appendix
-% Apêndice declarado no título (autor, 13/12): o contador avança para que as subseções sejam A.1, A.2..., e o título traz a palavra Apêndice
-\refstepcounter{section}\label{sec:apendice}
-\section*{Apêndice A. Análises detalhadas}
+% Padrão do acmart (sample-acmsmall.tex: \appendix seguido de \section{Research Methods}): seções com letra, "A Análises detalhadas", "A.1 ..."
+\section{Análises detalhadas}\label{sec:apendice}
 Este apêndice reúne a evidência de apoio citada no texto principal: a auditoria do enlace de cada host (Seção~\ref{sec:enlace}), a variabilidade entre jobs e as distribuições com dois picos (Seção~\ref{sec:variabilidade}), as campanhas complementares (Seção~\ref{sec:complementares}), a vazão pageable por host (Seção~\ref{sec:pageable-hosts}), o diagnóstico e a escolha do modelo (Seção~\ref{sec:modelo-detalhe}), a robustez dos resultados (Seção~\ref{sec:confianca}) e a rastreabilidade dos dados (Seção~\ref{sec:rastreabilidade}).
 \input{sections/c1-complementar}
 \end{document}

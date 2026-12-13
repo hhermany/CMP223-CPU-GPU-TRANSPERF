@@ -22,6 +22,14 @@ nFaixasLiderPinDtoH,Poti2 de 1~KiB a 256~KiB; Lunaris de 1~MiB a 256~MiB,ranking
 nFaixasLiderPagDtoH,Poti2 de 1~KiB a 16~KiB; Tupi4 em 64~KiB; Lunaris de 256~KiB a 1~MiB; Tupi4 em 4~MiB; Sirius em 16~MiB; Lunaris de 64~MiB a 256~MiB,ranking-host-condicao.csv
 nVantagemPequenosMin,"0,03",ranking-host-condicao.csv
 nVantagemPequenosMax,"16,24",ranking-host-condicao.csv
+nEmpateCelulas,12,ranking-host-condicao.csv
+nEmpateDifMin,"0,005",ranking-host-condicao.csv
+nEmpateDifMax,"0,81",ranking-host-condicao.csv
+nEmpatePctMin,"0,1",ranking-host-condicao.csv
+nEmpatePctMax,"5,6",ranking-host-condicao.csv
+nEmpatePMin,"0,08",ranking-host-condicao.csv
+nTupiMenorKUm,21,ranking-host-condicao.csv
+nCondKUm,40,ranking-host-condicao.csv
 nTempoAMDUmKiBMin,"40,6",ranking-host-condicao.csv
 nTempoAMDUmKiBMax,"41,7",ranking-host-condicao.csv
 nLideresLista,"Poti2 em 86, Grace2 em 23, Lunaris em 23, Tupi4 em 16, Sirius em 12",lideres.csv
