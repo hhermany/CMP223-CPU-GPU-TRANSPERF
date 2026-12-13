@@ -6,87 +6,83 @@ Números do build (entrega-e3/tabelas/). Reescreva a fala com as suas palavras; 
 
 TEMPO SUGERIDO: 30 segundos
 
-Este trabalho mede quanto tempo leva copiar dados entre a memória do computador e a memória da placa de vídeo, a GPU, em 11 máquinas do PCAD. A pergunta é a da proposta: como esse tempo muda com o tamanho da cópia, com o tipo de memória, com o número de pedaços em que a cópia é feita, e com a direção.
+Este trabalho é um benchmark: mede quanto tempo leva copiar dados entre a memória do computador e a memória da placa de vídeo, em 11 máquinas do PCAD. A pergunta é a da proposta: como esse tempo muda com o tamanho da cópia, com o tipo de memória, com o número de pedaços e com a direção.
 
-Vou mostrar o que medimos, como medimos, o que apareceu durante os testes, quem copia mais rápido, quando vale usar memória pinned, o que explica o tempo, e as conclusões.
+O roteiro: o que medi, como medi, o resultado do benchmark, por que máquinas com o mesmo barramento dão resultados diferentes, o que acontece nas cópias pequenas, quando a memória pinned vale a pena, e as conclusões.
 
 ## Slide 2: O que foi medido
 
 TEMPO SUGERIDO: 1 minuto
 
-A métrica é o tempo de uma cópia, medido pelo computador do início ao fim da cópia.
+A métrica é o tempo de uma cópia, do início ao fim, visto pelo computador. Dele sai a vazão: bytes divididos pelo tempo, a grandeza que os fabricantes anunciam.
 
-À esquerda, o que muda entre os dois tipos de memória. Na memória comum, a pageable, a CPU primeiro copia os dados para uma área fixa, e só então a GPU busca os dados pelo barramento PCIe. Na memória pinned, os dados já estão numa área fixa, e a GPU busca direto.
+À esquerda, a diferença entre os dois tipos de memória. Na memória comum, a pageable, a CPU primeiro copia os dados para uma área fixa, e só então a GPU busca os dados pelo barramento PCIe. Na pinned, os dados já estão numa área fixa, e a GPU busca direto.
 
-À direita, os fatores e os níveis: 10 tamanhos, de 1 KiB a 256 MiB, cada um quatro vezes o anterior; os dois tipos de memória; as duas direções; e a mesma cópia feita em 1, 4, 16 ou 64 pedaços. Medimos tudo em 11 máquinas do PCAD, com 9 modelos de GPU, da NVIDIA e da AMD, das mais antigas às atuais.
+À direita, os fatores: 10 tamanhos, de 1 KiB a 256 MiB, cada um quatro vezes o anterior; os dois tipos de memória; as duas direções; e a mesma cópia feita em 1, 4, 16 ou 64 pedaços. E as 11 máquinas do PCAD, com 9 modelos de GPU, da NVIDIA e da AMD, das mais antigas às atuais.
 
 ## Slide 3: Como foi medido
 
 TEMPO SUGERIDO: 1 minuto e 15 segundos
 
-O projeto é um fatorial completo: os 10 tamanhos, os 2 tipos de memória, as 2 direções e os 4 números de pedaços, combinados, dão 160 condições, e todas foram medidas em todas as máquinas. Só assim dá para ver como um fator muda o efeito do outro. A ordem das condições é sorteada a cada repetição, para que nada dependa da ordem.
+O projeto é um fatorial completo: os 10 tamanhos, as 2 memórias, as 2 direções e os 4 números de chamadas dão 160 condições, todas medidas em todas as máquinas. A ordem das condições é sorteada a cada repetição, para que nada dependa da ordem.
 
-Fixei o que podia: o nó fica só para o teste, o processo roda na CPU 0, e há um aquecimento antes de medir.
+Quantas vezes medir? Um piloto mediu quanto a média varia de um job para outro em cada máquina, e daí saiu o número de jobs de cada uma, de 12 a 115, cada job com 30 repetições de cada condição.
 
-À direita, o caminho de cada medida. Um piloto disse quantos jobs cada máquina precisava para a precisão pedida, de 9 a 115. Cada job roda as 160 condições 30 vezes. No fim do job, um teste com regras escritas antes da coleta confere se a máquina se comportou bem; 57 jobs foram reprovados e refeitos. A análise roda em R, num ambiente fixo, e um comando refaz todas as tabelas e figuras a partir dos dados.
+Cada job é verificado no próprio nó, por regras escritas antes da coleta: se o tempo muda ao longo do job, ou se o job inteiro foge dos outros da mesma máquina. 57 de 485 jobs foram reprovados, guardados, e refeitos. No fim, 1.751 das 1.760 combinações de máquina e condição ficaram com o intervalo de confiança dentro de 5% da média, a meta da proposta.
 
-Ao todo: 485 jobs, 2.328.000 medidas e 49 milhões de cópias.
+A análise roda em R, num ambiente fixo, e um comando refaz todas as tabelas e figuras a partir dos dados brutos.
 
-## Slide 4: Quantos jobs cada máquina precisou
-
-TEMPO SUGERIDO: 1 minuto e 15 segundos
-
-Cada máquina precisou de um número diferente de jobs. Um piloto, feito antes da campanha, mediu quanto a média varia de um job para outro em cada máquina e calculou quantos jobs eram necessários para a precisão pedida na proposta. Por isso o Grace2 precisou de 115 jobs, e outras máquinas de bem menos.
-
-Em azul, os jobs aprovados; em laranja, os reprovados. No fim de cada job, um teste com regras escritas antes da coleta verifica, no próprio nó, se a máquina se comportou bem: se o tempo mudava ao longo do job, ou se o job inteiro ficou fora do padrão dos outros jobs da mesma máquina. 57 de 485 jobs foram reprovados, ficaram guardados, e outros jobs foram rodados no lugar. Esse foi o principal aprendizado: verificar cada job antes de resumir.
-
-No fim, 1.751 das 1.760 combinações de máquina e condição atingiram a precisão pedida.
-
-## Slide 5: Quem copia mais rápido, com pinned e com pageable
-
-TEMPO SUGERIDO: 1 minuto e 45 segundos
-
-Este é o resultado principal: as 11 máquinas, em três tamanhos de cópia, com as duas memórias. Cada linha é uma máquina, da pior para a melhor em hardware. O círculo azul é o tempo com memória pinned, o triângulo laranja com pageable; o traço cinza mostra a diferença entre as duas na mesma máquina. O eixo começa no zero, e menor é melhor.
-
-Na cópia curta, de 4 KiB, as mais rápidas são a RTX 4070 do Poti2 e a RTX 4090 do Tupi4, em torno de 4 µs. As duas RX 7900 XT, da AMD, ficam perto de 40 µs. Pinned e pageable quase se sobrepõem: nas curtas, o tipo de memória quase não importa.
-
-Na média, de 1 MiB, lidera a Grace2 · L40S. E na longa, de 256 MiB, a Sirius · RX 7900 XT, a mesma placa que era a mais lenta nas curtas. A RTX 4090, a placa mais cara, não ganha da RTX 4070 em nenhum tamanho.
-
-Nas médias e longas, a pinned ganha muito nas máquinas antigas, como o Beagle e o Draco3: em 256 MiB, até 49,5 ms a menos. Nas máquinas novas, a diferença é pequena. Então não é só a placa: a CPU e o caminho até a placa também decidem o tempo.
-
-## Slide 6: Quanto custa dividir a cópia em pedaços
-
-TEMPO SUGERIDO: 1 minuto
-
-O segundo fator que mais pesa é o número de chamadas: a mesma cópia feita em 1, 4, 16 ou 64 pedaços. Dividir custou mais em 1.310 de 1.320 comparações.
-
-O gráfico mostra quanto custa cada chamada a mais em cada máquina: de 3,3 µs na RTX 4070 a 20,8 µs na RX 7900 XT. Esse custo por chamada é um parâmetro da máquina: é ele que decide quem vence nas cópias curtas. Por isso a RX 7900 XT, que tem o maior custo por chamada, é a mais lenta nas curtas.
-
-Na prática: nas cópias pequenas, juntar os dados numa chamada só.
-
-## Slide 7: O que explica o tempo: fatores e parâmetros
+## Slide 4: O mesmo enlace entrega de 59% a 89% do nominal, conforme a máquina
 
 TEMPO SUGERIDO: 1 minuto e 30 segundos
 
-O que explica esses resultados? Duas coisas: os fatores que eu variei e os parâmetros de cada máquina.
+Este é o gráfico clássico de um benchmark de transferência, o mesmo formato do bandwidthTest da NVIDIA: a vazão de cada máquina em cada tamanho de cópia, as 11 no mesmo gráfico, cada uma com a sua cor. O eixo começa no zero.
 
-Os fatores: pela alocação de variação, que vimos na aula de modelos, o tamanho explica 63% a 90% da variação do tempo, conforme a máquina; o número de pedaços, 5% a 25%; memória e direção, juntas, 0,5% a 3,1%. O que sobra, o ruído, fica até 0,04%: as medições são muito estáveis.
+Como ler: à esquerda, nas cópias pequenas, a vazão é baixa porque o tempo é quase todo o custo fixo de cada chamada. À direita, nas cópias grandes, a curva satura: esse patamar é a banda que a máquina entrega de fato.
 
-Os parâmetros de cada máquina são dois: o custo de cada chamada, de 3,3 a 20,8 µs, e a banda, de 3,2 a 28,0 GB/s. Quem paga menos por chamada ganha nas cópias curtas; quem tem mais banda ganha nas longas.
+As linhas tracejadas são a banda nominal do PCIe de cada geração, o que a especificação promete: 31,5 GB/s no Gen4 com 16 lanes. Nenhuma máquina chega ao nominal, porque o protocolo tem custos, como os cabeçalhos dos pacotes. O que chama atenção é outra coisa: as cinco máquinas Gen4 com 16 lanes têm o mesmo enlace, e entregam de 59% a 89% do nominal. A L40S e as duas RX 7900 XT chegam perto de 28 GB/s; a RTX 4090 e a RTX 4070 param em 18,7. O próximo slide mostra por quê.
 
-O gráfico mostra a mesma curva de saturação antes e depois do modelo. À esquerda, o modelo clássico, de Hockney: um custo fixo mais uma banda única. Ele não acompanha a curva e erra 5,1%. À direita, o modelo final: o custo de cada chamada depende do tamanho do pedaço, e a banda cresce com o tamanho. Ajustado em metade dos jobs e testado na outra metade, ele erra 0,72%.
+## Slide 5: Placas de mesma geração e lanes apresentam desempenho diferente
+
+TEMPO SUGERIDO: 1 minuto e 30 segundos
+
+Para achar o motivo, não supus: fui aos registros. Cada job grava, antes de medir, o horário e o tempo desde o boot do nó. Com isso dá para separar os 1.299 jobs de todas as campanhas pelo boot da máquina em que rodaram.
+
+À direita, a L40S e as duas RX 7900 XT: a mesma vazão do começo ao fim, inclusive no Lunaris e no Sirius, que reiniciaram no meio. À esquerda, a RTX 4090 do Tupi4 e a RTX 4070 do Poti2: antes do reinício, 23,9 GB/s em todos os jobs; depois do reinício de cada nó, 18,7 GB/s em todos os jobs. São 5,2 GB/s a menos, 22% da vazão.
+
+O que não mudou: a GPU, o driver, o kernel, a linha de comando do kernel e o enlace, todos registrados iguais; no Poti2, até o relatório completo da placa, o nvidia-smi com a VBIOS, é igual antes e depois. O código também não: testei as duas versões no mesmo job. E a mudança só aparece nas cópias de 1 MiB ou mais: até 256 KiB, a diferença é de no máximo 0,5 µs. Então a mesma placa, no mesmo nó, perdeu 22% da vazão sem nenhuma mudança visível para o usuário. O que mudou está na configuração da máquina aplicada no boot, como BIOS ou firmware, que um usuário comum não consegue ler. É para isso que serve um benchmark: a especificação não mostra isso.
+
+## Slide 6: As RX 7900 XT têm o maior custo por cópia e a maior banda
+
+TEMPO SUGERIDO: 1 minuto e 30 segundos
+
+Este slide separa os dois parâmetros de cada máquina, medidos. À esquerda, o tempo de uma cópia de 1 KiB, que é quase só o custo fixo da chamada. À direita, a vazão em 256 MiB, que é a banda.
+
+As duas RX 7900 XT, da AMD, têm a maior banda, 27,8 a 28,0 GB/s, e também o maior custo fixo: 40,6 a 41,7 µs para copiar 1 KiB, contra no máximo 11,8 µs nas NVIDIA. Ou seja: a placa que mais transfere nas cópias grandes é a mais lenta nas pequenas. A RTX 4070 do Poti2 copia 1 KiB em 3,6 µs.
+
+E esse custo fixo se paga de novo a cada chamada. Dividir a mesma cópia em mais chamadas foi mais lento em 1.310 de 1.320 comparações: cada chamada a mais custou de 3,3 a 20,8 µs. Por isso, nas cópias pequenas, ganha quem paga menos por chamada; nas grandes, quem tem mais banda. Esses dois parâmetros, por máquina, formam o modelo do trabalho.
+
+## Slide 7: Em 256 MiB, a pinned economiza de 2,6 a 49,5 ms por cópia
+
+TEMPO SUGERIDO: 1 minuto e 15 segundos
+
+Quando vale usar memória pinned? Aqui a comparação é feita como na aula: a diferença de tempo entre pageable e pinned, medida no mesmo job, com intervalo de confiança. Barra para a direita, a pinned é mais rápida; para a esquerda, a pageable.
+
+Em 4 KiB, as diferenças são de frações de microssegundo, e nas NVIDIA a pageable chega a ser um pouco mais rápida. Em 1 MiB, a pinned já economiza dezenas a centenas de microssegundos. Em 256 MiB, de 2,6 ms no Lunaris a 49,5 ms no Draco3. A pinned ajuda mais onde a CPU copia memória mais devagar que o enlace, porque ela evita a cópia intermediária feita pela CPU.
+
+A regra prática: pinned a partir de 64 KiB, onde ela foi mais rápida em todas as máquinas.
 
 ## Slide 8: Conclusões
 
 TEMPO SUGERIDO: 1 minuto e 30 segundos
 
-A conclusão: o tempo de uma cópia entre CPU e GPU é um custo fixo por chamada mais os bytes divididos pela banda. É isso que decide quem vence: nas cópias curtas, quem paga menos por chamada; nas longas, quem tem mais banda.
+A conclusão: o tempo de uma cópia entre CPU e GPU é o custo fixo de cada chamada mais os bytes divididos pela banda. Os dois são parâmetros da máquina inteira, não só da placa: a mesma placa muda de resultado de uma máquina para outra, e até na mesma máquina depois de um reinício. Com esses termos, o modelo prevê jobs que não entraram no ajuste com erro mediano de 0,72%; o modelo clássico de Hockney erra 5,1%.
 
-Na prática: agrupar cópias pequenas numa só; usar memória pinned a partir de 64 KiB; rodar o processo no processador ligado à GPU; e medir antes de escolher a máquina, porque a placa mais cara não é a que copia mais rápido.
+Recomendações: juntar cópias pequenas numa chamada só; usar pinned a partir de 64 KiB; com pageable, rodar o processo no nó NUMA da GPU; e medir cada máquina antes de escolher, e de novo depois de manutenção.
 
-As limitações: a Cidia copia mais devagar que máquinas com o mesmo enlace, e sem acesso de administrador não consegui achar a causa. E, como placa, enlace e CPU mudam juntos de uma máquina para outra, a comparação mostra associação, não causa.
+Limitações: o que mudou no Tupi4 e no Poti2, e por que o Cidia é lento, depende de BIOS e firmware, que eu não consigo ler sem acesso de administrador. E, como placa, enlace e CPU mudam juntos de uma máquina para outra, a comparação entre máquinas mostra associação, não causa.
 
-Sobre o uso de IA: os agentes escreveram o código e os rascunhos, sob minha supervisão; as medições são reais, e o workload, as decisões e a defesa são meus. Tudo é reproduzível com um comando. Obrigado.
+Sobre o uso de IA: os agentes escreveram o código e os rascunhos, sob minha supervisão; as medições são reais, e o workload, as decisões e a defesa são meus. Tudo se refaz com um comando. Obrigado.
 
 ## Perguntas prováveis
 
@@ -124,7 +120,15 @@ Ajustado nos jobs de índice ímpar e testado nos pares, que ele não viu; e aju
 
 **Por que a Cidia é lenta?**
 
-Ela fica em 7,3 GB/s num enlace Gen3 ×16, abaixo de outros hosts com o mesmo enlace. Trocar a CPU do processo para o nó NUMA da GPU mudou 8,3% (pinned), longe de explicar a diferença. Sem acesso de administrador, não deu para ver BIOS, firmware nem gerência de energia do PCIe.
+Ela fica em 7,3 GB/s num enlace Gen3 ×16, abaixo de outros hosts com o mesmo enlace. Trocar a CPU do processo para o nó NUMA da GPU mudou 8,3% (pinned). As duas GPUs do nó dão o mesmo resultado, o enlace fica em Gen3 ×16 durante as cópias e não há erros de PCIe; um kernel que lê a memória do host direto chega a 74% do enlace, mais que o motor de cópia. A causa fica na plataforma, e BIOS e firmware só são legíveis por administrador.
+
+**O que mudou no Tupi4 e no Poti2?**
+
+A vazão em 256 MiB caiu de 23,9 para 18,7 GB/s depois do reinício de cada nó (Tupi4 em 10/11 e Poti2 em 19/11). GPU, driver, kernel, linha de comando do kernel e enlace ficaram iguais (no Poti2, também o nvidia-smi completo, com a VBIOS), e o teste A/B do código no mesmo job deu o mesmo número. Só as cópias de 1 MiB ou mais mudaram (até 256 KiB, no máximo 0,5 µs). Beagle, Lunaris, Saude e Sirius também reiniciaram e não mudaram. O que mudou está na configuração do nó aplicada no boot (BIOS ou firmware), que não consigo ler sem acesso de administrador.
+
+**A placa mais cara é a mais rápida?**
+
+Não necessariamente. As RX 7900 XT têm a maior banda (27,8 a 28,0 GB/s) e o maior custo por cópia (40,6 a 41,7 µs em 1 KiB). A RTX 4090 e a RTX 4070 entregam a mesma vazão em 256 MiB; com IC95% separados, a 4090 foi mais rápida em 6 dos 10 tamanhos e a 4070 em 2, sempre por pouco.
 
 **O que a IA fez e o que você fez?**
 

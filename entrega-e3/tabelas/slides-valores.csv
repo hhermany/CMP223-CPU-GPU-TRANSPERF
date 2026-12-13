@@ -1,21 +1,65 @@
 chave,valor
-s4_rep_total,57
-s4_jobs_total,485
-lid_pinned_4KiB,Poti2 · RTX 4070
-lid_pinned_1MiB,Grace2 · L40S
-lid_pinned_256MiB,Sirius · RX 7900 XT
-lid_pageable_4KiB,Poti2 · RTX 4070
-lid_pageable_1MiB,Poti2 · RTX 4070
-lid_pageable_256MiB,Lunaris · RX 7900 XT
-s7_hosts,"RTX 4070, L40S, RX 7900 XT"
-s4_1,63% a 90%
-s4_2,5% a 25%
-s4_3,4% a 10%
-s4_4,"0,5% a 3,1%"
-s4_5,"até 0,04%"
+s4_eta_g4_min,59
+s4_eta_g4_max,89
+s4_eta_min,46
+s4_eta_max,89
+s4_g4_hosts,"Grace2, Lunaris, Poti2, Sirius e Tupi4"
+s4_v_min,"3,2"
+s4_v_min_host,Beagle · GTX 1080 Ti
+s4_v_max,"28,0"
+s4_v_max_host,Sirius · RX 7900 XT
+s5_hosts,Poti2 e Tupi4
+s5_outros_g4,"Grace2, Lunaris e Sirius"
+s5_antes,"23,9"
+s5_depois,"18,7"
+s5_perda,"5,2"
+s5_perda_pct,22
+s5_d2h_antes,"26,3"
+s5_d2h_depois_min,"18,4"
+s5_d2h_depois_max,"18,6"
+s5_boots,Tupi4 em 10/11 e Poti2 em 19/11
+s5_outros_reinicio,"Beagle, Lunaris, Saude e Sirius"
+s5_mesmo_host_sem_mudanca,Poti2
+s5_outros_max_pct,"0,15"
+s5_sem_reinicio,"Blaise, Cidia, Draco3, Grace2 e Hype5"
+s5_peq_max,"0,5"
+s5_um_mib_min,25
+s5_um_mib_max,39
+s5_grande_min,"3,1"
+s5_grande_max,"4,4"
+s5_jobs,167
+s6_lento_host,Lunaris · RX 7900 XT
+s6_lento_us,"41,7"
+s6_rapido_host,Poti2 · RTX 4070
+s6_rapido_us,"3,6"
+s6_banda_host,Sirius · RX 7900 XT
+s6_banda,"28,0"
+s6_amd_us_min,"40,6"
+s6_amd_us_max,"41,7"
+s6_amd_v_min,"27,8"
+s6_amd_v_max,"28,0"
+s6_nv_us_max,"11,8"
+s6_4090_mais_rapida,6
+s6_4070_mais_rapida,2
+s6_tamanhos,10
+s6_k,64
+s6_k64_min,"0,21"
+s6_k64_max,"1,31"
+s6_chamada_min,"3,3"
+s6_chamada_max,"20,8"
+s7_pag_casos,24
+s7_pag_total,27
+s7_pag_max_us,"1,5"
+s7_pag_min_us,"0,16"
+s7_pin_min_ms,"2,6"
+s7_pin_max_ms,"49,5"
+s7_pin_max_host,Draco3 · Tesla K20m
+s7_pin_min_host,Lunaris · RX 7900 XT
+s7_64k_pin_ganha,11
+s7_64k_total,11
 gpu_beagle,GTX 1080 Ti
 gpu_draco3,Tesla K20m
-gpu_blaise,Tesla P100
+gpu_blaise,Tesla P100-SXM2-16GB
 gpu_cidia,RTX 2080 Ti
 gpu_hype5,Tesla K80
 gpu_saude,GTX 1080 Ti

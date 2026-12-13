@@ -178,6 +178,37 @@ put("nVazaoCidia", virg(vz[["cidia"]], 1), "ficha-hosts.csv"); put("nVazaoSaude"
 put("nVazaoSaudeMenosCidia", virg(vz[["saude"]] - vz[["cidia"]], 1), "ficha-hosts.csv")
 put("nMetaAtingidaPct", pct(dec$meta_5pct_atingida / dec$host_condicao), "decisoes-ranking.csv")
 
+# Reinício dos nós (analysis/vazao_por_reinicio.py e entrega-e3/R/reinicio.R, 13/12): vazão pinned de 256 MiB por época
+# de boot de cada host, nas campanhas com o mesmo benchmark; hosts em que ela mudou com o reinício e perfil por tamanho.
+if (file.exists(file.path(tab, "reinicio-mudancas.csv"))) {
+  rm_ <- rd("reinicio-mudancas.csv"); rt_ <- rd("reinicio-tamanhos.csv"); rj_ <- rd("vazao-por-job-reinicio.csv.gz")
+  lst <- function(x) sub(", ([^,]*)$", " e \\1", paste(x, collapse = ", "))
+  mud_ <- rm_ |> filter(abs(dif_rel) > .05, dif_inf * dif_sup > 0)
+  mh_ <- mud_ |> filter(direcao == "H2D") |> arrange(boot); md_ <- mud_ |> filter(direcao == "D2H")
+  put("nReinHosts", lst(nome[sort(unique(mud_$host))]), "reinicio-mudancas.csv")
+  put("nReinAntes", virg(mean(mh_$antes), 1), "reinicio-mudancas.csv"); put("nReinDepois", virg(mean(mh_$depois), 1), "reinicio-mudancas.csv")
+  put("nReinPerda", virg(-mean(mh_$dif), 1), "reinicio-mudancas.csv"); put("nReinPerdaPct", virg(-100 * mean(mh_$dif_rel), 0), "reinicio-mudancas.csv")
+  put("nReinDtwoHAntes", virg(mean(md_$antes), 1), "reinicio-mudancas.csv")
+  put("nReinDtwoHDepoisMin", virg(min(md_$depois), 1), "reinicio-mudancas.csv"); put("nReinDtwoHDepoisMax", virg(max(md_$depois), 1), "reinicio-mudancas.csv")
+  for (h in mh_$host) put(paste0("nReinBoot", c(tupi4 = "TupiQuatro", poti2 = "PotiDois")[[h]]), format(as.POSIXct(mh_$boot[mh_$host == h], tz = "UTC"), "%d/%m"), "reinicio-mudancas.csv")
+  out_ <- rm_ |> filter(abs(dif_rel) <= .05)
+  put("nReinOutros", lst(nome[sort(setdiff(unique(out_$host), mud_$host))]), "reinicio-mudancas.csv")
+  put("nReinOutrosMaxPct", virg(100 * max(abs(out_$dif_rel)), 2), "reinicio-mudancas.csv")
+  pt_ <- rt_ |> filter(memoria == "pinned")
+  put("nReinPeqMax", virg(max(abs(pt_$dif_us[pt_$bytes <= 2^18])), 1), "reinicio-tamanhos.csv")
+  put("nReinUmMiBMin", virg(min(pt_$dif_us[pt_$bytes == 2^20]), 0), "reinicio-tamanhos.csv")
+  put("nReinUmMiBMax", virg(max(pt_$dif_us[pt_$bytes == 2^20]), 0), "reinicio-tamanhos.csv")
+  put("nReinGrandeMin", virg(min(pt_$dif_us[pt_$bytes == 2^28]) / 1000, 1), "reinicio-tamanhos.csv")
+  put("nReinGrandeMax", virg(max(pt_$dif_us[pt_$bytes == 2^28]) / 1000, 1), "reinicio-tamanhos.csv")
+  put("nReinJobs", int(n_distinct(paste(rj_$campanha, rj_$host, rj_$job))), "vazao-por-job-reinicio.csv.gz")
+  put("nReinCampanhas", int(n_distinct(rj_$campanha)), "vazao-por-job-reinicio.csv.gz")
+  put("nReinInicio", format(min(as.POSIXct(rj_$utc, tz = "UTC")), "%d/%m"), "vazao-por-job-reinicio.csv.gz")
+  put("nReinFim", format(max(as.POSIXct(rj_$utc, tz = "UTC")), "%d/%m"), "vazao-por-job-reinicio.csv.gz")
+  put("nReinEstaveis", int(n_distinct(rj_$host) - n_distinct(mud_$host)), "reinicio-mudancas.csv")
+  sm_ <- out_ |> filter(host %in% mud_$host, direcao == "H2D")
+  if (nrow(sm_)) put("nReinBootSemMudanca", paste(format(as.POSIXct(sm_$boot, tz = "UTC"), "%d/%m"), collapse = " e "), "reinicio-mudancas.csv")
+}
+
 # Modelo linear (modelo.R, Aulas 23 a 25)
 if (file.exists(file.path(tab, "modelo-coeficientes.csv"))) {
   mc <- rd("modelo-coeficientes.csv"); nv <- mc |> filter(memoria == "pinned", !host %in% amd)

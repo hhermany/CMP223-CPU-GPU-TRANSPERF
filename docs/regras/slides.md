@@ -1,5 +1,21 @@
 # Apresentação final: identidade visual e roteiro
 
+## Decisão do autor de 13/12/2026 (vale sobre o resto deste arquivo)
+
+O autor pediu o trabalho contado como um benchmark, do processo experimental aos achados, com experiência de usuário e
+sem poluição de tela. Muda em relação a 12/12:
+
+- **Roteiro (8 slides):** capa; o que foi medido; como foi medido (projeto, piloto, verificação e meta num slide só, com
+  quatro números em destaque); o benchmark de vazão dos 11 hosts contra a banda nominal do PCIe (título aprovado pelo
+  autor: "O mesmo enlace entrega de X% a Y% do nominal, conforme a máquina"); por que placas de mesma geração e lanes
+  diferem (título do autor; a causa procurada nos registros do PCAD: reinício do nó, `entrega-e3/R/reinicio.R`);
+  custo fixo e banda de cada máquina (a placa de maior banda é a mais lenta nas cópias pequenas); pinned contra
+  pageable pela diferença no mesmo job; conclusões, recomendações, limitações e uso de IA.
+- **Enlace de cada host:** pode aparecer nos slides do benchmark (4 e 5), porque é a comparação que o benchmark faz.
+- **Cor por host:** a mesma em todas as figuras que comparam hosts (`COR_HOST` em `entrega-e3/R/tema.R`).
+- **Proibido:** gráfico gerado em Python (autor, 13/12: "pode até memorizar"); frases de efeito de IA (o autor rejeitou
+  "o enlace não decide sozinho" e "dividir a cópia custa"). Títulos dizem o fato medido, com número e unidade.
+
 ## Decisão do autor de 12/12/2026 (vale sobre o resto deste arquivo)
 
 O autor reprovou o deck na identidade da E2 (poluído, caixas escuras, letra pequena para projetor ruim) e depois as

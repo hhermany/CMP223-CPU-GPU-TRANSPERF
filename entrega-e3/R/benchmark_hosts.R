@@ -18,8 +18,7 @@ cap <- function(h) paste0(toupper(substr(h, 1, 1)), substr(h, 2, nchar(h)))
 hw <- hw |> mutate(rotulo = sprintf("%s · %s · Gen%d ×%d", cap(host), gpu, gen, lanes))
 ordem <- hw$host
 # Tableau 10 + preto: cores com tons e luminâncias diferentes; a ordem segue o enlace.
-cores <- setNames(c("#9C755F", "#79706E", "#B07AA1", "#76B7B2", "#FF9DA7", "#C9A227", "#59A14F", "#E15759", "#F28E2B", "#1E1E1E", "#4E79A7"),
-                  hw$rotulo[match(c("beagle", "draco3", "blaise", "cidia", "hype5", "saude", "grace2", "lunaris", "poti2", "sirius", "tupi4"), hw$host)])
+cores <- setNames(COR_HOST[hw$host], hw$rotulo)   # tema.R: a mesma cor de cada host em todas as figuras
 simbolo <- setNames(c(`2` = 17, `3` = 15, `4` = 16)[as.character(hw$gen)], hw$rotulo)
 teto <- hw |> distinct(gen, lanes, link_reference_GBps) |>
   mutate(txt = sprintf("PCIe Gen%d ×%d: %s GB/s", gen, lanes, num(link_reference_GBps)))

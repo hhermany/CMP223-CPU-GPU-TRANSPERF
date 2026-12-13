@@ -10,6 +10,10 @@ suppressMessages(library(ggplot2))
 COR_AZUL <- "#0072B2"; COR_LARANJA <- "#E69F00"; COR_AZUL_CLARO <- "#56B4E9"; COR_VERMELHAO <- "#D55E00"; COR_ROXO <- "#CC79A7"
 COR_DEMAIS <- "grey55"
 COR_K <- c("4" = "#6BAED6", "16" = "#2171B5", "64" = "#08306B")
+# Uma cor por host (pedido do autor, 13/12), a mesma em todas as figuras que comparam os onze hosts (benchmark F12,
+# reinício F13 e slides): Tableau 10 + preto, tons e luminâncias diferentes; o host também vai escrito ou com símbolo.
+COR_HOST <- c(beagle = "#9C755F", draco3 = "#79706E", blaise = "#B07AA1", cidia = "#76B7B2", hype5 = "#FF9DA7", saude = "#C9A227",
+              grace2 = "#59A14F", lunaris = "#E15759", poti2 = "#F28E2B", sirius = "#1E1E1E", tupi4 = "#4E79A7")
 tema_cmp223 <- function(base = 9) {
   theme_bw(base_size = base) +
     # Sem legenda dentro da figura (autor, 12/12): no relatório, o texto solto abaixo do eixo parecia parte do corpo do

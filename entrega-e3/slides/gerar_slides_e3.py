@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Slides da Etapa 3 (8 slides, 10 minutos), refeitos do zero em 12/12/2026 por decisão do autor.
+"""Slides da Etapa 3 (8 slides, 10 minutos). Refeitos em 12/12/2026 e recontados como benchmark em 13/12/2026 (autor).
 
 Decisão do autor (12/12/2026, docs/regras/slides.md): o deck anterior, na identidade da E2, ficou poluído, com caixas
 escuras e letra pequena para um projetor ruim. O novo deck:
@@ -106,12 +106,12 @@ def regua(slide, x1, y1, x2, y2, cor='DDDDDD', pt=1.0):
     ln.line.width = Pt(pt)
 
 
-def novo_slide(prs, i, titulo, tam_titulo=32):
+def novo_slide(prs, i, titulo, tam_titulo=30):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     s.background.fill.solid()
     s.background.fill.fore_color.rgb = rgb('FFFFFF')
     if titulo:
-        texto(s, X0, 0.36, LARG, 1.0, [titulo], tam=tam_titulo, negrito=True, nome='Título')
+        texto(s, X0, 0.28, LARG, 1.05, [titulo], tam=tam_titulo, negrito=True, nome='Título')
     regua(s, X0, 7.0, W - X0, 7.0)
     texto(s, X0, 7.08, 9.0, 0.3, [RODAPE], tam=12, cor=CINZA, nome='Rodapé')
     texto(s, W - X0 - 1.9, 7.08, 0.6, 0.3, [f'{i}/{TOTAL}'], tam=12, cor=CINZA, alinh=PP_ALIGN.RIGHT, nome='Número')
@@ -165,22 +165,24 @@ def main(saida):
     s = novo_slide(prs, 1, None)
     texto(s, X0, 0.9, LARG, 1.4, [TITULO], tam=40, negrito=True, nome='Título')
     texto(s, X0, 2.6, LARG, 1.6, [PERGUNTA], tam=24, cor='333333', nome='Pergunta')
-    texto(s, X0, 4.45, LARG, 0.5, [f'Um microbenchmark de cópia entre CPU e GPU, medido em {hosts} máquinas do PCAD.'], tam=24)
+    texto(s, X0, 4.45, LARG, 0.5, [f'Um benchmark de cópia entre CPU e GPU em {hosts} máquinas do PCAD: '
+                                   f'{cond} condições, {n["nVerJobs"]} jobs.'], tam=24)
     texto(s, X0, 5.55, LARG, 0.9, [[('Henrique Hermany', {'negrito': True}), ('  ·  Grupo H  ·  Prof. Lucas Mello Schnorr', {})],
                                   'CMP223 — Análise de Desempenho de Sistemas Computacionais · Etapa 3 · PPGC/UFRGS'],
           tam=20, cor=CINZA, nome='Autor')
     notas(s, '30 segundos', f"""
-Este trabalho mede quanto tempo leva copiar dados entre a memória do computador e a memória da placa de vídeo, a GPU,
-em {hosts} máquinas do PCAD. A pergunta é a da proposta: como esse tempo muda com o tamanho da cópia, com o tipo de
-memória, com o número de pedaços em que a cópia é feita, e com a direção.
+Este trabalho é um benchmark: mede quanto tempo leva copiar dados entre a memória do computador e a memória da placa de
+vídeo, em {hosts} máquinas do PCAD. A pergunta é a da proposta: como esse tempo muda com o tamanho da cópia, com o tipo
+de memória, com o número de pedaços e com a direção.
 
-Vou mostrar o que medimos, como medimos, o que apareceu durante os testes, quem copia mais rápido, quando vale usar
-memória pinned, o que explica o tempo, e as conclusões.""")
+O roteiro: o que medi, como medi, o resultado do benchmark, por que máquinas com o mesmo barramento dão resultados
+diferentes, o que acontece nas cópias pequenas, quando a memória pinned vale a pena, e as conclusões.""")
 
     # 2 ── o que foi medido: métrica, fatores e níveis, máquinas
     gpus = sorted({h['gpu'] for h in hw.values()})
     s = novo_slide(prs, 2, 'O que foi medido')
-    texto(s, X0, 1.25, 5.9, 0.9, ['O tempo de copiar dados da memória do computador (CPU) para a memória da placa (GPU), e de volta.'], tam=20)
+    texto(s, X0, 1.25, 5.9, 1.1, ['O tempo de copiar dados da memória do computador (CPU) para a da placa (GPU), e de volta. '
+                                  'Vazão = bytes ÷ tempo.'], tam=20)
     texto(s, X0, 2.5, 5.9, 0.4, [[('Os dois tipos de memória do computador', {'negrito': True})]], tam=18)
     texto(s, X0, 2.8, 1.6, 0.4, ['pageable'], tam=18, cor=CINZA)
     caixa(s, X0, 3.2, 1.7, 0.95, ['memória comum'])
@@ -202,157 +204,174 @@ memória pinned, o que explica o tempo, e as conclusões.""")
         return f'{e(kib)} KiB; {e(mib)} MiB'
     texto(s, xr, 1.3, wr, 5.5, [
         [('Fatores e níveis', {'negrito': True})],
-        [('Tamanho (10): ', {'negrito': True}), (lista(tam_b), {})],
-        [('Memória (2): ', {'negrito': True}), ('pageable ou pinned', {})],
-        [('Direção (2): ', {'negrito': True}), ('CPU→GPU ou GPU→CPU', {})],
-        [('Chamadas (4): ', {'negrito': True}), (f'a mesma cópia em {", ".join(map(str, ks[:-1]))} ou {ks[-1]} pedaços', {})],
+        [(f'Tamanho ({len(tam_b)}): ', {'negrito': True}), (lista(tam_b), {})],
+        [(f'Memória ({len(mems)}): ', {'negrito': True}), ('pageable ou pinned', {})],
+        [(f'Direção ({len(dirs)}): ', {'negrito': True}), ('CPU→GPU ou GPU→CPU', {})],
+        [(f'Chamadas ({len(ks)}): ', {'negrito': True}), (f'a mesma cópia em {", ".join(map(str, ks[:-1]))} ou {ks[-1]} pedaços', {})],
         [(f'Máquinas ({hosts}), {len(gpus)} GPUs: ', {'negrito': True}), (', '.join(gpus[:-1]) + ' e ' + gpus[-1], {})],
     ], tam=20, espaco=9)
     notas(s, '1 minuto', f"""
-A métrica é o tempo de uma cópia, medido pelo computador do início ao fim da cópia.
+A métrica é o tempo de uma cópia, do início ao fim, visto pelo computador. Dele sai a vazão: bytes divididos pelo tempo,
+a grandeza que os fabricantes anunciam.
 
-À esquerda, o que muda entre os dois tipos de memória. Na memória comum, a pageable, a CPU primeiro copia os dados
-para uma área fixa, e só então a GPU busca os dados pelo barramento PCIe. Na memória pinned, os dados já estão numa
-área fixa, e a GPU busca direto.
+À esquerda, a diferença entre os dois tipos de memória. Na memória comum, a pageable, a CPU primeiro copia os dados para
+uma área fixa, e só então a GPU busca os dados pelo barramento PCIe. Na pinned, os dados já estão numa área fixa, e a GPU
+busca direto.
 
-À direita, os fatores e os níveis: {len(tam_b)} tamanhos, de {rot(tam_b[0])} a {rot(tam_b[-1])}, cada um quatro vezes o
-anterior; os dois tipos de memória; as duas direções; e a mesma cópia feita em 1, 4, 16 ou 64 pedaços. Medimos tudo em
-{hosts} máquinas do PCAD, com {len(gpus)} modelos de GPU, da NVIDIA e da AMD, das mais antigas às atuais.""")
+À direita, os fatores: {len(tam_b)} tamanhos, de {rot(tam_b[0])} a {rot(tam_b[-1])}, cada um quatro vezes o anterior; os
+dois tipos de memória; as duas direções; e a mesma cópia feita em 1, 4, 16 ou 64 pedaços. E as {hosts} máquinas do PCAD,
+com {len(gpus)} modelos de GPU, da NVIDIA e da AMD, das mais antigas às atuais.""")
 
-    # 3 ── como foi medido: projeto experimental, controle, ferramentas
+    # 3 ── como foi medido: projeto, dimensionamento, verificação (Seções 4 e 4.6 do relatório)
     s = novo_slide(prs, 3, 'Como foi medido')
-    col = 6.4
-    texto(s, X0, 1.3, col, 5.5, [
-        [('Fatorial completo: ', {'negrito': True}), (f'{len(tam_b)} × {len(mems)} × {len(dirs)} × {len(ks)} = {cond} condições, todas medidas em todas as máquinas', {})],
-        [('Ordem sorteada ', {'negrito': True}), (f'a cada repetição; {nrep} repetições por job', {})],
-        [('Fixado: ', {'negrito': True}), ('nó só para o teste, processo na CPU 0, aquecimento antes de medir', {})],
-        [(f'{n["nVerJobs"]} jobs, {n["nVerMedicoes"]} medidas, {n["nVerCopiasMilhoes"]} milhões de cópias', {'negrito': True, 'cor': AZUL})],
-    ], tam=20, espaco=12)
-    regua(s, X0 + col + 0.2, 1.35, X0 + col + 0.2, 6.7, pt=1.5)
-    passos = [f'Piloto: quantos jobs cada máquina precisa ({n["nJMin"]} a {n["nJMax"]})',
-              f'Job no Slurm: {cond} condições × {nrep}, em ordem sorteada',
-              f'Teste no próprio nó, com regras escritas antes: {n["nVerReprovados"]} jobs refeitos',
-              'Análise em R e RMarkdown, ambiente fixo (Guix): um comando refaz tudo']
-    xb, wb = X0 + col + 0.5, LARG - col - 0.5
-    for k, ptxt in enumerate(passos):
-        y = 1.35 + k * 1.35
-        caixa(s, xb, y, wb, 1.0, [ptxt], tam=18)
-        if k < len(passos) - 1:
-            seta(s, xb + wb / 2, y + 1.0, xb + wb / 2, y + 1.35)
+    jplano = {}
+    for r_ in csv.DictReader(open(TAB / 'projeto-jobs.csv', encoding='utf-8')):
+        jplano[r_['host']] = int(r_['J'])
+    fichas = [(str(cond), f'condições: {len(tam_b)} tamanhos × {len(mems)} memórias × {len(dirs)} direções × {len(ks)} chamadas'),
+              (f'{min(jplano.values())} a {max(jplano.values())}', f'jobs por máquina, de {nrep} repetições, calculados por um piloto'),
+              (n["nVerReprovados"], f'de {n["nVerJobs"]} jobs reprovados no nó por regras escritas antes, e refeitos'),
+              (n["nMetaAtingida"], f'de {combin} combinações máquina × condição com IC95% de até ±5% da média')]
+    wf = (LARG - 3 * 0.3) / 4
+    for i, (num, leg) in enumerate(fichas):
+        x = X0 + i * (wf + 0.3)
+        regua(s, x, 1.35, x + wf, 1.35, cor=AZUL, pt=2.5)
+        texto(s, x, 1.45, wf, 0.7, [[(num, {'negrito': True, 'cor': AZUL})]], tam=36)
+        texto(s, x, 2.25, wf, 1.3, [leg], tam=18)
+    passos = ['Piloto', f'Campanha no Slurm: {cond} condições em ordem sorteada', 'Verificação de cada job no nó',
+              'R no Guix: um comando refaz tabelas e figuras']
+    wb, gap = (LARG - 3 * 0.45) / 4, 0.45
+    for i, ptxt in enumerate(passos):
+        x = X0 + i * (wb + gap)
+        caixa(s, x, 3.75, wb, 1.05, [ptxt], tam=18)
+        if i < len(passos) - 1:
+            seta(s, x + wb, 4.27, x + wb + gap, 4.27)
+    texto(s, X0, 5.3, LARG, 1.2, [
+        [('Fixado: ', {'negrito': True}), (f'nó só para o teste, processo na CPU 0, {naq} cópias de aquecimento antes de medir.', {})],
+        [('Ao todo: ', {'negrito': True}), (f'{n["nVerMedicoes"]} medidas e {n["nVerCopiasMilhoes"]} milhões de cópias.', {})]], tam=20, espaco=8)
     notas(s, '1 minuto e 15 segundos', f"""
-O projeto é um fatorial completo: os {len(tam_b)} tamanhos, os 2 tipos de memória, as 2 direções e os 4 números de
-pedaços, combinados, dão {cond} condições, e todas foram medidas em todas as máquinas. Só assim dá para ver como um fator
-muda o efeito do outro. A ordem das condições é sorteada a cada repetição, para que nada dependa da ordem.
+O projeto é um fatorial completo: os {len(tam_b)} tamanhos, as 2 memórias, as 2 direções e os 4 números de chamadas dão
+{cond} condições, todas medidas em todas as máquinas. A ordem das condições é sorteada a cada repetição, para que nada
+dependa da ordem.
 
-Fixei o que podia: o nó fica só para o teste, o processo roda na CPU 0, e há um aquecimento antes de medir.
+Quantas vezes medir? Um piloto mediu quanto a média varia de um job para outro em cada máquina, e daí saiu o número de
+jobs de cada uma, de {min(jplano.values())} a {max(jplano.values())}, cada job com {nrep} repetições de cada condição.
 
-À direita, o caminho de cada medida. Um piloto disse quantos jobs cada máquina precisava para a precisão pedida, de
-{n["nJMin"]} a {n["nJMax"]}. Cada job roda as {cond} condições {nrep} vezes. No fim do job, um teste com regras escritas
-antes da coleta confere se a máquina se comportou bem; {n["nVerReprovados"]} jobs foram reprovados e refeitos. A análise
-roda em R, num ambiente fixo, e um comando refaz todas as tabelas e figuras a partir dos dados.
+Cada job é verificado no próprio nó, por regras escritas antes da coleta: se o tempo muda ao longo do job, ou se o job
+inteiro foge dos outros da mesma máquina. {n["nVerReprovados"]} de {n["nVerJobs"]} jobs foram reprovados, guardados, e
+refeitos. No fim, {n["nMetaAtingida"]} das {combin} combinações de máquina e condição ficaram com o intervalo de confiança
+dentro de 5% da média, a meta da proposta.
 
-Ao todo: {n["nVerJobs"]} jobs, {n["nVerMedicoes"]} medidas e {n["nVerCopiasMilhoes"]} milhões de cópias.""")
+A análise roda em R, num ambiente fixo, e um comando refaz todas as tabelas e figuras a partir dos dados brutos.""")
 
-    # 4 ── quantos jobs cada máquina precisou, e os descartados (Seções 4.4 e 4.6 do relatório)
-    s = novo_slide(prs, 4, 'Quantos jobs cada máquina precisou')
-    texto(s, X0, 1.0, LARG, 0.4, ['Campanha final. Máquinas na ordem de hardware do relatório.'], tam=18, cor=CINZA)
-    y = figura(s, 'S4-jobs-por-maquina.png', X0, 1.4)
-    texto(s, X0, y + 0.08, LARG, 1.1, [
-        [('Um piloto definiu o número de jobs; um teste no nó ', {}), (f'reprovou e refez {n["nVerReprovados"]} de {n["nVerJobs"]}', {'negrito': True}),
-         ('. Na meta de precisão: ', {}), (f'{n["nMetaAtingida"]} de {combin}.', {'negrito': True, 'cor': AZUL})]], tam=20)
-    notas(s, '1 minuto e 15 segundos', f"""
-Cada máquina precisou de um número diferente de jobs. Um piloto, feito antes da campanha, mediu quanto a média varia de
-um job para outro em cada máquina e calculou quantos jobs eram necessários para a precisão pedida na proposta. Por isso
-o Grace2 precisou de {n["nJMax"]} jobs, e outras máquinas de bem menos.
-
-Em azul, os jobs aprovados; em laranja, os reprovados. No fim de cada job, um teste com regras escritas antes da coleta
-verifica, no próprio nó, se a máquina se comportou bem: se o tempo mudava ao longo do job, ou se o job inteiro ficou
-fora do padrão dos outros jobs da mesma máquina. {n["nVerReprovados"]} de {n["nVerJobs"]} jobs foram reprovados, ficaram
-guardados, e outros jobs foram rodados no lugar. Esse foi o principal aprendizado: verificar cada job antes de resumir.
-
-No fim, {n["nMetaAtingida"]} das {combin} combinações de máquina e condição atingiram a precisão pedida.""")
-
-    # 5 ── as 11 máquinas, pinned × pageable, curta/média/longa (Figura F10 do relatório)
-    s = novo_slide(prs, 5, 'Quem copia mais rápido, com pinned e com pageable')
-    texto(s, X0, 1.0, LARG, 0.4, ['CPU→GPU, uma chamada; média dos jobs e IC95%. Máquinas na ordem de hardware do relatório.'], tam=18, cor=CINZA)
-    y = figura(s, 'S5-maquinas-pinned-pageable.png', X0, 1.4)
-    texto(s, X0, y + 0.05, LARG, 1.0, [
-        [('Mais rápidas com pinned: ', {'negrito': True}),
-         (f'curta, {g("poti2")}; média, {g("grace2")}; longa, {g("sirius")}.', {})]], tam=20)
-    notas(s, '1 minuto e 45 segundos', f"""
-Este é o resultado principal: as {hosts} máquinas, em três tamanhos de cópia, com as duas memórias. Cada linha é uma
-máquina, da pior para a melhor em hardware. O círculo azul é o tempo com memória pinned, o triângulo laranja com
-pageable; o traço cinza mostra a diferença entre as duas na mesma máquina. O eixo começa no zero, e menor é melhor.
-
-Na cópia curta, de 4 KiB, as mais rápidas são a RTX 4070 do Poti2 e a RTX 4090 do Tupi4, em torno de 4 µs. As duas RX
-7900 XT, da AMD, ficam perto de 40 µs. Pinned e pageable quase se sobrepõem: nas curtas, o tipo de memória quase não
-importa.
-
-Na média, de 1 MiB, lidera a {n["lid_pinned_1MiB"]}. E na longa, de 256 MiB, a {n["lid_pinned_256MiB"]}, a mesma placa
-que era a mais lenta nas curtas. A RTX 4090, a placa mais cara, não ganha da RTX 4070 em nenhum tamanho.
-
-Nas médias e longas, a pinned ganha muito nas máquinas antigas, como o Beagle e o Draco3: em 256 MiB, até
-{n["nGanhoPinnedHtwoDMax"]} ms a menos. Nas máquinas novas, a diferença é pequena. Então não é só a placa: a CPU e o
-caminho até a placa também decidem o tempo.""")
-
-    # 6 ── quanto custa dividir a cópia (Seção 5.5 do relatório)
-    s = novo_slide(prs, 6, 'Quanto custa dividir a cópia em pedaços')
-    texto(s, X0, 1.0, LARG, 0.4, ['(tempo com 64 chamadas − tempo com 1) ÷ 63, em 1 KiB, pinned, CPU→GPU, no mesmo job; IC95%.'], tam=18, cor=CINZA)
-    y = figura(s, 'S6-custo-por-chamada.png', X0, 1.4)
-    texto(s, X0, y + 0.1, LARG, 1.0, [
-        [('Dividir a mesma cópia em mais chamadas ', {}), (f'custou mais em {n["nHolmGranMaisLento"]} de {n["nHolmGranTotal"]} casos.', {'negrito': True}),
-         (' Nas cópias curtas, vale juntar tudo numa chamada só.', {})]], tam=20)
-    notas(s, '1 minuto', f"""
-O segundo fator que mais pesa é o número de chamadas: a mesma cópia feita em 1, 4, 16 ou 64 pedaços. Dividir custou
-mais em {n["nHolmGranMaisLento"]} de {n["nHolmGranTotal"]} comparações.
-
-O gráfico mostra quanto custa cada chamada a mais em cada máquina: de {n["nFracPorChamadaMin"]} µs na RTX 4070 a
-{n["nFracPorChamadaMax"]} µs na RX 7900 XT. Esse custo por chamada é um parâmetro da máquina: é ele que decide quem vence
-nas cópias curtas. Por isso a RX 7900 XT, que tem o maior custo por chamada, é a mais lenta nas curtas.
-
-Na prática: nas cópias pequenas, juntar os dados numa chamada só.""")
-
-    # 7 ── o que explica o tempo: fatores e parâmetros; antes e depois do modelo
-    s = novo_slide(prs, 7, 'O que explica o tempo: fatores e parâmetros')
-    texto(s, X0, 1.0, LARG, 0.4, ['Pinned, CPU→GPU, uma chamada. Pontos: medido. Linhas: o que cada modelo prevê.'], tam=18, cor=CINZA)
-    y = figura(s, 'S7-saturacao-modelo.png', X0, 1.4)
-    texto(s, X0, y + 0.08, LARG, 1.3, [
-        [('Fatores: ', {'negrito': True}), (f'o tamanho explica {n["s4_1"]} da variação do tempo; os pedaços, {n["s4_2"]}; memória e direção, {n["s4_4"]}.', {})],
-        [('Parâmetros de cada máquina: ', {'negrito': True}),
-         (f'cada chamada a mais custa de {n["nFracPorChamadaMin"]} a {n["nFracPorChamadaMax"]} µs; a banda vai de {n["nVazaoFichaBeagle"]} a {n["nVazaoFichaSirius"]} GB/s. '
-          f'O modelo final erra ', {}), (f'{n["nVCTeste"]}%', {'negrito': True, 'cor': AZUL}), (f'; o clássico, {n["nMFErroHockney"]}%.', {})],
-    ], tam=20, espaco=6)
+    nominal = f'{max(float(h["link_reference_GBps"]) for h in hw.values()):.1f}'.replace('.', ',')
+    # 4 ── o benchmark de vazão (Figuras 7 a 10 do relatório, K = 1)
+    s = novo_slide(prs, 4, f'O mesmo enlace entrega de {n["s4_eta_g4_min"]}% a {n["s4_eta_g4_max"]}% do nominal, conforme a máquina')
+    texto(s, X0, 1.36, LARG, 0.4, ['Pinned, CPU→GPU, 1 chamada; média dos jobs e IC95%. Tracejado: banda nominal do PCIe.'],
+          tam=18, cor=CINZA)
+    y = figura(s, 'S4-benchmark-vazao.png', X0, 1.76)
+    texto(s, X0, y + 0.08, LARG, 0.5, [[('Gen4 ×16: ', {'negrito': True}), (f'{n["s4_g4_hosts"]}. ', {}),
+                                       (f'Em {rot(tam_b[-1])}, de {n["s4_v_min"]} GB/s ({n["s4_v_min_host"]}) a '
+                                        f'{n["s4_v_max"]} GB/s ({n["s4_v_max_host"]}).', {})]], tam=18)
     notas(s, '1 minuto e 30 segundos', f"""
-O que explica esses resultados? Duas coisas: os fatores que eu variei e os parâmetros de cada máquina.
+Este é o gráfico clássico de um benchmark de transferência, o mesmo formato do bandwidthTest da NVIDIA: a vazão de cada
+máquina em cada tamanho de cópia, as {hosts} no mesmo gráfico, cada uma com a sua cor. O eixo começa no zero.
 
-Os fatores: pela alocação de variação, que vimos na aula de modelos, o tamanho explica {n["s4_1"]} da variação do tempo,
-conforme a máquina; o número de pedaços, {n["s4_2"]}; memória e direção, juntas, {n["s4_4"]}. O que sobra, o ruído,
-fica {n["s4_5"]}: as medições são muito estáveis.
+Como ler: à esquerda, nas cópias pequenas, a vazão é baixa porque o tempo é quase todo o custo fixo de cada chamada. À
+direita, nas cópias grandes, a curva satura: esse patamar é a banda que a máquina entrega de fato.
 
-Os parâmetros de cada máquina são dois: o custo de cada chamada, de {n["nFracPorChamadaMin"]} a {n["nFracPorChamadaMax"]} µs, e a banda, de
-{n["nVazaoFichaBeagle"]} a {n["nVazaoFichaSirius"]} GB/s. Quem paga menos por chamada ganha nas cópias curtas; quem tem mais
-banda ganha nas longas.
+As linhas tracejadas são a banda nominal do PCIe de cada geração, o que a especificação promete: {nominal} GB/s no
+Gen4 com 16 lanes. Nenhuma máquina chega ao nominal, porque o protocolo tem custos, como os cabeçalhos dos pacotes. O que
+chama atenção é outra coisa: as cinco máquinas Gen4 com 16 lanes têm o mesmo enlace, e entregam de {n["s4_eta_g4_min"]}% a
+{n["s4_eta_g4_max"]}% do nominal. A L40S e as duas RX 7900 XT chegam perto de 28 GB/s; a RTX 4090 e a RTX 4070 param em
+{n["s5_depois"]}. O próximo slide mostra por quê.""")
 
-O gráfico mostra a mesma curva de saturação antes e depois do modelo. À esquerda, o modelo clássico, de Hockney: um
-custo fixo mais uma banda única. Ele não acompanha a curva e erra {n["nMFErroHockney"]}%. À direita, o modelo final: o
-custo de cada chamada depende do tamanho do pedaço, e a banda cresce com o tamanho. Ajustado em metade dos jobs e
-testado na outra metade, ele erra {n["nVCTeste"]}%.""")
+    # 5 ── por que placas de mesma geração e lanes diferem (Seção C do material complementar, Figura F13)
+    s = novo_slide(prs, 5, 'Placas de mesma geração e lanes apresentam desempenho diferente')
+    texto(s, X0, 1.36, LARG, 0.4, [f'Vazão de cada job em {rot(tam_b[-1])}, pinned, CPU→GPU, hosts Gen4 ×16. Tracejado vertical: reinício do nó.'],
+          tam=18, cor=CINZA)
+    y = figura(s, 'S5-reinicio-gen4.png', X0, 1.76)
+    texto(s, X0, y + 0.08, LARG, 1.2, [
+        [(f'{n["s5_hosts"]}: de {n["s5_antes"]} para {n["s5_depois"]} GB/s depois do reinício do nó ', {'negrito': True}),
+         (f'({n["s5_boots"]}), com GPU, driver, kernel e enlace iguais.', {})],
+        [(f'{n["s5_outros_reinicio"]} também reiniciaram e variaram no máximo {n["s5_outros_max_pct"]}%.', {})]], tam=18, espaco=4)
+    notas(s, '1 minuto e 30 segundos', f"""
+Para achar o motivo, não supus: fui aos registros. Cada job grava, antes de medir, o horário e o tempo desde o boot do
+nó. Com isso dá para separar os {n["nReinJobs"]} jobs de todas as campanhas pelo boot da máquina em que rodaram.
+
+À direita, a L40S e as duas RX 7900 XT: a mesma vazão do começo ao fim, inclusive no Lunaris e no Sirius, que reiniciaram
+no meio. À esquerda, a RTX 4090 do Tupi4 e a RTX 4070 do Poti2: antes do reinício, {n["s5_antes"]} GB/s em todos os jobs;
+depois do reinício de cada nó, {n["s5_depois"]} GB/s em todos os jobs. São {n["s5_perda"]} GB/s a menos, {n["s5_perda_pct"]}% da
+vazão.
+
+O que não mudou: a GPU, o driver, o kernel, a linha de comando do kernel e o enlace, todos registrados iguais; no Poti2,
+até o relatório completo da placa, o nvidia-smi com a VBIOS, é igual antes e depois. O código também não: testei as duas
+versões no mesmo job. E a mudança só aparece nas cópias de 1 MiB ou mais: até 256 KiB,
+a diferença é de no máximo {n["s5_peq_max"]} µs. Então a mesma placa, no mesmo nó, perdeu {n["s5_perda_pct"]}% da vazão sem
+nenhuma mudança visível para o usuário. O que mudou está na configuração da máquina aplicada no boot, como BIOS ou
+firmware, que um usuário comum não consegue ler. É para isso que serve um benchmark: a especificação não mostra isso.""")
+
+    # 6 ── os dois parâmetros da máquina: custo fixo e banda (Tabela da ficha do relatório)
+    s = novo_slide(prs, 6, 'As RX 7900 XT têm o maior custo por cópia e a maior banda')
+    texto(s, X0, 1.36, LARG, 0.4, [f'Pinned, CPU→GPU, 1 chamada; média dos jobs e IC95%; ordem: tempo de {rot(tam_b[0])}, do menor ao maior.'],
+          tam=18, cor=CINZA)
+    y = figura(s, 'S6-custo-e-banda.png', X0, 1.76)
+    texto(s, X0, y + 0.08, LARG, 1.2, [
+        [(f'Cada chamada a mais custa de {n["nFracPorChamadaMin"]} a {n["nFracPorChamadaMax"]} µs: ', {'negrito': True}),
+         (f'{rot(tam_b[0])} em {n["s6_k"]} chamadas leva de {n["s6_k64_min"]} a {n["s6_k64_max"]} ms a mais que em uma.', {})],
+        [('Nas cópias pequenas, vence quem paga menos por chamada; nas grandes, quem tem mais banda.', {})]], tam=18, espaco=4)
+    notas(s, '1 minuto e 30 segundos', f"""
+Este slide separa os dois parâmetros de cada máquina, medidos. À esquerda, o tempo de uma cópia de {rot(tam_b[0])}, que é
+quase só o custo fixo da chamada. À direita, a vazão em {rot(tam_b[-1])}, que é a banda.
+
+As duas RX 7900 XT, da AMD, têm a maior banda, {n["s6_amd_v_min"]} a {n["s6_amd_v_max"]} GB/s, e também o maior custo fixo:
+{n["s6_amd_us_min"]} a {n["s6_amd_us_max"]} µs para copiar {rot(tam_b[0])}, contra no máximo {n["s6_nv_us_max"]} µs nas NVIDIA. Ou
+seja: a placa que mais transfere nas cópias grandes é a mais lenta nas pequenas. A RTX 4070 do Poti2 copia {rot(tam_b[0])} em
+{n["s6_rapido_us"]} µs.
+
+E esse custo fixo se paga de novo a cada chamada. Dividir a mesma cópia em mais chamadas foi mais lento em
+{n["nHolmGranMaisLento"]} de {n["nHolmGranTotal"]} comparações: cada chamada a mais custou de {n["nFracPorChamadaMin"]} a
+{n["nFracPorChamadaMax"]} µs. Por isso, nas cópias pequenas, ganha quem paga menos por chamada; nas grandes, quem tem
+mais banda. Esses dois parâmetros, por máquina, formam o modelo do trabalho.""")
+
+    # 7 ── pinned contra pageable, pela diferença no mesmo job (Figura de memória do relatório)
+    s = novo_slide(prs, 7, f'Em {rot(tam_b[-1])}, a pinned economiza de {n["s7_pin_min_ms"]} a {n["s7_pin_max_ms"]} ms por cópia')
+    texto(s, X0, 1.36, LARG, 0.4, [[('Pageable − pinned no mesmo job, CPU→GPU, IC95%. ', {}),
+                                    ('Azul: pinned mais rápida', {'cor': AZUL, 'negrito': True}), ('; ', {}),
+                                    ('laranja: pageable', {'cor': 'B07800', 'negrito': True}), ('.', {})]], tam=18, cor=CINZA)
+    y = figura(s, 'S7-pinned-pageable.png', X0, 1.76)
+    texto(s, X0, y + 0.08, LARG, 1.2, [
+        [(f'Até 16 KiB, nas NVIDIA, a pageable foi mais rápida em {n["s7_pag_casos"]} de {n["s7_pag_total"]} casos, ', {}),
+         (f'por {n["s7_pag_min_us"]} a {n["s7_pag_max_us"]} µs.', {})],
+        [(f'Em 64 KiB, a pinned foi mais rápida em {n["s7_64k_pin_ganha"]} de {n["s7_64k_total"]} máquinas.', {'negrito': True})]],
+        tam=18, espaco=4)
+    notas(s, '1 minuto e 15 segundos', f"""
+Quando vale usar memória pinned? Aqui a comparação é feita como na aula: a diferença de tempo entre pageable e pinned,
+medida no mesmo job, com intervalo de confiança. Barra para a direita, a pinned é mais rápida; para a esquerda, a
+pageable.
+
+Em 4 KiB, as diferenças são de frações de microssegundo, e nas NVIDIA a pageable chega a ser um pouco mais rápida. Em 1
+MiB, a pinned já economiza dezenas a centenas de microssegundos. Em {rot(tam_b[-1])}, de {n["s7_pin_min_ms"]} ms no
+{n["s7_pin_min_host"].split(' · ')[0]} a {n["s7_pin_max_ms"]} ms no {n["s7_pin_max_host"].split(' · ')[0]}. A pinned ajuda mais onde a CPU copia
+memória mais devagar que o enlace, porque ela evita a cópia intermediária feita pela CPU.
+
+A regra prática: pinned a partir de 64 KiB, onde ela foi mais rápida em todas as máquinas.""")
 
     # 8 ── conclusões, recomendações, limitações e uso de IA
     s = novo_slide(prs, 8, 'Conclusões')
-    texto(s, X0, 1.25, LARG, 1.0, [[('O tempo de uma cópia é um custo fixo por chamada mais os bytes divididos pela banda. '
-                                     'Nas cópias curtas, vence quem paga menos por chamada; nas longas, quem tem mais banda.', {'negrito': True})]],
-          tam=22)
-    texto(s, X0, 2.45, 6.6, 2.5, [
+    texto(s, X0, 1.2, LARG, 1.05, [[('O tempo de uma cópia é o custo fixo de cada chamada mais os bytes divididos pela banda, e os dois são '
+                                     'parâmetros da máquina, não só da placa. ', {'negrito': True}),
+                                    (f'O modelo com esses termos prevê jobs que não viu com erro mediano de {n["nVCTeste"]}% '
+                                     f'(Hockney: {n["nMFErroHockney"]}%).', {})]], tam=20)
+    texto(s, X0, 2.45, 6.6, 2.6, [
         [('Recomendações', {'negrito': True})],
-        'Agrupar cópias pequenas numa só.',
+        'Juntar cópias pequenas numa só chamada.',
         'Usar pinned a partir de 64 KiB.',
-        'Rodar o processo no processador ligado à GPU.',
-        'Medir antes de escolher a máquina: a placa mais cara não copia mais rápido.',
+        'Com pageable, rodar o processo no nó NUMA da GPU.',
+        'Medir cada máquina antes de escolher, e de novo depois de manutenção.',
     ], tam=20, espaco=5)
-    texto(s, X0 + 6.9, 2.45, LARG - 6.9, 2.5, [
+    texto(s, X0 + 6.9, 2.45, LARG - 6.9, 2.6, [
         [('Limitações', {'negrito': True})],
-        f'A Cidia copia a {n["nVazaoFichaCidia"]} GB/s, abaixo de máquinas com o mesmo enlace; sem acesso de administrador, a causa não foi achada.',
+        f'A queda do {n["s5_hosts"].replace(" e ", " e do ")} no reinício e a vazão baixa do Cidia dependem de BIOS e firmware, que não são legíveis sem administrador.',
         'Placa, enlace e CPU mudam juntos entre máquinas: a comparação mostra associação, não causa.',
     ], tam=18, espaco=5)
     texto(s, X0, 5.15, LARG, 1.7, [
@@ -362,18 +381,20 @@ testado na outra metade, ele erra {n["nVCTeste"]}%.""")
           '5 Verificação: cópia limpa dá as mesmas tabelas; revisei e aprovei o texto. 6 Com IA: código e rascunhos do texto e '
           'dos slides; meus: workload, decisões e defesa.', {})]], tam=18, cor='333333')
     notas(s, '1 minuto e 30 segundos', f"""
-A conclusão: o tempo de uma cópia entre CPU e GPU é um custo fixo por chamada mais os bytes divididos pela banda. É isso
-que decide quem vence: nas cópias curtas, quem paga menos por chamada; nas longas, quem tem mais banda.
+A conclusão: o tempo de uma cópia entre CPU e GPU é o custo fixo de cada chamada mais os bytes divididos pela banda. Os
+dois são parâmetros da máquina inteira, não só da placa: a mesma placa muda de resultado de uma máquina para outra, e até
+na mesma máquina depois de um reinício. Com esses termos, o modelo prevê jobs que não entraram no ajuste com erro mediano
+de {n["nVCTeste"]}%; o modelo clássico de Hockney erra {n["nMFErroHockney"]}%.
 
-Na prática: agrupar cópias pequenas numa só; usar memória pinned a partir de 64 KiB; rodar o processo no processador
-ligado à GPU; e medir antes de escolher a máquina, porque a placa mais cara não é a que copia mais rápido.
+Recomendações: juntar cópias pequenas numa chamada só; usar pinned a partir de 64 KiB; com pageable, rodar o processo no
+nó NUMA da GPU; e medir cada máquina antes de escolher, e de novo depois de manutenção.
 
-As limitações: a Cidia copia mais devagar que máquinas com o mesmo enlace, e sem acesso de administrador não consegui
-achar a causa. E, como placa, enlace e CPU mudam juntos de uma máquina para outra, a comparação mostra associação, não
-causa.
+Limitações: o que mudou no Tupi4 e no Poti2, e por que o Cidia é lento, depende de BIOS e firmware, que eu não consigo ler
+sem acesso de administrador. E, como placa, enlace e CPU mudam juntos de uma máquina para outra, a comparação entre
+máquinas mostra associação, não causa.
 
 Sobre o uso de IA: os agentes escreveram o código e os rascunhos, sob minha supervisão; as medições são reais, e o
-workload, as decisões e a defesa são meus. Tudo é reproduzível com um comando. Obrigado.""")
+workload, as decisões e a defesa são meus. Tudo se refaz com um comando. Obrigado.""")
 
     saida.parent.mkdir(parents=True, exist_ok=True)
     prs.save(saida)
@@ -423,8 +444,17 @@ workload, as decisões e a defesa são meus. Tudo é reproduzível com um comand
          'A causa não foi isolada: o experimento mede o tempo, não o que o driver faz por dentro.'),
         ('Por que a Cidia é lenta?',
          f'Ela fica em {n["nVazaoFichaCidia"]} GB/s num enlace Gen3 ×16, abaixo de outros hosts com o mesmo enlace. Trocar a CPU do processo para o nó NUMA da GPU '
-         f'mudou {n["nNumaPinnedRelCidia"]}% (pinned), longe de explicar a diferença. Sem acesso de administrador, não deu para ver BIOS, firmware nem '
-         'gerência de energia do PCIe.'),
+         f'mudou {n["nNumaPinnedRelCidia"]}% (pinned). As duas GPUs do nó dão o mesmo resultado, o enlace fica em Gen3 ×16 durante as cópias e não há erros de PCIe; '
+         'um kernel que lê a memória do host direto chega a 74% do enlace, mais que o motor de cópia. A causa fica na plataforma, e BIOS e firmware só são legíveis por administrador.'),
+        ('O que mudou no Tupi4 e no Poti2?',
+         f'A vazão em 256 MiB caiu de {n["s5_antes"]} para {n["s5_depois"]} GB/s depois do reinício de cada nó ({n["s5_boots"]}). GPU, driver, '
+         f'kernel, linha de comando do kernel e enlace ficaram iguais (no Poti2, também o nvidia-smi completo, com a VBIOS), e o teste A/B do código no mesmo job deu o mesmo número. Só as cópias de 1 MiB ou mais '
+         f'mudaram (até 256 KiB, no máximo {n["s5_peq_max"]} µs). {n["s5_outros_reinicio"]} também reiniciaram e não mudaram. O que mudou está na configuração '
+         'do nó aplicada no boot (BIOS ou firmware), que não consigo ler sem acesso de administrador.'),
+        ('A placa mais cara é a mais rápida?',
+         f'Não necessariamente. As RX 7900 XT têm a maior banda ({n["s6_amd_v_min"]} a {n["s6_amd_v_max"]} GB/s) e o maior custo por cópia '
+         f'({n["s6_amd_us_min"]} a {n["s6_amd_us_max"]} µs em 1 KiB). A RTX 4090 e a RTX 4070 entregam a mesma vazão em 256 MiB; com IC95% separados, a 4090 foi '
+         f'mais rápida em {n["s6_4090_mais_rapida"]} dos {n["s6_tamanhos"]} tamanhos e a 4070 em {n["s6_4070_mais_rapida"]}, sempre por pouco.'),
         ('O que a IA fez e o que você fez?',
          'Os agentes escreveram o código e o rascunho do texto e dos slides, sob supervisão, cada passo em commit. Eu desenhei '
          'o workload, aprovei cada coleta e o número de jobs, tomei as decisões científicas, revisei o texto e defendo o trabalho. '

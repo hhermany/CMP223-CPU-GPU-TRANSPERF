@@ -127,6 +127,29 @@ nVazaoCidia,"7,3",ficha-hosts.csv
 nVazaoSaude,"12,0",ficha-hosts.csv
 nVazaoSaudeMenosCidia,"4,7",ficha-hosts.csv
 nMetaAtingidaPct,"99,5",decisoes-ranking.csv
+nReinHosts,Poti2 e Tupi4,reinicio-mudancas.csv
+nReinAntes,"23,9",reinicio-mudancas.csv
+nReinDepois,"18,7",reinicio-mudancas.csv
+nReinPerda,"5,2",reinicio-mudancas.csv
+nReinPerdaPct,22,reinicio-mudancas.csv
+nReinDtwoHAntes,"26,3",reinicio-mudancas.csv
+nReinDtwoHDepoisMin,"18,4",reinicio-mudancas.csv
+nReinDtwoHDepoisMax,"18,6",reinicio-mudancas.csv
+nReinBootTupiQuatro,10/11,reinicio-mudancas.csv
+nReinBootPotiDois,19/11,reinicio-mudancas.csv
+nReinOutros,"Beagle, Lunaris, Saude e Sirius",reinicio-mudancas.csv
+nReinOutrosMaxPct,"0,15",reinicio-mudancas.csv
+nReinPeqMax,"0,5",reinicio-tamanhos.csv
+nReinUmMiBMin,25,reinicio-tamanhos.csv
+nReinUmMiBMax,39,reinicio-tamanhos.csv
+nReinGrandeMin,"3,1",reinicio-tamanhos.csv
+nReinGrandeMax,"4,4",reinicio-tamanhos.csv
+nReinJobs,1.299,vazao-por-job-reinicio.csv.gz
+nReinCampanhas,11,vazao-por-job-reinicio.csv.gz
+nReinInicio,26/10,vazao-por-job-reinicio.csv.gz
+nReinFim,24/11,vazao-por-job-reinicio.csv.gz
+nReinEstaveis,9,reinicio-mudancas.csv
+nReinBootSemMudanca,29/10,reinicio-mudancas.csv
 nModAlfaMin,"3,3",modelo-coeficientes.csv
 nModAlfaMax,"18,6",modelo-coeficientes.csv
 nModBetaMin,"3,1",modelo-coeficientes.csv
