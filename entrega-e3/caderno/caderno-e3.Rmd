@@ -16,7 +16,7 @@ params:
 
 ```{r setup, include=FALSE}
 # Caderno final da E3 (critérios LIT e DSBOX). Cada resultado vem do código logo acima dele.
-# Os campos "Interpretação do autor" foram redigidos pelo Claude a pedido do autor (03/12) e marcados [REVISAR]: o autor reescreve com as próprias palavras.
+# Os campos "Interpretação do autor" foram redigidos pelo Claude a pedido do autor (03/12) e aprovados por ele em 13/12/2026 (uso de IA declarado no relatório).
 # Renderizado por entrega-e3/construir.sbatch na raiz do repositório.
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE, fig.width = 10, fig.height = 4.5, dpi = 120)
 library(readr); library(dplyr); library(tidyr); library(ggplot2)
@@ -32,7 +32,7 @@ N <- local({x <- read_csv(p(file.path(params$tab, "numeros.csv")), col_types = c
 nm <- function(k) gsub("~", " ", gsub("$\\rightarrow$", "→", N[[k]], fixed = TRUE), fixed = TRUE)
 ```
 
-**Como ler este caderno.** Cada bloco de código lê as tabelas que `entrega-e3/construir.sbatch` gera a partir dos dados brutos (campanha `r basename(params$dados)`, jobs aprovados pela verificação, salvo indicação) e mostra o resultado logo abaixo. Nada é digitado à mão. Depois de cada resultado há um campo **Interpretação do autor**. Os marcados **[REVISAR]** foram redigidos pelo Claude a pedido do autor e serão reescritos por ele com as próprias palavras antes da entrega (critério LIT; Seção 9 do relatório). O índice dos achados está na seção 10.
+**Como ler este caderno.** Cada bloco de código lê as tabelas que `entrega-e3/construir.sbatch` gera a partir dos dados brutos (campanha `r basename(params$dados)`, jobs aprovados pela verificação, salvo indicação) e mostra o resultado logo abaixo. Nada é digitado à mão. Depois de cada resultado há um campo **Interpretação do autor**. Esses campos foram redigidos pelo Claude a pedido do autor e aprovados por ele (critério LIT; seção "Uso de ferramentas de IA" do relatório). O índice dos achados está na seção 10.
 
 # 1. A pergunta
 
@@ -47,7 +47,7 @@ hosts |> mutate(pcie = gsub("\\$\\\\times\\$", "x", pcie)) |> select(host, gpu, 
   knitr::kable(caption = "Hosts do pior para o melhor enlace PCIe; mais_rapido = condições (de 160) em 1º lugar")
 ```
 
-**Interpretação do autor [REVISAR]:** A ordem dos hosts já antecipa a resposta: lideram os de enlace mais novo ou de chamada mais barata, e `r nm("nNuncaLideramLista")` não ficam em 1º em nenhuma condição. O enlace explica os tamanhos grandes, mas não os pequenos: lá decide o custo fixo de cada chamada, que não segue a geração do PCIe.
+**Interpretação do autor:** A ordem dos hosts já antecipa a resposta: ficam em 1º os de enlace mais novo ou de chamada mais barata, e `r nm("nNuncaLideramLista")` não ficam em 1º em nenhuma condição. O enlace explica os tamanhos grandes, mas não os pequenos: lá decide o custo fixo de cada chamada, que não segue a geração do PCIe.
 
 # 2. Projeto do experimento e verificação das medidas
 
@@ -91,7 +91,7 @@ Sementes repetidas entre hosts nas campanhas (R-018), contadas nos registros de 
 tab("sementes-repetidas.csv") |> knitr::kable(caption = "Sementes repetidas entre hosts por campanha")
 ```
 
-**Interpretação do autor [REVISAR]:** A Saúde é o host que mais reprova (`r nm("nVerPorHost")`). O padrão é deriva dentro do job: o tempo cai ao longo da execução, sobretudo nas cópias pequenas. É o nó que não fica estável durante o job, não erro de medição. Reprovar e repor quase não muda a ordem dos hosts, mas muda algumas médias: só com os aprovados, a média difere da média com todos em mais de 1% em `r nm("nSensCondAcimaUm")` das `r nm("nSensCondTotal")` combinações (máximo de `r nm("nSensDeltaMaxSinal")`%, `r nm("nSensDeltaMaxHost")`). As estimativas valem para os jobs aprovados. `r nm("nVerSemReprovacao")`, sem nenhuma reprovação, mostra que as regras não reprovam por acaso.
+**Interpretação do autor:** A Saúde é o host que mais reprova (`r nm("nVerPorHost")`). O padrão é deriva dentro do job: o tempo cai ao longo da execução, sobretudo nas cópias pequenas. É o nó que não fica estável durante o job, não erro de medição. Reprovar e repor quase não muda a ordem dos hosts, mas muda algumas médias: só com os aprovados, a média difere da média com todos em mais de 1% em `r nm("nSensCondAcimaUm")` das `r nm("nSensCondTotal")` combinações (máximo de `r nm("nSensDeltaMaxSinal")`%, `r nm("nSensDeltaMaxHost")`). As estimativas valem para os jobs aprovados. `r nm("nVerSemReprovacao")`, sem nenhuma reprovação, mostra que as regras não reprovam por acaso.
 
 ```{r aquecimento, fig.height = 3}
 aq <- read_csv(p(file.path(params$tab, "aquecimento-taxa-por-repeticao.csv")), show_col_types = FALSE)
@@ -101,10 +101,10 @@ ggplot(aq, aes(repeticao, 100 * taxa)) + geom_col(fill = "grey55") +
   labs(x = "repetição dentro do job", y = "medidas extremas (%)", caption = legenda("Medida extrema = acima de Q3 + 3 IQR da mesma condição no mesmo job.")) + tema_cmp223()
 ```
 
-Sem a 1ª repetição: `r dq$posicoes_iguais` de `r dq$host_condicao` posições iguais, líder igual em
+Sem a 1ª repetição: `r dq$posicoes_iguais` de `r dq$host_condicao` posições iguais, host mais rápido igual em
 `r dq$lider_igual` de `r dq$condicoes` condições, maior mudança de média `r v(100 * dq$mudanca_rel_max_abs)`%.
 
-**Interpretação do autor [REVISAR]:** Há um efeito pequeno de aquecimento: a 1ª repetição tem `r nm("nAqTaxaRepUm")`% de medidas extremas, contra `r nm("nAqTaxaOutras")`% nas demais. Ele não muda a resposta: sem a 1ª repetição, o líder é o mesmo em `r nm("nAqLiderIgual")` das 160 condições e a maior mudança de média é de `r nm("nAqMudancaMax")`%. Mantive as 30 repetições porque o plano foi fixado antes da coleta; mudar depois de ver os dados seria escolher o resultado.
+**Interpretação do autor:** Há um efeito pequeno de aquecimento: a 1ª repetição tem `r nm("nAqTaxaRepUm")`% de medidas extremas, contra `r nm("nAqTaxaOutras")`% nas demais. Ele não muda a resposta: sem a 1ª repetição, o host mais rápido é o mesmo em `r nm("nAqLiderIgual")` das 160 condições e a maior mudança de média é de `r nm("nAqMudancaMax")`%. Mantive as 30 repetições porque o plano foi fixado antes da coleta; mudar depois de ver os dados seria escolher o resultado.
 
 # 3. Forma das medidas antes da média (Aula 20)
 
@@ -127,7 +127,7 @@ ggplot(filter(central, tamanho == "1 KiB") |> add_count(host, name = "n"), aes(u
 read_csv(p(file.path(params$tab, "decisao-media-mediana.csv")), show_col_types = FALSE) |> knitr::kable()
 ```
 
-**Interpretação do autor [REVISAR]:** O tempo é contínuo, o total tem significado (a soma dos tempos é o custo gasto em cópias) e a forma tem cauda à direita (`r nm("nAssimetricas")` combinações com assimetria maior que 1). Pelos três critérios da Aula 20, a média responde ao custo total; a mediana vai ao lado para mostrar a cópia típica. A escolha não muda a resposta: o líder é o mesmo pelas duas em `r nm("nLiderIgualMediaMediana")` das 160 condições.
+**Interpretação do autor:** O tempo é contínuo, o total tem significado (a soma dos tempos é o custo gasto em cópias) e a forma tem cauda à direita (`r nm("nAssimetricas")` combinações com assimetria maior que 1). Pelos três critérios da Aula 20, a média responde ao custo total; a mediana vai ao lado para mostrar a cópia típica. A escolha não muda a resposta: o host mais rápido é o mesmo pelas duas em `r nm("nLiderIgualMediaMediana")` das 160 condições.
 
 # 4. Resultado: o ranking dos 11 hosts
 
@@ -145,22 +145,22 @@ ggplot(c0, aes(host, media, fill = rank == 1)) + geom_col() + geom_errorbar(aes(
 
 ```{r lideres}
 c0 |> filter(rank == 1) |> arrange(bytes) |>
-  transmute(tamanho, lider = host, media_us = v(media, 2), ic95 = paste0("±", v(semi_ic, 3)), distinguivel_do_2o = distinguivel_do_proximo) |>
-  knitr::kable(caption = "Líder por tamanho no recorte central")
+  transmute(tamanho, host_mais_rapido = host, media_us = v(media, 2), ic95 = paste0("±", v(semi_ic, 3)), distinguivel_do_2o = distinguivel_do_proximo) |>
+  knitr::kable(caption = "Host mais rápido por tamanho no recorte central")
 read_csv(p(file.path(params$tab, "lideres.csv")), show_col_types = FALSE) |> knitr::kable(caption = "1º lugar nas 160 condições")
 ```
 
-**Interpretação do autor [REVISAR]:** O host mais rápido depende do tamanho da cópia: `r nm("nFaixasLider")`. Em cópias pequenas, o tempo é quase só o custo fixo de cada chamada, e ganha quem tem a chamada mais barata; em cópias grandes, é quase só bytes divididos pela banda, e ganha quem tem o enlace mais largo. Por isso as AMD são as mais lentas em 1 KiB (`r nm("nTempoAMDUmKiBMin")` a `r nm("nTempoAMDUmKiBMax")` µs) e as mais rápidas em 256 MiB.
+**Interpretação do autor:** O host mais rápido depende do tamanho da cópia: `r nm("nFaixasLider")`. Em cópias pequenas, o tempo é quase só o custo fixo de cada chamada, e ganha quem tem a chamada mais barata; em cópias grandes, é quase só bytes divididos pela banda, e ganha quem tem o enlace mais largo. Por isso as AMD são as mais lentas em 1 KiB (`r nm("nTempoAMDUmKiBMin")` a `r nm("nTempoAMDUmKiBMax")` µs) e as mais rápidas em 256 MiB.
 
 ## 4b. Os 11 hosts no mesmo espaço, em tempo (F10, F8) e a vazão por tamanho (F5)
 
-Barras do mais rápido ao mais lento, a partir de zero, com o tempo escrito e quanto a mais que o 1º; vermelho = líder e hosts sem diferença detectada para ele (Welch, Holm nos 55 pares da condição). F8 mostra cada job como ponto; F5 é a varredura de tamanho, um painel por host, como nos benchmarks de transferência (Comm|Scope).
+Barras do mais rápido ao mais lento, a partir de zero, com o tempo escrito e quanto a mais que o 1º; vermelho = host mais rápido e hosts sem diferença detectada para ele (Welch, Holm nos 55 pares da condição). F8 mostra cada job como ponto; F5 é a varredura de tamanho, um painel por host, como nos benchmarks de transferência (Comm|Scope).
 
 ```{r competicao, out.width = "100%", echo = FALSE}
 fig("F10-tempo-3-tamanhos.png", "F8-competicao-pequeno.png", "F8-competicao-grande.png", "F5-vazao-por-tamanho.png")
 ```
 
-O 1º grupo (líder e hosts sem diferença detectada para ele) em cada tamanho, memória e direção, com K = 1: a resposta completa à pergunta "qual máquina copia mais rápido" (Tabela de líderes do relatório; tempo de cada host em todos os tamanhos no atlas do material complementar, `A10p-tempo-todos-tamanhos.pdf`).
+O 1º grupo (host mais rápido e hosts sem diferença detectada para ele) em cada tamanho, memória e direção, com K = 1: a resposta completa à pergunta "qual máquina copia mais rápido" (Tabela 7 do relatório; tempo de cada host em todos os tamanhos no atlas do material complementar, `A10p-tempo-todos-tamanhos.pdf`).
 
 ```{r lideres-todas}
 tab("tabela-lideres.csv") |> arrange(memoria != "pinned", direcao != "H2D", bytes) |> mutate(tamanho = ifelse(bytes >= 2^20, paste(bytes / 2^20, "MiB"), paste(bytes / 2^10, "KiB")), tempo_lider_us = v(tempo_lider_us, 2)) |>
@@ -175,7 +175,7 @@ tab("precisao-por-host.csv") |> knitr::kable(caption = "Meta de precisão (IC95%
 tab("precisao-falhas.csv") |> knitr::kable(digits = 3, caption = "Combinações fora da meta")
 ```
 
-**Interpretação do autor [REVISAR]:** Qual placa copia mais rápido: `r nm("nFaixasLider")`. O líder se distingue do 2º em `r nm("nLiderDistinguivel")` das 160 condições; nas outras `r nm("nLiderNaoDistinguivel")`, a diferença não foi detectada, o que não quer dizer que os dois sejam iguais. Nos tamanhos pequenos, a vantagem do líder vai de `r nm("nVantagemPequenosMin")` a `r nm("nVantagemPequenosMax")` µs. Das `r nm("nMetaFalhas")` combinações fora da meta de precisão, `r nm("nFalhasPrecisaoLider")` são 1º lugar: elas não mudam a resposta.
+**Interpretação do autor:** Qual placa copia mais rápido: `r nm("nFaixasLider")`. O 1º colocado se distingue do 2º em `r nm("nLiderDistinguivel")` das 160 condições; nas outras `r nm("nLiderNaoDistinguivel")`, a diferença não foi detectada, o que não quer dizer que os dois sejam iguais. Nos tamanhos pequenos, a vantagem do líder vai de `r nm("nVantagemPequenosMin")` a `r nm("nVantagemPequenosMax")` µs. Das `r nm("nMetaFalhas")` combinações fora da meta de precisão, `r nm("nFalhasPrecisaoLider")` são 1º lugar: elas não mudam a resposta.
 
 # 5. Variabilidade junto de cada média (Aula 20)
 
@@ -191,7 +191,7 @@ ggplot(central, aes(host, ifelse(tamanho == "1 KiB", us, us / 1000))) + geom_box
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-**Interpretação do autor [REVISAR]:** O boxplot mostra de uma vez a mediana, os quartis e os extremos de cada host, o que a média com IC não mostra. Mas ele esconde a forma: onde há dois picos, a caixa parece uma distribuição só. Por isso o histograma vem antes, e o boxplot fica ao lado dele, não no lugar.
+**Interpretação do autor:** O boxplot mostra de uma vez a mediana, os quartis e os extremos de cada host, o que a média com IC não mostra. Mas ele esconde a forma: onde há dois picos, a caixa parece uma distribuição só. Por isso o histograma vem antes, e o boxplot fica ao lado dele, não no lugar.
 
 ## 5b. Por que algumas condições têm dois picos (pergunta da E2; Aula 22: "várias modas indicam um parâmetro escondido")
 
@@ -210,7 +210,7 @@ tab("picos-exemplos.csv") |> select(host, memoria, direcao, bytes, k, J, frac_en
 fig("P1-picos-condicao-anterior.png", "P2-picos-entre-jobs.png")
 ```
 
-**Interpretação do autor [REVISAR]:** Os dois picos não invalidam a média: a ordem das condições é sorteada a cada repetição, então a cópia anterior se distribui igual entre hosts e jobs, e a média não ganha viés. O que muda é a leitura do tempo típico; por isso a mediana vai ao lado. Quando o pico depende de a cópia anterior ter sido grande, uma explicação possível é o estado deixado no sistema (caches, páginas ou o motor de cópia), mas isso não foi testado e fica como hipótese. Nas `r nm("nPicosSem")` combinações sem associação, os picos se alternam dentro do job e ficam declarados como não explicados.
+**Interpretação do autor:** Os dois picos não invalidam a média: a ordem das condições é sorteada a cada repetição, então a cópia anterior se distribui igual entre hosts e jobs, e a média não ganha viés. O que muda é a leitura do tempo típico; por isso a mediana vai ao lado. Quando o pico depende de a cópia anterior ter sido grande, uma explicação possível é o estado deixado no sistema (caches, páginas ou o motor de cópia), mas isso não foi testado e fica como hipótese. Nas `r nm("nPicosSem")` combinações sem associação, os picos se alternam dentro do job e ficam declarados como não explicados.
 
 # 6. Uma "configuração média" responderia? (anotação da aula de 16/11)
 
@@ -224,7 +224,7 @@ read_csv(p(file.path(params$tab, "configuracao-media.csv")), show_col_types = FA
 
 Em `r cm$sem_host_a_10pct_da_media` das `r cm$condicoes` condições nenhum host fica a ±10% do host médio.
 
-**Interpretação do autor [REVISAR]:** Uma configuração média descreveria uma máquina que não existe: em `r nm("nConfMediaSemHost")` das 160 condições, nenhum host real fica a ±10% do host médio. Como a pergunta é qual máquina copia mais rápido, a média dos hosts apagaria justamente a resposta.
+**Interpretação do autor:** Uma configuração média descreveria uma máquina que não existe: em `r nm("nConfMediaSemHost")` das 160 condições, nenhum host real fica a ±10% do host médio. Como a pergunta é qual máquina copia mais rápido, a média dos hosts apagaria justamente a resposta.
 
 # 6b. Comparar alternativas no mesmo job: pela diferença, nunca pela razão (Aula 21, blocking)
 
@@ -242,7 +242,7 @@ tab("contraste-memoria.csv") |> filter(k == 1, direcao == "H2D", bytes %in% c(10
 fig("G1-memoria-a-pequenos.png", "G1-memoria-b-grandes.png", "G2-direcao-b-grandes.png", "G3-granularidade-a-pequenos.png")
 ```
 
-**Interpretação do autor [REVISAR]:** A memória pinned compensa a partir de 64 KiB: em 256 MiB, economiza de `r nm("nGanhoPinnedHtwoDMin")` a `r nm("nGanhoPinnedHtwoDMax")` ms por cópia CPU→GPU. Até 16 KiB, nas NVIDIA, a pageable é mais rápida por `r nm("nPageableVenceMin")` a `r nm("nPageableVenceMax")` µs, então fixar memória para cópias pequenas não compensa. Dividir 1 KiB em 64 chamadas custa de `r nm("nFracUmKiBMin")` µs (`r nm("nFracUmKiBMinHost")`) a `r nm("nFracUmKiBMax")` ms (`r nm("nFracUmKiBMaxHost")`) a mais: cópias pequenas devem ser agrupadas. Com pageable, a direção importa, e no Grace2 a diferença vem da afinidade NUMA, não da GPU.
+**Interpretação do autor:** A memória pinned compensa a partir de 64 KiB: em 256 MiB, economiza de `r nm("nGanhoPinnedHtwoDMin")` a `r nm("nGanhoPinnedHtwoDMax")` ms por cópia CPU→GPU. Até 16 KiB, nas NVIDIA, a pageable é mais rápida por `r nm("nPageableVenceMin")` a `r nm("nPageableVenceMax")` µs, então fixar memória para cópias pequenas não compensa. Dividir 1 KiB em 64 chamadas custa de `r nm("nFracUmKiBMin")` µs (`r nm("nFracUmKiBMinHost")`) a `r nm("nFracUmKiBMax")` ms (`r nm("nFracUmKiBMaxHost")`) a mais: cópias pequenas devem ser agrupadas. Com pageable, a direção importa, e no Grace2 a diferença vem da afinidade NUMA, não da GPU.
 
 # 6c. Afinidade NUMA: o mesmo nó com a CPU local e com a CPU 0 (campanha de 01/11)
 
@@ -250,7 +250,7 @@ fig("G1-memoria-a-pequenos.png", "G1-memoria-b-grandes.png", "G2-direcao-b-grand
 tab("numa-diferencas-destaques.csv") |> knitr::kable(digits = 2, caption = "CPU 0 − CPU local (ms), por diferença no mesmo host")
 ```
 
-**Interpretação do autor [REVISAR]:** Com a CPU no soquete oposto ao da GPU, a cópia atravessa a ligação entre soquetes: no Grace2, a cópia pageable D2H de 256 MiB leva `r nm("nNumaPagCpuZeroGraceDois")` ms com a CPU 0, contra `r nm("nNumaPagLocalGraceDois")` ms com uma CPU do nó da GPU. A recomendação é prender o processo a uma CPU do nó NUMA da GPU. Nas campanhas, a CPU 0 ficou fixa em todos os hosts, e o efeito foi medido à parte e declarado.
+**Interpretação do autor:** Com a CPU no soquete oposto ao da GPU, a cópia atravessa a ligação entre soquetes: no Grace2, a cópia pageable D2H de 256 MiB leva `r nm("nNumaPagCpuZeroGraceDois")` ms com a CPU 0, contra `r nm("nNumaPagLocalGraceDois")` ms com uma CPU do nó da GPU. A recomendação é prender o processo a uma CPU do nó NUMA da GPU. Nas campanhas, a CPU 0 ficou fixa em todos os hosts, e o efeito foi medido à parte e declarado.
 
 # 7. Ficha de cada host e modelo de custo
 
@@ -258,7 +258,7 @@ tab("numa-diferencas-destaques.csv") |> knitr::kable(digits = 2, caption = "CPU 
 read_csv(p(file.path(params$tab, "ficha-hosts.csv")), show_col_types = FALSE) |> knitr::kable(digits = 3)
 ```
 
-**Interpretação do autor [REVISAR]:** α é quanto custa cada chamada a mais, e β é a banda que a cópia atinge quando o tamanho cresce; o tamanho n½ = (c0 + α)·β diz a partir de onde a cópia aproveita o enlace (`r nm("nNMeioMin")` a `r nm("nNMeioMax")`, conforme o host). Abaixo de n½, vale agrupar cópias; acima, vale olhar a banda. Este é o primeiro passo do modelo (3 parâmetros por configuração, seção 7a). Ele erra mais nas AMD (`r nm("nModErroAMDMin")`% a `r nm("nModErroAMDMax")`%), porque lá o custo por chamada muda com o tamanho do pedaço; o modelo final (seção 7b) incorpora isso.
+**Interpretação do autor:** α é quanto custa cada chamada a mais, e β é a banda que a cópia atinge quando o tamanho cresce; o tamanho n½ = (c0 + α)·β diz a partir de onde a cópia aproveita o enlace (`r nm("nNMeioMin")` a `r nm("nNMeioMax")`, conforme o host). Abaixo de n½, vale agrupar cópias; acima, vale olhar a banda. Este é o primeiro passo do modelo (3 parâmetros por configuração, seção 7a). Ele erra mais nas AMD (`r nm("nModErroAMDMin")`% a `r nm("nModErroAMDMax")`%), porque lá o custo por chamada muda com o tamanho do pedaço; o modelo final (seção 7b) incorpora isso.
 
 # 7a. Modelo linear revisto: IC, diagnóstico, host como fator e alocação de variação (Aulas 23, 24 e 25)
 
@@ -302,7 +302,7 @@ read_csv(p(file.path(params$tab, "modelo-pedaco-comparacao.csv")), show_col_type
 read_csv(p(file.path(params$tab, "custo-por-pedaco-faixas.csv")), show_col_types = FALSE) |> knitr::kable(digits = 2)
 ```
 
-**Interpretação do autor [REVISAR]:** Os resíduos do modelo de 3 parâmetros têm forma: agrupam-se por condição, com o mesmo sinal em jobs diferentes. Pela aula de 25/11, isso indica que falta um fator, que faltou controle ou que a forma está errada. Os cinco testes apontam para o fator que faltava, o tamanho do pedaço: não há tendência pela ordem dos jobs, a mesma forma aparece na campanha de 28/10 (correlação de `r nm("nPedReprodCor")`) e a previsão melhora ao incluí-lo. A interação com o host é necessária (AIC menor em `r nm("nModInteracaoAICMenor")` de 4 combinações), o que justifica ler o ranking condição a condição. O IC da média serve para comparar hosts; o intervalo de predição, para estimar a próxima cópia.
+**Interpretação do autor:** Os resíduos do modelo de 3 parâmetros têm forma: agrupam-se por condição, com o mesmo sinal em jobs diferentes. Pela aula de 25/11, isso indica que falta um fator, que faltou controle ou que a forma está errada. Os cinco testes apontam para o fator que faltava, o tamanho do pedaço: não há tendência pela ordem dos jobs, a mesma forma aparece na campanha de 28/10 (correlação de `r nm("nPedReprodCor")`) e a previsão melhora ao incluí-lo. A interação com o host é necessária (AIC menor em `r nm("nModInteracaoAICMenor")` de 4 combinações), o que justifica ler o ranking condição a condição. O IC da média serve para comparar hosts; o intervalo de predição, para estimar a próxima cópia.
 
 # 7b. O modelo do experimento (Aula 25, 30/11: "construir o modelo é o mais importante da disciplina")
 
@@ -397,7 +397,7 @@ tab("modelo-v5-coeficientes.csv") |> filter(host == "poti2", memoria == "pinned"
   knitr::kable(digits = 2, caption = "Coeficientes do escolhido com IC95% por bootstrap de jobs: exemplo Poti2, pinned, CPU→GPU")
 ```
 
-**Interpretação do autor [REVISAR]:** O modelo é t = Σ_s [B/K ∈ s]·(f_s + (K − 1)·n_s) + B/β(B), com a banda em 5 trechos (nós em 1, 4, 16 e 64 MiB): o custo da primeira chamada e o de cada chamada seguinte, que dependem do tamanho de cada pedaço, e os bytes divididos pela banda. O modelo só estatístico erra mais (`r nm("nMFErroAnovaUm")`% contra `r nm("nVCTeste")`%), mesmo com parâmetros de sobra, porque trata os tamanhos como categorias e não tem a forma física da cópia. Ter um custo por chamada para cada classe de pedaço muda a recomendação: o custo de dividir uma cópia depende do tamanho do pedaço, não só do número de chamadas. O modelo vale na faixa medida (1 KiB a 256 MiB, até 64 chamadas); a pior configuração é `r nm("nVCPiorConf")`, com `r nm("nVCPiorErro")`%, e a causa física do degrau não foi confirmada.
+**Interpretação do autor:** O modelo é t = Σ_s [B/K ∈ s]·(f_s + (K − 1)·n_s) + B/β(B), com a banda em 5 trechos (nós em 1, 4, 16 e 64 MiB): o custo da primeira chamada e o de cada chamada seguinte, que dependem do tamanho de cada pedaço, e os bytes divididos pela banda. O modelo só estatístico erra mais (`r nm("nMFErroAnovaUm")`% contra `r nm("nVCTeste")`%), mesmo com parâmetros de sobra, porque trata os tamanhos como categorias e não tem a forma física da cópia. Ter um custo por chamada para cada classe de pedaço muda a recomendação: o custo de dividir uma cópia depende do tamanho do pedaço, não só do número de chamadas. O modelo vale na faixa medida (1 KiB a 256 MiB, até 64 chamadas); a pior configuração é `r nm("nVCPiorConf")`, com `r nm("nVCPiorErro")`%, e a causa física do degrau não foi confirmada.
 
 # 7c. Testes registrados antes da coleta: o limiar do pedaço (A2) e as versões do benchmark (A6)
 
@@ -413,15 +413,15 @@ for (f in c(Sys.glob(p("manuscript/etapa3-campanha3/limiar-pedaco-20261126/limia
 
 Resultado registrado (`docs/ACHADOS-E3.md`, A2 e A6): P1 em 2 de 4 hosts, abaixo do critério, então a troca de caminho do driver fica **compatível, não confirmada**; P2 não se confirma (o degrau diminui, mas não some); no A/B, as duas versões dão o mesmo resultado no Poti2 e no Tupi4, então a causa é o nó, não o código.
 
-**Interpretação do autor [REVISAR]:** Um teste que não confirma a hipótese também ensina: impede de contar como causa uma explicação apenas plausível. A troca de mecanismo do driver ficou como compatível, não confirmada (`r nm("nLimiarPUmN")` de `r nm("nLimiarPUmTotal")` hosts NVIDIA, abaixo do critério de 3). O modelo com o pedaço continua melhor que o de 3 parâmetros porque o ganho é medido na previsão de jobs que o ajuste não viu, e isso não depende de conhecer a causa. A queda do Poti2 e do Tupi4 para `r nm("nVazaoFichaPotiDois")` GB/s veio do nó, não do código: as duas versões do benchmark mediram o mesmo no mesmo job.
+**Interpretação do autor:** Um teste que não confirma a hipótese também ensina: impede de contar como causa uma explicação apenas plausível. A troca de mecanismo do driver ficou como compatível, não confirmada (`r nm("nLimiarPUmN")` de `r nm("nLimiarPUmTotal")` hosts NVIDIA, abaixo do critério de 3). O modelo com o pedaço continua melhor que o de 3 parâmetros porque o ganho é medido na previsão de jobs que o ajuste não viu, e isso não depende de conhecer a causa. A queda do Poti2 e do Tupi4 para `r nm("nVazaoFichaPotiDois")` GB/s veio do nó, não do código: as duas versões do benchmark mediram o mesmo no mesmo job.
 
 # 8. Conclusão e recomendações
 
-**Take away [REVISAR]:** A máquina que copia mais rápido depende do tamanho da cópia (`r nm("nFaixasLider")`), e o modelo do experimento, t = Σ_s [B/K ∈ s]·(f_s + (K − 1)·n_s) + B/β(B), explica por quê: o custo de cada chamada, que depende do tamanho do pedaço, pesa nas cópias pequenas, e a banda, nas grandes. Ele prevê os jobs que não entraram no ajuste com erro mediano de `r nm("nVCTeste")`% (`r nm("nVCTesteNvidia")`% nas NVIDIA, `r nm("nVCTesteAmd")`% nas AMD), contra `r nm("nMFErroHockney")`% do modelo de Hockney de 3 parâmetros.
+**Take away:** A máquina que copia mais rápido depende do tamanho da cópia (`r nm("nFaixasLider")`), e o modelo do experimento, t = Σ_s [B/K ∈ s]·(f_s + (K − 1)·n_s) + B/β(B), explica por quê: o custo de cada chamada, que depende do tamanho do pedaço, pesa nas cópias pequenas, e a banda, nas grandes. Ele prevê os jobs que não entraram no ajuste com erro mediano de `r nm("nVCTeste")`% (`r nm("nVCTesteNvidia")`% nas NVIDIA, `r nm("nVCTesteAmd")`% nas AMD), contra `r nm("nMFErroHockney")`% do modelo de Hockney de 3 parâmetros.
 
-**Recomendações [REVISAR]:** (1) agrupe cópias pequenas: dividir 1 KiB em 64 chamadas custou de `r nm("nFracUmKiBMin")` µs a `r nm("nFracUmKiBMax")` ms a mais (diferença no mesmo job, IC95% por host em `contrastes-*.csv`); (2) use memória pinned a partir de 64 KiB: em 256 MiB, ela economizou de `r nm("nGanhoPinnedHtwoDMin")` a `r nm("nGanhoPinnedHtwoDMax")` ms por cópia CPU→GPU (IC95% por host na ficha, seção 7); (3) prenda o processo a uma CPU do nó NUMA da GPU: no Grace2, a cópia pageable D2H de 256 MiB caiu de `r nm("nNumaPagCpuZeroGraceDois")` para `r nm("nNumaPagLocalGraceDois")` ms.
+**Recomendações:** (1) agrupe cópias pequenas: dividir 1 KiB em 64 chamadas custou de `r nm("nFracUmKiBMin")` µs a `r nm("nFracUmKiBMax")` ms a mais (diferença no mesmo job, IC95% por host em `contrastes-*.csv`); (2) use memória pinned a partir de 64 KiB: em 256 MiB, ela economizou de `r nm("nGanhoPinnedHtwoDMin")` a `r nm("nGanhoPinnedHtwoDMax")` ms por cópia CPU→GPU (IC95% por host na ficha, seção 7); (3) prenda o processo a uma CPU do nó NUMA da GPU: no Grace2, a cópia pageable D2H de 256 MiB caiu de `r nm("nNumaPagCpuZeroGraceDois")` para `r nm("nNumaPagLocalGraceDois")` ms.
 
-**Limitações [REVISAR]:** as comparações entre máquinas são de sistemas completos (GPU, CPU, enlace e driver mudam juntos), então mostram associação, não causa; Saúde e Blaise derivam dentro do job e reprovam mais; as caudas e os dois picos pedem a mediana ao lado da média; Poti2 e Tupi4 entregam menos que em 28/10 por causa do nó, e a posição deles vale para o estado atual; a causa do degrau do custo por chamada não foi confirmada.
+**Limitações:** as comparações entre máquinas são de sistemas completos (GPU, CPU, enlace e driver mudam juntos), então mostram associação, não causa; Saúde e Blaise derivam dentro do job e reprovam mais; as caudas e os dois picos pedem a mediana ao lado da média; Poti2 e Tupi4 entregam menos que em 28/10 por causa do nó, e a posição deles vale para o estado atual; a causa do degrau do custo por chamada não foi confirmada.
 
 # 9. Reprodução
 

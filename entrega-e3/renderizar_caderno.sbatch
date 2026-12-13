@@ -6,6 +6,7 @@
 #SBATCH --partition=shared
 #SBATCH --time=01:00:00
 #SBATCH --mem=8G
+#SBATCH --exclude=bali2
 #SBATCH --output=logs-r/caderno-%j.log
 set -euo pipefail
 NOME=$(basename "$(cat entrega-e3/CAMPANHA-FINAL.txt)"); DADOS=entrega-e3/dados/$NOME
