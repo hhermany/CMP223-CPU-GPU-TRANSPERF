@@ -38,9 +38,7 @@ from pathlib import Path
 r = Path(sys.argv[1]); refs = set()
 for t in r.glob('**/*.tex'):
     refs |= set(re.findall(r'figuras/[\w./-]+', t.read_text(errors='replace')))
-# Um caminho que termina em '-' vem de uma macro (\\figtamanho, \\figgeracao: figuras/e3/B1-tamanho-#1.pdf): vale como prefixo
-cit = lambda c: c in refs or any(x.endswith('-') and c.startswith(x) for x in refs)
-fora = [f for f in (r / 'figuras').rglob('*') if f.is_file() and not cit(str(f.relative_to(r)))]
+fora = [f for f in (r / 'figuras').rglob('*') if f.is_file() and str(f.relative_to(r)) not in refs]
 for f in fora: f.unlink()
 print(f'figuras do relatório: {sum(1 for f in (r / "figuras").rglob("*") if f.is_file())} no pacote, {len(fora)} não citadas (estão no histórico listado)')
 F
