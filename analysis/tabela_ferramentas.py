@@ -117,39 +117,63 @@ def main():
     acm = re.search(r'v(\d+\.\d+) Typesetting', a.cls.read_text(errors='replace'))
     maior_arq = max(arq, key=lambda v: len(arq[v]))
     so_arq = ', '.join(f'{v} no {", ".join(cap(h) for h in hs)}' for v, hs in arq.items() if v != maior_arq) or maior_arq
-    clangs = sorted({v for h in hosts if hip(h) for v in por_host[h]['clang']}, key=int)
-    linhas = [
-        ('Medição', 'CUDA (nvcc)', junta(agrupa('versao', cuda)), f'benchmark NVIDIA; host: {", ".join(ccbin)}'),
-        ('Medição', 'HIP (hipcc)', 'ROCm ' + junta(agrupa('versao', hip)), f'benchmark AMD; clang {" e ".join(clangs)}'),
-        ('Medição', 'Compilação', ' | '.join(opcoes), 'iguais em todos os jobs'),
-        ('Medição', 'Linux', junta_demais(agrupa('kernel')) + f'; glibc {", ".join(glibc)}', f'Debian; {so_arq}'),
-        ('Execução', 'Slurm', slurm, 'jobs de medição e de análise'),
-        ('Análise', 'Guix (canal)', f'commit {pk["guix"]}', 'pack igual em qualquer nó'),
-        ('Análise', 'R', pk['r'], 'sumários, figuras, modelo'),
-        ('Análise', 'tidyverse', f'dplyr {pk["r-dplyr"]}, tidyr {pk["r-tidyr"]}, readr {pk["r-readr"]}, purrr {pk["r-purrr"]}, ggplot2 {pk["r-ggplot2"]}',
-         'dados e gráficos'),
-        ('Análise', 'Caderno', f'rmarkdown {pk["r-rmarkdown"]}, knitr {pk["r-knitr"]}, pandoc {pk["pandoc"]}', 'código, resultado e texto'),
-        ('Análise', 'Python 3', f'{junta_demais(agrupa("python"))}; build: {sys.version.split()[0]}',
-         'workload e verificação'),
-        ('Registro', 'Git', git, 'código, planos e texto'),
-        ('Registro', 'acmart (LaTeX)', acm.group(1) if acm else '', 'template do relatório'),
+    def por_versao(campo, filtro=lambda h: True):
+        """[(versão, 'Host1, Host2'), ...] em ordem crescente de versão; o grupo maior vira 'demais' se houver outros."""
+        g = agrupa(campo, filtro)
+        chave = lambda s: [int(x) for x in re.findall(r'\d+', s)]
+        maior = max(g, key=lambda v: len(g[v])) if len(g) > 1 else None
+        return [(v, 'demais' if v == maior and len(g[v]) > 5 else ', '.join(cap(h) for h in hs))
+                for v, hs in sorted(g.items(), key=lambda kv: chave(kv[0]))]
+    clang_por_rocm = {}
+    for h in hosts:
+        if hip(h):
+            for v in por_host[h]['versao']:
+                clang_por_rocm[v] = sorted(por_host[h]['clang'])
+    # Uma linha por versão (autor, 12/12): a ferramenta e o papel só na 1ª linha de cada ferramenta.
+    linhas = []   # (fase, ferramenta, versão, onde, papel)
+    for n, (v, onde) in enumerate(por_versao('versao', cuda)):
+        linhas.append(('Medição', 'CUDA (nvcc)' if n == 0 else '', v, onde, f'benchmark NVIDIA; host {", ".join(ccbin)}' if n == 0 else ''))
+    for n, (v, onde) in enumerate(por_versao('versao', hip)):
+        linhas.append(('Medição', 'HIP (hipcc)' if n == 0 else '', f'ROCm {v} (AMD clang {", ".join(clang_por_rocm.get(v, []))})', onde,
+                       'benchmark AMD' if n == 0 else ''))
+    linhas.append(('Medição', 'Opções de compilação', ' '.join(opcoes), 'todos', 'iguais em todos os jobs'))
+    for n, (v, onde) in enumerate(por_versao('kernel')):
+        linhas.append(('Medição', 'Linux' if n == 0 else '', v, onde, f'Debian, glibc {", ".join(glibc)}; {so_arq}' if n == 0 else ''))
+    for n, (v, onde) in enumerate(por_versao('python')):
+        linhas.append(('Medição', 'Python 3' if n == 0 else '', v, onde, 'workload e verificação no nó' if n == 0 else ''))
+    linhas += [
+        ('Análise', 'Slurm', slurm, 'nó do build', 'jobs de medição e de análise'),
+        ('Análise', 'Guix (canal)', f'commit {pk["guix"]}', 'pack de análise', 'mesmas versões em qualquer nó'),
+        ('Análise', 'R', pk['r'], 'pack de análise', 'sumários, figuras, modelo'),
+        ('Análise', 'dplyr, tidyr', f'{pk["r-dplyr"]}, {pk["r-tidyr"]}', 'pack de análise', 'manipulação dos dados'),
+        ('Análise', 'readr, purrr', f'{pk["r-readr"]}, {pk["r-purrr"]}', 'pack de análise', 'leitura e ajustes em série'),
+        ('Análise', 'ggplot2', pk['r-ggplot2'], 'pack de análise', 'gráficos'),
+        ('Análise', 'rmarkdown, knitr', f'{pk["r-rmarkdown"]}, {pk["r-knitr"]}', 'pack de análise', 'caderno do experimento'),
+        ('Análise', 'pandoc', pk['pandoc'], 'pack de análise', 'conversão do caderno'),
+        ('Análise', 'Python 3', sys.version.split()[0], 'nó do build', 'verificação, tabelas, auditoria'),
+        ('Registro', 'Git', git, 'repositório', 'código, planos, dados e texto'),
+        ('Registro', 'acmart (LaTeX)', acm.group(1) if acm else '', 'relatório', 'template ACM'),
     ]
     a.csv.parent.mkdir(parents=True, exist_ok=True)
     with open(a.csv, 'w', newline='', encoding='utf-8') as fh:
-        w = csv.writer(fh); w.writerow(['fase', 'ferramenta', 'versao', 'papel'])
+        w = csv.writer(fh); w.writerow(['fase', 'ferramenta', 'versao', 'onde', 'papel'])
         w.writerows(linhas)
+    nomes = {'Medição': 'Medição (em cada job, no nó)', 'Análise': 'Análise (build no Slurm)', 'Registro': 'Registro'}
     out = ['% Gerado por analysis/tabela_ferramentas.py a partir dos registros de todos os jobs completos da campanha e do pack Guix. Não editar à mão.',
-           r'\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.53\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}',
-           r'\toprule', r'Ferramenta & Versão & Papel \\ \midrule']
+           r'\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}',
+           r'\toprule', r'Ferramenta & Versão & Onde & Papel \\']
     fase_ant = None
-    for fase, ferr, ver, papel in linhas:   # um bloco por fase (medição, execução, análise, registro)
-        if fase_ant and fase != fase_ant:
+    for fase, ferr, ver, onde, papel in linhas:
+        if fase != fase_ant:
+            out.append(r'\midrule' if fase_ant is None else r'\midrule')
+            out.append(r'\multicolumn{4}{@{}l}{\textit{' + nomes[fase] + r'}} \\')
+        elif ferr and fase == 'Medição':
             out.append(r'\addlinespace[2pt]')
-        out.append(f'{tex(ferr)} & {tex(ver)} & {tex(papel)} \\\\')
+        out.append(f'{tex(ferr)} & {tex(ver)} & {tex(onde)} & {tex(papel)} \\\\')
         fase_ant = fase
     out += [r'\bottomrule', r'\end{tabular}']
     a.tex.write_text('\n'.join(out) + '\n', encoding='utf-8')
-    vazios = [l[1] for l in linhas if not l[2]]
+    vazios = [l[1] for l in linhas if l[1] and not l[2]]
     print('FERRAMENTAS_OK' if not vazios else f'FERRAMENTAS_INCOMPLETA {vazios}', sum(njobs.values()), 'jobs')
 
 

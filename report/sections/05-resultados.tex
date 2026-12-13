@@ -36,7 +36,7 @@ A Figura~\ref{fig:banda} mostra o throughput efetivo pelo tamanho total. Ele cre
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{figuras/e3/F5-vazao-por-tamanho.pdf}
-\caption{Throughput efetivo (B/T) por tamanho, K = 1, por memória e direção, com IC95\% entre jobs. Escala comum, a partir de zero; tamanho como categoria ordenada. Hosts do pior para o melhor enlace.}
+\caption{Gráfico de linhas. Throughput efetivo (B/T) por tamanho, K = 1, por memória e direção, com IC95\% entre jobs. Escala comum, a partir de zero; tamanho como categoria. Hosts do pior para o melhor enlace.}
 \label{fig:banda}
 \end{figure}
 
@@ -58,13 +58,13 @@ Com memória pageable, a CPU copia os dados por um buffer intermediário antes d
 
 \begin{figure}[H]
 \includegraphics[width=\linewidth,height=0.53\textheight,keepaspectratio]{figuras/e3/G1-memoria-a-pequenos.pdf}
-\caption{Cópias pequenas: diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$ medida no mesmo job, K = 1, de 1~KiB a 256~KiB, média e IC95\% entre jobs. Acima de zero, a pinned é mais rápida. Eixo y em $\mu$s, escala própria por host, zero marcado.}
+\caption{Gráfico de linhas. Cópias pequenas: diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$ medida no mesmo job, K = 1, de 1~KiB a 256~KiB, média e IC95\% entre jobs. Acima de zero, pinned é mais rápida. Eixo em $\mu$s, escala por host.}
 \label{fig:pinned}
 \end{figure}
 
 \begin{figure}[H]
 \includegraphics[width=\linewidth,height=0.53\textheight,keepaspectratio]{figuras/e3/G1-memoria-b-grandes.pdf}
-\caption{Cópias grandes: diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$ medida no mesmo job, K = 1, de 1~MiB a 256~MiB; mesmas convenções da Figura~\ref{fig:pinned} (acima de zero, a pinned é mais rápida). Eixo y em ms, com escala própria por host.}
+\caption{Gráfico de linhas. Cópias grandes: diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$ medida no mesmo job, K = 1, de 1~MiB a 256~MiB; mesmas convenções da Figura~\ref{fig:pinned} (acima de zero, pinned é mais rápida). Eixo em ms, escala por host.}
 \label{fig:pinnedb}
 \end{figure}
 
@@ -73,20 +73,20 @@ Dividir o mesmo tamanho total em mais chamadas é mais lento em \nContrasteGranu
 
 \begin{figure}[H]
 \includegraphics[width=\linewidth]{figuras/e3/G3-granularidade-a-pequenos.pdf}
-\caption{Diferença $t(K) - t(1)$ para o mesmo tamanho total, medida no mesmo job; pinned, H2D, de 1~KiB a 256~KiB, com média e IC95\% entre jobs aprovados. Eixo y em $\mu$s, com escala própria por host.}
+\caption{Gráfico de linhas. Diferença $t(K) - t(1)$ para o mesmo tamanho total, medida no mesmo job; pinned, H2D, de 1~KiB a 256~KiB, média e IC95\% entre jobs aprovados. Eixo em $\mu$s, escala própria por host.}
 \label{fig:frac}
 \end{figure}
 
 \paragraph{O custo de cada chamada depende do tamanho do pedaço.} O acréscimo por chamada adicional, $[t(K) - t(1)]/(K-1)$, medido no mesmo job, muda com o pedaço B/K (Figura~\ref{fig:pedaco}). Nas NVIDIA, vai de \nPedacoNVIDIAPequenoMin{}--\nPedacoNVIDIAPequenoMax~$\mu$s com pedaços de até 1~KiB a \nPedacoNVIDIAGrandeMin{}--\nPedacoNVIDIAGrandeMax~$\mu$s com pedaços de 256~KiB ou mais; nas AMD, cai a partir de 64~KiB. Não é ruído: o perfil se repete na campanha de 28/10, com correlação de \nPedReprodCor. A causa física não foi confirmada. O teste registrado antes da coleta achou o salto na faixa prevista em \nLimiarPUmN{} de \nLimiarPUmTotal{} hosts NVIDIA, abaixo do critério de 3 de 4, e nas AMD desligar o motor de DMA não eliminou o degrau (Seção~\ref{C-sec:pedaco-detalhe}). Daí vem o termo por classe de pedaço do modelo final.
 
-\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{figuras/e3/G4-custo-por-pedaco-a-htod.pdf}\caption{Acréscimo por chamada adicional, $[t(K) - t(1)]/(K-1)$, pelo tamanho de cada pedaço B/K (pinned, CPU$\rightarrow$GPU; diferença no mesmo job, IC95\% entre jobs aprovados). O modelo de Hockney supõe esse valor constante; o final o deixa variar. A versão GPU$\rightarrow$CPU está no caderno de laboratório do pacote.}\label{fig:pedaco}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{figuras/e3/G4-custo-por-pedaco-a-htod.pdf}\caption{Gráfico de linhas. Acréscimo por chamada adicional, $[t(K) - t(1)]/(K-1)$, pelo tamanho de cada pedaço B/K (pinned, CPU$\rightarrow$GPU; diferença no mesmo job, IC95\% entre jobs aprovados). O modelo de Hockney supõe esse valor constante; o final o deixa variar. A versão GPU$\rightarrow$CPU está no caderno do pacote.}\label{fig:pedaco}\end{figure}
 
 \subsection{Direção}\label{sec:direcao}
 A direção explica no máximo \nAlocDMax\% da variação, mas tem efeito sistemático nos grandes (Figura~\ref{fig:direcao}; diferença $t_{\mathrm{D2H}} - t_{\mathrm{H2D}}$ no mesmo job). Com memória pinned, em 256~MiB, D2H é mais rápido em \nDirPinnedDtwoHMaisRapido{} das \nDirPinnedNVIDIAxSeis{} configurações NVIDIA x86; nessas oito, $t_{\mathrm{H2D}} - t_{\mathrm{D2H}}$ vai de \nDirPinnedMin{} a \nDirPinnedMax~ms. Com memória pageable, a direção depende do host: em 256~MiB, a diferença D2H $-$ H2D vai de \nDirPageableLista. No Grace2, a assimetria vem da afinidade: com uma CPU do nó da GPU, a cópia D2H de 256~MiB leva \nNumaPagLocalGraceDois~ms, contra \nNumaPagCpuZeroGraceDois~ms com a CPU 0 (Seção~\ref{sec:ambiente}). Com pageable, não se deve supor custos iguais nos dois sentidos.
 
 \begin{figure}[H]
 \includegraphics[width=\linewidth]{figuras/e3/G2-direcao-b-grandes.pdf}
-\caption{Diferença $t_{\mathrm{D2H}} - t_{\mathrm{H2D}}$ medida no mesmo job, K = 1, de 1~MiB a 256~MiB, média e IC95\% entre jobs aprovados. Acima de zero, CPU$\rightarrow$GPU é mais rápida. Eixo y em ms, escala própria por host, zero marcado.}
+\caption{Gráfico de linhas. Diferença $t_{\mathrm{D2H}} - t_{\mathrm{H2D}}$ medida no mesmo job, K = 1, de 1~MiB a 256~MiB, média e IC95\% entre jobs aprovados. Acima de zero, CPU$\rightarrow$GPU é mais rápida. Eixo em ms, escala própria por host.}
 \label{fig:direcao}
 \end{figure}
 
@@ -99,7 +99,7 @@ Qual equação explica o tempo de uma cópia a partir dos fatores, com o menor n
 
 \begin{figure}[H]
 \includegraphics[width=\linewidth]{figuras/e3/M7-alocacao-variacao.pdf}
-\caption{Alocação da variação do logaritmo do tempo no fatorial B $\times$ M $\times$ D $\times$ K, por configuração (campanha final, jobs aprovados): soma de quadrados de cada grupo de termos como porcentagem da soma total, sobre o logaritmo das médias de job, com os quatro fatores categóricos. Os termos com M ou D estão somados, com as interações deles; o resíduo inclui a variação entre jobs. Eixo de 0 a 100\%: quanto mais longa a faixa, mais variação o termo explica dentro da faixa de níveis estudada. O log natural do tempo trata a variação que cresce com o tempo (Aula~25) e põe efeitos em $\mu$s e em ms na mesma escala; o eixo em si é linear.}
+\caption{Gráfico de barras empilhadas. Alocação da variação do logaritmo do tempo no fatorial B $\times$ M $\times$ D $\times$ K, por configuração (campanha final, jobs aprovados): soma de quadrados de cada grupo de termos como porcentagem da soma total, sobre o logaritmo das médias de job, com os quatro fatores categóricos. Os termos com M ou D estão somados, com as interações deles; o resíduo inclui a variação entre jobs. Eixo de 0 a 100\%: quanto mais longa a faixa, mais variação o termo explica nos níveis estudados. O log do tempo trata a variação que cresce com o tempo (Aula~25) e põe efeitos em $\mu$s e em ms na mesma escala; o eixo em si é linear.}
 \label{fig:alocacao}
 \end{figure}
 
@@ -115,6 +115,6 @@ Dois cuidados limitam essa conclusão. A família escolhida entrou no protocolo 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figuras/e3/M9-escolha-do-modelo.pdf}
-\caption{Escolha do modelo: erro relativo de previsão nas \nMFLinhasRetidas{} médias de job que não entraram no ajuste, a mesma população para todos os modelos. Azul: mediana, com IC95\% por bootstrap de jobs, e total de parâmetros; ponto cinza: mediana de uma configuração host $\times$ memória $\times$ direção. O eixo começa em zero.}
+\caption{Gráfico de pontos. Escolha do modelo: erro relativo de previsão nas \nMFLinhasRetidas{} médias de job fora do ajuste, a mesma população para todos os modelos. Azul: mediana, com IC95\% por bootstrap de jobs, e total de parâmetros; cinza: mediana de uma configuração host $\times$ memória $\times$ direção. Eixo a partir de zero.}
 \label{fig:escolha-modelo}
 \end{figure}

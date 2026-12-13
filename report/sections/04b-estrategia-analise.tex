@@ -5,7 +5,7 @@ A análise é a segunda fase do processo de Pinto, Nesi e Schnorr~\cite{pinto202
 \caption{Passos da análise, na ordem em que o build os executa. Todos usam só os jobs aprovados.}
 \label{tab:estrategia}
 \tabelacheia
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}}
 \toprule
 Passo & Pergunta & Método e critério & Script \\
 \midrule
@@ -14,7 +14,7 @@ Forma & Que medida resume a condição? & Histograma de todas as medidas antes d
 Estimativa & Quanto tempo leva cada condição? & Média das médias de job; IC95\% t com $J-1$ graus de liberdade; meta $h \le 5\%$ & \texttt{sumarios.R} \\
 Entre hosts & Qual host copia mais rápido? & Welch nas médias de job; Holm nos 55 pares de hosts de cada condição; 1º grupo & \texttt{sumarios.R} \\
 Dentro do host & Quanto muda o tempo com M, D e K? & Diferença B $-$ A no mesmo job, com IC95\% entre jobs; nunca razão & \texttt{contrastes.R} \\
-Robustez & A conclusão depende de um job, da exclusão ou do aquecimento? & Retirada de um job por vez; lag~1 entre médias de job; aprovados $\times$ todos; sem a 1ª repetição; campanha de 28/10 & \texttt{robustez.R}, \texttt{sensibilidade\_aprovados.R}, \texttt{aquecimento.R} \\
+Robustez & A conclusão depende de um job, da exclusão ou do aquecimento? & Retirada de um job por vez; lag~1 entre médias de job; aprovados $\times$ todos; sem a 1ª repetição; campanha de 28/10 & \texttt{robustez.R}, \texttt{sensibilidade\_\allowbreak aprovados.R}, \texttt{aquecimento.R} \\
 Modelo & Que equação explica o tempo? & Alocação de variação em $\log t$; mínimos quadrados ponderados com restrições físicas; seleção por protocolo registrado; teste em jobs fora do ajuste & \texttt{modelo\_final.R}, \texttt{modelo\_v5.R}, \texttt{validacao\_modelo.R} \\
 \bottomrule
 \end{tabular}

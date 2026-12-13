@@ -20,7 +20,7 @@ com $\eta_{\mathrm{enc}} = 8/10$ em Gen2 e $128/130$ em Gen3 e Gen4~\cite{pcisig
 A Tabela~\ref{tab:ambiente} resume as onze configurações, a partir dos registros de cada job. Todas as coletas foram jobs Slurm com nó exclusivo e uma GPU, nenhuma no nó de acesso, com o processo preso à CPU 0 (nó NUMA 0); em Cidia, Hype5, Draco3 e Grace2 a GPU está no outro soquete. Esse efeito foi medido à parte, com regra registrada antes: em pinned com B $\ge$ 4~MiB, a CPU 0 deixou as cópias \nNumaPinnedRelCidia\% mais lentas no Cidia e \nNumaPinnedRelHypeCinco\% no Hype5; em pageable D2H de 256~MiB, a cópia leva \nNumaPagDifGraceDois~ms a mais no Grace2. O estado de CPU e GPU foi lido em cada job e não variou dentro de um host (material complementar, Seção~\ref{C-sec:ambiente-detalhe}). As configurações diferem ao mesmo tempo em CPU, enlace, driver, runtime e GPU; compará-las é comparar sistemas completos, e não GPUs isoladas.
 
 \begin{table}[H]
-\caption{Configurações medidas, do pior para o melhor enlace. Enlace PCIe da GPU usada, lido após o job (sysfs; no Cidia, nvidia-smi), com o máximo quando difere. NUMA: nó da GPU nos hosts com dois soquetes.}
+\caption{Configurações medidas, do pior para o melhor enlace. GPU: modelo lido em cada job (nvidia-smi; nas AMD, amd-smi ou rocm-smi; no Sirius, pelo SKU, igual ao do Lunaris), o mesmo em todos os jobs e no Slurm. No Hype5, o job usa uma das duas GPUs da placa K80. Enlace PCIe da GPU usada, lido após o job (sysfs; no Cidia, nvidia-smi), com o máximo quando difere. NUMA: nó da GPU nos hosts com dois soquetes.}
 \label{tab:ambiente}
 \tabelacheia
 \input{tabelas/ambiente.tex}
@@ -50,7 +50,7 @@ Seguimos a fase de controle e coleta de Pinto, Nesi e Schnorr~\cite{pinto2020con
 Como pede Schnorr~\cite{schnorr2026analise}, a Tabela~\ref{tab:ferramentas} registra as versões exatas de compiladores, opções e bibliotecas, lidas dos registros dos jobs da campanha final e do ambiente de análise, e não digitadas. A medição usa o toolkit de cada nó, compatível com o driver da GPU; por isso a versão muda entre os hosts (Tabela~\ref{tab:ambiente}). A análise roda num único pack Guix, construído a partir de um commit fixo do canal, com exatamente as mesmas versões em qualquer nó (ver a seção Reprodutibilidade, ao fim).
 
 \begin{table}[H]
-\caption{Ferramentas e versões, lidas dos registros de todos os jobs, do pack Guix e do build.}
+\caption{Ferramentas e versões usadas, lidas dos registros de todos os jobs, do pack Guix e do build. Uma linha por versão; o nome da ferramenta e o papel ficam só na primeira linha de cada ferramenta.}
 \label{tab:ferramentas}
 \tabelacheia
 \input{tabelas/ferramentas.tex}

@@ -1,19 +1,41 @@
 \subsection{Qual host copia mais rápido}\label{sec:ranking}
 Para cada uma das 160 condições, ordenamos os onze hosts pela média do tempo de uma transferência, com a média de cada job como unidade e IC95\% t com $J-1$ graus de liberdade. Não há pareamento entre hosts: os jobs de hosts diferentes rodaram em momentos diferentes e com $J$ diferente, e por isso as comparações entre hosts são observacionais, e não experimentais.
 
-A Figura~\ref{fig:ranking} mostra o tempo de cada host em três tamanhos (4~KiB, 1~MiB e 256~MiB), da CPU para a GPU, com uma chamada. A memória pinned está em cima e a pageable embaixo, na mesma escala para o mesmo tamanho. O host mais rápido depende do tamanho da cópia e também da memória. Com pinned: \nFaixasLider. Com pageable: \nFaixasLiderPag. Em 1~KiB, com pinned, o líder (\nLiderUmKiB) leva \nTempoLiderUmKiB{} $\pm$ \nSemiLiderUmKiB~$\mu$s; em 256~MiB, o líder (\nLiderDuzentosMiB) leva \nTempoLiderDuzentosMiB~ms, cerca de \nVazaoLiderDuzentosMiB~GB/s. Até 1~MiB, a vantagem do líder sobre o segundo colocado é pequena, de \nVantagemPequenosMin{} a \nVantagemPequenosMax~$\mu$s. A Tabela~\ref{tab:lideres} completa a resposta nos 10 tamanhos e nas duas direções; da GPU para a CPU com pinned, por exemplo: \nFaixasLiderPinDtoH. O tempo de cada host em todos os tamanhos, nas quatro combinações de memória e direção, está no atlas do material complementar (Seção~\ref{C-sec:atlas}).
+As Figuras~\ref{fig:ranking} a~\ref{fig:ranking-pag-d2h} são o ranking dos onze hosts nos 10 tamanhos, com uma chamada (K = 1), uma figura para cada combinação de memória e direção. Em cada painel, os hosts vão do mais rápido (no topo) ao mais lento, com o tempo médio escrito e, entre parênteses, quanto tempo a mais que o 1º colocado. O host mais rápido depende do tamanho da cópia e também da memória. Com pinned: \nFaixasLider. Com pageable: \nFaixasLiderPag. Em 1~KiB, com pinned, o líder (\nLiderUmKiB) leva \nTempoLiderUmKiB{} $\pm$ \nSemiLiderUmKiB~$\mu$s; em 256~MiB, o líder (\nLiderDuzentosMiB) leva \nTempoLiderDuzentosMiB~ms, cerca de \nVazaoLiderDuzentosMiB~GB/s. Até 1~MiB, a vantagem do líder sobre o 2º colocado é pequena, de \nVantagemPequenosMin{} a \nVantagemPequenosMax~$\mu$s. Da GPU para a CPU com pinned: \nFaixasLiderPinDtoH. O ranking com K = 4, 16 e 64 está no material complementar (Seção~\ref{C-sec:atlas}).
 
+\newcommand{\legendaranking}{Hosts do mais rápido (topo) ao mais lento; texto = tempo médio e, entre parênteses, quanto a mais que o 1º. Barra = média das médias de job; traço = IC95\%; pontos = cada job. Azul = 1º grupo: líder e hosts sem diferença detectada para ele (Welch nas médias de job, Holm nos 55 pares). Cada painel na sua escala, a partir de zero.}
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{figuras/e3/F10-tempo-3-tamanhos.pdf}
-\caption{Quanto tempo cada host leva para copiar da CPU para a GPU (K = 1) em três tamanhos, com memória pinned (em cima) e pageable (embaixo): barras do mais rápido ao mais lento, a partir de zero, com o tempo médio escrito e, entre parênteses, quanto tempo a mais que o 1º da mesma memória; o mesmo tamanho tem a mesma escala nas duas memórias. Barra = média das médias de job (jobs aprovados); traço = IC95\%; pontos = cada job. Azul = líder e hosts sem diferença detectada para ele (Welch, Holm nos 55 pares da condição). Os 10 tamanhos, nas quatro combinações de memória e direção: Seção~\ref{C-sec:atlas} do material complementar.}
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/F11-ranking-pinned-H2D-K1.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pinned, CPU$\rightarrow$GPU, K = 1. \legendaranking}
 \label{fig:ranking}
 \end{figure}
 
-No conjunto das 160 condições, os primeiros lugares ficam assim: \nLideresLista. \nNuncaLideramLista{} não ficam em 1º em nenhuma condição. Para decidir se o líder é de fato mais rápido, comparamos os 55 pares de hosts de cada condição pelo teste de Welch, com a correção de Holm para as 55 comparações. O líder se distingue do segundo colocado em \nLiderDistinguivel{} das 160 condições. Nas outras \nLiderNaoDistinguivel, a diferença não foi detectada, o que não prova que os dois sejam iguais. Chamamos de 1º grupo o líder mais os hosts sem diferença detectada para ele. Em 1~KiB, as duas GPUs AMD (Lunaris e Sirius, RX 7900 XT) levam de \nTempoAMDUmKiBMin{} a \nTempoAMDUmKiBMax~$\mu$s, contra \nTempoLiderUmKiB~$\mu$s do líder (\nLiderUmKiB), embora liderem nos tamanhos grandes.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/F11-ranking-pageable-H2D-K1.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pageable, CPU$\rightarrow$GPU, K = 1. \legendaranking}
+\label{fig:ranking-pag-h2d}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/F11-ranking-pinned-D2H-K1.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pinned, GPU$\rightarrow$CPU, K = 1. \legendaranking}
+\label{fig:ranking-pin-d2h}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/F11-ranking-pageable-D2H-K1.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pageable, GPU$\rightarrow$CPU, K = 1. \legendaranking}
+\label{fig:ranking-pag-d2h}
+\end{figure}
+
+No conjunto das 160 condições, os primeiros lugares ficam assim: \nLideresLista. \nNuncaLideramLista{} não ficam em 1º em nenhuma condição. Para decidir se o líder é de fato mais rápido, comparamos os 55 pares de hosts de cada condição pelo teste de Welch, com a correção de Holm para as 55 comparações. O líder se distingue do segundo colocado em \nLiderDistinguivel{} das 160 condições. Nas outras \nLiderNaoDistinguivel, a diferença não foi detectada, o que não prova que os dois sejam iguais. Chamamos de 1º grupo o líder mais os hosts sem diferença detectada para ele. Em 1~KiB, as duas GPUs AMD (Lunaris e Sirius, RX 7900 XT) levam de \nTempoAMDUmKiBMin{} a \nTempoAMDUmKiBMax~$\mu$s, contra \nTempoLiderUmKiB~$\mu$s do líder (\nLiderUmKiB), embora liderem nos tamanhos grandes. A Tabela~\ref{tab:lideres} resume o 1º grupo de cada tamanho, memória e direção, com o líder em negrito.
 
 \begin{table}[H]
-\caption{O 1º grupo em cada tamanho, memória e direção (K = 1): o líder (negrito) e os hosts sem diferença detectada para ele (Welch nas médias de job, Holm nos 55 pares). Jobs aprovados, campanha final.}
+\caption{O 1º grupo em cada tamanho, memória e direção (K = 1), resumo das Figuras~\ref{fig:ranking} a~\ref{fig:ranking-pag-d2h}. Em negrito, o líder: o host com o menor tempo médio. Os nomes sem negrito na mesma célula são os hosts cuja diferença para o líder não foi detectada (Welch nas médias de job, Holm nos 55 pares): não se distinguem do líder com 95\% de confiança. Um nome só: o líder é mais rápido que todos. Jobs aprovados, campanha final.}
 \label{tab:lideres}
 \tabelacheia
 \input{tabelas/e3/tabela-lideres.tex}
@@ -28,7 +50,7 @@ No conjunto das 160 condições, os primeiros lugares ficam assim: \nLideresList
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=0.83\textheight,keepaspectratio]{figuras/e3/F2-histogramas-media-mediana.pdf}
-\caption{Histogramas de todas as repetições dos jobs aprovados (pinned, CPU$\rightarrow$GPU, K = 1) em 1~KiB e 256~MiB, lado a lado por host. O eixo x é a diferença de cada medida para a mediana do próprio host, em $\mu$s: o zero é a mediana, cujo valor está no rótulo do painel. Assim o eixo mantém o zero e a grandeza medida (Aula 19), e a forma aparece; com o tempo absoluto, a dispersão (1\% a 5\% do tempo) viraria um traço. Tracejada: mediana; cheia: média. 40 classes entre os quantis 0,5\% e 99,5\% (o que fica fora sai do desenho, não das estatísticas); sensibilidade a 20 e 80 classes e forma ampliada em 256~MiB: Figuras~\ref{C-fig:classes} e~\ref{C-fig:forma256} do material complementar.}
+\caption{Histograma. Todas as repetições dos jobs aprovados (pinned, CPU$\rightarrow$GPU, K = 1) em 1~KiB e 256~MiB, lado a lado por host. O eixo x é a diferença de cada medida para a mediana do próprio host, em $\mu$s: o zero é a mediana, cujo valor está no rótulo do painel. Assim o eixo mantém o zero e a grandeza medida (Aula 19), e a forma aparece; com o tempo absoluto, a dispersão (1\% a 5\% do tempo) viraria um traço. Tracejada: mediana; cheia: média. 40 classes entre os quantis 0,5\% e 99,5\% (o que fica fora sai do desenho, não das estatísticas); sensibilidade a 20 e 80 classes e forma ampliada em 256~MiB: Figuras~\ref{C-fig:classes} e~\ref{C-fig:forma256} do material complementar.}
 \label{fig:histogramas}
 \end{figure}
 

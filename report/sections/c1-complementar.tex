@@ -316,35 +316,91 @@ Nas outras \nPicosSem, \nPicosSemHypeCinco{} delas no Hype5, os picos se alterna
 \label{fig:picos}
 \end{figure}
 
-\subsection{O tempo de cada host em todos os tamanhos}\label{sec:atlas}
-O relatório mostra três tamanhos (Figura~\ref{R-fig:ranking}) e a Tabela~\ref{R-tab:lideres} dá o 1º grupo em todos. As Figuras~\ref{fig:atlas-pin-h2d} a~\ref{fig:atlas-pag-d2h} dão o tempo de cada host nos 10 tamanhos, para cada combinação de memória e direção (K = 1, jobs aprovados), com as mesmas regras da figura do relatório: barras do mais rápido ao mais lento, a partir de zero, IC95\%, cada job como ponto e, em azul, o líder e os hosts sem diferença detectada para ele (Welch, Holm nos 55 pares). Cada painel tem a sua escala porque o tempo vai de microssegundos a dezenas de milissegundos.
+\subsection{O ranking com mais de uma chamada}\label{sec:atlas}
+O relatório mostra o ranking dos onze hosts nos 10 tamanhos com uma chamada (K = 1), nas quatro combinações de memória e direção (Figuras~\ref{R-fig:ranking} a~\ref{R-fig:ranking-pag-d2h}). As Figuras~\ref{fig:atlas-k4-pinned-h2d} a~\ref{fig:atlas-k64-pageable-d2h} completam as 160 condições: K = 4, 16 e 64 chamadas, com as mesmas regras (barras do mais rápido ao mais lento, a partir de zero, IC95\%, cada job como ponto e, em azul, o líder e os hosts sem diferença detectada para ele). Cada painel tem a sua escala, porque o tempo vai de microssegundos a dezenas de milissegundos.
 
 \begin{figure}[p]
 \centering
-\includegraphics[page=1,width=\linewidth,height=0.85\textheight,keepaspectratio]{figuras/e3/A10p-tempo-todos-tamanhos.pdf}
-\caption{Tempo de cada host nos 10 tamanhos: pinned, CPU$\rightarrow$GPU, K = 1. Texto = tempo médio e, entre parênteses, quanto a mais que o 1º colocado.}
-\label{fig:atlas-pin-h2d}
+\includegraphics[page=1,width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/A11-ranking-K-maior.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pinned, CPU$\rightarrow$GPU, K = 4 chamadas. Mesmas regras das Figuras~\ref{R-fig:ranking} a~\ref{R-fig:ranking-pag-d2h} do relatório.}
+\label{fig:atlas-k4-pinned-h2d}
 \end{figure}
 
 \begin{figure}[p]
 \centering
-\includegraphics[page=2,width=\linewidth,height=0.85\textheight,keepaspectratio]{figuras/e3/A10p-tempo-todos-tamanhos.pdf}
-\caption{Tempo de cada host nos 10 tamanhos: pinned, GPU$\rightarrow$CPU, K = 1. Texto = tempo médio e, entre parênteses, quanto a mais que o 1º colocado.}
-\label{fig:atlas-pin-d2h}
+\includegraphics[page=2,width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/A11-ranking-K-maior.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pinned, GPU$\rightarrow$CPU, K = 4 chamadas. Mesmas regras das Figuras~\ref{R-fig:ranking} a~\ref{R-fig:ranking-pag-d2h} do relatório.}
+\label{fig:atlas-k4-pinned-d2h}
 \end{figure}
 
 \begin{figure}[p]
 \centering
-\includegraphics[page=3,width=\linewidth,height=0.85\textheight,keepaspectratio]{figuras/e3/A10p-tempo-todos-tamanhos.pdf}
-\caption{Tempo de cada host nos 10 tamanhos: pageable, CPU$\rightarrow$GPU, K = 1. Texto = tempo médio e, entre parênteses, quanto a mais que o 1º colocado.}
-\label{fig:atlas-pag-h2d}
+\includegraphics[page=3,width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/A11-ranking-K-maior.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pageable, CPU$\rightarrow$GPU, K = 4 chamadas. Mesmas regras das Figuras~\ref{R-fig:ranking} a~\ref{R-fig:ranking-pag-d2h} do relatório.}
+\label{fig:atlas-k4-pageable-h2d}
 \end{figure}
 
 \begin{figure}[p]
 \centering
-\includegraphics[page=4,width=\linewidth,height=0.85\textheight,keepaspectratio]{figuras/e3/A10p-tempo-todos-tamanhos.pdf}
-\caption{Tempo de cada host nos 10 tamanhos: pageable, GPU$\rightarrow$CPU, K = 1. Texto = tempo médio e, entre parênteses, quanto a mais que o 1º colocado.}
-\label{fig:atlas-pag-d2h}
+\includegraphics[page=4,width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/A11-ranking-K-maior.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pageable, GPU$\rightarrow$CPU, K = 4 chamadas. Mesmas regras das Figuras~\ref{R-fig:ranking} a~\ref{R-fig:ranking-pag-d2h} do relatório.}
+\label{fig:atlas-k4-pageable-d2h}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[page=5,width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/A11-ranking-K-maior.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pinned, CPU$\rightarrow$GPU, K = 16 chamadas. Mesmas regras das Figuras~\ref{R-fig:ranking} a~\ref{R-fig:ranking-pag-d2h} do relatório.}
+\label{fig:atlas-k16-pinned-h2d}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[page=6,width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/A11-ranking-K-maior.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pinned, GPU$\rightarrow$CPU, K = 16 chamadas. Mesmas regras das Figuras~\ref{R-fig:ranking} a~\ref{R-fig:ranking-pag-d2h} do relatório.}
+\label{fig:atlas-k16-pinned-d2h}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[page=7,width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/A11-ranking-K-maior.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pageable, CPU$\rightarrow$GPU, K = 16 chamadas. Mesmas regras das Figuras~\ref{R-fig:ranking} a~\ref{R-fig:ranking-pag-d2h} do relatório.}
+\label{fig:atlas-k16-pageable-h2d}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[page=8,width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/A11-ranking-K-maior.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pageable, GPU$\rightarrow$CPU, K = 16 chamadas. Mesmas regras das Figuras~\ref{R-fig:ranking} a~\ref{R-fig:ranking-pag-d2h} do relatório.}
+\label{fig:atlas-k16-pageable-d2h}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[page=9,width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/A11-ranking-K-maior.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pinned, CPU$\rightarrow$GPU, K = 64 chamadas. Mesmas regras das Figuras~\ref{R-fig:ranking} a~\ref{R-fig:ranking-pag-d2h} do relatório.}
+\label{fig:atlas-k64-pinned-h2d}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[page=10,width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/A11-ranking-K-maior.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pinned, GPU$\rightarrow$CPU, K = 64 chamadas. Mesmas regras das Figuras~\ref{R-fig:ranking} a~\ref{R-fig:ranking-pag-d2h} do relatório.}
+\label{fig:atlas-k64-pinned-d2h}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[page=11,width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/A11-ranking-K-maior.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pageable, CPU$\rightarrow$GPU, K = 64 chamadas. Mesmas regras das Figuras~\ref{R-fig:ranking} a~\ref{R-fig:ranking-pag-d2h} do relatório.}
+\label{fig:atlas-k64-pageable-h2d}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[page=12,width=\linewidth,height=0.86\textheight,keepaspectratio]{figuras/e3/A11-ranking-K-maior.pdf}
+\caption{Gráfico de barras. Ranking dos hosts nos 10 tamanhos: memória pageable, GPU$\rightarrow$CPU, K = 64 chamadas. Mesmas regras das Figuras~\ref{R-fig:ranking} a~\ref{R-fig:ranking-pag-d2h} do relatório.}
+\label{fig:atlas-k64-pageable-d2h}
 \end{figure}
 
 \clearpage
