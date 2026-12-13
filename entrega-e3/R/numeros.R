@@ -138,6 +138,11 @@ put("nPageableVenceMin", virg(min(-peq$dif_us[peq$sinal == "negativo"]), 2), "co
 put("nPageableVenceMax", virg(max(-peq$dif_us[peq$sinal == "negativo"]), 2), "contraste-memoria.csv")
 ex <- peq |> filter(sinal != "negativo")
 put("nPageablePequenosExcecoes", if (nrow(ex)) paste0(nome[ex$host], " em ", tam(ex$bytes), " (", gsub("nao detectada", "diferença não detectada", ex$sinal), ")", collapse = "; ") else "nenhuma", "contraste-memoria.csv")
+# Draco3 nas cópias pequenas da CPU para a GPU (autor, 13/12: "Draco3 tem uma diferença muito grande em cópias pequenas")
+d64 <- cmem |> filter(direcao == "H2D", k == 1, bytes == 65536) |> arrange(desc(dif_us))
+put("nPagDracoSessentaQuatro", virg(d64$dif_us[d64$host == "draco3"], 0), "contraste-memoria.csv")
+put("nPagSegundoSessentaQuatro", virg(d64$dif_us[2], 1), "contraste-memoria.csv"); put("nPagSegundoSessentaQuatroHost", nome[d64$host[2]], "contraste-memoria.csv")
+put("nPagDracoDuzentosKiB", virg(cmem$dif_us[cmem$host == "draco3" & cmem$direcao == "H2D" & cmem$k == 1 & cmem$bytes == 262144], 0), "contraste-memoria.csv")
 put("nPinnedNuncaPerdeAMD", sum(cmem$host %in% amd & cmem$sinal == "negativo") == 0, "contraste-memoria.csv")
 for (d in c("H2D", "D2H")) {
   g <- cmem |> filter(bytes == 2^28, k == 1, direcao == d)

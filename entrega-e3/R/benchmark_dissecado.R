@@ -83,7 +83,7 @@ por_geracao <- function(g) {
   nom <- sort(teto$link_reference_GBps)
   marcas <- pretty(c(0, ymax), n = 4); marcas <- marcas[marcas <= ymax]
   marcas <- marcas[sapply(marcas, function(m) all(abs(m - nom) > 0.12 * max(nom)))]
-  brk <- sort(c(marcas, nom)); lab <- ifelse(brk %in% nom, num(brk), formatC(brk, format = "fg", decimal.mark = ","))
+  brk <- sort(c(marcas, nom)); lab <- trimws(formatC(brk, format = "fg", digits = 3, decimal.mark = ","))   # 4 e 8 sem ",0", no mesmo formato das outras marcas (autor, 13/12)
   ggplot(x, aes(tamanho, vz, colour = rotulo, group = rotulo)) +
     geom_hline(data = teto, aes(yintercept = link_reference_GBps), linetype = "22", colour = "grey40", linewidth = .35) +
     geom_line(linewidth = .45) +

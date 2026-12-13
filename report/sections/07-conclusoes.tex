@@ -3,9 +3,9 @@ Este trabalho mediu o custo de copiar dados entre a memória do host e a da GPU 
 
 \emph{O host mais rápido depende do tamanho da cópia.} Nas cópias pequenas, domina o custo fixo de cada chamada, e os mais rápidos são o Poti2 e o Tupi4, cujas CPUs são Intel Core de 14ª geração. Nas cópias grandes, domina a banda do enlace, e os mais rápidos são o Grace2 e as duas AMD (Lunaris e Sirius). Das onze configurações, \nNuncaLideram{} não são os mais rápidos em nenhuma condição; a Tabela~\ref{tab:lideres} dá o 1º grupo de cada caso, nas quatro combinações de memória e direção.
 
-\emph{A memória pinned compensa nas cópias grandes, não nas pequenas.} Em 256~MiB, ela reduziu o tempo de uma cópia da CPU para a GPU em \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms. Nesse sentido, a pageable foi ligeiramente mais rápida até 16~KiB nas GPUs NVIDIA e, no Poti2 e no Tupi4, também em 4 e 16~MiB.
+\emph{A memória pinned compensa nas cópias grandes, não nas pequenas.} Em 256~MiB, ela reduziu o tempo de uma cópia da CPU para a GPU em \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms. Da CPU para a GPU, a pageable foi ligeiramente mais rápida até 16~KiB nas NVIDIA e, no Poti2 e no Tupi4, também em 4 e 16~MiB.
 
-\emph{Dividir uma cópia em várias chamadas quase sempre custa mais.} A divisão foi mais lenta em \nHolmGranMaisLento{} de \nHolmGranTotal{} comparações, com a correção de Holm. O custo de cada chamada adicional cresce com o tamanho do pedaço, ao contrário do custo constante suposto pelo modelo de Hockney.
+\emph{Dividir uma cópia em várias chamadas quase sempre custa mais.} A divisão foi mais lenta em \nHolmGranMaisLento{} de \nHolmGranTotal{} comparações, com a correção de Holm. O custo de cada chamada adicional varia com o tamanho do pedaço, ao contrário do custo constante suposto pelo modelo de Hockney.
 
 Os três efeitos são descritos pela Equação~\ref{eq:modelo}: o custo da primeira chamada e o de cada chamada seguinte, ambos dependentes do tamanho do pedaço, mais os bytes divididos por uma banda que cresce com o tamanho. Ajustada em metade dos jobs, a equação prevê a outra metade com erro mediano de \nVCTeste\% (\nVCTesteNvidia\% nas NVIDIA e \nVCTesteAmd\% nas AMD), contra \nMFErroHockney\% do modelo de Hockney e \nMFErroAnovaUm\% de um modelo puramente estatístico, e permite estimar o custo de uma cópia em cada configuração.
 
@@ -13,7 +13,7 @@ As diferenças entre hosts são diferenças entre sistemas completos. A mesma GT
 
 As hipóteses, formalizadas depois de uma coleta preliminar, foram testadas de forma exploratória:
 \begin{itemize}
-\item \textbf{H1} resistiu: a divisão foi mais lenta em \nHolmGranMaisLento{} de \nHolmGranTotal{} comparações.
+\item \textbf{H1} resistiu: dividir a cópia foi mais lento em quase todas as comparações pareadas.
 \item \textbf{H2} foi refutada: nas cópias H2D pequenas das NVIDIA, a pageable foi mais rápida.
 \item \textbf{H3a} resistiu: a interação B $\times$ K explica de \nAlocBKMin\% a \nAlocBKMax\% da variação.
 \item \textbf{H3b} resistiu em parte: o sinal de pageable $-$ pinned muda com B nas comparações pareadas, mas, na alocação de variação, o tamanho B domina e a memória pesa pouco no total.

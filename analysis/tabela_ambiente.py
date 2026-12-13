@@ -63,7 +63,7 @@ def main():
     reg = registro(a.formal); linhas = []
     for node in ORDEM:
         e = sorted((x for x in reg if x['node'] == node and x['status'] == 'COMPLETO'), key=lambda x: x['started_utc'])[0]
-        f = membros(a.formal, e, ['/cpu_topology.txt', '/memory.txt', '/gpu_identity.txt', '/nvcc_version.txt', '/hipcc_version.txt', '/uname.txt', '/manifest.json', '/pcie_query.txt', '/gpu_topology.txt', '/gpu_identity_amdsmi.txt', '/gpu_identity_rocm.txt'])
+        f = membros(a.formal, e, ['/cpu_topology.txt', '/memory.txt', '/gpu_identity.txt', '/nvcc_version.txt', '/hipcc_version.txt', '/uname.txt', '/manifest.json', '/pcie_query.txt', '/gpu_topology.txt', '/gpu_identity_amdsmi.txt', '/gpu_identity_rocm.txt', '/rocm-smi.txt'])
         t = {k: v.decode(errors='replace') for k, v in f.items()}
         cpu = t['/cpu_topology.txt']; man = json.loads(t['/manifest.json'])
         pc = (man.get('pcie_confirmed') or [{}])[0]
@@ -82,15 +82,16 @@ def main():
         driver = next((l.split(',')[3].strip() for l in ident if bus and bus[-7:] in l.upper()), ident[0].split(',')[3].strip() if ident else '')
         nvcc = re.search(r'release ([\d.]+)', t.get('/nvcc_version.txt', ''))
         hip = re.search(r'HIP version: ([\d.]+)', t.get('/hipcc_version.txt', ''))
+        amdgpu = re.search(r'Driver version:\s*(\S+)', t.get('/rocm-smi.txt', ''))  # nas AMD, o driver do kernel (amdgpu) lido pelo rocm-smi
         nome_gpu, sku = gpu_do_job(t, bus); fonte_gpu = 'nvidia-smi' if nvcc else 'amd-smi/rocm-smi'
         linhas.append(dict(host=node, gpu=nome_gpu, sku=sku, fonte_gpu=fonte_gpu, cpu=re.sub(r'\s+', ' ', re.sub(r'\(R\)|\(TM\)|CPU|Processor|@.*', '', campo(cpu, 'Model name'))).strip(),
                            sockets=campo(cpu, 'Socket(s)'), nucleos_por_socket=campo(cpu, 'Core(s) per socket'), memoria=mem.group(1) if mem else '',
                            runtime=('CUDA ' + nvcc.group(1)) if nvcc else (('HIP ' + hip.group(1)) if hip else ''),
-                           driver_nvidia=driver if nvcc else '', kernel=t['/uname.txt'].split()[2] if t['/uname.txt'].split() else '',
+                           driver_nvidia=driver if nvcc else (('amdgpu ' + amdgpu.group(1)) if amdgpu else ''), kernel=t['/uname.txt'].split()[2] if t['/uname.txt'].split() else '',
                            bus_id=pc.get('bus_id', ''), enlace=(gen + ' ×' + larg) if gen else 'não disponível',
                            enlace_max=(gmax + ' ×' + lmax) if gmax else '', fonte_enlace=fonte,
                            gpu_numa_node=(pc.get('numa_node', '') if pc.get('numa_node', '') != '' else numa_topo(t.get('/gpu_topology.txt', '')))
-                           if campo(cpu, 'Socket(s)') not in ('', '1') else '',
+                           if campo(cpu, 'Socket(s)') not in ('', '1') else ('0' if campo(cpu, 'NUMA node(s)') == '1' else ''),  # um só nó NUMA: a GPU está no nó 0
                            job_referencia=e['slurm_job_id']))
     por_sku = {l['sku']: l['gpu'] for l in linhas if l['sku'] and l['gpu']}
     for l in linhas:

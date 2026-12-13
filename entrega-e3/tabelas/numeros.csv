@@ -84,6 +84,10 @@ nPageablePequenosTotal,27,contraste-memoria.csv
 nPageableVenceMin,"0,16",contraste-memoria.csv
 nPageableVenceMax,"1,51",contraste-memoria.csv
 nPageablePequenosExcecoes,Draco3 em 1~KiB (diferença não detectada); Hype5 em 4~KiB (diferença não detectada); Tupi4 em 16~KiB (diferença não detectada),contraste-memoria.csv
+nPagDracoSessentaQuatro,185,contraste-memoria.csv
+nPagSegundoSessentaQuatro,"20,5",contraste-memoria.csv
+nPagSegundoSessentaQuatroHost,Beagle,contraste-memoria.csv
+nPagDracoDuzentosKiB,87,contraste-memoria.csv
 nPinnedNuncaPerdeAMD,FALSE,contraste-memoria.csv
 nGanhoPinnedHtwoDMin,"2,63",contraste-memoria.csv
 nGanhoPinnedHtwoDMinHost,Lunaris,contraste-memoria.csv
