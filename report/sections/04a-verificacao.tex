@@ -7,25 +7,27 @@ As 30 repetições de uma condição só contam como réplicas se forem independ
 \end{itemize}
 Um job reprovado fica arquivado, e a estimativa principal usa só os aprovados.
 
-\begin{figure}[H]
+A Figura~\ref{fig:dimensionamento} mostra, para cada configuração, o número de jobs J fixado antes da coleta, com 30 repetições por job. O J veio do piloto de 20 jobs por configuração (linha tracejada), como o maior J conservador dos dois estimandos, e a cor da barra indica o estimando que o determinou. No Tupi4, a média exigiria 2.039 jobs. O rótulo de cada barra dá os jobs aprovados e quantas das 160 condições atingiram a meta de 5\% na campanha final, só com os aprovados.
+
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figuras/e3/F1d-dimensionamento.pdf}
-\caption{Gráfico de barras. Jobs por configuração (J), com 30 repetições por job. O J de cada configuração foi fixado a partir do piloto (20 jobs por configuração, linha tracejada) como o maior J conservador dos dois estimandos, antes da coleta; a cor indica o estimando que o determinou. No Tupi4, a média exigiria 2.039 jobs. Rótulos: jobs aprovados e condições, das 160, na meta de 5\% (campanha final, só com os jobs aprovados).}
+\caption{Gráfico: jobs por configuração (J).}
 \label{fig:dimensionamento}
 \end{figure}
 
 
 Na campanha 3 (\nCampanha), a verificação rodou dentro de cada job, no próprio nó, e um job reprovado foi reposto, até 25\% de $J$ por host. Foram reprovados \nVerReprovados{} de \nVerJobs{} jobs (\nVerTaxaRejeicao\%): \nVerPorRUm{} por R1 e \nVerPorRDois{} por R2 (um job pode cair nas duas). Por host: \nVerPorHost. A tendência aparece, em média, em \nVerFracTendencia\% das condições de um job, e a dependência de lag~1 em \nVerFracDependencia\%; o acaso daria cerca de 1\%. As mesmas regras, aplicadas à campanha de 28/10, que não tinha verificação dentro do job, teriam reprovado \nVerAntReprovados{} de \nVerAntJobs{} jobs (\nVerAntTaxaRejeicao\%).
 
-Onde a taxa de reprovação é alta, o padrão é o mesmo: o tempo cai ao longo do job, sobretudo nas cópias pequenas. A deriva típica nas condições marcadas fica em poucos por cento, abaixo da meta de $\pm$5\%. As regras, fixadas antes da coleta, não foram mudadas. Excluir os reprovados quase não muda a ordem dos hosts: o líder é o mesmo em \nLiderIgualAprovadosTodos{} das 160 condições, e a posição de cada host é a mesma em \nPosicoesIguaisAprovadosTodos{} das 1.760 combinações. Algumas médias mudam: a média só com os aprovados difere da média com todos os jobs em mais de 1\% em \nSensCondAcimaUm{} das \nSensCondTotal{} combinações, e no máximo \nSensDeltaMaxSinal\% (\nSensDeltaMaxHost, \nSensDeltaMaxCond; Seção~\ref{C-sec:sensibilidade}). As estimativas do texto usam os jobs aprovados; a base com todos os jobs fica como análise de sensibilidade. Uma limitação da regra R1 é que ela reprova pela significância da tendência, e não pelo tamanho dela. Com os jobs aprovados, a meta de precisão (IC95\% de até $\pm$5\% da média) foi atingida em \nMetaAtingida{} das 1.760 combinações.
+Onde a taxa de reprovação é alta, o padrão é o mesmo: o tempo cai ao longo do job, sobretudo nas cópias pequenas. A deriva típica nas condições marcadas fica em poucos por cento, abaixo da meta de $\pm$5\%. As regras, fixadas antes da coleta, não foram mudadas. Excluir os reprovados quase não muda a ordem dos hosts: o líder é o mesmo em \nLiderIgualAprovadosTodos{} das 160 condições, e a posição de cada host é a mesma em \nPosicoesIguaisAprovadosTodos{} das 1.760 combinações. Algumas médias mudam: a média só com os aprovados difere da média com todos os jobs em mais de 1\% em \nSensCondAcimaUm{} das \nSensCondTotal{} combinações, e no máximo \nSensDeltaMaxSinal\% (\nSensDeltaMaxHost, \nSensDeltaMaxCond; Apêndice~\ref{sec:sensibilidade}). As estimativas do texto usam os jobs aprovados; a base com todos os jobs fica como análise de sensibilidade. Uma limitação da regra R1 é que ela reprova pela significância da tendência, e não pelo tamanho dela. Com os jobs aprovados, a meta de precisão (IC95\% de até $\pm$5\% da média) foi atingida em \nMetaAtingida{} das 1.760 combinações.
 
-\paragraph{Aquecimento.} Cada condição tem 5 execuções de aquecimento fora da janela cronometrada, e o número de passadas completas antes das medidas, escolhido por piloto pelo método de remoção do transiente de Jain~\cite{jain1991}, foi zero. Sem a 1ª repetição medida, o 1º lugar fica igual em \nAqLiderIgual{} das 160 condições e a maior mudança de média é de \nAqMudancaMax\% (Seção~\ref{C-sec:aquecimento} do material complementar).
+\paragraph{Aquecimento.} Cada condição tem 5 execuções de aquecimento fora da janela cronometrada, e o número de passadas completas antes das medidas, escolhido por piloto pelo método de remoção do transiente de Jain~\cite{jain1991}, foi zero. Sem a 1ª repetição medida, o 1º lugar fica igual em \nAqLiderIgual{} das 160 condições e a maior mudança de média é de \nAqMudancaMax\% (Apêndice~\ref{sec:aquecimento}).
 
 \subsection{Desvios em relação à proposta}\label{sec:desvios}
 A Tabela~\ref{tab:desvios} lista o que mudou entre a proposta e a execução, e o motivo de cada uma. Fatores, níveis, métricas, meta de precisão e pergunta de pesquisa são os da proposta. A mudança principal: a janela cronometrada agora termina numa sincronização final, não no retorno da última chamada.
 
-\begin{table}[H]
-\caption{Desvios da execução em relação à proposta e sua justificativa.}
+\begin{table}[htbp]
+\caption{Desvios da execução em relação à proposta.}
 \label{tab:desvios}
 \tabelacheia
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.27\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}}

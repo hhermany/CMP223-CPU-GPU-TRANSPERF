@@ -381,4 +381,9 @@ datas). Estado:
 
 - 13/12/2026: build 844759 (e0481f3 + fc21c99) com todos os _OK; F12 benchmark de banda dos 11 hosts (memoria x direcao, um painel por K, tetos PCIe por geracao), Fig. 1 com Blaise = Tesla P100-SXM2-16GB, F5 no complementar. PDFs candidatos: relatorio 37 p., complementar 41 p. Pronto para revisao.
 
-- 13/12/2026 (madrugada): deck v6 contado como benchmark (8 slides; figuras S4-S7 em R no PCAD; SLIDES_CONFERIDOS_OK). Achado novo: Tupi4 e Poti2 cairam de 23,9 para 18,7 GB/s no reinicio de cada no (10/11 e 19/11), com GPU, driver, kernel, cmdline e enlace iguais (analysis/vazao_por_reinicio.py, entrega-e3/R/reinicio.R, F13 no complementar, macros nRein*). Build parcial 844779: AUDITORIA_NUMEROS_OK. PDFs: relatorio 37 p., complementar 42 p. Pronto para revisao do autor.
+## 13/12/2026, tarde: um PDF só, legendas curtas, benchmark dissecado, deck v7 (pedido do autor)
+- O material complementar virou o apêndice do relatório (`report/relatorio.pdf`, 70 p.); `material-complementar.tex/pdf` saíram do repositório e do pacote.
+- Legendas curtas ("Gráfico: …", "Histograma: …"), com a leitura de cada figura num parágrafo; floats `[htbp]` sem meia página em branco.
+- Benchmark dissecado (`entrega-e3/R/benchmark_dissecado.R`): B1, um gráfico por tamanho (direção × memória × K, 11 hosts, 1º grupo); B2, um por geração e lanes, com a memória da GPU lida do nvidia-smi (`analysis/memoria_gpu.py`). Saíram F11, F12 e o atlas A11.
+- Ficha legível (`ficha_tex.R`) e tabela do modelo de três parâmetros; M7 com nomes por extenso (`alocacao_fig.R`).
+- Deck v7: figuras V4 a V7 (`slides_v7.R`), recortes das figuras do relatório. Build parcial 844828 (ENTREGA_E3_PARCIAL_OK, 742 macros, AUDITORIA_NUMEROS_OK).

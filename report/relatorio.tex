@@ -7,11 +7,13 @@
 \usepackage[portuguese]{babel}
 \usepackage{booktabs}
 \usepackage{array}
-\usepackage{xr}
-\usepackage{float}% [H]: cada figura e tabela fica no ponto do texto, entre parágrafos (autor, 12/12)
+\usepackage{float}
+% Floats [htbp] com frações folgadas (autor, 13/12: sem meia página em branco): a figura fica no ponto do texto quando
+% cabe e, quando não cabe, vai para o alto da página seguinte enquanto o texto continua a encher a página atual.
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}\setcounter{totalnumber}{5}
 % Todas as tabelas com a mesma letra e a largura do texto (autor, 12/12): tabular vira tabular* de \linewidth.
 \newcommand{\tabelacheia}{\footnotesize\setlength{\tabcolsep}{4pt}\renewenvironment{tabular}[1]{\csname tabular*\endcsname{\linewidth}{@{\extracolsep{\fill}}##1}}{\csname endtabular*\endcsname}}
-\externaldocument[C-]{material-complementar}
 % Sem metadados de periódico: o relatório é um trabalho de disciplina, sem DOI. O direito autoral fica "none" porque
 % o trabalho não é licenciado à ACM (decisão do autor, 10/12).
 \setcopyright{none}
@@ -69,4 +71,9 @@
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{referencias}
+
+% Um PDF só (autor, 13/12): o antigo material complementar é o apêndice deste documento.
+\appendix
+\section{Análises detalhadas}\label{sec:apendice}
+\input{sections/c1-complementar}
 \end{document}

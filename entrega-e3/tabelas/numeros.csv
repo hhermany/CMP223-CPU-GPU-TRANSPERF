@@ -150,6 +150,16 @@ nReinInicio,26/10,vazao-por-job-reinicio.csv.gz
 nReinFim,24/11,vazao-por-job-reinicio.csv.gz
 nReinEstaveis,9,reinicio-mudancas.csv
 nReinBootSemMudanca,29/10,reinicio-mudancas.csv
+nMemGpuBeagle,11,memoria-gpu.csv
+nMemGpuDracoTres,5,memoria-gpu.csv
+nMemGpuBlaise,16,memoria-gpu.csv
+nMemGpuCidia,11,memoria-gpu.csv
+nMemGpuHypeCinco,12,memoria-gpu.csv
+nMemGpuSaude,11,memoria-gpu.csv
+nMemGpuGraceDois,45,memoria-gpu.csv
+nMemGpuPotiDois,12,memoria-gpu.csv
+nMemGpuTupiQuatro,24,memoria-gpu.csv
+nMemGpuHosts,9,memoria-gpu.csv
 nModAlfaMin,"3,3",modelo-coeficientes.csv
 nModAlfaMax,"18,6",modelo-coeficientes.csv
 nModBetaMin,"3,1",modelo-coeficientes.csv

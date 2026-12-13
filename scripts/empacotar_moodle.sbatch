@@ -83,7 +83,7 @@ cat > "$P/LEIA-ME.md" <<L
 Pacote gerado em $T a partir do commit $CF (ramo etapa3). É autossuficiente: nenhum item depende de link.
 
 ## Por onde começar
-- **Relatório:** \`report/relatorio.pdf\` (ACM) e \`report/material-complementar.pdf\`; fontes LaTeX em \`report/\`.
+- **Relatório:** \`report/relatorio.pdf\` (ACM, um PDF só, com o apêndice); fontes LaTeX em \`report/\`.
 - **Caderno RMarkdown:** \`entrega-e3/caderno/caderno-e3.Rmd\` (código, resultado e interpretação) e
   \`caderno-e3.html\` (abre no navegador; imagens reduzidas para caber no limite, nenhuma retirada).
 - **Slides:** \`entrega-e3/slides/\` (PowerPoint; o PDF fica fora pelo limite de tamanho).
@@ -134,7 +134,7 @@ echo "por pasta (KiB):"; (cd "$P" && du -sk * EVIDENCIAS/* | sort -rn | head -20
 
 # 5) Conferência numa cópia extraída: obrigatórios, citações, bundle
 tar -xzf "$OUT/$N.tgz" -C "$V"; X=$V/$N; ERR=0
-for f in report/relatorio.pdf report/material-complementar.pdf report/relatorio.tex entrega-e3/caderno/caderno-e3.Rmd \
+for f in report/relatorio.pdf report/relatorio.tex entrega-e3/caderno/caderno-e3.Rmd \
          entrega-e3/caderno/caderno-e3.html entrega-e3/construir.sbatch entrega-e3/testar-copia-limpa.sbatch \
          workflow/rscript-guix.sbatch reproducibility/guix-pack-832008/README.md reproducibility/guix-pack-832008/construir-pack-guix.sh reproducibility/guix-pack-832008/reconstruir-pack.sbatch reproducibility/guix-pack-832008/bootstrap-channels.scm reproducibility/guix-pack-832008/analysis-manifest.scm docs/uso-de-ia.md entrega-e3/tabelas/medias-por-job.csv \
          entrega-e3/tabelas/numeros.csv EVIDENCIAS/HISTORICO-GIT.txt EVIDENCIAS/historico-completo-texto.bundle \

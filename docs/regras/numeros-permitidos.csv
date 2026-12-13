@@ -111,3 +111,8 @@ c1-complementar.tex,55,número de pares entre 11 configurações (11 x 10 / 2)
 04-projeto-experimental.tex,"1,3",fator do tempo limite de cada job no plano registrado (máximo do piloto x 1,3 + 120 s)
 04-projeto-experimental.tex,120,acréscimo em segundos do tempo limite de cada job no plano registrado
 04b-estrategia-analise.tex,55,número de pares entre 11 configurações (11 x 10 / 2)
+05-resultados.tex,40,"número de condições pinned CPU→GPU de um host (10 tamanhos × 4 K), do desenho do experimento"
+05c-forma.tex,40,parâmetro do histograma (número de classes); antes na legenda da figura
+05c-forma.tex,"0,5",parâmetro do histograma (quantil de corte do desenho); antes na legenda da figura
+05c-forma.tex,"99,5",parâmetro do histograma (quantil de corte do desenho); antes na legenda da figura
+05c-forma.tex,80,parâmetro da sensibilidade do histograma (número de classes); antes na legenda da figura

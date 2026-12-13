@@ -209,6 +209,16 @@ if (file.exists(file.path(tab, "reinicio-mudancas.csv"))) {
   if (nrow(sm_)) put("nReinBootSemMudanca", paste(format(as.POSIXct(sm_$boot, tz = "UTC"), "%d/%m"), collapse = " e "), "reinicio-mudancas.csv")
 }
 
+# Memória da GPU medida, lida do nvidia-smi -q de cada job (analysis/memoria_gpu.py; autor, 13/12: "a que tem mais
+# memória fez diferença?"). Nas AMD o rocm-smi dos jobs não registrou a capacidade: sem macro, o texto diz "não registrada".
+if (file.exists(file.path(tab, "memoria-gpu.csv"))) {
+  mg_ <- rd("memoria-gpu.csv") |> filter(!is.na(memoria_gpu_mib))
+  hm_ <- c(beagle = "Beagle", draco3 = "DracoTres", blaise = "Blaise", cidia = "Cidia", hype5 = "HypeCinco", saude = "Saude",
+           grace2 = "GraceDois", lunaris = "Lunaris", poti2 = "PotiDois", sirius = "Sirius", tupi4 = "TupiQuatro")
+  for (i in seq_len(nrow(mg_))) put(paste0("nMemGpu", hm_[[mg_$host[i]]]), virg(mg_$memoria_gpu_mib[i] / 1024, 0), "memoria-gpu.csv")
+  put("nMemGpuHosts", int(nrow(mg_)), "memoria-gpu.csv")
+}
+
 # Modelo linear (modelo.R, Aulas 23 a 25)
 if (file.exists(file.path(tab, "modelo-coeficientes.csv"))) {
   mc <- rd("modelo-coeficientes.csv"); nv <- mc |> filter(memoria == "pinned", !host %in% amd)

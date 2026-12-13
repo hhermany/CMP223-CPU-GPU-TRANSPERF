@@ -4,8 +4,8 @@ O projeto segue os passos de Jain~\cite{jain1991}: definido o serviço e a vari�
 \subsection{Fatores, níveis e tipo de projeto}
 O projeto tem cinco fatores de dois tipos (Tabela~\ref{tab:fatores}). Os quatro da proposta são manipulados: o projeto escolhe o nível e sorteia a ordem, e o efeito deles tem interpretação causal dentro de cada configuração. O quinto, a configuração (o host), é observado: GPU, enlace, CPU, driver e sistema mudam juntos com ela, e as comparações entre configurações são, portanto, observacionais.
 
-\begin{table}[H]
-\caption{Fatores do projeto. Os quatro primeiros formam as 160 condições de cada configuração.}
+\begin{table}[htbp]
+\caption{Fatores e níveis do projeto.}
 \label{tab:fatores}
 \tabelacheia
 \begin{tabular}{@{}llll@{}}
@@ -50,4 +50,4 @@ A unidade amostral é o job, uma alocação do Slurm. As 30 repetições de uma 
 em que $s$ é o desvio-padrão entre as $J$ médias de job e $\bar{x}$ é a média delas~\cite{jain1991}.
 
 \subsection{Dimensionamento e campanhas}
-Um piloto de 20 jobs por configuração (220 jobs) estimou a variação da média entre jobs. Com N = 30 repetições fixas~\cite{kalibera2013}, o número de jobs J de cada configuração é o menor que atinge a meta na pior das 160 condições, com o desvio entre jobs tomado no limite superior do seu IC95\% no piloto (qui-quadrado), e o maior entre os dois estimandos. Ele vai de 12 a 115 jobs; no Tupi4, a meta foi calculada pela mediana (Seção~\ref{sec:desvios}). O J foi fixado antes da coleta, sem parada antecipada pelo IC. A campanha final (22/11) usou esses J e repôs os reprovados, até 25\% de J por host. Foram \nVerJobs{} jobs, \nJobsAprovados{} deles aprovados. A Figura~\ref{fig:dimensionamento} mostra o J de cada configuração. A campanha de 28/10 e quatro campanhas complementares usaram o mesmo desenho (complementar, Seção~\ref{C-sec:dimensionamento-detalhe}).
+Um piloto de 20 jobs por configuração (220 jobs) estimou a variação da média entre jobs. Com N = 30 repetições fixas~\cite{kalibera2013}, o número de jobs J de cada configuração é o menor que atinge a meta na pior das 160 condições, com o desvio entre jobs tomado no limite superior do seu IC95\% no piloto (qui-quadrado), e o maior entre os dois estimandos. Ele vai de 12 a 115 jobs; no Tupi4, a meta foi calculada pela mediana (Seção~\ref{sec:desvios}). O J foi fixado antes da coleta, sem parada antecipada pelo IC. A campanha final (22/11) usou esses J e repôs os reprovados, até 25\% de J por host. Foram \nVerJobs{} jobs, \nJobsAprovados{} deles aprovados. A campanha de 28/10 e quatro campanhas complementares usaram o mesmo desenho (Apêndice~\ref{sec:dimensionamento-detalhe}). A Figura~\ref{fig:dimensionamento}, na seção seguinte, mostra o J de cada configuração.

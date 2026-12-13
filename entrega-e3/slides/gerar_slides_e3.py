@@ -264,32 +264,49 @@ dentro de 5% da média, a meta da proposta.
 A análise roda em R, num ambiente fixo, e um comando refaz todas as tabelas e figuras a partir dos dados brutos.""")
 
     nominal = f'{max(float(h["link_reference_GBps"]) for h in hw.values()):.1f}'.replace('.', ',')
-    # 4 ── o benchmark de vazão (Figuras 7 a 10 do relatório, K = 1)
-    s = novo_slide(prs, 4, f'O mesmo enlace entrega de {n["s4_eta_g4_min"]}% a {n["s4_eta_g4_max"]}% do nominal, conforme a máquina')
-    texto(s, X0, 1.36, LARG, 0.4, ['Pinned, CPU→GPU, 1 chamada; média dos jobs e IC95%. Tracejado: banda nominal do PCIe.'],
+    # 4 ── o benchmark por tamanho (recorte das Figuras 5 e 14 do relatório: 1 KiB e 256 MiB, K = 1)
+    s = novo_slide(prs, 4, 'O host mais rápido muda com o tamanho da cópia')
+    texto(s, X0, 1.36, LARG, 0.4, ['Pinned, CPU→GPU, 1 chamada; média dos jobs e IC95%; hosts na ordem do enlace, Gen2 no topo.'],
           tam=18, cor=CINZA)
-    y = figura(s, 'S4-benchmark-vazao.png', X0, 1.76)
-    texto(s, X0, y + 0.08, LARG, 0.5, [[('Gen4 ×16: ', {'negrito': True}), (f'{n["s4_g4_hosts"]}. ', {}),
-                                       (f'Em {rot(tam_b[-1])}, de {n["s4_v_min"]} GB/s ({n["s4_v_min_host"]}) a '
-                                        f'{n["s4_v_max"]} GB/s ({n["s4_v_max_host"]}).', {})]], tam=18)
+    y = figura(s, 'V4-benchmark-tamanho.png', X0, 1.76)
+    texto(s, X0, y + 0.08, LARG, 0.5, [[(f'As RX 7900 XT (Lunaris e Sirius) lideram em {rot(tam_b[-1])} e são as mais lentas em {rot(tam_b[0])}: ', {'negrito': True}),
+                                       (f'{n["nTempoAMDUmKiBMin"]} a {n["nTempoAMDUmKiBMax"]} µs, contra {n["nTempoLiderUmKiB"]} µs do {n["nLiderUmKiB"]}.', {})]], tam=18)
     notas(s, '1 minuto e 30 segundos', f"""
-Este é o gráfico clássico de um benchmark de transferência, o mesmo formato do bandwidthTest da NVIDIA: a vazão de cada
-máquina em cada tamanho de cópia, as {hosts} no mesmo gráfico, cada uma com a sua cor. O eixo começa no zero.
+Este é o benchmark: as {hosts} máquinas, cada uma com a sua cor, na ordem do enlace, da pior para a melhor. À esquerda, o
+tempo de copiar {rot(tam_b[0])}; à direita, {rot(tam_b[-1])}. Cada painel tem a sua escala, a partir do zero. A barra cheia é o
+1º grupo: o mais rápido e as máquinas cuja diferença para ele não foi detectada, pelo teste de Welch com correção de Holm.
 
-Como ler: à esquerda, nas cópias pequenas, a vazão é baixa porque o tempo é quase todo o custo fixo de cada chamada. À
-direita, nas cópias grandes, a curva satura: esse patamar é a banda que a máquina entrega de fato.
+Em {rot(tam_b[0])}, quem manda é o custo fixo de cada chamada, e o {n["nLiderUmKiB"]} lidera com {n["nTempoLiderUmKiB"]} µs. As duas RX 7900 XT,
+da AMD, levam de {n["nTempoAMDUmKiBMin"]} a {n["nTempoAMDUmKiBMax"]} µs, mais de dez vezes isso. Em {rot(tam_b[-1])}, a ordem se inverte: quem manda é a
+banda, e o {n["nLiderDuzentosMiB"]} lidera com {n["nTempoLiderDuzentosMiB"]} ms. A placa forte nas cópias grandes é a fraca nas pequenas.
 
-As linhas tracejadas são a banda nominal do PCIe de cada geração, o que a especificação promete: {nominal} GB/s no
-Gen4 com 16 lanes. Nenhuma máquina chega ao nominal, porque o protocolo tem custos, como os cabeçalhos dos pacotes. O que
-chama atenção é outra coisa: as cinco máquinas Gen4 com 16 lanes têm o mesmo enlace, e entregam de {n["s4_eta_g4_min"]}% a
-{n["s4_eta_g4_max"]}% do nominal. A L40S e as duas RX 7900 XT chegam perto de 28 GB/s; a RTX 4090 e a RTX 4070 param em
-{n["s5_depois"]}. O próximo slide mostra por quê.""")
+No relatório há um gráfico assim para cada um dos {len(tam_b)} tamanhos, com as duas direções, as duas memórias e os quatro
+números de chamadas: as {combin} combinações, uma a uma.""")
 
-    # 5 ── por que placas de mesma geração e lanes diferem (Seção C do material complementar, Figura F13)
-    s = novo_slide(prs, 5, 'Placas de mesma geração e lanes apresentam desempenho diferente')
-    texto(s, X0, 1.36, LARG, 0.4, [f'Vazão de cada job em {rot(tam_b[-1])}, pinned, CPU→GPU, hosts Gen4 ×16. Tracejado vertical: reinício do nó.'],
+    # 5 ── o benchmark por enlace (recorte das Figuras 16 e 17 do relatório)
+    s = novo_slide(prs, 5, f'O mesmo enlace entrega de {n["s4_eta_g4_min"]}% a {n["s4_eta_g4_max"]}% do nominal, conforme a máquina')
+    texto(s, X0, 1.36, LARG, 0.4, ['Pinned, CPU→GPU, 1 chamada; média dos jobs e IC95%. Tracejado: banda nominal do enlace.'],
           tam=18, cor=CINZA)
-    y = figura(s, 'S5-reinicio-gen4.png', X0, 1.76)
+    y = figura(s, 'V5-benchmark-enlace.png', X0, 1.76)
+    texto(s, X0, y + 0.08, LARG, 0.5, [[('A memória da GPU não ordena a vazão: ', {'negrito': True}),
+                                       (f'Saude e Cidia têm {n["nMemGpuSaude"]} GiB e ficam nos dois extremos do Gen3.', {})]], tam=18)
+    notas(s, '1 minuto e 30 segundos', f"""
+Aqui as máquinas estão agrupadas pelo enlace: à esquerda as quatro Gen3 com 16 lanes, à direita as cinco Gen4 com 16
+lanes. A linha tracejada é a banda nominal do PCIe, o que a especificação promete: {nominal} GB/s no Gen4.
+
+Nenhuma máquina chega ao nominal, porque o protocolo tem custos. Mas o que chama atenção é que o mesmo enlace entrega
+resultados diferentes: no Gen4, de {n["s4_eta_g4_min"]}% a {n["s4_eta_g4_max"]}% do nominal. A L40S e as duas RX 7900 XT chegam perto de
+{n["nVazaoFichaSirius"]} GB/s; a RTX 4090 e a RTX 4070 param em {n["s5_depois"]}.
+
+A memória da placa explica? Não: no Gen3, Saude e Cidia têm a mesma memória, {n["nMemGpuSaude"]} GiB, e ficam nos dois extremos; no
+Gen4, a RTX 4090 tem o dobro da memória da RTX 4070 e as duas dão a mesma vazão. A maior cópia, {rot(tam_b[-1])}, cabe com
+folga em qualquer uma delas. O próximo slide mostra o que os registros dizem sobre o Tupi4 e o Poti2.""")
+
+    # 6 ── por que placas de mesma geração e lanes diferem (Figura 18 do relatório)
+    s = novo_slide(prs, 6, 'Placas de mesma geração e lanes apresentam desempenho diferente')
+    texto(s, X0, 1.36, LARG, 0.4, [f'Vazão de cada job em {rot(tam_b[-1])}, pinned, CPU→GPU, hosts Gen4 ×16. Tracejado: reinício do nó.'],
+          tam=18, cor=CINZA)
+    y = figura(s, 'V6-reinicio.png', X0, 1.76)
     texto(s, X0, y + 0.08, LARG, 1.2, [
         [(f'{n["s5_hosts"]}: de {n["s5_antes"]} para {n["s5_depois"]} GB/s depois do reinício do nó ', {'negrito': True}),
          (f'({n["s5_boots"]}), com GPU, driver, kernel e enlace iguais.', {})],
@@ -298,61 +315,30 @@ chama atenção é outra coisa: as cinco máquinas Gen4 com 16 lanes têm o mesm
 Para achar o motivo, não supus: fui aos registros. Cada job grava, antes de medir, o horário e o tempo desde o boot do
 nó. Com isso dá para separar os {n["nReinJobs"]} jobs de todas as campanhas pelo boot da máquina em que rodaram.
 
-À direita, a L40S e as duas RX 7900 XT: a mesma vazão do começo ao fim, inclusive no Lunaris e no Sirius, que reiniciaram
-no meio. À esquerda, a RTX 4090 do Tupi4 e a RTX 4070 do Poti2: antes do reinício, {n["s5_antes"]} GB/s em todos os jobs;
-depois do reinício de cada nó, {n["s5_depois"]} GB/s em todos os jobs. São {n["s5_perda"]} GB/s a menos, {n["s5_perda_pct"]}% da
-vazão.
+A L40S e as duas RX 7900 XT dão a mesma vazão do começo ao fim, inclusive o Lunaris e o Sirius, que reiniciaram no meio. A
+RTX 4090 do Tupi4 e a RTX 4070 do Poti2: antes do reinício, {n["s5_antes"]} GB/s em todos os jobs; depois do reinício de cada nó,
+{n["s5_depois"]} GB/s. São {n["s5_perda"]} GB/s a menos, {n["s5_perda_pct"]}% da vazão.
 
 O que não mudou: a GPU, o driver, o kernel, a linha de comando do kernel e o enlace, todos registrados iguais; no Poti2,
-até o relatório completo da placa, o nvidia-smi com a VBIOS, é igual antes e depois. O código também não: testei as duas
-versões no mesmo job. E a mudança só aparece nas cópias de 1 MiB ou mais: até 256 KiB,
-a diferença é de no máximo {n["s5_peq_max"]} µs. Então a mesma placa, no mesmo nó, perdeu {n["s5_perda_pct"]}% da vazão sem
-nenhuma mudança visível para o usuário. O que mudou está na configuração da máquina aplicada no boot, como BIOS ou
-firmware, que um usuário comum não consegue ler. É para isso que serve um benchmark: a especificação não mostra isso.""")
+até o relatório completo da placa, com a VBIOS, é igual antes e depois. E a mudança só aparece nas cópias de 1 MiB ou
+mais: até 256 KiB, a diferença é de no máximo {n["s5_peq_max"]} µs. O que mudou está na configuração da máquina aplicada no
+boot, como BIOS ou firmware, que um usuário comum não consegue ler. É para isso que serve um benchmark.""")
 
-    # 6 ── os dois parâmetros da máquina: custo fixo e banda (Tabela da ficha do relatório)
-    s = novo_slide(prs, 6, 'As RX 7900 XT têm o maior custo por cópia e a maior banda')
-    texto(s, X0, 1.36, LARG, 0.4, [f'Pinned, CPU→GPU, 1 chamada; média dos jobs e IC95%; ordem: tempo de {rot(tam_b[0])}, do menor ao maior.'],
-          tam=18, cor=CINZA)
-    y = figura(s, 'S6-custo-e-banda.png', X0, 1.76)
-    texto(s, X0, y + 0.08, LARG, 1.2, [
-        [(f'Cada chamada a mais custa de {n["nFracPorChamadaMin"]} a {n["nFracPorChamadaMax"]} µs: ', {'negrito': True}),
-         (f'{rot(tam_b[0])} em {n["s6_k"]} chamadas leva de {n["s6_k64_min"]} a {n["s6_k64_max"]} ms a mais que em uma.', {})],
-        [('Nas cópias pequenas, vence quem paga menos por chamada; nas grandes, quem tem mais banda.', {})]], tam=18, espaco=4)
-    notas(s, '1 minuto e 30 segundos', f"""
-Este slide separa os dois parâmetros de cada máquina, medidos. À esquerda, o tempo de uma cópia de {rot(tam_b[0])}, que é
-quase só o custo fixo da chamada. À direita, a vazão em {rot(tam_b[-1])}, que é a banda.
-
-As duas RX 7900 XT, da AMD, têm a maior banda, {n["s6_amd_v_min"]} a {n["s6_amd_v_max"]} GB/s, e também o maior custo fixo:
-{n["s6_amd_us_min"]} a {n["s6_amd_us_max"]} µs para copiar {rot(tam_b[0])}, contra no máximo {n["s6_nv_us_max"]} µs nas NVIDIA. Ou
-seja: a placa que mais transfere nas cópias grandes é a mais lenta nas pequenas. A RTX 4070 do Poti2 copia {rot(tam_b[0])} em
-{n["s6_rapido_us"]} µs.
-
-E esse custo fixo se paga de novo a cada chamada. Dividir a mesma cópia em mais chamadas foi mais lento em
-{n["nHolmGranMaisLento"]} de {n["nHolmGranTotal"]} comparações: cada chamada a mais custou de {n["nFracPorChamadaMin"]} a
-{n["nFracPorChamadaMax"]} µs. Por isso, nas cópias pequenas, ganha quem paga menos por chamada; nas grandes, quem tem
-mais banda. Esses dois parâmetros, por máquina, formam o modelo do trabalho.""")
-
-    # 7 ── pinned contra pageable, pela diferença no mesmo job (Figura de memória do relatório)
+    # 7 ── pinned contra pageable, pela diferença no mesmo job (Figuras 19 e 20 do relatório)
     s = novo_slide(prs, 7, f'Em {rot(tam_b[-1])}, a pinned economiza de {n["s7_pin_min_ms"]} a {n["s7_pin_max_ms"]} ms por cópia')
-    texto(s, X0, 1.36, LARG, 0.4, [[('Pageable − pinned no mesmo job, CPU→GPU, IC95%. ', {}),
-                                    ('Azul: pinned mais rápida', {'cor': AZUL, 'negrito': True}), ('; ', {}),
-                                    ('laranja: pageable', {'cor': 'B07800', 'negrito': True}), ('.', {})]], tam=18, cor=CINZA)
-    y = figura(s, 'S7-pinned-pageable.png', X0, 1.76)
-    texto(s, X0, y + 0.08, LARG, 1.2, [
-        [(f'Até 16 KiB, nas NVIDIA, a pageable foi mais rápida em {n["s7_pag_casos"]} de {n["s7_pag_total"]} casos, ', {}),
-         (f'por {n["s7_pag_min_us"]} a {n["s7_pag_max_us"]} µs.', {})],
-        [(f'Em 64 KiB, a pinned foi mais rápida em {n["s7_64k_pin_ganha"]} de {n["s7_64k_total"]} máquinas.', {'negrito': True})]],
-        tam=18, espaco=4)
+    texto(s, X0, 1.36, LARG, 0.4, ['Tempo pageable − tempo pinned, medido no mesmo job; CPU→GPU, 1 chamada; IC95%.'], tam=18, cor=CINZA)
+    y = figura(s, 'V7-pinned-pageable.png', X0, 1.76)
+    texto(s, X0, y + 0.08, LARG, 0.5, [
+        [(f'Até 16 KiB, nas NVIDIA, a pageable venceu em {n["s7_pag_casos"]} de {n["s7_pag_total"]} casos; ', {}),
+         (f'em 64 KiB, a pinned venceu em {n["s7_64k_pin_ganha"]} de {n["s7_64k_total"]}.', {'negrito': True})]], tam=18)
     notas(s, '1 minuto e 15 segundos', f"""
-Quando vale usar memória pinned? Aqui a comparação é feita como na aula: a diferença de tempo entre pageable e pinned,
-medida no mesmo job, com intervalo de confiança. Barra para a direita, a pinned é mais rápida; para a esquerda, a
-pageable.
+Quando vale usar memória pinned? A comparação é a da aula: a diferença de tempo entre pageable e pinned, medida no mesmo
+job, com intervalo de confiança. Barra azul para a direita: a pinned é mais rápida. Laranja para a esquerda: a pageable.
+Cinza: a diferença não foi detectada.
 
-Em 4 KiB, as diferenças são de frações de microssegundo, e nas NVIDIA a pageable chega a ser um pouco mais rápida. Em 1
-MiB, a pinned já economiza dezenas a centenas de microssegundos. Em {rot(tam_b[-1])}, de {n["s7_pin_min_ms"]} ms no
-{n["s7_pin_min_host"].split(' · ')[0]} a {n["s7_pin_max_ms"]} ms no {n["s7_pin_max_host"].split(' · ')[0]}. A pinned ajuda mais onde a CPU copia
-memória mais devagar que o enlace, porque ela evita a cópia intermediária feita pela CPU.
+Em 4 KiB, as diferenças são de frações de microssegundo, e nas NVIDIA a pageable é um pouco mais rápida. Em {rot(tam_b[-1])}, a
+pinned economiza de {n["s7_pin_min_ms"]} ms a {n["s7_pin_max_ms"]} ms por cópia, mais onde a CPU copia memória devagar, porque a pinned
+evita a cópia intermediária feita pela CPU.
 
 A regra prática: pinned a partir de 64 KiB, onde ela foi mais rápida em todas as máquinas.""")
 
@@ -438,7 +424,7 @@ workload, as decisões e a defesa são meus. Tudo se refaz com um comando. Obrig
          f'pelo de menos parâmetros entre os equivalentes ao melhor.'),
         ('Como o modelo foi validado?',
          'Ajustado nos jobs de índice ímpar e testado nos pares, que ele não viu; e ajustado de novo, do zero, na campanha '
-         'anterior. Os resíduos foram conferidos por gráficos de diagnóstico (no material complementar).'),
+         'anterior. Os resíduos foram conferidos por gráficos de diagnóstico (no apêndice do relatório).'),
         ('Por que a pinned perde nas cópias pequenas das NVIDIA?',
          'É uma diferença pequena, observada só nas cópias CPU→GPU pequenas. Isso refutou a hipótese H2 na forma geral. '
          'A causa não foi isolada: o experimento mede o tempo, não o que o driver faz por dentro.'),

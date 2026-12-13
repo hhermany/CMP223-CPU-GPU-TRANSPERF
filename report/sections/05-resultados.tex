@@ -2,6 +2,8 @@
 Todos os resultados vêm da campanha final (\nVerInicio{} a \nVerFim), com os jobs aprovados pela verificação, salvo indicação. Comparações entre alternativas dentro de uma configuração são diferenças de tempo medidas no mesmo job; entre configurações, na mesma condição.
 
 \input{sections/05a-ranking-hosts}
+\input{sections/05b-geracao}
+\input{sections/05c-forma}
 
 \subsection{Resposta à pergunta}\label{sec:resposta}
 O custo de uma cópia tem duas partes: o custo das chamadas, que é fixo para cada chamada, e o tempo de levar os bytes pelo enlace. A primeira domina as cópias pequenas, e a segunda, as grandes. O tamanho que separa os dois regimes é o comprimento de meia performance de Hockney, $n_{1/2}$~\cite{hockney1994}. Nesse tamanho, o tempo de transmitir os bytes iguala o custo fixo da cópia, e o throughput chega à metade do valor de saturação. Estimado pelo primeiro passo do modelo (Seção~\ref{sec:modelo}), $n_{1/2}$ vai de \nNMeioMin{} (\nNMeioMinHost) a \nNMeioMax{} (\nNMeioMaxHost). Cada termo da pergunta pesa num regime diferente (Tabela~\ref{tab:resposta}):
@@ -11,10 +13,10 @@ O custo de uma cópia tem duas partes: o custo das chamadas, que é fixo para ca
 \item \emph{Granularidade.} Cada chamada a mais soma o seu custo fixo, de \nFracPorChamadaMin{} a \nFracPorChamadaMax~$\mu$s em 1~KiB pinned H2D. Isso multiplica o tempo das cópias pequenas e quase não pesa nas cópias grandes.
 \item \emph{Direção inversa.} Segue o mesmo modelo. Com pinned, D2H e H2D diferem por poucos por cento; com pageable, por dezenas de ms em 256~MiB, conforme o host e a afinidade NUMA.
 \end{itemize}
-As subseções seguintes trazem a evidência de cada termo, e a Seção~\ref{sec:modelo} junta tudo numa equação. A Tabela~\ref{tab:ficha} resume o que cada configuração entrega: o tempo em 1~KiB, o throughput e o modelo.
+As subseções seguintes trazem a evidência de cada termo, e a Seção~\ref{sec:modelo} junta tudo numa equação. Na Tabela~\ref{tab:resposta}, os valores são da campanha final, com os jobs aprovados e, salvo indicação, memória pinned, CPU$\rightarrow$GPU e K = 1; as comparações entre alternativas são diferenças de tempo no mesmo job, e as faixas vão do mínimo ao máximo entre as configurações.
 
-\begin{table}[H]
-\caption{Resposta à pergunta de pesquisa, por termo da pergunta e por regime de custo, nas onze configurações (campanha final, jobs aprovados; memória pinned, CPU$\rightarrow$GPU e K = 1 salvo indicação). Comparações entre alternativas: diferença de tempo no mesmo job; faixas: do mínimo ao máximo entre as configurações.}
+\begin{table}[htbp]
+\caption{Resposta à pergunta de pesquisa, por termo e por regime de custo.}
 \label{tab:resposta}
 \tabelacheia
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}>{\raggedright\arraybackslash}p{0.40\linewidth}@{}}
@@ -30,98 +32,75 @@ Plataforma do PCAD & O custo fixo depende do sistema: o mesmo chip AD102 leva \n
 \end{tabular}
 \end{table}
 
-\subsection{Benchmark de banda: os onze hosts contra o enlace}\label{sec:benchmark}
-As Figuras~\ref{fig:bench-pin-h2d} a~\ref{fig:bench-pag-d2h} são o gráfico clássico dos benchmarks de transferência: a vazão efetiva (B/T) de cada host pelo tamanho total, com os onze hosts no mesmo gráfico, uma figura para cada memória e direção e um painel para cada K. As linhas tracejadas são a banda nominal de cada enlace na especificação PCI Express~\cite{pcisig}, isto é, o que o fabricante promete. A vazão cresce com o tamanho até saturar, porque o custo fixo de cada chamada deixa de pesar; fracionar em K chamadas atrasa a saturação, porque cada pedaço tem 1/K do tamanho. Em 256~MiB, com pinned, a vazão vai de \nVazaoMin~GB/s (\nVazaoMinHost) a \nVazaoMax~GB/s (\nVazaoMaxHost), de \nEtaMin\% a \nEtaMax\% da banda nominal do enlace (Tabela~\ref{tab:resposta}): nenhum host entrega a banda prometida. O enlace limita, mas não decide sozinho. Com o mesmo Gen4 ×16, Tupi4 e Poti2 saturam bem abaixo de Grace2, Lunaris e Sirius, nas duas direções; com o mesmo Gen3 ×16, os quatro hosts saturam em patamares diferentes (vazão de cada um na Tabela~\ref{tab:ficha}). No Tupi4 e no Poti2, o patamar mudou com o reinício do nó: em 256~MiB, pinned, CPU$\rightarrow$GPU, a vazão passou de \nReinAntes{} para \nReinDepois~GB/s depois do boot de \nReinBootTupiQuatro{} (Tupi4) e de \nReinBootPotiDois{} (Poti2), com GPU, driver, kernel e enlace registrados iguais; \nReinOutros{} também reiniciaram no período e variaram no máximo \nReinOutrosMaxPct\% (Seção~\ref{C-sec:reinicio} do material complementar). Com pageable, a vazão fica abaixo da pinned em quase todos os hosts e, em CPU$\rightarrow$GPU, cai depois de um máximo intermediário em alguns deles; é a banda dependente do tamanho, que entra no modelo (Seção~\ref{sec:modelo}). Qual host é o mais rápido em cada ponto, com o teste estatístico, está nas Figuras~\ref{fig:ranking} a~\ref{fig:ranking-pag-d2h}.
+A Tabela~\ref{tab:ficha} resume o que cada configuração entrega na cópia da CPU para a GPU, com os jobs aprovados e os hosts do pior para o melhor enlace. São quatro números: quanto leva uma cópia de 1~KiB (média $\pm$ meia-largura do IC95\%); a vazão com 256~MiB e memória pinned; quanto a memória pinned economiza numa cópia de 256~MiB em relação à pageable, diferença medida no mesmo job; e o tamanho de meia vazão, $n_{1/2}$, em que a vazão chega à metade da de saturação. Abaixo desse tamanho, uma cópia paga sobretudo o custo fixo; acima, o enlace. O $n_{1/2}$ vem do primeiro passo do modelo (Seção~\ref{sec:modelo}, Tabela~\ref{tab:tres-parametros}).
 
-\begin{table}[H]
-\caption{Ficha de cada configuração (campanha final, jobs aprovados, memória pinned, CPU$\rightarrow$GPU; hosts do pior para o melhor enlace). Tempo de uma cópia de 1~KiB com K = 1 e diferença pageable $-$ pinned em 256~MiB, pareada no mesmo job: média $\pm$ meia-largura do IC95\%. Vazão: 256~MiB sobre o tempo médio. $c_0$, $\alpha$ e $\beta$: modelo de três parâmetros, o primeiro passo da Seção~\ref{sec:modelo}, com um só $\alpha$ por host, e seu erro mediano e máximo nos testes. $n_{1/2} = (c_0 + \alpha)\,\beta$: o tamanho em que o throughput chega à metade da saturação.}
+\begin{table}[htbp]
+\caption{O que cada configuração entrega (pinned, CPU$\rightarrow$GPU, K = 1).}
 \label{tab:ficha}
 \tabelacheia
 \input{tabelas/e3/ficha-hosts.tex}
 \end{table}
 
-\newcommand{\legendabench}{Vazão efetiva B/T (GB/s, a partir de zero) de cada host em cada tamanho total, com IC95\% entre jobs aprovados; um painel por K. Cor = host; símbolo = geração do enlace (triângulo Gen2, quadrado Gen3, círculo Gen4). Tracejado: banda nominal do enlace PCIe de cada geração. Escala comum em todas as figuras, para comparar memória e direção.}
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{figuras/e3/F12-benchmark-pinned-H2D.pdf}
-\caption{Gráfico de linhas. Benchmark de banda: memória pinned, CPU$\rightarrow$GPU. \legendabench}
-\label{fig:bench-pin-h2d}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{figuras/e3/F12-benchmark-pageable-H2D.pdf}
-\caption{Gráfico de linhas. Benchmark de banda: memória pageable, CPU$\rightarrow$GPU. \legendabench}
-\label{fig:bench-pag-h2d}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{figuras/e3/F12-benchmark-pinned-D2H.pdf}
-\caption{Gráfico de linhas. Benchmark de banda: memória pinned, GPU$\rightarrow$CPU. \legendabench}
-\label{fig:bench-pin-d2h}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{figuras/e3/F12-benchmark-pageable-D2H.pdf}
-\caption{Gráfico de linhas. Benchmark de banda: memória pageable, GPU$\rightarrow$CPU. \legendabench}
-\label{fig:bench-pag-d2h}
-\end{figure}
-
 \subsection{Memória pinned contra pageable}
-Pinned e pageable são medidas no mesmo job, e a comparação é a diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$, em unidade de tempo ($\mu$s ou ms), com IC95\% entre jobs (Figuras~\ref{fig:pinned} e~\ref{fig:pinnedb}). Três padrões aparecem.
+Pinned e pageable são medidas no mesmo job, e a comparação é a diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$, em unidade de tempo, com IC95\% entre jobs (Figuras~\ref{fig:pinned} e~\ref{fig:pinnedb}). Nas duas figuras, K = 1 e cada painel é um host, com a sua escala: em $\mu$s de 1~KiB a 256~KiB e em ms de 1~MiB a 256~MiB. Acima de zero, a pinned é mais rápida; abaixo, a pageable. Três padrões aparecem.
 \begin{enumerate}
 \item Nas \nNVIDIA{} configurações NVIDIA, a memória pageable é mais rápida em H2D com tamanhos de até 16~KiB, por \nPageableVenceMin{} a \nPageableVenceMax~$\mu$s (\nPageableVencePequenos{} das \nPageablePequenosTotal{} combinações com K = 1; nas outras três, \nPageablePequenosExcecoes). No resto, a pinned vence, com uma exceção: em H2D de 4 e 16~MiB, a pageable também foi mais rápida no Poti2 e no Tupi4 (Figura~\ref{fig:pinnedb}). Isso refuta H2 na forma geral e mostra que o sinal do efeito de M muda com B (H3b). Nas AMD, a pinned perdeu uma única vez, no Lunaris, em 1~KiB H2D, por menos de um microssegundo.
 \item A vantagem da pinned cresce com B; nas AMD, a pageable cai em 4~MiB.
 \item Nos grandes, o ganho varia com o host, e não com a GPU: em 256~MiB, vai de \nGanhoPinnedHtwoDMin~ms (\nGanhoPinnedHtwoDMinHost) a \nGanhoPinnedHtwoDMax~ms (\nGanhoPinnedHtwoDMaxHost) em H2D e de \nGanhoPinnedDtwoHMin~ms (\nGanhoPinnedDtwoHMinHost) a \nGanhoPinnedDtwoHMax~ms (\nGanhoPinnedDtwoHMaxHost) em D2H.
 \end{enumerate}
-Com memória pageable, a CPU copia os dados por um buffer intermediário antes do DMA~\cite{nvidia-bestpractices,nvidiaTransferBlog}. Um teste registrado antes da coleta mostrou que a velocidade com que a CPU de cada host copia memória, junto com a banda do enlace, é um teto aproximado do throughput pageable. A ordem prevista entre os hosts não se confirmou (complementar). Com a correção de Holm por família, a pageable é mais rápida em \nHolmMemPageable{} comparações e a pinned em \nHolmMemPinned{} (complementar, Seção~\ref{C-sec:holm}).
+Com memória pageable, a CPU copia os dados por um buffer intermediário antes do DMA~\cite{nvidia-bestpractices,nvidiaTransferBlog}. Um teste registrado antes da coleta mostrou que a velocidade com que a CPU de cada host copia memória, junto com a banda do enlace, é um teto aproximado do throughput pageable. A ordem prevista entre os hosts não se confirmou (Apêndice~\ref{sec:pageable-hosts}). Com a correção de Holm por família, a pageable é mais rápida em \nHolmMemPageable{} comparações e a pinned em \nHolmMemPinned{} (Apêndice~\ref{sec:holm}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \includegraphics[width=\linewidth,height=0.53\textheight,keepaspectratio]{figuras/e3/G1-memoria-a-pequenos.pdf}
-\caption{Gráfico de linhas. Cópias pequenas: diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$ medida no mesmo job, K = 1, de 1~KiB a 256~KiB, média e IC95\% entre jobs. Acima de zero, pinned é mais rápida. Eixo em $\mu$s, escala por host.}
+\caption{Gráfico: diferença pageable $-$ pinned nas cópias pequenas.}
 \label{fig:pinned}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \includegraphics[width=\linewidth,height=0.53\textheight,keepaspectratio]{figuras/e3/G1-memoria-b-grandes.pdf}
-\caption{Gráfico de linhas. Cópias grandes: diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$ medida no mesmo job, K = 1, de 1~MiB a 256~MiB; mesmas convenções da Figura~\ref{fig:pinned} (acima de zero, pinned vence). Eixo em ms, escala por host.}
+\caption{Gráfico: diferença pageable $-$ pinned nas cópias grandes.}
 \label{fig:pinnedb}
 \end{figure}
 
 \subsection{Granularidade}\label{sec:granularidade}
-Dividir o mesmo tamanho total em mais chamadas é mais lento em \nContrasteGranularidadePositivo{} das \nContrasteGranularidadeTotal{} diferenças pareadas $t(K) - t(1)$; foi mais rápido em \nFracMaisRapido{} casos, e em \nFracNaoDetectada{} a diferença não foi detectada (Figura~\ref{fig:frac}). Com memória pinned em H2D, dividir 1~KiB em 64 chamadas custa de \nFracUmKiBMin~$\mu$s (\nFracUmKiBMinHost) a \nFracUmKiBMax~ms (\nFracUmKiBMaxHost) a mais, de \nFracPorChamadaMin{} a \nFracPorChamadaMax~$\mu$s por chamada adicional. Em 256~MiB, o acréscimo é parecido, \nFracGrandeMin{} a \nFracGrandeMax~ms, mas pequeno perto do total. O que muda com o tamanho é o peso do acréscimo: fracionar custa caro enquanto cada pedaço é menor que $n_{1/2}$, e quase nada depois. Nas AMD, uma cópia de 1~KiB leva de \nLatUmKiBAMDMin{} a \nLatUmKiBAMDMax~$\mu$s, mais que cada chamada adicional (\nAlfaAMDMin{} a \nAlfaAMDMax~$\mu$s por chamada em H2D).
+Dividir o mesmo tamanho total em mais chamadas é mais lento em \nContrasteGranularidadePositivo{} das \nContrasteGranularidadeTotal{} diferenças pareadas $t(K) - t(1)$; foi mais rápido em \nFracMaisRapido{} casos, e em \nFracNaoDetectada{} a diferença não foi detectada. A Figura~\ref{fig:frac} mostra essa diferença, medida no mesmo job, com pinned, da CPU para a GPU, de 1~KiB a 256~KiB, um painel por host, em $\mu$s e com a escala de cada host. Com memória pinned em H2D, dividir 1~KiB em 64 chamadas custa de \nFracUmKiBMin~$\mu$s (\nFracUmKiBMinHost) a \nFracUmKiBMax~ms (\nFracUmKiBMaxHost) a mais, de \nFracPorChamadaMin{} a \nFracPorChamadaMax~$\mu$s por chamada adicional. Em 256~MiB, o acréscimo é parecido, \nFracGrandeMin{} a \nFracGrandeMax~ms, mas pequeno perto do total. O que muda com o tamanho é o peso do acréscimo: fracionar custa caro enquanto cada pedaço é menor que $n_{1/2}$, e quase nada depois. Nas AMD, uma cópia de 1~KiB leva de \nLatUmKiBAMDMin{} a \nLatUmKiBAMDMax~$\mu$s, mais que cada chamada adicional (\nAlfaAMDMin{} a \nAlfaAMDMax~$\mu$s por chamada em H2D).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \includegraphics[width=\linewidth]{figuras/e3/G3-granularidade-a-pequenos.pdf}
-\caption{Gráfico de linhas. Diferença $t(K) - t(1)$ para o mesmo tamanho total, medida no mesmo job; pinned, H2D, de 1~KiB a 256~KiB, média e IC95\% entre jobs aprovados. Eixo em $\mu$s, escala própria por host.}
+\caption{Gráfico: quanto custa dividir a cópia em K chamadas.}
 \label{fig:frac}
 \end{figure}
 
-\paragraph{O custo de cada chamada depende do tamanho do pedaço.} O acréscimo por chamada adicional, $[t(K) - t(1)]/(K-1)$, medido no mesmo job, muda com o pedaço B/K (Figura~\ref{fig:pedaco}). Nas NVIDIA, vai de \nPedacoNVIDIAPequenoMin{}--\nPedacoNVIDIAPequenoMax~$\mu$s com pedaços de até 1~KiB a \nPedacoNVIDIAGrandeMin{}--\nPedacoNVIDIAGrandeMax~$\mu$s com pedaços de 256~KiB ou mais; nas AMD, cai a partir de 64~KiB. Não é ruído: o perfil se repete na campanha de 28/10, com correlação de \nPedReprodCor. A causa física não foi confirmada. O teste registrado antes da coleta achou o salto na faixa prevista em \nLimiarPUmN{} de \nLimiarPUmTotal{} hosts NVIDIA, abaixo do critério de 3 de 4, e nas AMD desligar o motor de DMA não eliminou o degrau (Seção~\ref{C-sec:pedaco-detalhe}). Daí vem o termo por classe de pedaço do modelo final.
+\paragraph{O custo de cada chamada depende do tamanho do pedaço.} O acréscimo por chamada adicional, $[t(K) - t(1)]/(K-1)$, medido no mesmo job, muda com o pedaço B/K (Figura~\ref{fig:pedaco}, pinned, CPU$\rightarrow$GPU). O modelo de Hockney supõe esse valor constante; o modelo final o deixa variar. Nas NVIDIA, vai de \nPedacoNVIDIAPequenoMin{}--\nPedacoNVIDIAPequenoMax~$\mu$s com pedaços de até 1~KiB a \nPedacoNVIDIAGrandeMin{}--\nPedacoNVIDIAGrandeMax~$\mu$s com pedaços de 256~KiB ou mais; nas AMD, cai a partir de 64~KiB. Não é ruído: o perfil se repete na campanha de 28/10, com correlação de \nPedReprodCor. A causa física não foi confirmada. O teste registrado antes da coleta achou o salto na faixa prevista em \nLimiarPUmN{} de \nLimiarPUmTotal{} hosts NVIDIA, abaixo do critério de 3 de 4, e nas AMD desligar o motor de DMA não eliminou o degrau (Apêndice~\ref{sec:pedaco-detalhe}). Daí vem o termo por classe de pedaço do modelo final.
 
-\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{figuras/e3/G4-custo-por-pedaco-a-htod.pdf}\caption{Gráfico de linhas. Acréscimo por chamada adicional, $[t(K) - t(1)]/(K-1)$, pelo tamanho de cada pedaço B/K (pinned, CPU$\rightarrow$GPU; diferença no mesmo job, IC95\% entre jobs aprovados). O modelo de Hockney supõe esse valor constante; o final o deixa variar. A versão GPU$\rightarrow$CPU está no caderno do pacote.}\label{fig:pedaco}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{figuras/e3/G4-custo-por-pedaco-a-htod.pdf}\caption{Gráfico: custo de cada chamada adicional pelo tamanho do pedaço.}\label{fig:pedaco}\end{figure}
 
 \subsection{Direção}\label{sec:direcao}
-A direção explica no máximo \nAlocDMax\% da variação, mas tem efeito sistemático nos grandes (Figura~\ref{fig:direcao}; diferença $t_{\mathrm{D2H}} - t_{\mathrm{H2D}}$ no mesmo job). Com memória pinned, em 256~MiB, D2H é mais rápido em \nDirPinnedDtwoHMaisRapido{} das \nDirPinnedNVIDIAxSeis{} configurações NVIDIA x86; nessas oito, $t_{\mathrm{H2D}} - t_{\mathrm{D2H}}$ vai de \nDirPinnedMin{} a \nDirPinnedMax~ms. Com memória pageable, a direção depende do host: em 256~MiB, a diferença D2H $-$ H2D vai de \nDirPageableLista. No Grace2, a assimetria vem da afinidade: com uma CPU do nó da GPU, a cópia D2H de 256~MiB leva \nNumaPagLocalGraceDois~ms, contra \nNumaPagCpuZeroGraceDois~ms com a CPU 0 (Seção~\ref{sec:ambiente}). Com pageable, não se deve supor custos iguais nos dois sentidos.
+A direção explica no máximo \nAlocDMax\% da variação, mas tem efeito sistemático nos grandes (Figura~\ref{fig:direcao}: diferença $t_{\mathrm{D2H}} - t_{\mathrm{H2D}}$ no mesmo job, K = 1, de 1~MiB a 256~MiB, em ms e com a escala de cada host; acima de zero, CPU$\rightarrow$GPU é mais rápida). Com memória pinned, em 256~MiB, D2H é mais rápido em \nDirPinnedDtwoHMaisRapido{} das \nDirPinnedNVIDIAxSeis{} configurações NVIDIA x86; nessas oito, $t_{\mathrm{H2D}} - t_{\mathrm{D2H}}$ vai de \nDirPinnedMin{} a \nDirPinnedMax~ms. Com memória pageable, a direção depende do host: em 256~MiB, a diferença D2H $-$ H2D vai de \nDirPageableLista. No Grace2, a assimetria vem da afinidade: com uma CPU do nó da GPU, a cópia D2H de 256~MiB leva \nNumaPagLocalGraceDois~ms, contra \nNumaPagCpuZeroGraceDois~ms com a CPU 0 (Seção~\ref{sec:ambiente}). Com pageable, não se deve supor custos iguais nos dois sentidos.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \includegraphics[width=\linewidth]{figuras/e3/G2-direcao-b-grandes.pdf}
-\caption{Gráfico de linhas. Diferença $t_{\mathrm{D2H}} - t_{\mathrm{H2D}}$ medida no mesmo job, K = 1, de 1~MiB a 256~MiB, média e IC95\% entre jobs aprovados. Acima de zero, CPU$\rightarrow$GPU é mais rápida. Eixo em ms, escala própria por host.}
+\caption{Gráfico: diferença entre as duas direções nas cópias grandes.}
 \label{fig:direcao}
 \end{figure}
 
 \subsection{O modelo do experimento}\label{sec:modelo}
 Qual equação explica o tempo de uma cópia a partir dos fatores, com o menor número de parâmetros que basta? Comparamos duas famílias de modelos, validadas da mesma forma: ajuste nos jobs de índice ímpar e erro relativo de previsão nos de índice par, que o ajuste não viu, sempre nas mesmas \nMFLinhasRetidas{} médias de job retidas~\cite{jain1991,hastie2009}. A primeira família é estatística: os fatores entram como categorias, em $\log t$, porque os efeitos são multiplicativos e a variância cresce com o tempo. A segunda é física, derivada do funcionamento da cópia, ajustada para cada host, memória e direção por mínimos quadrados ponderados, com peso inverso à variância entre jobs da condição.
 
-\paragraph{O que pesa: alocação de variação.} Na análise de variância de $\log t$ com todos os fatores e interações (Figura~\ref{fig:alocacao}, por configuração), o tamanho total B explica \nMFVarB\% da variação, a granularidade K \nMFVarK\%, a interação B $\times$ K \nMFVarBK\%, o host \nMFVarHost\% e o host $\times$ B \nMFVarHostB\%; a memória explica \nMFVarMem\% e a direção \nMFVarDir\%. O que sobra entre jobs da mesma condição é \nMFVarRes\%. Cada fração tem IC95\% por \nMFBoot{} reamostragens de jobs inteiros. Podado em 1\% da variação, mantendo a hierarquia, o modelo estatístico tem \nMFParAnovaUm{} parâmetros e erra \nMFErroAnovaUm\% em mediana. Ele diz o que pesa, mas não dá a forma do custo.
+\paragraph{O que pesa: alocação de variação.} A alocação de variação~\cite{jain1991} divide a variação do logaritmo do tempo entre os fatores e as interações, numa análise de variância com todos eles. O log do tempo põe efeitos em $\mu$s e em ms na mesma escala, e a variação entre jobs fica no resíduo. Na Figura~\ref{fig:alocacao}, cada barra é uma configuração e soma 100\%; o comprimento de cada cor é a parte da variação que o termo explica, nos níveis estudados. O azul escuro, o tamanho total B, ocupa a maior parte de todas as barras: ir de 1~KiB a 256~MiB muda o tempo muito mais do que qualquer outro fator. No conjunto, o tamanho total B explica \nMFVarB\% da variação, a granularidade K \nMFVarK\%, a interação B $\times$ K \nMFVarBK\%, o host \nMFVarHost\% e o host $\times$ B \nMFVarHostB\%; a memória explica \nMFVarMem\% e a direção \nMFVarDir\%. O que sobra entre jobs da mesma condição é \nMFVarRes\%. Cada fração tem IC95\% por \nMFBoot{} reamostragens de jobs inteiros. Podado em 1\% da variação, mantendo a hierarquia, o modelo estatístico tem \nMFParAnovaUm{} parâmetros e erra \nMFErroAnovaUm\% em mediana. Ele diz o que pesa, mas não dá a forma do custo.
 
-\paragraph{Do modelo de Hockney ao modelo final.} O primeiro passo foi o modelo de Hockney com um termo por chamada, $t = c_0 + \alpha K + B/\beta$, com três parâmetros por configuração. Ele erra \nMFErroHockney\% em mediana, mas os resíduos têm forma: agrupam-se por condição, com o mesmo sinal em todos os jobs, porque o custo de cada chamada depende do tamanho do pedaço (Seção~\ref{sec:granularidade}). Cinco testes registrados antes apontaram para o modelo, e não para o experimento, e nenhum job foi descartado (Seção~\ref{C-sec:modelo-detalhe}). Com $\alpha$ em seis classes de pedaço, o erro cai para \nMFErroSeis\%, mas ainda fica em \nMFErroSeisAmd\% nas AMD.
+\paragraph{Do modelo de Hockney ao modelo final.} O primeiro passo foi o modelo de Hockney com um termo por chamada, $t = c_0 + \alpha K + B/\beta$, com três parâmetros por configuração. Ele erra \nMFErroHockney\% em mediana, mas os resíduos têm forma: agrupam-se por condição, com o mesmo sinal em todos os jobs, porque o custo de cada chamada depende do tamanho do pedaço (Seção~\ref{sec:granularidade}). Cinco testes registrados antes apontaram para o modelo, e não para o experimento, e nenhum job foi descartado (Apêndice~\ref{sec:modelo-detalhe}). A Tabela~\ref{tab:tres-parametros} dá os três parâmetros de cada host com pinned, da CPU para a GPU, ajustados por mínimos quadrados ponderados às médias de job das 40 condições, e o erro relativo mediano e máximo desse ajuste nas mesmas condições. Com $\alpha$ em seis classes de pedaço, o erro cai para \nMFErroSeis\%, mas ainda fica em \nMFErroSeisAmd\% nas AMD.
 
-\begin{figure}[H]
+\begin{table}[htbp]
+\caption{Primeiro passo do modelo, $t = c_0 + \alpha K + B/\beta$ (pinned, CPU$\rightarrow$GPU).}
+\label{tab:tres-parametros}
+\tabelacheia
+\input{tabelas/e3/modelo-tres-parametros.tex}
+\end{table}
+
+\begin{figure}[htbp]
 \includegraphics[width=\linewidth]{figuras/e3/M7-alocacao-variacao.pdf}
-\caption{Gráfico de barras empilhadas. Alocação da variação do logaritmo do tempo no fatorial B $\times$ M $\times$ D $\times$ K, por configuração (campanha final, jobs aprovados): soma de quadrados de cada grupo de termos como porcentagem da soma total, sobre o logaritmo das médias de job, com os quatro fatores categóricos. Os termos com M ou D estão somados, com as interações deles; o resíduo inclui a variação entre jobs. Eixo de 0 a 100\%: quanto mais longa a faixa, mais variação o termo explica nos níveis estudados. O log do tempo trata a variação que cresce com o tempo (Aula~25) e põe efeitos em $\mu$s e em ms na mesma escala; o eixo em si é linear.}
+\caption{Gráfico: alocação da variação do log do tempo, por configuração.}
 \label{fig:alocacao}
 \end{figure}
 
@@ -130,13 +109,13 @@ A escolha final seguiu um protocolo registrado antes do cálculo. Foram \nVCCand
 t = \sum_{s} [B/K \in s]\,\bigl(f_s + (K-1)\,n_s\bigr) + \frac{B}{\beta(B)},
 \label{eq:modelo}
 \end{equation}
-Nela, $s$ é uma das \nVCClasses{} classes de tamanho de pedaço (de 1~KiB a \nVCClasseUlt); $f_s$ é o custo da primeira chamada e $n_s$ o de cada chamada seguinte; e $\beta(B)$ é uma banda que varia com B, linear por partes, com nós em \nVCNos. São \nVCPar{} parâmetros por configuração. Na validação cruzada, o erro cai de \nVCVQuatroFin\% (o melhor modelo anterior) para \nVCCritFin\% (erro-padrão pareado da diferença: \nVCEpParVQuatroFin; na campanha de 28/10, de \nVCVQuatroAnt\% para \nVCCritAnt\%). Nos jobs pares, que não entraram nem na seleção nem no ajuste, o modelo erra \nVCTeste\% (IC95\% de \nVCTesteInf\% a \nVCTesteSup\%; NVIDIA \nVCTesteNvidia\%, AMD \nVCTesteAmd\%; Figura~\ref{fig:escolha-modelo}), e prevê a campanha de 28/10, de outro mês, com \nVCExterno\%. A pior configuração, \nVCPiorConf, erra \nVCPiorErro\%. Para comparação, prever cada job pela mediana da própria condição nos jobs de ajuste erra \nMVBaseMediana\%: o modelo fica a \nMVRazaoConfMediana{} vezes esse piso prático, com \nVCPar{} parâmetros em vez de 160.
+Nela, $s$ é uma das \nVCClasses{} classes de tamanho de pedaço (de 1~KiB a \nVCClasseUlt); $f_s$ é o custo da primeira chamada e $n_s$ o de cada chamada seguinte; e $\beta(B)$ é uma banda que varia com B, linear por partes, com nós em \nVCNos. São \nVCPar{} parâmetros por configuração. Na validação cruzada, o erro cai de \nVCVQuatroFin\% (o melhor modelo anterior) para \nVCCritFin\% (erro-padrão pareado da diferença: \nVCEpParVQuatroFin; na campanha de 28/10, de \nVCVQuatroAnt\% para \nVCCritAnt\%). Nos jobs pares, que não entraram nem na seleção nem no ajuste, o modelo erra \nVCTeste\% (IC95\% de \nVCTesteInf\% a \nVCTesteSup\%; NVIDIA \nVCTesteNvidia\%, AMD \nVCTesteAmd\%; Figura~\ref{fig:escolha-modelo}, em que o ponto azul é a mediana de cada modelo, com IC95\% por bootstrap de jobs, e os cinzas são as configurações host $\times$ memória $\times$ direção), e prevê a campanha de 28/10, de outro mês, com \nVCExterno\%. A pior configuração, \nVCPiorConf, erra \nVCPiorErro\%. Para comparação, prever cada job pela mediana da própria condição nos jobs de ajuste erra \nMVBaseMediana\%: o modelo fica a \nMVRazaoConfMediana{} vezes esse piso prático, com \nVCPar{} parâmetros em vez de 160.
 
-Dois cuidados limitam essa conclusão. A família escolhida entrou no protocolo depois de uma análise exploratória que já tinha visto um modelo dela nos jobs pares; é uma confirmação condicionada, e não cega. E o escolhido está na borda da grade de candidatos: dois vizinhos além da borda, avaliados depois, erram centésimos a menos (Seção~\ref{C-sec:valida-modelo}). Por fim, a primeira chamada custa mais que as seguintes em \nVCPrimMaiorSeg{} das \nVCPrimSegN{} estimativas; a causa dessa diferença não foi confirmada.
+Dois cuidados limitam essa conclusão. A família escolhida entrou no protocolo depois de uma análise exploratória que já tinha visto um modelo dela nos jobs pares; é uma confirmação condicionada, e não cega. E o escolhido está na borda da grade de candidatos: dois vizinhos além da borda, avaliados depois, erram centésimos a menos (Apêndice~\ref{sec:valida-modelo}). Por fim, a primeira chamada custa mais que as seguintes em \nVCPrimMaiorSeg{} das \nVCPrimSegN{} estimativas; a causa dessa diferença não foi confirmada.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{figuras/e3/M9-escolha-do-modelo.pdf}
-\caption{Gráfico de pontos. Escolha do modelo: erro relativo de previsão nas \nMFLinhasRetidas{} médias de job fora do ajuste, a mesma população para todos os modelos. Azul: mediana, com IC95\% por bootstrap de jobs, e total de parâmetros; cinza: mediana de uma configuração host $\times$ memória $\times$ direção. Eixo a partir de zero.}
+\caption{Gráfico: erro de previsão de cada modelo nos jobs fora do ajuste.}
 \label{fig:escolha-modelo}
 \end{figure}

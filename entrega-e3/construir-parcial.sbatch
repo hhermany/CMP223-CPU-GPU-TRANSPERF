@@ -36,12 +36,19 @@ R() { env -i HOME="$HOME" CMP223_CAMPANHA="$CMP223_CAMPANHA" SLURM_CPUS_PER_TASK
 python3 analysis/vazao_por_reinicio.py --campanhas dados/campanhas --out "$TAB"
 R "$E/R/reinicio.R" "$TAB" "$HW" "$FIG"
 R "$E/R/benchmark_hosts.R" "$TAB/ranking-host-condicao.csv" "$HW" "$FIG"
+python3 analysis/memoria_gpu.py "$CAMP" "$HW" "$TAB/memoria-gpu.csv"   # memória da GPU medida, lida do nvidia-smi -q de cada job (autor, 13/12)
+R "$E/R/benchmark_dissecado.R" "$TAB/ranking-host-condicao.csv" "$TAB/medias-por-job.csv" "$HW" "$TAB/memoria-gpu.csv" "$FIG"   # B1 (um gráfico por tamanho) e B2 (um por geração e lanes): benchmark dissecado (autor, 13/12)
+R "$E/R/ficha_tex.R" "$TAB" "$HW"   # ficha legível e tabela do modelo de três parâmetros (autor, 13/12)
+R "$E/R/alocacao_fig.R" "$TAB" "$HW" "$FIG"   # M7 com nomes por extenso e porcentagens escritas (autor, 13/12)
 R "$E/R/slides_e3.R" "$TAB" "$HW" "$FIG" "$DADOS"
+R "$E/R/slides_v7.R" "$TAB" "$HW" "$FIG"   # figuras V4 a V7 do deck v7: recortes das figuras do relatório (autor, 13/12)
 R "$E/R/numeros.R" "$TAB" "$HW" "$NOME" "$DADOS" "$ANT"
 python3 scripts/gerar_cola.py .
 mkdir -p report/figuras/e3 report/tabelas/e3
 cp $FIG/F12-benchmark-pinned-H2D.pdf $FIG/F12-benchmark-pageable-H2D.pdf $FIG/F12-benchmark-pinned-D2H.pdf $FIG/F12-benchmark-pageable-D2H.pdf $FIG/F13-reinicio.pdf report/figuras/e3/
 cp $TAB/numeros.tex report/tabelas/e3/
+cp $FIG/B1-tamanho-*.pdf $FIG/B2-geracao-*.pdf $FIG/M7-alocacao-variacao.pdf report/figuras/e3/
+cp $TAB/ficha-hosts.tex $TAB/modelo-tres-parametros.tex report/tabelas/e3/
 FALTAM=$(comm -23 <(grep -ohE '\\n[A-Z][A-Za-z]+' report/sections/*.tex | sed 's/^.//' | sort -u) <(cut -d, -f1 "$TAB/numeros.csv" | tail -n +2 | sort -u))
 [ -z "$FALTAM" ] || { echo "MACROS_SEM_VALOR: $FALTAM"; exit 1; }
 python3 scripts/auditar_numeros_digitados.py . --estrito

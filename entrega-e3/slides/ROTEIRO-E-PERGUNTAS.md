@@ -32,43 +32,43 @@ Cada job é verificado no próprio nó, por regras escritas antes da coleta: se 
 
 A análise roda em R, num ambiente fixo, e um comando refaz todas as tabelas e figuras a partir dos dados brutos.
 
-## Slide 4: O mesmo enlace entrega de 59% a 89% do nominal, conforme a máquina
+## Slide 4: O host mais rápido muda com o tamanho da cópia
 
 TEMPO SUGERIDO: 1 minuto e 30 segundos
 
-Este é o gráfico clássico de um benchmark de transferência, o mesmo formato do bandwidthTest da NVIDIA: a vazão de cada máquina em cada tamanho de cópia, as 11 no mesmo gráfico, cada uma com a sua cor. O eixo começa no zero.
+Este é o benchmark: as 11 máquinas, cada uma com a sua cor, na ordem do enlace, da pior para a melhor. À esquerda, o tempo de copiar 1 KiB; à direita, 256 MiB. Cada painel tem a sua escala, a partir do zero. A barra cheia é o 1º grupo: o mais rápido e as máquinas cuja diferença para ele não foi detectada, pelo teste de Welch com correção de Holm.
 
-Como ler: à esquerda, nas cópias pequenas, a vazão é baixa porque o tempo é quase todo o custo fixo de cada chamada. À direita, nas cópias grandes, a curva satura: esse patamar é a banda que a máquina entrega de fato.
+Em 1 KiB, quem manda é o custo fixo de cada chamada, e o Poti2 lidera com 3,60 µs. As duas RX 7900 XT, da AMD, levam de 40,6 a 41,7 µs, mais de dez vezes isso. Em 256 MiB, a ordem se inverte: quem manda é a banda, e o Sirius lidera com 9,59 ms. A placa forte nas cópias grandes é a fraca nas pequenas.
 
-As linhas tracejadas são a banda nominal do PCIe de cada geração, o que a especificação promete: 31,5 GB/s no Gen4 com 16 lanes. Nenhuma máquina chega ao nominal, porque o protocolo tem custos, como os cabeçalhos dos pacotes. O que chama atenção é outra coisa: as cinco máquinas Gen4 com 16 lanes têm o mesmo enlace, e entregam de 59% a 89% do nominal. A L40S e as duas RX 7900 XT chegam perto de 28 GB/s; a RTX 4090 e a RTX 4070 param em 18,7. O próximo slide mostra por quê.
+No relatório há um gráfico assim para cada um dos 10 tamanhos, com as duas direções, as duas memórias e os quatro números de chamadas: as 1.760 combinações, uma a uma.
 
-## Slide 5: Placas de mesma geração e lanes apresentam desempenho diferente
+## Slide 5: O mesmo enlace entrega de 59% a 89% do nominal, conforme a máquina
+
+TEMPO SUGERIDO: 1 minuto e 30 segundos
+
+Aqui as máquinas estão agrupadas pelo enlace: à esquerda as quatro Gen3 com 16 lanes, à direita as cinco Gen4 com 16 lanes. A linha tracejada é a banda nominal do PCIe, o que a especificação promete: 31,5 GB/s no Gen4.
+
+Nenhuma máquina chega ao nominal, porque o protocolo tem custos. Mas o que chama atenção é que o mesmo enlace entrega resultados diferentes: no Gen4, de 59% a 89% do nominal. A L40S e as duas RX 7900 XT chegam perto de 28,0 GB/s; a RTX 4090 e a RTX 4070 param em 18,7.
+
+A memória da placa explica? Não: no Gen3, Saude e Cidia têm a mesma memória, 11 GiB, e ficam nos dois extremos; no Gen4, a RTX 4090 tem o dobro da memória da RTX 4070 e as duas dão a mesma vazão. A maior cópia, 256 MiB, cabe com folga em qualquer uma delas. O próximo slide mostra o que os registros dizem sobre o Tupi4 e o Poti2.
+
+## Slide 6: Placas de mesma geração e lanes apresentam desempenho diferente
 
 TEMPO SUGERIDO: 1 minuto e 30 segundos
 
 Para achar o motivo, não supus: fui aos registros. Cada job grava, antes de medir, o horário e o tempo desde o boot do nó. Com isso dá para separar os 1.299 jobs de todas as campanhas pelo boot da máquina em que rodaram.
 
-À direita, a L40S e as duas RX 7900 XT: a mesma vazão do começo ao fim, inclusive no Lunaris e no Sirius, que reiniciaram no meio. À esquerda, a RTX 4090 do Tupi4 e a RTX 4070 do Poti2: antes do reinício, 23,9 GB/s em todos os jobs; depois do reinício de cada nó, 18,7 GB/s em todos os jobs. São 5,2 GB/s a menos, 22% da vazão.
+A L40S e as duas RX 7900 XT dão a mesma vazão do começo ao fim, inclusive o Lunaris e o Sirius, que reiniciaram no meio. A RTX 4090 do Tupi4 e a RTX 4070 do Poti2: antes do reinício, 23,9 GB/s em todos os jobs; depois do reinício de cada nó, 18,7 GB/s. São 5,2 GB/s a menos, 22% da vazão.
 
-O que não mudou: a GPU, o driver, o kernel, a linha de comando do kernel e o enlace, todos registrados iguais; no Poti2, até o relatório completo da placa, o nvidia-smi com a VBIOS, é igual antes e depois. O código também não: testei as duas versões no mesmo job. E a mudança só aparece nas cópias de 1 MiB ou mais: até 256 KiB, a diferença é de no máximo 0,5 µs. Então a mesma placa, no mesmo nó, perdeu 22% da vazão sem nenhuma mudança visível para o usuário. O que mudou está na configuração da máquina aplicada no boot, como BIOS ou firmware, que um usuário comum não consegue ler. É para isso que serve um benchmark: a especificação não mostra isso.
-
-## Slide 6: As RX 7900 XT têm o maior custo por cópia e a maior banda
-
-TEMPO SUGERIDO: 1 minuto e 30 segundos
-
-Este slide separa os dois parâmetros de cada máquina, medidos. À esquerda, o tempo de uma cópia de 1 KiB, que é quase só o custo fixo da chamada. À direita, a vazão em 256 MiB, que é a banda.
-
-As duas RX 7900 XT, da AMD, têm a maior banda, 27,8 a 28,0 GB/s, e também o maior custo fixo: 40,6 a 41,7 µs para copiar 1 KiB, contra no máximo 11,8 µs nas NVIDIA. Ou seja: a placa que mais transfere nas cópias grandes é a mais lenta nas pequenas. A RTX 4070 do Poti2 copia 1 KiB em 3,6 µs.
-
-E esse custo fixo se paga de novo a cada chamada. Dividir a mesma cópia em mais chamadas foi mais lento em 1.310 de 1.320 comparações: cada chamada a mais custou de 3,3 a 20,8 µs. Por isso, nas cópias pequenas, ganha quem paga menos por chamada; nas grandes, quem tem mais banda. Esses dois parâmetros, por máquina, formam o modelo do trabalho.
+O que não mudou: a GPU, o driver, o kernel, a linha de comando do kernel e o enlace, todos registrados iguais; no Poti2, até o relatório completo da placa, com a VBIOS, é igual antes e depois. E a mudança só aparece nas cópias de 1 MiB ou mais: até 256 KiB, a diferença é de no máximo 0,5 µs. O que mudou está na configuração da máquina aplicada no boot, como BIOS ou firmware, que um usuário comum não consegue ler. É para isso que serve um benchmark.
 
 ## Slide 7: Em 256 MiB, a pinned economiza de 2,6 a 49,5 ms por cópia
 
 TEMPO SUGERIDO: 1 minuto e 15 segundos
 
-Quando vale usar memória pinned? Aqui a comparação é feita como na aula: a diferença de tempo entre pageable e pinned, medida no mesmo job, com intervalo de confiança. Barra para a direita, a pinned é mais rápida; para a esquerda, a pageable.
+Quando vale usar memória pinned? A comparação é a da aula: a diferença de tempo entre pageable e pinned, medida no mesmo job, com intervalo de confiança. Barra azul para a direita: a pinned é mais rápida. Laranja para a esquerda: a pageable. Cinza: a diferença não foi detectada.
 
-Em 4 KiB, as diferenças são de frações de microssegundo, e nas NVIDIA a pageable chega a ser um pouco mais rápida. Em 1 MiB, a pinned já economiza dezenas a centenas de microssegundos. Em 256 MiB, de 2,6 ms no Lunaris a 49,5 ms no Draco3. A pinned ajuda mais onde a CPU copia memória mais devagar que o enlace, porque ela evita a cópia intermediária feita pela CPU.
+Em 4 KiB, as diferenças são de frações de microssegundo, e nas NVIDIA a pageable é um pouco mais rápida. Em 256 MiB, a pinned economiza de 2,6 ms a 49,5 ms por cópia, mais onde a CPU copia memória devagar, porque a pinned evita a cópia intermediária feita pela CPU.
 
 A regra prática: pinned a partir de 64 KiB, onde ela foi mais rápida em todas as máquinas.
 
@@ -112,7 +112,7 @@ Porque cada parâmetro tem sentido físico (custo por chamada, banda) e ele prev
 
 **Como o modelo foi validado?**
 
-Ajustado nos jobs de índice ímpar e testado nos pares, que ele não viu; e ajustado de novo, do zero, na campanha anterior. Os resíduos foram conferidos por gráficos de diagnóstico (no material complementar).
+Ajustado nos jobs de índice ímpar e testado nos pares, que ele não viu; e ajustado de novo, do zero, na campanha anterior. Os resíduos foram conferidos por gráficos de diagnóstico (no apêndice do relatório).
 
 **Por que a pinned perde nas cópias pequenas das NVIDIA?**
 

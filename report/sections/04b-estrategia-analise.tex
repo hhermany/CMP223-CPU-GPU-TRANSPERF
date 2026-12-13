@@ -1,8 +1,8 @@
 \section{Estratégia de análise}\label{sec:estrategia}
-A análise é a segunda fase do processo de Pinto, Nesi e Schnorr~\cite{pinto2020controle}: roda depois da coleta, sem nova medição, a partir dos pacotes dos jobs. Cada passo responde a uma pergunta, com um critério fixado antes de ver o resultado, e é executado por um script do repositório chamado pelo build. A Tabela~\ref{tab:estrategia} resume os passos; o texto a seguir explica e justifica cada escolha de método.
+A análise é a segunda fase do processo de Pinto, Nesi e Schnorr~\cite{pinto2020controle}: roda depois da coleta, sem nova medição, a partir dos pacotes dos jobs. Cada passo responde a uma pergunta, com um critério fixado antes de ver o resultado, e é executado por um script do repositório chamado pelo build. A Tabela~\ref{tab:estrategia} resume os passos, todos só com os jobs aprovados; o texto a seguir explica e justifica cada escolha de método.
 
-\begin{table}[H]
-\caption{Passos da análise, na ordem em que o build os executa. Todos usam só os jobs aprovados.}
+\begin{table}[htbp]
+\caption{Passos da análise, na ordem do build.}
 \label{tab:estrategia}
 \tabelacheia
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}}
@@ -20,7 +20,7 @@ Modelo & Que equação explica o tempo? & Alocação de variação em $\log t$; 
 \end{tabular}
 \end{table}
 
-\paragraph{Recorte das comparações} As 160 condições nas 11 configurações dão 1.760 combinações, e as figuras não as mostram uma a uma. Cada análise muda um fator e fixa os outros (Figura~\ref{C-fig:desenho} do material complementar). Configurações só são comparadas na mesma condição, nunca por uma média geral sobre as condições, que esconderia a troca de líder entre os tamanhos. A condição de referência é pinned, H2D, K = 1: a cópia mais simples, na direção que é o foco da proposta. As figuras principais fixam essa condição e variam B; as demais mostram o que muda com M, D e K. As 1.760 combinações aparecem, uma a uma, no atlas do material complementar (Seção~\ref{C-sec:atlas}).
+\paragraph{Recorte das comparações} As 160 condições nas 11 configurações dão 1.760 combinações, e as figuras não as mostram uma a uma. Cada análise muda um fator e fixa os outros (Figura~\ref{fig:desenho}, no Apêndice). Configurações só são comparadas na mesma condição, nunca por uma média geral sobre as condições, que esconderia a troca de líder entre os tamanhos. A condição de referência é pinned, H2D, K = 1: a cópia mais simples, na direção que é o foco da proposta. Os gráficos do benchmark mostram as 1.760 combinações, uma a uma, um gráfico por tamanho (Seção~\ref{sec:ranking}); as demais figuras fixam essa condição e mostram o que muda com M, D e K.
 
 \paragraph{Verificação e base} Os jobs foram verificados no próprio nó, durante a coleta (Seção~\ref{sec:verificacao}). O build reaplica a verificação aos pacotes arquivados, na ordem de execução de cada host. As estimativas usam os jobs aprovados; a base com todos os jobs serve de análise de sensibilidade. Num job aprovado, nenhuma medida é removida: a regra de outlier (acima de $Q_3 + 3\,\mathrm{IQR}$) só marca.
 
@@ -30,7 +30,7 @@ Modelo & Que equação explica o tempo? & Alocação de variação em $\log t$; 
 
 \paragraph{Comparação entre hosts} Em cada condição, os hosts são ordenados pela média. Hosts diferentes não têm jobs pareados, nem a mesma variância, nem o mesmo J; por isso, cada par é comparado pelo teste de Welch~\cite{welch1947} nas médias de job, e os p-valores dos 55 pares de cada condição são corrigidos por Holm~\cite{holm1979}, antes de qualquer seleção pelo ranking. O 1º grupo é o líder mais os hosts sem diferença detectada para ele, sem encadear vizinhos. Quando o IC da diferença entre dois hosts contém zero, o texto diz ``diferença não detectada'', o que não prova que os dois sejam iguais.
 
-\paragraph{Comparação dentro do host} Pinned contra pageable, D2H contra H2D e K chamadas contra uma foram medidos no mesmo job. A comparação é a diferença B $-$ A calculada em cada job (pageable $-$ pinned, D2H $-$ H2D, K chamadas $-$ uma), com IC95\% t entre os jobs. Como o job é um bloco, a variação entre jobs se cancela, e o IC fica muito mais estreito do que o da diferença de duas médias independentes. A diferença sai em µs ou ms, nunca como razão. Ao contar as condições com diferença detectada, corrigimos os p-valores por Holm (complementar, Seção~\ref{C-sec:holm}).
+\paragraph{Comparação dentro do host} Pinned contra pageable, D2H contra H2D e K chamadas contra uma foram medidos no mesmo job. A comparação é a diferença B $-$ A calculada em cada job (pageable $-$ pinned, D2H $-$ H2D, K chamadas $-$ uma), com IC95\% t entre os jobs. Como o job é um bloco, a variação entre jobs se cancela, e o IC fica muito mais estreito do que o da diferença de duas médias independentes. A diferença sai em µs ou ms, nunca como razão. Ao contar as condições com diferença detectada, corrigimos os p-valores por Holm (Apêndice~\ref{sec:holm}).
 
 \paragraph{Robustez} Três perguntas que o IC não responde. A conclusão depende de um único job? Retiramos um job de cada vez e medimos a maior mudança da média; o 1º lugar é estável se nenhuma retirada troca o líder. As médias de job são independentes no tempo? Medimos a autocorrelação de lag~1 das médias na ordem de execução, onde $J \ge 10$, ao nível de 1\%. A exclusão dos reprovados ou o aquecimento mudam a resposta? Comparamos o ranking com e sem os reprovados e sem a 1ª repetição do job. A campanha de 28/10, com os mesmos hosts e condições, é réplica no tempo.
 
