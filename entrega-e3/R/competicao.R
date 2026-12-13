@@ -176,9 +176,9 @@ tl <- g |> filter(grupo == 1) |> arrange(bytes, rank) |> group_by(memoria, direc
 write_csv(tl |> select(memoria, direcao, bytes, lider, hosts, n_grupo, tempo_lider_us), file.path(dirname(a[1]), "tabela-lideres.csv"))
 # "Poti2 ou Tupi4" (autor, 13/12: os parênteses não diziam se o 2º estava atrás ou junto): o líder, em negrito, teve o
 # menor tempo médio; os outros nomes não se distinguem dele (Welch + Holm), então os dados não dizem qual é o mais rápido.
-# Autor, 13/12: "Poti2 ou Tupi4" era vago. A célula traz só o host de menor tempo médio; a marca † diz que o 2º colocado
+# Autor, 13/12: "Poti2 ou Tupi4" era vago. A célula traz só o host de menor tempo médio; o asterisco (autor, 13/12) diz que o 2º colocado
 # não difere dele (Welch + Holm). O tamanho dessas diferenças e a causa estão no texto (macros nEmpate*, numeros.R).
-cel <- function(h) { p <- strsplit(h, ", ")[[1]]; paste0("\\textbf{", p[1], "}", if (length(p) > 1) "$^{\\dagger}$" else "") }
+cel <- function(h) { p <- strsplit(h, ", ")[[1]]; paste0("\\textbf{", p[1], "}", if (length(p) > 1) "$^{*}$" else "") }
 linhas <- sapply(sort(unique(tl$bytes)), function(b) {
   cs <- sapply(combos, function(cb) { x <- tl |> filter(bytes == b, combo == cb); cel(x$hosts) })
   paste0(ifelse(b >= 2^20, paste0(b / 2^20, "~MiB"), paste0(b / 2^10, "~KiB")), " & ", paste(cs, collapse = " & "), " \\\\")
