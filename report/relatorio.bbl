@@ -1,0 +1,239 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{16}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[{Advanced Micro Devices, Inc.}(2026)]%
+        {amdHipHostMemory}
+\bibfield{author}{\bibinfo{person}{{Advanced Micro Devices, Inc.}}}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{HIP Documentation: Host Memory}.
+\newblock
+  \bibinfo{howpublished}{\url{https://rocm.docs.amd.com/projects/HIP/en/latest/how-to/hip_runtime_api/memory_management/host_memory.html}}.
+\newblock
+\newblock
+\shownote{Acessado em 2026-09-08}.
+
+
+\bibitem[Danalis et~al\mbox{.}(2010)]%
+        {danalis2010}
+\bibfield{author}{\bibinfo{person}{Anthony Danalis}, \bibinfo{person}{Gabriel
+  Marin}, \bibinfo{person}{Collin McCurdy}, \bibinfo{person}{Jeremy~S.
+  Meredith}, \bibinfo{person}{Philip~C. Roth}, \bibinfo{person}{Kyle Spafford},
+  \bibinfo{person}{Vinod Tipparaju}, {and} \bibinfo{person}{Jeffrey~S.
+  Vetter}.} \bibinfo{year}{2010}\natexlab{}.
+\newblock \showarticletitle{The Scalable Heterogeneous Computing ({SHOC})
+  Benchmark Suite}. In \bibinfo{booktitle}{\emph{Proceedings of the 3rd
+  Workshop on General-Purpose Computation on Graphics Processing Units
+  (GPGPU-3)}}. \bibinfo{publisher}{ACM}, \bibinfo{address}{Pittsburgh, PA,
+  USA}, \bibinfo{pages}{63--74}.
+\newblock
+\href{https://doi.org/10.1145/1735688.1735702}{doi:\nolinkurl{10.1145/1735688.1735702}}
+
+
+\bibitem[Georges et~al\mbox{.}(2007)]%
+        {georges2007}
+\bibfield{author}{\bibinfo{person}{Andy Georges}, \bibinfo{person}{Dries
+  Buytaert}, {and} \bibinfo{person}{Lieven Eeckhout}.}
+  \bibinfo{year}{2007}\natexlab{}.
+\newblock \showarticletitle{Statistically Rigorous Java Performance
+  Evaluation}. In \bibinfo{booktitle}{\emph{Proceedings of OOPSLA}}.
+\newblock
+\href{https://doi.org/10.1145/1297027.1297033}{doi:\nolinkurl{10.1145/1297027.1297033}}
+
+
+\bibitem[Gregg and Hazelwood(2011)]%
+        {gregg2011}
+\bibfield{author}{\bibinfo{person}{Chris Gregg} {and} \bibinfo{person}{Kim
+  Hazelwood}.} \bibinfo{year}{2011}\natexlab{}.
+\newblock \showarticletitle{Where is the Data? Why You Cannot Debate {CPU} vs.
+  {GPU} Performance Without the Answer}. In \bibinfo{booktitle}{\emph{IEEE
+  International Symposium on Performance Analysis of Systems and Software
+  (ISPASS)}}. \bibinfo{address}{Austin, TX, USA}, \bibinfo{pages}{134--144}.
+\newblock
+
+
+\bibitem[Harris(2012)]%
+        {nvidiaTransferBlog}
+\bibfield{author}{\bibinfo{person}{Mark Harris}.}
+  \bibinfo{year}{2012}\natexlab{}.
+\newblock \bibinfo{title}{How to Optimize Data Transfers in CUDA C/C++}.
+\newblock
+  \bibinfo{howpublished}{\url{https://developer.nvidia.com/blog/how-optimize-data-transfers-cuda-cc/}}.
+\newblock
+\newblock
+\shownote{Acessado em 2026-09-08}.
+
+
+\bibitem[Hermany(2026a)]%
+        {hermany2026repo}
+\bibfield{author}{\bibinfo{person}{Henrique Hermany}.}
+  \bibinfo{year}{2026}\natexlab{a}.
+\newblock \bibinfo{title}{{CMP223-CPU-GPU-TRANSPERF}: microbenchmark
+  {CUDA/HIP}, workflow e análise das transferências {RAM}--{GPU} no {PCAD}}.
+\newblock \bibinfo{howpublished}{Repositório GitHub, branch \texttt{etapa3}.
+  \url{https://github.com/hhermany/CMP223-CPU-GPU-TRANSPERF}}.
+\newblock
+\newblock
+\shownote{Acessado em 2026-12-04}.
+
+
+\bibitem[Hermany(2026b)]%
+        {hermany2026dados}
+\bibfield{author}{\bibinfo{person}{Henrique Hermany}.}
+  \bibinfo{year}{2026}\natexlab{b}.
+\newblock \bibinfo{title}{Custo de transferências entre {RAM} e {GPU} no
+  {PCAD}: dados brutos e ambiente de análise ({CMP223}, {PPGC/UFRGS}, Etapa
+  3)}.
+\newblock \bibinfo{howpublished}{Conjunto de dados no Zenodo, versão
+  \texttt{etapa3-dados-v1}}.
+\newblock
+\href{https://doi.org/10.5281/zenodo.24807797}{doi:\nolinkurl{10.5281/zenodo.24807797}}
+
+
+\bibitem[Hockney(1994)]%
+        {hockney1994}
+\bibfield{author}{\bibinfo{person}{Roger~W. Hockney}.}
+  \bibinfo{year}{1994}\natexlab{}.
+\newblock \showarticletitle{The Communication Challenge for MPP: Intel Paragon
+  and Meiko CS-2}.
+\newblock \bibinfo{journal}{\emph{Parallel Comput.}} \bibinfo{volume}{20},
+  \bibinfo{number}{3} (\bibinfo{year}{1994}), \bibinfo{pages}{389--398}.
+\newblock
+\href{https://doi.org/10.1016/S0167-8191(06)80021-9}{doi:\nolinkurl{10.1016/S0167-8191(06)80021-9}}
+
+
+\bibitem[Hoefler and Belli(2015)]%
+        {hoefler2015}
+\bibfield{author}{\bibinfo{person}{Torsten Hoefler} {and}
+  \bibinfo{person}{Roberto Belli}.} \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Scientific Benchmarking of Parallel Computing
+  Systems: Twelve Ways to Tell the Masses When Reporting Performance Results}.
+  In \bibinfo{booktitle}{\emph{Proceedings of the International Conference for
+  High Performance Computing, Networking, Storage and Analysis (SC15)}}.
+  \bibinfo{publisher}{ACM}, \bibinfo{address}{Austin, TX, USA},
+  \bibinfo{pages}{73:1--73:12}.
+\newblock
+\href{https://doi.org/10.1145/2807591.2807644}{doi:\nolinkurl{10.1145/2807591.2807644}}
+
+
+\bibitem[Jain(1991)]%
+        {jain1991}
+\bibfield{author}{\bibinfo{person}{Raj Jain}.} \bibinfo{year}{1991}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{The Art of Computer Systems Performance
+  Analysis: Techniques for Experimental Design, Measurement, Simulation, and
+  Modeling}}.
+\newblock \bibinfo{publisher}{John Wiley \& Sons}, \bibinfo{address}{New York}.
+\newblock
+\showISBNx{0471503363}
+
+
+\bibitem[Kalibera and Jones(2013)]%
+        {kalibera2013}
+\bibfield{author}{\bibinfo{person}{Tomas Kalibera} {and}
+  \bibinfo{person}{Richard Jones}.} \bibinfo{year}{2013}\natexlab{}.
+\newblock \showarticletitle{Rigorous Benchmarking in Reasonable Time}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2013 ACM SIGPLAN International
+  Symposium on Memory Management (ISMM)}}. \bibinfo{publisher}{ACM},
+  \bibinfo{address}{Seattle, WA, USA}.
+\newblock
+\href{https://doi.org/10.1145/2464157.2464160}{doi:\nolinkurl{10.1145/2464157.2464160}}
+
+
+\bibitem[{NVIDIA Corporation}({[n.\,d.]})]%
+        {nvidia-bestpractices}
+\bibfield{author}{\bibinfo{person}{{NVIDIA Corporation}}.}
+  \bibinfo{year}{[n.\,d.]}\natexlab{}.
+\newblock \bibinfo{title}{{CUDA C++} Best Practices Guide: Data Transfer
+  Between Host and Device}.
+\newblock
+  \bibinfo{howpublished}{\url{https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/}}.
+\newblock
+\newblock
+\shownote{Acesso em nov. 2026}.
+
+
+\bibitem[{PCI-SIG}(2026)]%
+        {pcisig}
+\bibfield{author}{\bibinfo{person}{{PCI-SIG}}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{PCI Express Base Specification}.
+\newblock \bibinfo{howpublished}{\url{https://pcisig.com/specifications}}.
+\newblock
+\newblock
+\shownote{Acessado em 2026-09-08}.
+
+
+\bibitem[Pearson et~al\mbox{.}(2019)]%
+        {pearson2019}
+\bibfield{author}{\bibinfo{person}{Carl Pearson}, \bibinfo{person}{Abdul
+  Dakkak}, \bibinfo{person}{S. Hashash}, \bibinfo{person}{Cheng Li},
+  \bibinfo{person}{I-Hsin Chung}, \bibinfo{person}{Jinjun Xiong}, {and}
+  \bibinfo{person}{Wen mei W.~Hwu}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Evaluating Characteristics of CUDA Communication
+  Primitives on High-Bandwidth Interconnects}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 10th ACM/SPEC International
+  Conference on Performance Engineering}}.
+\newblock
+\href{https://doi.org/10.1145/3297663.3310299}{doi:\nolinkurl{10.1145/3297663.3310299}}
+
+
+\bibitem[Pinto et~al\mbox{.}(2020)]%
+        {pinto2020controle}
+\bibfield{author}{\bibinfo{person}{Vinícius~Garcia Pinto},
+  \bibinfo{person}{Lucas~Leandro Nesi}, {and} \bibinfo{person}{Lucas~Mello
+  Schnorr}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Boas Práticas para Experimentos Computacionais de
+  Alto Desempenho}. In \bibinfo{booktitle}{\emph{Minicursos da XX Escola
+  Regional de Alto Desempenho da Região Sul (ERAD-RS)}}.
+  \bibinfo{publisher}{Sociedade Brasileira de Computação},
+  \bibinfo{address}{Santa Maria, RS}, \bibinfo{pages}{1--19}.
+\newblock
+
+
+\bibitem[van Werkhoven et~al\mbox{.}(2014)]%
+        {werkhoven2014}
+\bibfield{author}{\bibinfo{person}{Ben van Werkhoven}, \bibinfo{person}{Jason
+  Maassen}, \bibinfo{person}{Frank~J. Seinstra}, {and}
+  \bibinfo{person}{Henri~E. Bal}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{Performance Models for CPU-GPU Data Transfers}. In
+  \bibinfo{booktitle}{\emph{2014 14th IEEE/ACM International Symposium on
+  Cluster, Cloud and Grid Computing}}. \bibinfo{pages}{11--20}.
+\newblock
+\href{https://doi.org/10.1109/CCGrid.2014.16}{doi:\nolinkurl{10.1109/CCGrid.2014.16}}
+
+
+\end{thebibliography}

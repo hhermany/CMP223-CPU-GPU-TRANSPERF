@@ -107,7 +107,8 @@ if (nrow(e1)) {
   mj <- d |> group_by(indice) |> summarise(m = median(us), .groups = "drop"); corte <- mean(range(mj$m))
   d <- d |> left_join(mj, by = "indice") |> mutate(grupo = ifelse(m > corte, "jobs do pico mais lento", "jobs do pico mais rápido"))
   p <- ggplot(d, aes(us, fill = grupo, weight = 1 / nrow(d))) + geom_histogram(bins = 40, position = "identity", alpha = .6) +
-    scale_x_continuous(limits = c(0, quantile(d$us, .995) * 1.05), expand = c(0, 0)) + scale_y_continuous(expand = expansion(mult = c(0, .05))) +
+    # eixo x recortado na faixa das medidas (0,5% a 99,5%): a partir de zero, os dois picos ficavam espremidos na borda
+    scale_x_continuous(limits = c(quantile(d$us, .005) * .98, quantile(d$us, .995) * 1.02), expand = c(0, 0)) + scale_y_continuous(expand = expansion(mult = c(0, .05))) +
     scale_fill_manual(values = c("jobs do pico mais lento" = "#C60000", "jobs do pico mais rápido" = "#1E1E1E")) +
     labs(x = "tempo da cópia (µs)", y = "fração das medidas (0 a 1)", fill = NULL,
          caption = legenda(paste0(nome_c(e1), ". Todas as medidas dos jobs aprovados; cada job pintado pelo pico em que fica a sua mediana. Os dois picos vêm de jobs diferentes."), largura = 100)) +

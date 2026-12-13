@@ -72,7 +72,9 @@ ps <- ggplot(xs, aes(us, weight = 1 / n)) + geom_histogram(bins = 40, fill = "gr
 ggsave(file.path(fig, "F2s-histogramas-slide.png"), ps, width = 12, height = 5, dpi = 170)
 # Sensibilidade à largura das classes (Aula 19: a largura da classe pode esconder ou criar picos): 1 KiB, 20 e 80 classes.
 sens <- bind_rows(xw |> filter(tamanho == "1 KiB") |> mutate(classes = "20 classes"),
-                  xw |> filter(tamanho == "1 KiB") |> mutate(classes = "80 classes"))
+                  xw |> filter(tamanho == "1 KiB") |> mutate(classes = "80 classes")) |>
+  mutate(host = factor(paste0(toupper(substr(host, 1, 1)), substring(host, 2)),
+                       levels = paste0(toupper(substr(levels(factor(host)), 1, 1)), substring(levels(factor(host)), 2))))
 ps2 <- ggplot(mapping = aes(us, weight = 1 / n)) +
   geom_histogram(data = filter(sens, classes == "20 classes"), bins = 20, fill = "grey55") +
   geom_histogram(data = filter(sens, classes == "80 classes"), bins = 80, fill = "grey55") +

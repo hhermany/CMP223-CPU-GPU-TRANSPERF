@@ -1,0 +1,130 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\providecommand\babel@aux[2]{}
+\@nameuse{bbl@beforestart}
+\catcode `"\active 
+\citation{gregg2011}
+\citation{nvidia-bestpractices,nvidiaTransferBlog,amdHipHostMemory}
+\babel@aux{portuguese}{}
+\@writefile{toc}{\contentsline {section}{Resumo}{1}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introdução}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introdução}{section.1}{}}
+\citation{danalis2010}
+\citation{pearson2019}
+\citation{gregg2011}
+\citation{nvidia-bestpractices,nvidiaTransferBlog}
+\citation{amdHipHostMemory}
+\citation{pcisig}
+\citation{hockney1994}
+\citation{werkhoven2014}
+\citation{jain1991}
+\citation{kalibera2013}
+\citation{georges2007}
+\citation{hoefler2015}
+\citation{pinto2020controle}
+\@writefile{toc}{\contentsline {paragraph}{Hipóteses e o que as refutaria.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Trabalhos relacionados}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Medição de transferências.}{2}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Modelos de custo.}{2}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Metodologia.}{2}{section*.5}\protected@file@percent }
+\citation{jain1991}
+\citation{jain1991}
+\citation{pcisig}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Objeto, ambiente e métricas}{3}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Objeto e métricas}{3}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:metricas}{{3.1}{3}{Objeto e métricas}{subsection.3.1}{}}
+\newlabel{eq:bw}{{1}{3}{Objeto e métricas}{equation.3.1}{}}
+\newlabel{eq:eff}{{2}{3}{Objeto e métricas}{equation.3.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Ambiente}{3}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:ambiente}{{3.2}{3}{Ambiente}{subsection.3.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Configurações medidas. Enlace PCIe da GPU medida, lido do sysfs (ou, na Cidia, do nvidia-smi) após o job, com o máximo entre parênteses quando difere. NUMA: nó da GPU nos hosts com dois soquetes; a medição usou a CPU 0, no nó 0.}}{4}{table.caption.6}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:ambiente}{{1}{4}{Configurações medidas. Enlace PCIe da GPU medida, lido do sysfs (ou, na Cidia, do nvidia-smi) após o job, com o máximo entre parênteses quando difere. NUMA: nó da GPU nos hosts com dois soquetes; a medição usou a CPU 0, no nó 0}{table.caption.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Projeto experimental}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Fatores e ordem}{4}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Fatores do projeto. Os quatro primeiros formam as 160 condições, medidas em todas as configurações.}}{4}{table.caption.7}\protected@file@percent }
+\newlabel{tab:fatores}{{2}{4}{Fatores do projeto. Os quatro primeiros formam as 160 condições, medidas em todas as configurações}{table.caption.7}{}}
+\citation{jain1991}
+\citation{kalibera2013}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Estratégia de análise}{5}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:estrategia}{{4.2}{5}{Estratégia de análise}{subsection.4.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Unidade amostral e meta de precisão}{5}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Dimensionamento e campanhas}{5}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Desvios em relação à proposta}{5}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:desvios}{{4.5}{5}{Desvios em relação à proposta}{subsection.4.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Verificação das medidas e taxa de rejeição}{5}{subsection.4.6}\protected@file@percent }
+\newlabel{sec:verificacao}{{4.6}{5}{Verificação das medidas e taxa de rejeição}{subsection.4.6}{}}
+\@writefile{toc}{\contentsline {paragraph}{Aquecimento.}{6}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Resultados}{6}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Qual host copia mais rápido}{6}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:ranking}{{5.1}{6}{Qual host copia mais rápido}{subsection.5.1}{}}
+\citation{jain1991}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Quanto tempo cada host leva para copiar da CPU para a GPU (K = 1) em três tamanhos, com memória pinned (em cima) e pageable (embaixo): barras do mais rápido ao mais lento, a partir de zero, com o tempo médio escrito e, entre parênteses, quanto tempo a mais que o 1º da mesma memória; o mesmo tamanho tem a mesma escala nas duas memórias. Barra = média das médias de job (jobs aprovados); traço = IC95\%; pontos = cada job. Vermelho = líder e hosts sem diferença detectada para ele (Welch, Holm nos 55 pares da condição). São 11 barras, uma acima do limite de 10 da Aula 19, porque são os 11 hosts do estudo. Os 10 tamanhos, nas quatro combinações de memória e direção: Seção~\ref {C-sec:atlas} do material complementar.}}{7}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:ranking}{{1}{7}{Quanto tempo cada host leva para copiar da CPU para a GPU (K = 1) em três tamanhos, com memória pinned (em cima) e pageable (embaixo): barras do mais rápido ao mais lento, a partir de zero, com o tempo médio escrito e, entre parênteses, quanto tempo a mais que o 1º da mesma memória; o mesmo tamanho tem a mesma escala nas duas memórias. Barra = média das médias de job (jobs aprovados); traço = IC95\%; pontos = cada job. Vermelho = líder e hosts sem diferença detectada para ele (Welch, Holm nos 55 pares da condição). São 11 barras, uma acima do limite de 10 da Aula 19, porque são os 11 hosts do estudo. Os 10 tamanhos, nas quatro combinações de memória e direção: Seção~\ref {C-sec:atlas} do material complementar}{figure.caption.9}{}}
+\@writefile{toc}{\contentsline {paragraph}{Quanto confiar no ranking.}{7}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Forma das medidas, média ou mediana.}{7}{section*.12}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces O 1º grupo em cada tamanho, memória e direção (K = 1): o líder (negrito) e os hosts sem diferença detectada para ele (Welch nas médias de job, Holm nos 55 pares da condição). Jobs aprovados da campanha final; gerada por \texttt  {entrega-e3/R/competicao.R}.}}{8}{table.caption.10}\protected@file@percent }
+\newlabel{tab:lideres}{{3}{8}{O 1º grupo em cada tamanho, memória e direção (K = 1): o líder (negrito) e os hosts sem diferença detectada para ele (Welch nas médias de job, Holm nos 55 pares da condição). Jobs aprovados da campanha final; gerada por \texttt {entrega-e3/R/competicao.R}}{table.caption.10}{}}
+\@writefile{toc}{\contentsline {paragraph}{Por que algumas condições têm dois picos.}{8}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Resposta à pergunta}{8}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:resposta}{{5.2}{8}{Resposta à pergunta}{subsection.5.2}{}}
+\citation{hockney1994}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Vazão efetiva (B dividido pelo tempo médio) pelo tamanho do buffer, K = 1, por memória e direção, com IC95\% entre médias de job (jobs aprovados). Mesma escala em todos os hosts, a partir de zero; o tamanho é categoria ordenada, sem escala log. Hosts do pior para o melhor enlace.}}{9}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:banda}{{2}{9}{Vazão efetiva (B dividido pelo tempo médio) pelo tamanho do buffer, K = 1, por memória e direção, com IC95\% entre médias de job (jobs aprovados). Mesma escala em todos os hosts, a partir de zero; o tamanho é categoria ordenada, sem escala log. Hosts do pior para o melhor enlace}{figure.caption.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Throughput efetivo pelo tamanho e onde ele satura}{9}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Memória pinned contra pageable}{9}{subsection.5.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Diferença $t_{\mathrm  {pageable}} - t_{\mathrm  {pinned}}$ medida no mesmo job (blocking), K = 1, de 1~KiB a 256~KiB, com média e IC95\% entre jobs aprovados. Acima de zero, a pinned é mais rápida. Eixo y em $\mu $s, com escala própria por host e o zero marcado.}}{10}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:pinned}{{3}{10}{Diferença $t_{\mathrm {pageable}} - t_{\mathrm {pinned}}$ medida no mesmo job (blocking), K = 1, de 1~KiB a 256~KiB, com média e IC95\% entre jobs aprovados. Acima de zero, a pinned é mais rápida. Eixo y em $\mu $s, com escala própria por host e o zero marcado}{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Granularidade}{10}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:granularidade}{{5.5}{10}{Granularidade}{subsection.5.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{O custo de cada chamada depende do tamanho do pedaço.}{10}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Direção}{10}{subsection.5.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}O modelo do experimento}{11}{subsection.5.7}\protected@file@percent }
+\newlabel{sec:modelo}{{5.7}{11}{O modelo do experimento}{subsection.5.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{O que pesa: alocação de variação.}{11}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{O modelo escolhido.}{11}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Primeiro passo e diagnóstico.}{11}{section*.20}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Escolha do modelo: erro relativo mediano de previsão nos jobs que não entraram no ajuste, para cada família de modelo, com o total de parâmetros. Ponto cinza: uma configuração host $\times $ memória $\times $ direção; vermelho: mediana. Campanha final, jobs aprovados. O eixo começa em zero.}}{12}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:escolha-modelo}{{4}{12}{Escolha do modelo: erro relativo mediano de previsão nos jobs que não entraram no ajuste, para cada família de modelo, com o total de parâmetros. Ponto cinza: uma configuração host $\times $ memória $\times $ direção; vermelho: mediana. Campanha final, jobs aprovados. O eixo começa em zero}{figure.caption.19}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussão e limitações}{12}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{O que os resultados sustentam.}{12}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Validade interna.}{12}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Comparações entre configurações.}{13}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Validade externa.}{13}{section*.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Dificuldades encontradas e como foram resolvidas}{13}{subsection.6.1}\protected@file@percent }
+\newlabel{sec:dificuldades}{{6.1}{13}{Dificuldades encontradas e como foram resolvidas}{subsection.6.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusões e recomendações}{13}{section.7}\protected@file@percent }
+\citation{hermany2026repo}
+\citation{hermany2026dados}
+\@writefile{toc}{\contentsline {paragraph}{Para quem programa aplicações com GPU}{14}{section*.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Para a avaliação de desempenho.}{14}{section*.26}\protected@file@percent }
+\bibstyle{ACM-Reference-Format}
+\bibdata{referencias}
+\bibcite{amdHipHostMemory}{{1}{2026}{{Advanced Micro Devices, Inc.}}{{}}}
+\bibcite{danalis2010}{{2}{2010}{{Danalis et~al\mbox  {.}}}{{}}}
+\bibcite{georges2007}{{3}{2007}{{Georges et~al\mbox  {.}}}{{}}}
+\bibcite{gregg2011}{{4}{2011}{{Gregg and Hazelwood}}{{}}}
+\bibcite{nvidiaTransferBlog}{{5}{2012}{{Harris}}{{}}}
+\bibcite{hermany2026repo}{{6}{2026a}{{Hermany}}{{}}}
+\bibcite{hermany2026dados}{{7}{2026b}{{Hermany}}{{}}}
+\bibcite{hockney1994}{{8}{1994}{{Hockney}}{{}}}
+\bibcite{hoefler2015}{{9}{2015}{{Hoefler and Belli}}{{}}}
+\bibcite{jain1991}{{10}{1991}{{Jain}}{{}}}
+\bibcite{kalibera2013}{{11}{2013}{{Kalibera and Jones}}{{}}}
+\bibcite{nvidia-bestpractices}{{12}{[n.\,d.]}{{NVIDIA Corporation}}{{}}}
+\bibcite{pcisig}{{13}{2026}{{PCI-SIG}}{{}}}
+\bibcite{pearson2019}{{14}{2019}{{Pearson et~al\mbox  {.}}}{{}}}
+\bibcite{pinto2020controle}{{15}{2020}{{Pinto et~al\mbox  {.}}}{{}}}
+\bibcite{werkhoven2014}{{16}{2014}{{van Werkhoven et~al\mbox  {.}}}{{}}}
+\newlabel{tocindent-1}{0pt}
+\newlabel{tocindent0}{0pt}
+\newlabel{tocindent1}{4.65pt}
+\newlabel{tocindent2}{11.49998pt}
+\newlabel{tocindent3}{0pt}
+\newlabel{tocindent4}{0pt}
+\newlabel{tocindent5}{0pt}
+\@writefile{toc}{\contentsline {section}{Refer\^encias}{16}{section*.30}\protected@file@percent }
+\newlabel{TotPages}{{16}{16}{}{page.16}{}}
+\gdef \@abspage@last{16}

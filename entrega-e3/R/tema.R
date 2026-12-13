@@ -52,3 +52,10 @@ salva_slide <- function(p, arquivo, largura, altura) {
   writeLines(sprintf('{"largura_in": %s, "altura_in": %s, "menor_fonte_pt": %s}', largura, altura, FONTE_SLIDE),
              sub("\\.png$", ".fonte.json", arquivo))
 }
+# facet_wrap com o eixo x numerado em todos os painéis, não só na última linha (autor, 13/12: "por que só os últimos
+# gráficos têm as medidas no eixo x?"). O argumento axes existe a partir do ggplot2 3.5.0 (o PCAD usa 4.0.1).
+facet_todos_x <- function(...) {
+  if (utils::packageVersion("ggplot2") >= "3.5.0") facet_wrap(..., axes = "all_x") else facet_wrap(...)
+}
+# Nome do host com a inicial maiúscula nos títulos dos painéis (o mesmo nome do texto e das tabelas).
+ROTULO_HOST <- as_labeller(function(h) paste0(toupper(substr(h, 1, 1)), substring(h, 2)))

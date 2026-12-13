@@ -7,7 +7,7 @@
 #SBATCH --job-name=cmp223-e3p
 #SBATCH --partition=shared
 #SBATCH --qos=medium
-#SBATCH --time=01:30:00
+#SBATCH --time=03:00:00
 #SBATCH --mem=16G
 #SBATCH --cpus-per-task=4
 #SBATCH --exclude=bali2
@@ -35,12 +35,19 @@ R() { env -i HOME="$HOME" CMP223_CAMPANHA="$CMP223_CAMPANHA" SLURM_CPUS_PER_TASK
       unshare --user --map-root-user --mount sh -c "mount --make-rprivate / && mount --bind \"$RUNTIME/gnu/store\" /gnu/store && exec Rscript --vanilla $*"; }
 python3 analysis/vazao_por_reinicio.py --campanhas dados/campanhas --out "$TAB"
 R "$E/R/reinicio.R" "$TAB" "$HW" "$FIG"
+# Figuras revistas em 13/12 (autor: eixo x numerado em todos os painéis, nome do host com maiúscula, histograma sem vazio)
+R "$E/R/histogramas.R" "$DADOS" "$HW" "$TAB" "$FIG"
+R "$E/R/picos.R" "$DADOS" "$HW" "$TAB" "$FIG"
+R "$E/R/modelo.R" "$DADOS" "$HW" "$TAB" "$FIG"
+R "$E/R/modelo_v5.R" "$TAB" "$HW" "$ANT" "$FIG"
+R "$E/R/custo_por_pedaco.R" "$TAB" "$HW" "$FIG"
 R "$E/R/benchmark_hosts.R" "$TAB/ranking-host-condicao.csv" "$HW" "$FIG"
 python3 analysis/memoria_gpu.py "$CAMP" "$HW" "$TAB/memoria-gpu.csv"   # memória da GPU medida, lida do nvidia-smi -q de cada job (autor, 13/12)
 R "$E/R/benchmark_dissecado.R" "$TAB/ranking-host-condicao.csv" "$TAB/medias-por-job.csv" "$HW" "$TAB/memoria-gpu.csv" "$FIG"   # B1 (um gráfico por tamanho) e B2 (um por geração e lanes): benchmark dissecado (autor, 13/12)
 R "$E/R/ficha_tex.R" "$TAB" "$HW"   # ficha legível e tabela do modelo de três parâmetros (autor, 13/12)
 R "$E/R/alocacao_fig.R" "$TAB" "$HW" "$FIG"   # M7 com nomes por extenso e porcentagens escritas (autor, 13/12)
 R "$E/R/slides_e3.R" "$TAB" "$HW" "$FIG" "$DADOS"
+R "$E/R/contrastes_fig.R" "$TAB" "$HW" "$FIG"   # G1 a G3 em barras por host (autor, 13/12)
 R "$E/R/slides_v7.R" "$TAB" "$HW" "$FIG"   # figuras V4 a V7 do deck v7: recortes das figuras do relatório (autor, 13/12)
 R "$E/R/numeros.R" "$TAB" "$HW" "$NOME" "$DADOS" "$ANT"
 python3 scripts/gerar_cola.py .
@@ -48,6 +55,8 @@ mkdir -p report/figuras/e3 report/tabelas/e3
 cp $FIG/F12-benchmark-pinned-H2D.pdf $FIG/F12-benchmark-pageable-H2D.pdf $FIG/F12-benchmark-pinned-D2H.pdf $FIG/F12-benchmark-pageable-D2H.pdf $FIG/F13-reinicio.pdf report/figuras/e3/
 cp $TAB/numeros.tex report/tabelas/e3/
 cp $FIG/B1-tamanho-*.pdf $FIG/B2-geracao-*.pdf $FIG/M7-alocacao-variacao.pdf report/figuras/e3/
+cp $FIG/F2c-histogramas-sensibilidade-classes.pdf $FIG/P2-picos-entre-jobs.pdf $FIG/M1-residuo-por-tamanho.pdf $FIG/M8-modelo-final-residuos.pdf $FIG/G4-custo-por-pedaco-a-htod.pdf report/figuras/e3/
+cp $FIG/G1-memoria-a-pequenos.pdf $FIG/G1-memoria-b-grandes.pdf $FIG/G2-direcao-b-grandes.pdf $FIG/G3-granularidade-a-pequenos.pdf report/figuras/e3/
 cp $TAB/ficha-hosts.tex $TAB/modelo-tres-parametros.tex report/tabelas/e3/
 FALTAM=$(comm -23 <(grep -ohE '\\n[A-Z][A-Za-z]+' report/sections/*.tex | sed 's/^.//' | sort -u) <(cut -d, -f1 "$TAB/numeros.csv" | tail -n +2 | sort -u))
 [ -z "$FALTAM" ] || { echo "MACROS_SEM_VALOR: $FALTAM"; exit 1; }

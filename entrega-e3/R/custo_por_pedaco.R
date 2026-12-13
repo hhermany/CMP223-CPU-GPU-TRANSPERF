@@ -32,7 +32,7 @@ for (d in c("H2D", "D2H")) {
   p <- ggplot(g |> filter(direcao == d), aes(pedaco_rot, por_chamada, colour = K, shape = K)) +
     geom_errorbar(aes(ymin = inf, ymax = sup), width = .25, linewidth = .3, position = position_dodge(.5)) +
     geom_point(size = 1.2, position = position_dodge(.5)) +
-    facet_wrap(~host, ncol = 4, scales = "free_y") +
+    facet_todos_x(~host, ncol = 4, scales = "free_y", labeller = as_labeller(function(h) paste0(toupper(substr(h, 1, 1)), substring(h, 2)))) +
     scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .06))) +
     scale_colour_manual(values = COR_K) + scale_shape_manual(values = c("4" = 16, "16" = 17, "64" = 15)) +   # paleta do relatório
     labs(x = "tamanho de cada pedaço B/K", y = "acréscimo por chamada adicional (µs)", colour = "K",

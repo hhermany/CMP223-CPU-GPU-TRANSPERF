@@ -38,7 +38,7 @@ TEMPO SUGERIDO: 1 minuto e 30 segundos
 
 Este é o benchmark: as 11 máquinas, cada uma com a sua cor, na ordem do enlace, da pior para a melhor. À esquerda, o tempo de copiar 1 KiB; à direita, 256 MiB. Cada painel tem a sua escala, a partir do zero. A barra cheia é o 1º grupo: o mais rápido e as máquinas cuja diferença para ele não foi detectada, pelo teste de Welch com correção de Holm.
 
-Em 1 KiB, quem manda é o custo fixo de cada chamada, e o Poti2 lidera com 3,60 µs. As duas RX 7900 XT, da AMD, levam de 40,6 a 41,7 µs, mais de dez vezes isso. Em 256 MiB, a ordem se inverte: quem manda é a banda, e o Sirius lidera com 9,59 ms. A placa forte nas cópias grandes é a fraca nas pequenas.
+Em 1 KiB, quem manda é o custo fixo de cada chamada, e o Poti2 é o mais rápido, com 3,60 µs. As duas RX 7900 XT, da AMD, levam de 40,6 a 41,7 µs, mais de dez vezes isso. Em 256 MiB, a ordem se inverte: quem manda é a banda, e o Sirius é o mais rápido, com 9,59 ms. A placa forte nas cópias grandes é a fraca nas pequenas.
 
 No relatório há um gráfico assim para cada um dos 10 tamanhos, com as duas direções, as duas memórias e os quatro números de chamadas: as 1.760 combinações, uma a uma.
 
@@ -88,7 +88,7 @@ Sobre o uso de IA: os agentes escreveram o código e os rascunhos, sob minha sup
 
 **Qual placa (host) copia mais rápido?**
 
-Não há um vencedor único. Pinned, CPU→GPU, uma chamada: em 1 KiB lidera o Poti2 (3,6 µs); em 256 MiB, o Sirius (9,6 ms). Por faixa de tamanho: Poti2 de 1 KiB a 64 KiB; Tupi4 em 256 KiB; Grace2 de 1 MiB a 16 MiB; Sirius de 64 MiB a 256 MiB. A tabela de líderes do relatório cobre as quatro combinações de memória e direção.
+Não há um vencedor único. Pinned, CPU→GPU, uma chamada: em 1 KiB, o mais rápido é o Poti2 (3,6 µs); em 256 MiB, o Sirius (9,6 ms). Por faixa de tamanho: Poti2 de 1 KiB a 64 KiB; Tupi4 em 256 KiB; Grace2 de 1 MiB a 16 MiB; Sirius de 64 MiB a 256 MiB. A Tabela 7 do relatório cobre as quatro combinações de memória e direção.
 
 **Por que a média e não a mediana?**
 

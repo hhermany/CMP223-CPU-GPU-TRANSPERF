@@ -41,20 +41,19 @@ por_tamanho <- function(b) {
   x <- d |> filter(bytes == b) |> mutate(cheia = ifelse(primeiro_grupo, "1º grupo", "demais"))
   jj <- j |> filter(bytes == b)
   ggplot(x, aes(media, host)) +
-    geom_col(aes(fill = host, alpha = cheia), width = .74) +
+    geom_col(aes(fill = host), width = .74) +   # cor do host sempre cheia, igual em todas as figuras (autor, 13/12)
     geom_point(data = jj, aes(media_job, host), size = .12, colour = "grey10", alpha = .45,
                position = position_jitter(height = .18, width = 0, seed = 1)) +
     geom_errorbar(aes(xmin = ic_inf, xmax = ic_sup), width = .45, linewidth = .25, orientation = "y") +
+    # 1º grupo marcado por um asterisco depois do IC, sem mudar a cor da barra.
+    geom_text(data = x |> filter(primeiro_grupo), aes(x = ic_sup, label = "*"), hjust = -0.35, vjust = 0.75, size = 7 / .pt) +
     facet_wrap(~pn, ncol = 4, scales = "free_x") +
     scale_fill_manual(values = COR_HOST, guide = "none") +
-    # Sem legenda de quadrados cinza (autor, 13/12: cada host tem a sua cor, e o cinza da legenda não aparecia nas barras):
-    # a regra da cor cheia ou clara vai escrita no alto da figura.
-    scale_alpha_manual(values = c("1º grupo" = 1, "demais" = .28), guide = "none") +
     scale_y_discrete(labels = nomes) +
-    scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .09)), labels = eixo(f),
+    scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .14)), labels = eixo(f),
                        breaks = function(l) { b <- pretty(c(0, l[2]), n = 3); b[b <= 0.8 * l[2]] }) +   # sem rótulo na borda do painel
-    labs(subtitle = sprintf("Eixo x: tempo médio de uma transferência de %s, em %s. Quanto menor a barra, mais rápido o host.", rot(b), if (ms) "ms" else "µs"),
-         x = sprintf("tempo (%s); cada painel com a sua escala, a partir de zero", if (ms) "ms" else "µs"),
+    labs(subtitle = sprintf("Tempo médio por transferência de %s (%s), IC95%% entre jobs. *: 1º grupo (Welch, Holm).", rot(b), if (ms) "ms" else "µs"),
+         x = sprintf("tempo (%s); escala própria por painel, a partir de zero", if (ms) "ms" else "µs"),
          y = NULL) +
     tema_d() + theme(panel.grid.major.y = element_blank(), plot.subtitle = element_text(size = 6.8, hjust = 0.5, margin = margin(0, 0, 3, 0)))
 }

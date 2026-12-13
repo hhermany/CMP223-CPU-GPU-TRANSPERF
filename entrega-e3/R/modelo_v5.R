@@ -261,7 +261,7 @@ tamanhos <- c("1 KiB", "4 KiB", "16 KiB", "64 KiB", "256 KiB", "1 MiB", "4 MiB",
 legd <- function(...) legenda(..., "Modelo escolhido (primeira chamada e chamadas seguintes por classe de pedaço, banda em 5 trechos; com as restrições físicas), ajuste ponderado (peso 1/variância da célula) com todos os jobs aprovados.")
 pdat <- dg |> filter(memoria == "pinned", direcao == "H2D") |> mutate(host = factor(host, ordem), tam = factor(tamanhos[log(bytes / 1024, 4) + 1], tamanhos))
 pd <- ggplot(pdat, aes(tam, res)) + geom_hline(yintercept = c(-2, 2), colour = "grey60", linetype = 2) + geom_hline(yintercept = 0, colour = COR_AZUL) +
-  geom_jitter(width = .2, height = 0, size = .4, alpha = .3) + facet_wrap(~host, ncol = 4) +
+  geom_jitter(width = .2, height = 0, size = .4, alpha = .3) + facet_todos_x(~host, ncol = 4, labeller = ROTULO_HOST) +
   labs(x = "tamanho da cópia B (categoria)", y = "resíduo padronizado",
        caption = legd("Pinned, da CPU para a GPU; os 4 valores de K juntos; tracejado em ±2. Linearidade: sem tendência com o tamanho.")) +
   tema_cmp223() + theme(axis.text.x = element_text(angle = 90, vjust = .5, hjust = 1))

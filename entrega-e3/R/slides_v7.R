@@ -33,14 +33,13 @@ x <- r |> filter(memoria == "pinned", direcao == "H2D", k == 1, bytes %in% c(102
          painel = factor(ifelse(bytes == 1024, "1 KiB (µs)", "256 MiB (ms)"), c("1 KiB (µs)", "256 MiB (ms)")),
          g = ifelse(primeiro_grupo, "1º grupo", "demais"),
          txt = ifelse(bytes >= 2^20, num(us, 1), num(us, 1)))
-p4 <- ggplot(x, aes(us, host)) + geom_col(aes(fill = host, alpha = g), width = .74) +
+p4 <- ggplot(x, aes(us, host)) + geom_col(aes(fill = host), width = .74) +
   geom_errorbar(aes(xmin = inf, xmax = sup), width = .4, linewidth = .4, orientation = "y") +
-  geom_text(aes(x = sup, label = txt), hjust = -0.2, size = (f - 2) / .pt, colour = "grey15") +
+  geom_text(aes(x = sup, label = ifelse(primeiro_grupo, paste0(txt, " *"), txt)), hjust = -0.2, size = (f - 2) / .pt, colour = "grey15") +
   facet_wrap(~painel, scales = "free_x") +
   scale_fill_manual(values = COR_HOST, guide = "none") +
-  scale_alpha_manual(values = c("1º grupo" = 1, "demais" = .3), guide = "none") +
   scale_y_discrete(labels = nomes) + scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .2)), n.breaks = 4) +
-  labs(subtitle = "Eixo x: tempo médio de uma cópia. Quanto menor a barra, mais rápido o host.",
+  labs(subtitle = "Tempo médio por cópia, IC95% entre jobs. *: 1º grupo (Welch, Holm).",
        x = "tempo (cada painel na sua escala, a partir de zero)", y = NULL) +
   tema_v() + theme(panel.grid.major.y = element_blank(), axis.title.x = element_text(size = f - 2), plot.subtitle = element_text(size = f - 2, hjust = 0.5))
 salva(p4, "V4-benchmark-tamanho", 12.1, 4.6)
@@ -80,7 +79,7 @@ if (file.exists(rj)) {
     scale_colour_manual(values = COR_HOST, guide = "none") +
     scale_y_continuous(limits = c(0, 30), breaks = seq(0, 30, 10), expand = c(0, 0)) +
     scale_x_datetime(date_breaks = "2 weeks", date_labels = "%d/%m") +
-    labs(x = "data do job (tracejado: reinício do nó)", y = "vazão em 256 MiB (GB/s)") +
+    labs(x = "data de execução, 2026 (tracejado: reinício do nó)", y = "vazão em 256 MiB (GB/s)") +
     tema_v() + theme(axis.title = element_text(size = f - 2), panel.spacing = unit(4, "mm"))
   salva(p6, "V6-reinicio", 12.1, 4.2)
 }

@@ -69,11 +69,11 @@ rot <- hw |> mutate(r = sprintf("%s · %s\nGen%d ×%d", nome(host), gpu, gen, la
 p <- ggplot(h2d, aes(utc, vazao, colour = host)) +
   geom_vline(data = boots, aes(xintercept = b), linetype = "22", colour = "grey35", linewidth = .4) +
   geom_point(size = .9, alpha = .8) +
-  facet_wrap(~host, ncol = 4, labeller = as_labeller(rot)) +
+  facet_todos_x(~host, ncol = 4, labeller = as_labeller(rot)) +
   scale_colour_manual(values = COR_HOST, guide = "none") +
   scale_y_continuous(limits = c(0, 30), breaks = c(0, 10, 20, 30), expand = expansion(mult = c(0, .02))) +
   scale_x_datetime(date_breaks = "2 weeks", date_labels = "%d/%m", expand = expansion(mult = .06)) +
-  labs(x = "data do job (2026)", y = "vazão (GB/s)") +
+  labs(x = "data de execução do job, em 2026 (tracejado: reinício do nó)", y = "vazão (GB/s)") +
   tema_cmp223(8) + theme(panel.grid.minor = element_blank(), strip.text = element_text(size = 7, lineheight = .95))
 ggsave(file.path(fig, "F13-reinicio.pdf"), p, width = 7, height = 4.4, device = cairo_pdf)
 ggsave(file.path(fig, "F13-reinicio.png"), p, width = 7, height = 4.4, dpi = 200)

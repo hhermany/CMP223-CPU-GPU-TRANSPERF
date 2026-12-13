@@ -269,16 +269,16 @@ A análise roda em R, num ambiente fixo, e um comando refaz todas as tabelas e f
     texto(s, X0, 1.36, LARG, 0.4, ['Pinned, CPU→GPU, 1 chamada; média dos jobs e IC95%; hosts na ordem do enlace, Gen2 no topo.'],
           tam=18, cor=CINZA)
     y = figura(s, 'V4-benchmark-tamanho.png', X0, 1.76)
-    texto(s, X0, y + 0.08, LARG, 0.5, [[(f'As RX 7900 XT (Lunaris e Sirius) lideram em {rot(tam_b[-1])} e são as mais lentas em {rot(tam_b[0])}: ', {'negrito': True}),
+    texto(s, X0, y + 0.08, LARG, 0.5, [[(f'As RX 7900 XT (Lunaris e Sirius) são as mais rápidas em {rot(tam_b[-1])} e as mais lentas em {rot(tam_b[0])}: ', {'negrito': True}),
                                        (f'{n["nTempoAMDUmKiBMin"]} a {n["nTempoAMDUmKiBMax"]} µs, contra {n["nTempoLiderUmKiB"]} µs do {n["nLiderUmKiB"]}.', {})]], tam=18)
     notas(s, '1 minuto e 30 segundos', f"""
 Este é o benchmark: as {hosts} máquinas, cada uma com a sua cor, na ordem do enlace, da pior para a melhor. À esquerda, o
 tempo de copiar {rot(tam_b[0])}; à direita, {rot(tam_b[-1])}. Cada painel tem a sua escala, a partir do zero. A barra cheia é o
 1º grupo: o mais rápido e as máquinas cuja diferença para ele não foi detectada, pelo teste de Welch com correção de Holm.
 
-Em {rot(tam_b[0])}, quem manda é o custo fixo de cada chamada, e o {n["nLiderUmKiB"]} lidera com {n["nTempoLiderUmKiB"]} µs. As duas RX 7900 XT,
+Em {rot(tam_b[0])}, quem manda é o custo fixo de cada chamada, e o {n["nLiderUmKiB"]} é o mais rápido, com {n["nTempoLiderUmKiB"]} µs. As duas RX 7900 XT,
 da AMD, levam de {n["nTempoAMDUmKiBMin"]} a {n["nTempoAMDUmKiBMax"]} µs, mais de dez vezes isso. Em {rot(tam_b[-1])}, a ordem se inverte: quem manda é a
-banda, e o {n["nLiderDuzentosMiB"]} lidera com {n["nTempoLiderDuzentosMiB"]} ms. A placa forte nas cópias grandes é a fraca nas pequenas.
+banda, e o {n["nLiderDuzentosMiB"]} é o mais rápido, com {n["nTempoLiderDuzentosMiB"]} ms. A placa forte nas cópias grandes é a fraca nas pequenas.
 
 No relatório há um gráfico assim para cada um dos {len(tam_b)} tamanhos, com as duas direções, as duas memórias e os quatro
 números de chamadas: as {combin} combinações, uma a uma.""")
@@ -400,9 +400,9 @@ workload, as decisões e a defesa são meus. Tudo se refaz com um comando. Obrig
         md += [f'## Slide {i}: {tit}', '', sl.notes_slide.notes_text_frame.text, '']
     qa = [
         ('Qual placa (host) copia mais rápido?',
-         f'Não há um vencedor único. Pinned, CPU→GPU, uma chamada: em {rot(tam_b[0])} lidera o {lid[tam_b[0]][0]} '
+         f'Não há um vencedor único. Pinned, CPU→GPU, uma chamada: em {rot(tam_b[0])}, o mais rápido é o {lid[tam_b[0]][0]} '
          f'({t(lid[tam_b[0]][1])}); em {rot(tam_b[-1])}, o {lid[tam_b[-1]][0]} ({t(lid[tam_b[-1]][1])}). '
-         f'Por faixa de tamanho: {n["nFaixasLider"]}. A tabela de líderes do relatório cobre as quatro combinações de memória e direção.'),
+         f'Por faixa de tamanho: {n["nFaixasLider"]}. A Tabela 7 do relatório cobre as quatro combinações de memória e direção.'),
         ('Por que a média e não a mediana?',
          'Porque a pergunta é quanto custa transferir, e o custo total de muitas cópias é a soma dos tempos. Nenhuma cópia fica '
          'abaixo do custo mínimo; as lentas formam uma cauda à direita, e a média as conta. A mediana vai ao lado, para mostrar o peso da cauda.'),

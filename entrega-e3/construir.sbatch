@@ -46,6 +46,7 @@ R "$E/R/boxplot.R" "$DADOS" "$HW" "$FIG"                        # item 3: boxplo
 R "$E/R/picos.R" "$DADOS" "$HW" "$TAB" "$FIG"   # item 4: por que ha dois picos (feedback da E2)
 R analysis/verificacao_graficos.R "$DADOS" "$(paste -sd, <(tail -n +2 "$HW" | cut -d, -f1))"
 R "$E/R/contrastes.R" "$DADOS" "$HW" "$TAB" "$FIG"                # blocking por diferença, nunca razão (Aula 21)
+R "$E/R/contrastes_fig.R" "$TAB" "$HW" "$FIG"                   # G1 a G3 em barras por host, um painel por tamanho (autor, 13/12)
 R "$E/R/custo_por_pedaco.R" "$TAB" "$HW" "$FIG"                  # G4: custo por chamada pelo tamanho do pedaço (achado dos resíduos, 26/11)
 R "$E/R/modelo.R" "$DADOS" "$HW" "$TAB" "$FIG"                   # modelo linear revisto (Aulas 23 a 25): IC, diagnóstico, interação host, regimes
 R "$E/R/modelo_final.R" "$TAB" "$HW" "$FIG" "$ANT"            # o modelo do experimento: estatístico × físico, parcimônia, validação (Aula 25, 30/11)

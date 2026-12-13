@@ -1,0 +1,68 @@
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: relatorio.aux
+The style file: ACM-Reference-Format.bst
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Database file #1: referencias.bib
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 9000 items from 6000.
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Warning--empty publisher in georges2007
+Warning--empty address in georges2007
+Warning--page numbers missing in both pages and numpages fields in georges2007
+Warning--empty publisher in gregg2011
+Warning--page numbers missing in both pages and numpages fields in kalibera2013
+Warning--empty year in nvidia-bestpractices
+Warning--using n.d. in nvidia-bestpractices
+Warning--empty publisher in pearson2019
+Warning--empty address in pearson2019
+Warning--page numbers missing in both pages and numpages fields in pearson2019
+Warning--empty publisher in werkhoven2014
+Warning--empty address in werkhoven2014
+You've used 16 entries,
+            6273 wiz_defined-function locations,
+            1619 strings with 21798 characters,
+and the built_in function-call counts, 15675 in all, are:
+= -- 1709
+> -- 462
+< -- 0
++ -- 152
+- -- 172
+* -- 1044
+:= -- 1573
+add.period$ -- 84
+call.type$ -- 16
+change.case$ -- 103
+chr.to.int$ -- 15
+cite$ -- 28
+duplicate$ -- 1510
+empty$ -- 1064
+format.name$ -- 204
+if$ -- 3615
+int.to.chr$ -- 3
+int.to.str$ -- 1
+missing$ -- 46
+newline$ -- 178
+num.names$ -- 111
+pop$ -- 618
+preamble$ -- 1
+purify$ -- 224
+quote$ -- 0
+skip$ -- 566
+stack$ -- 0
+substring$ -- 1130
+swap$ -- 126
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 445
+warning$ -- 12
+while$ -- 109
+width$ -- 0
+write$ -- 354
+(There were 12 warnings)

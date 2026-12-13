@@ -78,7 +78,8 @@ pd <- dg |> filter(memoria == "pinned", direcao == "H2D") |>
   mutate(host = factor(host, ordem), tam = factor(tamanhos[log(bytes / 1024, 4) + 1], tamanhos), K = factor(k))
 leg <- function(...) legenda(..., "Resíduo padronizado do ajuste ponderado (peso 1/t²) nos jobs de índice ímpar; pinned, CPU→GPU; jobs aprovados.", largura = 120)
 p1 <- ggplot(pd, aes(tam, res, colour = K)) + geom_hline(yintercept = c(-2, 2), colour = "grey60", linetype = 2) + geom_hline(yintercept = 0, colour = "grey30") +
-  geom_jitter(width = .15, height = 0, size = .5, alpha = .5) + facet_wrap(~host, ncol = 4) +
+  geom_jitter(width = .15, height = 0, size = .5, alpha = .5) + facet_todos_x(~host, ncol = 4, labeller = ROTULO_HOST) +
+  scale_colour_manual(values = c("1" = "grey60", COR_K)) + guides(colour = guide_legend(override.aes = list(size = 2, alpha = 1))) +
   labs(x = "tamanho do buffer (categoria)", y = "resíduo padronizado", colour = "K",
        caption = leg("Linearidade: sem padrão em U ao longo do tamanho; a linha tracejada marca ±2.")) + tema_cmp223(9) +
   theme(axis.text.x = element_text(angle = 90, vjust = .5, hjust = 1))

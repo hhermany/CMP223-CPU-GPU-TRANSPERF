@@ -1,7 +1,7 @@
 \section{Conclusões e recomendações}\label{sec:conclusoes}
 Este trabalho mediu o custo de copiar dados entre a memória do host e a da GPU em onze configurações do PCAD, num fatorial de 160 condições por configuração. Os resultados respondem à pergunta de pesquisa em três pontos, reunidos ao fim numa única equação de custo.
 
-\emph{O host mais rápido depende do tamanho da cópia.} Nas cópias pequenas, domina o custo fixo de cada chamada, e lideram o Poti2 e o Tupi4, cujas CPUs são Intel Core de 14ª geração. Nas cópias grandes, domina a banda do enlace, e lideram o Grace2 e as duas AMD (Lunaris e Sirius). Das onze configurações, \nNuncaLideram{} não lideram em nenhuma condição; a Tabela~\ref{tab:lideres} dá o 1º grupo em cada caso.
+\emph{O host mais rápido depende do tamanho da cópia.} Nas cópias pequenas, domina o custo fixo de cada chamada, e os mais rápidos são o Poti2 e o Tupi4, cujas CPUs são Intel Core de 14ª geração. Nas cópias grandes, domina a banda do enlace, e os mais rápidos são o Grace2 e as duas AMD (Lunaris e Sirius). Das onze configurações, \nNuncaLideram{} não são os mais rápidos em nenhuma condição; a Tabela~\ref{tab:lideres} dá o 1º grupo de cada caso, nas quatro combinações de memória e direção.
 
 \emph{A memória pinned compensa nas cópias grandes, não nas pequenas.} Em 256~MiB, ela reduziu o tempo de uma cópia da CPU para a GPU em \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms. Nesse sentido, a pageable foi ligeiramente mais rápida até 16~KiB nas GPUs NVIDIA e, no Poti2 e no Tupi4, também em 4 e 16~MiB.
 
