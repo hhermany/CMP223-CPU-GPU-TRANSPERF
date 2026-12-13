@@ -2,6 +2,12 @@
 
 Prazo: Moodle até 13/12/2026. Apresentação: 14 ou 16/12, 10 minutos, 8 slides.
 
+**Estado em 13/12/2026 (noite):** R-030 fechado. O relatório não tem mais nenhum `\rascunho` e o caderno não tem mais
+nenhum `[REVISAR]`: o autor aprovou os campos "Interpretação do autor" do caderno (13/12) e declarou concordar com as
+Seções 7 (conclusões e recomendações) e 8 (lições de método) do relatório (13/12). Os slides da E3 saíram do Git até a
+versão final (commit bce7b1d); o PPT final volta ao repositório e ao pacote antes da entrega. As linhas de R-030 abaixo
+são o registro histórico.
+
 **Para retomar o trabalho, leia este arquivo e `CONFERENCIA-FINAL.md` (conferência completa de 29/11: enunciado, feedback do Lucas, pedidos do autor, pendências por dono e a cola dos achados para a apresentação).** Ele diz o que já está pronto, o que falta, em que ordem e com que
 base (aula ou feedback). Cada lote fechado também ganha uma entrada datada em `docs/CADERNO-ETAPA3-PILOTO-P20.md`.
 
@@ -24,7 +30,7 @@ Um item só ganha ✔ quando a peça final existe nesta pasta e foi conferida. N
 | 5 | Ficha de cada host: 1 KiB, 256 MiB, modelo t = c0 + α·K + B/β, ganho do pinned por blocking | Aula 21 | `tabelas/ficha-hosts.tex` | ✔ · modelo revisto com as Aulas 23 e 24 (`R/modelo.R`: WLS, IC, resíduos M1 a M4, Cook, predição); Aula 25 aplicada e a confirmar depois de 30/11 · pronta para revisão |
 | 6 | Precisão por host só com jobs aprovados (meta ±5%) | Aula 21 | `tabelas/precisao-por-host.csv` | ✔ campanha 3, build 841833 · meta em 1.751 de 1.760 |
 | 7 | Verificação das medidas: gráficos V1-V4 e taxa de rejeição | Aula 22 | `dados/<campanha>/verificacao-*.png` | ✔ campanha 3, build 841833 · verificação dentro do job: 57 de 485 reprovados e repostos |
-| 8 | Caderno final Rmd (código + interpretação do Henrique) | Critério LIT | — | pronta para revisão: `caderno/caderno-e3.Rmd` completo (seções 1 a 10) · campos "Interpretação do autor", take away, recomendações e limitações redigidos pelo construtor (03/12) e marcados `[REVISAR]` para o autor reescrever |
+| 8 | Caderno final Rmd (código + interpretação do Henrique) | Critério LIT | — | pronta para revisão: `caderno/caderno-e3.Rmd` completo (seções 1 a 10) · campos "Interpretação do autor", take away, recomendações e limitações redigidos pelo construtor (03/12) aprovados pelo autor em 13/12 (marcas `[REVISAR]` retiradas) |
 | 9 | Relatório ACM: resposta da E3 integrada, compila sem erro, conciso e completo, **sem limite de páginas** (09/12; a meta de 15 páginas foi retirada) | Critérios RESUL, RELAT, FORM, DISC, CONCL | `report/relatorio.tex` + `report/material-complementar.tex` | pronta para revisão (03/12): corpo em 15 páginas (referências começam no topo da página 16), compila sem referência indefinida; o que saiu foi para o material complementar (23 páginas), sem perda: Holm e G1b, detalhe do pedaço, modelo de 3 parâmetros com os 5 testes e o uso, confiança no ranking, P1, aquecimento, direção por host, configuração média, administração do PCAD. PDF em `report/relatorio.pdf` e `report/material-complementar.pdf` |
 | 10 | Slides: refazer com a identidade visual da E1/E2 e a pergunta de pesquisa | Crítica do Henrique, 21/11 | `slides/` | refeitos sobre o deck da E2; 29/11: figuras de slide com letra maior (D1s, F10s), slide 7 em 14 pt, 6 itens de IA no slide 8 · pronta para revisão |
 | 11 | Pacote .tgz final conferido numa cópia limpa | Entrega | `scripts/empacotar_etapa3_final.sbatch` | ✔ PACOTE_OK (job 843012, commit 0a5c77d): hashes, dados brutos, citações e PDF incluídos; **o build inteiro refeito no pacote extraído deu as 58 tabelas idênticas** · o pacote final sai depois que o autor tirar as marcas (a trava falha com marcas) |
@@ -223,7 +229,7 @@ Detalhe por achado (arquivo/seção, regra, evidência, correção, estado) em `
 
 ## Item 50 (05/12): R-030 e R-031
 
-- **R-030 — 👤 pendente do autor:** 5 `\rascunho` no relatório e 20 `[REVISAR]` no caderno mantidos como parte do
+- **R-030 — ✔ fechado em 13/12 (ver o estado no topo); registro original:** 5 `\rascunho` no relatório e 20 `[REVISAR]` no caderno mantidos como parte do
   Henrique; roteiro em `docs/revisao/ROTEIRO-AUTOR-R030.md`; defesa em `docs/revisao/DEFESA-ORAL-20261205.md`.
 - **R-031 — pronto para revisão (commit 13d40ea):** pacote completo validado no job 843401 (7.043 arquivos, 4
   validadores OK, 65 tabelas idênticas, aquecimento refeito, `PACOTE_OK`). Refazer sem `CMP223_ACEITA_MARCAS` depois
