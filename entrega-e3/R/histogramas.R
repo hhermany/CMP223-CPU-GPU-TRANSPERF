@@ -78,14 +78,14 @@ sens <- bind_rows(xw |> filter(tamanho == "1 KiB") |> mutate(classes = "20 class
 ps2 <- ggplot(mapping = aes(us, weight = 1 / n)) +
   geom_histogram(data = filter(sens, classes == "20 classes"), bins = 20, fill = "grey55") +
   geom_histogram(data = filter(sens, classes == "80 classes"), bins = 80, fill = "grey55") +
-  facet_wrap(host ~ classes, ncol = 2, scales = "free", labeller = labeller(.multi_line = FALSE)) + expand_limits(x = 0) + scale_x_continuous(expand = expansion(mult = c(0, .03))) +
+  facet_wrap(host ~ classes, ncol = 4, scales = "free", labeller = labeller(.multi_line = FALSE)) + expand_limits(x = 0) + scale_x_continuous(expand = expansion(mult = c(0, .03))) +
   scale_y_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .05))) +
-  labs(x = "tempo de uma cópia de 1 KiB (µs), de zero ao quantil 99,5%", y = "fração das medidas",
+  labs(x = "tempo de uma cópia de 1 KiB (µs)", y = "fração das medidas",
        caption = legenda("Mesmas medidas da F2 (pinned, CPU→GPU, K = 1, jobs aprovados) com 20 e 80 classes; altura = fração das medidas do host (0 a 1). Um pico que aparece numa largura e some na outra não sustenta conclusão.", largura = 95)) +
-  tema_cmp223(7) + theme(strip.text = element_text(margin = margin(1, 0, 1, 0)), panel.spacing.y = unit(2, "pt"))
+  tema_cmp223(8) + theme(strip.text = element_text(margin = margin(1, 0, 1, 0)), panel.spacing.y = unit(3, "pt"))
 # Uma linha por host e uma coluna por largura (03/12): legível na largura de uma página do material complementar.
-ggsave(file.path(fig, "F2c-histogramas-sensibilidade-classes.pdf"), ps2, width = 5.4, height = 8.2, device = cairo_pdf)
-ggsave(file.path(fig, "F2c-histogramas-sensibilidade-classes.png"), ps2, width = 5.4, height = 8.2, dpi = 150)
+ggsave(file.path(fig, "F2c-histogramas-sensibilidade-classes.pdf"), ps2, width = 7.2, height = 7.4, device = cairo_pdf)   # quatro colunas: ocupa a largura da página como as demais (autor, 13/12)
+ggsave(file.path(fig, "F2c-histogramas-sensibilidade-classes.png"), ps2, width = 7.2, height = 7.4, dpi = 150)
 # Tabela da decisão com os números de todas as 1.760 combinações host × condição.
 rk <- read_csv(file.path(tab, "ranking-host-condicao.csv"), show_col_types = FALSE)
 d <- tibble(

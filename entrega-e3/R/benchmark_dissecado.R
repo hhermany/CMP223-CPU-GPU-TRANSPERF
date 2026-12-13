@@ -52,10 +52,9 @@ por_tamanho <- function(b) {
     scale_y_discrete(labels = nomes) +
     scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .14)), labels = eixo(f),
                        breaks = function(l) { b <- pretty(c(0, l[2]), n = 3); b[b <= 0.8 * l[2]] }) +   # sem rótulo na borda do painel
-    labs(subtitle = sprintf("Tempo médio por transferência de %s (%s), IC95%% entre jobs. *: 1º grupo (Welch, Holm).", rot(b), if (ms) "ms" else "µs"),
-         x = sprintf("tempo (%s); escala própria por painel, a partir de zero", if (ms) "ms" else "µs"),
-         y = NULL) +
-    tema_d() + theme(panel.grid.major.y = element_blank(), plot.subtitle = element_text(size = 6.8, hjust = 0.5, margin = margin(0, 0, 3, 0)))
+    # Sem subtítulo (autor, 13/12: legenda longa demais): o asterisco, o IC e a escala por painel são explicados no texto
+    labs(x = sprintf("tempo (%s)", if (ms) "ms" else "µs"), y = NULL) +
+    tema_d() + theme(panel.grid.major.y = element_blank())
 }
 for (b in sort(unique(r$bytes))) {
   base <- file.path(out, sprintf("B1-tamanho-%s", gsub(" ", "", rot(b))))

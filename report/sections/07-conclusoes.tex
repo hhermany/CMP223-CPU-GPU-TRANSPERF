@@ -21,7 +21,7 @@ As hipóteses, formalizadas depois de uma coleta preliminar, foram testadas de f
 \end{itemize}
 A meta de precisão da proposta foi atingida em \nMetaAtingidaPct\% das combinações (\nMetaAtingida{} de 1.760).
 
-\paragraph{Recomendações} Para aplicações com GPU, na faixa medida (1~KiB a 256~MiB, até 64 chamadas):
+\titulo{Recomendações} Para aplicações com GPU, na faixa medida (1~KiB a 256~MiB, até 64 chamadas):
 \begin{enumerate}
 \item Compare o tamanho de cada chamada com o $n_{1/2}$ da configuração (Tabela~\ref{tab:ficha}): abaixo dele, a cópia paga sobretudo o custo fixo, e agrupar compensa; acima, o enlace domina o tempo.
 \item Agrupe cópias pequenas. Cada chamada adicional custou de \nFracPorChamadaMin{} a \nFracPorChamadaMax~$\mu$s (1~KiB, pinned, CPU$\rightarrow$GPU), e dividir 1~KiB em 64 chamadas acrescentou de \nFracUmKiBMin~$\mu$s a \nFracUmKiBMax~ms ao tempo.
@@ -31,4 +31,4 @@ A meta de precisão da proposta foi atingida em \nMetaAtingidaPct\% das combina�
 \item Para comparar sistemas, meça em cada um. A mesma GPU entregou \nVazaoFichaBeagle{} ou \nVazaoFichaSaude~GB/s em hosts diferentes, e um host Gen3 $\times$16, \nVazaoSaudeMenosCidia~GB/s menos que outro de mesmo enlace. Repita a medição após manutenção: no Tupi4 e no Poti2, a mesma GPU perdeu \nReinPerda~GB/s num reinício.
 \end{enumerate}
 
-\paragraph{Trabalhos futuros.} Medir cópias assíncronas sobrepostas a kernels, que podem esconder o custo por chamada; identificar, com um administrador, as causas do throughput baixo do Cidia, da queda do Tupi4 e do Poti2 e do degrau por pedaço; e estender o modelo além de 256~MiB e de 64 chamadas.
+\titulo{Trabalhos futuros} Medir cópias assíncronas sobrepostas a kernels, que podem esconder o custo por chamada; identificar, com um administrador, as causas do throughput baixo do Cidia, da queda do Tupi4 e do Poti2 e do degrau por pedaço; e estender o modelo além de 256~MiB e de 64 chamadas por cópia.

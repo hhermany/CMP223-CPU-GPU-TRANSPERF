@@ -8,6 +8,9 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{float}
+% Títulos de parágrafo em linha própria (autor, 13/12): o \paragraph do acmsmall fica no início da frase e lê como texto;
+% a classe proíbe redefinir \paragraph, por isso o comando próprio. Não numera nem muda contadores (os \label seguem a seção).
+\newcommand{\titulo}[1]{\par\addvspace{1.4ex plus .4ex}\noindent\textbf{#1}\par\nopagebreak\vspace{0.3ex}\noindent\ignorespaces}
 % Floats [htbp] com frações folgadas (autor, 13/12: sem meia página em branco): a figura fica no ponto do texto quando
 % cabe e, quando não cabe, vai para o alto da página seguinte enquanto o texto continua a encher a página atual.
 \renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}
