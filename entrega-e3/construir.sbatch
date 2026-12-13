@@ -51,6 +51,7 @@ R "$E/R/custo_por_pedaco.R" "$TAB" "$HW" "$FIG"                  # G4: custo por
 R "$E/R/modelo.R" "$DADOS" "$HW" "$TAB" "$FIG"                   # modelo linear revisto (Aulas 23 a 25): IC, diagnóstico, interação host, regimes
 R "$E/R/modelo_final.R" "$TAB" "$HW" "$FIG" "$ANT"            # o modelo do experimento: estatístico × físico, parcimônia, validação (Aula 25, 30/11)
 R "$E/R/modelo_v5.R" "$TAB" "$HW" "$ANT" "$FIG"                 # seleção pelo protocolo v5 (docs/revisao/PROTOCOLO-V5-20261207.md): 1.211 candidatos, regra pareada, teste, inferência (R-032, R-035, R-037)
+R "$E/R/m9_fig.R" "$TAB" "$FIG"   # M9 a partir das tabelas do modelo_v5.R, na largura das demais figuras (autor, 13/12)
 R "$E/R/validacao_modelo.R" "$TAB" "$HW" "$FIG" "$DADOS" "$ANT"   # validação adicional do escolhido: outras divisões, campanha de 28/10, fabricante, cobertura, baseline de célula (R-033)
 R "$E/R/sensibilidade_aprovados.R" "$TAB/medias-por-job.csv" "$HW" "$TAB" "$FIG"   # aprovados × todos por condição (R-021)
 python3 scripts/sementes_repetidas.py "$TAB/sementes-repetidas.csv" formal-20261028=dados/campanhas/formal-20261028/registro-formal.jsonl \

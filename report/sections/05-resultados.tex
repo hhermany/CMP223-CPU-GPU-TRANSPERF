@@ -35,12 +35,12 @@ A Tabela~\ref{tab:ficha} resume o que cada configuração entrega na cópia da C
 \end{table}
 
 \subsection{Memória pinned contra pageable}
-A comparação usa a diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$ no mesmo job, com K = 1 e IC95\% entre jobs (Figuras~\ref{fig:pinned} e~\ref{fig:pinnedb}). Cada painel é um tamanho e uma direção, com os onze hosts na ordem do enlace e escala própria, em $\mu$s até 256~KiB e em ms a partir de 1~MiB. Barra à direita do zero indica a pinned mais rápida; à esquerda, a pageable; IC que cruza o zero indica diferença não detectada.
+A comparação é a diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$ no mesmo job, com K = 1 e IC95\% entre jobs (Figuras~\ref{fig:pinned} e~\ref{fig:pinnedb}). Linhas são direções; colunas, tamanhos; os hosts seguem a ordem do enlace, e cada painel tem escala própria, em $\mu$s até 256~KiB e em ms a partir de 1~MiB. Barra à direita do zero: pinned mais rápida; à esquerda, a pageable; IC que cruza o zero: diferença não detectada entre as memórias.
 
 \titulo{Cópias pequenas} Na Figura~\ref{fig:pinned}, o sinal depende da direção e do tamanho. Da CPU para a GPU, até 16~KiB, a pageable é mais rápida em \nPageableVencePequenos{} das \nPageablePequenosTotal{} combinações das \nNVIDIA{} configurações NVIDIA, por \nPageableVenceMin{} a \nPageableVenceMax~$\mu$s; nas outras três, a diferença não foi detectada. Nas AMD, a pinned perdeu uma única vez, no Lunaris, em 1~KiB, por menos de um microssegundo. A partir de 64~KiB, a pinned vence em todos os hosts, e a diferença cresce com B. Da GPU para a CPU, a pinned já é mais rápida em 1~KiB em todos os hosts, exceto o Lunaris. O Draco3 destoa: em 64~KiB, da CPU para a GPU, a pageable custa nele \nPagDracoSessentaQuatro~$\mu$s a mais, contra \nPagSegundoSessentaQuatro~$\mu$s no segundo maior (\nPagSegundoSessentaQuatroHost), e \nPagDracoDuzentosKiB~$\mu$s em 256~KiB. Com pageable, cada cópia passa obrigatoriamente pela CPU, e a CPU do Draco3 copia memória devagar (Apêndice~\ref{sec:pageable-hosts}).
 
 \begin{figure}[H]
-\centering\includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{figuras/e3/G1-memoria-a-pequenos.pdf}
+\centering\includegraphics[width=\linewidth]{figuras/e3/G1-memoria-a-pequenos.pdf}
 \caption{Gráfico: diferença pageable $-$ pinned nas cópias pequenas.}
 \label{fig:pinned}
 \end{figure}
@@ -48,7 +48,7 @@ A comparação usa a diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$ no
 \titulo{Cópias grandes} Na Figura~\ref{fig:pinnedb}, a pinned vence em quase todas as combinações; exceções: o Poti2 e o Tupi4 em H2D de 4 e 16~MiB. Em 256~MiB, o ganho da pinned vai de \nGanhoPinnedHtwoDMin~ms (\nGanhoPinnedHtwoDMinHost) a \nGanhoPinnedHtwoDMax~ms (\nGanhoPinnedHtwoDMaxHost) em H2D e de \nGanhoPinnedDtwoHMin~ms (\nGanhoPinnedDtwoHMinHost) a \nGanhoPinnedDtwoHMax~ms (\nGanhoPinnedDtwoHMaxHost) em D2H, e depende do host, não do modelo da GPU. Isso refuta H2 na forma geral: o sinal do efeito da memória muda com o tamanho B (H3b).
 
 \begin{figure}[H]
-\centering\includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{figuras/e3/G1-memoria-b-grandes.pdf}
+\centering\includegraphics[width=\linewidth]{figuras/e3/G1-memoria-b-grandes.pdf}
 \caption{Gráfico: diferença pageable $-$ pinned nas cópias grandes.}
 \label{fig:pinnedb}
 \end{figure}
@@ -56,10 +56,10 @@ A comparação usa a diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$ no
 Com memória pageable, a CPU copia os dados para um buffer intermediário antes do DMA~\cite{nvidia-bestpractices,nvidiaTransferBlog}. Um teste registrado antes da coleta mostrou que a banda de cópia de memória da CPU, junto com a do enlace, é um teto aproximado da vazão pageable; a ordem prevista entre os hosts, porém, não se confirmou (Apêndice~\ref{sec:pageable-hosts}). Com a correção de Holm por família, a pageable é mais rápida em \nHolmMemPageable{} comparações, e a pinned em \nHolmMemPinned; nenhuma conclusão desta seção muda (Apêndice~\ref{sec:holm}).
 
 \subsection{Granularidade}\label{sec:granularidade}
-Dividir o mesmo tamanho total em mais chamadas é mais lento em \nContrasteGranularidadePositivo{} das \nContrasteGranularidadeTotal{} diferenças pareadas $t(K) - t(1)$; foi mais rápido em \nFracMaisRapido{} casos, e em \nFracNaoDetectada{} a diferença não foi detectada. A Figura~\ref{fig:frac} mostra essa diferença, medida no mesmo job, com pinned, da CPU para a GPU, de 1~KiB a 256~KiB: um painel por tamanho e K, com os onze hosts, em $\mu$s e com escala própria. Até 16~KiB, as duas AMD têm as maiores barras: é nelas que dividir a cópia custa mais; em 64 e 256~KiB, com K = 4 e 16, o Draco3 passa à frente. Com memória pinned em H2D, dividir 1~KiB em 64 chamadas custa de \nFracUmKiBMin~$\mu$s (\nFracUmKiBMinHost) a \nFracUmKiBMax~ms (\nFracUmKiBMaxHost) a mais, de \nFracPorChamadaMin{} a \nFracPorChamadaMax~$\mu$s por chamada adicional. Em 256~MiB, o acréscimo é parecido, \nFracGrandeMin{} a \nFracGrandeMax~ms, mas pequeno perto do total. Com o tamanho muda o peso do acréscimo: fracionar custa caro enquanto cada pedaço é menor que $n_{1/2}$, e quase nada depois. Nas AMD, a cópia de 1~KiB leva \nLatUmKiBAMDMin{} a \nLatUmKiBAMDMax~$\mu$s, mais que cada chamada adicional (\nAlfaAMDMin{} a \nAlfaAMDMax~$\mu$s em H2D).
+Dividir o mesmo tamanho total em mais chamadas é mais lento em \nContrasteGranularidadePositivo{} das \nContrasteGranularidadeTotal{} diferenças pareadas $t(K) - t(1)$; foi mais rápido em \nFracMaisRapido{} casos, e em \nFracNaoDetectada{} a diferença não foi detectada. A Figura~\ref{fig:frac} mostra essa diferença, medida no mesmo job, com pinned, da CPU para a GPU, de 1~KiB a 256~KiB: uma linha por K e uma coluna por tamanho, com os onze hosts, em $\mu$s e com escala própria. Até 16~KiB, as duas AMD têm as maiores barras: é nelas que dividir a cópia custa mais; em 64 e 256~KiB, com K = 4 e 16, o Draco3 passa à frente. Com memória pinned em H2D, dividir 1~KiB em 64 chamadas custa de \nFracUmKiBMin~$\mu$s (\nFracUmKiBMinHost) a \nFracUmKiBMax~ms (\nFracUmKiBMaxHost) a mais, de \nFracPorChamadaMin{} a \nFracPorChamadaMax~$\mu$s por chamada adicional. Em 256~MiB, o acréscimo, \nFracGrandeMin{} a \nFracGrandeMax~ms, é pequeno perto do total. Com o tamanho muda o peso do acréscimo: fracionar custa caro enquanto cada pedaço é menor que $n_{1/2}$, e quase nada depois. Nas AMD, a cópia de 1~KiB leva \nLatUmKiBAMDMin{} a \nLatUmKiBAMDMax~$\mu$s, mais que cada chamada adicional (\nAlfaAMDMin{} a \nAlfaAMDMax~$\mu$s).
 
 \begin{figure}[H]
-\centering\includegraphics[width=\linewidth,height=0.58\textheight,keepaspectratio]{figuras/e3/G3-granularidade-a-pequenos.pdf}
+\centering\includegraphics[width=\linewidth]{figuras/e3/G3-granularidade-a-pequenos.pdf}
 \caption{Gráfico: quanto custa dividir a cópia em K chamadas.}
 \label{fig:frac}
 \end{figure}
@@ -69,10 +69,10 @@ Dividir o mesmo tamanho total em mais chamadas é mais lento em \nContrasteGranu
 \begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.56\textheight,keepaspectratio]{figuras/e3/G4-custo-por-pedaco-a-htod.pdf}\caption{Gráfico: custo de cada chamada adicional pelo tamanho do pedaço.}\label{fig:pedaco}\end{figure}
 
 \subsection{Direção}\label{sec:direcao}
-A direção explica no máximo \nAlocDMax\% da variação, mas tem efeito sistemático nas cópias grandes (Figura~\ref{fig:direcao}: diferença $t_{\mathrm{D2H}} - t_{\mathrm{H2D}}$ no mesmo job, K = 1, de 1~MiB a 256~MiB, em ms; uma coluna só com pinned e outra só com pageable; barra à direita do zero: CPU$\rightarrow$GPU é mais rápida). Com memória pinned, em 256~MiB, D2H é mais rápido em \nDirPinnedDtwoHMaisRapido{} das \nDirPinnedNVIDIAxSeis{} configurações NVIDIA x86; nessas oito, $t_{\mathrm{H2D}} - t_{\mathrm{D2H}}$ vai de \nDirPinnedMin{} a \nDirPinnedMax~ms. Com memória pageable, a direção depende do host: em 256~MiB, a diferença D2H $-$ H2D, em ordem decrescente, é: \nDirPageableLista. No Grace2, a assimetria vem da afinidade: com a CPU do nó da GPU, a D2H de 256~MiB leva \nNumaPagLocalGraceDois~ms, contra \nNumaPagCpuZeroGraceDois~ms com a CPU 0 (Seção~\ref{sec:ambiente}).
+A direção explica no máximo \nAlocDMax\% da variação, mas tem efeito sistemático nas cópias grandes (Figura~\ref{fig:direcao}: diferença $t_{\mathrm{D2H}} - t_{\mathrm{H2D}}$ no mesmo job, K = 1, de 1~MiB a 256~MiB, em ms; uma linha só com pinned e outra só com pageable; barra à direita do zero: CPU$\rightarrow$GPU é mais rápida). Com memória pinned, em 256~MiB, D2H é mais rápido em \nDirPinnedDtwoHMaisRapido{} das \nDirPinnedNVIDIAxSeis{} configurações NVIDIA x86; nessas oito, $t_{\mathrm{H2D}} - t_{\mathrm{D2H}}$ vai de \nDirPinnedMin{} a \nDirPinnedMax~ms. Com memória pageable, a direção depende do host: em 256~MiB, a diferença D2H $-$ H2D, em ordem decrescente, é: \nDirPageableLista. No Grace2, a assimetria vem da afinidade: com a CPU do nó da GPU, a D2H de 256~MiB leva \nNumaPagLocalGraceDois~ms, contra \nNumaPagCpuZeroGraceDois~ms com a CPU 0 (Seção~\ref{sec:ambiente}).
 
 \begin{figure}[H]
-\centering\includegraphics[width=\linewidth,height=0.6\textheight,keepaspectratio]{figuras/e3/G2-direcao-b-grandes.pdf}
+\centering\includegraphics[width=\linewidth]{figuras/e3/G2-direcao-b-grandes.pdf}
 \caption{Gráfico: diferença entre as duas direções nas cópias grandes.}
 \label{fig:direcao}
 \end{figure}

@@ -31,7 +31,7 @@ dv <- x |> group_by(host, tamanho) |> mutate(med = median(us), d = us - med) |> 
 jd <- dv |> group_by(host, tamanho) |> summarise(med = med[1], lo = quantile(d, .005), hi = quantile(d, .995), n = n(),
         fora = sum(d < lo | d > hi), media = mean(d), .groups = "drop") |>
   mutate(rotmed = ifelse(tamanho == "1 KiB", paste(num(med, 2), "µs"), paste(num(med / 1000, 2), "ms")),
-         painel = sprintf("%s · %s\nmediana %s", cap1(as.character(host)), tamanho, rotmed))
+         painel = sprintf("%s\n%s\n%s", cap1(as.character(host)), tamanho, rotmed))   # mediana do host (o texto diz)
 niv <- unlist(lapply(ordem_hw, function(h) jd$painel[jd$host == h][order(jd$tamanho[jd$host == h])]))
 jd <- jd |> mutate(painel = factor(painel, niv))
 # 40 classes entre os quantis 0,5% e 99,5% da diferença; as medidas fora dessa janela (1% do total) entram nas
@@ -43,20 +43,20 @@ cls <- dv |> inner_join(select(jd, host, tamanho, lo, hi, n, painel), by = c("ho
 p <- ggplot(cls) + geom_rect(aes(xmin = x0, xmax = x1, ymin = 0, ymax = frac), fill = "grey55", colour = "white", linewidth = .15) +
   geom_vline(data = jd, aes(xintercept = 0, colour = "mediana", linetype = "mediana"), linewidth = .8) +
   geom_vline(data = jd, aes(xintercept = media, colour = "média", linetype = "média"), linewidth = .8) +
-  facet_wrap(~painel, ncol = 4, scales = "free") + expand_limits(x = 0, y = 0) +
-  scale_x_continuous(breaks = function(l) { b <- pretty(l, n = 3, min.n = 2); b <- b[b >= l[1] & b <= l[2]]; if (length(b) > 3) b <- b[abs(b / (2 * diff(b)[1]) - round(b / (2 * diff(b)[1]))) < 1e-9]; b }, labels = scales::label_number(decimal.mark = ",", big.mark = ".", style_positive = "none")) +
+  facet_wrap(~painel, ncol = 6, scales = "free") + expand_limits(x = 0, y = 0) +   # 6 colunas: 1 KiB e 256 MiB de três hosts por linha; cabe numa página com o texto (autor, 13/12)
+  scale_x_continuous(breaks = function(l) { for (n in 2:5) { b <- pretty(l, n = n); b <- b[b >= l[1] & b <= l[2]]; if (length(b) >= 2) break }; if (length(b) >= 3 && max(nchar(format(abs(b), trim = TRUE))) >= 3) { st <- diff(b)[1]; k <- b[abs(b / (2 * st) - round(b / (2 * st))) < 1e-9]; if (length(k) >= 2) b <- k }; b }, labels = scales::label_number(decimal.mark = ",", big.mark = ".", style_positive = "none")) +
   scale_y_continuous(expand = expansion(mult = c(0, .06)), breaks = function(l) pretty(c(0, l[2]), n = 2), labels = scales::label_percent(accuracy = 1)) +
   scale_colour_manual(values = c("média" = COR_VERMELHAO, "mediana" = COR_AZUL), name = NULL) +
   scale_linetype_manual(values = c("média" = "solid", "mediana" = "22"), name = NULL) +
   labs(x = "diferença de cada medida para a mediana do host (µs)", y = "fração das medidas por classe",
        caption = legenda(sprintf("%d das %s medidas (1%%) ficam fora do desenho, não das estatísticas.", sum(jd$fora), num(sum(jd$n), 0)), largura = 100)) +
-  tema_cmp223(12) +
+  tema_cmp223(9.5) +
   theme(legend.position = "top", legend.key.width = unit(24, "pt"), legend.text = element_text(size = rel(0.95)),
-        strip.background = element_rect(fill = "grey92", colour = NA), strip.text = element_text(size = rel(0.72), lineheight = 1.05, margin = margin(3, 0, 3, 0)),
+        strip.background = element_rect(fill = "grey92", colour = NA), strip.text = element_text(size = rel(0.74), lineheight = 1.05, margin = margin(3, 0, 3, 0)),
         panel.grid.minor = element_blank(), axis.text = element_text(size = rel(0.85)), axis.title = element_text(size = rel(0.9)),
-        panel.spacing.x = unit(12, "pt"), panel.spacing.y = unit(7, "pt"))
-ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 7, height = 8.4, device = cairo_pdf)
-ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 7, height = 8.4, dpi = 200)
+        panel.spacing.x = unit(10, "pt"), panel.spacing.y = unit(6, "pt"))
+ggsave(file.path(fig, "F2-histogramas-media-mediana.pdf"), p, width = 7.2, height = 5.8, device = cairo_pdf)
+ggsave(file.path(fig, "F2-histogramas-media-mediana.png"), p, width = 7.2, height = 5.8, dpi = 200)
 # F2s: versão para slide, 4 hosts (os três líderes do recorte central e um com dois picos), letras maiores.
 xs <- xw |> filter(host %in% c("poti2", "grace2", "sirius", "hype5")) |> mutate(host = droplevels(host))
 ls <- lin |> filter(host %in% levels(xs$host))

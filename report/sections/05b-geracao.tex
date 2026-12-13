@@ -1,16 +1,17 @@
 \subsection{Benchmark por geração e lanes do enlace}\label{sec:benchmark}
 Cada geração do PCIe, com o seu número de lanes, promete uma banda nominal (Equação~\ref{eq:eff}). As Figuras~\ref{fig:g-gen2} a~\ref{fig:g-gen4} comparam essa promessa com a entrega de cada host: Gen2 (Beagle, $\times$8, e Draco3, $\times$16), Gen3 $\times$16 (Blaise, Cidia, Hype5 e Saude) e Gen4 $\times$16 (Grace2, Lunaris, Poti2, Sirius e Tupi4).
 
-\titulo{Como ler os gráficos por enlace} Cada painel mostra a vazão efetiva B/T, em GB/s e a partir de zero, pelo tamanho total, com o IC95\% entre jobs em cada ponto. As colunas são a direção e a memória do host; as linhas, o número de chamadas K. A linha tracejada é a banda nominal do enlace na especificação PCI Express~\cite{pcisig}, com o valor no eixo y. O rótulo de cada host traz a GPU e a memória dela, lida do \texttt{nvidia-smi} de cada job; nas AMD, o \texttt{rocm-smi} não registrou a capacidade.
+\titulo{Como ler os gráficos por enlace} Cada painel mostra a vazão efetiva B/T (GB/s, a partir de zero) por tamanho total, com IC95\% entre jobs; colunas são direção e memória, e linhas, o número K de chamadas. A linha tracejada é a banda nominal do enlace~\cite{pcisig}. O rótulo traz a GPU e sua memória (\texttt{nvidia-smi}; ausente nas AMD).
 
 \titulo{Vazão e banda nominal} A vazão cresce com o tamanho e satura quando o custo fixo de cada chamada deixa de pesar; dividir a cópia em K chamadas desloca a saturação para tamanhos maiores, porque cada pedaço tem 1/K do total. Nenhum host chega à banda nominal: em 256~MiB, com pinned, da CPU para a GPU, os hosts entregam \nEtaMin\% a \nEtaMax\% dela. No Gen2, a mesma geração com metade das lanes dá metade da vazão: \nVazaoFichaBeagle~GB/s no Beagle ($\times$8) e \nVazaoFichaDracoTres~GB/s no Draco3 ($\times$16). No Gen3 $\times$16, os quatro hosts saturam em patamares diferentes, de \nVazaoFichaCidia~GB/s (Cidia) a \nVazaoFichaSaude~GB/s (Saude). No Gen4 $\times$16, o Grace2 e as AMD chegam a \nVazaoFichaGraceDois{}, \nVazaoFichaLunaris{} e \nVazaoFichaSirius~GB/s, e o Tupi4 e o Poti2 param em cerca de \nVazaoFichaTupiQuatro~GB/s. Nas cópias pequenas, a ordem do Gen4 se inverte: as RX 7900 XT, mais rápidas em 256~MiB, têm a menor vazão até 256~KiB, porque o custo fixo por cópia, que domina ali, é maior nelas (Seção~\ref{sec:ranking}).
 
 \newcommand{\figgeracao}[3]{\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.9\textheight,keepaspectratio]{figuras/e3/B2-geracao-#1.pdf}\caption{Gráfico: vazão dos hosts #2.}\label{fig:g-#3}\end{figure}}
 \figgeracao{Gen2}{Gen2 ($\times$8 e $\times$16)}{gen2}
-\figgeracao{Gen3-x16}{Gen3 $\times$16}{gen3}
-\figgeracao{Gen4-x16}{Gen4 $\times$16}{gen4}
 
 \titulo{Memória da GPU e vazão} No Gen3 $\times$16, a GPU com mais memória é a do Blaise (\nMemGpuBlaise~GiB), que não é a mais rápida; o Saude e o Cidia têm a mesma memória (\nMemGpuSaude~GiB cada) e ficam nos dois extremos do grupo. No Gen4 $\times$16, o Tupi4 (\nMemGpuTupiQuatro~GiB) e o Poti2 (\nMemGpuPotiDois~GiB) ficam no mesmo patamar, abaixo do Grace2 (\nMemGpuGraceDois~GiB). Isso é esperado: a maior cópia medida, 256~MiB, cabe com folga na menor das memórias (\nMemGpuDracoTres~GiB, no Draco3), e a capacidade não entra no caminho da cópia. Como as configurações diferem em vários componentes ao mesmo tempo, a comparação é observacional e não atribui causa à memória.
+
+\figgeracao{Gen3-x16}{Gen3 $\times$16}{gen3}
+\figgeracao{Gen4-x16}{Gen4 $\times$16}{gen4}
 
 \titulo{Tupi4 e Poti2 abaixo dos demais hosts Gen4} Para buscar a causa nos registros, e não supô-la, reunimos os \nReinJobs{} jobs completos das \nReinCampanhas{} campanhas com o mesmo benchmark, de \nReinInicio{} a \nReinFim, com o horário do boot do nó em que cada job rodou, que o coletor grava antes de medir. A análise é retrospectiva e descritiva, feita depois de ver o achado. A Figura~\ref{fig:reinicio} mostra a vazão de cada job (pinned, CPU$\rightarrow$GPU, 256~MiB, K = 1) pela data, com os boots do período em linha pontilhada. Em \nReinEstaveis{} hosts a vazão não mudou, inclusive nos que reiniciaram: \nReinOutros{} variaram no máximo \nReinOutrosMaxPct\%. No Tupi4 e no Poti2, os jobs antes do boot de \nReinBootTupiQuatro{} (Tupi4) e de \nReinBootPotiDois{} (Poti2) deram \nReinAntes~GB/s, e os jobs depois, \nReinDepois~GB/s (\nReinPerda~GB/s a menos); da GPU para a CPU, de \nReinDtwoHAntes{} para \nReinDtwoHDepoisMin{} a \nReinDtwoHDepoisMax~GB/s. Um reinício anterior do Poti2, em \nReinBootSemMudanca, não mudou nada. A diferença depois $-$ antes varia com o tamanho: até 256~KiB, no máximo \nReinPeqMax~$\mu$s; em 1~MiB, de \nReinUmMiBMin{} a \nReinUmMiBMax~$\mu$s; em 256~MiB, de \nReinGrandeMin{} a \nReinGrandeMax~ms. O custo por chamada não mudou; mudou o transporte dos bytes nas cópias grandes, que dependem da banda do enlace.
 
@@ -18,7 +19,7 @@ Do lado da GPU, nada mudou: o \texttt{nvidia-smi -q} do Poti2 antes do boot (04/
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/F13-reinicio.pdf}
+\includegraphics[width=\linewidth]{figuras/e3/F13-reinicio.pdf}
 \caption{Gráfico: vazão de cada job em 256~MiB pela data, com os boots dos nós.}
 \label{fig:reinicio}
 \end{figure}

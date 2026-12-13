@@ -40,6 +40,7 @@ R "$E/R/histogramas.R" "$DADOS" "$HW" "$TAB" "$FIG"
 R "$E/R/picos.R" "$DADOS" "$HW" "$TAB" "$FIG"
 R "$E/R/modelo.R" "$DADOS" "$HW" "$TAB" "$FIG"
 R "$E/R/modelo_v5.R" "$TAB" "$HW" "$ANT" "$FIG"
+R "$E/R/m9_fig.R" "$TAB" "$FIG"   # M9 a partir das tabelas do modelo_v5.R, na largura das demais figuras (autor, 13/12)
 R "$E/R/custo_por_pedaco.R" "$TAB" "$HW" "$FIG"
 R "$E/R/benchmark_hosts.R" "$TAB/ranking-host-condicao.csv" "$HW" "$FIG"
 python3 analysis/memoria_gpu.py "$CAMP" "$HW" "$TAB/memoria-gpu.csv"   # memória da GPU medida, lida do nvidia-smi -q de cada job (autor, 13/12)

@@ -2,16 +2,16 @@
 \subsection{O enlace de cada host}\label{sec:enlace}
 Uma auditoria registrada antes da coleta (03/11) leu a cadeia PCIe de cada GPU até a CPU e mediu o throughput pinned de 256~MiB com a CPU do nó NUMA da GPU (Tabela~\ref{tab:enlace}). Onde o caminho é o único limite, o throughput fica entre 76\% e 89\% da referência do elo mais lento. O Beagle mostra o efeito das lanes: a GPU medida (05:00.0) está numa porta de 8 lanes e entrega 3,17~GB/s; a outra, igual, numa porta de 16, entrega 6,22~GB/s, com a mesma eficiência. As GPUs do Beagle e do Draco3 anunciam só Gen2, mesmo em portas Gen3. No Blaise (64\%) e no Hype5 (60\%), todas as GPUs do nó rendem o mesmo: o limite é da plataforma ou da própria GPU, e não do slot PCIe.
 
+\titulo{O caso do Cidia} Com enlace Gen3 $\times$16, o Cidia satura em \nVazaoFichaCidia~GB/s, \nVazaoSaudeMenosCidia~GB/s abaixo do Saude. Diagnósticos com plano registrado (02 a 05/11) descartaram defeito de placa ou slot (as duas GPUs dão o mesmo), queda do enlace (Gen3 $\times$16 durante as cópias), erros de PCIe (contadores zerados) e afinidade (a CPU local só leva a 7,9~GB/s). O IOMMU também não explica: entre os hosts Gen4, os que o têm são os mais rápidos. Duas observações localizam a perda: as duas GPUs copiando juntas somam 15,0~GB/s, e um kernel que lê a memória pinned do host, sem o motor de cópia, chega a 11,7~GB/s pelo mesmo enlace. A perda está no caminho das cópias pelo motor de DMA dessa plataforma; os administradores leram MaxPayload de 128 bytes, embora as GPUs aceitem 256, o que sozinho ainda permitiria cerca de 84\% do enlace. A causa exata dessa perda ainda não foi identificada.
+
+\label{sec:admin-pcad}\titulo{Recomendações à administração do PCAD}No Beagle e no Draco3, verificar por que as GPUs operam em Gen2 e, no Beagle, preferir a GPU 42:00.0 ($\times$16). No Cidia, verificar a configuração de PCIe (MaxPayload) e do driver; quem precisa de vazão alta ali pode copiar por um kernel. No Tupi4 e no Poti2, verificar, com acesso de administrador, o que o reinício mudou na configuração do nó, como BIOS, firmware e parâmetros (Seção~\ref{sec:benchmark}).
+
 \begin{table}[H]
 \caption{Auditoria do enlace PCIe (03/11/2026).}
 \label{tab:enlace}
 \scriptsize
 \input{tabelas/enlace.tex}
 \end{table}
-
-\titulo{O caso do Cidia} Com enlace Gen3 $\times$16, o Cidia satura em \nVazaoFichaCidia~GB/s, \nVazaoSaudeMenosCidia~GB/s abaixo do Saude. Diagnósticos com plano registrado (02 a 05/11) descartaram defeito de placa ou slot (as duas GPUs dão o mesmo), queda do enlace (Gen3 $\times$16 durante as cópias), erros de PCIe (contadores zerados) e afinidade (a CPU local só leva a 7,9~GB/s). O IOMMU também não explica: entre os hosts Gen4, os que o têm são os mais rápidos. Duas observações localizam a perda: as duas GPUs copiando juntas somam 15,0~GB/s, e um kernel que lê a memória pinned do host, sem o motor de cópia, chega a 11,7~GB/s pelo mesmo enlace. A perda está no caminho das cópias pelo motor de DMA dessa plataforma; os administradores leram MaxPayload de 128 bytes, embora as GPUs aceitem 256, o que sozinho ainda permitiria cerca de 84\% do enlace. A causa exata dessa perda ainda não foi identificada.
-
-\label{sec:admin-pcad}\titulo{Recomendações à administração do PCAD}No Beagle e no Draco3, verificar por que as GPUs operam em Gen2 e, no Beagle, preferir a GPU 42:00.0 ($\times$16). No Cidia, verificar a configuração de PCIe (MaxPayload) e do driver; quem precisa de vazão alta ali pode copiar por um kernel. No Tupi4 e no Poti2, verificar, com acesso de administrador, o que o reinício mudou na configuração do nó, como BIOS, firmware e parâmetros (Seção~\ref{sec:benchmark}).
 
 \subsection{Variabilidade entre jobs e dois picos}\label{sec:variabilidade}
 A Tabela~\ref{tab:dispersao} resume a dispersão no recorte (pinned, CPU$\rightarrow$GPU, K = 1): média, meia-largura do IC95\%, mediana, SIQR e COV. Com 20 ou 80 classes, a forma dos histogramas não muda (Figura~\ref{fig:classes}, eixo de zero ao quantil 99,5\%); com 80, surgem a cauda à direita e os picos do Hype5.
