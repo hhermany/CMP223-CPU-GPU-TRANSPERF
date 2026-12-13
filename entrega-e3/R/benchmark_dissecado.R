@@ -47,16 +47,16 @@ por_tamanho <- function(b) {
     geom_errorbar(aes(xmin = ic_inf, xmax = ic_sup), width = .45, linewidth = .25, orientation = "y") +
     facet_wrap(~pn, ncol = 4, scales = "free_x") +
     scale_fill_manual(values = COR_HOST, guide = "none") +
-    scale_alpha_manual(values = c("1º grupo" = 1, "demais" = .28), name = NULL,
-                       labels = c("1º grupo: o líder e os hosts sem diferença detectada para ele", "demais hosts")) +
+    # Sem legenda de quadrados cinza (autor, 13/12: cada host tem a sua cor, e o cinza da legenda não aparecia nas barras):
+    # a regra da cor cheia ou clara vai escrita no alto da figura.
+    scale_alpha_manual(values = c("1º grupo" = 1, "demais" = .28), guide = "none") +
     scale_y_discrete(labels = nomes) +
     scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .09)), labels = eixo(f),
                        breaks = function(l) { b <- pretty(c(0, l[2]), n = 3); b[b <= 0.8 * l[2]] }) +   # sem rótulo na borda do painel
-    guides(alpha = guide_legend(override.aes = list(fill = "grey30"))) +
-    labs(x = sprintf("tempo médio de uma transferência de %s (%s; cada painel com a sua escala, a partir de zero)", rot(b), if (ms) "ms" else "µs"),
+    labs(subtitle = "Cor cheia: 1º grupo (o host mais rápido e os hosts sem diferença detectada para ele). Cor clara: os demais hosts.",
+         x = sprintf("tempo médio de uma transferência de %s (%s; cada painel com a sua escala, a partir de zero)", rot(b), if (ms) "ms" else "µs"),
          y = NULL) +
-    tema_d() + theme(panel.grid.major.y = element_blank(), legend.text = element_text(size = 6.6),
-                     legend.key.size = unit(2.8, "mm"), legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(1, "mm"))
+    tema_d() + theme(panel.grid.major.y = element_blank(), plot.subtitle = element_text(size = 6.8, hjust = 0.5, margin = margin(0, 0, 3, 0)))
 }
 for (b in sort(unique(r$bytes))) {
   base <- file.path(out, sprintf("B1-tamanho-%s", gsub(" ", "", rot(b))))
@@ -81,7 +81,7 @@ por_geracao <- function(g) {
   ymax <- max(teto$link_reference_GBps) * 1.08
   ggplot(x, aes(tamanho, vz, colour = rotulo, group = rotulo)) +
     geom_hline(data = teto, aes(yintercept = link_reference_GBps), linetype = "22", colour = "grey40", linewidth = .35) +
-    geom_text(data = teto, aes(x = 0.6, y = link_reference_GBps, label = txt), inherit.aes = FALSE, hjust = 0, vjust = -0.4,
+    geom_text(data = teto, aes(x = 0.6, y = link_reference_GBps, label = txt), inherit.aes = FALSE, hjust = 0, vjust = 1.4,
               size = 4.8 / .pt, colour = "grey30") +
     geom_line(linewidth = .45) +
     geom_errorbar(aes(ymin = vz_inf, ymax = vz_sup), width = .3, linewidth = .3) +
@@ -99,7 +99,8 @@ por_geracao <- function(g) {
 for (g in c("Gen2", "Gen3-x16", "Gen4-x16")) {
   base <- file.path(out, sprintf("B2-geracao-%s", g))
   p <- por_geracao(g)
-  ggsave(paste0(base, ".pdf"), p, width = 5.4, height = 7.2, device = cairo_pdf)
-  ggsave(paste0(base, ".png"), p, width = 5.4, height = 7.2, dpi = 200)
+  alt <- if (g == "Gen2") 3.8 else 7.2   # Gen2 tem só dois hosts: figura mais baixa, que cabe na página do texto (autor, 13/12)
+  ggsave(paste0(base, ".pdf"), p, width = 5.4, height = alt, device = cairo_pdf)
+  ggsave(paste0(base, ".png"), p, width = 5.4, height = alt, dpi = 200)
 }
 cat("BENCHMARK_DISSECADO_OK", length(unique(r$bytes)), "tamanhos e 3 grupos de enlace\n")

@@ -1,7 +1,13 @@
 \section{Estratégia de análise}\label{sec:estrategia}
 A análise é a segunda fase do processo de Pinto, Nesi e Schnorr~\cite{pinto2020controle}: roda depois da coleta, sem nova medição, a partir dos pacotes dos jobs. Cada passo responde a uma pergunta, com um critério fixado antes de ver o resultado, e é executado por um script do repositório chamado pelo build. A Tabela~\ref{tab:estrategia} resume os passos, todos só com os jobs aprovados; o texto a seguir explica e justifica cada escolha de método.
 
-\begin{table}[htbp]
+
+
+\paragraph{Recorte das comparações} As 160 condições nas 11 configurações dão 1.760 combinações, e as figuras não as mostram uma a uma. Cada análise muda um fator e fixa os outros (Figura~\ref{fig:desenho}, no Apêndice). Configurações só são comparadas na mesma condição, nunca por uma média geral sobre as condições, que esconderia a troca de líder entre os tamanhos. A condição de referência é pinned, H2D, K = 1: a cópia mais simples, na direção que é o foco da proposta. Os gráficos do benchmark mostram as 1.760 combinações, uma a uma, um gráfico por tamanho (Seção~\ref{sec:ranking}); as demais figuras fixam essa condição e mostram o que muda com M, D e K.
+
+\paragraph{Verificação e base} Os jobs foram verificados no próprio nó, durante a coleta (Seção~\ref{sec:verificacao}). O build reaplica a verificação aos pacotes arquivados, na ordem de execução de cada host. As estimativas usam os jobs aprovados; a base com todos os jobs serve de análise de sensibilidade. Num job aprovado, nenhuma medida é removida: a regra de outlier (acima de $Q_3 + 3\,\mathrm{IQR}$) só marca.
+
+\begin{table}[H]
 \caption{Passos da análise, na ordem do build.}
 \label{tab:estrategia}
 \tabelacheia
@@ -19,10 +25,6 @@ Modelo & Que equação explica o tempo? & Alocação de variação em $\log t$; 
 \bottomrule
 \end{tabular}
 \end{table}
-
-\paragraph{Recorte das comparações} As 160 condições nas 11 configurações dão 1.760 combinações, e as figuras não as mostram uma a uma. Cada análise muda um fator e fixa os outros (Figura~\ref{fig:desenho}, no Apêndice). Configurações só são comparadas na mesma condição, nunca por uma média geral sobre as condições, que esconderia a troca de líder entre os tamanhos. A condição de referência é pinned, H2D, K = 1: a cópia mais simples, na direção que é o foco da proposta. Os gráficos do benchmark mostram as 1.760 combinações, uma a uma, um gráfico por tamanho (Seção~\ref{sec:ranking}); as demais figuras fixam essa condição e mostram o que muda com M, D e K.
-
-\paragraph{Verificação e base} Os jobs foram verificados no próprio nó, durante a coleta (Seção~\ref{sec:verificacao}). O build reaplica a verificação aos pacotes arquivados, na ordem de execução de cada host. As estimativas usam os jobs aprovados; a base com todos os jobs serve de análise de sensibilidade. Num job aprovado, nenhuma medida é removida: a regra de outlier (acima de $Q_3 + 3\,\mathrm{IQR}$) só marca.
 
 \paragraph{Forma antes do resumo} Antes de escolher a medida de centro, vemos o histograma de todas as repetições de cada host e condição~\cite{jain1991}. A média é a estimativa principal, porque o tempo total de uma sequência de cópias é a soma dos tempos, e a mediana por job fica ao lado como estimativa secundária. Cada centro vem com a variabilidade: COV das medidas, COV entre jobs e SIQR. Onde a forma tem dois picos, uma triagem com regras escritas antes testa três explicações, nesta ordem: cada job num pico, a condição medida imediatamente antes, ou uma deriva ao longo do job.
 

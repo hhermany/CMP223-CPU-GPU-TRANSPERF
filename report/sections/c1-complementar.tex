@@ -2,7 +2,7 @@
 \subsection{Desenho do experimento}
 \noindent\textit{Figura~\ref{fig:desenho}.} Desenho do experimento e das comparações. À esquerda, os níveis da coleta; à direita, as comparações: entre configurações na mesma condição e, dentro de cada uma, pela diferença no mesmo job (Seção~\ref{sec:estrategia}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figuras/e3/D1-desenho-do-experimento.pdf}
 \caption{Diagrama: desenho do experimento e das comparações.}
@@ -14,7 +14,7 @@ Com N e J fixados antes da coleta, a meta foi atingida em \nMetaAtingida{} das 1
 
 \noindent\textit{Tabela~\ref{tab:precisao}.} Precisão atingida na campanha final, pela média, com jobs aprovados: condições com meia-largura relativa do IC95\% ($h$) de até 5\% e maior $h$, por host, na ordem do enlace.
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Precisão atingida por host.}
 \label{tab:precisao}
 \small
@@ -29,18 +29,18 @@ O throughput de saturação com memória pinned (H2D, 256~MiB, K = 1, campanha f
 
 \noindent\textit{Tabela~\ref{tab:enlace}.} Auditoria do enlace PCIe (03/11/2026): elo mais lento negociado entre cada GPU e a CPU, geração e largura máximas da GPU e da porta raiz, referência $BW_{\mathrm{PCIe,ref}}$ do caminho (Equação~\ref{eq:eff}) e throughput pinned H2D de 256~MiB, com a CPU no nó NUMA da GPU. ``Explicado'': $\eta_{\mathrm{link}}$ entre 75\% e 90\%, como previsto no plano.
 
-\begin{table*}[t]
+\begin{table}[H]
 \caption{Auditoria do enlace PCIe (03/11/2026).}
 \label{tab:enlace}
 \scriptsize
 \input{tabelas/enlace.tex}
-\end{table*}
+\end{table}
 
 Três comparações contrastam a GPU e o sistema (Figura~\ref{fig:mesmagpu}; pinned, H2D, K = 1, campanha final). (A) A mesma GPU, GTX 1080 Ti, entrega \nVazaoFichaBeagle~GB/s no Beagle (Gen2 $\times$8) e \nVazaoFichaSaude~GB/s no Saude (Gen3 $\times$16). (B) A mesma GPU, RX 7900 XT, no mesmo enlace, chega a \nVazaoFichaLunaris{} e \nVazaoFichaSirius~GB/s no Lunaris e no Sirius, com CPUs diferentes (\nVazaoSiriusMenosLunaris~GB/s de diferença). (C) GPUs diferentes no mesmo enlace Gen4 $\times$16 entregam \nVazaoFichaPotiDois{} (RTX 4070), \nVazaoFichaTupiQuatro{} (RTX 4090) e \nVazaoFichaGraceDois~GB/s (L40S); no custo de uma cópia de 1~KiB, a RTX 4070 e a RTX 4090 ficam em \nLatUmKiBPotiDois{} e \nLatUmKiBTupiQuatro~$\mu$s. A RTX 4090 e a L40S usam o mesmo chip (AD102), mas a cópia de 1~KiB leva \nLatUmKiBTupiQuatro~$\mu$s no Tupi4 (Intel Core i9) e \nLatUmKiBGraceDois~$\mu$s no Grace2 (CPU Arm Neoverse V2), \nLatGraceDoisMenosTupiQuatro~$\mu$s a mais: o custo por chamada também varia entre hosts. Como CPU, chipset, driver e versão do runtime mudam junto com o enlace, essas comparações são observacionais: associam o throughput ao sistema, sem isolar uma causa única.
 
 \noindent\textit{Figura~\ref{fig:mesmagpu}.} Vazão efetiva CPU$\rightarrow$GPU com memória pinned pelo tamanho do buffer, K = 1, média e IC95\% entre jobs aprovados: (A) a mesma GPU em enlaces diferentes; (B) a mesma GPU no mesmo enlace; (C) GPUs diferentes no mesmo enlace. Mesma escala nos três painéis, a partir de zero; tamanho como categoria.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \includegraphics[width=\linewidth]{figuras/e3/F6-mesma-gpu.pdf}
 \caption{Gráfico: a mesma GPU e o mesmo enlace em sistemas diferentes.}
 \label{fig:mesmagpu}
@@ -54,36 +54,29 @@ Forma das medidas e dispersão no recorte central (pinned, CPU$\rightarrow$GPU, 
 
 
 
-\noindent\textit{Figura~\ref{fig:classes}.} Sensibilidade à largura das classes (Aula 19: a largura da classe pode esconder variação ou criar picos que não existem): as medidas de 1~KiB da Figura~\ref{fig:histogramas}, com 20 e 80 classes, altura em fração das medidas de cada host. Um pico que aparece numa largura e some na outra não sustenta conclusão. Com 20 classes, as medidas de cada host caem em poucas classes e a forma quase some; com 80, aparecem a cauda à direita e os dois picos do Hype5. Por isso a Figura~\ref{fig:histogramas} usa uma largura intermediária.
 
-\begin{figure}[p]
-\centering
-\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figuras/e3/F2c-histogramas-sensibilidade-classes.pdf}
-\caption{Histograma: sensibilidade à largura das classes.}
-\label{fig:classes}
-\end{figure}
 
 \noindent\textit{Figura~\ref{fig:boxplot}.} Boxplot das mesmas medidas da Figura~\ref{fig:histogramas}. A caixa vai do 1º ao 3º quartil, o traço é a mediana e os pontos estão além de 1,5 IQR; nenhum foi excluído. O eixo começa em zero. O boxplot fica ao lado do histograma, e não no lugar dele, porque, onde há dois picos, ele os esconderia.
 
-\begin{figure*}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=0.24\textheight,keepaspectratio]{figuras/e3/F3-boxplot-hosts.pdf}
 \caption{Boxplot: as medidas dos histogramas da Figura~\ref{fig:histogramas}.}
 \label{fig:boxplot}
-\end{figure*}
+\end{figure}
 
 \noindent\textit{Tabela~\ref{tab:dispersao}.} Recorte central (pinned, CPU$\rightarrow$GPU, K = 1), com os jobs aprovados. A média vem com a semi-amplitude do IC95\% entre médias de job; a mediana, o SIQR e o COV são das medidas.
 
-\begin{table*}[t]
+\begin{table}[H]
 \caption{Média, mediana e dispersão no recorte central.}
 \label{tab:dispersao}
 \small
 \input{tabelas/e3/tabela-dispersao.tex}
-\end{table*}
+\end{table}
 
 \noindent\textit{Figura~\ref{fig:aquecimento}.} Fração de medidas extremas (acima de $Q_3 + 3\,\mathrm{IQR}$ da condição no job) por repetição, jobs aprovados.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.75\linewidth]{figuras/e3/F4-aquecimento-por-repeticao.pdf}
 \caption{Gráfico: fração de medidas extremas por repetição.}
@@ -92,7 +85,7 @@ Forma das medidas e dispersão no recorte central (pinned, CPU$\rightarrow$GPU, 
 
 \noindent\textit{Figura~\ref{fig:forma256}.} \textbf{Exceção declarada à origem em zero} (checklist da Aula 19: a origem é (0,0) ou a exceção é justificada). Com o eixo em zero, cada histograma de 256~MiB seria uma barra só, porque a dispersão é menor que 1\% do tempo. Aqui o eixo vai do quantil 0,5\% ao 99,5\% de cada host, só para ver a forma (dois picos ou um). Pinned, CPU$\rightarrow$GPU, K = 1, jobs aprovados. Cada painel tem a própria escala: esta figura não compara hosts.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figuras/e3/F2z-histogramas-256MiB-forma.pdf}
 \caption{Histograma: forma das medidas de 256~MiB.}
@@ -107,11 +100,20 @@ A campanha de 28/10 mostrou dois tipos de variabilidade. No primeiro, uma repeti
 
 \noindent\textit{Figura~\ref{fig:picosjobs}.} Exemplo de dois picos que vêm de jobs diferentes (Seção~\ref{sec:ranking}): todas as medidas dos jobs aprovados de uma condição, com cada job pintado pelo pico em que fica a sua mediana. O eixo começa em zero.
 
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figuras/e3/P2-picos-entre-jobs.pdf}
 \caption{Gráfico: dois picos que vêm de jobs diferentes.}
 \label{fig:picosjobs}
+\end{figure}
+
+\noindent\textit{Figura~\ref{fig:classes}.} Sensibilidade à largura das classes (Aula 19: a largura da classe pode esconder variação ou criar picos que não existem): as medidas de 1~KiB da Figura~\ref{fig:histogramas}, com 20 e 80 classes, altura em fração das medidas de cada host. Um pico que aparece numa largura e some na outra não sustenta conclusão. Com 20 classes, as medidas de cada host caem em poucas classes e a forma quase some; com 80, aparecem a cauda à direita e os dois picos do Hype5. Por isso a Figura~\ref{fig:histogramas} usa uma largura intermediária.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=0.85\textheight,keepaspectratio]{figuras/e3/F2c-histogramas-sensibilidade-classes.pdf}
+\caption{Histograma: sensibilidade à largura das classes.}
+\label{fig:classes}
 \end{figure}
 
 \subsection{Campanhas complementares}
@@ -119,7 +121,7 @@ Depois da campanha de 28/10, quatro campanhas com plano e regra de decisão regi
 
 \noindent\textit{Tabela~\ref{tab:complementares}.} Campanhas complementares: pergunta, jobs completos sobre os planejados, regra registrada antes da coleta e resultado.
 
-\begin{table*}[t]
+\begin{table}[H]
 \caption{Campanhas complementares.}
 \label{tab:complementares}
 \scriptsize
@@ -133,7 +135,7 @@ Diagnóstico do Lunaris (02/11) & Com que frequência uma alocação fica lenta 
 Afinidade NUMA (02/11) & A CPU no nó da GPU muda o tempo, em relação à CPU 0? & 40/40 & relevante se a diferença relativa mediana passa de 5\% (pinned, B $\ge$ 4~MiB) & CPU 0 mais lenta em \nNumaPinnedRelCidia\% no Cidia e \nNumaPinnedRelHypeCinco\% no Hype5 (relevantes) e \nNumaPinnedRelDracoTres\% e \nNumaPinnedRelGraceDois\% no Draco3 e no Grace2 (Seção~\ref{sec:ambiente}) \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 \subsection{Replicação temporal}
 Cinco jobs novos por configuração, medidos de 01 a 03/11/2026, alguns dias depois da campanha de 28/10, foram comparados com o intervalo de predição de 95\% dela, pela regra registrada antes da coleta. Se nada mudou entre as datas, cerca de 95\% das 160 condições devem cair dentro do intervalo; abaixo de 85\% indicaria mudança. Em dez das onze configurações, a cobertura pela média ficou entre \nReplCobMin\% e \nReplCobMax\%, e a diferença relativa mediana entre as médias novas e as de 28/10, entre \nReplDifMedMin\% e \nReplDifMedMax\%; numa condição isolada, a diferença foi de \nReplDifMin\% a \nReplDifMax\%. O Poti2, medido em 03/11 depois de ficar fora do ar desde 29/10, teve cobertura de \nReplCobPotiDois\%, abaixo do limite de 85\%: pela regra, houve mudança entre as datas. A mudança é pequena e de mesmo sinal: as médias novas ficaram, em mediana, \nReplPotiDifMed\% (de \nReplPotiDifMin\% a \nReplPotiDifMax\% por condição), mais rápidas em \nReplPotiMaisRapida\% das condições. Pela mediana dos jobs, que não é o estimando da regra, a cobertura do Tupi4 foi de \nReplCobTupiQuatroMediana\%, com diferenças de \nReplTupiDifMin\% a \nReplTupiDifMax\%.
@@ -185,7 +187,7 @@ Entre as interações que a proposta priorizou (caderno de modelos, Seção 6), 
 % de 05a-ranking-hosts.tex
 \noindent\textit{Tabela~\ref{tab:configmedia}.} ``Host médio'' (média das onze médias de host) contra os hosts reais; pinned, CPU$\rightarrow$GPU, K = 1, tempo em $\mu$s.
 
-\begin{table}[t]
+\begin{table}[H]
 \caption{Host médio contra os hosts reais.}
 \label{tab:configmedia}
 \scriptsize
@@ -194,22 +196,22 @@ Entre as interações que a proposta priorizou (caderno de modelos, Seção 6), 
 \end{table}
 
 \subsection{Diagnóstico do modelo linear (Aula 24)}\label{sec:diag-modelo}
-Os quatro gráficos de resíduos da Aula~24 para o primeiro modelo, o de três parâmetros, $t = c_0 + \alpha K + B/\beta$, que eles levaram a rejeitar; o diagnóstico do modelo escolhido está na Seção~\ref{sec:diag-final}. Ajuste ponderado, pinned, CPU$\rightarrow$GPU, jobs ímpares da campanha final (\texttt{entrega-e3/R/modelo.R}). O resumo numérico de todas as combinações está em \texttt{entrega-e3/tabelas/modelo-diagnostico.csv}.
+Os quatro gráficos de resíduos da Aula~24 (Figuras~\ref{fig:res-tamanho} a~\ref{fig:res-escala}) para o primeiro modelo, o de três parâmetros, $t = c_0 + \alpha K + B/\beta$, que eles levaram a rejeitar; o diagnóstico do modelo escolhido está na Seção~\ref{sec:diag-final}. Ajuste ponderado, pinned, CPU$\rightarrow$GPU, jobs ímpares da campanha final (\texttt{entrega-e3/R/modelo.R}). O resumo numérico de todas as combinações está em \texttt{entrega-e3/tabelas/modelo-diagnostico.csv}.
 
 \noindent\textit{Figura~\ref{fig:res-tamanho}.} Resíduo padronizado por tamanho (linearidade). Os resíduos se agrupam por condição, com o mesmo sinal em todos os jobs: é a assinatura de um fator que o modelo não tem (o tamanho de cada pedaço B/K; Figura~\ref{fig:pedaco}), e não de ruído, que espalharia os sinais. Teste 3 da Tabela~\ref{tab:residuos}.
 
-\begin{figure*}[htbp]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M1-residuo-por-tamanho.png}\caption{Gráfico: resíduo do modelo de três parâmetros, por tamanho.}\label{fig:res-tamanho}\end{figure*}
-\begin{figure*}[htbp]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M2-residuo-qq.png}\caption{Gráfico quantil-quantil: resíduos do modelo de três parâmetros.}\label{fig:res-qq}\end{figure*}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M1-residuo-por-tamanho.png}\caption{Gráfico: resíduo do modelo de três parâmetros, por tamanho.}\label{fig:res-tamanho}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M2-residuo-qq.png}\caption{Gráfico quantil-quantil: resíduos do modelo de três parâmetros.}\label{fig:res-qq}\end{figure}
 \noindent\textit{Figura~\ref{fig:res-ordem}.} Resíduo padronizado pela ordem de execução dos jobs (independência), um painel por host. Sem tendência nem ondas ao longo da campanha: a forma vista na figura anterior não vem de deriva do nó nem de falta de controle durante a coleta. Teste 1 da Tabela~\ref{tab:residuos}.
 
-\begin{figure*}[htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{figuras/e3/M3-residuo-por-ordem.png}\caption{Gráfico: resíduo pela ordem de execução dos jobs.}\label{fig:res-ordem}\end{figure*}
-\begin{figure*}[htbp]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{figuras/e3/M4-escala-locacao.png}\caption{Gráfico: escala-locação do modelo de três parâmetros.}\label{fig:res-escala}\end{figure*}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{figuras/e3/M3-residuo-por-ordem.png}\caption{Gráfico: resíduo pela ordem de execução dos jobs.}\label{fig:res-ordem}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.38\textheight,keepaspectratio]{figuras/e3/M4-escala-locacao.png}\caption{Gráfico: escala-locação do modelo de três parâmetros.}\label{fig:res-escala}\end{figure}
 \noindent\textit{Figura~\ref{fig:modelo-tamanho}.} Modelo em uso no regime do enlace (pinned, CPU$\rightarrow$GPU, K = 1, B de 1 a 256~MiB), um painel por host: média de cada job, modelo, IC95\% da média (erro-padrão robusto por job) e intervalo de predição de 95\% da média de um job novo, não de uma cópia isolada (Aula 24).
 
-\begin{figure*}[htbp]\centering\includegraphics[width=\linewidth,height=0.37\textheight,keepaspectratio]{figuras/e3/M5-modelo-predicao-tamanho.pdf}\caption{Gráfico: modelo e medidas por tamanho (K = 1).}\label{fig:modelo-tamanho}\end{figure*}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.37\textheight,keepaspectratio]{figuras/e3/M5-modelo-predicao-tamanho.pdf}\caption{Gráfico: modelo e medidas por tamanho (K = 1).}\label{fig:modelo-tamanho}\end{figure}
 \noindent\textit{Figura~\ref{fig:modelo-chamadas}.} Modelo em uso no regime das chamadas (pinned, CPU$\rightarrow$GPU, B = 1~KiB, K de 1 a 64), um painel por host; mesmas convenções da Figura~\ref{fig:modelo-tamanho}.
 
-\begin{figure*}[htbp]\centering\includegraphics[width=\linewidth,height=0.37\textheight,keepaspectratio]{figuras/e3/M6-modelo-predicao-chamadas.pdf}\caption{Gráfico: modelo e medidas por número de chamadas (1~KiB).}\label{fig:modelo-chamadas}\end{figure*}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.37\textheight,keepaspectratio]{figuras/e3/M6-modelo-predicao-chamadas.pdf}\caption{Gráfico: modelo e medidas por número de chamadas (1~KiB).}\label{fig:modelo-chamadas}\end{figure}
 
 
 \subsection{Diagnóstico do modelo escolhido}\label{sec:diag-final}
@@ -217,16 +219,16 @@ Os gráficos da Aula~24 para o modelo escolhido (custo da primeira chamada e de 
 
 \noindent\textit{Figura~\ref{fig:res-final}.} Resíduo padronizado do modelo escolhido (Seção~\ref{sec:modelo}), por tamanho, memória pinned da CPU para a GPU, jobs aprovados. Comparar com a Figura~\ref{fig:res-tamanho}: os agrupamentos por condição somem na maioria dos hosts; sobram células fora de $\pm$2 no Draco3 (64 e 256~KiB), no Poti2 e no Tupi4 (256~KiB e 1~MiB) e no Sirius (16 a 256~MiB), que o modelo não segue (Seção~\ref{sec:valida-modelo}). Com o peso pelo inverso da variância entre jobs, muito pequena nas cópias grandes, desvios pequenos em tempo aparecem grandes aqui.
 
-\begin{figure*}[htbp]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M8-modelo-final-residuos.png}\caption{Gráfico: resíduo do modelo escolhido, por tamanho.}\label{fig:res-final}\end{figure*}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M8-modelo-final-residuos.png}\caption{Gráfico: resíduo do modelo escolhido, por tamanho.}\label{fig:res-final}\end{figure}
 \noindent\textit{Figura~\ref{fig:res-qq-final}.} Quantil-quantil normal dos resíduos padronizados do modelo escolhido (normalidade), pinned, CPU$\rightarrow$GPU. Degraus no Draco3, no Poti2, no Tupi4 e no Sirius, das células que o modelo não segue, e cauda pesada no Grace2: os resíduos não são normais.
 
-\begin{figure*}[htbp]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M10-modelo-final-qq.png}\caption{Gráfico quantil-quantil: resíduos do modelo escolhido.}\label{fig:res-qq-final}\end{figure*}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M10-modelo-final-qq.png}\caption{Gráfico quantil-quantil: resíduos do modelo escolhido.}\label{fig:res-qq-final}\end{figure}
 \noindent\textit{Figura~\ref{fig:res-escala-final}.} Escala-locação do modelo escolhido (variância), pinned, CPU$\rightarrow$GPU: com peso inverso à variância de cada célula, a faixa tem altura parecida na maioria dos hosts; exceções: as células da Figura~\ref{fig:res-final}.
 
-\begin{figure*}[htbp]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M11-modelo-final-escala-locacao.png}\caption{Gráfico: escala-locação do modelo escolhido.}\label{fig:res-escala-final}\end{figure*}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M11-modelo-final-escala-locacao.png}\caption{Gráfico: escala-locação do modelo escolhido.}\label{fig:res-escala-final}\end{figure}
 \noindent\textit{Figura~\ref{fig:diag-44}.} Diagnóstico do modelo escolhido nas \nMFConf{} configurações host $\times$ memória $\times$ direção: fração de resíduos padronizados além de $\pm$2 e fração de pontos com distância de Cook acima de $4/n$; tracejado em 5\%.
 
-\begin{figure*}[htbp]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M12-modelo-final-diagnostico-44.pdf}\caption{Gráfico: diagnóstico do modelo escolhido em cada configuração.}\label{fig:diag-44}\end{figure*}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=0.4\textheight,keepaspectratio]{figuras/e3/M12-modelo-final-diagnostico-44.pdf}\caption{Gráfico: diagnóstico do modelo escolhido em cada configuração.}\label{fig:diag-44}\end{figure}
 
 \subsection{Validação adicional do modelo escolhido}\label{sec:valida-modelo}
 O modelo da Seção~\ref{sec:modelo} foi conferido além da divisão (ajuste nos jobs ímpares, teste nos pares), com o mesmo ajuste ponderado e com as restrições, por configuração (\texttt{entrega-e3/R/validacao\_modelo.R}; Aulas~24 e~25).
@@ -243,7 +245,7 @@ O modelo da Seção~\ref{sec:modelo} foi conferido além da divisão (ajuste nos
 
 \noindent\textit{Tabela~\ref{tab:alternativas}.} Escolha do modelo pelo protocolo v5: o escolhido, o escolhido pela regra do v4, o melhor da família do v4, o v4, o P3 original (banda em 3 trechos) e os protótipos, todos com as restrições físicas. Validação cruzada: critério (média dos erros medianos NVIDIA e AMD) nos jobs ímpares da campanha final e na de 28/10. Diferença para o escolhido, em pontos percentuais, com o erro-padrão do bootstrap pareado de jobs. Pares: erro mediano nos jobs pares, que não entram na seleção. Parâmetros por configuração (nos agrupados, os comuns divididos entre as configurações; na banda saturante, $B_0$ conta como um).
 
-\begin{table}[htbp]\centering
+\begin{table}[H]\centering
 \caption{Escolha do modelo pelo protocolo v5.}
 \label{tab:alternativas}
 \footnotesize
@@ -260,14 +262,14 @@ O modelo da Seção~\ref{sec:modelo} foi conferido além da divisão (ajuste nos
 
 \noindent\textit{Figura~\ref{fig:valida-modelo}.} Erro relativo mediano de previsão do modelo escolhido por host: nos jobs retidos da campanha final (círculo), na campanha de 28/10 com o modelo ajustado na final (triângulo) e o baseline de célula, a mediana de cada célula da campanha final usada como previsão da de 28/10 (x). O eixo começa em zero.
 
-\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figuras/e3/V1-validacao-modelo-por-host.pdf}\caption{Gráfico: erro de previsão do modelo escolhido, por host.}\label{fig:valida-modelo}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figuras/e3/V1-validacao-modelo-por-host.pdf}\caption{Gráfico: erro de previsão do modelo escolhido, por host.}\label{fig:valida-modelo}\end{figure}
 
 \subsection{Sensibilidade à exclusão dos jobs reprovados}\label{sec:sensibilidade}
 As estimativas usam só os jobs aprovados, pela regra fixada antes da coleta (Seção~\ref{sec:verificacao}). Para medir o efeito da exclusão, comparamos, em cada host e condição, a média dos aprovados com a média de todos os jobs: $\Delta = (\bar t_{\mathrm{aprovados}} - \bar t_{\mathrm{todos}})/\bar t_{\mathrm{todos}}$ (\texttt{entrega-e3/R/sensibilidade\_aprovados.R}). Em mediana, $|\Delta|$ é \nSensMedianaAbs\% nos hosts com algum job reprovado, mas passa de 1\% em \nSensCondAcimaUm{} das \nSensCondTotal{} combinações e fica fora da meia-largura do IC95\% dos aprovados em \nSensCondForaIC; o maior desvio é de \nSensDeltaMaxSinal\% (\nSensDeltaMaxHost, \nSensDeltaMaxCond). O $\Delta$ extremo por host é: \nSensPorHost{} (Tabela~\ref{tab:sensibilidade}, Figura~\ref{fig:sensibilidade}). A exclusão, portanto, não é neutra em todas as condições: os resultados valem para os jobs aprovados, e a base com todos os jobs é a análise de sensibilidade. A posição dos hosts quase não muda entre as duas bases (Seção~\ref{sec:verificacao}).
 
 \noindent\textit{Tabela~\ref{tab:sensibilidade}.} Média só com os jobs aprovados contra a média com todos os jobs, por host (campanha final). $\Delta$ extremo: o maior $|\Delta|$ entre as 160 condições, com o sinal. Fora do IC: condições em que a diferença passa da meia-largura do IC95\% dos aprovados. Só os hosts com algum job reprovado.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \caption{Média só dos aprovados contra a de todos os jobs.}
 \label{tab:sensibilidade}
 \footnotesize
@@ -275,7 +277,7 @@ As estimativas usam só os jobs aprovados, pela regra fixada antes da coleta (Se
 \end{table}
 \noindent\textit{Figura~\ref{fig:sensibilidade}.} $\Delta$ = (aprovados $-$ todos)/todos em cada uma das 160 condições, por host; valores negativos indicam média menor só com os aprovados. Tracejado em $\pm$1\%.
 
-\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{figuras/e3/S1-sensibilidade-aprovados-todos.pdf}\caption{Gráfico: efeito de excluir os jobs reprovados.}\label{fig:sensibilidade}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figuras/e3/S1-sensibilidade-aprovados-todos.pdf}\caption{Gráfico: efeito de excluir os jobs reprovados.}\label{fig:sensibilidade}\end{figure}
 
 \subsection{Ambiente: afinidade NUMA e controles do estado dos nós}\label{sec:ambiente-detalhe}
 A CPU atribuída foi a primeira permitida pelo Slurm, a CPU 0, no nó NUMA 0. Em cidia, hype5, draco3 e grace2 a GPU está ligada ao outro soquete (nó NUMA 1, coluna NUMA da Tabela~\ref{tab:ambiente}); nesses hosts as cópias atravessam a ligação entre soquetes. O efeito dessa escolha foi medido à parte, com 5 jobs por nível em cada host (CPU 0 contra uma CPU do nó da GPU) e regra registrada antes da coleta, aplicada à memória pinned com B $\ge$ 4~MiB: a CPU 0 deixou as cópias \nNumaPinnedRelCidia\% mais lentas no Cidia e \nNumaPinnedRelHypeCinco\% no Hype5 (relevantes pela regra; o Hype5 no limite de 5\%), \nNumaPinnedRelDracoTres\% no Draco3 e \nNumaPinnedRelGraceDois\% no Grace2 (não relevantes). Fora da regra, numa análise exploratória, a memória pageable em D2H mostrou-se sensível à afinidade: com a CPU 0, a cópia de 256~MiB leva \nNumaPagDifGraceDois~ms a mais no Grace2 (\nNumaPagCpuZeroGraceDois{} contra \nNumaPagLocalGraceDois~ms), \nNumaPagDifHypeCinco~ms a mais no Hype5 e \nNumaPagDifDracoTres~ms a mais no Draco3 (\texttt{entrega-e3/tabelas/numa-diferencas.csv}). Nesses hosts, os resultados formais com memória pageable em D2H refletem a CPU no soquete oposto ao da GPU. Sem acesso administrativo aos nós, frequência e turbo da CPU, SMT e clocks da GPU não foram fixados. O estado da CPU (governor, frequência, turbo, SMT, carga e memória do nó) foi lido antes e depois de cada job; o da GPU (P-state, clocks, temperatura, potência e enlace), uma vez, ao fim de cada job, e não durante as cópias. Nenhum desses campos variou entre os jobs de um mesmo host: governor \emph{performance}, turbo e SMT ativos (exceto no Grace2), GPU NVIDIA em modo de persistência e P0 (lista completa em \texttt{docs/CONTROLE-EXPERIMENTAL.md}). As configurações diferem em CPU, enlace, driver, versão do runtime e GPU ao mesmo tempo; por isso, comparações entre elas são comparações de sistemas completos.
@@ -308,7 +310,7 @@ Com memória pinned, $\alpha$ fica entre \nModAlfaMin{} e \nModAlfaMax~$\mu$s po
 
 \noindent\textit{Tabela~\ref{tab:residuos}.} Os resíduos com forma vêm do experimento ou do modelo? Cinco testes, com o resultado que acusaria o experimento escrito antes de olhar o resultado. Campanha final, jobs aprovados, memória pinned.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \caption{Os resíduos vêm do experimento ou do modelo?}
 \label{tab:residuos}
 \small
@@ -332,7 +334,7 @@ Teste & Acusaria o experimento se\ldots & Resultado \\ \midrule
 
 \noindent\textit{Tabela~\ref{tab:modelo}.} Modelo $t = c_0 + \alpha K + B/\beta$ com memória pinned (campanha final, jobs aprovados), ajustado por mínimos quadrados ponderados (peso $1/t^2$) nos jobs de índice ímpar: custo de cada chamada adicional $\alpha$ com IC95\% (erro-padrão robusto agrupado por job), throughput de saturação $\beta$ e erro mediano nos jobs pares.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \caption{Modelo de três parâmetros com memória pinned.}
 \label{tab:modelo}
 \small
@@ -363,7 +365,7 @@ Nas outras \nPicosSem, \nPicosSemHypeCinco{} delas no Hype5, os picos se alterna
 
 \noindent\textit{Figura~\ref{fig:picos}.} Exemplo de dois picos associados à condição anterior: todas as medidas dos jobs aprovados de uma condição, separadas pelo tamanho da cópia feita logo antes no mesmo job. O eixo começa em zero.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figuras/e3/P1-picos-condicao-anterior.pdf}
 \caption{Gráfico: dois picos associados à cópia anterior.}

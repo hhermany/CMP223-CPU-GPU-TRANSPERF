@@ -38,12 +38,11 @@ p4 <- ggplot(x, aes(us, host)) + geom_col(aes(fill = host, alpha = g), width = .
   geom_text(aes(x = sup, label = txt), hjust = -0.2, size = (f - 2) / .pt, colour = "grey15") +
   facet_wrap(~painel, scales = "free_x") +
   scale_fill_manual(values = COR_HOST, guide = "none") +
-  scale_alpha_manual(values = c("1º grupo" = 1, "demais" = .3), name = NULL,
-                     labels = c("1º grupo: o mais rápido e os sem diferença detectada para ele", "demais")) +
-  guides(alpha = guide_legend(override.aes = list(fill = "grey30"))) +
+  scale_alpha_manual(values = c("1º grupo" = 1, "demais" = .3), guide = "none") +
   scale_y_discrete(labels = nomes) + scale_x_continuous(limits = c(0, NA), expand = expansion(mult = c(0, .2)), n.breaks = 4) +
-  labs(x = "tempo médio de uma cópia (cada painel na sua escala, a partir de zero)", y = NULL) +
-  tema_v() + theme(panel.grid.major.y = element_blank(), axis.title.x = element_text(size = f - 2))
+  labs(subtitle = "Cor cheia: o mais rápido e os sem diferença detectada para ele. Cor clara: os demais.",
+       x = "tempo médio de uma cópia (cada painel na sua escala, a partir de zero)", y = NULL) +
+  tema_v() + theme(panel.grid.major.y = element_blank(), axis.title.x = element_text(size = f - 2), plot.subtitle = element_text(size = f - 2, hjust = 0.5))
 salva(p4, "V4-benchmark-tamanho", 12.1, 4.6)
 
 # V5 --------------------------------------------------------------------------------------------------------------------

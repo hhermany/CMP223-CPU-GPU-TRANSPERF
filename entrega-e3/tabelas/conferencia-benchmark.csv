@@ -1,0 +1,161 @@
+memoria,bytes,direcao,k,lider,primeiro_grupo_refeito,igual_ao_grafico
+pageable,1024,D2H,1,poti2,poti2,True
+pageable,4096,D2H,1,poti2,poti2,True
+pageable,16384,D2H,1,poti2,poti2 tupi4,True
+pageable,65536,D2H,1,tupi4,tupi4,True
+pageable,262144,D2H,1,lunaris,lunaris poti2 tupi4,True
+pageable,1048576,D2H,1,lunaris,lunaris,True
+pageable,4194304,D2H,1,tupi4,tupi4,True
+pageable,16777216,D2H,1,sirius,sirius,True
+pageable,67108864,D2H,1,lunaris,lunaris,True
+pageable,268435456,D2H,1,lunaris,lunaris,True
+pageable,1024,D2H,4,poti2,poti2,True
+pageable,4096,D2H,4,poti2,poti2,True
+pageable,16384,D2H,4,poti2,poti2,True
+pageable,65536,D2H,4,poti2,poti2 tupi4,True
+pageable,262144,D2H,4,poti2,poti2 tupi4,True
+pageable,1048576,D2H,4,lunaris,lunaris,True
+pageable,4194304,D2H,4,sirius,lunaris sirius,True
+pageable,16777216,D2H,4,tupi4,tupi4,True
+pageable,67108864,D2H,4,sirius,sirius,True
+pageable,268435456,D2H,4,lunaris,lunaris,True
+pageable,1024,D2H,16,poti2,poti2,True
+pageable,4096,D2H,16,poti2,poti2,True
+pageable,16384,D2H,16,poti2,poti2,True
+pageable,65536,D2H,16,poti2,poti2,True
+pageable,262144,D2H,16,poti2,poti2 tupi4,True
+pageable,1048576,D2H,16,poti2,poti2,True
+pageable,4194304,D2H,16,tupi4,poti2 tupi4,True
+pageable,16777216,D2H,16,lunaris,lunaris,True
+pageable,67108864,D2H,16,tupi4,tupi4,True
+pageable,268435456,D2H,16,sirius,sirius,True
+pageable,1024,D2H,64,poti2,poti2,True
+pageable,4096,D2H,64,poti2,poti2,True
+pageable,16384,D2H,64,poti2,poti2,True
+pageable,65536,D2H,64,poti2,poti2,True
+pageable,262144,D2H,64,poti2,poti2,True
+pageable,1048576,D2H,64,poti2,poti2,True
+pageable,4194304,D2H,64,poti2,poti2 tupi4,True
+pageable,16777216,D2H,64,tupi4,tupi4,True
+pageable,67108864,D2H,64,lunaris,lunaris,True
+pageable,268435456,D2H,64,tupi4,tupi4,True
+pageable,1024,H2D,1,poti2,poti2,True
+pageable,4096,H2D,1,poti2,poti2 tupi4,True
+pageable,16384,H2D,1,poti2,poti2 tupi4,True
+pageable,65536,H2D,1,poti2,poti2 tupi4,True
+pageable,262144,H2D,1,tupi4,poti2 tupi4,True
+pageable,1048576,H2D,1,poti2,poti2 tupi4,True
+pageable,4194304,H2D,1,grace2,grace2,True
+pageable,16777216,H2D,1,grace2,grace2,True
+pageable,67108864,H2D,1,grace2,grace2,True
+pageable,268435456,H2D,1,lunaris,lunaris,True
+pageable,1024,H2D,4,poti2,poti2,True
+pageable,4096,H2D,4,poti2,poti2,True
+pageable,16384,H2D,4,poti2,poti2,True
+pageable,65536,H2D,4,poti2,poti2,True
+pageable,262144,H2D,4,poti2,poti2,True
+pageable,1048576,H2D,4,tupi4,poti2 tupi4,True
+pageable,4194304,H2D,4,poti2,poti2,True
+pageable,16777216,H2D,4,grace2,grace2,True
+pageable,67108864,H2D,4,grace2,grace2,True
+pageable,268435456,H2D,4,lunaris,lunaris,True
+pageable,1024,H2D,16,poti2,poti2,True
+pageable,4096,H2D,16,poti2,poti2,True
+pageable,16384,H2D,16,poti2,poti2,True
+pageable,65536,H2D,16,poti2,poti2,True
+pageable,262144,H2D,16,poti2,poti2,True
+pageable,1048576,H2D,16,tupi4,poti2 tupi4,True
+pageable,4194304,H2D,16,tupi4,poti2 tupi4,True
+pageable,16777216,H2D,16,grace2,grace2,True
+pageable,67108864,H2D,16,grace2,grace2,True
+pageable,268435456,H2D,16,sirius,sirius,True
+pageable,1024,H2D,64,poti2,poti2,True
+pageable,4096,H2D,64,poti2,poti2,True
+pageable,16384,H2D,64,poti2,poti2,True
+pageable,65536,H2D,64,poti2,poti2,True
+pageable,262144,H2D,64,poti2,poti2,True
+pageable,1048576,H2D,64,poti2,poti2,True
+pageable,4194304,H2D,64,poti2,poti2,True
+pageable,16777216,H2D,64,poti2,poti2,True
+pageable,67108864,H2D,64,grace2,grace2,True
+pageable,268435456,H2D,64,grace2,grace2,True
+pinned,1024,D2H,1,poti2,poti2 tupi4,True
+pinned,4096,D2H,1,poti2,poti2,True
+pinned,16384,D2H,1,poti2,poti2 tupi4,True
+pinned,65536,D2H,1,poti2,poti2 tupi4,True
+pinned,262144,D2H,1,poti2,poti2,True
+pinned,1048576,D2H,1,lunaris,lunaris,True
+pinned,4194304,D2H,1,lunaris,lunaris,True
+pinned,16777216,D2H,1,lunaris,lunaris,True
+pinned,67108864,D2H,1,lunaris,lunaris,True
+pinned,268435456,D2H,1,lunaris,lunaris,True
+pinned,1024,D2H,4,poti2,poti2 tupi4,True
+pinned,4096,D2H,4,poti2,poti2,True
+pinned,16384,D2H,4,poti2,poti2,True
+pinned,65536,D2H,4,poti2,poti2,True
+pinned,262144,D2H,4,poti2,poti2 tupi4,True
+pinned,1048576,D2H,4,grace2,grace2,True
+pinned,4194304,D2H,4,lunaris,lunaris,True
+pinned,16777216,D2H,4,lunaris,lunaris,True
+pinned,67108864,D2H,4,lunaris,lunaris,True
+pinned,268435456,D2H,4,lunaris,lunaris,True
+pinned,1024,D2H,16,poti2,poti2,True
+pinned,4096,D2H,16,poti2,poti2,True
+pinned,16384,D2H,16,poti2,poti2,True
+pinned,65536,D2H,16,poti2,poti2,True
+pinned,262144,D2H,16,poti2,poti2,True
+pinned,1048576,D2H,16,tupi4,poti2 tupi4,True
+pinned,4194304,D2H,16,grace2,grace2,True
+pinned,16777216,D2H,16,grace2,grace2,True
+pinned,67108864,D2H,16,lunaris,lunaris,True
+pinned,268435456,D2H,16,lunaris,lunaris,True
+pinned,1024,D2H,64,poti2,poti2,True
+pinned,4096,D2H,64,poti2,poti2,True
+pinned,16384,D2H,64,poti2,poti2,True
+pinned,65536,D2H,64,poti2,poti2,True
+pinned,262144,D2H,64,poti2,poti2,True
+pinned,1048576,D2H,64,poti2,poti2,True
+pinned,4194304,D2H,64,poti2,poti2 tupi4,True
+pinned,16777216,D2H,64,grace2,grace2,True
+pinned,67108864,D2H,64,lunaris,lunaris,True
+pinned,268435456,D2H,64,lunaris,lunaris,True
+pinned,1024,H2D,1,poti2,poti2,True
+pinned,4096,H2D,1,poti2,poti2 tupi4,True
+pinned,16384,H2D,1,poti2,poti2,True
+pinned,65536,H2D,1,poti2,poti2 tupi4,True
+pinned,262144,H2D,1,tupi4,tupi4,True
+pinned,1048576,H2D,1,grace2,grace2,True
+pinned,4194304,H2D,1,grace2,grace2,True
+pinned,16777216,H2D,1,grace2,grace2,True
+pinned,67108864,H2D,1,sirius,sirius,True
+pinned,268435456,H2D,1,sirius,sirius,True
+pinned,1024,H2D,4,poti2,poti2,True
+pinned,4096,H2D,4,poti2,poti2,True
+pinned,16384,H2D,4,poti2,poti2,True
+pinned,65536,H2D,4,poti2,poti2,True
+pinned,262144,H2D,4,tupi4,poti2 tupi4,True
+pinned,1048576,H2D,4,grace2,grace2,True
+pinned,4194304,H2D,4,grace2,grace2,True
+pinned,16777216,H2D,4,grace2,grace2,True
+pinned,67108864,H2D,4,sirius,sirius,True
+pinned,268435456,H2D,4,sirius,sirius,True
+pinned,1024,H2D,16,poti2,poti2,True
+pinned,4096,H2D,16,poti2,poti2,True
+pinned,16384,H2D,16,poti2,poti2,True
+pinned,65536,H2D,16,poti2,poti2,True
+pinned,262144,H2D,16,poti2,poti2,True
+pinned,1048576,H2D,16,tupi4,tupi4,True
+pinned,4194304,H2D,16,grace2,grace2,True
+pinned,16777216,H2D,16,grace2,grace2,True
+pinned,67108864,H2D,16,sirius,sirius,True
+pinned,268435456,H2D,16,sirius,sirius,True
+pinned,1024,H2D,64,poti2,poti2,True
+pinned,4096,H2D,64,poti2,poti2,True
+pinned,16384,H2D,64,poti2,poti2,True
+pinned,65536,H2D,64,poti2,poti2,True
+pinned,262144,H2D,64,poti2,poti2,True
+pinned,1048576,H2D,64,poti2,poti2,True
+pinned,4194304,H2D,64,tupi4,tupi4,True
+pinned,16777216,H2D,64,grace2,grace2,True
+pinned,67108864,H2D,64,grace2,grace2,True
+pinned,268435456,H2D,64,sirius,sirius,True
