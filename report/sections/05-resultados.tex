@@ -5,6 +5,7 @@ Todos os resultados vêm da campanha final (\nVerInicio{} a \nVerFim), com os jo
 \input{sections/05a-ranking-hosts}
 \input{sections/05b-geracao}
 
+\clearpage
 \subsection{Síntese dos resultados}\label{sec:resposta}
 O custo de uma cópia tem duas partes: um custo fixo por chamada e o tempo de transmitir os bytes pelo enlace. O primeiro domina as cópias pequenas, e o segundo, as grandes. O tamanho que separa os dois regimes é o comprimento de meia performance de Hockney, $n_{1/2}$~\cite{hockney1994}: nele, o tempo de transmissão iguala o custo fixo, e a vazão chega à metade da de saturação. Estimado pelo primeiro passo do modelo (Seção~\ref{sec:modelo}), $n_{1/2}$ vai de \nNMeioMin{} (\nNMeioMinHost) a \nNMeioMax{} (\nNMeioMaxHost). A Tabela~\ref{tab:resposta} resume o efeito de cada termo da pergunta nos dois regimes, com memória pinned, CPU$\rightarrow$GPU e K = 1, salvo indicação, e faixas do mínimo ao máximo entre hosts. As subseções seguintes trazem a evidência de cada termo, e a Seção~\ref{sec:modelo} os reúne numa única equação de custo por configuração.
 
@@ -34,6 +35,7 @@ A Tabela~\ref{tab:ficha} resume o que cada configuração entrega na cópia da C
 \input{tabelas/e3/ficha-hosts.tex}
 \end{table}
 
+\clearpage
 \subsection{Memória pinned contra pageable}\label{sec:pinned}
 A comparação é a diferença $t_{\mathrm{pageable}} - t_{\mathrm{pinned}}$ no mesmo job, com K = 1 e IC95\% entre jobs (Figuras~\ref{fig:pinned} e~\ref{fig:pinnedb}). Linhas são direções; colunas, tamanhos; os hosts seguem a ordem do enlace, e cada painel tem escala própria, em $\mu$s até 256~KiB e em ms a partir de 1~MiB. Barra à direita do zero: pinned mais rápida; à esquerda, a pageable; IC que cruza o zero: diferença não detectada entre as memórias.
 
