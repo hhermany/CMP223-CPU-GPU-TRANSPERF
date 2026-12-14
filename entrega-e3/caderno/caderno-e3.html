@@ -993,8 +993,9 @@ padrão é compatível com um nó que não fica estável durante o job; a
 causa não foi isolada. Reprovar e repor quase não muda a ordem dos
 hosts, mas muda algumas médias: só com os aprovados, a média difere da
 média com todos em mais de 1% em 18 das 1.760 combinações (máximo de
--4,44%, Lunaris). As estimativas valem para os jobs aprovados. Sirius,
-sem nenhuma reprovação, mostra que as regras não reprovam por acaso.</p>
+-4,44%, Lunaris). As estimativas valem para os jobs aprovados. No
+Sirius, não houve reprovação na campanha; essa observação não estima,
+por si só, a taxa de falso positivo das regras.</p>
 <pre class="r"><code>aq &lt;- read_csv(p(file.path(params$tab, &quot;aquecimento-taxa-por-repeticao.csv&quot;)), show_col_types = FALSE)
 dq &lt;- read_csv(p(file.path(params$tab, &quot;decisao-aquecimento.csv&quot;)), show_col_types = FALSE)
 ggplot(aq, aes(repeticao, 100 * taxa)) + geom_col(fill = &quot;grey55&quot;) +
@@ -7558,7 +7559,9 @@ decide se a causa é o código ou o nó.</p>
 em 2 de 4 hosts, abaixo do critério, então a troca de caminho do driver
 fica <strong>compatível, não confirmada</strong>; P2 não se confirma (o
 degrau diminui, mas não some); no A/B, as duas versões dão o mesmo
-resultado no Poti2 e no Tupi4, então a causa é o nó, não o código.</p>
+resultado no Poti2 e no Tupi4, então a diferença não vem da versão do
+benchmark; o mecanismo da mudança ao longo do tempo não foi
+identificado.</p>
 <p><strong>Interpretação do autor:</strong> Um teste que não confirma a
 hipótese também ensina: impede de contar como causa uma explicação
 apenas plausível. A troca de mecanismo do driver ficou como compatível,
@@ -7605,7 +7608,7 @@ numa pasta nova, roda tudo e compara as tabelas.</p>
 <pre class="r"><code>cat(&quot;campanha:&quot;, basename(params$dados), &quot;\n&quot;)</code></pre>
 <pre><code>## campanha: campanha3-20261122</code></pre>
 <pre class="r"><code>cat(&quot;commit:&quot;, tryCatch(system(&quot;git rev-parse --short HEAD&quot;, intern = TRUE), error = function(e) &quot;?&quot;), &quot;\n&quot;)</code></pre>
-<pre><code>## commit: 34c1cd3</code></pre>
+<pre><code>## commit: e85df43</code></pre>
 <pre class="r"><code>cat(&quot;jobs:&quot;, nrow(jobs), &quot;| aprovados:&quot;, sum(!jobs$reprovado), &quot;\n&quot;)</code></pre>
 <pre><code>## jobs: 485 | aprovados: 428</code></pre>
 </div>

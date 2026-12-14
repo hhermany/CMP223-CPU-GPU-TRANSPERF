@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.9)  13 DEC 2026 21:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.9)  13 DEC 2026 21:39
 entering extended mode
 **relatorio.tex
 (./relatorio.tex
@@ -1101,7 +1101,7 @@ surrounding objects on input line 33.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/F1d-dimensionamento.pdf): PDF inclu
 sion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/F1d-dimensionamento.pdf, id=298, 469.755pt x 303.1325pt>
+<figuras/e3/F1d-dimensionamento.pdf, id=296, 469.755pt x 303.1325pt>
 File: figuras/e3/F1d-dimensionamento.pdf Graphic file (type pdf)
 <use figuras/e3/F1d-dimensionamento.pdf>
 Package pdftex.def Info: figuras/e3/F1d-dimensionamento.pdf  used on input line
@@ -1177,7 +1177,7 @@ surrounding objects on input line 6.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/F2-histogramas-media-mediana.pdf): 
 PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/F2-histogramas-media-mediana.pdf, id=364, 519.9425pt x 418.56375pt>
+<figuras/e3/F2-histogramas-media-mediana.pdf, id=362, 519.9425pt x 418.56375pt>
 
 File: figuras/e3/F2-histogramas-media-mediana.pdf Graphic file (type pdf)
 <use figuras/e3/F2-histogramas-media-mediana.pdf>
@@ -1213,7 +1213,7 @@ surrounding objects on input line 10.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-1KiB.pdf): PDF inclusion
 : found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/B1-tamanho-1KiB.pdf, id=389, 389.455pt x 533.995pt>
+<figuras/e3/B1-tamanho-1KiB.pdf, id=387, 389.455pt x 533.995pt>
 File: figuras/e3/B1-tamanho-1KiB.pdf Graphic file (type pdf)
 <use figuras/e3/B1-tamanho-1KiB.pdf>
 Package pdftex.def Info: figuras/e3/B1-tamanho-1KiB.pdf  used on input line 14.
@@ -1226,7 +1226,7 @@ Class acmart Warning: A possible image without description on input line 14.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-4KiB.pdf): PDF inclusion
 : found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/B1-tamanho-4KiB.pdf, id=390, 389.455pt x 533.995pt>
+<figuras/e3/B1-tamanho-4KiB.pdf, id=388, 389.455pt x 533.995pt>
 File: figuras/e3/B1-tamanho-4KiB.pdf Graphic file (type pdf)
 <use figuras/e3/B1-tamanho-4KiB.pdf>
 Package pdftex.def Info: figuras/e3/B1-tamanho-4KiB.pdf  used on input line 15.
@@ -1239,7 +1239,7 @@ Class acmart Warning: A possible image without description on input line 15.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-16KiB.pdf): PDF inclusio
 n: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/B1-tamanho-16KiB.pdf, id=397, 389.455pt x 533.995pt>
+<figuras/e3/B1-tamanho-16KiB.pdf, id=395, 389.455pt x 533.995pt>
 File: figuras/e3/B1-tamanho-16KiB.pdf Graphic file (type pdf)
 <use figuras/e3/B1-tamanho-16KiB.pdf>
 Package pdftex.def Info: figuras/e3/B1-tamanho-16KiB.pdf  used on input line 16
@@ -1252,7 +1252,7 @@ Class acmart Warning: A possible image without description on input line 16.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-64KiB.pdf): PDF inclusio
 n: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/B1-tamanho-64KiB.pdf, id=423, 389.455pt x 533.995pt>
+<figuras/e3/B1-tamanho-64KiB.pdf, id=421, 389.455pt x 533.995pt>
 File: figuras/e3/B1-tamanho-64KiB.pdf Graphic file (type pdf)
 <use figuras/e3/B1-tamanho-64KiB.pdf>
 Package pdftex.def Info: figuras/e3/B1-tamanho-64KiB.pdf  used on input line 17
@@ -1265,7 +1265,7 @@ Class acmart Warning: A possible image without description on input line 17.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-256KiB.pdf): PDF inclusi
 on: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/B1-tamanho-256KiB.pdf, id=451, 389.455pt x 533.995pt>
+<figuras/e3/B1-tamanho-256KiB.pdf, id=449, 389.455pt x 533.995pt>
 File: figuras/e3/B1-tamanho-256KiB.pdf Graphic file (type pdf)
 <use figuras/e3/B1-tamanho-256KiB.pdf>
 Package pdftex.def Info: figuras/e3/B1-tamanho-256KiB.pdf  used on input line 1
@@ -1278,7 +1278,7 @@ Class acmart Warning: A possible image without description on input line 18.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-1MiB.pdf): PDF inclusion
 : found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/B1-tamanho-1MiB.pdf, id=478, 389.455pt x 533.995pt>
+<figuras/e3/B1-tamanho-1MiB.pdf, id=476, 389.455pt x 533.995pt>
 File: figuras/e3/B1-tamanho-1MiB.pdf Graphic file (type pdf)
 <use figuras/e3/B1-tamanho-1MiB.pdf>
 Package pdftex.def Info: figuras/e3/B1-tamanho-1MiB.pdf  used on input line 19.
@@ -1291,7 +1291,7 @@ Class acmart Warning: A possible image without description on input line 19.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-4MiB.pdf): PDF inclusion
 : found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/B1-tamanho-4MiB.pdf, id=505, 389.455pt x 533.995pt>
+<figuras/e3/B1-tamanho-4MiB.pdf, id=503, 389.455pt x 533.995pt>
 File: figuras/e3/B1-tamanho-4MiB.pdf Graphic file (type pdf)
 <use figuras/e3/B1-tamanho-4MiB.pdf>
 Package pdftex.def Info: figuras/e3/B1-tamanho-4MiB.pdf  used on input line 20.
@@ -1304,7 +1304,7 @@ Class acmart Warning: A possible image without description on input line 20.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-16MiB.pdf): PDF inclusio
 n: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/B1-tamanho-16MiB.pdf, id=533, 389.455pt x 533.995pt>
+<figuras/e3/B1-tamanho-16MiB.pdf, id=531, 389.455pt x 533.995pt>
 File: figuras/e3/B1-tamanho-16MiB.pdf Graphic file (type pdf)
 <use figuras/e3/B1-tamanho-16MiB.pdf>
 Package pdftex.def Info: figuras/e3/B1-tamanho-16MiB.pdf  used on input line 21
@@ -1317,7 +1317,7 @@ Class acmart Warning: A possible image without description on input line 21.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-64MiB.pdf): PDF inclusio
 n: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/B1-tamanho-64MiB.pdf, id=560, 389.455pt x 533.995pt>
+<figuras/e3/B1-tamanho-64MiB.pdf, id=558, 389.455pt x 533.995pt>
 File: figuras/e3/B1-tamanho-64MiB.pdf Graphic file (type pdf)
 <use figuras/e3/B1-tamanho-64MiB.pdf>
 Package pdftex.def Info: figuras/e3/B1-tamanho-64MiB.pdf  used on input line 22
@@ -1330,7 +1330,7 @@ Class acmart Warning: A possible image without description on input line 22.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-256MiB.pdf): PDF inclusi
 on: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/B1-tamanho-256MiB.pdf, id=588, 389.455pt x 533.995pt>
+<figuras/e3/B1-tamanho-256MiB.pdf, id=585, 389.455pt x 533.995pt>
 File: figuras/e3/B1-tamanho-256MiB.pdf Graphic file (type pdf)
 <use figuras/e3/B1-tamanho-256MiB.pdf>
 Package pdftex.def Info: figuras/e3/B1-tamanho-256MiB.pdf  used on input line 2
@@ -1386,7 +1386,7 @@ surrounding objects on input line 6.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/B2-geracao-Gen2.pdf): PDF inclusion
 : found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/B2-geracao-Gen2.pdf, id=684, 389.455pt x 274.02374pt>
+<figuras/e3/B2-geracao-Gen2.pdf, id=682, 389.455pt x 274.02374pt>
 File: figuras/e3/B2-geracao-Gen2.pdf Graphic file (type pdf)
 <use figuras/e3/B2-geracao-Gen2.pdf>
 Package pdftex.def Info: figuras/e3/B2-geracao-Gen2.pdf  used on input line 9.
@@ -1402,7 +1402,7 @@ surrounding objects on input line 11.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/B2-geracao-Gen3-x16.pdf): PDF inclu
 sion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/B2-geracao-Gen3-x16.pdf, id=685, 389.455pt x 519.9425pt>
+<figuras/e3/B2-geracao-Gen3-x16.pdf, id=683, 389.455pt x 519.9425pt>
 File: figuras/e3/B2-geracao-Gen3-x16.pdf Graphic file (type pdf)
 <use figuras/e3/B2-geracao-Gen3-x16.pdf>
 Package pdftex.def Info: figuras/e3/B2-geracao-Gen3-x16.pdf  used on input line
@@ -1415,7 +1415,7 @@ Class acmart Warning: A possible image without description on input line 13.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/B2-geracao-Gen4-x16.pdf): PDF inclu
 sion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/B2-geracao-Gen4-x16.pdf, id=686, 389.455pt x 519.9425pt>
+<figuras/e3/B2-geracao-Gen4-x16.pdf, id=684, 389.455pt x 519.9425pt>
 File: figuras/e3/B2-geracao-Gen4-x16.pdf Graphic file (type pdf)
 <use figuras/e3/B2-geracao-Gen4-x16.pdf>
 Package pdftex.def Info: figuras/e3/B2-geracao-Gen4-x16.pdf  used on input line
@@ -1434,7 +1434,7 @@ surrounding objects on input line 16.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/F13-reinicio.pdf): PDF inclusion: f
 ound PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/F13-reinicio.pdf, id=765, 505.89pt x 317.185pt>
+<figuras/e3/F13-reinicio.pdf, id=763, 505.89pt x 317.185pt>
 File: figuras/e3/F13-reinicio.pdf Graphic file (type pdf)
 <use figuras/e3/F13-reinicio.pdf>
 Package pdftex.def Info: figuras/e3/F13-reinicio.pdf  used on input line 22.
@@ -1452,7 +1452,7 @@ surrounding objects on input line 40.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/G1-memoria-a-pequenos.pdf): PDF inc
 lusion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/G1-memoria-a-pequenos.pdf, id=800, 519.9425pt x 259.97125pt>
+<figuras/e3/G1-memoria-a-pequenos.pdf, id=798, 519.9425pt x 259.97125pt>
 File: figuras/e3/G1-memoria-a-pequenos.pdf Graphic file (type pdf)
 <use figuras/e3/G1-memoria-a-pequenos.pdf>
 Package pdftex.def Info: figuras/e3/G1-memoria-a-pequenos.pdf  used on input li
@@ -1469,7 +1469,7 @@ surrounding objects on input line 48.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/G1-memoria-b-grandes.pdf): PDF incl
 usion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/G1-memoria-b-grandes.pdf, id=802, 519.9425pt x 259.97125pt>
+<figuras/e3/G1-memoria-b-grandes.pdf, id=800, 519.9425pt x 259.97125pt>
 File: figuras/e3/G1-memoria-b-grandes.pdf Graphic file (type pdf)
 <use figuras/e3/G1-memoria-b-grandes.pdf>
 Package pdftex.def Info: figuras/e3/G1-memoria-b-grandes.pdf  used on input lin
@@ -1482,7 +1482,7 @@ Class acmart Warning: A possible image without description on input line 54.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/G3-granularidade-a-pequenos.pdf): P
 DF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/G3-granularidade-a-pequenos.pdf, id=841, 519.9425pt x 361.35pt>
+<figuras/e3/G3-granularidade-a-pequenos.pdf, id=839, 519.9425pt x 361.35pt>
 File: figuras/e3/G3-granularidade-a-pequenos.pdf Graphic file (type pdf)
 <use figuras/e3/G3-granularidade-a-pequenos.pdf>
 Package pdftex.def Info: figuras/e3/G3-granularidade-a-pequenos.pdf  used on in
@@ -1500,7 +1500,7 @@ surrounding objects on input line 67.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/G4-custo-por-pedaco-a-htod.pdf): PD
 F inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/G4-custo-por-pedaco-a-htod.pdf, id=878, 542.025pt x 447.6725pt>
+<figuras/e3/G4-custo-por-pedaco-a-htod.pdf, id=876, 542.025pt x 447.6725pt>
 File: figuras/e3/G4-custo-por-pedaco-a-htod.pdf Graphic file (type pdf)
 <use figuras/e3/G4-custo-por-pedaco-a-htod.pdf>
 Package pdftex.def Info: figuras/e3/G4-custo-por-pedaco-a-htod.pdf  used on inp
@@ -1513,7 +1513,7 @@ Class acmart Warning: A possible image without description on input line 69.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/G2-direcao-b-grandes.pdf): PDF incl
 usion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/G2-direcao-b-grandes.pdf, id=908, 519.9425pt x 259.97125pt>
+<figuras/e3/G2-direcao-b-grandes.pdf, id=906, 519.9425pt x 259.97125pt>
 File: figuras/e3/G2-direcao-b-grandes.pdf Graphic file (type pdf)
 <use figuras/e3/G2-direcao-b-grandes.pdf>
 Package pdftex.def Info: figuras/e3/G2-direcao-b-grandes.pdf  used on input lin
@@ -1531,7 +1531,7 @@ surrounding objects on input line 83.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/M7-alocacao-variacao.pdf): PDF incl
 usion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/M7-alocacao-variacao.pdf, id=926, 389.455pt x 244.915pt>
+<figuras/e3/M7-alocacao-variacao.pdf, id=924, 389.455pt x 244.915pt>
 File: figuras/e3/M7-alocacao-variacao.pdf Graphic file (type pdf)
 <use figuras/e3/M7-alocacao-variacao.pdf>
 Package pdftex.def Info: figuras/e3/M7-alocacao-variacao.pdf  used on input lin
@@ -1550,14 +1550,14 @@ acao.pdf>]
 
 pdfTeX warning: pdflatex (file ./figuras/e3/M9-escolha-do-modelo.pdf): PDF incl
 usion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/M9-escolha-do-modelo.pdf, id=971, 519.9425pt x 230.8625pt>
+<figuras/e3/M9-escolha-do-modelo.pdf, id=969, 519.9425pt x 230.8625pt>
 File: figuras/e3/M9-escolha-do-modelo.pdf Graphic file (type pdf)
 <use figuras/e3/M9-escolha-do-modelo.pdf>
 Package pdftex.def Info: figuras/e3/M9-escolha-do-modelo.pdf  used on input lin
-e 111.
+e 115.
 (pdftex.def)             Requested size: 395.8225pt x 175.7497pt.
 
-Class acmart Warning: A possible image without description on input line 114.
+Class acmart Warning: A possible image without description on input line 118.
 
 ) (./sections/06-discussao-limitacoes.tex
 
@@ -1624,7 +1624,7 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 pdfTeX warning: pdflatex (file ./figuras/e3/F2c-histogramas-sensibilidade-class
 es.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allo
 wed
-<figuras/e3/F2c-histogramas-sensibilidade-classes.pdf, id=1105, 519.9425pt x 53
+<figuras/e3/F2c-histogramas-sensibilidade-classes.pdf, id=1104, 519.9425pt x 53
 3.995pt>
 File: figuras/e3/F2c-histogramas-sensibilidade-classes.pdf Graphic file (type p
 df)
@@ -1644,7 +1644,7 @@ surrounding objects on input line 35.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/P2-picos-entre-jobs.pdf): PDF inclu
 sion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/P2-picos-entre-jobs.pdf, id=1111, 505.89pt x 274.02374pt>
+<figuras/e3/P2-picos-entre-jobs.pdf, id=1110, 505.89pt x 274.02374pt>
 File: figuras/e3/P2-picos-entre-jobs.pdf Graphic file (type pdf)
 <use figuras/e3/P2-picos-entre-jobs.pdf>
 Package pdftex.def Info: figuras/e3/P2-picos-entre-jobs.pdf  used on input line
@@ -1676,7 +1676,7 @@ surrounding objects on input line 67.
 
 pdfTeX warning: pdflatex (file ./figuras/e3/M1-residuo-por-tamanho.pdf): PDF in
 clusion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/M1-residuo-por-tamanho.pdf, id=1142, 722.7pt x 505.89pt>
+<figuras/e3/M1-residuo-por-tamanho.pdf, id=1141, 722.7pt x 505.89pt>
 File: figuras/e3/M1-residuo-por-tamanho.pdf Graphic file (type pdf)
 <use figuras/e3/M1-residuo-por-tamanho.pdf>
 Package pdftex.def Info: figuras/e3/M1-residuo-por-tamanho.pdf  used on input l
@@ -1695,7 +1695,7 @@ Class acmart Warning: \vspace should only be used to provide space above/below
 surrounding objects on input line 89.
 
 (./tabelas/e3/modelo-v5-alternativas.tex)
-<figuras/e3/M8-modelo-final-residuos.pdf, id=1166, 722.7pt x 469.755pt>
+<figuras/e3/M8-modelo-final-residuos.pdf, id=1165, 722.7pt x 469.755pt>
 File: figuras/e3/M8-modelo-final-residuos.pdf Graphic file (type pdf)
 <use figuras/e3/M8-modelo-final-residuos.pdf>
 Package pdftex.def Info: figuras/e3/M8-modelo-final-residuos.pdf  used on input
@@ -1735,11 +1735,11 @@ Package rerunfilecheck Info: File `relatorio.out' has not changed.
 (rerunfilecheck)             Checksum: 0F9C1469A7CA15C1C1D9FDA7D470B305;8149.
  ) 
 Here is how much of TeX's memory you used:
- 23899 strings out of 476089
- 396267 string characters out of 5793232
+ 23890 strings out of 476089
+ 396030 string characters out of 5793232
  1954975 words of memory out of 5000000
  44449 multiletter control sequences out of 15000+600000
- 766569 words of font info for 539 fonts, out of 8000000 for 9000
+ 765774 words of font info for 533 fonts, out of 8000000 for 9000
  222 hyphenation exceptions out of 8191
  90i,13n,131p,1522b,742s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4
@@ -1756,10 +1756,10 @@ ive/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/public/newtx/txexs.pfb></usr/share/texlive/texmf-dist/fonts/ty
 pe1/public/newtx/txmiaX.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/n
 ewtx/txsys.pfb>
-Output written on relatorio.pdf (50 pages, 4966110 bytes).
+Output written on relatorio.pdf (50 pages, 4966011 bytes).
 PDF statistics:
- 1307 PDF objects out of 1440 (max. 8388607)
- 1054 compressed objects within 11 object streams
+ 1306 PDF objects out of 1440 (max. 8388607)
+ 1053 compressed objects within 11 object streams
  188 named destinations out of 1000 (max. 500000)
  116176 words of extra memory for PDF output out of 128383 (max. 10000000)
 
