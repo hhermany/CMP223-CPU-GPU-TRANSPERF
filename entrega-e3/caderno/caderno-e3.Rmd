@@ -306,7 +306,9 @@ read_csv(p(file.path(params$tab, "custo-por-pedaco-faixas.csv")), show_col_types
 
 # 7b. O modelo do experimento (Aula 25, 30/11: "construir o modelo é o mais importante da disciplina")
 
-Qual equação explica o tempo de uma cópia a partir dos fatores, com o menor número de parâmetros que basta? Duas famílias, validadas da mesma forma (ajuste nos jobs ímpares, erro de previsão nos pares): a **estatística** (ANOVA em log t, fatores como categorias, poda pela fração da variação) e a **física** (custo fixo + custo por chamada + bytes/banda, por host × memória × direção, peso 1/t²), sem e com o custo por chamada dependente do tamanho do pedaço B/K e, na validação de 05/12, com o custo extra da cópia pequena e um segundo regime de banda, escolhidos por uma regra fixa (`entrega-e3/R/modelo_final.R`).
+Qual equação explica o tempo de uma cópia a partir dos fatores, com o menor número de parâmetros que basta? Duas famílias, validadas da mesma forma (ajuste nos jobs ímpares, erro de previsão nos pares): a **estatística** (ANOVA em log t, fatores como categorias, poda pela fração da variação) e a **física** (custo fixo + custo por chamada + bytes/banda, por host × memória × direção), sem e com o custo por chamada dependente do tamanho do pedaço B/K e, na validação de 05/12, com o custo extra da cópia pequena e um segundo regime de banda, escolhidos por uma regra fixa (`entrega-e3/R/modelo_final.R`).
+
+**Versões e pesos (auditoria R-053, 13/12).** Esta seção passa por três versões do modelo físico: o modelo inicial de 3 parâmetros (peso 1/t², seção 7a); o **v4**, das tabelas `modelo-final-*.csv` (peso 1/variância da célula); e o **v5**, o modelo entregue no relatório (primeira chamada e chamadas seguintes por classe de pedaço, banda em 5 trechos, peso 1/variância da célula no treino; tabelas `modelo-v5-*.csv`, `entrega-e3/R/modelo_v5.R`). As tabelas `modelo-final-*.csv` abaixo são do v4 e ficam como registro intermediário; as figuras M8 a M12 e o diagnóstico por configuração são do v5.
 
 ```{r modelo-final}
 # R-022: as 160 linhas de um job não são independentes; no lugar de F e p linha a linha, IC95% por bootstrap de jobs.
@@ -337,14 +339,14 @@ sel |> filter(!admissivel_nas_duas) |> group_by(campanha) |> slice_min(criterio,
             `α negativos` = alfas_negativos) |>
   knitr::kable(caption = "Os três melhores candidatos que ficaram fora por não serem fisicamente admissíveis")
 tab("modelo-final-coeficientes.csv") |> filter(host == "poti2", memoria == "pinned", direcao == "H2D") |>
-  knitr::kable(digits = 2, caption = "Coeficientes do modelo escolhido com IC95%: exemplo Poti2, pinned, CPU→GPU")
+  knitr::kable(digits = 2, caption = "Coeficientes do modelo v4 (intermediário; o entregue é o v5) com IC95%: exemplo Poti2, pinned, CPU→GPU")
 ```
 
 ```{r modelo-final-fig, out.width = "100%", echo = FALSE}
 fig("M9-escolha-do-modelo.png", "M8-modelo-final-residuos.png")
 ```
 
-Diagnóstico do modelo escolhido pelo protocolo v5 nas 44 configurações (R-023; `modelo_v5.R`): resíduos, QQ, escala-locação e influência (distância de Cook). As figuras M8 e M9 acima, e M10 a M12, são do escolhido.
+Diagnóstico do modelo entregue (v5) nas 44 configurações (R-023; `modelo_v5.R`): resíduos, QQ, escala-locação e influência (distância de Cook). As figuras M8 e M9 acima, e M10 a M12, são do escolhido.
 
 ```{r modelo-final-diag}
 tab("modelo-v5-diagnostico.csv") |> transmute(host, memoria, direcao, jobs, `|r| > 2 (%)` = v(100 * frac_res_acima_2, 1),
