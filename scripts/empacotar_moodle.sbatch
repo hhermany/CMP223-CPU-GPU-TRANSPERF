@@ -9,7 +9,7 @@
 # com as datas: a fotografia do último commit (git archive HEAD, sem lixo de trabalho), o histórico inteiro do Git
 # (datas, autores, mensagens; os arquivos grandes saem do histórico, mas ficam listados), o SHA-256 e a data de
 # entrada de cada arquivo de dados brutos, as médias de cada job, os cadernos .Rmd e HTML, os .sbatch, o ambiente
-# Guix fixado, o relatório e o material complementar (os slides da E3 não entram: autor, 13/12).
+# Guix fixado, o relatório, o material complementar e os slides da E3 (PDF da apresentação final).
 # Lição da E2 (e-mail do professor, 24/11): faltaram o .Rmd, o pack Guix e o .sbatch citados. Por isso o script
 # reprova o pacote se faltar um obrigatório, se passar do limite ou se algo citado no texto faltar sem justificativa.
 # Uso, na raiz do repositório no PCAD:  sbatch scripts/empacotar_moodle.sbatch        (ensaio: aceita marcas)
@@ -29,7 +29,7 @@ if [ "${FINAL:-0}" = 1 ] && [ "$MARCAS" -ne 0 ]; then echo "PACOTE_MOODLE_FALHOU
 git archive --format=tar --prefix=$N/ HEAD -- README.md LICENSE LICENSE-DADOS.md CITATION.cff \
   entrega-e3 report docs workflow scripts analysis benchmark tests reproducibility/README.md \
   reproducibility/guix-pack-832008 manuscript/etapa3-revisao-20261121/hardware-ordem-e-controles.csv \
-  manuscript/etapa3-campanha3 manuscript/etapa3-formal/modelos/modelo-alfa-beta.csv ':(exclude)entrega-e3/figuras' ':(exclude)docs/historico' ':(exclude)entrega-e3/slides/*.pdf' | tar -x -C "$W"
+  manuscript/etapa3-campanha3 manuscript/etapa3-formal/modelos/modelo-alfa-beta.csv ':(exclude)entrega-e3/figuras' ':(exclude)docs/historico' | tar -x -C "$W"
 P=$W/$N; mkdir -p "$P/EVIDENCIAS"
 # O relatório vai na raiz com o nome da entrega final (autor, 13/12): é o report/relatorio.pdf do commit, movido
 mv "$P/report/relatorio.pdf" "$P/$N.pdf"
@@ -91,6 +91,7 @@ o que não cabe (medições brutas e pack Guix) está descrito no fim, com o SHA
 
 ## Por onde começar
 - **Relatório:** \`$N.pdf\`, na raiz (ACM, um PDF só, com o apêndice; é o \`report/relatorio.pdf\` do commit,
+- **Slides:** \`entrega-e3/slides/CMP223-Etapa3-Final-HenriqueHermany-Apresentacao.pdf\` (apresentação final da Etapa 3, em PDF).
   renomeado). Fontes LaTeX e todas as figuras em
   \`report/\` (compila com \`pdflatex relatorio; bibtex relatorio; pdflatex relatorio; pdflatex relatorio\`).
 - **Caderno RMarkdown:** \`entrega-e3/caderno/caderno-e3.Rmd\` (código, resultado e interpretação) e
@@ -143,7 +144,7 @@ echo "por pasta (KiB):"; (cd "$P" && du -sk * EVIDENCIAS/* | sort -rn | head -20
 
 # 5) Conferência numa cópia extraída: obrigatórios, citações, figuras do relatório
 tar -xzf "$OUT/$N.tgz" -C "$V"; X=$V/$N; ERR=0
-for f in $N.pdf report/relatorio.tex entrega-e3/caderno/caderno-e3.Rmd \
+for f in $N.pdf entrega-e3/slides/CMP223-Etapa3-Final-HenriqueHermany-Apresentacao.pdf report/relatorio.tex entrega-e3/caderno/caderno-e3.Rmd \
          entrega-e3/caderno/caderno-e3.html entrega-e3/construir.sbatch entrega-e3/testar-copia-limpa.sbatch \
          workflow/rscript-guix.sbatch reproducibility/guix-pack-832008/README.md reproducibility/guix-pack-832008/construir-pack-guix.sh reproducibility/guix-pack-832008/reconstruir-pack.sbatch reproducibility/guix-pack-832008/bootstrap-channels.scm reproducibility/guix-pack-832008/analysis-manifest.scm docs/uso-de-ia.md entrega-e3/tabelas/medias-por-job.csv \
          entrega-e3/tabelas/numeros.csv EVIDENCIAS/HISTORICO-GIT.txt \
@@ -172,7 +173,7 @@ import csv, sys
 # Citados que não vão, com justificativa: dados brutos (SHA-256 no manifesto), evidências antigas e figuras do build
 fora = ('dados/', 'manuscript/', 'report/figuras/', 'presentation/', 'entrega-e3/figuras/', 'reproducibility/evidence-archives/',
         'proposal/', 'docs/historico/', 'historico/',
-        'entrega-e3/slides/', 'report/relatorio.pdf')   # relatorio.pdf vai na raiz como $N.pdf   # slides da E3 fora desta entrega por decisão do autor (13/12): não estão prontos
+        'entrega-e3/slides/', 'report/relatorio.pdf')   # relatorio.pdf vai na raiz como $N.pdf   # slides da E3: PDF da apresentação final
 falta = [r for r in csv.DictReader(open(sys.argv[1])) if r['existe'] == 'False']
 ruins = [r for r in falta if not r['caminho'].startswith(fora)]
 print(f"citados ausentes: {len(falta)}; justificados (manifesto/histórico): {len(falta) - len(ruins)}; sem justificativa: {len(ruins)}")
