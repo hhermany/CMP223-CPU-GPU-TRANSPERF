@@ -30,6 +30,7 @@ Henrique Hermany. Um microbenchmark próprio em CUDA/HIP mede cópias síncronas
 |---|---|
 | Relatório final (ACM acmsmall, sem limite de páginas) com apêndice | [`report/relatorio.pdf`](report/relatorio.pdf); fontes em `report/` |
 | Caderno RMarkdown (código, resultado e interpretação) | [`entrega-e3/caderno/caderno-e3.Rmd`](entrega-e3/caderno/caderno-e3.Rmd); versão renderizada em `entrega-e3/caderno/caderno-e3.html` |
+| Slides da apresentação final (PDF) | `entrega-e3/slides/CMP223-Etapa3-Final-HenriqueHermany-Apresentacao.pdf` |
 | Tabelas e figuras (geradas pelo build) | `entrega-e3/tabelas/`, `entrega-e3/figuras/` |
 | Todo número citado no texto | `entrega-e3/tabelas/numeros.csv` → `report/tabelas/e3/numeros.tex` (macros LaTeX) |
 | Dados brutos da campanha final (485 jobs, cada um com SHA-256) | `dados/campanhas/campanha3-20261122/`; o plano registrado antes da coleta está em `workflow/campanha3-etapa3-20261122.json` |

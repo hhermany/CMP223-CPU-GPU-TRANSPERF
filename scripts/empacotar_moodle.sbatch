@@ -91,9 +91,9 @@ o que não cabe (medições brutas e pack Guix) está descrito no fim, com o SHA
 
 ## Por onde começar
 - **Relatório:** \`$N.pdf\`, na raiz (ACM, um PDF só, com o apêndice; é o \`report/relatorio.pdf\` do commit,
-- **Slides:** \`entrega-e3/slides/CMP223-Etapa3-Final-HenriqueHermany-Apresentacao.pdf\` (apresentação final da Etapa 3, em PDF).
   renomeado). Fontes LaTeX e todas as figuras em
   \`report/\` (compila com \`pdflatex relatorio; bibtex relatorio; pdflatex relatorio; pdflatex relatorio\`).
+- **Slides:** \`entrega-e3/slides/CMP223-Etapa3-Final-HenriqueHermany-Apresentacao.pdf\` (apresentação final da Etapa 3, em PDF).
 - **Caderno RMarkdown:** \`entrega-e3/caderno/caderno-e3.Rmd\` (código, resultado e interpretação) e
   \`caderno-e3.html\` (abre no navegador; imagens reduzidas para caber no limite, nenhuma retirada).
 - **Uso de IA:** seção final do relatório e \`docs/uso-de-ia.md\` (registro por sessão).
@@ -118,7 +118,7 @@ o que não cabe (medições brutas e pack Guix) está descrito no fim, com o SHA
 
 ## O que não cabe no limite de 16 MB
 - As medições brutas (cerca de 790 MB) e o pack Guix (cerca de 500 MB). Ficam no PCAD (conta hhermany) e no
-  depósito de dados citado no relatório; o SHA-256 de cada arquivo está em \`EVIDENCIAS/MANIFESTO-DADOS-BRUTOS.tsv\`.
+  depósito de dados citado no relatório (Zenodo, doi 10.5281/zenodo.24807796); o SHA-256 de cada arquivo está em \`EVIDENCIAS/MANIFESTO-DADOS-BRUTOS.tsv\`.
 - Com as tabelas deste pacote, confere-se o ranking, as comparações pareadas e o ajuste do modelo; refazer a
   verificação dos jobs (\`analysis/verificar_campanha.py\`, \`scripts/verificar_dados_git.py\`) e os histogramas exige
   as medições brutas: sem elas, esses passos param por falta dos arquivos.
