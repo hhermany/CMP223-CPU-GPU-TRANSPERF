@@ -18,7 +18,7 @@ set -eu
 CF=$(git rev-parse HEAD); C=${CF:0:7}; T=$(date -u +%Y%m%dT%H%MZ); N=CMP223-Etapa3-HenriqueHermany-$C
 OUT=$HOME/cmp223-entregas/moodle-$T-$C; mkdir -p "$OUT"
 W=$(mktemp -d -p "$HOME" cmp223-moodle-XXXX); V=$(mktemp -d -p "$HOME" cmp223-moodle-XXXX); trap 'rm -rf "$W" "$V"' EXIT
-LIMITE=15500000   # 15,5 MB decimais: margem sob os 16 MB do Moodle, em qualquer das duas contas (MB ou MiB)
+LIMITE=16000000   # 16 MB decimais: abaixo dos 16 MB do Moodle em qualquer das duas contas (MB = 16.000.000 ou MiB = 16.777.216)
 echo "commit=$CF no=$(hostname) data=$T"
 [ -z "$(git status --porcelain --untracked-files=no)" ] || echo "AVISO: há mudanças não commitadas; o pacote usa só o commit $C"
 MARCAS=$(( $(grep -o '\\rascunho{\|\\acompletar{' report/sections/*.tex | wc -l || true) + $(grep -o '\[REVISAR\]' entrega-e3/caderno/caderno-e3.Rmd | wc -l || true) ))
@@ -37,14 +37,19 @@ import re, sys
 from pathlib import Path
 r = Path(sys.argv[1]); refs = set()
 for t in r.glob('**/*.tex'):
-    refs |= set(re.findall(r'figuras/[\w./-]+', t.read_text(errors='replace')))
+    txt = t.read_text(errors='replace')
+    refs |= set(re.findall(r'figuras/[\w./-]+', txt))
+    # R-045 (Codex, 13/12): caminho montado por macro, ex. \newcommand{\figtamanho}[2]{...figuras/e3/B1-tamanho-#1.pdf...}
+    for nome, molde in re.findall(r'\\newcommand\{\\(\w+)\}\[\d\]\{.*?(figuras/[\w./-]*#1[\w./-]*)', txt):
+        for arg in re.findall(r'\\' + nome + r'\{([^}]*)\}', txt):
+            refs.add(molde.replace('#1', arg))
 fora = [f for f in (r / 'figuras').rglob('*') if f.is_file() and str(f.relative_to(r)) not in refs]
 for f in fora: f.unlink()
 print(f'figuras do relatório: {sum(1 for f in (r / "figuras").rglob("*") if f.is_file())} no pacote, {len(fora)} não citadas (estão no histórico listado)')
 F
 # Caderno HTML menor: as imagens embutidas são reduzidas (largura máxima 1400 px), sem tirar nenhuma
 # (Pillow num venv do usuário: python3 -m venv ~/venv-pil && ~/venv-pil/bin/pip install pillow)
-"${PYPIL:-$HOME/venv-pil/bin/python3}" scripts/reduzir_html.py "$P/entrega-e3/caderno/caderno-e3.html" 700 || echo "AVISO: caderno HTML não reduzido"
+"${PYPIL:-$HOME/venv-pil/bin/python3}" scripts/reduzir_html.py "$P/entrega-e3/caderno/caderno-e3.html" 560 || echo "AVISO: caderno HTML não reduzido"
 
 # 2) Evidências dos dados brutos: SHA-256, tamanho e data de entrada no Git de cada arquivo; registros das campanhas
 python3 - "$P/EVIDENCIAS" <<'D'
@@ -66,10 +71,9 @@ with open(os.path.join(out, 'MANIFESTO-DADOS-BRUTOS.tsv'), 'w') as f:
 print(f'dados brutos: {len(arqs)} arquivos, {tot / 2**20:.0f} MiB, com SHA-256 e data de entrada')
 D
 git ls-files dados | grep -E '(registro[^/]*\.jsonl|CAMPANHA\.json)$' | tar -cf - -T - | tar -x -C "$P"   # SHA-256 de cada arquivo: no manifesto
-# 3) Histórico do Git: texto com datas e arquivos de cada commit, e bundle com o histórico inteiro (só texto pequeno)
+# 3) Histórico do Git: texto com data, autor, mensagem e arquivos de cada commit (o bundle saiu para as Figuras 3 a 15 caberem: R-045)
 git log --all --date=iso --format='commit %H%nData: %ad%nAutor: %an%nRamos: %D%n%n    %s%n%b' --name-status | grep -vE $'^[ACDMRT][0-9]*\tdados/' > "$P/EVIDENCIAS/HISTORICO-GIT.txt"   # todos os commits; arquivos de dados/: data no manifesto
 git for-each-ref --format='%(refname:short) %(objectname:short) %(committerdate:iso)' > "$P/EVIDENCIAS/RAMOS-E-TAGS.txt"
-python3 scripts/historico_filtrado.py "$P/EVIDENCIAS/historico-completo-texto.bundle" 20000
 # 4) Ambiente: o pack Guix usado (502 MB) não cabe; vão os manifestos e canais que o recriam e o hash do pack
 PACK=${CMP223_RUNTIME:-$HOME/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPERF/environments/guix-pack-extracted-832008}
 { echo "Ambiente do R usado em todos os builds da Etapa 3 (pack Guix do job 832008)."
@@ -80,10 +84,12 @@ PACK=${CMP223_RUNTIME:-$HOME/cmp223-preflight-819298/repo/CMP223-CPU-GPU-TRANSPE
 cat > "$P/LEIA-ME.md" <<L
 # CMP223, Etapa 3: Henrique Hermany (Grupo H)
 
-Pacote gerado em $T a partir do commit $CF (ramo etapa3). É autossuficiente: nenhum item depende de link.
+Pacote gerado em $T a partir do commit $CF (ramo etapa3). Contém tudo o que cabe no limite de 16 MB do Moodle;
+o que não cabe (medições brutas e pack Guix) está descrito no fim, com o SHA-256 de cada arquivo.
 
 ## Por onde começar
-- **Relatório:** \`report/relatorio.pdf\` (ACM, um PDF só, com o apêndice); fontes LaTeX em \`report/\`.
+- **Relatório:** \`report/relatorio.pdf\` (ACM, um PDF só, com o apêndice); fontes LaTeX e todas as figuras em
+  \`report/\` (compila com \`pdflatex relatorio; bibtex relatorio; pdflatex relatorio; pdflatex relatorio\`).
 - **Caderno RMarkdown:** \`entrega-e3/caderno/caderno-e3.Rmd\` (código, resultado e interpretação) e
   \`caderno-e3.html\` (abre no navegador; imagens reduzidas para caber no limite, nenhuma retirada).
 - **Uso de IA:** seção final do relatório e \`docs/uso-de-ia.md\` (registro por sessão).
@@ -101,8 +107,6 @@ Pacote gerado em $T a partir do commit $CF (ramo etapa3). É autossuficiente: ne
 ## Evidências com data (pasta EVIDENCIAS/)
 - \`HISTORICO-GIT.txt\`: cada commit de todos os ramos, com data, autor, mensagem e arquivos alterados (os de
   \`dados/\` têm a data de entrada no manifesto abaixo).
-- \`historico-completo-texto.bundle\`: o repositório com o histórico inteiro, só com o código e os textos
-  de até 20 KB (tabelas, planos .json, registros e evidências antigas ficam fora do histórico, listados em HISTORICO-GIT.txt). Abrir com \`git clone -b etapa3 historico-completo-texto.bundle repo\`.
 - \`MANIFESTO-DADOS-BRUTOS.tsv\`: SHA-256, tamanho e data de entrada no Git de cada arquivo de dados brutos.
 - \`dados/\`: registro de cada campanha (uma linha por job, com horário, nó e hash do pacote do job).
 - \`entrega-e3/tabelas/\`: resultados de cada análise, inclusive \`medias-por-job.csv\` (média e mediana de cada
@@ -112,7 +116,10 @@ Pacote gerado em $T a partir do commit $CF (ramo etapa3). É autossuficiente: ne
 - As medições brutas (cerca de 790 MB) e o pack Guix (cerca de 500 MB). Ficam no PCAD (conta hhermany) e no
   depósito de dados citado no relatório; o SHA-256 de cada arquivo está em \`EVIDENCIAS/MANIFESTO-DADOS-BRUTOS.tsv\`.
 - Com as tabelas deste pacote, confere-se o ranking, as comparações pareadas e o ajuste do modelo; refazer a
-  verificação dos jobs e os histogramas exige as medições brutas.
+  verificação dos jobs (\`analysis/verificar_campanha.py\`, \`scripts/verificar_dados_git.py\`) e os histogramas exige
+  as medições brutas: sem elas, esses passos param por falta dos arquivos.
+- Do ambiente vai a receita que recria o pack (manifestos, canais e scripts em \`reproducibility/guix-pack-832008/\`),
+  não o pack binário.
 - Figuras regeneradas pelo build (\`entrega-e3/figuras/\`) e documentos de etapas anteriores: listados no histórico.
 L
 cat > "$P/DECLARACAO-DE-AUTORIA.md" <<A
@@ -131,17 +138,31 @@ TAM=$(stat -c %s "$OUT/$N.tgz"); echo "tamanho=$TAM bytes ($((TAM / 1024)) KiB) 
 echo "maiores arquivos:"; (cd "$P" && find . -type f -printf "%s %p\n" | sort -rn | head -15)
 echo "por pasta (KiB):"; (cd "$P" && du -sk * EVIDENCIAS/* | sort -rn | head -20)
 
-# 5) Conferência numa cópia extraída: obrigatórios, citações, bundle
+# 5) Conferência numa cópia extraída: obrigatórios, citações, figuras do relatório
 tar -xzf "$OUT/$N.tgz" -C "$V"; X=$V/$N; ERR=0
 for f in report/relatorio.pdf report/relatorio.tex entrega-e3/caderno/caderno-e3.Rmd \
          entrega-e3/caderno/caderno-e3.html entrega-e3/construir.sbatch entrega-e3/testar-copia-limpa.sbatch \
          workflow/rscript-guix.sbatch reproducibility/guix-pack-832008/README.md reproducibility/guix-pack-832008/construir-pack-guix.sh reproducibility/guix-pack-832008/reconstruir-pack.sbatch reproducibility/guix-pack-832008/bootstrap-channels.scm reproducibility/guix-pack-832008/analysis-manifest.scm docs/uso-de-ia.md entrega-e3/tabelas/medias-por-job.csv \
-         entrega-e3/tabelas/numeros.csv EVIDENCIAS/HISTORICO-GIT.txt EVIDENCIAS/historico-completo-texto.bundle \
+         entrega-e3/tabelas/numeros.csv EVIDENCIAS/HISTORICO-GIT.txt \
          EVIDENCIAS/MANIFESTO-DADOS-BRUTOS.tsv LEIA-ME.md DECLARACAO-DE-AUTORIA.md; do
   [ -e "$X/$f" ] && echo "OK obrigatório $f" || { echo "FALTA obrigatório $f"; ERR=1; }
 done
 ls "$X"/entrega-e3/*.sbatch "$X"/workflow/*.sbatch >/dev/null && echo "OK obrigatório .sbatch ($(ls "$X"/entrega-e3/*.sbatch "$X"/workflow/*.sbatch | wc -l))"
-git clone -q -b etapa3 "$X/EVIDENCIAS/historico-completo-texto.bundle" "$V/clone" && echo "OK bundle: $(git -C "$V/clone" rev-list --all --count) commits, primeiro $(git -C "$V/clone" log --all --reverse --format=%ad --date=short | head -1)" || ERR=1
+python3 - "$X/report" <<'FIG' || ERR=1
+# R-045: toda figura que os fontes do relatório incluem (também as montadas por macro) existe no pacote extraído
+import re, sys
+from pathlib import Path
+r = Path(sys.argv[1]); refs = set()
+for t in r.glob('**/*.tex'):
+    txt = t.read_text(errors='replace')
+    refs |= {x for x in re.findall(r'figuras/[\w./-]+', txt) if '.' in x.rsplit('/', 1)[-1]}   # sem o prefixo solto da macro
+    for nome, molde in re.findall(r'\\newcommand\{\\(\w+)\}\[\d\]\{.*?(figuras/[\w./-]*#1[\w./-]*)', txt):
+        for arg in re.findall(r'\\' + nome + r'\{([^}]*)\}', txt):
+            refs.add(molde.replace('#1', arg))
+falta = sorted(x for x in refs if not (r / x).exists())
+print(f"figuras do relatório: {len(refs)} citadas, {len(falta)} ausentes"); [print("FALTA figura", x) for x in falta]
+sys.exit(1 if falta else 0)
+FIG
 python3 scripts/conferir_citacoes_pacote.py "$X" --saida "$OUT/$N-citacoes.csv" > "$OUT/$N-citacoes.log" || true
 python3 - "$OUT/$N-citacoes.csv" <<'P' || ERR=1
 import csv, sys

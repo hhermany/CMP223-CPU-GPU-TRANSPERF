@@ -2,7 +2,7 @@ arquivo,numero,justificativa
 00-resumo.tex,1080,nome do modelo da GPU (GTX 1080 Ti)
 00-resumo.tex,"11,7",diagnóstico do Cidia (campanha complementar de 02/11; kernel lendo memória do host); fonte no material complementar
 07-conclusoes.tex,"11,7",idem 00-resumo
-03-objeto-ambiente-metricas.tex,9,expoente da unidade (10^-9)
+03-objeto-ambiente-metricas.tex,6,expoente da unidade (10^-6: B em bytes e T em ms; R-046)
 03-objeto-ambiente-metricas.tex,128,codificação PCIe 128b/130b (especificação)
 03-objeto-ambiente-metricas.tex,130,codificação PCIe 128b/130b (especificação)
 03-objeto-ambiente-metricas.tex,"4,0",teto teórico PCIe Gen2 x8 (especificação)

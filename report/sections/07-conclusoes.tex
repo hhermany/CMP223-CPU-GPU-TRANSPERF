@@ -1,22 +1,22 @@
 \section{Conclusões e recomendações}\label{sec:conclusoes}
 Este trabalho mediu o custo de copiar dados entre a memória do host e a da GPU em onze configurações do PCAD, num fatorial de 160 condições por configuração. Os resultados respondem à pergunta de pesquisa em três pontos, reunidos ao fim numa única equação de custo.
 
-\emph{O host mais rápido depende do tamanho da cópia.} Nas cópias pequenas, domina o custo fixo de cada chamada, e os mais rápidos são o Poti2 e o Tupi4, cujas CPUs são Intel Core de 14ª geração. Nas cópias grandes, domina a banda do enlace, e os mais rápidos são o Grace2 e as duas AMD (Lunaris e Sirius). Das onze configurações, \nNuncaLideram{} não são os mais rápidos em nenhuma condição; a Tabela~\ref{tab:lideres} dá o 1º grupo de cada caso, nas quatro combinações de memória e direção.
+\emph{O host mais rápido depende do tamanho da cópia.} Nas cópias pequenas, domina o custo fixo de cada chamada, e os mais rápidos são o Poti2 e o Tupi4, cujas CPUs são Intel Core de 14ª geração. Nas cópias grandes, domina a banda do enlace, e os mais rápidos são o Grace2 e as duas AMD (Lunaris e Sirius). \nNuncaLideram{} das onze configurações nunca são as mais rápidas; a Tabela~\ref{tab:lideres} dá o host de menor tempo médio por caso e marca onde não foi detectada diferença para o 2º colocado.
 
-\emph{A memória pinned compensa nas cópias grandes, não nas pequenas.} Em 256~MiB, ela reduziu o tempo de uma cópia da CPU para a GPU em \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms. Da CPU para a GPU, a pageable foi ligeiramente mais rápida até 16~KiB nas NVIDIA e, no Poti2 e no Tupi4, também em 4 e 16~MiB.
+\emph{A memória pinned compensa nas cópias grandes; nas pequenas, depende da direção.} Em 256~MiB, ela reduziu o tempo de uma cópia da CPU para a GPU em \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms. Da CPU para a GPU, a pageable foi ligeiramente mais rápida até 16~KiB nas NVIDIA e, no Poti2 e no Tupi4, também em 4 e 16~MiB. Da GPU para a CPU, a pinned já foi mais rápida em 1~KiB em quase todos os hosts.
 
 \emph{Dividir uma cópia em várias chamadas quase sempre custa mais.} A divisão foi mais lenta em \nHolmGranMaisLento{} de \nHolmGranTotal{} comparações, com a correção de Holm. O custo de cada chamada adicional varia com o tamanho do pedaço, ao contrário do custo constante suposto pelo modelo de Hockney.
 
 Os três efeitos são descritos pela Equação~\ref{eq:modelo}: o custo da primeira chamada e o de cada chamada seguinte, ambos dependentes do tamanho do pedaço, mais os bytes divididos por uma banda que cresce com o tamanho. Ajustada em metade dos jobs, a equação prevê a outra metade com erro mediano de \nVCTeste\% (\nVCTesteNvidia\% nas NVIDIA e \nVCTesteAmd\% nas AMD), contra \nMFErroHockney\% do modelo de Hockney e \nMFErroAnovaUm\% de um modelo puramente estatístico, e permite estimar o custo de uma cópia em cada configuração.
 
-As diferenças entre hosts são diferenças entre sistemas completos. A mesma GTX 1080 Ti entregou \nVazaoFichaBeagle{} ou \nVazaoFichaSaude~GB/s em hosts diferentes, porque o enlace e a CPU pesam tanto quanto a placa. Essa associação é observacional: os hosts diferem em vários componentes ao mesmo tempo.
+As diferenças entre hosts são diferenças entre sistemas completos. A mesma GTX 1080 Ti entregou \nVazaoFichaBeagle{} ou \nVazaoFichaSaude~GB/s em hosts diferentes, o que mostra que o modelo da GPU não determina a vazão. Essa associação é observacional: os hosts diferem em vários componentes ao mesmo tempo (Tabela~\ref{tab:ambiente}).
 
 As hipóteses, formalizadas depois de uma coleta preliminar, foram testadas de forma exploratória:
 \begin{itemize}
-\item \textbf{H1} resistiu: dividir a cópia foi mais lento em quase todas as comparações pareadas.
+\item \textbf{H1} foi refutada na forma universal: dividir a cópia foi mais lento em \nHolmGranMaisLento{} das \nHolmGranTotal{} comparações pareadas, mas houve redução detectada em \nContrasteGranularidadeNegativo; vale como tendência predominante.
 \item \textbf{H2} foi refutada: nas cópias H2D pequenas das NVIDIA, a pageable foi mais rápida.
 \item \textbf{H3a} resistiu: a interação B $\times$ K explica de \nAlocBKMin\% a \nAlocBKMax\% da variação.
-\item \textbf{H3b} resistiu em parte: o sinal de pageable $-$ pinned muda com B nas comparações pareadas, mas, na alocação de variação, o tamanho B domina e a memória pesa pouco no total.
+\item \textbf{H3b} resistiu pelo critério registrado: o sinal de pageable $-$ pinned muda com B nas comparações pareadas da Seção~\ref{sec:pinned}. O critério só capta a dependência que inverte o sinal.
 \item \textbf{H4} resistiu após refinamento. Com custo fixo por chamada, cumpre o limite de 10\% nas NVIDIA com pinned (até \nModErroNVIDIAMaxGeral\%) e falha nas AMD (\nModErroAMDMin\% a \nModErroAMDMax\%). Com custo por classe de pedaço e banda dependente do tamanho, cumpre em todas as onze (pior caso: \nVCPiorErro\%).
 \end{itemize}
 A meta de precisão da proposta foi atingida em \nMetaAtingidaPct\% das combinações (\nMetaAtingida{} de 1.760).
@@ -25,7 +25,7 @@ A meta de precisão da proposta foi atingida em \nMetaAtingidaPct\% das combina�
 \begin{enumerate}
 \item Compare o tamanho de cada chamada com o $n_{1/2}$ da configuração (Tabela~\ref{tab:ficha}): abaixo dele, a cópia paga sobretudo o custo fixo, e agrupar compensa; acima, o enlace domina o tempo.
 \item Agrupe cópias pequenas. Cada chamada adicional custou de \nFracPorChamadaMin{} a \nFracPorChamadaMax~$\mu$s (1~KiB, pinned, CPU$\rightarrow$GPU), e dividir 1~KiB em 64 chamadas acrescentou de \nFracUmKiBMin~$\mu$s a \nFracUmKiBMax~ms ao tempo.
-\item Use memória pinned a partir de 64~KiB. Em 256~MiB, ela economizou de \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms por cópia H2D, mais onde a CPU copia memória mais devagar que o enlace. Até 16~KiB, nas NVIDIA, a pageable foi ligeiramente mais rápida; no Poti2 e no Tupi4, cujas CPUs copiam memória mais rápido, também em 4 e 16~MiB H2D. Nesses nós, meça antes de escolher.
+\item Use pinned a partir de 64~KiB, salvo as exceções abaixo. Em 256~MiB, ela economizou de \nGanhoPinnedHtwoDMin{} a \nGanhoPinnedHtwoDMax~ms por cópia H2D, mais onde a CPU copia memória mais devagar que o enlace. Até 16~KiB, nas NVIDIA, a pageable foi ligeiramente mais rápida; no Poti2 e no Tupi4, cujas CPUs copiam memória mais rápido, também em 4 e 16~MiB H2D. Nesses nós, meça antes.
 \item Estime o custo de uma cópia pela Equação~\ref{eq:modelo}, com os parâmetros da configuração que estão no caderno, sem extrapolar além da faixa medida, onde o modelo não foi validado.
 \item Com pageable, não suponha custos iguais nos dois sentidos e fixe o processo no nó da GPU: no Grace2, a D2H de 256~MiB levou \nNumaPagLocalGraceDois~ms com a CPU local e \nNumaPagCpuZeroGraceDois~ms com a CPU 0.
 \item Para comparar sistemas, meça em cada um. A mesma GPU entregou \nVazaoFichaBeagle{} ou \nVazaoFichaSaude~GB/s em hosts diferentes, e um host Gen3 $\times$16, \nVazaoSaudeMenosCidia~GB/s menos que outro de mesmo enlace. Repita a medição após manutenção: no Tupi4 e no Poti2, a mesma GPU perdeu \nReinPerda~GB/s num reinício.

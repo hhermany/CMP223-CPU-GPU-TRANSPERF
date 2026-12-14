@@ -1,7 +1,5 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.21)  4 DEC 2026 03:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.9)  13 DEC 2026 21:11
 entering extended mode
- restricted \write18 enabled.
- %&-line parsing enabled.
 **relatorio.tex
 (./relatorio.tex
 LaTeX2e <2023-11-01> patch level 1
@@ -392,9 +390,10 @@ Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
 (/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
 )
+(/etc/texmf/tex/latex/sandbox/graphics.cfg
 (/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
-)
+))
 Package graphics Info: Driver file: pdftex.def on input line 107.
 
 (/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
@@ -733,15 +732,8 @@ Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
 \backup@length=\skip77
 \ar@cellbox=\box62
 )
-(/usr/share/texlive/texmf-dist/tex/latex/tools/xr.sty
-Package: xr 2023-07-04 v5.06 eXternal References (DPC)
-)
-Package xr Info: IMPORTING LABELS FROM material-complementar.aux on input line 
-10.
-Class acmart Info: Suppressing bibformat on input line 12.
-
 (./tabelas/e3/numeros.tex)
-Package hyperref Info: Option `pdfdisplaydoctitle' set `true' on input line 28.
+Package hyperref Info: Option `pdfdisplaydoctitle' set `true' on input line 42.
 
 \c@theorem=\count314
  Excluding comment 'screenonly'
@@ -754,113 +746,113 @@ File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 (./relatorio.aux)
 \openout1 = `relatorio.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/nxlmi/m/it on input line 28.
+LaTeX Font Info:    Checking defaults for OML/nxlmi/m/it on input line 42.
 LaTeX Font Info:    Trying to load font information for OML+nxlmi on input line
- 28.
+ 42.
  (/usr/share/texlive/texmf-dist/tex/latex/newtx/omlnxlmi.fd
 File: omlnxlmi.fd 2013/11/19 Fontinst v1.933 font definitions for OML/nxlmi.
 )
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for U/ntxexa/m/n on input line 42.
 LaTeX Font Info:    Trying to load font information for U+ntxexa on input line 
-28.
+42.
 
 (/usr/share/texlive/texmf-dist/tex/latex/newtx/untxexa.fd
 File: untxexa.fd 2012/04/16 Fontinst v1.933 font definitions for U/ntxexa.
 )
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 28.
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 42.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for LMS/ntxsy/m/n on input line 42.
 LaTeX Font Info:    Trying to load font information for LMS+ntxsy on input line
- 28.
+ 42.
 
 (/usr/share/texlive/texmf-dist/tex/latex/newtx/lmsntxsy.fd
 File: lmsntxsy.fd 2016/07/02 Fontinst v1.933 font definitions for LMS/ntxsy.
 )
-LaTeX Font Info:    ... okay on input line 28.
-LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 42.
+LaTeX Font Info:    Checking defaults for LMX/ntxexx/m/n on input line 42.
 LaTeX Font Info:    Trying to load font information for LMX+ntxexx on input lin
-e 28.
+e 42.
 
 (/usr/share/texlive/texmf-dist/tex/latex/newtx/lmxntxexx.fd
 File: lmxntxexx.fd 2016/07/03 Fontinst v1.933 font definitions for LMX/ntxexx.
 )
-LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    ... okay on input line 42.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 28.
+(Font)              scaled to size 8.0pt on input line 42.
 LaTeX Font Info:    Trying to load font information for OT1+LinuxLibertineT-TLF
- on input line 28.
+ on input line 42.
 
 (/usr/share/texlive/texmf-dist/tex/latex/libertine/OT1LinuxLibertineT-TLF.fd
 File: OT1LinuxLibertineT-TLF.fd 2017/03/20 (autoinst) Font definitions for OT1/
 LinuxLibertineT-TLF.
 )
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 8.0pt on input line 28.
+(Font)              scaled to size 8.0pt on input line 42.
 <<ot1.cmap>>
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 6.2pt on input line 28.
+(Font)              scaled to size 6.2pt on input line 42.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 5.5pt on input line 28.
+(Font)              scaled to size 5.5pt on input line 42.
 <<oml.cmap>>
-LaTeX Font Info:    Trying to load font information for U+msa on input line 28.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 42.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 28.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 42.
 
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for U+ntxmia on input line 
-28.
+42.
 
 (/usr/share/texlive/texmf-dist/tex/latex/newtx/untxmia.fd
 File: untxmia.fd 2018/04/14 Fontinst v1.933 font definitions for U/ntxmia.
 )
 LaTeX Font Info:    Trying to load font information for U+ntxsym on input line 
-28.
+42.
 
 (/usr/share/texlive/texmf-dist/tex/latex/newtx/untxsym.fd
 File: untxsym.fd 2023/08/16 Fontinst v1.933 font definitions for U/ntxsym.
 )
 LaTeX Font Info:    Trying to load font information for U+ntxsyc on input line 
-28.
+42.
 
 (/usr/share/texlive/texmf-dist/tex/latex/newtx/untxsyc.fd
 File: untxsyc.fd 2012/04/12 Fontinst v1.933 font definitions for U/ntxsyc.
 )
-LaTeX Info: Command `\dddot' is already robust on input line 28.
-LaTeX Info: Command `\ddddot' is already robust on input line 28.
-LaTeX Info: Redefining \microtypecontext on input line 28.
-Package microtype Info: Applying patch `item' on input line 28.
-Package microtype Info: Applying patch `toc' on input line 28.
-Package microtype Info: Applying patch `eqnum' on input line 28.
-Package microtype Info: Applying patch `footnote' on input line 28.
-Package microtype Info: Applying patch `verbatim' on input line 28.
+LaTeX Info: Command `\dddot' is already robust on input line 42.
+LaTeX Info: Command `\ddddot' is already robust on input line 42.
+LaTeX Info: Redefining \microtypecontext on input line 42.
+Package microtype Info: Applying patch `item' on input line 42.
+Package microtype Info: Applying patch `toc' on input line 42.
+Package microtype Info: Applying patch `eqnum' on input line 42.
+Package microtype Info: Applying patch `footnote' on input line 42.
+Package microtype Info: Applying patch `verbatim' on input line 42.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 28.
+LaTeX Info: Redefining \showhyphens on input line 42.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -868,7 +860,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-Package hyperref Info: Link coloring OFF on input line 28.
+Package hyperref Info: Link coloring OFF on input line 42.
  (./relatorio.out)
 (./relatorio.out)
 \@outlinefile=\write4
@@ -943,38 +935,38 @@ Package caption Info: End \AtBeginDocument code.
 
 (./sections/00-resumo.tex) Excluding 'CCSXML' comment.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 14.4pt on input line 45.
+(Font)              scaled to size 14.4pt on input line 59.
 LaTeX Font Info:    Trying to load font information for T1+LinuxBiolinumT-TLF o
-n input line 45.
+n input line 59.
 
 (/usr/share/texlive/texmf-dist/tex/latex/libertine/T1LinuxBiolinumT-TLF.fd
 File: T1LinuxBiolinumT-TLF.fd 2017/03/20 (autoinst) Font definitions for T1/Lin
 uxBiolinumT-TLF.
 )
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 14.4pt on input line 45.
+(Font)              scaled to size 14.4pt on input line 59.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxBiolinumT-TLF' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/b/n' will be
-(Font)              scaled to size 14.4pt on input line 45.
+(Font)              scaled to size 14.4pt on input line 59.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 10.95pt on input line 45.
+(Font)              scaled to size 10.95pt on input line 59.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 10.95pt on input line 45.
+(Font)              scaled to size 10.95pt on input line 59.
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 45.
+(Font)              scaled to size 9.0pt on input line 59.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 45.
+(Font)              scaled to size 9.0pt on input line 59.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 45.
+(Font)              scaled to size 9.0pt on input line 59.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 7.3pt on input line 45.
+(Font)              scaled to size 7.3pt on input line 59.
 
 (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
@@ -983,20 +975,20 @@ File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
 LaTeX Font Info:    Trying to load font information for TS1+LinuxLibertineT-TLF
- on input line 45.
+ on input line 59.
 
 (/usr/share/texlive/texmf-dist/tex/latex/libertine/TS1LinuxLibertineT-TLF.fd
 File: TS1LinuxLibertineT-TLF.fd 2017/03/20 (autoinst) Font definitions for TS1/
 LinuxLibertineT-TLF.
 )
 LaTeX Font Info:    Font shape `TS1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 45.
+(Font)              scaled to size 9.0pt on input line 59.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 9.0pt on input line 45.
+(Font)              scaled to size 9.0pt on input line 59.
 
 (./sections/01-introducao.tex
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
@@ -1010,18 +1002,37 @@ LaTeX Font Info:    Font shape `OT1/LinuxLibertineT-TLF/m/n' will be
  [1.1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/tex
 mf-dist/fonts/enc/dvips/libertine/lbtn_25tcsq.enc}{/usr/share/texlive/texmf-dis
 t/fonts/enc/dvips/libertine/lbtn_76gpa5.enc}{/usr/share/texlive/texmf-dist/font
-s/enc/dvips/libertine/lbtn_oexx6f.enc}{/usr/share/texlive/texmf-dist/fonts/enc/
-dvips/libertine/lbtn_naooyc.enc}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/
-libertine/lbtn_nh77jq.enc}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/libert
-ine/lbtn_7grukw.enc}]
+s/enc/dvips/libertine/lbtn_naooyc.enc}{/usr/share/texlive/texmf-dist/fonts/enc/
+dvips/libertine/lbtn_nh77jq.enc}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/
+libertine/lbtn_7grukw.enc}]
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
-(Font)              scaled to size 10.0pt on input line 6.
-)
-(./sections/02-trabalhos-relacionados.tex)
-(./sections/03-objeto-ambiente-metricas.tex
+(Font)              scaled to size 10.0pt on input line 12.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 12.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 14.
+
+) (./sections/02-trabalhos-relacionados.tex
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 2.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 4.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 6.
+
+) (./sections/03-objeto-ambiente-metricas.tex
 LaTeX Font Info:    Font shape `T1/LinuxBiolinumT-TLF/m/n' will be
 (Font)              scaled to size 8.0pt on input line 1.
- [2.2]
+ [2.2{/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertine/lbtn_oexx6f.enc}]
 LaTeX Font Info:    Trying to load font information for T1+zi4 on input line 3.
 
 
@@ -1038,109 +1049,663 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 7.3pt on input line 7.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 5.5pt on input line 7.
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 7.0pt on input line 26.
 
-(./tabelas/ambiente.tex)) (./sections/04-projeto-experimental.tex [3.3{/usr/sha
-re/texlive/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-4.enc}]
-Underfull \vbox (badness 1168) has occurred while \output is active []
+(./tabelas/ambiente.tex) [3.3{/usr/share/texlive/texmf-dist/fonts/enc/dvips/inc
+onsolata/i4-t1-4.enc}]
 
- [4.4])
-(./sections/04a-verificacao.tex [5.5]
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 32.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 34.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 36.
+
+[4.4]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 38.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 40.
+
+(./tabelas/e3/controles-hosts.tex
 LaTeX Font Info:    Font shape `TS1/LinuxLibertineT-TLF/m/n' will be
-(Font)              scaled to size 10.0pt on input line 16.
-) (./sections/05-resultados.tex
-(./sections/05a-ranking-hosts.tex [6.6]
+(Font)              scaled to size 8.0pt on input line 4.
+) (./tabelas/ferramentas.tex
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
+(Font)              scaled to size 8.0pt on input line 6.
+))
+(./sections/04-projeto-experimental.tex [5.5] [6.6]
 
-pdfTeX warning: pdflatex (file ./figuras/e3/F10-tempo-3-tamanhos.pdf): PDF incl
-usion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/F10-tempo-3-tamanhos.pdf, id=221, 867.24pt x 592.2125pt>
-File: figuras/e3/F10-tempo-3-tamanhos.pdf Graphic file (type pdf)
-<use figuras/e3/F10-tempo-3-tamanhos.pdf>
-Package pdftex.def Info: figuras/e3/F10-tempo-3-tamanhos.pdf  used on input lin
-e 12.
-(pdftex.def)             Requested size: 353.02997pt x 241.0737pt.
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 27.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 29.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 31.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 33.
+
+[7.7]) (./sections/04a-verificacao.tex
+
+pdfTeX warning: pdflatex (file ./figuras/e3/F1d-dimensionamento.pdf): PDF inclu
+sion: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/F1d-dimensionamento.pdf, id=298, 469.755pt x 303.1325pt>
+File: figuras/e3/F1d-dimensionamento.pdf Graphic file (type pdf)
+<use figuras/e3/F1d-dimensionamento.pdf>
+Package pdftex.def Info: figuras/e3/F1d-dimensionamento.pdf  used on input line
+ 19.
+(pdftex.def)             Requested size: 395.8225pt x 255.42514pt.
+
+Class acmart Warning: A possible image without description on input line 22.
+
+[8.8]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 26.
+
+LaTeX Font Info:    Font shape `TS1/LinuxLibertineT-TLF/m/n' will be
+(Font)              scaled to size 10.0pt on input line 26.
+LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
+(Font)              scaled to size 8.0pt on input line 39.
+) (./sections/04b-estrategia-analise.tex [9.9 <./figuras/e3/F1d-dimensionamento
+.pdf>]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 6.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 8.
+
+[10.10]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 29.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 31.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 33.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 35.
+
+[11.11]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 37.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 39.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 41.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 43.
+
+) (./sections/05-resultados.tex (./sections/05c-forma.tex
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 4.
+
+[12.12]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 6.
+
+
+
+pdfTeX warning: pdflatex (file ./figuras/e3/F2-histogramas-media-mediana.pdf): 
+PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/F2-histogramas-media-mediana.pdf, id=364, 519.9425pt x 418.56375pt>
+
+File: figuras/e3/F2-histogramas-media-mediana.pdf Graphic file (type pdf)
+<use figuras/e3/F2-histogramas-media-mediana.pdf>
+Package pdftex.def Info: figuras/e3/F2-histogramas-media-mediana.pdf  used on i
+nput line 12.
+(pdftex.def)             Requested size: 395.8225pt x 318.64185pt.
+
+Class acmart Warning: A possible image without description on input line 15.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 19.
+
+[13.13 <./figuras/e3/F2-histogramas-media-mediana.pdf>])
+(./sections/05a-ranking-hosts.tex
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 4.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 6.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 8.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 10.
+
+
+
+pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-1KiB.pdf): PDF inclusion
+: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/B1-tamanho-1KiB.pdf, id=389, 389.455pt x 533.995pt>
+File: figuras/e3/B1-tamanho-1KiB.pdf Graphic file (type pdf)
+<use figuras/e3/B1-tamanho-1KiB.pdf>
+Package pdftex.def Info: figuras/e3/B1-tamanho-1KiB.pdf  used on input line 14.
+
+(pdftex.def)             Requested size: 376.80225pt x 516.6464pt.
+
+Class acmart Warning: A possible image without description on input line 14.
+
+
+
+pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-4KiB.pdf): PDF inclusion
+: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/B1-tamanho-4KiB.pdf, id=390, 389.455pt x 533.995pt>
+File: figuras/e3/B1-tamanho-4KiB.pdf Graphic file (type pdf)
+<use figuras/e3/B1-tamanho-4KiB.pdf>
+Package pdftex.def Info: figuras/e3/B1-tamanho-4KiB.pdf  used on input line 15.
+
+(pdftex.def)             Requested size: 376.80225pt x 516.6464pt.
+
+Class acmart Warning: A possible image without description on input line 15.
+
+[14.14]
+
+pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-16KiB.pdf): PDF inclusio
+n: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/B1-tamanho-16KiB.pdf, id=397, 389.455pt x 533.995pt>
+File: figuras/e3/B1-tamanho-16KiB.pdf Graphic file (type pdf)
+<use figuras/e3/B1-tamanho-16KiB.pdf>
+Package pdftex.def Info: figuras/e3/B1-tamanho-16KiB.pdf  used on input line 16
+.
+(pdftex.def)             Requested size: 376.80225pt x 516.6464pt.
+
+Class acmart Warning: A possible image without description on input line 16.
+
+[15.15 <./figuras/e3/B1-tamanho-1KiB.pdf>]
+
+pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-64KiB.pdf): PDF inclusio
+n: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/B1-tamanho-64KiB.pdf, id=423, 389.455pt x 533.995pt>
+File: figuras/e3/B1-tamanho-64KiB.pdf Graphic file (type pdf)
+<use figuras/e3/B1-tamanho-64KiB.pdf>
+Package pdftex.def Info: figuras/e3/B1-tamanho-64KiB.pdf  used on input line 17
+.
+(pdftex.def)             Requested size: 376.80225pt x 516.6464pt.
+
+Class acmart Warning: A possible image without description on input line 17.
+
+[16.16 <./figuras/e3/B1-tamanho-4KiB.pdf>]
+
+pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-256KiB.pdf): PDF inclusi
+on: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/B1-tamanho-256KiB.pdf, id=451, 389.455pt x 533.995pt>
+File: figuras/e3/B1-tamanho-256KiB.pdf Graphic file (type pdf)
+<use figuras/e3/B1-tamanho-256KiB.pdf>
+Package pdftex.def Info: figuras/e3/B1-tamanho-256KiB.pdf  used on input line 1
+8.
+(pdftex.def)             Requested size: 376.80225pt x 516.6464pt.
+
+Class acmart Warning: A possible image without description on input line 18.
+
+[17.17 <./figuras/e3/B1-tamanho-16KiB.pdf>]
+
+pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-1MiB.pdf): PDF inclusion
+: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/B1-tamanho-1MiB.pdf, id=478, 389.455pt x 533.995pt>
+File: figuras/e3/B1-tamanho-1MiB.pdf Graphic file (type pdf)
+<use figuras/e3/B1-tamanho-1MiB.pdf>
+Package pdftex.def Info: figuras/e3/B1-tamanho-1MiB.pdf  used on input line 19.
+
+(pdftex.def)             Requested size: 376.80225pt x 516.6464pt.
+
+Class acmart Warning: A possible image without description on input line 19.
+
+[18.18 <./figuras/e3/B1-tamanho-64KiB.pdf>]
+
+pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-4MiB.pdf): PDF inclusion
+: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/B1-tamanho-4MiB.pdf, id=505, 389.455pt x 533.995pt>
+File: figuras/e3/B1-tamanho-4MiB.pdf Graphic file (type pdf)
+<use figuras/e3/B1-tamanho-4MiB.pdf>
+Package pdftex.def Info: figuras/e3/B1-tamanho-4MiB.pdf  used on input line 20.
+
+(pdftex.def)             Requested size: 376.80225pt x 516.6464pt.
+
+Class acmart Warning: A possible image without description on input line 20.
+
+[19.19 <./figuras/e3/B1-tamanho-256KiB.pdf>]
+
+pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-16MiB.pdf): PDF inclusio
+n: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/B1-tamanho-16MiB.pdf, id=533, 389.455pt x 533.995pt>
+File: figuras/e3/B1-tamanho-16MiB.pdf Graphic file (type pdf)
+<use figuras/e3/B1-tamanho-16MiB.pdf>
+Package pdftex.def Info: figuras/e3/B1-tamanho-16MiB.pdf  used on input line 21
+.
+(pdftex.def)             Requested size: 376.80225pt x 516.6464pt.
+
+Class acmart Warning: A possible image without description on input line 21.
+
+[20.20 <./figuras/e3/B1-tamanho-1MiB.pdf>]
+
+pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-64MiB.pdf): PDF inclusio
+n: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/B1-tamanho-64MiB.pdf, id=560, 389.455pt x 533.995pt>
+File: figuras/e3/B1-tamanho-64MiB.pdf Graphic file (type pdf)
+<use figuras/e3/B1-tamanho-64MiB.pdf>
+Package pdftex.def Info: figuras/e3/B1-tamanho-64MiB.pdf  used on input line 22
+.
+(pdftex.def)             Requested size: 376.80225pt x 516.6464pt.
+
+Class acmart Warning: A possible image without description on input line 22.
+
+[21.21 <./figuras/e3/B1-tamanho-4MiB.pdf>]
+
+pdfTeX warning: pdflatex (file ./figuras/e3/B1-tamanho-256MiB.pdf): PDF inclusi
+on: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/B1-tamanho-256MiB.pdf, id=588, 389.455pt x 533.995pt>
+File: figuras/e3/B1-tamanho-256MiB.pdf Graphic file (type pdf)
+<use figuras/e3/B1-tamanho-256MiB.pdf>
+Package pdftex.def Info: figuras/e3/B1-tamanho-256MiB.pdf  used on input line 2
+3.
+(pdftex.def)             Requested size: 376.80225pt x 516.6464pt.
+
+Class acmart Warning: A possible image without description on input line 23.
+
+[22.22 <./figuras/e3/B1-tamanho-16MiB.pdf>] [23.23 <./figuras/e3/B1-tamanho-64M
+iB.pdf>]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 25.
+
+[24.24 <./figuras/e3/B1-tamanho-256MiB.pdf>]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 27.
+
 LaTeX Font Info:    Trying to load font information for TS1+LinuxBiolinumT-TLF 
-on input line 13.
+on input line 30.
 (/usr/share/texlive/texmf-dist/tex/latex/libertine/TS1LinuxBiolinumT-TLF.fd
 File: TS1LinuxBiolinumT-TLF.fd 2017/03/20 (autoinst) Font definitions for TS1/L
 inuxBiolinumT-TLF.
 )
 LaTeX Font Info:    Font shape `TS1/LinuxBiolinumT-TLF/m/n' will be
-(Font)              scaled to size 9.0pt on input line 13.
+(Font)              scaled to size 9.0pt on input line 30.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxBiolinumT-TLF' (encoding: TS1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-
-Class acmart Warning: A possible image without description on input line 15.
-
-LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 9.0pt on input line 18.
 (./tabelas/e3/tabela-lideres.tex
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/b/n' will be
 (Font)              scaled to size 8.0pt on input line 8.
-) [7.7{/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertine/lbtn_afusau.enc}
- <./figuras/e3/F10-tempo-3-tamanhos.pdf>])
-[8.8]
+)
 
-pdfTeX warning: pdflatex (file ./figuras/e3/F5-vazao-por-tamanho.pdf): PDF incl
-usion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/F5-vazao-por-tamanho.pdf, id=274, 722.7pt x 505.89pt>
-File: figuras/e3/F5-vazao-por-tamanho.pdf Graphic file (type pdf)
-<use figuras/e3/F5-vazao-por-tamanho.pdf>
-Package pdftex.def Info: figuras/e3/F5-vazao-por-tamanho.pdf  used on input lin
-e 13.
-(pdftex.def)             Requested size: 254.19489pt x 177.93642pt.
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 36.
 
-Class acmart Warning: A possible image without description on input line 16.
+) (./sections/05b-geracao.tex
 
-[9.9 <./figuras/e3/F5-vazao-por-tamanho.pdf>]
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 4.
+
+[25.25{/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertine/lbtn_afusau.enc}
+]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 6.
+
+
+
+pdfTeX warning: pdflatex (file ./figuras/e3/B2-geracao-Gen2.pdf): PDF inclusion
+: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/B2-geracao-Gen2.pdf, id=684, 389.455pt x 274.02374pt>
+File: figuras/e3/B2-geracao-Gen2.pdf Graphic file (type pdf)
+<use figuras/e3/B2-geracao-Gen2.pdf>
+Package pdftex.def Info: figuras/e3/B2-geracao-Gen2.pdf  used on input line 9.
+(pdftex.def)             Requested size: 395.83638pt x 278.51373pt.
+
+Class acmart Warning: A possible image without description on input line 9.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 11.
+
+
+
+pdfTeX warning: pdflatex (file ./figuras/e3/B2-geracao-Gen3-x16.pdf): PDF inclu
+sion: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/B2-geracao-Gen3-x16.pdf, id=685, 389.455pt x 519.9425pt>
+File: figuras/e3/B2-geracao-Gen3-x16.pdf Graphic file (type pdf)
+<use figuras/e3/B2-geracao-Gen3-x16.pdf>
+Package pdftex.def Info: figuras/e3/B2-geracao-Gen3-x16.pdf  used on input line
+ 13.
+(pdftex.def)             Requested size: 386.94626pt x 516.59322pt.
+
+Class acmart Warning: A possible image without description on input line 13.
+
+
+
+pdfTeX warning: pdflatex (file ./figuras/e3/B2-geracao-Gen4-x16.pdf): PDF inclu
+sion: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/B2-geracao-Gen4-x16.pdf, id=686, 389.455pt x 519.9425pt>
+File: figuras/e3/B2-geracao-Gen4-x16.pdf Graphic file (type pdf)
+<use figuras/e3/B2-geracao-Gen4-x16.pdf>
+Package pdftex.def Info: figuras/e3/B2-geracao-Gen4-x16.pdf  used on input line
+ 14.
+(pdftex.def)             Requested size: 386.94626pt x 516.59322pt.
+
+Class acmart Warning: A possible image without description on input line 14.
+
+[26.26 <./figuras/e3/B2-geracao-Gen2.pdf>] [27.27 <./figuras/e3/B2-geracao-Gen3
+-x16.pdf>]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 16.
+
+[28.28 <./figuras/e3/B2-geracao-Gen4-x16.pdf>]
+
+pdfTeX warning: pdflatex (file ./figuras/e3/F13-reinicio.pdf): PDF inclusion: f
+ound PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/F13-reinicio.pdf, id=765, 505.89pt x 317.185pt>
+File: figuras/e3/F13-reinicio.pdf Graphic file (type pdf)
+<use figuras/e3/F13-reinicio.pdf>
+Package pdftex.def Info: figuras/e3/F13-reinicio.pdf  used on input line 22.
+(pdftex.def)             Requested size: 395.8225pt x 248.17766pt.
+
+Class acmart Warning: A possible image without description on input line 25.
+
+) [29.29 <./figuras/e3/F13-reinicio.pdf>] (./tabelas/e3/ficha-hosts.tex)
+[30.30]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 40.
+
+
 
 pdfTeX warning: pdflatex (file ./figuras/e3/G1-memoria-a-pequenos.pdf): PDF inc
 lusion: found PDF version <1.7>, but at most version <1.5> allowed
-<figuras/e3/G1-memoria-a-pequenos.pdf, id=303, 722.7pt x 469.755pt>
+<figuras/e3/G1-memoria-a-pequenos.pdf, id=800, 519.9425pt x 259.97125pt>
 File: figuras/e3/G1-memoria-a-pequenos.pdf Graphic file (type pdf)
 <use figuras/e3/G1-memoria-a-pequenos.pdf>
 Package pdftex.def Info: figuras/e3/G1-memoria-a-pequenos.pdf  used on input li
-ne 27.
-(pdftex.def)             Requested size: 264.92465pt x 172.20102pt.
+ne 43.
+(pdftex.def)             Requested size: 395.8225pt x 197.90944pt.
 
-Class acmart Warning: A possible image without description on input line 30.
+Class acmart Warning: A possible image without description on input line 46.
 
-[10.10 <./figuras/e3/G1-memoria-a-pequenos.pdf>]
-<figuras/e3/M9-escolha-do-modelo.pdf, id=341, 722.7pt x 361.35pt>
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 48.
+
+
+
+pdfTeX warning: pdflatex (file ./figuras/e3/G1-memoria-b-grandes.pdf): PDF incl
+usion: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/G1-memoria-b-grandes.pdf, id=802, 519.9425pt x 259.97125pt>
+File: figuras/e3/G1-memoria-b-grandes.pdf Graphic file (type pdf)
+<use figuras/e3/G1-memoria-b-grandes.pdf>
+Package pdftex.def Info: figuras/e3/G1-memoria-b-grandes.pdf  used on input lin
+e 51.
+(pdftex.def)             Requested size: 395.8225pt x 197.90944pt.
+
+Class acmart Warning: A possible image without description on input line 54.
+
+[31.31 <./figuras/e3/G1-memoria-a-pequenos.pdf>]
+
+pdfTeX warning: pdflatex (file ./figuras/e3/G3-granularidade-a-pequenos.pdf): P
+DF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/G3-granularidade-a-pequenos.pdf, id=841, 519.9425pt x 361.35pt>
+File: figuras/e3/G3-granularidade-a-pequenos.pdf Graphic file (type pdf)
+<use figuras/e3/G3-granularidade-a-pequenos.pdf>
+Package pdftex.def Info: figuras/e3/G3-granularidade-a-pequenos.pdf  used on in
+put line 62.
+(pdftex.def)             Requested size: 395.8225pt x 275.0865pt.
+
+Class acmart Warning: A possible image without description on input line 65.
+
+[32.32 <./figuras/e3/G1-memoria-b-grandes.pdf>]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 67.
+
+
+
+pdfTeX warning: pdflatex (file ./figuras/e3/G4-custo-por-pedaco-a-htod.pdf): PD
+F inclusion: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/G4-custo-por-pedaco-a-htod.pdf, id=878, 542.025pt x 447.6725pt>
+File: figuras/e3/G4-custo-por-pedaco-a-htod.pdf Graphic file (type pdf)
+<use figuras/e3/G4-custo-por-pedaco-a-htod.pdf>
+Package pdftex.def Info: figuras/e3/G4-custo-por-pedaco-a-htod.pdf  used on inp
+ut line 69.
+(pdftex.def)             Requested size: 389.19078pt x 321.44276pt.
+
+Class acmart Warning: A possible image without description on input line 69.
+
+[33.33 <./figuras/e3/G3-granularidade-a-pequenos.pdf>]
+
+pdfTeX warning: pdflatex (file ./figuras/e3/G2-direcao-b-grandes.pdf): PDF incl
+usion: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/G2-direcao-b-grandes.pdf, id=908, 519.9425pt x 259.97125pt>
+File: figuras/e3/G2-direcao-b-grandes.pdf Graphic file (type pdf)
+<use figuras/e3/G2-direcao-b-grandes.pdf>
+Package pdftex.def Info: figuras/e3/G2-direcao-b-grandes.pdf  used on input lin
+e 75.
+(pdftex.def)             Requested size: 395.8225pt x 197.90944pt.
+
+Class acmart Warning: A possible image without description on input line 78.
+
+[34.34 <./figuras/e3/G4-custo-por-pedaco-a-htod.pdf>]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 83.
+
+
+
+pdfTeX warning: pdflatex (file ./figuras/e3/M7-alocacao-variacao.pdf): PDF incl
+usion: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/M7-alocacao-variacao.pdf, id=926, 389.455pt x 244.915pt>
+File: figuras/e3/M7-alocacao-variacao.pdf Graphic file (type pdf)
+<use figuras/e3/M7-alocacao-variacao.pdf>
+Package pdftex.def Info: figuras/e3/M7-alocacao-variacao.pdf  used on input lin
+e 86.
+(pdftex.def)             Requested size: 395.8225pt x 248.92802pt.
+
+Class acmart Warning: A possible image without description on input line 89.
+
+[35.35 <./figuras/e3/G2-direcao-b-grandes.pdf>]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 91.
+
+(./tabelas/e3/modelo-tres-parametros.tex) [36.36 <./figuras/e3/M7-alocacao-vari
+acao.pdf>]
+
+pdfTeX warning: pdflatex (file ./figuras/e3/M9-escolha-do-modelo.pdf): PDF incl
+usion: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/M9-escolha-do-modelo.pdf, id=971, 519.9425pt x 230.8625pt>
 File: figuras/e3/M9-escolha-do-modelo.pdf Graphic file (type pdf)
 <use figuras/e3/M9-escolha-do-modelo.pdf>
 Package pdftex.def Info: figuras/e3/M9-escolha-do-modelo.pdf  used on input lin
-e 54.
-(pdftex.def)             Requested size: 395.8225pt x 197.91054pt.
+e 111.
+(pdftex.def)             Requested size: 395.8225pt x 175.7497pt.
+
+Class acmart Warning: A possible image without description on input line 114.
+
+) (./sections/06-discussao-limitacoes.tex
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 2.
+
+[37.37 <./figuras/e3/M9-escolha-do-modelo.pdf>]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 4.
 
 
-Class acmart Warning: A possible image without description on input line 57.
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 6.
 
-) (./sections/06-discussao-limitacoes.tex [11.11] [12.12 <./figuras/e3/M9-escol
-ha-do-modelo.pdf>]) (./sections/06a-dificuldades.tex)
-(./sections/07-conclusoes.tex [13.13]
-Underfull \hbox (badness 1789) in paragraph at lines 12--12
-[]\T1/LinuxLibertineT-TLF/m/n/10 (+20) Estime o custo de uma trans-fe-rên-cia p
-elo mo-delo do ex-pe-ri-mento, com o custo
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 8.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 10.
+
+) (./sections/06a-dificuldades.tex [38.38]) (./sections/07-conclusoes.tex
+[39.39]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 24.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 34.
+
+) (./sections/07a-aprendizados.tex [40.40])
+(./sections/08-reprodutibilidade.tex
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 4.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 6.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 8.
+
+) (./sections/09-uso-de-ia.tex [41.41]) (./relatorio.bbl [42.42]) [43.43]
+(./sections/c1-complementar.tex
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 5.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 7.
+
+LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
+(Font)              scaled to size 7.0pt on input line 12.
+(./tabelas/enlace.tex) [44.44
+
+] (./tabelas/e3/tabela-dispersao.tex)
+
+pdfTeX warning: pdflatex (file ./figuras/e3/F2c-histogramas-sensibilidade-class
+es.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allo
+wed
+<figuras/e3/F2c-histogramas-sensibilidade-classes.pdf, id=1104, 519.9425pt x 53
+3.995pt>
+File: figuras/e3/F2c-histogramas-sensibilidade-classes.pdf Graphic file (type p
+df)
+<use figuras/e3/F2c-histogramas-sensibilidade-classes.pdf>
+Package pdftex.def Info: figuras/e3/F2c-histogramas-sensibilidade-classes.pdf  
+used on input line 28.
+(pdftex.def)             Requested size: 335.34845pt x 344.41191pt.
+
+Class acmart Warning: A possible image without description on input line 31.
+
+[45.45]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 35.
+
+
+
+pdfTeX warning: pdflatex (file ./figuras/e3/P2-picos-entre-jobs.pdf): PDF inclu
+sion: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/P2-picos-entre-jobs.pdf, id=1110, 505.89pt x 274.02374pt>
+File: figuras/e3/P2-picos-entre-jobs.pdf Graphic file (type pdf)
+<use figuras/e3/P2-picos-entre-jobs.pdf>
+Package pdftex.def Info: figuras/e3/P2-picos-entre-jobs.pdf  used on input line
+ 39.
+(pdftex.def)             Requested size: 317.9173pt x 172.2052pt.
+
+Class acmart Warning: A possible image without description on input line 42.
+
+[46.46 <./figuras/e3/F2c-histogramas-sensibilidade-classes.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 56--56
+[]|\T1/LinuxLibertineT-TLF/m/n/7 (+20) Validação cru-zada
  []
 
 
-Underfull \hbox (badness 1831) in paragraph at lines 12--12
-\T1/LinuxLibertineT-TLF/m/n/10 (+20) por cha-mada da classe de ta-ma-nho do pe-
-daço e os pa-râ-me-tros da con-fi-gu-ra-ção
+Underfull \hbox (badness 4096) in paragraph at lines 56--56
+[]|\T1/LinuxLibertineT-TLF/m/n/7 (+20) Outro me-di-dor (even-tos da
  []
 
-) (./sections/08-reprodutibilidade.tex) (./sections/09-uso-de-ia.tex [14.14])
-(./relatorio.bbl [15.15]
-LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/it' will be
-(Font)              scaled to size 8.0pt on input line 61.
-LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 8.0pt on input line 108.
-)
+
+Underfull \hbox (badness 10000) in paragraph at lines 58--58
+[]|\T1/LinuxLibertineT-TLF/m/n/7 (+20) Afinidade NUMA
+ []
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 67.
+
+[47.47 <./figuras/e3/P2-picos-entre-jobs.pdf>]
+
+pdfTeX warning: pdflatex (file ./figuras/e3/M1-residuo-por-tamanho.pdf): PDF in
+clusion: found PDF version <1.7>, but at most version <1.5> allowed
+<figuras/e3/M1-residuo-por-tamanho.pdf, id=1141, 722.7pt x 505.89pt>
+File: figuras/e3/M1-residuo-por-tamanho.pdf Graphic file (type pdf)
+<use figuras/e3/M1-residuo-por-tamanho.pdf>
+Package pdftex.def Info: figuras/e3/M1-residuo-por-tamanho.pdf  used on input l
+ine 69.
+(pdftex.def)             Requested size: 395.8225pt x 277.07474pt.
+
+Class acmart Warning: A possible image without description on input line 69.
+
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 87.
+
+[48.48 <./figuras/e3/M1-residuo-por-tamanho.pdf>]
+
+Class acmart Warning: \vspace should only be used to provide space above/below 
+surrounding objects on input line 89.
+
+(./tabelas/e3/modelo-v5-alternativas.tex)
+<figuras/e3/M8-modelo-final-residuos.pdf, id=1165, 722.7pt x 469.755pt>
+File: figuras/e3/M8-modelo-final-residuos.pdf Graphic file (type pdf)
+<use figuras/e3/M8-modelo-final-residuos.pdf>
+Package pdftex.def Info: figuras/e3/M8-modelo-final-residuos.pdf  used on input
+ line 98.
+(pdftex.def)             Requested size: 395.8225pt x 257.2837pt.
+
+
+Class acmart Warning: A possible image without description on input line 98.
+
+[49.49])
 
 Class acmart Warning: Some images may lack descriptions.
 (acmart)              ACM is committed to complying with the upcoming US ADA ht
@@ -1161,137 +1726,25 @@ File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 )
 (/usr/share/texlive/texmf-dist/tex/generic/stringenc/se-utf8.def
 File: se-utf8.def 2019/11/29 v1.12 stringenc: UTF-8
-) [16.16]
-(./relatorio.aux)
+) [50.50 <./figuras/e3/M8-modelo-final-residuos.pdf>] (./relatorio.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
 Package rerunfilecheck Info: File `relatorio.out' has not changed.
-(rerunfilecheck)             Checksum: 2EFD8C8A2D35CA9568E918269303C997;4843.
+(rerunfilecheck)             Checksum: 0F9C1469A7CA15C1C1D9FDA7D470B305;8149.
  ) 
 Here is how much of TeX's memory you used:
- 23209 strings out of 476089
- 379943 string characters out of 5793231
- 1944975 words of memory out of 5000000
- 43932 multiletter control sequences out of 15000+600000
- 758054 words of font info for 484 fonts, out of 8000000 for 9000
+ 23896 strings out of 476089
+ 396189 string characters out of 5793232
+ 1954975 words of memory out of 5000000
+ 44449 multiletter control sequences out of 15000+600000
+ 766304 words of font info for 537 fonts, out of 8000000 for 9000
  222 hyphenation exceptions out of 8191
- 90i,12n,131p,2199b,696s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-pdfTeX warning (dest): name{subsection.1.21} has been referenced but does not e
-xist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.13} has been referenced but does not
- exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.1.16} has been referenced but does not e
-xist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.1.3} has been referenced but does not ex
-ist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.1.10} has been referenced but does not e
-xist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.28} has been referenced but does not
- exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.1.19} has been referenced but does not e
-xist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.1.26} has been referenced but does not e
-xist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.22} has been referenced but does not
- exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.1.18} has been referenced but does not e
-xist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.31} has been referenced but does not
- exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.21} has been referenced but does not
- exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.1.17} has been referenced but does not e
-xist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.32} has been referenced but does not
- exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{table.caption.17} has been referenced but does not 
-exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{table.caption.20} has been referenced but does not 
-exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.1.22} has been referenced but does not e
-xist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{table.caption.11} has been referenced but does not 
-exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.8} has been referenced but does not 
-exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.1.20} has been referenced but does not e
-xist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.1.24} has been referenced but does not e
-xist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.1.23} has been referenced but does not e
-xist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.1.25} has been referenced but does not e
-xist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{table.caption.19} has been referenced but does not 
-exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.1.15} has been referenced but does not e
-xist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.18} has been referenced but does not
- exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{figure.caption.2} has been referenced but does not 
-exist, replaced by a fixed one
-
-
-pdfTeX warning (dest): name{subsection.1.14} has been referenced but does not e
-xist, replaced by a fixed one
-
-</usr/share/texlive/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4r.
-pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/LibertineMathMI.pfb
+ 90i,13n,131p,1522b,742s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/inconsolata/Inconsolata-zi4
+r.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/LibertineMathMI.p
+fb></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/LibertineMathMI5.pfb
 ></usr/share/texlive/texmf-dist/fonts/type1/public/newtx/LibertineMathMI7.pfb><
 /usr/share/texlive/texmf-dist/fonts/type1/public/libertine/LinBiolinumT.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/libertine/LinBiolinumTB.pfb></us
@@ -1299,13 +1752,14 @@ r/share/texlive/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb></usr
 /share/texlive/texmf-dist/fonts/type1/public/newtx/NewTXMI.pfb></usr/share/texl
-ive/texmf-dist/fonts/type1/public/newtx/txexs.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/newtx/txmiaX.pfb></usr/share/texlive/texmf-dist/fonts/type
-1/public/newtx/txsys.pfb>
-Output written on relatorio.pdf (16 pages, 739157 bytes).
+ive/texmf-dist/fonts/type1/public/newtx/NewTXMI7.pfb></usr/share/texlive/texmf-
+dist/fonts/type1/public/newtx/txexs.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/public/newtx/txmiaX.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/n
+ewtx/txsys.pfb>
+Output written on relatorio.pdf (50 pages, 4966012 bytes).
 PDF statistics:
- 547 PDF objects out of 1000 (max. 8388607)
- 474 compressed objects within 5 object streams
- 128 named destinations out of 1000 (max. 500000)
- 106221 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 1306 PDF objects out of 1440 (max. 8388607)
+ 1053 compressed objects within 11 object streams
+ 188 named destinations out of 1000 (max. 500000)
+ 116176 words of extra memory for PDF output out of 128383 (max. 10000000)
 

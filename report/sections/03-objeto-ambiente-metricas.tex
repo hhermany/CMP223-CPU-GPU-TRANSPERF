@@ -4,7 +4,7 @@ O objeto é o serviço de cópia síncrona entre a memória do host e a da GPU, 
 
 As métricas partem dos três resultados possíveis do serviço~\cite{jain1991}, com as categorias da proposta. \emph{Concluída corretamente:} a cópia entra nas métricas de desempenho: o tempo T, de responsividade (menor é melhor), e o throughput efetivo, de produtividade (maior é melhor), definido por
 \begin{equation}
-BW_d(B,M,K) = \frac{B}{T_d(B,M,K)} \times 10^{-9}\ \text{[GB/s]}, \qquad d \in \{\mathrm{H2D}, \mathrm{D2H}\},
+BW_d(B,M,K) = \frac{B}{T_d(B,M,K)} \times 10^{-6}\ \text{[GB/s]}, \qquad d \in \{\mathrm{H2D}, \mathrm{D2H}\},
 \label{eq:bw}
 \end{equation}
 uma transformação do mesmo tempo, não uma segunda medição. \emph{Concluída com erro de integridade:} o conteúdo de cada cópia é conferido fora da janela; as \nVerMedicoes{} medições da campanha final (\nVerCopiasMilhoes{} milhões de cópias) passaram, como as das campanhas anteriores. \emph{Não concluída:} nenhum dos \nVerJobs{} jobs da campanha final falhou ou esgotou o tempo; host fora do ar foi esperado, sem troca.
@@ -37,7 +37,7 @@ Seguimos a fase de controle e coleta de Pinto, Nesi e Schnorr~\cite{pinto2020con
 
 \titulo{Fatores observados} Cada job registrou o nó NUMA da GPU, o enlace PCIe negociado, o governor e o turbo da CPU, o SMT, o NUMA balancing e a temperatura da GPU ao fim do job (Tabela~\ref{tab:controle}, na ordem da Tabela~\ref{tab:ambiente}; ``oposto'' indica que a GPU está no soquete oposto ao da CPU~0 e que as cópias cruzam a ligação entre os soquetes). Só a temperatura mudou dentro de um host na campanha final, e só poucos graus; ela é lida pelo \texttt{nvidia-smi} ao fim de cada job, e a tabela dá a mínima e a máxima entre os jobs do host (nas GPUs AMD, não foi registrada). Nos onze hosts, as huge pages transparentes ficaram em \texttt{always}, o ASPM em \texttt{default} e as GPUs NVIDIA com persistência ligada.
 
-\titulo{Fatores não controlados} Ficaram sem controle os clocks, a potência e a temperatura da GPU durante as cópias, o firmware e os serviços do nó. Eles entram na variação entre jobs, que o IC95\% de cada condição já inclui.
+\titulo{Fatores não controlados} Ficaram sem controle os clocks, a potência e a temperatura da GPU durante as cópias, o firmware e os serviços do nó. A variação desses fatores durante a campanha contribui para a dispersão entre jobs, medida pelo IC95\%; estados não amostrados e vieses persistentes continuam como limitação.
 
 \begin{table}[H]
 \caption{Ambiente observado em cada host na campanha final.}
