@@ -15,7 +15,7 @@
 # Uso, na raiz do repositório no PCAD:  sbatch scripts/empacotar_moodle.sbatch        (ensaio: aceita marcas)
 #                                       FINAL=1 sbatch scripts/empacotar_moodle.sbatch (entrega: reprova com marcas)
 set -eu
-CF=$(git rev-parse HEAD); C=${CF:0:7}; T=$(date -u +%Y%m%dT%H%MZ); N=CMP223-Etapa3-HenriqueHermany-$C
+CF=$(git rev-parse HEAD); C=${CF:0:7}; T=$(date -u +%Y%m%dT%H%MZ); N=CMP223-Etapa3-Final-HenriqueHermany   # nome da entrega final (autor, 13/12); o commit fica no LEIA-ME
 OUT=$HOME/cmp223-entregas/moodle-$T-$C; mkdir -p "$OUT"
 W=$(mktemp -d -p "$HOME" cmp223-moodle-XXXX); V=$(mktemp -d -p "$HOME" cmp223-moodle-XXXX); trap 'rm -rf "$W" "$V"' EXIT
 LIMITE=16000000   # 16 MB decimais: abaixo dos 16 MB do Moodle em qualquer das duas contas (MB = 16.000.000 ou MiB = 16.777.216)
@@ -31,6 +31,8 @@ git archive --format=tar --prefix=$N/ HEAD -- README.md LICENSE LICENSE-DADOS.md
   reproducibility/guix-pack-832008 manuscript/etapa3-revisao-20261121/hardware-ordem-e-controles.csv \
   manuscript/etapa3-campanha3 manuscript/etapa3-formal/modelos/modelo-alfa-beta.csv ':(exclude)entrega-e3/figuras' ':(exclude)docs/historico' ':(exclude)entrega-e3/slides/*.pdf' | tar -x -C "$W"
 P=$W/$N; mkdir -p "$P/EVIDENCIAS"
+# O relatório vai na raiz com o nome da entrega final (autor, 13/12): é o report/relatorio.pdf do commit, movido
+mv "$P/report/relatorio.pdf" "$P/$N.pdf"
 # Figuras do relatório: só as que algum .tex inclui
 python3 - "$P/report" <<'F'
 import re, sys
@@ -88,7 +90,8 @@ Pacote gerado em $T a partir do commit $CF (ramo etapa3). Contém tudo o que cab
 o que não cabe (medições brutas e pack Guix) está descrito no fim, com o SHA-256 de cada arquivo.
 
 ## Por onde começar
-- **Relatório:** \`report/relatorio.pdf\` (ACM, um PDF só, com o apêndice); fontes LaTeX e todas as figuras em
+- **Relatório:** \`$N.pdf\`, na raiz (ACM, um PDF só, com o apêndice; é o \`report/relatorio.pdf\` do commit,
+  renomeado). Fontes LaTeX e todas as figuras em
   \`report/\` (compila com \`pdflatex relatorio; bibtex relatorio; pdflatex relatorio; pdflatex relatorio\`).
 - **Caderno RMarkdown:** \`entrega-e3/caderno/caderno-e3.Rmd\` (código, resultado e interpretação) e
   \`caderno-e3.html\` (abre no navegador; imagens reduzidas para caber no limite, nenhuma retirada).
@@ -140,7 +143,7 @@ echo "por pasta (KiB):"; (cd "$P" && du -sk * EVIDENCIAS/* | sort -rn | head -20
 
 # 5) Conferência numa cópia extraída: obrigatórios, citações, figuras do relatório
 tar -xzf "$OUT/$N.tgz" -C "$V"; X=$V/$N; ERR=0
-for f in report/relatorio.pdf report/relatorio.tex entrega-e3/caderno/caderno-e3.Rmd \
+for f in $N.pdf report/relatorio.tex entrega-e3/caderno/caderno-e3.Rmd \
          entrega-e3/caderno/caderno-e3.html entrega-e3/construir.sbatch entrega-e3/testar-copia-limpa.sbatch \
          workflow/rscript-guix.sbatch reproducibility/guix-pack-832008/README.md reproducibility/guix-pack-832008/construir-pack-guix.sh reproducibility/guix-pack-832008/reconstruir-pack.sbatch reproducibility/guix-pack-832008/bootstrap-channels.scm reproducibility/guix-pack-832008/analysis-manifest.scm docs/uso-de-ia.md entrega-e3/tabelas/medias-por-job.csv \
          entrega-e3/tabelas/numeros.csv EVIDENCIAS/HISTORICO-GIT.txt \
@@ -169,7 +172,7 @@ import csv, sys
 # Citados que não vão, com justificativa: dados brutos (SHA-256 no manifesto), evidências antigas e figuras do build
 fora = ('dados/', 'manuscript/', 'report/figuras/', 'presentation/', 'entrega-e3/figuras/', 'reproducibility/evidence-archives/',
         'proposal/', 'docs/historico/', 'historico/',
-        'entrega-e3/slides/')   # slides da E3 fora desta entrega por decisão do autor (13/12): não estão prontos
+        'entrega-e3/slides/', 'report/relatorio.pdf')   # relatorio.pdf vai na raiz como $N.pdf   # slides da E3 fora desta entrega por decisão do autor (13/12): não estão prontos
 falta = [r for r in csv.DictReader(open(sys.argv[1])) if r['existe'] == 'False']
 ruins = [r for r in falta if not r['caminho'].startswith(fora)]
 print(f"citados ausentes: {len(falta)}; justificados (manifesto/histórico): {len(falta) - len(ruins)}; sem justificativa: {len(ruins)}")
