@@ -91,7 +91,7 @@ Sementes repetidas entre hosts nas campanhas (R-018), contadas nos registros de 
 tab("sementes-repetidas.csv") |> knitr::kable(caption = "Sementes repetidas entre hosts por campanha")
 ```
 
-**Interpretação do autor:** A Saúde é o host que mais reprova (`r nm("nVerPorHost")`). O padrão é deriva dentro do job: o tempo cai ao longo da execução, sobretudo nas cópias pequenas. É o nó que não fica estável durante o job, não erro de medição. Reprovar e repor quase não muda a ordem dos hosts, mas muda algumas médias: só com os aprovados, a média difere da média com todos em mais de 1% em `r nm("nSensCondAcimaUm")` das `r nm("nSensCondTotal")` combinações (máximo de `r nm("nSensDeltaMaxSinal")`%, `r nm("nSensDeltaMaxHost")`). As estimativas valem para os jobs aprovados. `r nm("nVerSemReprovacao")`, sem nenhuma reprovação, mostra que as regras não reprovam por acaso.
+**Interpretação do autor:** A Saúde é o host que mais reprova (`r nm("nVerPorHost")`). O padrão é deriva dentro do job: o tempo cai ao longo da execução, sobretudo nas cópias pequenas. O padrão é compatível com um nó que não fica estável durante o job; a causa não foi isolada. Reprovar e repor quase não muda a ordem dos hosts, mas muda algumas médias: só com os aprovados, a média difere da média com todos em mais de 1% em `r nm("nSensCondAcimaUm")` das `r nm("nSensCondTotal")` combinações (máximo de `r nm("nSensDeltaMaxSinal")`%, `r nm("nSensDeltaMaxHost")`). As estimativas valem para os jobs aprovados. `r nm("nVerSemReprovacao")`, sem nenhuma reprovação, mostra que as regras não reprovam por acaso.
 
 ```{r aquecimento, fig.height = 3}
 aq <- read_csv(p(file.path(params$tab, "aquecimento-taxa-por-repeticao.csv")), show_col_types = FALSE)
@@ -210,7 +210,7 @@ tab("picos-exemplos.csv") |> select(host, memoria, direcao, bytes, k, J, frac_en
 fig("P1-picos-condicao-anterior.png", "P2-picos-entre-jobs.png")
 ```
 
-**Interpretação do autor:** Os dois picos não invalidam a média: a ordem das condições é sorteada a cada repetição, então a cópia anterior se distribui igual entre hosts e jobs, e a média não ganha viés. O que muda é a leitura do tempo típico; por isso a mediana vai ao lado. Quando o pico depende de a cópia anterior ter sido grande, uma explicação possível é o estado deixado no sistema (caches, páginas ou o motor de cópia), mas isso não foi testado e fica como hipótese. Nas `r nm("nPicosSem")` combinações sem associação, os picos se alternam dentro do job e ficam declarados como não explicados.
+**Interpretação do autor:** Os dois picos não invalidam a média: a ordem das condições é sorteada a cada repetição, o que reduz a associação sistemática entre a condição e a cópia anterior; o efeito da sequência fica na variabilidade medida. O que muda é a leitura do tempo típico; por isso a mediana vai ao lado. Quando o pico depende de a cópia anterior ter sido grande, uma explicação possível é o estado deixado no sistema (caches, páginas ou o motor de cópia), mas isso não foi testado e fica como hipótese. Nas `r nm("nPicosSem")` combinações sem associação, os picos se alternam dentro do job e ficam declarados como não explicados.
 
 # 6. Uma "configuração média" responderia? (anotação da aula de 16/11)
 
@@ -242,7 +242,7 @@ tab("contraste-memoria.csv") |> filter(k == 1, direcao == "H2D", bytes %in% c(10
 fig("G1-memoria-a-pequenos.png", "G1-memoria-b-grandes.png", "G2-direcao-b-grandes.png", "G3-granularidade-a-pequenos.png")
 ```
 
-**Interpretação do autor:** A memória pinned compensa a partir de 64 KiB: em 256 MiB, economiza de `r nm("nGanhoPinnedHtwoDMin")` a `r nm("nGanhoPinnedHtwoDMax")` ms por cópia CPU→GPU. Até 16 KiB, nas NVIDIA, a pageable é mais rápida por `r nm("nPageableVenceMin")` a `r nm("nPageableVenceMax")` µs, então fixar memória para cópias pequenas não compensa. Dividir 1 KiB em 64 chamadas custa de `r nm("nFracUmKiBMin")` µs (`r nm("nFracUmKiBMinHost")`) a `r nm("nFracUmKiBMax")` ms (`r nm("nFracUmKiBMaxHost")`) a mais: cópias pequenas devem ser agrupadas. Com pageable, a direção importa, e no Grace2 a diferença vem da afinidade NUMA, não da GPU.
+**Interpretação do autor:** Da CPU para a GPU, com K = 1, a pinned vence em todos os hosts em 64 e 256 KiB; nos tamanhos maiores há exceções (Poti2 e Tupi4 em 4 e 16 MiB). Em 256 MiB, economiza de `r nm("nGanhoPinnedHtwoDMin")` a `r nm("nGanhoPinnedHtwoDMax")` ms por cópia CPU→GPU. Até 16 KiB, nas NVIDIA, a pageable é mais rápida por `r nm("nPageableVenceMin")` a `r nm("nPageableVenceMax")` µs, então fixar memória para cópias pequenas nessa direção não compensa; da GPU para a CPU, a pinned já vence em 1 KiB em quase todos os hosts. Dividir 1 KiB em 64 chamadas custa de `r nm("nFracUmKiBMin")` µs (`r nm("nFracUmKiBMinHost")`) a `r nm("nFracUmKiBMax")` ms (`r nm("nFracUmKiBMaxHost")`) a mais: cópias pequenas devem ser agrupadas. Com pageable, a direção importa, e no Grace2 a diferença vem da afinidade NUMA, não da GPU.
 
 # 6c. Afinidade NUMA: o mesmo nó com a CPU local e com a CPU 0 (campanha de 01/11)
 
@@ -415,7 +415,7 @@ for (f in c(Sys.glob(p("manuscript/etapa3-campanha3/limiar-pedaco-20261126/limia
 
 Resultado registrado (`docs/ACHADOS-E3.md`, A2 e A6): P1 em 2 de 4 hosts, abaixo do critério, então a troca de caminho do driver fica **compatível, não confirmada**; P2 não se confirma (o degrau diminui, mas não some); no A/B, as duas versões dão o mesmo resultado no Poti2 e no Tupi4, então a causa é o nó, não o código.
 
-**Interpretação do autor:** Um teste que não confirma a hipótese também ensina: impede de contar como causa uma explicação apenas plausível. A troca de mecanismo do driver ficou como compatível, não confirmada (`r nm("nLimiarPUmN")` de `r nm("nLimiarPUmTotal")` hosts NVIDIA, abaixo do critério de 3). O modelo com o pedaço continua melhor que o de 3 parâmetros porque o ganho é medido na previsão de jobs que o ajuste não viu, e isso não depende de conhecer a causa. A queda do Poti2 e do Tupi4 para `r nm("nVazaoFichaPotiDois")` GB/s veio do nó, não do código: as duas versões do benchmark mediram o mesmo no mesmo job.
+**Interpretação do autor:** Um teste que não confirma a hipótese também ensina: impede de contar como causa uma explicação apenas plausível. A troca de mecanismo do driver ficou como compatível, não confirmada (`r nm("nLimiarPUmN")` de `r nm("nLimiarPUmTotal")` hosts NVIDIA, abaixo do critério de 3). O modelo com o pedaço continua melhor que o de 3 parâmetros porque o ganho é medido na previsão de jobs que o ajuste não viu, e isso não depende de conhecer a causa. A queda do Poti2 e do Tupi4 para `r nm("nVazaoFichaPotiDois")` GB/s acompanhou os reinícios do nó e não o código: as duas versões do benchmark mediram o mesmo no mesmo job; o mecanismo não foi identificado.
 
 # 8. Conclusão e recomendações
 
